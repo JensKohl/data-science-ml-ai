@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" width="980" height="340" role="img" aria-labelledby="tspma dspma">
+  <title id="tspma">Detailanalyse Spotify: Warum globale Korrelationen versagen und erst Genre-Wechselwirkungen Muster zeigen</title>
+  <desc id="dspma">Zweiteilige Analyse-Grafik: Links zwei gegenläufige Zusammenhänge zwischen Energy und Popularität in den Genres EDM/Dance (positiv) und Acoustic/Folk (negativ), die sich in der globalen linearen Kurve gegenseitig aufheben. Rechts stufenweiser Zuwachs der erklärten Varianz von 1 Merkmal über 5 und 15 lineare Merkmale bis zu nichtlinearen Audio-mal-Genre-Interaktionen.</desc>
+  <style>
+    .bg { fill: #f9fafb; stroke: #d7dfe5; stroke-width: 1.5; }
+    .panel { fill: #ffffff; stroke: #dce3e8; stroke-width: 1.3; rx: 10; }
+    .hdr { font-family: 'DM Sans', system-ui, sans-serif; font-size: 14.5px; font-weight: 700; fill: #1c242b; }
+    .sub { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11px; fill: #4f5d6b; }
+    .tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; fill: #2c5f76; }
+    .ax { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10px; fill: #62707d; }
+    .lbl { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11px; font-weight: 700; }
+    .val { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; }
+  </style>
+  <rect width="980" height="340" rx="12" class="bg"/>
+  <text x="22" y="28" class="hdr">Detailanalyse: Warum Einzelkorrelationen bei Spotify versagen und erst Merkmalskombinationen wirken</text>
+
+  <!-- Left Panel: Genre x Energy Interaction -->
+  <rect x="20" y="42" width="462" height="278" class="panel"/>
+  <text x="36" y="64" class="tag">ANALYSE 1 · KONTEXT-WECHSELWIRKUNG (ENERGY × GENRE)</text>
+  <text x="36" y="81" class="sub">Gegensätzliche Trends je Genre heben sich im Gesamtdurchschnitt (global linear) auf</text>
+
+  <!-- Axes -->
+  <line x1="74" y1="104" x2="74" y2="262" stroke="#7d8b98" stroke-width="1.4"/>
+  <line x1="74" y1="262" x2="454" y2="262" stroke="#7d8b98" stroke-width="1.4"/>
+  <line x1="74" y1="144" x2="454" y2="144" stroke="#eef2f5" stroke-width="1"/>
+  <line x1="74" y1="184" x2="454" y2="184" stroke="#eef2f5" stroke-width="1"/>
+  <line x1="74" y1="224" x2="454" y2="224" stroke="#eef2f5" stroke-width="1"/>
+
+  <text x="66" y="108" text-anchor="end" class="ax">80</text>
+  <text x="66" y="148" text-anchor="end" class="ax">60</text>
+  <text x="66" y="188" text-anchor="end" class="ax">40</text>
+  <text x="66" y="228" text-anchor="end" class="ax">20</text>
+  <text x="66" y="266" text-anchor="end" class="ax">0</text>
+  <text x="34" y="184" text-anchor="middle" class="ax" transform="rotate(-90 34 184)" style="font-weight:700;">Popularität (0–100)</text>
+
+  <text x="90" y="278" text-anchor="middle" class="ax">0,1</text>
+  <text x="178" y="278" text-anchor="middle" class="ax">0,3</text>
+  <text x="264" y="278" text-anchor="middle" class="ax">0,5</text>
+  <text x="352" y="278" text-anchor="middle" class="ax">0,7</text>
+  <text x="438" y="278" text-anchor="middle" class="ax">0,9</text>
+  <text x="264" y="296" text-anchor="middle" class="ax" style="font-weight:700;">Audio-Merkmal: energy (ruhig → intensiv)</text>
+
+  <!-- Scatter dots Acoustic/Folk (teal) -->
+  <circle cx="96" cy="130" r="3.5" fill="#2f8578" opacity="0.55"/>
+  <circle cx="122" cy="138" r="3.5" fill="#2f8578" opacity="0.55"/>
+  <circle cx="148" cy="150" r="3.5" fill="#2f8578" opacity="0.55"/>
+  <circle cx="182" cy="166" r="3.5" fill="#2f8578" opacity="0.55"/>
+  <circle cx="222" cy="182" r="3.5" fill="#2f8578" opacity="0.55"/>
+  <circle cx="272" cy="204" r="3.5" fill="#2f8578" opacity="0.55"/>
+  <circle cx="326" cy="222" r="3.5" fill="#2f8578" opacity="0.55"/>
+  <circle cx="388" cy="236" r="3.5" fill="#2f8578" opacity="0.55"/>
+
+  <!-- Scatter dots EDM/Dance (petrol) -->
+  <circle cx="118" cy="234" r="3.5" fill="#2c5f76" opacity="0.55"/>
+  <circle cx="168" cy="218" r="3.5" fill="#2c5f76" opacity="0.55"/>
+  <circle cx="218" cy="198" r="3.5" fill="#2c5f76" opacity="0.55"/>
+  <circle cx="268" cy="178" r="3.5" fill="#2c5f76" opacity="0.55"/>
+  <circle cx="318" cy="156" r="3.5" fill="#2c5f76" opacity="0.55"/>
+  <circle cx="368" cy="136" r="3.5" fill="#2c5f76" opacity="0.55"/>
+  <circle cx="408" cy="126" r="3.5" fill="#2c5f76" opacity="0.55"/>
+  <circle cx="436" cy="118" r="3.5" fill="#2c5f76" opacity="0.55"/>
+
+  <!-- Trend lines -->
+  <line x1="88" y1="128" x2="412" y2="242" stroke="#2f8578" stroke-width="2.8"/>
+  <line x1="108" y1="238" x2="444" y2="116" stroke="#2c5f76" stroke-width="2.8"/>
+  <line x1="88" y1="184" x2="444" y2="181" stroke="#b8732a" stroke-width="2.4" stroke-dasharray="6 4"/>
+
+  <!-- Labels -->
+  <text x="96" y="118" class="lbl" fill="#2f8578">Acoustic / Folk (negativer Trend)</text>
+  <text x="292" y="114" class="lbl" fill="#2c5f76">EDM / Dance (positiver Trend)</text>
+  <text x="278" y="176" class="lbl" fill="#b8732a" style="font-size:10.5px;">Global linear über alle Songs: r ≈ 0,00</text>
+  <text x="36" y="311" class="sub" style="font-style:italic;font-size:10px;">Schematische Illustration der Vorzeichen-Aufhebung bei Aggregation über alle Genres.</text>
+
+  <!-- Right Panel: Feature Count & Complexity Ladder -->
+  <rect x="498" y="42" width="462" height="278" class="panel"/>
+  <text x="514" y="64" class="tag">ANALYSE 2 · WIE VIELE ATTRIBUTE ERKLÄREN POPULARITÄT?</text>
+  <text x="514" y="81" class="sub">Schrittweiser Zuwachs der erklärten Varianz (R²) mit Feature-Anzahl &amp; Nichtlinearität</text>
+
+  <!-- Step 1 -->
+  <text x="514" y="112" class="lbl" fill="#1c242b">1. Einzelmerkmal linear (z. B. nur instrumentalness)</text>
+  <rect x="514" y="120" width="380" height="20" rx="5" fill="#edf1f4"/>
+  <rect x="514" y="120" width="12" height="20" rx="5" fill="#8b9aa7"/>
+  <text x="534" y="134" class="val" fill="#4f5d6b">&lt; 1 % (r² ≤ 0,009 · im Notebook gemessen)</text>
+
+  <!-- Step 2 -->
+  <text x="514" y="162" class="lbl" fill="#1c242b">2. Top-5 Audio-Merkmale linear (ohne Genre)</text>
+  <rect x="514" y="170" width="380" height="20" rx="5" fill="#edf1f4"/>
+  <rect x="514" y="170" width="32" height="20" rx="5" fill="#5e8fa6"/>
+  <text x="554" y="184" class="val" fill="#2c5f76">~3 % (additiv, keine Wechselwirkungen)</text>
+
+  <!-- Step 3 -->
+  <text x="514" y="212" class="lbl" fill="#1c242b">3. Alle ~15 Audio-Attribute linear (VL 4: Lineare Reg.)</text>
+  <rect x="514" y="220" width="380" height="20" rx="5" fill="#edf1f4"/>
+  <rect x="514" y="220" width="66" height="20" rx="5" fill="#2c5f76"/>
+  <text x="588" y="234" class="val" fill="#2c5f76">~5–10 % (übersieht Genre-Kontext)</text>
+
+  <!-- Step 4 -->
+  <text x="514" y="262" class="lbl" fill="#1c242b">4. Nichtlineare Audio × Genre-Kombinationen (VL 5)</text>
+  <rect x="514" y="270" width="380" height="20" rx="5" fill="#edf1f4"/>
+  <rect x="514" y="270" width="175" height="20" rx="5" fill="#2f8578"/>
+  <text x="697" y="284" class="val" fill="#2f8578">deutlich höher (Bäume/Ensembles)</text>
+
+  <text x="514" y="311" class="sub" style="font-style:italic;font-size:10px;">Rest-Varianz: Auch kombiniert bleibt ein Teil von Musikpopularität prinzipiell Rauschen.</text>
+</svg>

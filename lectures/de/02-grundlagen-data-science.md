@@ -96,13 +96,13 @@ Damit eine Datenanalyse nicht im planlosen Durchprobieren von Tabellen und Diagr
 </div>
 <div class="ml-card">
 <strong>Die fünf Schritte im Überblick:</strong>
-<ul>
-<li><strong>1. Frage stellen:</strong> Konkretes Problem &amp; prüfbare Hypothese festlegen.</li>
-<li><strong>2. Daten beschaffen:</strong> Quellen, Datenschutz &amp; Stichprobenqualität prüfen.</li>
-<li><strong>3. Daten erkunden (EDA):</strong> Bereinigen, Kennzahlen &amp; Plots erstellen.</li>
-<li><strong>4. Modellieren:</strong> Statistische Modelle oder ML-Verfahren trainieren (VL 3–13).</li>
-<li><strong>5. Kommunizieren:</strong> Ergebnisse, Unsicherheiten &amp; Grenzen verständlich zeigen [@spiegelhalter2019art].</li>
-</ul>
+<ol style="list-style:decimal;padding-left:1.3rem;margin-top:0.35rem;">
+<li><strong>Frage stellen:</strong> Konkretes Problem &amp; prüfbare Hypothese festlegen.</li>
+<li><strong>Daten beschaffen:</strong> Quellen, Datenschutz &amp; Stichprobenqualität prüfen.</li>
+<li><strong>Daten erkunden (EDA):</strong> Bereinigen, Kennzahlen &amp; Plots erstellen.</li>
+<li><strong>Modellieren:</strong> Statistische Modelle oder ML-Verfahren trainieren (VL 3–13).</li>
+<li><strong>Kommunizieren:</strong> Ergebnisse, Unsicherheiten &amp; Grenzen verständlich zeigen [@spiegelhalter2019art].</li>
+</ol>
 </div>
 </div>
 
@@ -161,7 +161,7 @@ Bevor Sie Daten analysieren, müssen Sie wissen, **in welcher Struktur** sie vor
 - **Bilder und Videos:** Ein digitales Bild ist mathematisch ein zweidimensionales Raster aus Millionen **Bildpunkten (Pixeln)**, wobei jeder Pixel drei Zahlen für die Farbkanäle **Rot, Grün und Blau (RGB)** trägt (eine Kamera mit 9 Millionen Pixeln entspricht z. B. $3000 \times 3000$ Punkten × 3 Farbwerte). Ein **Video** ist schlicht eine schnelle zeitliche Abfolge einzelner Bilder (z. B. 30 bis 60 Bilder pro Sekunde) plus Tonspur.
 - **Audio:** Digitalisierte Schallwellen, deren Dateigröße und Detailgrad von der **Abtastrate (*Sample Rate*)** und der **Bitrate** abhängen.
 
-Unabhängig vom Datentyp entscheidet die **Datenqualität** darüber, ob eine Analyse verläßlich ist. Das **MIT Total Data Quality Management Program** (R. Wang & D. Strong) sowie die **Deutsche Gesellschaft für Informations- und Datenqualität (DGIQ)** definieren dafür präzise Kriterien:
+Unabhängig vom Datentyp entscheidet die **Datenqualität** darüber, ob eine Analyse verläßlich ist. Die grundlegende wissenschaftliche Systematik dafür stammt aus dem **MIT Total Data Quality Management Program** von **Richard Y. Wang und Diane M. Strong** (*Beyond Accuracy: What Data Quality Means to Data Consumers*, *J. Management Information Systems*, 12(4), 1996, S. 5–33 [@wang1996dataquality]) sowie der darauf aufbauenden deutschsprachigen Begriffsdefinition der **Deutschen Gesellschaft für Informations- und Datenqualität (DGIQ, `dgiq.de`)**:
 - **Fehlerfreiheit (*Free of Error*):** Daten sind fehlerfrei, wenn sie mit der Realität übereinstimmen.
 - **Eindeutige Auslegbarkeit (*Interpretability*):** Daten sind eindeutig auslegbar, wenn sie in gleicher, fachlich korrekter Art und Weise begriffen werden (z. B. ist eindeutig geklärt, ob ein Umsatzwert Brutto oder Netto in Euro oder US-Dollar angibt).
 - **Einheitliche Darstellung (*Consistent Representation*):** Informationen werden fortlaufend auf dieselbe Art und Weise abgebildet (z. B. einheitliches Datumsformat und einheitliche Währung).
@@ -189,7 +189,7 @@ Unabhängig vom Datentyp entscheidet die **Datenqualität** darüber, ob eine An
 <li><strong>Vollständigkeit:</strong> Fehlen nicht &amp; stehen rechtzeitig bereit.</li>
 <li><strong>Aktualität &amp; Relevanz:</strong> Zeitnah &amp; für die Aufgabe nötig.</li>
 </ul>
-<div style="margin-top:0.35rem;font-size:0.74rem;color:#9fb2c2;">Quelle: <a href="https://www.dgiq.de/" target="_blank" rel="noopener noreferrer">DGIQ</a> / MIT Total Data Quality Management (R. Wang)</div>
+<div style="margin-top:0.35rem;font-size:0.73rem;color:#9fb2c2;"><strong>Quelle:</strong> R. Y. Wang &amp; D. M. Strong, <em>J. Management Inf. Systems</em> 12(4), 1996, S. 5–33 [@wang1996dataquality]; dt. Begriffe: <a href="https://www.dgiq.de/" target="_blank" rel="noopener noreferrer">DGIQ</a>.</div>
 </div>
 </div>
 
@@ -206,20 +206,20 @@ Die Originaldefinitionen der DGIQ / MIT Total Data Quality Management Program (R
 
 ### Gute vs. schlechte Visualisierungen: Wie Grafiken aufklären oder täuschen
 
-Visualisierungen sind das schärfste Werkzeug der Data Science, weil das menschliche Sehsystem Muster, Brüche und Ausreißer in Sekundenbruchteilen erkennt. Gleichzeitig haben **William S. Cleveland und Robert McGill** bereits 1984 experimentell nachgewiesen, daß Menschen **Positionen und Längen entlang einer gemeinsamen Skala** (wie in Balken- oder Streudiagrammen) weitaus präziser vergleichen können als **Winkel oder Flächen** (wie in Kreisdiagrammen) [@cleveland1984graphical]. Wie leicht sich Menschen dennoch durch abgeschnittene Achsen, verzerrte Flächen oder selektive Ausschnitte täuschen lassen, beschrieb bereits **Darrell Huff** 1954 in seinem weltberühmten Klassiker *How to Lie with Statistics*.
+Visualisierungen sind das schärfste Werkzeug der Data Science, weil das menschliche Sehsystem Muster, Brüche und Ausreißer in Sekundenbruchteilen erkennt. Gleichzeitig haben **William S. Cleveland und Robert McGill** bereits 1984 experimentell nachgewiesen, daß Menschen **Positionen und Längen entlang einer gemeinsamen Skala** (wie in Balken- oder Streudiagrammen) weitaus präziser vergleichen können als **Winkel oder Flächen** (wie in Kreisdiagrammen) [@cleveland1984graphical]. Wie leicht sich Menschen dennoch durch abgeschnittene Achsen, verzerrte Flächen oder selektive Ausschnitte täuschen lassen, beschrieb bereits **Darrell Huff** 1954 in seinem weltberühmten Klassiker *How to Lie with Statistics* [@huff1954lie].
 
 #### Drei reale Negativbeispiele aus Medien und Presse
 
 **1. Das verdrehte Kreisdiagramm (Umfrage zum Flughafen Shannon, 2003):**
-*Hintergrund:* Vor dem Irakkrieg 2003 druckte eine irische Tageszeitung eine Leserumfrage zu der Frage, ob US-Truppen auf dem Weg in den Irak am irischen Flughafen Shannon zwischenlanden dürften (dokumentiert u. a. in Datenvisualisierungs-Sammlungen und auf `r/CrappyDesign`).
+*Hintergrund & Quelle:* Vor dem Irakkrieg 2003 druckte eine irische Tageszeitung eine Leserumfrage zu der Frage, ob US-Truppen auf dem Weg in den Irak am irischen Flughafen Shannon zwischenlanden dürften (dokumentiert u. a. in Datenvisualisierungs-Sammlungen und auf `reddit.com/r/CrappyDesign`).
 *Was im Bild zu sehen ist:* Die Beschriftung nennt **33 % „YES“** und **67 % „NO“**. Zeichnerisch wurden die Segmente jedoch schlicht vertauscht: Die blaue „YES 33 %“-Fläche nimmt rund **zwei Drittel** des Kreises ein, die rote „NO 67 %“-Fläche nur rund **ein Drittel**. Wer das Diagramm nur flüchtig betrachtet, nimmt visuell das genaue Gegenteil der tatsächlichen Mehrheit wahr.
 
-**2. Das 128-Prozent-Kreisdiagramm (CBS News Poll):**
-*Hintergrund:* In einer Fernsehsendung von **CBS News (CBSN)** wurde eine Umfrage zur Frage gezeigt, wie viele US-Amerikaner bereits Marihuana probiert haben (dokumentiert auf `r/CrappyDesign`, Quelle im Bild: *CBS News Poll, MOE +/- 4 %*).
+**2. Das 128-Prozent-Kreisdiagramm (CBS News / CBSN Poll):**
+*Hintergrund & Quelle:* In einer Fernsehsendung von **CBS News (CBSN)** wurde eine Umfrage zur Frage gezeigt, wie viele US-Amerikaner bereits Marihuana probiert haben (Quelle im Sendebild: *CBS News Poll, MOE +/- 4 %*; dokumentiert auf `reddit.com/r/NotMyJob`).
 *Was im Bild zu sehen ist:* Drei verschiedene Zeitpunkte (**51 % Today**, **43 % Last Year**, **34 % 1997**) wurden in ein einziges Kreisdiagramm gepreßt; zusammen ergeben sie **128 %**! Ein Kreisdiagramm darf jedoch ausschließlich Teile eines gemeinsamen Ganzen (Summe exakt 100 %) darstellen; für zeitliche Entwicklungen gehört hier zwingend ein Balken- oder Liniendiagramm hin.
 
-**3. Verzerrte Balkenhöhen in den Fernsehnachrichten (ARD *Bericht aus Berlin*, infratest dimap):**
-*Hintergrund:* In der Sendung *Bericht aus Berlin* (ARD, 2024; dokumentiert u. a. in *Die Welt*, woraufhin sich die ARD für die fehlerhafte Grafik entschuldigte) zeigte eine Sonntagsfrage zur Bundestagswahl die aktuellen Umfragewerte der Parteien.
+**3. Verzerrte Balkenhöhen in den Fernsehnachrichten (ARD *Bericht aus Berlin*, 8. September 2024):**
+*Hintergrund & Quelle:* In der ARD-Sendung *Bericht aus Berlin* vom **8. September 2024** zeigte eine Sonntagsfrage von **infratest dimap** die aktuellen Umfragewerte der Parteien (dokumentiert u. a. in *Die Welt* und *t-online*; die ARD entschuldigte sich am 9. September 2024 offiziell für den Grafikfehler).
 *Was im Bild zu sehen ist:* Die nachträglich eingezeichnete rote Hilfslinie entlarvt den Maßstabsfehler sofort: Der blaue Balken für **17 % (AfD)** ist sichtbar **niedriger** als der rote Balken für **15 % (SPD)** und exakt gleich hoch wie **11 % (Grüne)**. Sobald Balkenlängen nicht mehr proportional zu den Zahlen sind, verliert eine Grafik ihre Glaubwürdigkeit.
 
 :::slides-and-book{minutes="3" subtitle="Visualisierung · Negativbeispiele"}
@@ -227,21 +227,21 @@ Visualisierungen sind das schärfste Werkzeug der Data Science, weil das menschl
 <div class="ml-cols-3">
 <div class="ml-img-card">
 <img src="/figures/02-orig-bad-pie.jpeg" alt="Irisches Zeitungs-Kreisdiagramm zur Umfrage am Flughafen Shannon 2003, bei dem YES 33 Prozent zwei Drittel der Fläche einnimmt" />
-<span><strong>Vertauschte Flächen (Shannon-Umfrage, 2003):</strong> 33 % füllt zwei Drittel, 67 % nur ein Drittel.</span>
+<span><strong>Vertauschte Flächen:</strong> 33 % füllt zwei Drittel, 67 % nur ein Drittel. <strong>Quelle:</strong> Irische Tageszeitung, Umfrage Flughafen Shannon (2003; dok. <code>r/CrappyDesign</code>).</span>
 </div>
 <div class="ml-img-card">
 <img src="/figures/02-orig-bad-cbs.jpeg" alt="CBS News Poll Kreisdiagramm zu Marihuana-Konsum mit drei Segmenten 51 Prozent, 43 Prozent und 34 Prozent, die zusammen 128 Prozent ergeben" />
-<span><strong>Summe 128 % (CBS News Poll):</strong> Drei Zeitpunkte (51 % + 43 % + 34 %) falsch als Kreisdiagramm!</span>
+<span><strong>Summe 128 %:</strong> Drei Zeitpunkte (51 % + 43 % + 34 %) falsch als Kreis! <strong>Quelle:</strong> CBS News / CBSN Poll (MOE ±4 %; dok. <code>r/NotMyJob</code>).</span>
 </div>
 <div class="ml-img-card">
-<img src="/figures/02-orig-bad-ard.jpeg" alt="ARD Bericht aus Berlin Sonntagsfrage von infratest dimap mit fehlerhaften Balkenhöhen: 17 Prozent ist kürzer als 15 Prozent" />
-<span><strong>Kaputter Maßstab (ARD / infratest dimap, 2024):</strong> 17 % ist kürzer als 15 % und gleich hoch wie 11 %.</span>
+<img src="/figures/02-orig-bad-ard.jpeg" alt="ARD Bericht aus Berlin Sonntagsfrage von infratest dimap vom 8. September 2024 mit fehlerhaften Balkenhöhen: 17 Prozent ist kürzer als 15 Prozent" />
+<span><strong>Kaputter Maßstab:</strong> 17 % kürzer als 15 % und gleich hoch wie 11 %. <strong>Quelle:</strong> ARD <em>Bericht aus Berlin</em> (08.09.2024; Daten: infratest dimap; Korrektur 09.09.2024).</span>
 </div>
 </div>
 
-> **Goldene Regel:** Balkenlängen und Flächen müssen exakt proportional zu den Zahlen sein; Balken beginnen bei 0, Kreise ergeben stets 100 % [@cleveland1984graphical].
+> **Goldene Regel:** Balkenlängen und Flächen müssen exakt proportional zu den Zahlen sein; Balken beginnen bei 0, Kreise ergeben stets 100 % [@cleveland1984graphical] [@huff1954lie].
 <!-- notes -->
-Alle drei realen Mediengrafiken kurz im Hörsaal entlarven lassen und auf den Buchklassiker Darrell Huff („How to Lie with Statistics“, 1954) verweisen.
+Alle drei realen Mediengrafiken mit ihren exakten Quellen kurz im Hörsaal entlarven lassen und auf den Buchklassiker Darrell Huff („How to Lie with Statistics“, 1954) verweisen.
 :::
 
 #### Scheinkorrelation vs. Confounder: Warum Korrelation keine Kausalität beweist
@@ -256,11 +256,11 @@ Selbst wenn eine Grafik technisch sauber skaliert ist, lauert die klassische Kau
 <div class="ml-cols">
 <div class="ml-img-card">
 <img src="/diagrams/02-scheinkorrelation-vigen.drawio.svg" alt="Plot einer reinen Scheinkorrelation nach Tyler Vigen: US-Käsekonsum pro Kopf gegen Todesfälle durch Verheddern in Bettlaken mit Korrelationskoeffizient r = 0,947" />
-<span><strong>Reine Scheinkorrelation (<em>r</em> = 0,947):</strong> „Per capita cheese consumption“ vs. „Deaths by becoming tangled in bedsheets“. <strong>Quelle:</strong> T. Vigen, <em>Spurious Correlations</em> (USDA &amp; CDC, 2000–2009) [@vigen2015spurious].</span>
+<span><strong>Reine Scheinkorrelation (<em>r</em> = 0,947):</strong> „Per capita cheese consumption“ vs. „Deaths by becoming tangled in bedsheets“. <strong>Quelle:</strong> T. Vigen, <em>Spurious Correlations</em> (2015, <a href="https://www.tylervigen.com/spurious-correlations" target="_blank" rel="noopener noreferrer">tylervigen.com</a>; Rohdaten: USDA &amp; CDC, 2000–2009) [@vigen2015spurious].</span>
 </div>
 <div class="ml-img-card">
 <img src="/figures/02-orig-icecream-drowning.jpeg" alt="Statista-Liniendiagramm 2020 zu Ertrinkungstodesfällen und Speiseeiskonsum pro Monat in Spanien 2018" />
-<span><strong>Confounder (Sommer-Temperatur):</strong> „Drowning Deaths and Ice Cream Consumption by Month in Spain (2018)“. <strong>Quelle:</strong> Statista (2020).</span>
+<span><strong>Confounder (Sommer-Temperatur):</strong> „Drowning Deaths and Ice Cream Consumption by Month in Spain (2018)“. <strong>Quelle:</strong> Grafik nach <a href="https://www.statista.com/" target="_blank" rel="noopener noreferrer">Statista</a> (2020; spanische Monatsdaten 2018); Lehrbuch-Konzept Confounder [@spiegelhalter2019art].</span>
 </div>
 </div>
 
@@ -317,9 +317,13 @@ Die 6 Dimensionen kurz am Bild abfahren: links dickes beiges Band (422.000 Mann)
 
 ### Deskriptive Statistik und warum Kennzahlen allein täuschen
 
-Um tausende oder Millionen Datenzeilen schnell zu überblicken, komprimiert die **deskriptive Statistik** jede numerische Spalte in wenige **Lage- und Streuungsmaße**:
+Um tausende oder Millionen Datenzeilen schnell zu überblicken, komprimiert die **deskriptive Statistik** jede numerische Spalte in wenige **Lage- und Streuungsmaße**. Die folgende annotierte Altersverteilung verknüpft jede dieser Standard-Kennzahlen direkt mit ihrer Position in der Verteilung:
 
-| Kategorie | Kennzahl | Was sie mißt | Empfindlich gegen Ausreißer? |
+![Annotierte rechtsschiefe Altersverteilung mit eingezeichnetem Min, Q25, Modus, Median, Mean, Q75, Max, IQR und Spannweite](/diagrams/02-deskriptive-statistik-annotiert.drawio.svg)
+
+*Abbildung: Lage- und Streuungsmaße direkt an einer rechtsschiefen Verteilung (Mittelwert = 29,7, Median = 28,0, Modus ≈ 24, IQR = 18, Spannweite = 79,7).*
+
+| Kategorie | Kennzahl | Standard-Erklärung (Was sie mißt) | Empfindlich gegen Ausreißer? |
 |---|---|---|---|
 | **Lage** | **Mittelwert (Mean)** $\bar{x}$ | Arithmetischer Durchschnitt aller Werte | **Ja, stark!** |
 | **Lage** | **Median (50 %-Quantil)** | Wert genau in der Mitte der sortierten Daten | **Nein (robust)** |
@@ -338,13 +342,14 @@ Um tausende oder Millionen Datenzeilen schnell zu überblicken, komprimiert die 
 <span><strong>Alle Kennzahlen direkt im Plot:</strong> Min, Q25, Modus, Median, Mean, Q75, Max, IQR &amp; Spannweite.</span>
 </div>
 <div class="ml-card">
-<strong>Was die Markierungen links bedeuten:</strong>
+<strong>Standard-Definitionen (im Plot links):</strong>
 <ul>
-<li><strong>Mean (29,7) vs. Median (28):</strong> Langer rechter Ausläufer zieht den Durchschnitt über den Median → <em>rechtsschief</em>.</li>
-<li><strong>Modus (~24):</strong> Höchster Gipfel (häufigster Wert).</li>
-<li><strong>IQR (Interquartilsabstand = Q75 − Q25 = 18):</strong> Breite der <em>mittleren 50 %</em> aller Daten (zwischen 25 %- und 75 %-Quantil). Bleibt im Gegensatz zur <strong>Spannweite</strong> (Max − Min = 79,7) stabil gegen extreme Ausreißer.</li>
+<li><strong>Mittelwert (Mean = 29,7):</strong> Arithmetischer Durchschnitt (Summe ÷ Anzahl); stark empfindlich gegen Ausreißer (rechtsschief → rechts vom Median).</li>
+<li><strong>Median (28,0):</strong> Exakte Mitte der sortierten Daten (50 % darunter, 50 % darüber); robust gegen Ausreißer.</li>
+<li><strong>Modus (~24):</strong> Häufigster Wert (höchster Gipfel der Kurve).</li>
+<li><strong>IQR (Q75 − Q25 = 18):</strong> Interquartilsabstand = Breite der <em>mittleren 50 %</em>; robust im Gegensatz zur <strong>Spannweite</strong> (Max − Min = 79,7).</li>
 </ul>
-<div style="margin-top:0.5rem;padding:0.42rem 0.65rem;border-radius:6px;background:rgba(74,158,194,0.16);border:1px solid rgba(74,158,194,0.45);font-size:0.83rem;">
+<div style="margin-top:0.42rem;padding:0.38rem 0.6rem;border-radius:6px;background:rgba(74,158,194,0.16);border:1px solid rgba(74,158,194,0.45);font-size:0.8rem;">
 <strong>Python-Kurzweg:</strong> <code>df.describe(include="all")</code> liefert alle diese Parameter für jede Spalte auf einen Schlag.
 </div>
 </div>
@@ -686,6 +691,23 @@ Die vier Hypothesen knapp zusammenfassen und direkt auf die nächste Folie über
 Links die drei Stufen durchgehen (1 Merkmal < 1 %, ~15 Merkmale linear ~5–10 %, nichtlineare Kombinationen deutlich höher). Rechts an Muster A (5 Attribute als Zahnräder) und Muster B (niedrige Energy + hohe Acousticness wirkt in Acoustic positiv, in EDM negativ → hebt sich linear auf!) greifbar machen, warum wir später Bäume und Deep Learning brauchen.
 :::
 
+#### Vertiefende Detailanalyse im Buch: Vorzeichen-Aufhebung und Modellstufen im Vergleich
+
+Die folgende Detailgrafik zerlegt diesen zentralen Befund noch einmal anschaulich in zwei Perspektiven: **Links** sehen Sie visuell, warum der globale lineare Korrelationskoeffizient über alle 89.741 Songs nahe Null liegt. Im Genre *Acoustic / Folk* geht eine niedrige `energy` mit höherer Popularität einher (fallender grüner Trend), während im Genre *EDM / Dance* genau umgekehrt eine hohe `energy` die Popularität steigert (steigender petrolfarbener Trend). Legt eine globale lineare Statistik eine einzige Gerade durch beide Gruppen zusammen (gestrichelte Linie), **heben sich die gegenläufigen Effekte nahezu vollständig auf** ($r \approx 0{,}00$); ein Muster, das eng mit *Simpson's Paradox* verwandt ist! **Rechts** zeigt die Stufenleiter, wie sich die erklärte Varianz ($R^2$) schrittweise verändert, je mehr Attribute und Wechselwirkungen ein Modell berücksichtigen darf:
+
+![Detailanalyse Spotify: Links Vorzeichen-Aufhebung zwischen Acoustic/Folk (negativer Trend) und EDM/Dance (positiver Trend) bei Energy gegen Popularität mit globaler Gerade nahe Null; rechts vierstufiger Zuwachs der erklärten Varianz R² von 1 Attribut über 5 und 15 lineare Attribute bis zu nichtlinearen Audio-mal-Genre-Interaktionen](/diagrams/02-spotify-muster-analyse.drawio.svg)
+
+*Abbildung 13: Vertiefende Detailanalyse der Spotify-Merkmalskombinationen: Vorzeichen-Aufhebung über Genres (links) und stufenweiser Zuwachs der erklärten Varianz $R^2$ (rechts).*
+
+Die vier Analysestufen lassen sich systematisch gegenüberstellen:
+
+| Analysestufe | Eingesetzte Attribute | Modelltyp & Kurs-Kapitel | Typische Erklärungskraft ($R^2$) | Was das Modell erfaßt (und was nicht) |
+|---|---|---|---|---|
+| **Stufe 1** | 1 einzelnes Audio-Merkmal (z. B. `instrumentalness`) | Einfache lineare Korrelation (VL 2) | **< 1 %** ($r^2 \le 0{,}009$) | Nur ein isolierter globaler Trend; blind für alle anderen Eigenschaften. |
+| **Stufe 2** | Top-5 Audio-Merkmale (ohne `track_genre`) | Multiple lineare Regression (VL 4) | **~3 %** | Summiert einzelne lineare Effekte, übersieht aber jede Wechselwirkung. |
+| **Stufe 3** | Alle ~15 Audio-Attribute gemeinsam | Multiple lineare Regression (VL 4) | **~5–10 %** | Kombiniert alle numerischen Spalten additiv, scheitert aber an gegensätzlichen Genre-Trends (links). |
+| **Stufe 4** | Audio-Attribute **×** `track_genre` (Wechselwirkungen) | Entscheidungsbäume / Ensembles (VL 5) & Neuronale Netze (VL 7) | **Deutlich höher** | Lernt kontextabhängige Wenn-Dann-Kombinationen (z. B. *Muster A* & *Muster B*); ein unvorhersagbarer Rest (Zufall / Musikgeschmack) bleibt dennoch bestehen. |
+
 *(Hinweis für das Selbststudium: Ein zweites, durchgängiges Referenz-Fallbeispiel auf dem **Titanic-Datensatz**, das den gesamten Bogen von multivariater Data-Science-Exploration über Feature Engineering bis zu den Machine-Learning-Modellen aus Akt II schlägt, stellen wir gesondert im Anhang bereit.)*
 
 ---
@@ -769,7 +791,7 @@ Den Bogen sauber spannen: In VL 2 war der Mensch der Mustererkenner; ab VL 3 (Un
 **Leseempfehlungen zur Einordnung:**
 - **Grundlagen & Leitbild:** *Donoho (2017)* [@donoho2017fifty] liefert den klarsten historischen und methodischen Gesamtüberblick, was Data Science als Wissenschaft ausmacht; *Tukey (1977)* [@tukey1977eda] begründete die Explorative Datenanalyse als eigenständige Disziplin; *Spiegelhalter (2019)* [@spiegelhalter2019art] erklärt statistisches Denken, Unsicherheit und Hypothesenprüfung ohne unnötigen Formelballast für alle Fachrichtungen.
 - **Lehrbuch-Anker für Data Science & Klassisches Machine Learning:** *James, Witten, Hastie, Tibshirani & Taylor (2023, ISLP)* [@james2023islp] ist als kostenloses PDF auf `statlearning.com` verfügbar und deckt **Data Science, Statistik sowie klassisches Machine Learning (inkl. Clustering und Grundlagen Deep Learning)** hervorragend mit Python-Beispielen ab; für moderne Generative AI, LLMs und Agentic AI (Akt IV) nutzen wir ab Woche 10 aktuelle Primärpublikationen.
-- **Visualisierung, Biases & Kausalitäts-Klassiker:** *Anscombe (1973)* [@anscombe1973graphs] (nur fünf Seiten lang, Pflichtlektüre zur Bedeutung von Grafiken), *Cleveland & McGill (1984)* [@cleveland1984graphical] (warum Balken Kreisen überlegen sind), *Bickel, Hammel & O'Connell (1975)* [@bickel1975sex] (das klassische *Science*-Paper zu Simpson's Paradox in Berkeley), *Suresh & Guttag (2021)* [@suresh2021harm] (systematische Bias-Taxonomie entlang des gesamten ML-Lebenszyklus) sowie *Vigen (2015)* [@vigen2015spurious] zu Scheinkorrelationen. Ergänzend als populärer Klassiker zu täuschenden Grafiken: Darrell Huff, *How to Lie with Statistics* (1954), sowie zu iterativem Hypothesentesten: Eric Ries, *The Lean Startup* (2011).
+- **Visualisierung, Datenqualität, Biases & Kausalitäts-Klassiker:** *Wang & Strong (1996)* [@wang1996dataquality] (das grundlegende MIT-TDQM-Paper zu Datenqualitätsdimensionen), *Anscombe (1973)* [@anscombe1973graphs] (nur fünf Seiten lang, Pflichtlektüre zur Bedeutung von Grafiken), *Cleveland & McGill (1984)* [@cleveland1984graphical] (warum Balken Kreisen überlegen sind), *Huff (1954)* [@huff1954lie] (der zeitlose Klassiker *How to Lie with Statistics*), *Bickel, Hammel & O'Connell (1975)* [@bickel1975sex] (das klassische *Science*-Paper zu Simpson's Paradox in Berkeley), *Suresh & Guttag (2021)* [@suresh2021harm] (systematische Bias-Taxonomie entlang des gesamten ML-Lebenszyklus) sowie *Vigen (2015)* [@vigen2015spurious] zu Scheinkorrelationen. Ergänzend zu iterativem Hypothesentesten: Eric Ries, *The Lean Startup* (2011).
 
 ### Weitere Links
 
