@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 300" width="1020" height="300" role="img" aria-labelledby="t2p d2p">
+  <title id="t2p">Plot-Auswahl-Kompaß: Welches Diagramm paßt zu welcher Frage?</title>
+  <desc id="d2p">Entscheidungsübersicht für Visualisierungen in der Explorativen Datenanalyse: Verteilungen, Kategorien, Zusammenhänge, Gruppenvergleiche und Korrelationsmatrizen.</desc>
+  <defs>
+    <style>
+      .bg { fill: #171a1d; }
+      .hdr { font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .card { fill: #1d262f; stroke: #4a9ec2; stroke-width: 1.7; rx: 10; }
+      .card2 { fill: #1a2c29; stroke: #5fa89b; stroke-width: 1.7; rx: 10; }
+      .tag { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; fill: #84c5e2; }
+      .tag2 { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; fill: #8ad4c6; }
+      .title { font-family: 'DM Sans', system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .sub { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11.5px; fill: #c1cfd9; }
+      .code { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; fill: #9ecce0; }
+    </style>
+  </defs>
+
+  <rect width="1020" height="300" rx="14" class="bg"/>
+  <text x="26" y="34" class="hdr">Plot-Auswahl-Kompaß: Welches Diagramm für welche Datenfrage?</text>
+
+  <!-- Row 1: 3 cards -->
+  <rect x="24" y="52" width="308" height="106" class="card"/>
+  <text x="40" y="74" class="tag">1 NUMERISCHE VARIABLE</text>
+  <text x="40" y="96" class="title">Histogramm · KDE · Boxplot</text>
+  <text x="40" y="116" class="sub">Verteilung, Schiefe, Lücken &amp; Ausreißer erkennen</text>
+  <text x="40" y="138" class="code">sns.histplot() / sns.boxplot()</text>
+
+  <rect x="356" y="52" width="308" height="106" class="card"/>
+  <text x="372" y="74" class="tag">1 KATEGORISCHE VARIABLE</text>
+  <text x="372" y="96" class="title">Balkendiagramm (Barplot)</text>
+  <text x="372" y="116" class="sub">Häufigkeiten vergleichen (immer bei 0 beginnen!)</text>
+  <text x="372" y="138" class="code">sns.countplot() / sns.barplot()</text>
+
+  <rect x="688" y="52" width="308" height="106" class="card"/>
+  <text x="704" y="74" class="tag">ZEITVERLAUF (TREND)</text>
+  <text x="704" y="96" class="title">Liniendiagramm (Line Plot)</text>
+  <text x="704" y="116" class="sub">Entwicklung, Saisonalität &amp; Brüche über die Zeit</text>
+  <text x="704" y="138" class="code">sns.lineplot(x="date", y="val")</text>
+
+  <!-- Row 2: 3 cards -->
+  <rect x="24" y="174" width="308" height="106" class="card2"/>
+  <text x="40" y="196" class="tag2">2 NUMERISCHE VARIABLEN</text>
+  <text x="40" y="218" class="title">Streudiagramm (Scatterplot)</text>
+  <text x="40" y="238" class="sub">Zusammenhang, Nichtlinearität, Cluster &amp; Ausreißer</text>
+  <text x="40" y="260" class="code">sns.scatterplot() / sns.regplot()</text>
+
+  <rect x="356" y="174" width="308" height="106" class="card2"/>
+  <text x="372" y="196" class="tag2">KATEGORIE × ZAHL</text>
+  <text x="372" y="218" class="title">Gruppierter Box- / Violinplot</text>
+  <text x="372" y="238" class="sub">Verteilungen zwischen Gruppen fair vergleichen</text>
+  <text x="372" y="260" class="code">sns.violinplot(x="grp", y="val")</text>
+
+  <rect x="688" y="174" width="308" height="106" class="card2"/>
+  <text x="704" y="196" class="tag2">VIELE VARIABLEN GLEICHZEITIG</text>
+  <text x="704" y="218" class="title">Heatmap · Pairplot</text>
+  <text x="704" y="238" class="sub">Korrelationsmatrix &amp; paarweise Muster im Überblick</text>
+  <text x="704" y="260" class="code">sns.heatmap(df.corr()) / pairplot()</text>
+</svg>

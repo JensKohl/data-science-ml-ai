@@ -1,7 +1,7 @@
 # Data Science, Machine Learning & Künstliche Intelligenz (`data-science-ml-ai`)
 
 > **Status: Aufbau / Entwurf (Work in Progress)**  
-> Dieser Kurs befindet sich derzeit im schrittweisen Aufbau. **Vorlesung 01** (*Einführung & Übersicht*) ist vollständig ausgearbeitet; die weiteren Vorlesungen (02–13) sowie die Anhänge A–D entstehen Kapitel für Kapitel.
+> Dieser Kurs befindet sich derzeit im schrittweisen Aufbau. **Vorlesung 01** (*Einführung & Übersicht*) und **Vorlesung 02** (*Grundlagen Data Science*) sind vollständig ausgearbeitet; die weiteren Vorlesungen (03–13) sowie die Anhänge folgen Kapitel für Kapitel.
 
 Offener, interdisziplinärer 13-Wochen-Kurs als **Webbook (ausführliches Vorlesungsskript)** und **interaktive 90-Minuten-Präsentationsfolien (Slidev, ohne PowerPoint oder Office)** aus einer einzigen Markdown-Quelle (**Single Source of Truth**).
 
