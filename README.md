@@ -1,8 +1,11 @@
 # Data Science, Machine Learning & Künstliche Intelligenz (`data-science-ml-ai`)
 
+> **Status: Aufbau / Entwurf (Work in Progress)**  
+> Dieser Kurs befindet sich derzeit im schrittweisen Aufbau. **Vorlesung 01** (*Einführung & Übersicht*) ist vollständig ausgearbeitet; die weiteren Vorlesungen (02–13) sowie die Anhänge A–D entstehen Kapitel für Kapitel.
+
 Offener, interdisziplinärer 13-Wochen-Kurs als **Webbook (ausführliches Vorlesungsskript)** und **interaktive 90-Minuten-Präsentationsfolien (Slidev, ohne PowerPoint oder Office)** aus einer einzigen Markdown-Quelle (**Single Source of Truth**).
 
-- **Webbook (GitHub Pages):** https://jenskohl.github.io/data-science-ml-ai/
+- **Webbook (GitHub Pages, ab Veröffentlichung):** https://jenskohl.github.io/data-science-ml-ai/
 - **Repository:** https://github.com/JensKohl/data-science-ml-ai
 
 Die vollständigen Qualitäts-, Zitations-, Review- und Bauvorgaben sind in [AUTHORING_GUIDE.md](AUTHORING_GUIDE.md) dokumentiert.
