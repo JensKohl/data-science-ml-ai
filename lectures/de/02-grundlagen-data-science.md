@@ -338,19 +338,19 @@ Um tausende oder Millionen Datenzeilen schnell zu überblicken, komprimiert die 
 ### Daten komprimieren: Lage- und Streuungsmaße
 <div class="ml-cols">
 <div class="ml-img-card">
-<img src="/diagrams/02-deskriptive-statistik-annotiert.drawio.svg" alt="Annotierte rechtsschiefe Altersverteilung mit eingezeichnetem Min, Q25, Modus, Median, Mean, Q75, Max, IQR und Spannweite" />
-<span><strong>Alle Kennzahlen direkt im Plot:</strong> Min, Q25, Modus, Median, Mean, Q75, Max, IQR &amp; Spannweite.</span>
+<img src="/diagrams/02-deskriptive-statistik-annotiert.drawio.svg" alt="Annotierte rechtsschiefe Altersverteilung mit eingezeichnetem Min, Q25, Modus, Median, Mean, Q75, Max, IQR und Spannweite" style="max-height:255px;width:auto;object-fit:contain;" />
+<span><strong>Alle Kennzahlen im Plot:</strong> Min, Q25, Modus, Median, Mean, Q75, Max, IQR &amp; Spannweite.</span>
 </div>
-<div class="ml-card">
+<div class="ml-card" style="font-size:0.82rem;line-height:1.35;">
 <strong>Standard-Definitionen (im Plot links):</strong>
-<ul>
-<li><strong>Mittelwert (Mean = 29,7):</strong> Arithmetischer Durchschnitt (Summe ÷ Anzahl); stark empfindlich gegen Ausreißer (rechtsschief → rechts vom Median).</li>
-<li><strong>Median (28,0):</strong> Exakte Mitte der sortierten Daten (50 % darunter, 50 % darüber); robust gegen Ausreißer.</li>
+<ul style="margin:0.3rem 0;padding-left:1.1rem;">
+<li><strong>Mittelwert (Mean = 29,7):</strong> Arithmetischer Durchschnitt (Summe ÷ Anzahl); empfindlich gegen Ausreißer.</li>
+<li><strong>Median (28,0):</strong> Mitte der sortierten Daten (50 % darunter/darüber); robust gegen Ausreißer.</li>
 <li><strong>Modus (~24):</strong> Häufigster Wert (höchster Gipfel der Kurve).</li>
-<li><strong>IQR (Q75 − Q25 = 18):</strong> Interquartilsabstand = Breite der <em>mittleren 50 %</em>; robust im Gegensatz zur <strong>Spannweite</strong> (Max − Min = 79,7).</li>
+<li><strong>IQR (Q75 − Q25 = 18):</strong> Breite der mittleren 50 %; robust (vs. <strong>Spannweite</strong> Max − Min = 79,7).</li>
 </ul>
-<div style="margin-top:0.42rem;padding:0.38rem 0.6rem;border-radius:6px;background:rgba(74,158,194,0.16);border:1px solid rgba(74,158,194,0.45);font-size:0.8rem;">
-<strong>Python-Kurzweg:</strong> <code>df.describe(include="all")</code> liefert alle diese Parameter für jede Spalte auf einen Schlag.
+<div style="margin-top:0.32rem;padding:0.32rem 0.55rem;border-radius:6px;background:rgba(74,158,194,0.16);border:1px solid rgba(74,158,194,0.45);font-size:0.77rem;">
+<strong>Python-Kurzweg:</strong> <code>df.describe(include="all")</code> liefert alle Kennzahlen auf einen Schlag.
 </div>
 </div>
 </div>
