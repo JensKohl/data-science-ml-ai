@@ -34,37 +34,48 @@ Im Alltag begegnen Ihnen unüberwachte Verfahren beinahe stündlich:
   - **Smartphone-Fotos:** Sortiert Gesichter in Gruppen, noch bevor Sie einen Namen vergeben.
   - **E-Commerce & Ad-Tech:** Findet Warenkörbe [@agrawal1993association] und bildet automatische Nutzersegmente [@keegan2023xandr].
 
-> **Kernidee:** Unüberwachtes Lernen komprimiert unbeschriftete Rohdaten $X$ in Gruppen, Ausreißer und Nachbarschaften; die Deutung bleibt beim Menschen.
+> **Kernidee:** Unüberwachtes Lernen komprimiert unbeschriftete Rohdaten selbständig in Gruppen, Ausreißer und Nachbarschaften; die Deutung bleibt beim Menschen.
 <!-- notes -->
 Den Übergang von Vorlesung 2 zu Vorlesung 3 klar markieren: In VL 2 haben wir als Menschen Plots gelesen; heute übergeben wir dem Computer erstmals Rohdaten ohne richtige Antwort (kein y) und lassen ihn Struktur entdecken. Das Smartphone-Foto-Beispiel macht sofort greifbar, was „ohne Label" heißt: Die App erkennt, daß 80 Fotos dasselbe Gesicht zeigen, weiß aber nicht, wie die Person heißt.
 :::
 
 ### Gesellschaftlicher Realitätscheck: Der Xandr-Datensatz und Ihre Privatsphäre
 
-Wie mächtig und zugleich heikel automatische Segmentierung im Alltag wirkt, zeigte im Juni 2023 eine vielbeachtete Untersuchung der Datenjournalisten **Jon Keegan und Joel Eastwood** bei *The Markup* [@keegan2023xandr]. Sie werteten eine öffentlich zugängliche interne Segment-Tabelle der zur Microsoft-Gruppe gehörenden Werbeplattform **Xandr** aus und stießen auf über **650.000 Zielgruppen-Kategorien**, mit denen Datenhändler und Werbetreibende Menschen anhand ihres Such-, Surf- und Einkaufsverhaltens etikettieren. Neben harmlosen Kaufinteressen wie Automarken oder Browser-Vorlieben fanden sich darunter hochsensible Segmente wie *„Heavy Purchasers of Pregnancy Tests"* (Häufigkäufer von Schwangerschaftstests), Hinweise auf Depressionen, chronische Krankheiten, ethnische Zugehörigkeit oder finanzielle Notlagen.
+Wie mächtig und zugleich heikel automatische Segmentierung im Alltag wirkt, zeigte im Juni 2023 eine vielbeachtete Untersuchung der Datenjournalisten **Jon Keegan und Joel Eastwood** bei *The Markup* [@keegan2023xandr]:
+- **Was passiert dabei genau mit Ihren Daten?** Beim alltäglichen Surfen, Suchen, Streamen oder Einkaufen sammeln Tracking-Pixel, Werbe-IDs und kommerzielle Datenhändler (wie *Nielsen Marketing Cloud / eXelate*) fortlaufend scheinbar harmlose Einzelspuren: besuchte Webseiten, Suchbegriffe, App-Nutzungszeiten, Standorte und Kartenkäufe. Automatisierte Regeln, Ähnlichkeitsmodelle (*Lookalike Audiences*) und Clusterverfahren bündeln Personen mit ähnlichen Verhaltensmustern im Hintergrund zu vermarktbaren Käuferprofilen.
+- **Was kam bei der Untersuchung heraus?** In einer öffentlich erreichbaren internen Segment-Tabelle der zu Microsoft gehörenden Werbeplattform **Xandr** stießen die Journalisten auf über **650.000 kaufbare Zielgruppen-Segmente**. Neben alltäglichen Interessen wie Automarken oder Browser-Vorlieben fanden sich hochsensible Kategorien wie *„Heavy Purchasers of Pregnancy Tests"* (Häufigkäuferinnen von Schwangerschaftstests), Depressionsneigung, chronische Erkrankungen, ethnische Herkunft, Religion oder akute finanzielle Notlagen [@keegan2023xandr].
+- **Warum ist das gefährlich?** Solche Profile werden in Echtzeit-Werbeauktionen (*Real-Time Bidding*) innerhalb von Millisekunden an Höchstbietende versteigert, ohne daß Betroffene davon wissen oder falsche Zuordnungen korrigieren können. Das öffnet dem gezielten Ausnutzen menschlicher Verwundbarkeit Tür und Tor, etwa durch überteuerte Kurzzeitkredite bei Finanznot, Glücksspielwerbung bei Suchtgefährdung, unbemerkte Preisdiskriminierung oder politisches Microtargeting.
 
-Technisch müssen solche Segmente nicht aus einem einzigen K-Means-Lauf stammen; in der Ad-Tech-Praxis fließen regelbasierte Schwellenwerte von Datenhändlern, statistische Ähnlichkeitsmodelle (*Lookalike Audiences*) und Verhaltenscluster zusammen. Entscheidend ist das zugrundeliegende Prinzip: Wer genug scheinbar beiläufige Verhaltensspuren $X$ sammelt, kann Menschen automatisiert in intime Gruppen einsortieren, ohne daß eine Person jemals ein Formular ausgefüllt oder einer solchen Kategorisierung bewußt zugestimmt hat. Bereits im Dezember 2009 brachte der damalige Google-Vorstandschef **Eric Schmidt** in der CNBC-Dokumentation *Inside the Mind of Google* auf eine Frage zur Suchmaschinen-Privatsphäre eine Haltung auf den Punkt, die bis heute heftige Kritik von Datenschützern auslöst: *„If you have something that you don't want anyone to know, maybe you shouldn't be doing it in the first place."* [@schmidt2009privacy]. Bürgerrechtsorganisationen wie die *Electronic Frontier Foundation (EFF)* hielten dem entgegen, daß Privatsphäre kein Versteck für Fehlverhalten ist, sondern ein Grundrecht zum Schutz vor asymmetrischer Macht und ungewollter Profilbildung, ein Thema, das wir in **Vorlesung 9 (Bias, Fairness & KI-Regulierung)** systematisch vertiefen.
+Bereits im Dezember 2009 brachte der damalige Google-Vorstandschef **Eric Schmidt** in der CNBC-Dokumentation *Inside the Mind of Google* auf eine Frage zur Suchmaschinen-Privatsphäre eine Haltung auf den Punkt, die bis heute heftige Kritik von Datenschützern auslöst: *„If you have something that you don't want anyone to know, maybe you shouldn't be doing it in the first place."* [@schmidt2009privacy]. Bürgerrechtsorganisationen wie die *Electronic Frontier Foundation (EFF)* hielten dem entgegen, daß Privatsphäre kein Versteck für Fehlverhalten ist, sondern ein Grundrecht zum Schutz vor asymmetrischer Macht und ungewollter Profilbildung; ein Thema, das wir in **Vorlesung 9 (Bias, Fairness & KI-Regulierung)** systematisch vertiefen.
 
 :::slides-and-book{minutes="3" subtitle="Gesellschaft & Datenschutz"}
 #### Automatische Zielgruppen-Segmentierung im Web: Der Xandr-Fall (2023)
-<div class="ml-cols">
+<div class="ml-cols-wide">
 <div class="ml-img-card">
-<img src="/figures/03-orig-xandr-segmente.png" alt="Auszug aus der geleakten Xandr-Segmentliste mit Spalten Data Provider Name, Segment ID und detaillierten Zielgruppen-Bezeichnungen von Nielsen Marketing Cloud" style="background:#ffffff;padding:6px;" />
-<span><strong>Quelle:</strong> J. Keegan &amp; J. Eastwood, <em>The Markup</em> (08.06.2023): Auswertung von 650.000 Werbesegmenten des Microsoft-Werbenetzwerks Xandr [@keegan2023xandr].</span>
+<img src="/figures/03-orig-xandr-segmente.png" alt="Zugeschnittener und vergrößerter Auszug aus der geleakten Xandr-Segmentliste mit Spalten Data Provider Name, Segment ID und detaillierten Zielgruppen-Bezeichnungen von Nielsen Marketing Cloud" style="background:#ffffff;padding:4px;" />
+<span><strong>Quelle:</strong> J. Keegan &amp; J. Eastwood, <em>The Markup</em> (08.06.2023): 650.000 Werbesegmente auf Microsofts Plattform Xandr [@keegan2023xandr].</span>
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Was passiert genau mit den Daten?</strong>
+<ul>
+<li>Tracker, Apps und Datenhändler (z. B. <em>Nielsen/eXelate</em>) sammeln fortlaufend Such-, Surf-, Standort- und Kaufspuren.</li>
+<li>Algorithmen gruppieren ähnliche Spuren ohne Ihr Wissen in kaufbare Profile.</li>
+</ul>
 </div>
 <div class="ml-card">
-<strong>Warum Sie das kennen sollten:</strong>
+<strong>Was kam heraus &amp; was ist daran gefährlich?</strong>
 <ul>
-<li><strong>650.000 Segmente:</strong> Surf-, Such- und Kaufspuren ordnen Nutzer Profilen von Automarken bis zu Schwangerschaftstests oder Depressionsneigung zu [@keegan2023xandr].</li>
-<li><strong>Historischer Kontrast:</strong> Eric Schmidt (CNBC, 2009): <em>„If you have something that you don't want anyone to know, maybe you shouldn't be doing it in the first place.“</em> [@schmidt2009privacy]</li>
-<li><strong>Gegenposition:</strong> Privatsphäre schützt vor ungewollter Inferenz sensibler Merkmale (Vertiefung in VL 09).</li>
+<li><strong>650.000 Segmente</strong> inkl. <em>Schwangerschaftstests, Depressionsneigung, Krankheit &amp; Finanznot</em> [@keegan2023xandr] werden in Echtzeit-Auktionen versteigert (gezieltes Ausnutzen Verwundbarer, VL 09).</li>
+<li>Kontrast zu E. Schmidt (2009): <em>„If you have something that you don't want anyone to know…“</em> [@schmidt2009privacy].</li>
 </ul>
 </div>
 </div>
+</div>
 
-> **Merksatz:** Dieselbe Mathematik, die Musikempfehlungen personalisiert, kann aus harmlosen Alltagsspuren hochsensible Eigenschaften ableiten.
+> **Merksatz:** Dieselbe Gruppierungslogik, die Empfehlungen verbessert, kann aus beiläufigen Alltagsspuren intime Schwachstellen ableiten und kommerziell ausnutzen.
 <!-- notes -->
-Links den echten Auszug der Xandr-Tabelle zeigen (Spalte Segment Name). Klar und präzise einordnen: Im Ad-Tech-Markt entstehen diese 650.000 Segmente aus einer Mischung aus Datenhändler-Regeln, Lookalike-Embeddings und Verhaltens-Clustering. Das verifizierte Zitat von Eric Schmidt (CNBC 2009) zeigt, wie leichtfertig Tech-Konzerne Privatsphäre lange abgetan haben.
+Oben die vergrößerte Originaltabelle zeigen (Spalte Segment Name gut lesbar). Unten links den Datenfluß erklären (Tracker → Datenhändler → Segment-ID) und unten rechts klar benennen, warum das gefährlich ist: Wer als „depressionsgefährdet" oder „hochverschuldet" etikettiert wird, kann in Echtzeit-Werbeauktionen gezielt mit manipulativen oder räuberischen Angeboten adressiert werden.
 :::
 
 Nach diesem dritten Kapitel können Sie:
@@ -79,6 +90,11 @@ Nach diesem dritten Kapitel können Sie:
 ## Kurze Einführung
 
 *Stufe 1: Einstieg*
+
+:::slides-only{layout="section" minutes="0.5"}
+# Kurze Einführung
+## Lernparadigmen & Ähnlichkeit als geometrischer Abstand
+:::
 
 ### Wo steht unüberwachtes Lernen in der Landkarte des Machine Learning?
 
@@ -131,6 +147,11 @@ Anschaulich zeigen: Für den Menschen ist „2.000 Euro Einkommensunterschied" u
 
 *Stufe 2: Anwendung & Methodik (mit optionalen Stufe-3-Vertiefungen)*
 
+:::slides-only{layout="section" minutes="0.5"}
+# Clustering & Skalierung
+## Wie Algorithmen ohne Labels Gruppen im Raum entdecken
+:::
+
 ### Pflichtschritt vor Distanzverfahren: Merkmalsskalierung (Standardisierung)
 
 Rechnen wir die Folgen unterschiedlicher Einheiten direkt am Einstiegsdatensatz `Loan_Data` nach. Der Datensatz umfaßt **614 reale Kreditanträge**; nach dem Herausfiltern von 31 extremen Ausreißern (dazu gleich mehr im Abschnitt *Anomalieerkennung*) verbleiben **583 reguläre Anträge** mit zwei Merkmalen: dem monatlichen Einkommen `ApplicantIncome` (Wertebereich ca. `150` bis `17.263`) und der beantragten Kreditsumme `LoanAmount` (gespeichert in Tausend, also ca. `9` bis `330`).
@@ -147,7 +168,7 @@ $$z_{i,j} = \frac{x_{i,j} - \bar{x}_j}{s_j}$$
 
 Hier bezeichnet $\bar{x}_j$ den Mittelwert und $s_j$ die Standardabweichung von Merkmal $j$. Ein Wert von $z_{i,j} = +1{,}5$ bedeutet nun unabhängig von der ursprünglichen Einheit: *„Dieser Antrag liegt anderthalb Standardabweichungen über dem Durchschnitt."* Nach der Standardisierung trägt das Einkommen im Median **41,9 %** und die Kreditsumme **58,1 %** zum Abstand bei. Wie drastisch sich das auf ein Clustering mit $k = 3$ Gruppen auswirkt, zeigt der direkte Vorher-Nachher-Vergleich auf denselben 583 Kreditanträgen:
 
-:::slides-and-book{minutes="4" subtitle="Pflichtschritt Datenvorbereitung"}
+:::slides-and-book{minutes="3" subtitle="Pflichtschritt Datenvorbereitung"}
 #### Warum Sie vor jedem Distanzverfahren skalieren müssen
 
 ![Zweigeteilter Vergleich auf 583 realen Kreditanträgen mit k=3 Clustern: Links ohne Skalierung dominiert das Einkommen zu 99,9 Prozent und teilt die Punkte entlang senkrechter gestrichelter Linien; rechts mit z-Score-Skalierung zählen beide Merkmale und 160 weiß umrandete Anträge bzw. 27,4 Prozent wechseln ihr Cluster](/figures/03-skalierung-vergleich.png)
@@ -236,7 +257,18 @@ Im Hörsaal zuerst unskaliert „Nächster Schritt" (2–3 mal) und „Bis zum E
 Weil im unüberwachten Lernen keine wahren Gruppenetiketten $y$ existieren, gibt es auf die Frage *„Was ist das richtige $k$?"* oft keine einzige mathematisch zwingende Antwort. Wählen Sie $k = 1$, landet alles in einem Topf und Sie haben nichts gelernt. Wählen Sie $k = 583$ (so viele Cluster wie Datenpunkte), sitzt jeder Antrag allein in seinem eigenen Cluster: Der Abstand zum eigenen Zentrum ist null, aber genau wie beim Auswendiglernen haben Sie **keinerlei Kompression oder Verallgemeinerung** erreicht. Zwischen diesen beiden Extremen helfen zwei komplementäre Diagnosewerkzeuge:
 
 1. **Die Ellbogen-Methode (*Elbow Method*, nach Robert L. Thorndike, 1953 [@thorndike1953elbow]):** Für jedes $k = 2, 3, \dots, 9$ trainieren wir K-Means und notieren die **Summe der quadrierten Abstände (*Within-Cluster Sum of Squares*, kurz SSE oder in scikit-learn `inertia_`)** aller Punkte zu ihrem jeweils eigenen Clusterzentrum *(Achtung: SSE ist eine Summe quadrierter euklidischer Abstände, nicht etwa eine „durchschnittliche Standardabweichung"!)*. Mit wachsendem $k$ sinkt die SSE zwangsläufig immer weiter. Wir suchen im Liniendiagramm den Knick („Ellbogen"), ab dem ein weiteres Cluster die SSE nur noch geringfügig senkt.
-2. **Der Silhouetten-Koeffizient (*Silhouette Score*, nach Peter J. Rousseeuw, 1987 [@rousseeuw1987silhouettes]):** Die SSE mißt nur, wie *kompakt* die Gruppen nach innen sind, nicht aber, wie klar sie nach *außen* von Nachbargruppen getrennt sind. Die Silhouette vergleicht für jeden Punkt seinen mittleren Abstand zur eigenen Gruppe mit dem mittleren Abstand zur nächstgelegenen fremden Gruppe und normiert das Verhältnis auf das Intervall $[-1, +1]$. Werte nahe $+1$ stehen für dicht gepackte, klar getrennte Cluster; Werte um $0$ deuten auf überlappende Grenzbereiche hin; negative Werte zeigen Punkte, die im falschen Cluster gelandet sind.
+2. **Der Silhouetten-Koeffizient (*Silhouette Score*, nach Peter J. Rousseeuw, 1987 [@rousseeuw1987silhouettes]):** Die SSE betrachtet nur den Blick nach *innen*: Sie wird automatisch kleiner, je feiner Sie Daten zersplittern. Der Silhouetten-Koeffizient bewertet dagegen **gleichzeitig den Zusammenhalt nach innen und die Abgrenzung nach außen**. Für jeden einzelnen Datenpunkt $i$ berechnet er zwei leicht verständliche Durchschnittsabstände:
+   - **Innendistanz $a(i)$ (*Kohäsion*):** Wie weit ist Punkt $i$ im Durchschnitt von allen übrigen Punkten *seines eigenen* Clusters entfernt? (Klein = Punkt paßt eng in seine Gruppe.)
+   - **Nächste Außendistanz $b(i)$ (*Separation*):** Wie weit ist Punkt $i$ im Durchschnitt von den Punkten des *nächstgelegenen fremden* Nachbarclusters entfernt? (Groß = klare Lücke zur nächsten Gruppe.)
+
+   Aus beiden Werten bildet man das normierte Verhältnis $s(i) = \frac{b(i) - a(i)}{\max\{a(i),\, b(i)\}}$, gemittelt über alle Datenpunkte:
+   - **Nahe $+1$ (z. B. $0{,}70$):** $a(i)$ ist viel kleiner als $b(i)$; die Gruppen sind eng gebündelt und deutlich voneinander getrennt.
+   - **Um $0$:** $a(i) \approx b(i)$; der Punkt liegt genau im fließenden Übergangsbereich zwischen zwei Gruppen.
+   - **Unter $0$ (bis $-1$):** Der Punkt liegt im Schnitt *näher* am fremden Nachbarcluster als an der eigenen Gruppe (Fehlzuordnung).
+
+   **Vor- und Nachteile des Silhouetten-Koeffizienten im Überblick:**
+   - **Vorteile:** Die Skala $[-1, +1]$ ist unabhängig von Maßeinheiten sofort interpretierbar; weil auch der Abstand zum Nachbarcluster eingeht, steigt die Silhouette im Gegensatz zur SSE **nicht** blind mit wachsendem $k$ weiter an, sondern markiert ein echtes Optimum.
+   - **Nachteile:** Die Silhouette bevorzugt geometrisch **kompakte, kugelförmige Cluster** (langgezogene oder gebogene Gruppen wie bei DBSCAN erhalten oft zu Unrecht niedrige Werte); zudem müssen alle paarweisen Abstände berechnet werden ($\mathcal{O}(n^2)$ Rechenaufwand, weshalb man bei sehr großen Datensätzen auf Stichproben ausweicht), und ein hoher Wert garantiert noch keine geschäftlich nutzbare Segmentierung.
 
 :::slides-and-book{minutes="3" subtitle="Cluster-Güte ohne Labels"}
 #### Die richtige Clusterzahl finden: Ellbogen-Methode & Silhouette
@@ -275,7 +307,18 @@ So schnell und vielseitig K-Means auch ist, besitzt das Verfahren drei eingebaut
 2. **Zwangszuordnung jedes Ausreißers:** K-Means kennt keine Kategorie *„paßt nirgendwohin"*. Selbst ein extremer Meßfehler weit abseits aller Daten wird einem Cluster zugeschlagen und zieht dessen Schwerpunkt zu sich herüber.
 3. **Vorab-Festlegung von $k$:** Sie müssen die Clusterzahl angeben, bevor Sie wissen, wie viele natürliche Häufungen im Raum existieren.
 
-Genau für diese Fälle entwickelten **Martin Ester, Hans-Peter Kriegel, Jörg Sander und Xiaowei Xu** 1996 an der LMU München den dichtebasierten Algorithmus **DBSCAN (*Density-Based Spatial Clustering of Applications with Noise*)** [@ester1996dbscan]. Statt nach Mittelpunkten zu suchen, definiert DBSCAN ein Cluster so, wie unser Auge eine Menschenmenge auf einem Marktplatz wahrnimmt: als **zusammenhängende Region hoher Punktdichte**, getrennt durch leere Bereiche geringer Dichte. Sie geben zwei anschauliche Parameter an: einen Suchradius $\varepsilon$ (`eps`) und eine Mindestpunktzahl $\text{minPts}$ (`min_samples`). Liegen im Umkreis $\varepsilon$ eines Punkts mindestens $\text{minPts}$ Nachbarn, ist er ein **Kernpunkt (*Core Point*)** und wächst wie eine Kettenreaktion über alle dicht benachbarten Kernpunkte zu einem beliebig geformten Cluster zusammen. Vereinzelte Punkte in dünn besiedelten Regionen erhalten automatisch das Etikett **`-1` (Rauschen / Ausreißer)** und verfälschen keine Gruppe:
+Genau für diese Fälle entwickelten **Martin Ester, Hans-Peter Kriegel, Jörg Sander und Xiaowei Xu** 1996 an der LMU München den dichtebasierten Algorithmus **DBSCAN (*Density-Based Spatial Clustering of Applications with Noise*)** [@ester1996dbscan]. Statt nach Mittelpunkten zu suchen, definiert DBSCAN ein Cluster so, wie unser Auge eine Menschenmenge auf einem Marktplatz oder eine Milchstraße am Nachthimmel wahrnimmt: als **zusammenhängende Region hoher Punktdichte**, die durch dünn besiedelte Freiflächen von anderen Gruppen getrennt ist.
+
+Sie geben dem Algorithmus zwei anschauliche Nachbarschafts-Parameter vor: einen Suchradius $\varepsilon$ (`eps`) und eine Mindestanzahl von Punkten $\text{minPts}$ (`min_samples`). Damit teilt DBSCAN alle Datenpunkte automatisch in drei Rollen ein:
+1. **Kernpunkte (*Core Points*):** Im Umkreis $\varepsilon$ rund um den Punkt liegen mindestens $\text{minPts}$ Punkte. Hier herrscht echte lokale Dichte.
+2. **Randpunkte (*Border Points*):** Der Punkt hat selbst weniger als $\text{minPts}$ Nachbarn im Umkreis $\varepsilon$, liegt aber in Reichweite eines Kernpunkts (bildet also den äußeren Saum einer Gruppe).
+3. **Rauschpunkte (*Noise / Ausreißer*, Label `-1`):** Weder Kernpunkt noch in Reichweite irgendeines Kernpunkts; der Punkt liegt isoliert im Leeren.
+
+Der Ablauf gleicht einer Kettenreaktion: DBSCAN startet bei einem unbesuchten Kernpunkt, eröffnet ein neues Cluster und nimmt schrittweise alle Kern- und Randpunkte auf, die über sich überlappende $\varepsilon$-Kreise (*Dichte-Erreichbarkeit*) miteinander verbunden sind. Erst wenn die dichte Kette abreißt, ist das Cluster fertig.
+
+**Vor- und Nachteile von DBSCAN im Praxiseinsatz:**
+- **Vorteile:** Sie müssen **keine Clusterzahl $k$ vorab raten**; DBSCAN erkennt **beliebig geformte, gebogene oder verschränkte Strukturen** (etwa Straßenzüge, Küstenlinien oder Halbmonde) und sondert vereinzelte Ausreißer robust als **Rauschen (`-1`)** aus, statt Gruppenzentren zu verzerren.
+- **Nachteile:** Das Ergebnis hängt spürbar von der Wahl der beiden Parameter $\varepsilon$ und $\text{minPts}$ ab (bei unskalierten Daten versagt der feste Kreisradius $\varepsilon$ sofort!); besitzt ein Datensatz gleichzeitig **sehr dichte und sehr lockere Cluster**, findet ein einziger globaler Radius $\varepsilon$ selten beide zugleich; in sehr hohen Dimensionen (> 50 Spalten) verliert die lokale Dichteschätzung durch den Fluch der Dimensionalität an Trennschärfe.
 
 :::slides-and-book{minutes="3" subtitle="Grenzen von K-Means & Alternative"}
 #### Wo K-Means scheitert und wie DBSCAN beliebige Formen erkennt
@@ -302,21 +345,37 @@ Der entscheidende Wertschöpfungsschritt nach jedem Clustering liegt deshalb bei
 
 Die folgende Tabelle veranschaulicht diese Übersetzungsbrücke anhand eines vereinfachten, illustrativen Praxisdatensatzes zum App-Kaufverhalten einer Kaffeehauskette (angelehnt an die *Starbucks Capstone Challenge*):
 
-:::slides-and-book{minutes="3" subtitle="Transfer in die Praxis"}
-#### Vom Cluster zur Geschäftsentscheidung (illustrativer Praxisdatensatz)
-
-| Algorithmus-Output | Einlösequote | Ø Bestellwert | Menschlicher Segment-Name | Abgeleitete Fach-Strategie |
+| Algorithmus-Output | Einlösequote Angebote | Ø Bestellwert | Durch Menschen definierter Segmentname | Abgeleitete Fach-Strategie |
 |---|---|---|---|---|
-| **Cluster `0`** | Mittel (10–30 %) | Mittel (5–8 \$) | *Treue Morgen-Pendler* | Fokus auf Vorbestell-Tempo in der App & Treuepunkte statt Rabatte. |
-| **Cluster `1`** | Hoch (> 85 %) | Niedrig (3–5 \$) | *Schnäppchenjäger* | Zeitlich begrenzte 2-für-1-Coupons in ruhigen Stunden (14–16 Uhr). |
-| **Cluster `2`** | Niedrig (< 20 %) | Hoch (18–35 \$) | *Großkorb-Käufer* | Cross-Selling von Speisen & Kaffeebohnen ohne unnötige Nachlässe. |
-| **Cluster `3`** | Sehr niedrig (< 5 %) | Niedrig (2–4 \$) | *Inaktive Nutzer* | Automatisierte Reaktivierung mit einmaligem Gratis-Getränk testen. |
+| **Cluster `0`** | Mittel (10–30 %) | Mittel (5–8 \$) | *Treue Morgen-Pendler* | Kaufen regelmäßig auf dem Arbeitsweg ohne starken Preisreiz. Statt Marge durch Rabattcoupons zu verschenken, steigern mobiles Vorbestell-Tempo (*Order-Ahead*) und doppelte Treuepunkte die Bindung. |
+| **Cluster `1`** | Hoch (> 85 %) | Niedrig (3–5 \$) | *Schnäppchenjäger* | Reagieren fast ausschließlich auf Preisaktionen bei kleinen Einzelkäufen. Zeitlich begrenzte 2-für-1-Coupons lenken diese Nachfrage gezielt in auslastungsschwache Nachmittagsstunden (14–16 Uhr), ohne Stoßzeiten zu belasten. |
+| **Cluster `2`** | Niedrig (< 20 %) | Hoch (18–35 \$) | *Großkorb-Käufer* | Bestellen bereits aus eigenem Antrieb große Körbe (z. B. Büro- oder Familienbestellungen) und ignorieren Kleincoupons. Gezieltes Cross-Selling passender Speisen, ganzer Kaffeebohnen und Gruppenboxen erhöht den Warenkorbwert ohne Preisnachlaß. |
+| **Cluster `3`** | Sehr niedrig (< 5 %) | Niedrig (2–4 \$) | *Schlafende / Inaktive Nutzer* | Haben die App installiert, drohen aber endgültig abzuwandern. Eine automatisierte Reaktivierungs-Nachricht mit einmaligem Gratis-Getränk testet im A/B-Vergleich, wer sich profitabel zurückgewinnen läßt. |
+
+*Tabelle 1: Illustratives Praxisbeispiel (vereinfacht nach App-Telemetriedaten der Starbucks Capstone Challenge): Numerische Cluster-Profile links, menschliche Benennung und ausformulierte Geschäftsstrategie rechts.*
+
+> **Merksatz:** K-Means clustert nur; die Ableitung von Handlungen oder Maßnahmen muß durch Menschen erfolgen.
+
+:::slides-only{minutes="3" subtitle="Transfer in die Praxis"}
+### Vom Cluster zur Geschäftsentscheidung (illustrativer Praxisdatensatz)
+
+| Algorithmus-Output | Einlösequote | Ø Bestellwert | Durch Menschen definierter Segmentname | Abgeleitete Fach-Strategie |
+|---|---|---|---|---|
+| **Cluster `0`** | Mittel (10–30 %) | Mittel (5–8 \$) | *Treue Morgen-Pendler* | Kaufen ohne Preisreiz: Vorbestell-Tempo & Treuepunkte statt Rabatte. |
+| **Cluster `1`** | Hoch (> 85 %) | Niedrig (3–5 \$) | *Schnäppchenjäger* | Zeitlich begrenzte 2-für-1-Coupons gezielt in ruhige Stunden (14–16 Uhr) lenken. |
+| **Cluster `2`** | Niedrig (< 20 %) | Hoch (18–35 \$) | *Großkorb-Käufer* | Cross-Selling von Speisen, Bohnen & Gruppenboxen ohne unnötige Preisnachlässe. |
+| **Cluster `3`** | Sehr niedrig (< 5 %) | Niedrig (2–4 \$) | *Inaktive Nutzer* | Automatisierte Reaktivierungs-Kampagne mit einmaligem Gratis-Getränk im A/B-Test. |
 
 *Tabelle 1: Illustratives Praxisbeispiel (vereinfacht nach Starbucks Capstone Challenge): Numerische Profile links, menschliche Strategie rechts.*
 
-> **Merksatz:** K-Means endet bei Spalte 3; Segment-Name und Maßnahme (Spalten 4 & 5) stammen immer vom Menschen!
+> **Merksatz:** K-Means clustert nur; die Ableitung von Handlungen oder Maßnahmen muß durch Menschen erfolgen.
 <!-- notes -->
-Die scharfe Grenze zwischen Spalte 1–3 (Maschine) und Spalte 4–5 (Mensch) hervorheben: Wer Cluster 2 (Großkorb-Käufer, die ohnehin für 25 Dollar einkaufen) blind denselben 50-Prozent-Rabattcoupon schickt wie Cluster 1, vernichtet Marge! Transparent dazusagen: Die Zahlenbereiche entstammen einem vereinfachten illustrativen Datensatz zur App-Nutzung; im Abschnitt Case Study rechnen wir gleich exakt dieselbe Logik auf 4.338 echten Kunden des UCI Online Retail Datensatzes durch.
+Die scharfe Grenze zwischen Spalte 1–3 (Maschine) und Spalte 4–5 (Mensch) hervorheben: Wer Cluster 2 (Großkorb-Käufer, die ohnehin für 25 Dollar einkaufen) blind denselben 50-Prozent-Rabattcoupon schickt wie Cluster 1, vernichtet Marge! Im Abschnitt Case Study rechnen wir gleich exakt dieselbe Logik auf 4.338 echten Kunden des UCI Online Retail Datensatzes durch.
+:::
+
+:::slides-only{layout="section" minutes="0.5"}
+# Anomalieerkennung
+## Ausreißer automatisch isolieren statt das Normale zu modellieren
 :::
 
 ### Anomalieerkennung mit Isolation Forest
@@ -358,66 +417,121 @@ Wenden wir `IsolationForest(n_estimators=100, contamination=0.05, random_state=0
 Unbedingt vor blindem `.drop()` warnen: In unserem Kredit-Tutorial filtern wir die 31 extremen Punkte heraus, damit K-Means die 583 Alltagsanträge sauber segmentiert. Im echten Bankgeschäft sind diese 31 Fälle aber oft keine Tippfehler, sondern entweder hochprofitable Private-Banking-Kunden oder Betrugsfälle, die ein Mensch einzeln prüfen muß!
 :::
 
-### Dimensionsreduktion: PCA, t-SNE und UMAP richtig lesen
-
-Moderne Datensätze haben selten nur zwei Spalten. Ein kleines Graustufenbild von $8 \times 8$ Pixeln besitzt bereits $64$ Zahlenwerte (einen 64-dimensionalen Punkt), eine Genexpressionsmessung tausende Spalten. In hohen Dimensionen tritt ein unintuitives Phänomen auf, der **Fluch der Dimensionalität (*Curse of Dimensionality*)**: Das Volumen des Raums wächst exponentiell, alle Punkte rücken gefühlt an den Rand, und die euklidischen Abstände zwischen dem nächsten und dem fernsten Nachbarn gleichen sich immer stärker an. Gleichzeitig kann kein Mensch ein 64-dimensionales Streudiagramm betrachten.
-
-Verfahren der **Dimensionsreduktion (*Dimensionality Reduction*)** komprimieren viele Spalten auf wenige aussagekräftige Koordinaten (z. B. auf 2D zur Visualisierung oder auf 20 bis 50 Hauptachsen zur Rauschunterdrückung), wobei zwei grundverschiedene Ziele unterschieden werden müssen:
-
-- **Lineare Kompression mit der Hauptkomponentenanalyse (*Principal Component Analysis, PCA*, nach Karl Pearson, 1901 [@pearson1901pca]):** Stellen Sie sich eine schräg im Raum schwebende Zigarre oder ein Baguette vor, das Sie mit einer Taschenlampe an eine flache Wand projizieren. Halten Sie die Lampe ungünstig von vorn, sehen Sie an der Wand nur einen kleinen runden Kreis; halten Sie sie im optimalen Winkel von der Seite, zeigt der Schatten die volle Ausdehnung des Objekts. Genau diesen **informationsreichsten Schatten** berechnet die PCA: Die erste Hauptkomponente ist diejenige Richtung im Raum, entlang derer die Daten die **größte Varianz (Streuung)** aufweisen; die zweite Hauptkomponente steht rechtwinklig (orthogonal) darauf und fängt die größte verbliebene Restvarianz ein. PCA ist schnell, deterministisch, erhält globale Größenverhältnisse und eignet sich hervorragend zur linearen Vorverdichtung [@james2023islp].
-- **Nichtlineare Nachbarschafts-Landkarten mit t-SNE (van der Maaten & Hinton, 2008 [@vandermaaten2008tsne]) und UMAP (McInnes, Healy & Melville, 2018 [@mcinnes2018umap]):** Wenn hochdimensionale Daten nicht wie eine gerade Zigarre, sondern wie ein aufgerolltes Blatt Papier (*Mannigfaltigkeit / Manifold*) im Raum gekrümmt sind, überlagert ein gerader PCA-Schatten verschiedene Lagen übereinander. **t-SNE** und das deutlich schnellere **UMAP** verfolgen deshalb ein anderes Ziel: Sie versuchen nicht, ferne Abstände linear zu erhalten, sondern **lokale Nachbarschaften** auf einer 2D-Fläche auszubreiten, so daß Punkte, die in 64 Dimensionen unmittelbare Nachbarn waren, auch im 2D-Plot als dichte Insel zusammenbleiben.
-
-:::slides-only{minutes="3" subtitle="Dimensionsreduktion · Lineare Projektion"}
-### Dimensionsreduktion: Der aussagekräftigste Schatten der Daten (PCA)
-- **Warum reduzieren?** Viele Spalten erzeugen Redundanz, Rauschen und den *Fluch der Dimensionalität*; Menschen sehen maximal 2D oder 3D.
-- **Hauptkomponentenanalyse (PCA, Karl Pearson 1901 [@pearson1901pca]):**
-  - Sucht gedrehte, rechtwinklige Achsen (*Hauptkomponenten*) entlang der **größten Streuung (Varianz)** der standardisierten Daten.
-  - Anschaulich: Derjenige **2D-Schatten** eines 3D-Objekts, der möglichst wenig Ausdehnung verschluckt.
-- **Stärke:** Deterministisch, berechenbar für neue Punkte, globale Abstände und Richtungen bleiben linear interpretierbar [@james2023islp].
-- **Grenze:** Rein *lineare* Projektion; stark gekrümmte Strukturen überlagern sich im Schatten.
-
-> **Merke:** Auch vor der PCA müssen Merkmale mit verschiedenen Einheiten zwingend standardisiert werden, sonst wird schlicht die Spalte mit den größten Zahlen zur ersten Hauptkomponente!
-<!-- notes -->
-Die Schatten-Analogie kurz mit der Hand oder einem Stift vormachen: Von der Seite sieht man den ganzen Stift (maximale Varianz = 1. Hauptkomponente), von der Spitze aus sieht man nur einen Punkt (Informationsverlust).
+:::slides-only{layout="section" minutes="0.5"}
+# Dimensionsreduktion & Embeddings
+## Viele Spalten zusammenfassen und Objekte als Vektoren darstellen
 :::
 
-Der folgende direkte Vergleich auf **1.797 handgeschriebenen Ziffernbildern** (aus dem klassischen `digits`-Datensatz, je $8 \times 8 = 64$ Pixel Helligkeitswerte; die Farbe zeigt nachträglich zur Kontrolle die echte Ziffer `0` bis `9`, die keines der drei Verfahren beim Berechnen gesehen hat!) macht den Unterschied zwischen linearer Projektion und nichtlinearer Nachbarschaftskarte auf einen Blick sichtbar:
+### Dimensionsreduktion: PCA, t-SNE und UMAP richtig lesen
 
-:::slides-and-book{minutes="3" subtitle="Nichtlineare 2D-Landkarten"}
-#### PCA vs. t-SNE vs. UMAP: Datenlandkarten richtig lesen
+Moderne Datensätze haben selten nur zwei Spalten. Ein kleines Graustufenbild von $8 \times 8$ Pixeln besitzt bereits $64$ Zahlenwerte (einen 64-dimensionalen Punkt), eine Genexpressionsmessung oder ein Kundenprofil schnell hunderte bis tausende Spalten. In so hohen Dimensionen treten zwei Probleme zugleich auf: Erstens hängen viele Spalten eng miteinander zusammen (etwa Wohnfläche, Zimmerzahl und Kaltmiete) und schleppen redundantes Meßrauschen mit. Zweitens entsteht der **Fluch der Dimensionalität (*Curse of Dimensionality*)**: Das Volumen des Raums wächst exponentiell, alle Punkte rücken an den äußeren Rand, euklidische Abstände gleichen sich immer stärker an, und kein Mensch kann eine 64-dimensionale Punktwolke mit bloßem Auge betrachten.
+
+Verfahren der **Dimensionsreduktion (*Dimensionality Reduction*)** fassen viele Spalten auf wenige aussagekräftige Koordinaten zusammen (z. B. auf 15 bis 30 Sammelspalten zur Vorverdichtung oder auf 2 Dimensionen für ein Streudiagramm). Dabei müssen Sie drei Standardverfahren mit klar unterschiedlichen Zielen auseinanderhalten:
+
+1. **Hauptkomponentenanalyse (*Principal Component Analysis, PCA*, nach Karl Pearson, 1901 [@pearson1901pca]):**
+   Stellen Sie sich vor, Sie sollen ein längliches 3D-Modell eines Flugzeugs mit genau *einem* flachen 2D-Foto so abbilden, daß man möglichst viel von seiner wahren Gestalt erkennt. Fotografieren Sie frontal auf die Nase, schrumpft der gesamte Rumpf auf einen kleinen Punkt zusammen; wählen Sie dagegen den schrägen Blickwinkel entlang der längsten Ausdehnung, bleibt ein Maximum an Information erhalten. Genau diese optimal gedrehten Blickachsen berechnet die PCA auf standardisierten Zahlentabellen: Die **erste Hauptkomponente** ist eine gewichtete Summe (Linearkombination) der ursprünglichen Spalten in Richtung der **größten Streuung (Varianz)** der Daten; die **zweite Hauptkomponente** steht rechtwinklig darauf und erfaßt die größte noch übrige Streuung. PCA ist sehr schnell, exakt reproduzierbar und verzerrt globale Größenverhältnisse nicht, kann aber ausschließlich **gerade (lineare) Schnitte** durch den Raum legen [@james2023islp].
+2. **t-SNE (*t-Distributed Stochastic Neighbor Embedding*, van der Maaten & Hinton, 2008 [@vandermaaten2008tsne]):**
+   Liegen Gruppen im hochdimensionalen Raum gekrümmt oder ineinander verschlungen (wie ein aufgerolltes Blatt Papier), fallen bei einer geraden PCA-Projektion verschiedene Lagen übereinander. **t-SNE** verzichtet deshalb bewußt darauf, große Entfernungen maßstabsgetreu abzubilden, und konzentriert sich allein auf **lokale Nachbarschaften**: Das Verfahren wandelt paarweise Abstände im Originalraum über eine Gauß-Glocke in Nachbarschafts-Wahrscheinlichkeiten um (*„Wer sind meine engsten ~30 Nachbarn?"*, gesteuert über den Parameter `perplexity`) und arrangiert die Punkte auf einer 2D-Zeichenfläche iterativ so, daß echte Nachbarn als klar getrennte Inseln zusammenbleiben (wobei eine breitrandige Student-$t$-Verteilung im 2D-Raum verhindert, daß sich alle Punkte in der Mitte verklumpen).
+3. **UMAP (*Uniform Manifold Approximation and Projection*, McInnes, Healy & Melville, 2018 [@mcinnes2018umap]):**
+   **UMAP** verfolgt ein ähnliches Nachbarschaftsziel wie t-SNE, modelliert die Daten aber über einen gewichteten lokalen Nachbarschaftsgraphen (*fuzzy topological graph*) auf einer gekrümmten Fläche (*Mannigfaltigkeit*). In der Praxis läuft UMAP auf großen Datensätzen um Größenordnungen schneller als t-SNE und ordnet verwandte Inseln global oft etwas stimmiger zueinander an, bleibt aber ebenfalls eine **nichtlineare Visualisierungskarte**.
+
+:::slides-only{minutes="3" subtitle="Dimensionsreduktion · Lineare Zusammenfassung"}
+### Viele Spalten einfach zusammenfassen: Hauptkomponentenanalyse (PCA)
+- **Alltagsproblem:** Tabellen mit 50 oder 1.000 Spalten enthalten viel Redundanz (z. B. Fläche, Zimmerzahl & Miete) und lassen sich nicht direkt plotten.
+- **Was macht die PCA (Karl Pearson, 1901 [@pearson1901pca])?**
+  - Bündelt viele korrelierte Spalten zu wenigen neuen **Sammel-Achsen (*Hauptkomponenten*)**, die möglichst viel Information (Streuung) bewahren.
+  - **Einfaches Bild:** Wie der beste Kamerawinkel auf ein 3D-Objekt, damit auf einem flachen 2D-Foto möglichst wenig verdeckt wird.
+- **Stärke & Grenze:** Schnell, reproduzierbar und global maßstabsgetreu [@james2023islp], aber rein *linear* (vorher immer standardisieren!).
+
+> **Merke:** PCA faßt redundante Zahlenspalten ohne Labels auf die wichtigsten linearen Hauptrichtungen zusammen.
+<!-- notes -->
+Ganz bodenständig erklären: Wenn in einem Fragebogen 20 Fragen fast dasselbe messen, faßt PCA diese 20 Spalten zu 2 oder 3 neuen Hauptachsen zusammen. Den Kamerawinkel am Stift zeigen: Von der Seite fotografiert erkennt man die volle Länge (maximale Varianz), von vorn fotografiert sieht man nur einen Punkt.
+:::
+
+Wie unterschiedlich diese drei Verfahren dieselben Daten abbilden, sehen Sie am klassischen Benchmark-Datensatz **Optical Recognition of Handwritten Digits** von **Ethem Alpaydin und Cenk Kaynak (1998)** aus dem UCI Machine Learning Repository [@alpaydin1998digits] (in `scikit-learn` als `load_digits` enthalten). Der Teildatensatz umfaßt **1.797 handgeschriebene Ziffern** (`0` bis `9`) von 13 verschiedenen Personen, die aus $32 \times 32$-Formularen auf Raster von je **$8 \times 8 = 64$ Graustufenwerten** (`0` bis `16`) verdichtet wurden. Jedes Bild ist für den Computer also lediglich eine Zeile aus 64 Zahlen; keines der drei Verfahren erhält beim Berechnen der 2D-Karte die Information, welche Ziffer auf einem Bild steht (die Farben wurden erst nachträglich zur menschlichen Kontrolle eingezeichnet!):
 
 ![Dreiteiliger Vergleich auf 1.797 Ziffernbildern mit je 64 Pixeln projiziert auf 2 Dimensionen: Links bei PCA überlappen sich mehrere Ziffernwolken im Zentrum; in der Mitte bei t-SNE und rechts bei UMAP trennen sich die zehn Ziffern ohne Kenntnis der Labels in klar abgegrenzte farbige Inseln](/figures/03-dimensionsreduktion-ziffern.png)
 
-*Abbildung 8: Dieselben 1.797 Ziffernbilder (64 Dimensionen) projiziert auf 2D mittels PCA [@pearson1901pca] (links), t-SNE [@vandermaaten2008tsne] (Mitte) und UMAP [@mcinnes2018umap] (rechts).*
+*Abbildung 8: Dieselben 1.797 handgeschriebenen Ziffernbilder à 64 Pixel (Alpaydin & Kaynak, 1998 [@alpaydin1998digits]) projiziert auf 2D mittels PCA [@pearson1901pca] (links), t-SNE [@vandermaaten2008tsne] (Mitte) und UMAP [@mcinnes2018umap] (rechts).*
 
-> **Kritische Lesewarnung für t-SNE & UMAP:** Interpretieren Sie in t-SNE und UMAP ausschließlich, **welche Punkte gemeinsam eine lokale Insel bilden**! Der leere Abstand *zwischen* zwei Inseln und der scheinbare Durchmesser einer Insel sind verzerrt und **bedeutungslos**; außerdem dient t-SNE nur zur **Visualisierung**, nicht als Vorstufe für K-Means!
+**Wie lesen Sie Abbildung 8 richtig?**
+- **Links (PCA):** Mit nur zwei geraden Hauptachsen lassen sich zehn verschiedene Schreibweisen aus 64 Dimensionen nicht überschneidungsfrei trennen; zwar liegen `0` (blau unten) und `4`/`6` am Rand, doch in der Mitte fallen die linearen Schatten von `3`, `5`, `8` und `9` übereinander.
+- **Mitte (t-SNE) & Rechts (UMAP):** Beide nichtlinearen Verfahren „entrollen" die 64-dimensionale Nachbarschaftsstruktur eindrucksvoll: Fast jede Ziffer bildet ganz ohne Labels ihre eigene saubere Insel; selbst feine Ähnlichkeiten (etwa einzelne schlampig geschriebene Einsen oder Neunen am Rand einer Nachbarinsel) werden sichtbar.
+- **Warum Sie Abstände und Inselgrößen in t-SNE und UMAP niemals wörtlich nehmen dürfen:** Weil beide Verfahren lokale Dichten künstlich ausgleichen und Zwischenräume strecken oder stauchen, bedeutet eine große Lücke zwischen der blauen und der violetten Insel bei UMAP **nicht**, daß diese beiden Ziffern doppelt so verschieden sind wie zwei näher beieinander liegende Inseln! Ebenso verrät der optische Durchmesser einer Insel nicht deren wahre Streuung, und **K-Means darf niemals auf einem 2D-t-SNE-Plot ausgeführt werden** (clustern Sie im Original- oder PCA-Raum und nutzen Sie t-SNE/UMAP erst danach zur farblichen Darstellung!).
+
+| Verfahren | Grundprinzip | Stärken | Schwächen & Lesewarnung |
+|---|---|---|---|
+| **PCA** [@pearson1901pca] | Lineare Projektion auf rechtwinklige Achsen maximaler Varianz | Sehr schnell, deterministisch, für neue Daten exakt berechenbar, Abstände global sinnvoll | Übersieht nichtlineare Krümmungen; Gruppen überlappen in 2D häufig |
+| **t-SNE** [@vandermaaten2008tsne] | Nichtlinearer Abgleich lokaler Nachbarschafts-Wahrscheinlichkeiten | Trennt komplexe lokale Cluster in 2D oft gestochen scharf | Langsam bei großen $n$; Inselgrößen & Abstände zwischen Inseln **nicht** interpretierbar; nicht für nachgelagertes K-Means! |
+| **UMAP** [@mcinnes2018umap] | Nichtlineares Auslegen eines lokalen Nachbarschaftsgraphen | Deutlich schneller als t-SNE, skaliert auf große Daten, erhält grobe Gruppenlage etwas besser | Ebenfalls nichtlineare Verzerrung: primär für Exploration & Visualisierung, abhängig von Hyperparametern |
+
+:::slides-only{minutes="3" subtitle="Gegenüberstellung · 64 Pixel auf 2D"}
+### PCA vs. t-SNE vs. UMAP im direkten Vergleich (Digits-Datensatz)
+
+<img src="/figures/03-dimensionsreduktion-ziffern.png" alt="Dreiteiliger Vergleich auf 1.797 Ziffernbildern mit je 64 Pixeln projiziert auf 2 Dimensionen" style="max-height:192px;width:100%;object-fit:contain;margin:0 auto 0.45rem auto;" />
+
+<div class="ml-cols-3">
+<div class="ml-card">
+<strong>1. PCA (linear, 1901)</strong>
+<ul class="ml-pm-list">
+<li>Gerade Achsen größter Streuung [@pearson1901pca].</li>
+<li class="ml-pm-plus">Schnell, reproduzierbar, global maßstabsgetreu.</li>
+<li class="ml-pm-minus">Gekrümmte Gruppen überlappen in 2D [@alpaydin1998digits].</li>
+</ul>
+</div>
+<div class="ml-card">
+<strong>2. t-SNE (nichtlinear, 2008)</strong>
+<ul class="ml-pm-list">
+<li>Hält enge 64-D-Nachbarn lokal als 2D-Inseln zusammen [@vandermaaten2008tsne].</li>
+<li class="ml-pm-plus">Trennt lokale Gruppen scharf.</li>
+<li class="ml-pm-minus">Langsam; Inselgröße &amp; Lücken zwischen Inseln <strong>bedeutungslos</strong>!</li>
+</ul>
+</div>
+<div class="ml-card">
+<strong>3. UMAP (nichtlinear, 2018)</strong>
+<ul class="ml-pm-list">
+<li>Legt lokalen Nachbarschaftsgraphen in 2D aus [@mcinnes2018umap].</li>
+<li class="ml-pm-plus">Viel schneller als t-SNE, etwas stabilere Großstruktur.</li>
+<li class="ml-pm-minus">Nur als <em>Visualisierungskarte</em> lesen, nicht darauf K-Means rechnen!</li>
+</ul>
+</div>
+</div>
 <!-- notes -->
-Das Bild beeindruckt Studierende immer enorm: Keiner der drei Algorithmen wußte, welche Ziffer auf welchem 64-Pixel-Bild steht! Trotzdem sortieren t-SNE und UMAP alle Nullen, Einsen, Achten fast perfekt auf eigene Inseln. Sofort die Warnung hinterherschicken: Wenn rechts bei UMAP die blaue Insel weit rechts außen liegt, heißt das NICHT, daß diese Ziffer doppelt so unähnlich ist wie die grüne. Und niemals K-Means auf einem 2D-t-SNE-Plot ausführen, weil t-SNE Dichten künstlich auseinanderzieht!
+Oben die 1.797 Ziffernbilder (Alpaydin & Kaynak 1998, je 64 Pixel, Farbe nur nachträglich zur Kontrolle!) zeigen und unten direkt die drei Spalten vergleichen: PCA für ehrliche lineare Vorverdichtung, t-SNE und UMAP als großartige visuelle Lupe für lokale Inseln, aber mit dem strikten Verbot, Zwischenräume mit dem Lineal auszumessen.
 :::
 
-### Embeddings: Wie Wörter, Lieder und Produkte zu Koordinaten werden
+### Von Zahlentabellen zu unstrukturierten Objekten: Embeddings
 
-Bisher lagen unsere Beobachtungen bereits als fertige Zahlenspalten vor (Einkommen, Kreditsumme, 64 Pixelwerte). Wie aber mißt ein Algorithmus den Abstand zwischen zwei **Wörtern** wie *„Cappuccino"* und *„Espresso"*, oder zwischen zwei **Songs** wie *„Blinding Lights"* und *„Midnight City"*, wenn zunächst nur deren Namen oder IDs existieren?
+Halten wir kurz inne, um den Übergang zum nächsten zentralen Begriff der modernen KI sauber zu verstehen: Bei den Kreditanträgen, Supermarktkunden und den 64-Pixel-Ziffernbildern besaß jedes Objekt **von Anfang an fertige numerische Spalten**, auf denen K-Means oder PCA sofort Abstände ausrechnen konnten. In vielen der spannendsten Anwendungen heute haben Sie anfangs jedoch **überhaupt keine sinnvollen Zahlenspalten**, sondern nackte Symbole oder Identifikatoren: ein Wort wie *„Cappuccino"*, eine Song-ID wie *„Blinding Lights"* oder eine Artikelnummer im Online-Shop. Würden Sie jedem von 100 Millionen Songs einfach eine fortlaufende Nummer von `1` bis `100.000.000` geben, wäre Song `500` rechnerisch „nah" an Song `501`, obwohl das eine ein Kinderlied und das andere Death Metal sein kann!
 
-Die Schlüsselidee moderner KI heißt **Einbettung (*Embedding*)**: Statt daß Menschen mühsam hunderte Eigenschaftsspalten von Hand erfinden, **lernt ein Modell automatisch für jedes Objekt einen kompakten Vektor aus z. B. $d = 128$ oder $768$ reellen Zahlen**, und zwar allein aus dem **Kontext gemeinsamen Auftretens**. Den Durchbruch in der Sprachverarbeitung erzielten **Tomas Mikolov und Kollegen** 2013 bei Google mit **Word2Vec** [@mikolov2013word2vec]: Ein flaches neuronales Netz liest Milliarden Sätze und verschiebt die Wortvektoren so lange, bis Wörter, die regelmäßig in ähnlichen Nachbarschaften auftauchen (*„Man erkennt ein Wort an den Begleitern, die es umgeben"*), nahe beieinander im Vektorraum landen.
+Wie verwandelt man solche unstrukturierten Objekte überhaupt erst in sinnvolle Punkte im Raum? Die Antwort heißt **Einbettung (*Embedding*)**: Statt daß Menschen mühsam hunderte Eigenschaftsspalten von Hand pflegen, **lernt ein Modell automatisch für jedes Objekt eine feste Zahlenliste (einen Vektor aus z. B. $d = 128$ oder $768$ Koordinaten)** allein daraus, **in welchen Nachbarschaften das Objekt gemeinsam mit anderen auftritt**. Den Durchbruch in der Sprachverarbeitung erzielten **Tomas Mikolov und Kollegen** 2013 bei Google mit **Word2Vec** [@mikolov2013word2vec]: Ein flaches neuronales Netz liest Milliarden Textzeilen und verschiebt die Wortkoordinaten so lange, bis Begriffe, die regelmäßig in ähnlichen Satzkontexten stehen (*„Man erkennt ein Wort an den Begleitern, die es umgeben"*), eng benachbarte Vektoren erhalten (*„Espresso"* landet dicht neben *„Cappuccino"*, weit weg von *„Schraubenschlüssel"*).
 
-**Oren Barkan und Noam Koenigstein** übertrugen genau diesen Mechanismus 2016 bei Microsoft mit **Item2Vec** auf Produkte, Filme und Musikstücke [@barkan2016item2vec]: Ersetzt man „Satz" durch **Einkaufskorb** oder **Nutzer-Playlist** und „Wort" durch **Artikel** oder **Song**, dann entsteht ganz ohne manuelle Etiketten ein geometrischer Bedeutungsraum:
-- Tauchen zwei Lieder immer wieder gemeinsam in Tausenden *„Late Night Synthwave"*- oder *„Fokus beim Lernen"*-Playlists auf, wandern ihre 128-dimensionalen Vektoren eng zusammen, selbst wenn niemand jemals ein Genre eingetragen hat.
-- Die einzelnen 128 Achsen tragen keine menschlichen Spaltennamen wie „Tempo" oder „Gitarrenanteil" mehr; es sind **abstrakte, gelernte Kompressionsmerkmale** (*latente Dimensionen*).
-- Zum Vergleichen zweier Embeddings nutzt man in hohen Dimensionen statt des euklidischen Abstands meist die **Kosinus-Ähnlichkeit (*Cosine Similarity*)**, die den Winkel zwischen zwei Vektoren mißt ($+1$ = gleiche Richtung / maximal ähnlich, $0$ = rechtwinklig / unabhängig, $-1$ = entgegengesetzt).
+**Oren Barkan und Noam Koenigstein** übertrugen genau diesen Mechanismus 2016 bei Microsoft mit **Item2Vec** von Sprache auf Produkte, Filme und Musikstücke [@barkan2016item2vec]: Ersetzt man „Satz" durch **Einkaufskorb** oder **Nutzer-Playlist** und „Wort" durch **Artikel** oder **Song**, entsteht ganz ohne manuelle Verschlagwortung ein bedeutungstragender Koordinatenraum:
+- Tauchen zwei Lieder tausendfach gemeinsam in *„Late Night Synthwave"*- oder *„Fokus beim Lernen"*-Playlists auf, rücken ihre 128-dimensionalen Vektoren eng zusammen.
+- **Was bedeutet dabei „gelernte Kompressionsmerkmale (*latente Dimensionen*)"?** Das Wort *latent* (vom lateinischen *latere*, verborgen sein) beschreibt Eigenschaften, die nicht direkt als Rohspalte gemessen wurden, sondern die der Algorithmus als dahinterliegendes Sammelmerkmal aus Millionen Beobachtungen verdichtet hat. Statt einer unbrauchbaren Tabelle mit 100 Millionen Spalten voller Nullen (*One-Hot-Codierung*) komprimiert das Modell das gesamte Ko-Auftretens-Muster eines Songs in 128 dichte Kommazahlen. Keine einzelne dieser 128 Zahlen trägt ein sauberes Etikett wie *„Tempo in BPM"*; vielmehr codieren Richtungen im 128-D-Raum verborgene Mischkonzepte wie *„nächtliche Elektronik-Stimmung"* oder *„akustische Café-Ruhe"*.
+- Zum Vergleichen zweier Embeddings nutzt man in hohen Dimensionen meist die **Kosinus-Ähnlichkeit (*Cosine Similarity*)**, die den Winkel zwischen zwei Vektoren mißt ($+1$ = gleiche Richtung / maximal ähnlich, $0$ = rechtwinklig / unabhängig, $-1$ = entgegengesetzt).
 
-:::slides-only{minutes="3" subtitle="Repräsentationslernen · Embeddings"}
-### Embeddings: Bedeutung als gelernte Koordinaten im Raum
-- **Problem:** Wie mißt man Abstände zwischen Liedern, Wörtern oder Produkten ohne handgepflegte Tabellen?
-- **Lösung (Word2Vec [@mikolov2013word2vec]; Item2Vec [@barkan2016item2vec]):**
-  - **Satz $\leftrightarrow$ Playlist / Warenkorb**, **Wort $\leftrightarrow$ Song / Produkt**.
-  - Ähnlicher Kontext in Millionen Sequenzen $\rightarrow$ nahe Vektoren im Raum (z. B. 128 Zahlen je Song).
-- **Vergleichsmaß:** Meist **Kosinus-Ähnlichkeit** (Winkel zwischen Vektoren: $+1$ gleiche Richtung, $0$ unabhängig).
-- **Kurs-Brücke:** Fundament für Recommender (heute), Deep Learning (VL 07), Transformer (VL 10) und RAG (VL 11)!
+**Vorteile und Nachteile von Embeddings im Überblick (und wo sie im Kurs wiederkehren):**
+- **Vorteile:**
+  1. *Massive Kompression ohne Handarbeit:* Verwandelt Millionen unstrukturierter Wörter, Lieder, Bilder oder Produkte vollautomatisch in kompakte Vektoren fester Länge (z. B. 128 Zahlen), auf denen Suche und Clustering in Millisekunden laufen.
+  2. *Feine semantische Nuancen:* Erfaßt Stimmungen, Synonyme und implizite Ähnlichkeiten weit präziser als starre Kategorien oder Stichwortsuche.
+  3. *Universeller Baustein:* Einmal gelernte Embeddings lassen sich als fertige Eingabemerkmale für spätere überwachte Modelle (**Akt II & Vorlesung 7**) weiterverwenden.
+- **Nachteile & systematische Risiken:**
+  1. *Fehlende Interpretierbarkeit einzelner Achsen:* Was genau Koordinate `47` mit dem Wert `-0,31` inhaltlich bedeutet, kann kein Mensch direkt ablesen (**Vorlesung 9: Explainable AI**).
+  2. *Eingefrorene gesellschaftliche Vorurteile (Bias):* Weil Embeddings unkritisch aus historischen Texten oder Nutzerdaten lernen, bilden sie menschliche Stereotype direkt als geometrische Nähe ab, etwa geschlechtsspezifische Berufs-Assoziationen (**Vorlesung 9: Bias & Fairness**).
+  3. *Statischer Vektor & Veralten (Drift):* Klassische Verfahren wie Word2Vec/Item2Vec vergeben pro Wort oder Song nur *einen* festen Vektor (das Wort *„Bank"* erhält denselben Vektor für Parkbank und Geldinstitut!) und veralten bei neuen Trends (**Vorlesung 6: Data Drift**). Erst die **Transformer-Architektur (Vorlesung 10)** erzeugt *kontextabhängige* Embeddings, und in **Vorlesung 11** speichern wir Dokument-Embeddings in **Vektordatenbanken für RAG-Systeme**.
 
-> **Kernthese:** Ein Embedding komprimiert Millionen Ko-Auftritte in dichte Koordinaten für Millisekunden-Suche [@schmidhuber2009compression].
+:::slides-only{minutes="3" subtitle="Von Zahlentabellen zu Symbolen · Embeddings"}
+### Embeddings: Wenn Objekte erst zu Koordinaten werden müssen
+- **Brücke von PCA/UMAP:** Dort hatten wir schon Zahlenspalten (64 Pixel). Aber wie mißt man Abstände zwischen **Wörtern, Songs oder Produkten**, die anfangs nur Namen oder IDs sind?
+- **Idee (Word2Vec [@mikolov2013word2vec]; Item2Vec [@barkan2016item2vec]):**
+  - **Satz $\leftrightarrow$ Playlist / Warenkorb**, **Wort $\leftrightarrow$ Song / Produkt**: Das Modell lernt aus Millionen Kontexten für jedes Objekt z. B. **128 versteckte (*latente*) Zahlenkoordinaten**.
+  - **Vergleich:** Meist über den Winkel zwischen Vektoren (**Kosinus-Ähnlichkeit**: $+1$ sehr ähnlich, $0$ unabhängig).
+- **Stärken vs. Risiken:** Extrem kompakt & nuanciert ohne Hand-Labels, aber einzelne Achsen sind nicht direkt erklärbar, lernen Vorurteile (*Bias*, VL 09) mit und brauchen bei Sprachmehrdeutigkeit Transformer (VL 10) bzw. Vektordatenbanken für RAG (VL 11).
+
+> **Einfach gemerkt:** Ein Embedding übersetzt jedes Objekt (Wort, Song, Produkt) in eine feste Zahlenliste (Koordinaten): Was oft im selben Kontext auftaucht, liegt im Raum nah beieinander.
 <!-- notes -->
-Hier leuchtet Studierenden ein, wie aus unstrukturierten Dingen (Songs, Texte, Produkte) überhaupt erst ein Zahlenraum für Clustering und Nachbarschaftssuche entsteht. Den Merksatz der Linguistik nennen: „You shall know a word by the company it keeps" (J. R. Firth); genau das macht Item2Vec mit Songs in Playlists!
+Der Übergang ist jetzt völlig natürlich: Erst hatten wir Zahlen und haben sie geschrumpft (PCA/UMAP); jetzt haben wir Dinge OHNE Zahlen (Songs, Wörter) und lernen ihnen überhaupt erst Koordinaten an! Kurz auch die Kehrseite antippen: Wenn in Texten „Arzt" öfter neben „er" und „Pflegekraft" öfter neben „sie" steht, speichert das Embedding dieses Vorurteil als geometrische Nähe ab (greifen wir in Vorlesung 09 wieder auf).
 :::
 
 :::vertiefung{title="Vertiefung 2: Hauptkomponentenanalyse (PCA) über Kovarianzmatrix & Kosinus-Ähnlichkeit bei Embeddings"}
@@ -444,11 +558,16 @@ $$\lVert u - v \rVert_2^2 = \lVert u \rVert_2^2 + \lVert v \rVert_2^2 - 2 u^\top
 Auf längennormierten Embeddings liefern **kleinster euklidischer Abstand** und **größte Kosinus-Ähnlichkeit** also exakt dieselbe Rangfolge der nächsten Nachbarn! Deshalb normieren Systeme wie Spotify ihre 128-D-Vektoren häufig auf Länge $1$ und können dann sowohl K-Means als auch schnelle Skalarprodukt-Suche konsistent im selben Raum einsetzen.
 :::
 
+:::slides-only{layout="section" minutes="0.5"}
+# Assoziationsregeln
+## Warenkorbanalyse: Was wird typischerweise gemeinsam gekauft?
+:::
+
 ### Assoziationsregeln & Warenkorbanalyse (*Market Basket Analysis*)
 
 Bevor tiefe Embedding-Modelle aufkamen, lösten Handelshäuser und frühe Online-Shops das Problem *„Was wird typischerweise gemeinsam gekauft?"* mit einem besonders leicht interpretierbaren unüberwachten Verfahren: dem Lernen von **Assoziationsregeln (*Association Rule Learning*)**, begründet 1993 von **Rakesh Agrawal, Tomasz Imieliński und Arun Swami** bei IBM Almaden [@agrawal1993association].
 
-Ausgangspunkt ist eine Tabelle mit $N$ Transaktionen (Warenkörben / Kassenzetteln), in der für jeden Einkauf lediglich vermerkt ist, welche Artikel enthalten waren (`True` / `False`). Gesucht sind belastbare Wenn-Dann-Regeln der Form $\{A\} \Rightarrow \{B\}$, wobei $A$ als **Vorbedingung (*Antecedent*)** und $B$ als **Folge (*Consequent*)** bezeichnet wird, etwa: *„Wenn ein Haushalt eine Espressomaschine ($A$) in den Warenkorb legt, kauft er überdurchschnittlich oft auch Entkalker ($B$)."*
+Ausgangspunkt ist eine Tabelle mit $N$ Transaktionen (Warenkörben / Kassenzetteln), in der für jeden Einkauf lediglich vermerkt ist, welche Artikel enthalten waren (`True` / `False`). Gesucht sind belastbare Wenn-Dann-Regeln der Form <span style="white-space:nowrap;"><strong>{<em>A</em>}&nbsp;&rArr;&nbsp;{<em>B</em>},</strong></span> wobei *A* als **Vorbedingung (*Antecedent*)** und *B* als **Folge (*Consequent*)** bezeichnet wird (etwa: *„Wenn ein Haushalt eine Espressomaschine kauft, legt er überdurchschnittlich oft auch Entkalker in denselben Warenkorb."*).
 
 :::slides-and-book{minutes="3" subtitle="Assoziationsregeln · Einstieg"}
 #### Assoziationsregeln & Warenkorbanalyse („Kunden kauften auch …")
@@ -489,26 +608,34 @@ Damit Sie aus tausenden möglichen Kandidatenregeln die tatsächlich wertvollen 
 
 Wie lehrreich diese **Confidence-Falle** auf echten Daten zuschlägt, zeigt die Originaltabelle unserer Warenkorbanalyse auf den **457 deutschen Bestellungen** im *UCI Online Retail*-Datensatz [@chen2015onlineretail]:
 
-:::slides-and-book{minutes="4" subtitle="Kennzahlen & Confidence-Falle"}
+:::slides-and-book{minutes="3" subtitle="Kennzahlen & Confidence-Falle"}
 #### Support, Confidence & Lift: Warum Confidence allein in die Irre führt
-<div class="ml-cols">
+<div class="ml-cols-wide">
 <div class="ml-img-card">
-<img src="/figures/03-orig-regeln-tabelle.png" alt="Originale Pandas-Ausgabetabelle der deutschen Online-Retail-Assoziationsregeln mit Spalten antecedents, consequents, support, confidence und lift: Oben stehen Regeln auf POSTAGE mit 95,8 Prozent Confidence aber nur 1,17 Lift, darunter in Zeile 15 ROUND SNACK BOXES FRUITS auf WOODLAND mit 83,3 Prozent Confidence und starkem Lift 3,40" style="background:#ffffff;padding:4px;" />
+<img src="/figures/03-orig-regeln-tabelle.png" alt="Zugeschnittene und vergrößerte Ausgabetabelle der deutschen Online-Retail-Assoziationsregeln mit hervorgehobener Zeile 9 oben (POSTAGE, Confidence 0.958, Lift 1.171) und hervorgehobener Zeile 15 unten (WOODLAND, Confidence 0.833, Lift 3.400)" style="background:#ffffff;padding:4px;" />
 <span><strong>Echtdaten-Auswertung (Deutschland, 457 Körbe):</strong> UCI Online Retail Datensatz (D. Chen, CC BY 4.0) [@chen2015onlineretail].</span>
 </div>
+<div class="ml-stack">
 <div class="ml-card">
-<strong>Vergleichen Sie Zeile 9 mit Zeile 15:</strong>
+<strong>Zeile 9 (orange: Confidence-Falle)</strong>
 <ul>
-<li><strong>Zeile 9 (Trivialfalle):</strong> <em>Snack Boxes Fruits &rArr; POSTAGE</em> hat <strong>95,8 % Confidence</strong>, aber <code>POSTAGE</code> (Versandporto) steht ohnehin auf <strong>81,8 %</strong> aller Rechnungen! Der <strong>Lift beträgt nur 1,17</strong>.</li>
-<li><strong>Zeile 15 (Echter Treffer):</strong> <em>Snack Boxes Fruits &rArr; Snack Boxes Woodland</em> hat 13,1 % Support, 83,3 % Confidence und einen <strong>Lift von 3,40</strong> (3,4-mal häufiger als Zufall!).</li>
-<li><strong>Regel:</strong> Immer Mindest-Support setzen und nach <strong>Lift &gt; 1</strong> bewerten!</li>
+<li><em>Snack Boxes Fruits &rArr; POSTAGE</em> erreicht <strong>95,8 % Confidence</strong>.</li>
+<li>Aber <code>POSTAGE</code> (Versand) steht ohnehin auf <strong>81,8 %</strong> aller Rechnungen: Der <strong>Lift beträgt nur 1,17</strong>!</li>
+</ul>
+</div>
+<div class="ml-card">
+<strong>Zeile 15 (grün: Echter Zusammenhang)</strong>
+<ul>
+<li><em>Snack Boxes Fruits &rArr; Snack Boxes Woodland</em> hat 13,1 % Support und 83,3 % Confidence.</li>
+<li><strong>Lift = 3,40:</strong> Wird <strong>3,4-mal häufiger</strong> zusammen gekauft als bei Zufall!</li>
 </ul>
 </div>
 </div>
+</div>
 
-> **Merksatz:** *Support* sichert die wirtschaftliche Relevanz, *Confidence* nennt die Trefferquote, aber erst der **Lift** beweist, daß die Regel mehr leistet als das Empfehlen des Kassenschlagers!
+> **Merksatz:** *Support* zeigt die Grundhäufigkeit, *Confidence* nennt die Trefferquote, aber erst ein **Lift deutlich über 1** belegt einen echten Kaufzusammenhang statt bloßer Zufallstreffer bei Standardartikeln!
 <!-- notes -->
-Dieses echte Ergebnis aus dem Kurs-Notebook ist didaktisch Gold wert: Wer nur nach Confidence absteigend sortiert (Zeile 9 bis 5), bekommt achtmal hintereinander den grandiosen Marketing-Tipp: „Empfehlen Sie Ihren deutschen Kunden doch Versandkosten (POSTAGE)!" Ein Blick in Spalte consequent support (0.818 = 81,8 %) und lift (1.17) entlarvt die Falle sofort, während Zeile 15 (Fruits → Woodland Snackboxen, Lift 3,40) ein echtes Cross-Selling-Paar zeigt.
+Oben sind Zeile 9 und Zeile 15 über die volle Folienbreite sofort lesbar: Wer nur nach Confidence absteigend sortiert (Zeile 9 bis 5), bekommt achtmal hintereinander den nutzlosen Tipp „Empfehlen Sie Versandkosten (POSTAGE)!" Ein Blick auf consequent support (0.818 = 81,8 %) und lift (1.17) entlarvt die Falle, während Zeile 15 (Fruits → Woodland Snackboxen, Lift 3,40) ein starkes Cross-Selling-Paar liefert.
 :::
 
 ---
@@ -517,23 +644,28 @@ Dieses echte Ergebnis aus dem Kurs-Notebook ist didaktisch Gold wert: Wer nur na
 
 *Stufe 2: Systemarchitektur at Scale & Hands-on-Praxisanalyse*
 
-In unserer zweiteiligen Case Study verbinden wir nun alle Werkzeuge dieses Kapitels: Im **ersten Teil (System Design at Scale)** untersuchen wir Schritt für Schritt, wie **Spotify** über hundert Millionen Musikstücke vollautomatisch über unüberwachte Embeddings und K-Means empfiehlt (und lösen damit unser Versprechen aus **Vorlesung 1** ein, die Kandidatensuche moderner Recommender-Systeme von innen zu öffnen). Im **zweiten Teil (Hands-on auf Echtdaten)** wenden wir Clustering, Anomalieerkennung und Assoziationsregeln gemeinsam auf den offenen **UCI Online Retail**-Datensatz [@chen2015onlineretail] an.
+In unserer zweiteiligen Case Study verbinden wir nun alle Werkzeuge dieses Kapitels: Im **ersten Teil (System Design at Scale)** untersuchen wir Schritt für Schritt, wie **Spotify** über hundert Millionen Musikstücke vollautomatisch über unüberwachte Embeddings und K-Means empfiehlt (und lösen damit unser Versprechen aus **Vorlesung 1** ein, die Kandidatensuche moderner Recommender-Systeme von innen zu öffnen). Im **zweiten Teil (Hands-on auf Echtdaten)** wechseln wir von der Streaming-Plattform in ein klassisches Handelsunternehmen und wenden Datenbereinigung, K-Means-Kundensegmentierung, Anomalieerkennung und Assoziationsregeln gemeinsam auf den offenen **UCI Online Retail**-Datensatz [@chen2015onlineretail] an.
+
+:::slides-only{layout="section" minutes="0.5"}
+# Case Study Teil 1: Spotify
+## Unsupervised Learning at Scale für über 100 Millionen Songs
+:::
 
 ### Teil 1: Unsupervised Learning at Scale am Beispiel der Spotify-Musikempfehlung
 
 Warum kann ein Streaming-Dienst mit **über 100 Millionen Songs** Musikempfehlungen nicht über handgepflegte Genre-Tabellen oder rein überwachtes Lernen lösen? Machen wir eine kurze Überschlagsrechnung (*Back-of-the-Envelope*, wie beim System Design in Vorlesung 1):
 - **Unmögliche manuelle Verschlagwortung:** $100.000.000 \text{ Lieder} \times 3 \text{ Minuten} = 300.000.000 \text{ Minuten} \approx \mathbf{570 \text{ Jahre}}$ ununterbrochene Hörzeit. Kein Redaktionsteam der Welt kann diesen Katalog von Hand nach feinen Stimmungen verschlagworten.
-- **Starre Genres verfehlen echte Hörsituationen:** Klassische Etiketten wie *„Pop"*, *„Rock"* oder *„Indie"* sind viel zu grob für konkrete Alltagskontexte wie *„Konzentriertes Programmieren um 23 Uhr"*, *„Regnerischer Sonntagmorgen"* oder *„Intervalltraining im Fitnessstudio"*.
+- **Starre Genres verfehlen echte Hörsituationen:** Grobe Kategorien wie *„Pop"*, *„Rock"* oder *„Indie"* liefern keine treffsicheren Empfehlungen für konkrete Alltagskontexte wie *„Konzentriertes Programmieren um 23 Uhr"*, *„Regnerischer Sonntagmorgen"* oder *„Intervalltraining im Fitnessstudio"*.
 - **Cold-Start-Problem neuer Künstler:** Täglich erscheinen zehntausende neue Titel unbekannter Musikerinnen und Musiker. Ein System, das nur auf globale Klick-Rekorde schaut, würde neue Künstler niemals entdecken.
 
 :::slides-only{minutes="2" subtitle="Case Study Teil 1 · Ausgangsproblem"}
 ### Warum Spotify bei > 100 Mio. Songs unüberwachtes Lernen braucht
 - **Skalierungs-Realität:** $100\text{ Mio. Songs} \times 3\text{ Min.} \approx \mathbf{570\text{ Jahre}}$ reine Hörzeit; manuelle Kuratierung ist unmöglich.
-- **Schwäche starrer Genre-Tags:** Etiketten wie *„Pop"* oder *„Electronic"* erfassen keine feinen Hörstimmungen (*Fokus*, *Late Night*, *Workout*).
+- **Schwäche starrer Genres:** Grobe Kategorien wie *„Pop"* oder *„Electronic"* liefern keine passenden Empfehlungen für feine Hörstimmungen (*Fokus*, *Late Night*, *Workout*).
 - **Cold-Start-Problem:** Neue Lieder und Nischen-Künstler haben anfangs kaum Klicks, tauchen aber früh in ersten thematischen Nutzer-Playlists auf [@chen2018spotify].
 - **System-Anforderung (aus VL 01):** Training darf offline Stunden dauern, aber die Empfehlung beim Abspielen muß online in **wenigen Millisekunden** stehen!
 
-> **Design-Idee:** Statt Musikexperten nach Etiketten zu fragen, nutzt Spotify Millionen **öffentlicher Nutzer-Playlists** als implizites kollektives Hörgedächtnis.
+> **Design-Idee:** Statt redaktionell gepflegter Empfehlungen nutzt Spotify Millionen **öffentlicher Nutzer-Playlists** als implizites kollektives Hörgedächtnis.
 <!-- notes -->
 Die 570-Jahre-Rechnung kurz wirken lassen und direkt die Verbindung zu System Design aus Vorlesung 01 (Instagram/YouTube) ziehen: Wir haben einen gigantischen Katalog (> 100 Mio. Items) und ein striktes Millisekunden-Budget beim Abruf.
 :::
@@ -549,91 +681,203 @@ Wie baut man daraus eine vollautomatische, in Millisekunden antwortende Empfehlu
 
 > **Architektur-Kniff:** Das teure Lernen der Vektoren und Cluster läuft **offline** im Hintergrund; zur **Online-Laufzeit** muß das System nur noch im passenden lokalen Cluster nach den nächsten Nachbarn suchen!
 <!-- notes -->
-Hier schließt sich der Kreis zu Vorlesung 01 (Instagram & YouTube Candidate Retrieval): Dort hatten wir versprochen zu erklären, wie eine Plattform in unter 20 Millisekunden aus 100 Millionen Medien die besten 200 Kandidaten herausfischt. Genau diese vier Boxen sind die Antwort!
+Hier schließt sich der Kreis zu Vorlesung 01 (Instagram & YouTube Candidate Retrieval): In Box 1 betonen, daß gemeinsames Auftreten von Songs echtes Hörverhalten und -stimmung abbildet; in Box 2 erklären, warum 128 Dimensionen gewählt werden (genug Ausdruckskraft für feine Nuancen, aber kompakt genug im RAM für Millisekunden-Suche über 100 Mio. Vektoren).
 :::
 
 Verfolgen wir die vier Stufen nun konkret Schritt für Schritt an einem anschaulichen Ausschnitt:
 
 **Schritt 1 (Unstrukturierte Playlists als Rohsignal) & Schritt 2 (Transformation in 128-D-Embeddings):**
-Millionen Hörerinnen und Hörer stellen weltweit eigene Playlists für bestimmte Stimmungen zusammen, etwa *„Late Night"* mit `[Blinding Lights, Starboy, The Night We Met]` oder *„Synthwave"* mit `[Blinding Lights, Midnight City, Resonance]`. In der Datenbank stehen natürlich eindeutige Track-IDs. Das Embedding-Modell (**Item2Vec** [@barkan2016item2vec], analog zu **Word2Vec** [@mikolov2013word2vec]) behandelt jede Playlist als „Satz" und jeden Song als „Wort". Weil *Blinding Lights* (The Weeknd) und *Midnight City* (M83) über tausende unabhängige Playlists hinweg immer wieder in ähnlichen Nachbarschaften gespeichert werden, lernt das Modell für beide Songs sehr ähnliche 128-dimensionale Koordinatenvektoren (im illustrativen Zahlenbeispiel unten etwa `[0.428, -0.105, +0.891, ..., +0.034]` und `[0.395, -0.112, +0.844, ..., +0.051]`), während ein klassischer Rocksong wie *Sweet Child O' Mine* oder ein ruhiger *Lofi Study*-Beat in völlig anderen Regionen des 128-D-Raums landen:
+Millionen Hörerinnen und Hörer stellen weltweit eigene Playlists für bestimmte Stimmungen zusammen, etwa *„Late Night"* mit `[Blinding Lights, Starboy, The Night We Met]` oder *„Synthwave"* mit `[Blinding Lights, Midnight City, Resonance]`. Das Embedding-Modell (**Item2Vec** [@barkan2016item2vec], analog zu **Word2Vec** [@mikolov2013word2vec]) behandelt jede Playlist als „Satz" und jeden Song als „Wort". **Warum wählt man in der Praxis häufig genau $d = 128$ Dimensionen?** Die Zahl ist ein bewährter technischer Kompromiß: Mit nur 3 oder 10 Zahlen ließen sich tausende feine Subkulturen, Sprachen und Stimmungen von 100 Millionen Liedern nicht trennscharf abbilden; bei 4.096 Zahlen pro Song würden dagegen Hauptspeicherbedarf ($100\text{ Mio.} \times 128 \times 4\text{ Byte} \approx 51\text{ GB}$ gegenüber $> 1{,}6\text{ TB}$!) und Abrufzeit explodieren, außerdem steigt das Risiko von Überanpassung. In 128 Dimensionen erkennt man ähnlichen Playlist-Kontext unmittelbar am **geringen Vektorabstand**: *Blinding Lights* und *Midnight City* erhalten sehr ähnliche Koordinaten, während *Sweet Child O' Mine* oder *Lofi Study* weit entfernt liegen:
 
 :::slides-and-book{minutes="3" subtitle="Case Study Spotify · Schritt 1 & 2"}
 #### Schritt 1 & 2: Von öffentlichen Playlists zu 128-D Song-Embeddings
-<div class="ml-cols">
+<div class="ml-cols ml-book-stack">
 <div class="ml-img-card">
-<img src="/figures/03-orig-spotify-schritt1.png" alt="Schritt 1 Input: Fünf unstrukturierte Nutzer-Playlists wie Late Night, Chill Beats, Rock Hits, Synthwave und Focus & Study mit jeweils drei beispielhaften Songtiteln" style="background:#ffffff;padding:4px;max-height:245px;object-fit:contain;" />
-<span><strong>Schritt 1 (Rohdaten):</strong> Millionen öffentliche Playlists spiegeln echtes Hörverhalten statt starrer Genres wider [@chen2018spotify].</span>
+<img src="/figures/03-orig-spotify-schritt1.png" alt="Schritt 1 Input: Fünf unstrukturierte Nutzer-Playlists wie Late Night, Chill Beats, Rock Hits, Synthwave und Focus & Study mit jeweils drei beispielhaften Songtiteln" style="background:#ffffff;padding:6px;" />
+<span><strong>Schritt 1 (Rohdaten):</strong> Gemeinsames Auftreten in Millionen Playlists bildet echtes Hörverhalten und -stimmung ab [@chen2018spotify].</span>
 </div>
 <div class="ml-img-card">
-<img src="/figures/03-orig-spotify-schritt2.png" alt="Schritt 2 Embedding-Tabelle: Vier Songs Blinding Lights, Midnight City, Sweet Child O' Mine und Lofi Study dargestellt als Zeilen mit 128 gelernten Zahlenwerten von Dim 1 bis Dim 128" style="background:#ffffff;padding:4px;max-height:245px;object-fit:contain;" />
-<span><strong>Schritt 2 (Item2Vec, Beispielwerte):</strong> <em>Blinding Lights</em> und <em>Midnight City</em> erhalten ähnliche 128-D-Vektoren [@barkan2016item2vec].</span>
+<img src="/figures/03-orig-spotify-schritt2.png" alt="Schritt 2 Embedding-Tabelle: Vier Songs Blinding Lights, Midnight City, Sweet Child O' Mine und Lofi Study dargestellt als Zeilen mit 128 gelernten Zahlenwerten von Dim 1 bis Dim 128" style="background:#ffffff;padding:6px;" />
+<span><strong>Schritt 2 (128-D Item2Vec, Beispielwerte):</strong> Ähnlicher Playlist-Kontext erzeugt geringen Vektorabstand (<em>Blinding Lights</em> &harr; <em>Midnight City</em>) [@barkan2016item2vec].</span>
 </div>
 </div>
 
 > **Aha-Moment:** Keine einzige der 128 Spalten wurde von einem Menschen benannt oder ausgefüllt; der gesamte Vektorraum entsteht unüberwacht aus gemeinsamem Playlist-Auftreten!
 <!-- notes -->
-Links zeigen, wie Blinding Lights sowohl in Playlist #1 (Late Night) als auch in Playlist #4 (Synthwave, zusammen mit Midnight City) auftaucht. Rechts in der 128-D-Tabelle (explizit als illustrative Beispielwerte gekennzeichnet) vergleichen: Zeile 1 (Blinding Lights: 0.428, -0.105, +0.891) und Zeile 2 (Midnight City: 0.395, -0.112, +0.844) liegen fast aufeinander, während Sweet Child O' Mine (-0.712, +0.540) weit entfernt liegt.
+Durch die entfernten Weißränder sind beide Originaltafeln jetzt deutlich größer lesbar: Links taucht Blinding Lights sowohl in Playlist #1 (Late Night) als auch in Playlist #4 (Synthwave, zusammen mit Midnight City) auf. Rechts in der 128-D-Tabelle liegen Blinding Lights (0.428, -0.105, +0.891) und Midnight City (0.395, -0.112, +0.844) eng beieinander.
 :::
 
 **Schritt 3 (Vorfilterung über K-Means-Clustering) & Schritt 4 (Millisekunden-Empfehlung per ANN):**
-Selbst mit fertigen 128-D-Vektoren wäre eine exakte Abstandsberechnung zwischen Ihrem gerade gehörten Lied und **allen 100 Millionen Katalog-Songs** bei Millionen gleichzeitigen Nutzern viel zu rechenintensiv. Deshalb unterteilt **K-Means** den 128-dimensionalen Vektorraum offline in tausende grobe Nachbarschafts-Cluster (die der Mensch zur Kontrolle per t-SNE oder UMAP in 2D sichtbar machen kann, siehe links). Hört eine Studentin nun *Blinding Lights* (roter Stern rechts), muß die **Approximate-Nearest-Neighbor-Suche (ANN)** zur Laufzeit nur noch das zugehörige lokale Cluster (und ggf. ein bis zwei angrenzende Nachbarcluster) durchsuchen und liefert in wenigen Millisekunden die engsten Vektornachbarn (*Starboy*, *Midnight City*, *Resonance*) als nächste Wiedergabevorschläge:
+Selbst mit kompakten 128-D-Vektoren wäre eine exakte Abstandsberechnung zwischen Ihrem gerade gehörten Lied und **allen 100 Millionen Katalog-Songs** bei Millionen gleichzeitigen Nutzern viel zu rechenintensiv. Deshalb unterteilt **K-Means** den 128-dimensionalen Vektorraum offline in tausende grobe Nachbarschafts-Cluster (die der Mensch zur Kontrolle per t-SNE oder UMAP in 2D sichtbar machen kann). Hört eine Studentin nun *Blinding Lights* (roter Stern), muß die **Approximate-Nearest-Neighbor-Suche (ANN)** zur Laufzeit nur noch das zugehörige lokale Cluster (und ein bis zwei angrenzende Nachbarcluster) durchsuchen und liefert in wenigen Millisekunden die engsten Vektornachbarn (*Starboy*, *Midnight City*, *Resonance*) als nächste Wiedergabevorschläge:
 
 :::slides-and-book{minutes="3" subtitle="Case Study Spotify · Schritt 3 & 4"}
 #### Schritt 3 & 4: K-Means-Vorfilterung & Echtzeit-Suche (ANN)
-<div class="ml-cols">
+<div class="ml-cols ml-book-stack">
 <div class="ml-img-card">
-<img src="/figures/03-orig-spotify-schritt3.png" alt="Schritt 3 Clustering im Vektorraum als vereinfachte 2D-t-SNE-Projektion mit drei klar getrennten Stimmungs-Clustern Lo-Fi/Study oben, Synthwave/Pop rechts und Classic Rock unten links" style="background:#ffffff;padding:4px;max-height:245px;object-fit:contain;" />
+<img src="/figures/03-orig-spotify-schritt3.png" alt="Schritt 3 Clustering im Vektorraum als vereinfachte 2D-t-SNE-Projektion mit drei klar getrennten Stimmungs-Clustern Lo-Fi/Study oben, Synthwave/Pop rechts und Classic Rock unten links" style="background:#ffffff;padding:6px;" />
 <span><strong>Schritt 3 (K-Means-Index):</strong> Teilt Millionen Songs in tausende Cluster (2D-Darstellung per t-SNE [@vandermaaten2008tsne]).</span>
 </div>
 <div class="ml-img-card">
-<img src="/figures/03-orig-spotify-schritt4.png" alt="Schritt 4 Empfehlung via Nearest Neighbors: Um den aktuellen Song Blinding Lights als roter Stern spannt sich ein lokaler Suchradius, der Starboy, Midnight City und Resonance als nächste Nachbarn findet" style="background:#ffffff;padding:4px;max-height:245px;object-fit:contain;" />
+<img src="/figures/03-orig-spotify-schritt4.png" alt="Schritt 4 Empfehlung via Nearest Neighbors: Um den aktuellen Song Blinding Lights als roter Stern spannt sich ein lokaler Suchradius, der Starboy, Midnight City und Resonance als nächste Nachbarn findet" style="background:#ffffff;padding:6px;" />
 <span><strong>Schritt 4 (ANN-Abruf):</strong> Findet im lokalen Cluster in Millisekunden die nächsten Nachbarn (illustrative 2D-Sicht).</span>
 </div>
 </div>
 
-> **Technischer & wirtschaftlicher Hebel:** Kein manuelles Tagging, Millisekunden-Latenz dank K-Means-Vorfilterung und ein starker **Netzwerkeffekt**: Je mehr Playlists Nutzer erstellen, desto präziser werden die Embeddings!
+> **Technischer & wirtschaftlicher Hebel:** Kein manuelles Tagging, Millisekunden-Latenz dank K-Means-Vorfilterung und ein starker **Netzwerkeffekt**: Je mehr Playlists Nutzer erstellen, desto präziser werden die Empfehlungen!
 <!-- notes -->
 Links betonen: Das Clustering läuft im echten 128-D-Raum (nicht auf dem 2D-t-SNE-Bild, das dient nur uns Menschen zur Anschauung!). Rechts zeigen: Statt 100 Millionen Abstände zu rechnen, prüft ANN nur wenige tausend Kandidaten rund um das passende Clusterzentrum und antwortet in unter 20 Millisekunden.
 :::
 
 *(Ausblick auf das reale Gesamtsystem: Um selbst einen funkelnagelneuen Song zu empfehlen, der noch in **gar keiner** Playlist liegt, kombiniert Spotify diese Playlist-Embeddings zusätzlich mit Audio-Spektrogramm-Netzen aus **Vorlesung 8** sowie einem überwachten Ranking-Modell aus **Akt II & III**, das im zweiten Schritt Ihre persönliche Skip- und Hörhistorie einrechnet.)*
 
+:::slides-only{layout="section" minutes="0.5"}
+# Case Study Teil 2: Online Retail
+## Vom Streaming-Katalog zur Unternehmenspraxis: Segmente, Ausreißer & Warenkörbe
+:::
+
 ### Teil 2: Hands-on-Fallstudie auf dem UCI Online Retail Datensatz
 
-Gehen wir von der Streaming-Plattform direkt in die klassische Unternehmenspraxis eines mittelständischen Online-Händlers. Der frei unter **CC BY 4.0** veröffentlichte **UCI Online Retail Datensatz** von **Daqing Chen** [@chen2015onlineretail] enthält **541.909 reale Bestellpositionen** eines britischen Geschenkartikel-Versenders aus den Jahren 2010/2011. An diesem einzigen Datensatz sehen Sie exemplarisch, wie eng **Data Cleaning (Vorlesung 2)** und **alle unüberwachten Verfahren (Vorlesung 3)** in der Praxis ineinandergreifen:
+Nach der globalen Streaming-Architektur wechseln wir bewußt die Perspektive in ein klassisches mittelständisches Handelsunternehmen: Wie führt man auf einer ganz normalen Bestelldatenbank Schritt für Schritt eine vollständige unüberwachte Analyse von den schmutzigen Rohdaten bis zu belastbaren Kundensegmenten, Ausreißer-Prüfungen und Warenkorbregeln durch?
 
-1. **Datenbereinigung vor dem Modellieren:** Ein erster Blick mit `df.isna().sum()` und in die Rechnungsnummern `InvoiceNo` offenbart drei typische Rohdaten-Hürden: **9.288 Zeilen** beginnen mit dem Buchstaben `C` (stornierte Bestellungen / *Cancellations*), bei **1.454 Zeilen** fehlt die Artikelbeschreibung `Description`, und bei **135.080 Zeilen** (Gastbestellungen) fehlt die `CustomerID`. Würden Sie Stornos mit negativen Mengen ungeprüft in ein Umsatz-Clustering schicken, entstünden unsinnige Geistergruppen!
-2. **Kundensegmentierung per RFM & K-Means ($n = 4.338$ Kunden):** Für alle bereinigten Käufe mit bekannter Kundennummer aggregieren wir pro Kunde drei bewährte Verhaltenskennzahlen (*RFM-Modell*): **Recency** (Tage seit dem letzten Einkauf), **Frequency** (Anzahl Bestellungen) und **Monetary** (Gesamtumsatz in £). Weil Bestellhäufigkeit und Umsatz extrem rechtsschief verteilt sind (Median `674,50 £`, Maximum `280.206 £`!), wenden wir zuerst eine `log1p`-Transformation, anschließend den `StandardScaler` und danach **K-Means mit $k = 4$** an:
+Grundlage ist der frei unter **CC BY 4.0** veröffentlichte **UCI Online Retail Datensatz** von **Daqing Chen** (London South Bank University [@chen2015onlineretail]). Er dokumentiert sämtliche **541.909 Bestellpositionen** eines britischen Online-Händlers für Geschenkartikel und Wohnaccessoires zwischen dem `01.12.2010` und dem `09.12.2011`.
+
+#### Schritt 1: Blick in die Rohdaten & gezielte Datenbereinigung (*Data Cleaning*)
+
+Jede Zeile der Rohdatei entspricht **einer einzelnen Rechnungsposition** (nicht einem ganzen Einkauf!). Ein Blick auf vier exemplarische Originalzeilen zeigt sofort die Struktur und die versteckten Tücken des Datensatzes:
+
+| `InvoiceNo` | `StockCode` | `Description` | `Quantity` | `InvoiceDate` | `UnitPrice` (£) | `CustomerID` | `Country` |
+|---|---|---|---|---|---|---|---|
+| `536365` | `85123A` | `WHITE HANGING HEART T-LIGHT HOLDER` | `6` | `2010-12-01 08:26` | `2,55` | `17850` | `United Kingdom` |
+| `536365` | `71053` | `WHITE METAL LANTERN` | `6` | `2010-12-01 08:26` | `3,39` | `17850` | `United Kingdom` |
+| `536365` | `84406B` | `CREAM CUPID HEARTS COAT HANGER` | `8` | `2010-12-01 08:26` | `2,75` | `17850` | `United Kingdom` |
+| **`C536379`** | `D` | `Discount` | **`-1`** | `2010-12-01 09:41` | `27,50` | `14527` | `United Kingdom` |
+
+*Tabelle 2: Originalausschnitt aus `Online Retail.xlsx` [@chen2015onlineretail]: Die ersten drei Zeilen gehören zur selben Bestellung (`InvoiceNo = 536365`); die vierte Zeile mit vorangestelltem `C` ist eine Storno- bzw. Rabattbuchung mit negativer Menge.*
+
+Eine systematische Qualitätsprüfung mit `df.isna().sum()` und Filterabfragen (wie in Vorlesung 2 gelernt) deckt vier Datenprobleme auf, die wir vor jedem Algorithmus sauber behandeln müssen:
+1. **9.288 Storno-Positionen (`InvoiceNo` beginnt mit `"C"`):** Jedes vorangestellte `C` steht für *Cancellation* (Stornierung oder Gutschrift mit negativer Stückzahl). Blieben diese Zeilen im Datensatz, würden sie Umsätze künstlich verzerren und bei der Warenkorbanalyse abgebrochene Käufe als echte Empfehlungen mitzählen!
+2. **1.454 Zeilen ohne Artikelbeschreibung (`Description` ist `NaN`)** sowie Buchungszeilen mit `Quantity <= 0` oder `UnitPrice <= 0` (Lagerkorrekturen, Gratis-Muster).
+3. **135.080 Zeilen ohne Kundennummer (`CustomerID` ist `NaN`):** Rund ein Viertel aller Zeilen stammt von Gastbestellungen ohne registriertes Kundenkonto.
+4. **Bewußte Gabelung der Pipeline:** Für die **Kundensegmentierung (RFM)** müssen wir Einkäufe über das ganze Jahr pro Person zusammenfassen; dafür sind Zeilen ohne `CustomerID` unbrauchbar, und nach Bereinigung bleiben **397.884 gültige Kaufpositionen von 4.338 eindeutigen Kunden**. Für die **Warenkorbanalyse (Schritt 5)** müssen wir dagegen nur wissen, welche Artikel auf *derselben Rechnung* (`InvoiceNo`) standen; dort behalten wir Gastbestellungen bewußt bei, um kein wertvolles Kaufmuster zu verschenken!
+
+```python
+import pandas as pd
+
+df = pd.read_excel("Online Retail.xlsx")
+df["InvoiceNo"] = df["InvoiceNo"].astype(str)
+df["Description"] = df["Description"].str.strip()
+
+# 1. Stornos ("C..."), leere Artikelnamen sowie Null-/Negativpreise entfernen
+valid = df[
+    (~df["InvoiceNo"].str.startswith("C"))
+    & df["Description"].notna()
+    & (df["Quantity"] > 0)
+    & (df["UnitPrice"] > 0)
+].copy()
+valid["LineTotal"] = valid["Quantity"] * valid["UnitPrice"]
+
+# 2. Für Kundensegmentierung: nur Zeilen mit bekannter CustomerID (397.884 Zeilen -> 4.338 Kunden)
+cust_sales = valid.dropna(subset=["CustomerID"]).copy()
+```
+
+#### Schritt 2: Feature Engineering mit dem RFM-Modell & Diagnose der extremen Schiefe
+
+Auf einer rohen Bestellpositionstabelle kann K-Means noch keine Kunden gruppieren, weil ein Stammkunde dort mit hunderten Einzelzeilen vertreten ist und ein Einmalkäufer nur mit einer einzigen. Wir verdichten die `397.884` Zeilen daher per `groupby("CustomerID")` auf **eine Profilzeile pro Kunde** mit den drei klassischen **RFM-Verhaltensmerkmalen** (Stichtag `ref_date` ist ein Tag nach der letzten Rechnung im Datensatz, also der `10.12.2011`):
+
+```python
+ref_date = cust_sales["InvoiceDate"].max() + pd.Timedelta(days=1)
+
+rfm = cust_sales.groupby("CustomerID").agg(
+    Recency=("InvoiceDate", lambda s: (ref_date - s.max()).days),
+    Frequency=("InvoiceNo", "nunique"),
+    Monetary=("LineTotal", "sum"),
+)
+```
+
+Ein Blick auf `rfm.describe()` über alle **4.338 Kunden** offenbart, warum ein direkter Aufruf von K-Means hier katastrophal scheitern würde:
+- **Recency ($R$, Tage seit letztem Kauf):** Minimum `1` Tag, Median `51` Tage, Mittelwert `92,5` Tage, Maximum `374` Tage.
+- **Frequency ($F$, Anzahl getrennter Bestellungen):** Minimum `1`, Median `2` Bestellungen, 75 %-Quantil `5` Bestellungen, aber das Maximum liegt bei **`209` Bestellungen** (fast jeden zweiten Werktag eine Bestellung!).
+- **Monetary ($M$, Gesamtumsatz in £):** Minimum `3,75 £`, **Median `674,50 £`**, 75 %-Quantil `1.661,70 £`, Mittelwert `2.054,30 £`, aber das Maximum schießt auf **`280.206 £`** hoch (mehr als das **415-fache** des typischen Kunden!).
+
+#### Schritt 3: Warum `log1p` + `StandardScaler` vor `KMeans` unverzichtbar sind (mit Gegenprobe)
+
+Um diese extrem rechtsschiefen und in völlig verschiedenen Einheiten (Tage, Bestellanzahl, Pfund) gemessenen Spalten für die euklidische Abstandsmessung tauglich zu machen, verketten wir drei präzise abgestimmte Schritte:
 
 ```python
 import numpy as np
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
 
-X_rfm = np.column_stack([
-    rfm["Recency"],
+X_rfm_log = np.column_stack([
+    np.log1p(rfm["Recency"]),
     np.log1p(rfm["Frequency"]),
     np.log1p(rfm["Monetary"]),
 ])
-X_rfm_scaled = StandardScaler().fit_transform(X_rfm)
-rfm["Segment"] = KMeans(n_clusters=4, random_state=42, n_init=10).fit_predict(X_rfm_scaled)
+X_rfm_scaled = StandardScaler().fit_transform(X_rfm_log)
+rfm["Segment"] = KMeans(n_clusters=4, random_state=0, n_init=10).fit_predict(X_rfm_scaled)
 ```
 
-Erst nach dem Clustering inspizieren wir die vier Gruppenprofile und vergeben sprechende Namen. Das Ergebnis enthüllt eine massive wirtschaftliche Konzentration:
+- **Was leistet `np.log1p(x)` $= \ln(1 + x)$?** Der Logarithmus übersetzt riesige absolute Euro-Sprünge in **relative Größenordnungen**: Zwischen einem `50 £`-Kleinkäufer und einem `500 £`-Kunden liegt derselbe Faktor 10 wie zwischen `500 £` und `5.000 £` oder zwischen `5.000 £` und `50.000 £`. Auf der Rohskala lägen die ersten beiden nur `450 £` auseinander, die letzten beiden dagegen `45.000 £`; auf der Log-Skala sind beide Abstände exakt gleich groß ($\Delta \approx 2{,}30$). Das `+1` verhindert lediglich mathematische Undefiniertheit bei Nullwerten ($\ln(1 + 0) = 0$).
+- **Was leistet `StandardScaler`?** Selbst nach der Log-Transformation besitzen Log-Tage (Wertebereich `0,7` bis `5,9`), Log-Bestellungen (`0,7` bis `5,3`) und Log-Umsatz (`1,6` bis `12,5`) unterschiedliche Mittelwerte und Streuungen. Die z-Score-Standardisierung bringt alle drei Achsen auf Mittelwert `0` und Standardabweichung `1`, damit K-Means Aktualität, Treue und Umsatz gleich gewichtet.
+- **Die harte Gegenprobe (Was passiert auf genau diesen Daten *ohne* `log1p` und `StandardScaler`?):** Führen Sie `KMeans(n_clusters=4)` direkt auf den unvorbereiteten `rfm`-Rohwerten aus, zählt rechnerisch nur die quadrierte Pfund-Spalte: **Cluster 0 verschluckt 4.300 der 4.338 Kunden (99,1 %!) in einem einzigen Riesenklumpen**, während die übrigen drei Cluster lediglich **31**, **5** und **2** extreme Großhändler abtrennen. Ohne `log1p` und `StandardScaler` lernen Sie über 99 % Ihrer Kundschaft buchstäblich gar nichts!
 
-:::slides-and-book{minutes="3" subtitle="Case Study Teil 2 · Kundensegmentierung"}
-#### 4.338 reale Online-Shop-Kunden mit K-Means in vier RFM-Segmente teilen
+#### Schritt 4: Wertebereiche und Geschäftsstrategie der vier Kundensegmente
+
+Transformieren wir die gefundenen vier Gruppen zurück in echte Tage, Bestellungen und britische Pfund, entsteht ein glasklares Bild der Kundenbasis:
+
+| Durch Menschen definierter Segmentname | Anzahl Kunden (Anteil) | Anteil am Gesamtumsatz | Wann letzter Kauf? (*Recency*: Median & IQR) | Bestellungen (*Frequency*: Median & IQR) | Wie viel Geld? (*Monetary*: Median, IQR & Spannweite) | Konkrete operative Maßnahme |
+|---|---|---|---|---|---|---|
+| **1. Stammkunden** | **714** (16,5 %) | **64,8 %** (~65 %) | Vor **8 Tagen** (IQR `3–16` Tage) | **10 Käufe** (IQR `7–15`, bis `209`) | Median **3.739 £** (IQR `2.361–6.393 £`, Min–Max `809–280.206 £`) | VIP-Betreuung, früher Zugang zu neuen Kollektionen, bevorzugter Versand; keine pauschalen Rabatte nötig. |
+| **2. Solide Käufer** | **1.168** (26,9 %) | **23,7 %** (~24 %) | Vor **57 Tagen** (IQR `31–89` Tage) | **4 Käufe** (IQR `3–5`, bis `14`) | Median **1.352 £** (IQR `925–2.030 £`, Min–Max `322–77.184 £`) | Saisonale Produktempfehlungen (aus Warenkorbregeln!) nach ~45 Tagen Inaktivität, um den Übergang ins Stammkundensegment zu fördern. |
+| **3. Gelegenheitskäufer** | **832** (19,2 %) | **5,2 %** (~5 %) | Vor **17 Tagen** (IQR `8–25`, max. `51` Tage) | **2 Käufe** (IQR `1–3`, bis `7`) | Median **483 £** (IQR `290–732 £`, Min–Max `35–3.861 £`) | Frische Neukunden mit kleinem Korb: zeitnaher Zweitkauf-Anreiz oder Mindestbestellwert-Schwelle für kostenlosen Versand. |
+| **4. Abgewandert** | **1.624** (37,4 %) | **6,2 %** (~6 %) | Vor **174 Tagen** (IQR `81–264`, bis `374` Tage) | **1 Kauf** (IQR `1–2`, bis `6`) | Median **297 £** (IQR `164–438 £`, Min–Max `4–2.169 £`) | Einmaliger, automatisierter Rückgewinnungs-Test; kein teures Werbebudget verschwenden, falls keine Reaktion erfolgt. |
+
+*Tabelle 3: Vollständiges empirisches Profil (Median, Interquartilsabstand Q25–Q75 sowie Minimum–Maximum) und abgeleitete Maßnahmen für die vier K-Means-Segmente auf dem UCI Online Retail Datensatz ($n = 4.338$ Kunden [@chen2015onlineretail]).*
+
+Beachten Sie insbesondere den Unterschied zwischen Segment 3 und Segment 4: Beide weisen relativ niedrige Gesamtumsätze auf (`483 £` vs. `297 £`), doch während Segment 3 erst vor im Median **17 Tagen** aktiv eingekauft hat (hohes Entwicklungspotential!), liegt der letzte Kauf in Segment 4 bereits **174 Tage** (fast ein halbes Jahr) zurück. Erst die dreidimensionale Kombination aus $R$, $F$ und $M$ trennt vielversprechende Neukunden sauber von Karteileichen!
+
+:::slides-and-book{minutes="3" subtitle="Case Study Teil 2 · E-Commerce-Praxis (UCI Online Retail)"}
+#### Von Spotify zum Online-Handel: 4.338 Kunden in vier RFM-Segmente teilen
 
 ![Zweigeteilte Auswertung auf 4.338 Kunden des UCI Online Retail Datensatzes: Links Streudiagramm Recency in Tagen gegen logarithmischen Gesamtumsatz mit vier farblich getrennten Segmenten Stammkunden, Solide Käufer, Gelegenheitskäufer und Abgewandert; rechts Balkendiagramm der Umsatzanteile, in dem die 714 Stammkunden allein 65 Prozent des Gesamtumsatzes erwirtschaften](/figures/03-retail-rfm.png)
 
-*Abbildung 10: K-Means-Segmentierung ($k = 4$, nach Log-Transformation & z-Score-Skalierung) auf 4.338 Kunden des UCI Online Retail Datensatzes [@chen2015onlineretail].*
+*Abbildung 10: K-Means ($k = 4$, nach `log1p`-Entzerrung & `StandardScaler`) auf 4.338 Kunden des UCI Online Retail Datensatzes [@chen2015onlineretail]: Stammkunden (Median `8` Tage, `3.739 £`), Solide Käufer (`57` Tage, `1.352 £`), Gelegenheitskäufer (`17` Tage, `483 £`), Abgewandert (`174` Tage, `297 £`).*
 
-> **Geschäftserkenntnis:** Lediglich **714 Stammkunden (16,5 % der Kundenbasis)** erwirtschaften **65 % des gesamten Jahresumsatzes**, während **1.624 abgewanderte Einmalkäufer (37 %)** nur 6 % beitragen!
+> **Warum `log1p` + Skalierung?** Ohne Vorverarbeitung wirft K-Means **4.300 von 4.338 Kunden (99,1 %) in einen einzigen Topf**; erst entzerrt & skaliert zeigt sich, daß **714 Stammkunden (16,5 %)** allein **65 % des Umsatzes** tragen!
 <!-- notes -->
-Hier sieht jeder sofort, wie aus dem abstrakten K-Means-Algorithmus harte Unternehmenssteuerung wird: Ohne Skalierung und Log-Transformation hätte K-Means nur 5 Großhändler in ein Cluster gesteckt und 4.333 Kunden in einen einzigen Klumpen geworfen. Sauber skaliert schält K-Means vier klar handhabbare Kundengruppen heraus.
+Saubere Überleitung von Spotify zum Online-Shop: Nach 100 Mio. Songs schauen wir uns jetzt eine klassische Bestelldatenbank (UCI Online Retail, 541.909 Zeilen, nach Storno-Bereinigung 4.338 Kunden) an. Die Gegenprobe nennen: Ohne log1p und StandardScaler landen 4.300 Kunden in Cluster 0 und 31 / 5 / 2 Großhändler in den anderen drei Clustern! Mit log1p + StandardScaler trennen sich Stammkunden (letzter Kauf Median 8 Tage, 3.739 Pfund) sauber von Soliden Käufern (57 Tage, 1.352 Pfund), frischen Gelegenheitskäufern (17 Tage, 483 Pfund) und Abgewanderten (174 Tage, 297 Pfund).
 :::
 
-3. **Großhändler-Anomalien & Warenkorbregeln im selben Datensatz:** Wenden wir zusätzlich **Isolation Forest** (`contamination=0.01`) auf die 4.338 Kundenprofile an, isoliert der Algorithmus genau **44 extreme B2B-Wiederverkäufer** mit bis zu über 200 Bestellungen und sechsstelligen Jahresumsätzen (Abbildung 11 links), die völlig andere Konditionen benötigen als Privatkunden. Und gruppieren wir die britischen Einzelrechnungen per `groupby(['InvoiceNo', 'Description'])` zu booleschen Warenkörben (`True`/`False`), deckt der **Apriori-Algorithmus** (`min_support=0.02`) **76 belastbare Produktregeln** mit Lift-Werten bis über **22** auf (Abbildung 11 rechts, z. B. zusammengehörige Teetassen- und Gebäckdosen-Serien, die im Shop direkt als Set angeboten werden können):
+#### Schritt 5: Großhändler-Anomalien (`IsolationForest`) & Warenkorbregeln (`Apriori`) im Detail
+
+Auf exakt demselben Datensatz beantworten nun unsere beiden weiteren unüberwachten Werkzeuge zwei unmittelbare Folgefragen des Händler-Teams:
+
+1. **Welche Einzelkonten verhalten sich völlig anders als normale Privatkunden?**
+   Ein Aufruf von `IsolationForest(n_estimators=100, contamination=0.01, random_state=42)` auf den 4.338 Kundenprofilen markiert genau **44 Ausreißer-Konten** (Abbildung 11 links in Gelb). Schaut man diese 44 Punkte im Log-Log-Diagramm genauer an, erkennt man sofort **zwei wirtschaftlich grundverschiedene Ausreißer-Gruppen**:
+   - *Rechts oben (30 bis 209 Bestellungen, `10.000 £` bis `280.206 £` Umsatz):* Gewerbliche **B2B-Wiederverkäufer und Einrichtungshäuser**, die den Online-Shop wie einen Großhändler nutzen und eigene Rahmenverträge statt Endkunden-Marketing brauchen.
+   - *Links oben (nur 1 bis 2 Bestellungen, aber `77.184 £` bzw. `168.470 £` Umsatz!):* Seltene Einzel-Großaufträge. Prüft man diese beiden Kundennummern in den Rohdaten nach, entdeckt man eine faszinierende Besonderheit des Datensatzes: Es handelt sich um massive Einzelbestellungen (z. B. `80.995` Papier-Bastelvögel in einer einzigen Rechnung!), die wenige Minuten später in einer `C`-Storno-Rechnung komplett wieder storniert wurden! Ohne die Anomalieerkennung wäre dieser Buchungsfehler unbemerkt im Jahresumsatz von Segment 2 bzw. Segment 1 verschwunden!
+
+2. **Welche konkreten Produkte gehören im Shop als Set zusammen?**
+   Für die Warenkorbanalyse in Großbritannien (`18.194` bereinigte Rechnungen über `4.046` Artikel) gruppieren wir alle Positionen derselben `InvoiceNo` zu einer booleschen Matrix (`True`, sobald ein Artikel mindestens einmal im Korb lag) und starten den **Apriori-Algorithmus** (`mlxtend`):
+
+```python
+from mlxtend.frequent_patterns import apriori, association_rules
+
+basket_uk = (
+    valid[valid["Country"] == "United Kingdom"]
+    .groupby(["InvoiceNo", "Description"])["Quantity"]
+    .sum().unstack().fillna(0) > 0
+)
+freq_items = apriori(basket_uk, min_support=0.02, use_colnames=True)
+rules_uk = association_rules(freq_items, metric="lift", min_threshold=1.2)
+rules_uk = rules_uk.sort_values("lift", ascending=False)
+```
+
+   Warum taucht in Großbritannien übrigens **keine** `POSTAGE`-Falle wie zuvor bei den deutschen Bestellungen auf? Weil der Händler seinen Sitz in Großbritannien hat und Inlandspakete ohne separate Auslands-Portoposition (`POSTAGE`) abrechnet, während auf fast jeder deutschen Auslandsrechnung (`81,8 %`) `POSTAGE` als eigene Zeile verbucht wurde! Unter den gefundenen britischen Regeln ab `2 %` Mindest-Support stechen sofort hochgradig stimmige **Dekorations- und Geschirr-Serien** hervor:
+   - <span style="white-space:nowrap;">`{WOODEN STAR CHRISTMAS SCANDINAVIAN}` &rArr; `{WOODEN HEART CHRISTMAS SCANDINAVIAN}`:</span> Support `2,0 %` (`368` Körbe), Confidence **`76,8 %`**, **Lift `27,46`** (wird fast 28-mal häufiger zusammen gekauft als bei Zufall!).
+   - *Grüne + rosafarbene Regency-Teetasse* &rArr; *pinkfarbene Regency-Teetasse*: Support `2,7 %` (`493` Körbe), Confidence **`70,3 %`**, **Lift `18,20`** (wer zwei Farben der Geschirrserie sammelt, legt in 7 von 10 Fällen auch die dritte Farbe dazu).
+
+   Aus solchen Regeln mit hohem Lift leitet der Shop unmittelbar konkrete Maßnahmen ab: **3er-Sparbündel auf der Produktseite**, automatische *„Vervollständigen Sie Ihr Set"*-Hinweise im Warenkorb sowie benachbarte Lagerplätze im Versandzentrum, damit Picker zusammengehörige Artikel ohne Laufwege greifen können.
 
 :::slides-and-book{minutes="3" subtitle="Case Study Teil 2 · Anomalien & Warenkörbe"}
 #### Großhändler-Anomalien & 76 Warenkorbregeln im UCI Online Retail Datensatz
@@ -658,6 +902,11 @@ Beide Seiten kurz kontrastieren: Links oben links sieht man übrigens auch zwei 
 ## Zusammenfassung und Ausblick
 
 *Stufe 1 bis 3: Kritische Einordnung, Selbsttest und Perspektive*
+
+:::slides-only{layout="section" minutes="0.5"}
+# Zusammenfassung & Ausblick
+## Stärken, Grenzen & Brücke zum überwachten Lernen (Akt II)
+:::
 
 ### Entdecken, nicht beweisen: Stärken und Grenzen des unüberwachten Lernens
 
@@ -766,7 +1015,7 @@ Akt I rund abschließen: VL 01 hat den Systemrahmen gespannt, VL 02 das menschli
 **Leseempfehlungen zur Einordnung:**
 - **Lehrbuch-Einstieg (Open Access):** *James, Witten, Hastie, Tibshirani & Taylor (2023, ISLP, Kapitel 12: Unsupervised Learning)* [@james2023islp] erklärt PCA, K-Means und hierarchisches Clustering mit klaren Python-Beispielen und ist auf `statlearning.com` kostenlos abrufbar.
 - **Klassiker zu Clustering & Gütemaßen:** *Lloyd (1982)* [@lloyd1982kmeans] und *MacQueen (1967)* [@macqueen1967kmeans] sind die beiden Ursprungspublikationen zu K-Means; *Arthur & Vassilvitskii (2007)* [@arthur2007kmeanspp] begründen die heute übliche `k-means++`-Initialisierung; *Thorndike (1953)* [@thorndike1953elbow] legte den Grundstein der Ellbogen-Heuristik, *Rousseeuw (1987)* [@rousseeuw1987silhouettes] führte die Silhouetten-Analyse ein, und *Ester et al. (1996)* [@ester1996dbscan] präsentierten DBSCAN für beliebig geformte Cluster mit Rauschen.
-- **Anomalieerkennung, Projektion, Embeddings & Warenkörbe:** *Liu, Ting & Zhou (2008)* [@liu2008isolation] ist das überraschend leicht lesbare Originalpaper zum Isolation Forest; *Pearson (1901)* [@pearson1901pca], *van der Maaten & Hinton (2008)* [@vandermaaten2008tsne] und *McInnes, Healy & Melville (2018)* [@mcinnes2018umap] bilden das Fundament für PCA, t-SNE und UMAP; *Mikolov et al. (2013)* [@mikolov2013word2vec], *Barkan & Koenigstein (2016)* [@barkan2016item2vec] und *Chen et al. (2018)* [@chen2018spotify] zeigen den Weg von Wort- zu Song-Embeddings; *Agrawal, Imieliński & Swami (1993)* [@agrawal1993association] begründeten die Warenkorbanalyse (erprobt auf *Chens UCI Online Retail Datensatz* [@chen2015onlineretail]), und *Keegan & Eastwood (2023)* [@keegan2023xandr] dokumentieren am Xandr-Fall die gesellschaftliche Kehrseite automatischer Profilbildung.
+- **Anomalieerkennung, Projektion, Embeddings & Warenkörbe:** *Liu, Ting & Zhou (2008)* [@liu2008isolation] ist das überraschend leicht lesbare Originalpaper zum Isolation Forest; *Pearson (1901)* [@pearson1901pca], *van der Maaten & Hinton (2008)* [@vandermaaten2008tsne] und *McInnes, Healy & Melville (2018)* [@mcinnes2018umap] bilden das Fundament für PCA, t-SNE und UMAP (illustriert auf dem UCI-Zifferndatensatz von *Alpaydin & Kaynak, 1998* [@alpaydin1998digits]); *Mikolov et al. (2013)* [@mikolov2013word2vec], *Barkan & Koenigstein (2016)* [@barkan2016item2vec] und *Chen et al. (2018)* [@chen2018spotify] zeigen den Weg von Wort- zu Song-Embeddings; *Agrawal, Imieliński & Swami (1993)* [@agrawal1993association] begründeten die Warenkorbanalyse (erprobt auf *Chens UCI Online Retail Datensatz* [@chen2015onlineretail]), und *Keegan & Eastwood (2023)* [@keegan2023xandr] dokumentieren am Xandr-Fall die gesellschaftliche Kehrseite automatischer Profilbildung.
 
 ### Weitere Links
 

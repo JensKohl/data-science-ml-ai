@@ -190,7 +190,11 @@ html.dark .chapter-prose th {
   background-color: var(--color-dark-surface);
 }
 
-/* Inline code */
+/* Inline code & inline KaTeX line-wrap protection */
+.chapter-prose .katex {
+  white-space: nowrap;
+}
+
 .chapter-prose :not(pre) > code {
   font-family: var(--font-mono);
   font-size: 0.86em;
