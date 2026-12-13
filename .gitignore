@@ -4,6 +4,7 @@
 original_material/
 assets/original/
 research/extracted/
+datasets/
 
 # Dependencies
 node_modules/

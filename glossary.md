@@ -30,3 +30,10 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Erklärbare KI (Explainable AI, XAI) | Explainable AI (XAI) | 09 | Verfahren zur Nachvollziehbarkeit von Modellentscheidungen |
 | Halluzination | Hallucination | 11 | Plausibel klingende, faktisch falsche Modellausgabe |
 | Belohnungsfunktion (Reward Function) | Reward Function | 13 | Rückmeldungssignal im Reinforcement Learning |
+| Clusteranalyse (Clustering) | Clustering | 03 | Einteilen ungelabelter Daten in Gruppen ähnlicher Objekte |
+| Clusterzentrum (Centroid) | Centroid | 03 | Arithmetischer Mittelpunkt aller Punkte eines Clusters |
+| Standardisierung (z-Score-Skalierung) | Standardization (z-score scaling) | 03 | Zentrieren auf Mittelwert 0 und Teilen durch Standardabweichung 1 |
+| Anomalieerkennung | Anomaly Detection | 03 | Automatisches Aufspüren stark abweichender Datenpunkte |
+| Dimensionsreduktion | Dimensionality Reduction | 03 | Projektion hochdimensionaler Daten auf wenige aussagekräftige Achsen |
+| Hauptkomponentenanalyse (PCA) | Principal Component Analysis (PCA) | 03 | Lineare Projektion entlang der Richtungen maximaler Varianz |
+| Assoziationsregeln (Warenkorbanalyse) | Association Rule Learning (Market Basket Analysis) | 03 | Entdecken häufig gemeinsam auftretender Artikelmengen |

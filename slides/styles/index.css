@@ -98,8 +98,8 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 0.25rem 0 0.45rem 0;
+  justify-content: safe center;
+  padding: 0.2rem 0 0.35rem 0;
   overflow: hidden;
 }
 
@@ -118,7 +118,19 @@
 }
 
 .slidev-layout li {
-  margin-bottom: 0.72rem;
+  margin-bottom: 0.62rem;
+}
+
+.slidev-layout li ul,
+.slidev-layout li ol {
+  margin-top: 0.28rem;
+  margin-bottom: 0.1rem;
+}
+
+.slidev-layout li li {
+  font-size: 0.98rem;
+  line-height: 1.38;
+  margin-bottom: 0.32rem;
 }
 
 .slidev-layout li:last-child {
@@ -229,14 +241,14 @@
 .slidev-layout table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.94rem;
-  margin: 0.2rem 0;
+  font-size: 0.84rem;
+  margin: 0.15rem 0;
 }
 
 .slidev-layout th {
   background: var(--ml-petrol);
   color: #ffffff;
-  padding: 0.52rem 0.75rem;
+  padding: 0.38rem 0.6rem;
   text-align: left;
   border: 1px solid #2b4452;
   font-weight: 600;
@@ -244,10 +256,19 @@
 
 .slidev-layout td {
   background: rgba(255, 255, 255, 0.035);
-  padding: 0.5rem 0.75rem;
+  padding: 0.36rem 0.6rem;
   border: 1px solid #2c3136;
   color: #eef2f5;
-  line-height: 1.42;
+  line-height: 1.32;
+}
+
+.slidev-layout table + p > em {
+  display: block;
+  text-align: center;
+  font-size: 0.74rem;
+  color: #9ba5b0;
+  line-height: 1.25;
+  margin-top: 0.25rem;
 }
 
 /* Images, SVG diagrams, and captions */
@@ -262,18 +283,14 @@
 }
 
 .slidev-layout .ml-body > p:has(> img) {
-  margin: 0.1rem 0 0.2rem 0;
+  margin: 0.05rem 0 0.15rem 0;
   text-align: center;
   flex: 0 1 auto;
   min-height: 0;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .slidev-layout .ml-body > p:has(> img) img {
-  max-height: 275px;
+  max-height: 252px;
 }
 
 .slidev-layout .ml-body > p:has(> img) + p {
@@ -477,15 +494,21 @@
   padding-left: 0;
   margin: 0;
   columns: 2;
-  column-gap: 1.8rem;
+  column-gap: 1.45rem;
 }
 
 .ml-bib-slide .ml-bib-list li {
   break-inside: avoid;
-  font-size: 0.78rem;
-  line-height: 1.38;
+  font-size: 0.67rem;
+  line-height: 1.26;
   color: #d6dfe7;
-  margin-bottom: 0.48rem;
+  margin-bottom: 0.26rem;
+}
+
+.ml-bib-dense .ml-bib-list li {
+  font-size: 0.58rem;
+  line-height: 1.2;
+  margin-bottom: 0.16rem;
 }
 
 .ml-bib-slide .ml-bib-num {

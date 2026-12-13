@@ -247,8 +247,9 @@ function buildBibliographySlide(orderedKeys, bibEntries, footerText, pageNum, to
     })
     .filter(Boolean);
 
+  const denseClass = items.length > 15 ? ' ml-bib-dense' : '';
   return {
-    frontmatter: 'class: ml-bib-slide',
+    frontmatter: `class: ml-bib-slide${denseClass}`,
     body: [
       '# Verwendete Quellen (IEEE)',
       '## Klickbare Primärliteratur dieser Vorlesung',
