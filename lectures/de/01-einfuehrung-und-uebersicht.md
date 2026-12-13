@@ -56,7 +56,7 @@ In Medien und Unternehmenspräsentationen werden die Begriffe **Data Science**, 
 In der **Data Science** stehen zunächst *Menschen* im Mittelpunkt: Sie formulieren eine konkrete Frage, beschaffen Daten, prüfen deren Qualität, visualisieren Zusammenhänge und ziehen belastbare Schlüsse. Im **Machine Learning** übergeben wir den Schritt der Mustererkennung an einen Algorithmus, der aus Beispielen eigenständig eine mathematische Beschreibung (ein Modell) lernt. **Deep Learning** ist ein besonders leistungsfähiger Teilbereich des Machine Learning, der mehrschichtige neuronale Netze einsetzt, um komplexe Signale wie Bilder, Sprache oder Audio zu verarbeiten. **Generative AI (GenAI)** und **KI-Agenten (AI Agents)** bauen wiederum auf solchen tiefen Netzen auf, um neue Texte, Bilder oder Code zu erzeugen und über Werkzeuge selbständig Aufgaben auszuführen.
 
 :::slides-and-book{minutes="3" subtitle="Begriffsklärung"}
-### Wie Data Science, KI, ML, Deep Learning und GenAI zusammenhängen
+#### Wie Data Science, KI, ML, Deep Learning und GenAI zusammenhängen
 
 <!-- include: assets/diagrams/01-taxonomie.mmd -->
 
@@ -72,7 +72,7 @@ Der grundlegende Paradigmenwechsel läßt sich an einer einfachen Gegenüberstel
 Sobald Sie jedoch eine E-Mail verläßlich als Spam erkennen, auf einem Mikroskopbild Malariaparasiten identifizieren oder einen deutschen Satz natürlich ins Englische übersetzen möchten, scheitern handgeschriebene Regeln. Jeder neue Spam-Trick und jede leicht veränderte Beleuchtung bricht starre Wenn-Dann-Bedingungen. Machine Learning dreht den Spieß um: Statt Regeln zu kodieren, liefern Sie dem Computer viele Beispiele (oft samt gewünschtem Ergebnis), und der Lernalgorithmus komprimiert die zugrunde liegenden Zusammenhänge in ein statistisches Modell.
 
 :::slides-and-book{minutes="3" subtitle="Kernprinzip"}
-### Klassische Programmierung vs. Machine Learning
+#### Klassische Programmierung vs. Machine Learning
 
 ![Gegenüberstellung von klassischer Programmierung links und Machine Learning rechts](/diagrams/01-regeln-vs-lernen.drawio.svg)
 
@@ -116,7 +116,7 @@ Direkt hier auf der Folie die Schieberegler bewegen! Studierende rufen Werte fü
 Bevor ein einziger Algorithmus trainiert wird, liefert oft schon eine gute Visualisierung erstaunliche Einsichten. Ein bekanntes und augenzwinkerndes Beispiel aus der Daten-Community (*r/dataisbeautiful* bzw. *r/popculturechat*) ist das sogenannte „Leo's Law“: Trägt man das Alter des Schauspielers Leonardo DiCaprio über die Jahre gegen das Alter seiner Partnerinnen auf, springt jedem Betrachter in weniger als zwei Sekunden eine scharfe Obergrenze bei 25 Jahren ins Auge. In einer trockenen Tabelle wäre dieses Muster leicht zu übersehen.
 
 :::slides-and-book{minutes="3" subtitle="Data Science im Alltag"}
-### Muster auf einen Blick: Was Data Science leistet
+#### Muster auf einen Blick: Was Data Science leistet
 
 ![Infografik Leo's Law: Alter von Leonardo DiCaprio im Zeitverlauf im Vergleich zum Alter seiner Partnerinnen mit Obergrenze bei 25 Jahren](/figures/01-orig-dicaprio.jpeg)
 
@@ -130,7 +130,7 @@ Humorvoller Eisbrecher aus den bestehenden Folien: Zeigt ohne jede Formel, was D
 Dasselbe Prinzip trägt weit über Popkultur hinaus: Städteplaner und Ökonomen kartieren Immobilienpreise nach geografischer Lage und Bevölkerungsdichte (wie im berühmten *California-Housing*-Datensatz, der uns in Vorlesung 4 wieder begegnet), und Sportanalysten zerlegen mit räumlichen Zonen-Heatmaps den Spielstil legendärer Fußballer wie Diego Maradona bei der Weltmeisterschaft 1986. Genau hier verläuft die Grenze zu Machine Learning: Solange wenige Variablen betrachtet werden, erkennt das menschliche Auge Muster brillant. Sobald jedoch tausende Merkmale, Millionen Pixel oder Milliarden Texte zusammenkommen, stößt manuelle Analyse an harte Grenzen.
 
 :::slides-and-book{minutes="2" subtitle="Data Science in der Praxis"}
-### Data Science in Wirtschaft, Planung & Sport
+#### Data Science in Wirtschaft, Planung & Sport
 <div class="ml-cols">
 <div class="ml-img-card">
 <img src="/figures/01-orig-california-housing.png" alt="Geografische Streudiagramm-Karte der Immobilienpreise in Kalifornien nach Längengrad, Breitengrad und Bevölkerung" />
@@ -176,7 +176,7 @@ Entscheidend ist die Trennung in zwei Phasen: Mit `fit` komprimiert der Algorith
 Künstliche Intelligenz wirkt in der öffentlichen Debatte oft wie eine Erfindung der letzten Jahre. Tatsächlich begann das Forschungsfeld bereits **1950** mit Alan Turings Frage, ob Maschinen denken können, und der **Dartmouth-Konferenz 1956**, auf der der Begriff *Artificial Intelligence* geprägt wurde. Danach folgten **mehrere Jahrzehnte** (von den 1960er bis in die 1990er Jahre) mit abwechselnden Wellen aus Euphorie, überzogenen Versprechungen und Ernüchterung. In zwei großen **KI-Wintern** (Mitte der 1970er sowie Ende der 1980er bis Anfang der 1990er Jahre) brachen Forschungsgelder ein, weil die theoretischen Ideen auf völlig unzureichende Hardware und winzige Datensätze trafen. Erst die Kombination aus großen digitalen Datenmengen und hochparallelen **Grafikprozessoren (GPUs)** löste ab 2012 den praktischen Durchbruch aus.
 
 :::slides-and-book{minutes="3" subtitle="Historischer Überblick"}
-### Meilensteine der Künstlichen Intelligenz (1950 bis heute)
+#### Meilensteine der Künstlichen Intelligenz (1950 bis heute)
 - **1950 / 1956:** Turing-Test und Dartmouth-Konferenz begründen die KI-Forschung.
 - **1960er–1990er:** Mehrere Jahrzehnte mit Aufschwüngen und zwei „KI-Wintern“ mangels Rechenleistung & Daten.
 - **1997 (Deep Blue):** Klassische Baumsuche & handcodierte Schachregeln schlagen Kasparow (*kein* modernes ML).
@@ -201,7 +201,7 @@ Noch bedeutsamer für Wissenschaft und Gesellschaft sind Durchbrüche jenseits v
 - **Algorithmische und Software-Agenten (Ausblick):** Neuere Systeme wie **AlphaEvolve** koppeln große Sprachmodelle mit automatischen Bewertungsprogrammen, um selbständig Rechenzentrums-Scheduling, Hardware-Schaltkreise und offene algorithmische Verfahren (etwa effizientere Matrixmultiplikationen oder kombinatorische Schranken) iterativ zu verbessern [@novikov2025alphaevolve]. Gerade hier entsteht eine spannende Perspektive für Informatik und Mathematik: Während die ganz großen formalen Millennium-Probleme (wie die Riemannsche Vermutung oder der allgemeine Existenz- und Glattheitsbeweis der Navier-Stokes-Gleichungen) weiterhin ungelöst sind, unterstützen solche algorithmischen Agenten Forschende zunehmend dabei, neue Konstruktionen, schnellere Algorithmen und Gegenbeispiele systematisch zu entdecken.
 
 :::slides-and-book{minutes="3" subtitle="Paradigmenwechsel in der Praxis"}
-### AlphaGo „Move 37“ (2016) & Durchbrüche in der Wissenschaft
+#### AlphaGo „Move 37“ (2016) & Durchbrüche in der Wissenschaft
 <div class="ml-cols">
 <div class="ml-img-card">
 <img src="/figures/01-orig-alphago-move37.png" alt="Live-Übertragung des Google DeepMind AlphaGo Challenge Match 2016 bei Zug 37 mit den verblüfften Kommentatoren" />
@@ -228,7 +228,7 @@ Move 37 anhand des echten Live-Screenshots erzählen. Bei Proteinfaltung ausdrü
 Alle Verfahren, die Sie in den kommenden zwölf Wochen kennenlernen, lassen sich drei Grundparadigmen zuordnen. In der Fachliteratur stehen die gesammelten Eingabedaten (die Merkmale wie Lernstunden oder Pixelwerte) kurz als **$X$** und der gesuchte Zielwert (etwa Prüfungsergebnis oder Kaufpreis) als **$y$**. Je nachdem, welche Rückmeldung vorliegt, wählen Sie einen anderen Lernansatz:
 
 :::slides-and-book{minutes="3" subtitle="Landkarte des Kurses"}
-### Die drei Paradigmen des Machine Learning
+#### Die drei Paradigmen des Machine Learning im Überblick
 
 | Paradigma | Was liegt vor? | Typische Frage | Wochen im Kurs |
 |---|---|---|---|
@@ -246,7 +246,7 @@ Die Tabelle dient als mentaler Kompass für das ganze Semester. Kurz erklären, 
 Wenn wesentliche mathematische Grundideen neuronaler Netze bereits in den 1980er und 1990er Jahren bekannt waren, warum erleben wir den praktischen Durchbruch erst heute? Weil Machine Learning im großen Maßstab nur dann funktioniert, wenn **vier Grundvoraussetzungen** gleichzeitig erfüllt sind:
 
 :::slides-and-book{minutes="3" subtitle="Das Fundament"}
-### Vier Grundvoraussetzungen für Machine Learning
+#### Vier Grundvoraussetzungen für Machine Learning
 <div class="cols">
 <div class="card">
 <strong>1. Algorithmen</strong><br/>
@@ -276,7 +276,7 @@ Die 4 Säulen kurz einführen und danach Rechenleistung, Daten und Menschen einz
 Die Geschichte moderner Computerhardware beginnt nicht erst 1947: Bereits **1925/1926 erfand Julius Edgar Lilienfeld** das Prinzip des Feldeffekttransistors und meldete es zum Patent an, konnte es jedoch mit den damaligen Halbleitermaterialien noch nicht praktisch fertigen. Erst **1947/48** gelang in den Bell Labs (John Bardeen, Walter Brattain und William Shockley) der erste experimentell funktionsfähige Spitzentransistor (*Point-Contact Transistor*). Von diesem einzelnen Schalter bis zu heutigen Chips entfaltete sich ein Wachstum, das unsere menschliche Intuition regelmäßig überfordert: Gemäß **Moore's Law** verdoppelte sich die Anzahl der Transistoren pro Mikrochip über Jahrzehnte hinweg ungefähr alle zwei Jahre. Während ein Intel 4004 im Jahr 1971 rund 2.300 Transistoren zählte, vereint ein aktueller Laptop-Prozessor wie der Apple M4 rund 28 Milliarden Transistoren, und spezialisierte KI-Beschleuniger wie NVIDIA Blackwell packen über 200 Milliarden Transistoren auf ein Dual-Die-Modul (zwei gekoppelte Siliziumchips).
 
 :::slides-and-book{minutes="3" subtitle="Grundvoraussetzung Rechenleistung"}
-### Von Lilienfeld (1925) & 1 Transistor (1947) zu 208 Mrd. (2024)
+#### Von Lilienfeld (1925) & 1 Transistor (1947) zu 208 Mrd. (2024)
 <div class="ml-cols-3">
 <div class="ml-img-card">
 <img src="/figures/01-orig-transistor-1947.jpeg" alt="Nachbau des ersten Spitzentransistors aus den Bell Labs von 1947" />
@@ -300,7 +300,7 @@ Ausdrücklich Julius Edgar Lilienfeld (1925/26) als eigentlichen Erfinder des Tr
 **Warum GPUs statt normaler CPUs?** Eine klassische Hauptrecheneinheit (**CPU**, *Central Processing Unit*) besteht aus vergleichsweise wenigen, aber sehr komplexen Rechenkernen (oft 8 bis 16 im Laptop). Sie ist darauf optimiert, sehr unterschiedliche, stark verzweigte Aufgaben nacheinander extrem schnell abzuarbeiten, etwa Betriebssystem, Browser, Datenbankabfragen und Office-Programme (bildlich wie einige wenige hochspezialisierte Spitzenköche, die jedes komplizierte Rezept beherrschen). Eine **Grafikkarte (GPU**, *Graphics Processing Unit*) verfolgt das gegenteilige Konstruktionsprinzip: Sie besitzt **tausende einfachere Rechenkerne**, die gleichzeitig exakt dieselbe einfache Rechenoperation auf tausenden Zahlen parallel ausführen können (bildlich wie eine Großküche mit tausend Helfern, die gleichzeitig Kartoffeln schälen). Ursprünglich entstand diese Architektur für Millionen Pixel in 3D-Computerspielen. Zufälligerweise besteht das Training tiefer neuronaler Netze im Kern genau aus massenhaften, identischen Multiplikationen und Additionen großer Zahlentabellen (**Matrixmultiplikationen**). Deshalb trainiert eine moderne GPU ein neuronales Netz oft zehn- bis hundertmal schneller als eine normale CPU.
 
 :::slides-and-book{minutes="3" subtitle="Exponentielles Wachstum"}
-### Moore's Law: Verdopplung alle zwei Jahre
+#### Moore's Law: Verdopplung alle zwei Jahre
 
 ![Our World in Data Grafik zu Moore's Law: Logarithmischer Anstieg der Transistoranzahl auf Mikrochips von 1970 bis 2020](/figures/01-orig-moores-law-owid.png)
 
@@ -517,7 +517,7 @@ Kurz im Hörsaal fragen: Welche weiteren Daten (z. B. Verweildauer, Gerät, Uhrz
 Ein naiver erster Architekturentwurf verbindet die Nutzer-App mit einem zentralen Webserver, der Bilder in einem Bildspeicher ablegt und Metadaten in einer einzelnen Datenbank speichert. Bei geringer Last funktioniert dieses Grob-Design problemlos. Bei globaler Nutzung erzeugt es jedoch drei gravierende **Flaschenhälse** (in Abbildung 3 bewußt rot als Engpässe hervorgehoben): Ein einzelner Webserver wird zum Ausfallpunkt (*Single Point of Failure*), weltweite Bildabrufe aus einem Rechenzentrum verursachen hohe Latenz, und parallele Schreib- und Lesezugriffe blockieren sich gegenseitig in derselben Datenbank.
 
 :::slides-and-book{minutes="3" subtitle="Case Study Instagram · Schritt 4"}
-### Schritt 4: Naives Grob-Design und seine Flaschenhälse
+#### Schritt 4: Naives Grob-Design und seine Flaschenhälse
 
 ![Instagram Schritt 4: Naives Grob-Design mit Smartphone-Nutzern, einem zentralen Serverfoto, einem Bildspeicher und einer Datenbank sowie drei rot markierten Flaschenhälsen](/diagrams/01-instagram-step4-grob.drawio.svg)
 
@@ -537,7 +537,7 @@ Um alle drei Flaschenhälse aufzulösen, trennt das skalierbare Cloud-Design **S
 - **NoSQL-Datenbank (hochskalierbare, nicht-tabellarische Datenbank) + Lesekopien (Read Replicas) & Cache (extrem schneller Zwischenspeicher):** Trennen schreiboptimierte Speicherung von extrem schnellen Lesezugriffen.
 
 :::slides-and-book{minutes="3" subtitle="Case Study Instagram · Schritt 5"}
-### Schritt 5: Skalierbares Cloud-Datensystem
+#### Schritt 5: Skalierbares Cloud-Datensystem
 
 ![Instagram Schritt 5: Skalierbare Cloud-Architektur mit Load Balancer, getrennten Schreib- und Lesepfaden, Queue, CDN, NoSQL, Read Replicas und Cache](/diagrams/01-instagram-step5-skalierbar.drawio.svg)
 
@@ -555,7 +555,7 @@ Genau auf diesem skalierbaren Cloud-Fundament sitzt die eigentliche Intelligenz 
 Warum wendet Instagram dabei nicht einfach ein einziges, extrem genaues neuronales Netz auf alle Milliarden Beiträge an? Weil die Rechenzeit linear mit der Anzahl geprüfter Beiträge wächst und jede Anfrage Minuten statt Millisekunden dauern würde. Meta Engineering löst dieses Trade-off-Problem über einen **vierstufigen Trichter** [@meta2023instagram]:
 
 :::slides-and-book{minutes="3" subtitle="Case Study Instagram · Schritt 6"}
-### Schritt 6: Cloud-System + 4-Stufen-ML-Schicht
+#### Schritt 6: Cloud-System + 4-Stufen-ML-Schicht
 
 ![Instagram Schritt 6: Verteilte Cloud-Infrastruktur kombiniert mit Metas 4-Stufen-ML-Empfehlungsarchitektur](/diagrams/01-instagram-ml-architektur.drawio.svg)
 
@@ -602,7 +602,7 @@ Daß unsere sechs System-Design-Schritte kein Einzelfall für Instagram sind, so
    - **Stufe 2 (*Deep Ranking*):** Erst auf diesen wenigen Hundert Kandidaten wertet ein deutlich detaillierteres neuronales Netz hunderte feine Merkmale aus (Aktualität, Kanalbindung, bisherige Abbrüche). Der entscheidende Design-Kniff von YouTube: Statt nur die Klickwahrscheinlichkeit zu maximieren (was massiven Clickbait erzeugen würde), schätzt das Ranking-Modell die **erwartete Wiedergabedauer (*Expected Watch Time*)** [@covington2016youtube].
 
 :::slides-and-book{minutes="4" subtitle="Case Study YouTube · Schrittweise Herleitung"}
-### Case Study YouTube: Video-Infrastruktur & 2-Stufen-ML
+#### Case Study YouTube: Video-Infrastruktur & 2-Stufen-ML
 
 ![YouTube System-Design und zweistufige Deep-Learning-Empfehlungsarchitektur nach Covington et al. 2016](/diagrams/01-youtube-ml-architektur.drawio.svg)
 

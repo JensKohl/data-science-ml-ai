@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 280" width="980" height="280" role="img" aria-labelledby="te de">
+  <title id="te">Datenmanagement at Scale: ETL-Pipeline und Data Warehouse Star Schema</title>
+  <desc id="de">Von operativen Rohdatenquellen über Extract-Transform-Load in ein Data Warehouse mit zentraler Faktentabelle und umgebenden Dimensionstabellen für Analyse und Machine Learning.</desc>
+  <defs>
+    <marker id="ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a9ec2"/>
+    </marker>
+    <style>
+      .bg { fill: #171a1d; }
+      .hdr { font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .b { fill: #1d262f; stroke: #4a9ec2; stroke-width: 1.6; rx: 8; }
+      .f { fill: #1a2c29; stroke: #5fa89b; stroke-width: 2; rx: 8; }
+      .d { fill: #222830; stroke: #8aa4ba; stroke-width: 1.4; rx: 7; }
+      .t { font-family: 'DM Sans', system-ui, sans-serif; font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+      .s { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10.5px; fill: #b8c6d1; }
+      .lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; fill: #8ad4c6; }
+    </style>
+  </defs>
+  <rect width="980" height="280" rx="14" class="bg"/>
+  <text x="24" y="30" class="hdr">Vertiefung: Von Rohdaten über ETL ins Data Warehouse (Star Schema)</text>
+
+  <!-- Sources -->
+  <rect x="24" y="56" width="150" height="48" class="b"/><text x="99" y="77" text-anchor="middle" class="t">SQL-Datenbank</text><text x="99" y="93" text-anchor="middle" class="s">Bestellungen, CRM</text>
+  <rect x="24" y="116" width="150" height="48" class="b"/><text x="99" y="137" text-anchor="middle" class="t">App / Sensoren</text><text x="99" y="153" text-anchor="middle" class="s">Klicks, Logs (JSON)</text>
+  <rect x="24" y="176" width="150" height="48" class="b"/><text x="99" y="197" text-anchor="middle" class="t">NoSQL / Dateien</text><text x="99" y="213" text-anchor="middle" class="s">CSV, Bilder, Texte</text>
+
+  <!-- ETL -->
+  <rect x="218" y="88" width="166" height="104" class="f"/>
+  <text x="301" y="110" text-anchor="middle" class="lbl">ETL / ELT-PIPELINE</text>
+  <text x="301" y="132" text-anchor="middle" class="t">Extract · Transform · Load</text>
+  <text x="301" y="152" text-anchor="middle" class="s">Säubern, Einheiten angleichen,</text>
+  <text x="301" y="168" text-anchor="middle" class="s">Duplikate entfernen, anreichern</text>
+
+  <!-- Star Schema -->
+  <rect x="430" y="48" width="356" height="206" rx="10" fill="rgba(74,158,194,0.07)" stroke="rgba(74,158,194,0.38)" stroke-width="1.3"/>
+  <text x="446" y="68" class="lbl" style="fill:#84c5e2;">DATA WAREHOUSE (STAR SCHEMA)</text>
+
+  <!-- Fact table center -->
+  <rect x="546" y="116" width="124" height="72" class="f"/>
+  <text x="608" y="142" text-anchor="middle" class="t">Faktentabelle</text>
+  <text x="608" y="159" text-anchor="middle" class="s">Umsatz, Menge,</text>
+  <text x="608" y="174" text-anchor="middle" class="s">Fremdschlüssel</text>
+
+  <!-- 4 Dimensions -->
+  <rect x="442" y="82" width="90" height="38" class="d"/><text x="487" y="105" text-anchor="middle" class="s" style="fill:#fff;font-weight:700;">Dim: Zeit</text>
+  <rect x="684" y="82" width="90" height="38" class="d"/><text x="729" y="105" text-anchor="middle" class="s" style="fill:#fff;font-weight:700;">Dim: Kunde</text>
+  <rect x="442" y="196" width="90" height="38" class="d"/><text x="487" y="219" text-anchor="middle" class="s" style="fill:#fff;font-weight:700;">Dim: Produkt</text>
+  <rect x="684" y="196" width="90" height="38" class="d"/><text x="729" y="219" text-anchor="middle" class="s" style="fill:#fff;font-weight:700;">Dim: Filiale</text>
+
+  <line x1="532" y1="108" x2="552" y2="124" stroke="#8aa4ba" stroke-width="1.5"/>
+  <line x1="684" y1="108" x2="664" y2="124" stroke="#8aa4ba" stroke-width="1.5"/>
+  <line x1="532" y1="198" x2="552" y2="180" stroke="#8aa4ba" stroke-width="1.5"/>
+  <line x1="684" y1="198" x2="664" y2="180" stroke="#8aa4ba" stroke-width="1.5"/>
+
+  <!-- Output -->
+  <rect x="822" y="88" width="134" height="104" class="b"/>
+  <text x="889" y="124" text-anchor="middle" class="t">EDA &amp; ML</text>
+  <text x="889" y="144" text-anchor="middle" class="s">Dashboards,</text>
+  <text x="889" y="160" text-anchor="middle" class="s">Notebooks,</text>
+  <text x="889" y="176" text-anchor="middle" class="s">Feature Store</text>
+
+  <!-- Main arrows -->
+  <line x1="174" y1="80" x2="214" y2="122" stroke="#4a9ec2" stroke-width="1.8" marker-end="url(#ae)"/>
+  <line x1="174" y1="140" x2="214" y2="140" stroke="#4a9ec2" stroke-width="1.8" marker-end="url(#ae)"/>
+  <line x1="174" y1="200" x2="214" y2="158" stroke="#4a9ec2" stroke-width="1.8" marker-end="url(#ae)"/>
+  <line x1="384" y1="140" x2="426" y2="140" stroke="#4a9ec2" stroke-width="2" marker-end="url(#ae)"/>
+  <line x1="786" y1="140" x2="818" y2="140" stroke="#4a9ec2" stroke-width="2" marker-end="url(#ae)"/>
+</svg>

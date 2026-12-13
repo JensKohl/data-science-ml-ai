@@ -20,12 +20,12 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 14px 18px;
+      padding: 12px 16px;
       font-family: system-ui, -apple-system, 'DM Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
       font-size: 13.5px;
-      line-height: 1.48;
+      line-height: 1.45;
     }
     body.slide-embed {
       padding: 6px 10px;
@@ -35,19 +35,19 @@
     body.slide-embed .tabs { margin-bottom: 6px; padding-bottom: 4px; gap: 6px; }
     body.slide-embed .tab-btn { padding: 3px 9px; font-size: 11px; }
     body.slide-embed #tab-code { display: none; }
-    body.slide-embed .grid { grid-template-columns: 270px 1fr; gap: 10px; align-items: start; }
-    body.slide-embed .panel { padding: 8px 9px; }
+    body.slide-embed .grid { grid-template-columns: 265px 1fr; gap: 10px; align-items: start; }
+    body.slide-embed .panel { padding: 7px 9px; }
     body.slide-embed .control { margin-bottom: 6px; }
-    body.slide-embed .control label { font-size: 11.5px; margin-bottom: 2px; }
-    body.slide-embed .presets { gap: 4px; margin-bottom: 7px; }
+    body.slide-embed .control label { font-size: 11px; margin-bottom: 2px; }
+    body.slide-embed .presets { gap: 4px; margin-bottom: 6px; }
     body.slide-embed .preset-btn { padding: 3px 6px; font-size: 10.5px; }
     body.slide-embed .metrics { gap: 5px; }
-    body.slide-embed .metric { padding: 4px 7px; }
+    body.slide-embed .metric { padding: 4px 6px; }
     body.slide-embed .metric-lbl { font-size: 9.5px; }
     body.slide-embed .metric-val { font-size: 14px; }
     body.slide-embed .note { display: none; }
-    body.slide-embed .plot-wrap { padding: 5px 8px; }
-    body.slide-embed svg { max-height: 258px; width: auto; margin: 0 auto; }
+    body.slide-embed .plot-wrap { padding: 4px 8px; }
+    body.slide-embed svg { max-height: 250px; width: auto; margin: 0 auto; }
 
     .tabs {
       display: flex;
@@ -83,7 +83,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 13px;
+      padding: 12px;
     }
     .control { margin-bottom: 10px; }
     .control label {
@@ -106,7 +106,11 @@
       cursor: pointer;
       font-weight: 600;
     }
-    .preset-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .preset-btn.active-btn, .preset-btn:hover {
+      border-color: var(--accent);
+      background: #e8f1f5;
+      color: var(--accent-dark);
+    }
     .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .metric {
       background: #ffffff;
@@ -115,14 +119,14 @@
       padding: 7px 9px;
     }
     .metric-lbl { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .metric-val { font-size: 17px; font-weight: 700; color: var(--heading); }
+    .metric-val { font-size: 16.5px; font-weight: 700; color: var(--heading); }
     .metric-val.amber { color: var(--amber); }
     .metric-val.teal { color: var(--teal); }
     .plot-wrap {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px;
+      padding: 8px;
     }
     svg { width: 100%; height: auto; display: block; }
     .note { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
@@ -162,7 +166,7 @@
 <body>
   <div class="tabs">
     <button id="tab-outlier" class="tab-btn active" type="button">1. Ausreißer: Mean vs. Median</button>
-    <button id="tab-anscombe" class="tab-btn" type="button">2. Anscombe's Quartet (interaktiv)</button>
+    <button id="tab-anscombe" class="tab-btn" type="button">2. Anscombe interaktiv (Punkt verschieben)</button>
     <button id="tab-code" class="tab-btn" type="button">Python- / Marimo-Code</button>
   </div>
 
@@ -178,58 +182,53 @@
       </div>
       <div class="presets">
         <button class="preset-btn" type="button" data-val="4200">Normal (4.200 €)</button>
-        <button class="preset-btn" type="button" data-val="45000">10× Tippfehler (45.000 €)</button>
-        <button class="preset-btn" type="button" data-val="200000">Extrem (200.000 €)</button>
+        <button class="preset-btn" type="button" data-val="45000">10× Fehler (45k €)</button>
+        <button class="preset-btn" type="button" data-val="200000">Extrem (200k €)</button>
       </div>
       <div class="metrics">
-        <div class="metric">
-          <div class="metric-lbl">Mittelwert (Mean)</div>
-          <div id="m-mean" class="metric-val amber">–</div>
-        </div>
-        <div class="metric">
-          <div class="metric-lbl">Median (50 %)</div>
-          <div id="m-med" class="metric-val teal">–</div>
-        </div>
-        <div class="metric">
-          <div class="metric-lbl">Standardabw. (Std)</div>
-          <div id="m-std" class="metric-val amber">–</div>
-        </div>
-        <div class="metric">
-          <div class="metric-lbl">IQR (Q75 − Q25)</div>
-          <div id="m-iqr" class="metric-val teal">–</div>
-        </div>
+        <div class="metric"><div class="metric-lbl">Mittelwert (Mean)</div><div id="m-mean" class="metric-val amber">–</div></div>
+        <div class="metric"><div class="metric-lbl">Median (50 %)</div><div id="m-med" class="metric-val teal">–</div></div>
+        <div class="metric"><div class="metric-lbl">Standardabw. (Std)</div><div id="m-std" class="metric-val amber">–</div></div>
+        <div class="metric"><div class="metric-lbl">IQR (Q75 − Q25)</div><div id="m-iqr" class="metric-val teal">–</div></div>
       </div>
       <p class="note">
-        29 Personen verdienen zwischen 2.100 € und 4.900 €. Ziehen Sie den 30. Wert nach rechts und beobachten Sie, wie stark Mean und Std verzerrt werden, während Median und IQR stabil bleiben.
+        29 Personen verdienen zwischen 2.150 € und 4.890 €. Ziehen Sie den 30. Wert nach rechts und beobachten Sie, wie stark Mean und Std verzerrt werden, während Median und IQR stabil bleiben.
       </p>
     </div>
     <div class="plot-wrap">
-      <svg id="chart-outlier" viewBox="0 0 600 340" role="img" aria-label="Histogramm mit Mittelwert und Median bei variablem Ausreißer"></svg>
+      <svg id="chart-outlier" viewBox="0 0 600 320" role="img" aria-label="Histogramm mit Mittelwert und Median bei variablem Ausreißer"></svg>
     </div>
   </div>
 
-  <!-- Tab 2: Anscombe's Quartet -->
+  <!-- Tab 2: Anscombe's Quartet INTERACTIVE -->
   <div id="view-anscombe" class="grid hidden">
     <div class="panel">
       <div class="control">
         <label><span>Datensatz wählen (Anscombe 1973)</span></label>
         <div class="presets" id="ans-btns">
-          <button class="preset-btn" type="button" data-ds="0">I: Linear</button>
+          <button class="preset-btn active-btn" type="button" data-ds="0">I: Linear</button>
           <button class="preset-btn" type="button" data-ds="1">II: Kurve</button>
           <button class="preset-btn" type="button" data-ds="2">III: Ausreißer</button>
-          <button class="preset-btn" type="button" data-ds="3">IV: Hebelpunkt</button>
+          <button class="preset-btn" type="button" data-ds="3">IV: Hebel</button>
         </div>
+      </div>
+      <div class="control">
+        <label for="ans-shift">
+          <span>Markierten Punkt (orange) verschieben:</span>
+          <span id="ans-shift-val">Original (0,0)</span>
+        </label>
+        <input id="ans-shift" type="range" min="-6" max="6" step="0.2" value="0" />
       </div>
       <div class="metrics">
         <div class="metric"><div class="metric-lbl">Mean(x) / Mean(y)</div><div id="a-mean" class="metric-val">9,0 / 7,50</div></div>
         <div class="metric"><div class="metric-lbl">Korrelation r</div><div id="a-corr" class="metric-val teal">0,816</div></div>
         <div class="metric"><div class="metric-lbl">Std(x) / Std(y)</div><div id="a-std" class="metric-val">3,32 / 2,03</div></div>
-        <div class="metric"><div class="metric-lbl">Gerade</div><div class="metric-val" style="font-size:14px;">y = 3,0 + 0,5x</div></div>
+        <div class="metric"><div class="metric-lbl">Regressionsgerade</div><div id="a-line" class="metric-val" style="font-size:13px;">y = 3,0 + 0,50x</div></div>
       </div>
-      <p id="ans-desc" class="note" style="display:block;color:#333537;margin-top:10px;"></p>
+      <p id="ans-desc" class="note" style="color:#333537;margin-top:8px;"></p>
     </div>
     <div class="plot-wrap">
-      <svg id="chart-anscombe" viewBox="0 0 600 340" role="img" aria-label="Interaktives Streudiagramm von Anscombe's Quartet"></svg>
+      <svg id="chart-anscombe" viewBox="0 0 600 320" role="img" aria-label="Interaktives Streudiagramm von Anscombe's Quartet mit verschiebbarem Punkt"></svg>
     </div>
   </div>
 
@@ -280,26 +279,22 @@
       mStd.textContent = fmtEur(std);
       mIqr.textContent = fmtEur(iqr);
 
-      // Fixed readable x-axis 1.500 to 12.000 € + off-scale arrow indicator when mean/outlier > 12.000
-      const padL = 48, padR = 26, padT = 38, padB = 46;
-      const pw = 600 - padL - padR, ph = 340 - padT - padB;
+      const padL = 44, padR = 22, padT = 34, padB = 46;
+      const pw = 600 - padL - padR, ph = 320 - padT - padB;
       const minX = 1500, maxX = 12000;
       const sx = x => padL + ((Math.min(maxX, Math.max(minX, x)) - minX) / (maxX - minX)) * pw;
 
       const bins = [];
-      const binW = 500;
-      for (let b = 2000; b < 5500; b += binW) {
-        const cnt = base.filter(v => v >= b && v < b + binW).length;
-        bins.push({ x0: b, x1: b + binW, cnt });
+      for (let b = 2000; b < 5500; b += 500) {
+        bins.push({ x0: b, x1: b + 500, cnt: base.filter(v => v >= b && v < b + 500).length });
       }
-      const maxCnt = 8;
-      const sy = c => padT + ph - (c / maxCnt) * ph;
+      const sy = c => padT + ph - (c / 8) * ph;
 
       let grid = '';
       for (let xv = 2000; xv <= 12000; xv += 2000) {
         const px = sx(xv);
-        grid += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT+ph}" stroke="#eceeef" stroke-width="1"/>`;
-        grid += `<text x="${px}" y="${padT+ph+18}" text-anchor="middle" font-size="10.5" fill="#7c8288">${(xv/1000).toFixed(0)}k €</text>`;
+        grid += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT+ph}" stroke="#eceeef"/>`;
+        grid += `<text x="${px}" y="${padT+ph+16}" text-anchor="middle" font-size="11" fill="#585c60">${(xv/1000).toFixed(0)}k €</text>`;
       }
       const bars = bins.map(b => {
         const x = sx(b.x0) + 1;
@@ -312,23 +307,23 @@
       const meanClamped = mean > maxX;
       const meanX = sx(mean);
       const outNote = ov > maxX
-        ? `<rect x="${padL+pw-195}" y="${padT+12}" width="188" height="32" rx="6" fill="#fff6eb" stroke="#b8732a"/><text x="${padL+pw-101}" y="${padT+32}" text-anchor="middle" font-size="11" font-weight="700" fill="#8f5314">Ausreißer: ${fmtEur(ov)} →</text>`
+        ? `<rect x="${padL+pw-195}" y="${padT+10}" width="188" height="30" rx="6" fill="#fff6eb" stroke="#b8732a"/><text x="${padL+pw-101}" y="${padT+29}" text-anchor="middle" font-size="11" font-weight="700" fill="#8f5314">Ausreißer: ${fmtEur(ov)} →</text>`
         : `<circle cx="${sx(ov)}" cy="${padT+ph-12}" r="6" fill="#b8732a" stroke="#fff" stroke-width="1.5"/>`;
 
       svgOut.innerHTML = `
         <g font-size="11.5" fill="#333537">
-          <rect x="48" y="10" width="12" height="12" rx="2" fill="#5fa89b"/><text x="65" y="20">29 reguläre Einkommen</text>
-          <line x1="225" y1="16" x2="249" y2="16" stroke="#1f4d63" stroke-width="3"/><text x="255" y="20" font-weight="600" fill="#1f4d63">Median (${fmtEur(med)})</text>
-          <line x1="400" y1="16" x2="424" y2="16" stroke="#b8732a" stroke-width="3" stroke-dasharray="5 3"/><text x="430" y="20" font-weight="600" fill="#b8732a">Mean (${fmtEur(mean)})</text>
+          <rect x="44" y="9" width="11" height="11" rx="2" fill="#5fa89b"/><text x="60" y="19">29 reguläre Einkommen</text>
+          <line x1="222" y1="15" x2="246" y2="15" stroke="#1f4d63" stroke-width="3"/><text x="252" y="19" font-weight="600" fill="#1f4d63">Median (${fmtEur(med)})</text>
+          <line x1="398" y1="15" x2="422" y2="15" stroke="#b8732a" stroke-width="3" stroke-dasharray="5 3"/><text x="428" y="19" font-weight="600" fill="#b8732a">Mean (${fmtEur(mean)})</text>
         </g>
         ${grid}
         ${bars}
         <rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="none" stroke="#c8cdd2" stroke-width="1.2"/>
         <line x1="${medX}" y1="${padT}" x2="${medX}" y2="${padT+ph}" stroke="#1f4d63" stroke-width="2.8"/>
         <line x1="${meanX}" y1="${padT}" x2="${meanX}" y2="${padT+ph}" stroke="#b8732a" stroke-width="2.8" stroke-dasharray="6 4"/>
-        ${meanClamped ? `<text x="${meanX-6}" y="${padT+62}" text-anchor="end" font-size="10.5" font-weight="700" fill="#b8732a">Mean &gt; 12k € →</text>` : ''}
+        ${meanClamped ? `<text x="${meanX-6}" y="${padT+58}" text-anchor="end" font-size="10.5" font-weight="700" fill="#b8732a">Mean &gt; 12k € →</text>` : ''}
         ${outNote}
-        <text x="${padL+pw/2}" y="332" text-anchor="middle" font-size="11.5" font-weight="600" fill="#333537">Monatseinkommen (Ausschnitt 1.500 € – 12.000 €)</text>
+        <text x="${padL+pw/2}" y="311" text-anchor="middle" font-size="12" font-weight="700" fill="#333537">Monatseinkommen (Ausschnitt 1.500 € – 12.000 €)</text>
       `;
     }
 
@@ -338,47 +333,83 @@
     });
     renderOutlier();
 
-    // Anscombe datasets
+    // Interactive Anscombe datasets (drag-slider shifts highlighted point live!)
     const ansData = [
-      { name: 'I: Linearer Zusammenhang', desc: 'Klassischer linearer Trend mit leichtem Rauschen — hier paßt die Gerade y = 3,0 + 0,5x gut.', pts: [[10,8.04],[8,6.95],[13,7.58],[9,8.81],[11,8.33],[14,9.96],[6,7.24],[4,4.26],[12,10.84],[7,4.82],[5,5.68]] },
-      { name: 'II: Nichtlineare Kurve', desc: 'Perfekte Parabel! Die lineare Korrelation r = 0,816 übersieht die gekrümmte Form völlig.', pts: [[10,9.14],[8,8.14],[13,8.74],[9,8.77],[11,9.26],[14,8.10],[6,6.13],[4,3.10],[12,9.13],[7,7.26],[5,4.74]] },
-      { name: 'III: Ein starker Ausreißer', desc: 'Zehn Punkte liegen exakt auf einer flacheren Geraden; ein einziger Ausreißer zieht Steigung und r künstlich hoch.', pts: [[10,7.46],[8,6.77],[13,12.74],[9,7.11],[11,7.81],[14,8.84],[6,6.08],[4,5.39],[12,8.15],[7,6.42],[5,5.73]] },
-      { name: 'IV: Ein einzelner Hebelpunkt', desc: 'Ohne den einen Punkt bei x = 19 gäbe es gar keinen Zusammenhang — ein einziger Extremwert erzeugt r = 0,816!', pts: [[8,6.58],[8,5.76],[8,7.71],[8,8.84],[8,8.47],[8,7.04],[8,5.25],[19,12.50],[8,5.56],[8,7.91],[8,6.89]] }
+      { name: 'I: Linearer Zusammenhang', hi: 8, desc: 'Verschieben Sie den orangenen Punkt vertikal und sehen Sie, wie sich Steigung und Korrelation r verändern.', pts: [[10,8.04],[8,6.95],[13,7.58],[9,8.81],[11,8.33],[14,9.96],[6,7.24],[4,4.26],[12,10.84],[7,4.82],[5,5.68]] },
+      { name: 'II: Nichtlineare Kurve', hi: 5, desc: 'Perfekte Parabel: Trotz r = 0,816 paßt eine Gerade gar nicht. Verschieben Sie den rechten Punkt!', pts: [[10,9.14],[8,8.14],[13,8.74],[9,8.77],[11,9.26],[14,8.10],[6,6.13],[4,3.10],[12,9.13],[7,7.26],[5,4.74]] },
+      { name: 'III: Ein starker Ausreißer', hi: 2, desc: 'Ziehen Sie den Ausreißer (orange) nach unten Richtung Linie (ca. −4,0): Korrelation r springt sofort auf 1,00!', pts: [[10,7.46],[8,6.77],[13,12.74],[9,7.11],[11,7.81],[14,8.84],[6,6.08],[4,5.39],[12,8.15],[7,6.42],[5,5.73]] },
+      { name: 'IV: Ein einzelner Hebelpunkt', hi: 7, desc: 'Verschieben Sie den einzigen Hebelpunkt rechts (orange): Ein einziger Punkt bestimmt die gesamte Korrelation r!', pts: [[8,6.58],[8,5.76],[8,7.71],[8,8.84],[8,8.47],[8,7.04],[8,5.25],[19,12.50],[8,5.56],[8,7.91],[8,6.89]] }
     ];
+    let curAns = 0;
     const svgAns = document.getElementById('chart-anscombe');
     const ansDesc = document.getElementById('ans-desc');
+    const ansShift = document.getElementById('ans-shift');
+    const ansShiftVal = document.getElementById('ans-shift-val');
 
-    function renderAnscombe(idx) {
-      const ds = ansData[idx];
+    function renderAnscombe() {
+      const ds = ansData[curAns];
+      const delta = parseFloat(ansShift.value);
+      ansShiftVal.textContent = delta === 0 ? 'Original (0,0)' : `${delta > 0 ? '+' : ''}${delta.toFixed(1)} auf y`;
       ansDesc.textContent = ds.desc;
-      const padL = 48, padR = 24, padT = 34, padB = 42;
-      const pw = 600 - padL - padR, ph = 340 - padT - padB;
+
+      const pts = ds.pts.map(([x, y], i) => (i === ds.hi ? [x, Math.max(2.2, Math.min(14.5, y + delta))] : [x, y]));
+      const n = pts.length;
+      const mx = pts.reduce((s, p) => s + p[0], 0) / n;
+      const my = pts.reduce((s, p) => s + p[1], 0) / n;
+      const vx = pts.reduce((s, p) => s + (p[0] - mx) ** 2, 0) / (n - 1);
+      const vy = pts.reduce((s, p) => s + (p[1] - my) ** 2, 0) / (n - 1);
+      const cov = pts.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / (n - 1);
+      const sxVal = Math.sqrt(vx), syVal = Math.sqrt(vy);
+      const r = cov / (sxVal * syVal);
+      const slope = cov / vx;
+      const intercept = my - slope * mx;
+
+      document.getElementById('a-mean').textContent = `${mx.toFixed(1)} / ${my.toFixed(2)}`;
+      document.getElementById('a-std').textContent = `${sxVal.toFixed(2)} / ${syVal.toFixed(2)}`;
+      document.getElementById('a-corr').textContent = r.toFixed(3).replace('.', ',');
+      document.getElementById('a-line').textContent = `y = ${intercept.toFixed(1)} + ${slope.toFixed(2)}x`;
+
+      const padL = 46, padR = 22, padT = 30, padB = 42;
+      const pw = 600 - padL - padR, ph = 320 - padT - padB;
       const sx = x => padL + ((x - 2) / 18) * pw;
-      const sy = y => padT + ph - ((y - 2) / 12) * ph;
+      const sy = y => padT + ph - ((y - 2) / 13) * ph;
       let grid = '';
       for (let xv = 4; xv <= 20; xv += 4) {
         grid += `<line x1="${sx(xv)}" y1="${padT}" x2="${sx(xv)}" y2="${padT+ph}" stroke="#eceeef"/>`;
-        grid += `<text x="${sx(xv)}" y="${padT+ph+16}" text-anchor="middle" font-size="10.5" fill="#7c8288">${xv}</text>`;
+        grid += `<text x="${sx(xv)}" y="${padT+ph+16}" text-anchor="middle" font-size="11" fill="#585c60">${xv}</text>`;
       }
-      for (let yv = 4; yv <= 12; yv += 2) {
+      for (let yv = 4; yv <= 14; yv += 2) {
         grid += `<line x1="${padL}" y1="${sy(yv)}" x2="${padL+pw}" y2="${sy(yv)}" stroke="#eceeef"/>`;
-        grid += `<text x="${padL-8}" y="${sy(yv)+3.5}" text-anchor="end" font-size="10.5" fill="#7c8288">${yv}</text>`;
+        grid += `<text x="${padL-8}" y="${sy(yv)+3.5}" text-anchor="end" font-size="11" fill="#585c60">${yv}</text>`;
       }
-      const dots = ds.pts.map(([x,y]) => `<circle cx="${sx(x)}" cy="${sy(y)}" r="5.5" fill="#2c7a6b" stroke="#fff" stroke-width="1.3"/>`).join('');
+      const dots = pts.map(([x, y], i) => {
+        const fill = i === ds.hi ? '#b8732a' : '#2c7a6b';
+        const rad = i === ds.hi ? 7 : 5.2;
+        return `<circle cx="${sx(x)}" cy="${sy(y)}" r="${rad}" fill="${fill}" stroke="#fff" stroke-width="1.5"/>`;
+      }).join('');
+      const y3 = intercept + slope * 3;
+      const y19 = intercept + slope * 19;
       svgAns.innerHTML = `
-        <text x="${padL}" y="20" font-size="13" font-weight="700" fill="#333537">${ds.name}</text>
+        <text x="${padL}" y="19" font-size="12.5" font-weight="700" fill="#333537">${ds.name} · r = ${r.toFixed(3).replace('.', ',')}</text>
         ${grid}
         <rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="none" stroke="#c8cdd2"/>
-        <line x1="${sx(3)}" y1="${sy(4.5)}" x2="${sx(19)}" y2="${sy(12.5)}" stroke="#2c5f76" stroke-width="2.4" stroke-dasharray="6 4"/>
+        <line x1="${sx(3)}" y1="${sy(y3)}" x2="${sx(19)}" y2="${sy(y19)}" stroke="#2c5f76" stroke-width="2.4" stroke-dasharray="6 4"/>
         ${dots}
-        <text x="${padL+pw/2}" y="330" text-anchor="middle" font-size="11.5" font-weight="600" fill="#333537">x</text>
-        <text x="16" y="${padT+ph/2}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#333537" transform="rotate(-90 16 ${padT+ph/2})">y</text>
+        <text x="${padL+pw/2}" y="311" text-anchor="middle" font-size="12" font-weight="700" fill="#333537">x</text>
+        <text x="15" y="${padT+ph/2}" text-anchor="middle" font-size="12" font-weight="700" fill="#333537" transform="rotate(-90 15 ${padT+ph/2})">y</text>
       `;
     }
     document.querySelectorAll('#ans-btns button').forEach(btn => {
-      btn.addEventListener('click', () => renderAnscombe(parseInt(btn.dataset.ds, 10)));
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#ans-btns button').forEach(b => b.classList.remove('active-btn'));
+        btn.classList.add('active-btn');
+        curAns = parseInt(btn.dataset.ds, 10);
+        ansShift.value = 0;
+        renderAnscombe();
+      });
     });
-    renderAnscombe(0);
+    ansShift.addEventListener('input', renderAnscombe);
+    renderAnscombe();
 
     // Tab switching
     const tabs = [

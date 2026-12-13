@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 265" width="980" height="265" role="img" aria-labelledby="tv dv">
+  <title id="tv">Drei grundlegende statistische Verteilungen: Normal-, Poisson- und Exponentialverteilung</title>
+  <desc id="dv">Visueller Vergleich von Normalverteilung mit 68- und 95-Prozent-Intervallen, diskreter Poisson-Verteilung für Zähldaten und rechtsschiefer Exponentialverteilung für Wartezeiten.</desc>
+  <style>
+    .bg { fill: #171a1d; }
+    .hdr { font-family: 'DM Sans', system-ui, sans-serif; font-size: 15px; font-weight: 700; fill: #ffffff; }
+    .box { fill: #1d2228; stroke: #36424d; stroke-width: 1.4; rx: 10; }
+    .t { font-family: 'DM Sans', system-ui, sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+    .s { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10.5px; fill: #b8c6d1; }
+    .lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #84c5e2; }
+  </style>
+  <rect width="980" height="265" rx="14" class="bg"/>
+  <text x="24" y="30" class="hdr">Vertiefung: Drei zentrale Wahrscheinlichkeitsverteilungen im visuellen Vergleich</text>
+
+  <!-- Panel 1: Normal -->
+  <rect x="24" y="48" width="298" height="198" class="box"/>
+  <text x="173" y="70" text-anchor="middle" class="t">Normalverteilung (Gauß)</text>
+  <text x="173" y="86" text-anchor="middle" class="s">Symmetrisch (z. B. Körpergröße, Meßfehler)</text>
+  <line x1="48" y1="205" x2="298" y2="205" stroke="#4a5866" stroke-width="1.2"/>
+  <path d="M 52 204 C 85 204, 118 198, 138 158 C 152 128, 162 104, 173 104 C 184 104, 194 128, 208 158 C 228 198, 261 204, 294 204 Z" fill="rgba(74,158,194,0.22)"/>
+  <path d="M 52 204 C 85 204, 118 198, 138 158 C 152 128, 162 104, 173 104 C 184 104, 194 128, 208 158 C 228 198, 261 204, 294 204" fill="none" stroke="#4a9ec2" stroke-width="2.4"/>
+  <line x1="173" y1="104" x2="173" y2="205" stroke="#8ad4c6" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="173" y="222" text-anchor="middle" class="lbl">μ (68 % in μ ± 1σ · 95 % in μ ± 2σ)</text>
+
+  <!-- Panel 2: Poisson -->
+  <rect x="341" y="48" width="298" height="198" class="box"/>
+  <text x="490" y="70" text-anchor="middle" class="t">Poisson-Verteilung (diskret)</text>
+  <text x="490" y="86" text-anchor="middle" class="s">Anzahl Ereignisse pro Zeit (z. B. Hotline-Anrufe)</text>
+  <line x1="365" y1="205" x2="615" y2="205" stroke="#4a5866" stroke-width="1.2"/>
+  <!-- Bars for lambda=3 -->
+  <rect x="378" y="185" width="20" height="20" rx="2" fill="#5fa89b"/>
+  <rect x="406" y="145" width="20" height="60" rx="2" fill="#5fa89b"/>
+  <rect x="434" y="115" width="20" height="90" rx="2" fill="#5fa89b"/>
+  <rect x="462" y="115" width="20" height="90" rx="2" fill="#5fa89b"/>
+  <rect x="490" y="138" width="20" height="67" rx="2" fill="#5fa89b"/>
+  <rect x="518" y="164" width="20" height="41" rx="2" fill="#5fa89b"/>
+  <rect x="546" y="184" width="20" height="21" rx="2" fill="#5fa89b"/>
+  <rect x="574" y="196" width="20" height="9" rx="2" fill="#5fa89b"/>
+  <text x="490" y="222" text-anchor="middle" class="lbl">k = 0, 1, 2, 3, ... Ereignisse (λ = 3)</text>
+
+  <!-- Panel 3: Exponential -->
+  <rect x="658" y="48" width="298" height="198" class="box"/>
+  <text x="807" y="70" text-anchor="middle" class="t">Exponentialverteilung (rechtsschief)</text>
+  <text x="807" y="86" text-anchor="middle" class="s">Wartezeiten bis zum nächsten Ereignis</text>
+  <line x1="682" y1="205" x2="932" y2="205" stroke="#4a5866" stroke-width="1.2"/>
+  <path d="M 688 106 C 708 145, 745 182, 810 197 C 860 203, 900 204, 928 204 L 928 205 L 688 205 Z" fill="rgba(95,168,155,0.22)"/>
+  <path d="M 688 106 C 708 145, 745 182, 810 197 C 860 203, 900 204, 928 204" fill="none" stroke="#5fa89b" stroke-width="2.4"/>
+  <text x="807" y="222" text-anchor="middle" class="lbl">Viele kurze, wenige sehr lange Wartezeiten</text>
+</svg>

@@ -143,9 +143,9 @@ function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntrie
     bibEntries,
   });
 
-  // Promote ### heading to # title + optional ## subtitle
+  // Promote ### or #### heading to # title + optional ## subtitle
   if (!/^#\s/m.test(text)) {
-    text = text.replace(/^###\s+(.+)$/m, (_, title) => {
+    text = text.replace(/^#{3,4}\s+(.+)$/m, (_, title) => {
       const sub = slide.attrs.subtitle ? `\n## ${slide.attrs.subtitle}` : '';
       return `# ${title}${sub}`;
     });

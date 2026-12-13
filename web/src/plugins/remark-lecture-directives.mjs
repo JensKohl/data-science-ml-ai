@@ -172,7 +172,7 @@ export function remarkLectureDirectives() {
       }
     });
 
-    // 4. Replace [@key] IEEE citations in text nodes across the book
+    // 4. Replace [@key] IEEE citations in text nodes AND raw HTML blocks across the book
     if (keyToNum.size > 0) {
       visit(tree, 'text', (node, index, parent) => {
         if (!parent || typeof index !== 'number') return;
@@ -185,6 +185,14 @@ export function remarkLectureDirectives() {
           type: 'html',
           value: replaced,
         };
+      });
+      visit(tree, 'html', (node) => {
+        if (typeof node.value !== 'string') return;
+        if (!/\[@[a-zA-Z0-9_:-]+/.test(node.value)) return;
+        node.value = replaceCitationsWithIEEE(node.value, keyToNum, {
+          htmlLinks: true,
+          bibEntries,
+        });
       });
     }
 

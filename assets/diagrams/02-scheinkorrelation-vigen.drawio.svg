@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 295" width="980" height="295" role="img" aria-labelledby="tsv dsv">
+  <title id="tsv">Scheinkorrelation vs. Confounder: Zwei verschiedene Fälle von Korrelation ohne Kausalität</title>
+  <desc id="dsv">Links eine reine Scheinkorrelation nach Tyler Vigen (US-Käsekonsum und Todesfälle durch Verheddern in Bettlaken, r = 0,947); rechts ein Confounder (Sommer-Temperatur treibt gleichzeitig Eiskonsum und Baden).</desc>
+  <style>
+    .bg { fill: #171a1d; }
+    .box { fill: #1d2228; stroke: #36424d; stroke-width: 1.5; rx: 10; }
+    .hdr { font-family: 'DM Sans', system-ui, sans-serif; font-size: 15.5px; font-weight: 700; fill: #ffffff; }
+    .t { font-family: 'DM Sans', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+    .s { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11px; fill: #b8c6d1; }
+    .ax { font-family: 'DM Sans', system-ui, sans-serif; font-size: 9.5px; fill: #8e9ba8; }
+    .tag { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; fill: #84c5e2; }
+    .tag2 { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; fill: #8ad4c6; }
+  </style>
+  <rect width="980" height="295" rx="14" class="bg"/>
+  <text x="24" y="30" class="hdr">Zwei Gründe, warum Korrelation keine Kausalität bedeutet</text>
+
+  <!-- Left: Pure Spurious Correlation (Tyler Vigen) -->
+  <rect x="24" y="48" width="480" height="226" class="box"/>
+  <text x="42" y="70" class="tag">1 · REINE SCHEINKORRELATION (ZUFALL)</text>
+  <text x="42" y="90" class="t">US-Käsekonsum vs. Verheddern in Bettlaken (r = 0,947)</text>
+  <line x1="60" y1="224" x2="480" y2="224" stroke="#4a5866"/>
+  <text x="60" y="240" class="ax">2000</text><text x="165" y="240" class="ax">2003</text><text x="270" y="240" class="ax">2006</text><text x="375" y="240" class="ax">2008</text><text x="455" y="240" class="ax">2009</text>
+  <!-- Cheese curve (blue) -->
+  <polyline fill="none" stroke="#4a9ec2" stroke-width="2.5" points="65,204 110,192 155,180 200,174 245,160 290,152 335,134 380,126 425,132 470,118"/>
+  <!-- Bedsheets curve (teal) -->
+  <polyline fill="none" stroke="#5fa89b" stroke-width="2.5" stroke-dasharray="6 3" points="65,212 110,198 155,175 200,180 245,152 290,158 335,126 380,118 425,136 470,112"/>
+  <rect x="64" y="106" width="10" height="10" rx="2" fill="#4a9ec2"/><text x="80" y="115" class="s">US-Käsekonsum pro Kopf (Quelle: USDA)</text>
+  <rect x="64" y="124" width="10" height="10" rx="2" fill="#5fa89b"/><text x="80" y="133" class="s">Todesfälle durch Bettlaken (CDC · nach Tyler Vigen)</text>
+  <text x="42" y="262" class="s" style="fill:#dce6ee;">Offensichtlich völlig unabhängig — reiner Zufall bei tausenden Zeitreihen!</text>
+
+  <!-- Right: Confounder (Hidden 3rd variable) -->
+  <rect x="524" y="48" width="432" height="226" class="box"/>
+  <text x="542" y="70" class="tag2">2 · CONFOUNDER (VERDECKTE STÖRVARIABLE)</text>
+  <text x="542" y="90" class="t">Eine dritte Variable treibt beide Größen zugleich</text>
+
+  <rect x="650" y="108" width="180" height="44" rx="8" fill="#1a2c29" stroke="#5fa89b" stroke-width="2"/>
+  <text x="740" y="128" text-anchor="middle" class="t">Temperatur (Sommer)</text>
+  <text x="740" y="143" text-anchor="middle" class="s">Versteckte Ursache (Confounder)</text>
+
+  <rect x="544" y="196" width="166" height="44" rx="8" fill="#1d262f" stroke="#4a9ec2" stroke-width="1.8"/>
+  <text x="627" y="222" text-anchor="middle" class="t">Speiseeiskonsum ↑</text>
+
+  <rect x="768" y="196" width="168" height="44" rx="8" fill="#1d262f" stroke="#4a9ec2" stroke-width="1.8"/>
+  <text x="852" y="222" text-anchor="middle" class="t">Baden &amp; Ertrinken ↑</text>
+
+  <line x1="700" y1="152" x2="640" y2="194" stroke="#5fa89b" stroke-width="2.2"/>
+  <line x1="780" y1="152" x2="840" y2="194" stroke="#5fa89b" stroke-width="2.2"/>
+  <line x1="710" y1="218" x2="768" y2="218" stroke="#8e9ba8" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <text x="739" y="212" text-anchor="middle" class="ax" style="fill:#ff9c97;font-weight:700;">≠</text>
+  <text x="542" y="262" class="s" style="fill:#dce6ee;">Beide Größen steigen gemeinsam, verursachen sich aber nicht gegenseitig.</text>
+</svg>

@@ -22,11 +22,15 @@ const visible = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
     </p>
     <ul class="space-y-2 text-xs leading-relaxed">
       {visible.map((h) => (
-        <li class={h.depth === 3 ? 'pl-3' : ''}>
+        <li class={h.depth === 3 ? 'pl-3 border-l border-[var(--color-border)] dark:border-[var(--color-dark-border)]' : 'pt-1'}>
           <a
             href={`#${h.slug}`}
             data-toc-link={h.slug}
-            class="block text-[var(--color-muted)] hover:text-[var(--color-terracotta)] transition-colors"
+            class={
+              h.depth === 2
+                ? 'block font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] hover:text-[var(--color-terracotta)] transition-colors'
+                : 'block text-[var(--color-muted)] hover:text-[var(--color-terracotta)] transition-colors'
+            }
           >
             {h.text}
           </a>

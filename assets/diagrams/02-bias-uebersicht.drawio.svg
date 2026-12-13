@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 310" width="1020" height="310" role="img" aria-labelledby="tb db">
+  <title id="tb">Übersicht: Sechs systematische Daten- und Analyse-Fallen (Biases)</title>
+  <desc id="db">Graphische Übersicht über Survivorship Bias, Selection Bias, Confounding/Scheinkorrelation, Simpson's Paradox, Confirmation Bias/p-Hacking und Measurement Bias.</desc>
+  <style>
+    .bg { fill: #171a1d; }
+    .hdr { font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #ffffff; }
+    .c1 { fill: #1d262f; stroke: #4a9ec2; stroke-width: 1.6; rx: 10; }
+    .c2 { fill: #1a2c29; stroke: #5fa89b; stroke-width: 1.6; rx: 10; }
+    .tag1 { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; fill: #84c5e2; }
+    .tag2 { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; fill: #8ad4c6; }
+    .t { font-family: 'DM Sans', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+    .s { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11px; fill: #c1cfd9; }
+    .ex { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10.5px; fill: #9ecce0; font-style: italic; }
+  </style>
+  <rect width="1020" height="310" rx="14" class="bg"/>
+  <text x="24" y="32" class="hdr">Systematische Daten- und Analyse-Fallen (Bias-Übersicht)</text>
+
+  <!-- Row 1: Datenerhebung -->
+  <rect x="24" y="50" width="310" height="114" class="c1"/>
+  <text x="40" y="70" class="tag1">1 · DATENERHEBUNG</text>
+  <text x="40" y="90" class="t">Survivorship Bias</text>
+  <text x="40" y="109" class="s">Nur „Überlebende“ landen im Datensatz;</text>
+  <text x="40" y="124" class="s">gescheiterte Fälle bleiben unsichtbar.</text>
+  <text x="40" y="146" class="ex">Bsp.: Bomber (Wald 1943), erfolgreiche Startups</text>
+
+  <rect x="355" y="50" width="310" height="114" class="c1"/>
+  <text x="371" y="70" class="tag1">2 · STICHPROBE</text>
+  <text x="371" y="90" class="t">Selection Bias (Auswahlfehler)</text>
+  <text x="371" y="109" class="s">Stichprobe bildet die Zielgruppe nicht</text>
+  <text x="371" y="124" class="s">repräsentativ ab (Selbstselektion).</text>
+  <text x="371" y="146" class="ex">Bsp.: Online-Bewertungen (nur Extreme melden sich)</text>
+
+  <rect x="686" y="50" width="310" height="114" class="c1"/>
+  <text x="702" y="70" class="tag1">3 · MESSUNG</text>
+  <text x="702" y="90" class="t">Measurement &amp; Reporting Bias</text>
+  <text x="702" y="109" class="s">Meßinstrumente, Fragen oder Selbstauskünfte</text>
+  <text x="702" y="124" class="s">verzerren Werte systematisch.</text>
+  <text x="702" y="146" class="ex">Bsp.: Sozial erwünschte Antworten in Umfragen</text>
+
+  <!-- Row 2: Analyse & Interpretation -->
+  <rect x="24" y="180" width="310" height="114" class="c2"/>
+  <text x="40" y="200" class="tag2">4 · KAUSALITÄT</text>
+  <text x="40" y="220" class="t">Confounding &amp; Scheinkorrelation</text>
+  <text x="40" y="239" class="s">Versteckte dritte Variable treibt beide Größen</text>
+  <text x="40" y="254" class="s">oder zwei Trends laufen zufällig parallel.</text>
+  <text x="40" y="276" class="ex">Bsp.: Temperatur → Eis &amp; Baden; Käse vs. Bettlaken</text>
+
+  <rect x="355" y="180" width="310" height="114" class="c2"/>
+  <text x="371" y="200" class="tag2">5 · AGGREGATION</text>
+  <text x="371" y="220" class="t">Simpson's Paradox</text>
+  <text x="371" y="239" class="s">Gesamtdurchschnitt zeigt das Gegenteil</text>
+  <text x="371" y="254" class="s">der einzelnen Untergruppen.</text>
+  <text x="371" y="276" class="ex">Bsp.: UC Berkeley Zulassungen nach Fachbereich (1975)</text>
+
+  <rect x="686" y="180" width="310" height="114" class="c2"/>
+  <text x="702" y="200" class="tag2">6 · AUSWERTUNG</text>
+  <text x="702" y="220" class="t">Confirmation Bias &amp; p-Hacking</text>
+  <text x="702" y="239" class="s">So lange filtern und testen, bis das eigene</text>
+  <text x="702" y="254" class="s">Vorurteil „signifikant“ erscheint.</text>
+  <text x="702" y="276" class="ex">Gegenmaßnahme: Hypothese vorab festlegen!</text>
+</svg>
