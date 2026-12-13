@@ -614,7 +614,7 @@ Wie prüft und widerlegt man eine Hypothese sauber? Gehen wir **Hypothese 3 & 4*
 </div>
 </div>
 
-> **Wichtige Statistik-Lektion:** Bei großen Datensätzen wird fast jeder winzige Effekt „statistisch signifikant“ ($p &lt; 0{,}05$); entscheidend ist immer die **Effektstärke**!
+> **Wichtige Statistik-Lektion:** Bei großen Datensätzen wird fast jeder winzige Effekt „statistisch signifikant“ (*p* < 0,05); entscheidend ist immer die **Effektstärke**!
 <!-- notes -->
 Diese Folie zeigt Studierenden exemplarisch, wie man eine Hypothese sauber definiert, plottet, testet und zwischen statistischer Signifikanz (p-Wert) und praktischer Relevanz (Effektstärke r / r²) unterscheidet.
 :::
