@@ -37,3 +37,12 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Dimensionsreduktion | Dimensionality Reduction | 03 | Projektion hochdimensionaler Daten auf wenige aussagekräftige Achsen |
 | Hauptkomponentenanalyse (PCA) | Principal Component Analysis (PCA) | 03 | Lineare Projektion entlang der Richtungen maximaler Varianz |
 | Assoziationsregeln (Warenkorbanalyse) | Association Rule Learning (Market Basket Analysis) | 03 | Entdecken häufig gemeinsam auftretender Artikelmengen |
+| Regression | Regression | 04 | Vorhersage eines stetigen numerischen Zielwerts |
+| Klassifikation | Classification | 04 / 05 | Zuordnung einer Beobachtung zu einer diskreten Kategorie |
+| Residuum (Vorhersagefehler) | Residual | 04 | Differenz zwischen wahrem Zielwert $y_i$ und Vorhersage $\hat{y}_i$ |
+| Verlustfunktion | Loss Function | 04 | Mathematisches Maß für den Vorhersagefehler eines Modells |
+| Bestimmtheitsmaß ($R^2$) | Coefficient of Determination ($R^2$) | 04 | Anteil der durch das Modell erklärten Varianz der Zielgröße |
+| Gradientenabstieg | Gradient Descent | 04 | Iteratives Optimierungsverfahren entgegen der steilsten Fehlersteigung |
+| Lernrate | Learning Rate | 04 | Schrittweiten-Hyperparameter beim Gradientenabstieg |
+| Regularisierung (Ridge / Lasso) | Regularization (Ridge / Lasso) | 04 | Strafterm gegen zu große Modellgewichte zur Vermeidung von Overfitting |
+| One-Hot-Codierung | One-Hot Encoding | 04 | Umwandlung kategorialer Spalten in binäre 0/1-Indikatorspalten |

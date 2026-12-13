@@ -134,9 +134,9 @@
   - Unterschied **Regression** (stetiger Zahlenwert, z. B. Mietpreis) vs. **Klassifikation** (diskrete Kategorie, z. B. krank/gesund).
   - Grundprinzip der **Linearen Regression**: Die „beste“ Gerade (bzw. Hyperebene) durch Datenpunkte finden.
 - [ ] **Detaillieren**
-  - *90-Min-Folien-Fokus:* **Verlustfunktionen (Loss Functions)** intuitiv (MAE, MSE, RMSE und Gütemaß $R^2$: warum bestraft MSE Ausreißer stärker?); **Gradient Descent** anschaulich (*„Abstieg ins Tal bei Nebel“*, Bedeutung der **Lernrate** $\alpha$: zu klein vs. zu groß); Features skalieren & kodieren (One-Hot-Encoding, Standardisierung); Problem zu vieler Features / Overfitting und Intuition von **Regularisierung** (Ridge/Lasso als „Komplexitätsbremse“); Brücke zur Klassifikation: **Logistische Regression** (Sigmoid-Kurve wandelt Werte in Wahrscheinlichkeiten zwischen 0 und 1).
+  - *90-Min-Folien-Fokus:* **Verlustfunktionen (Loss Functions)** intuitiv (MAE, MSE, RMSE und Gütemaß $R^2$: warum bestraft MSE Ausreißer stärker?); **Gradient Descent** anschaulich (*„Abstieg ins Tal bei Nebel“*, Bedeutung der **Lernrate** $\eta$: zu klein vs. zu groß); **Interaktiver Modellvergleich an der verrauschten Sinuskurve** (Lineare Regression, Polynom/Ridge, k-NN, SVR, Entscheidungsbaum mit Funktionsweise, Vor-/Nachteilen und Train- vs. Test-$R^2$); Features skalieren & kodieren (One-Hot-Encoding, Standardisierung); Problem zu vieler Features / Overfitting und Intuition von **Regularisierung** (Ridge/Lasso als „Komplexitätsbremse“).
   - *Web-Skript-Extras:* Multiple Regression und Interpretation von Koeffizienten (inkl. Warnung vor Multikollinearität & Kausalitätsfehlschlüssen); Vergleich Lineare vs. Polynomielle Regression.
-  - *Vertiefung (optional):* (1) Analytische Lösung (Ordinary Least Squares / Normalengleichung) vs. iterative Optimierung mit partiellen Ableitungen im Gradient Descent; (2) L1- (Lasso) vs. L2-Regularisierung (Ridge) geometrisch & Log-Loss (Binary Cross-Entropy) bei Logistischer Regression.
+  - *Vertiefung (optional):* (1) Analytische Lösung (Ordinary Least Squares / Normalengleichung) vs. iterative Optimierung mit partiellen Ableitungen im Gradient Descent; (2) L1- (Lasso) vs. L2-Regularisierung (Ridge) geometrisch (Raute vs. Kreis und Sparsity).
 - [ ] **Case Study: Wohnungs- & Immobilienpreise vorhersagen (California Housing / Mietspiegel)**
   - Vollständiger Supervised-Workflow in Python (`scikit-learn`): Features inspizieren, Train/Test-Split, Lineare Regression trainieren, Residuen analysieren, Regularisierung testen und Koeffizienten kritisch interpretieren.
 - [ ] **Ausblick (über VL-Niveau hinaus)**
@@ -160,10 +160,11 @@
   - Viele reale Entscheidungen sind nicht linear, z. B. ob eine Patientin stationär aufgenommen werden muss, ob eine Transaktion Betrug ist oder ob ein Studienabbruch droht.
   - Warum baumbasierte **Ensemble-Modelle** (Random Forest, XGBoost) trotz des Deep-Learning-Hypes bis heute der **Goldstandard für tabellarische Daten** in Wissenschaft, Medizin und Wirtschaft sind.
 - [ ] **Kurze Einführung**
+  - Einstieg mit dem einfachsten linearen Klassifikator: **Logistische Regression** (Sigmoid-Kurve wandelt $w^\top x + b$ in Wahrscheinlichkeiten zwischen 0 und 1; Log-Loss / Binary Cross-Entropy) und ihre Grenze bei nichtlinearen Entscheidungsgrenzen.
   - Grundidee von **Entscheidungsbäumen (Decision Trees):** Daten schrittweise durch gezielte Ja/Nein-Fragen in möglichst „reine“ Gruppen aufteilen (wie das Spiel „Wer bin ich?“).
   - Stärken (nicht-linear, gut interpretierbar, kaum Skalierung nötig) und die zentrale Schwäche: **starke Neigung zu Overfitting** (Auswendiglernen einzelner Datenpunkte).
 - [ ] **Detaillieren**
-  - *90-Min-Folien-Fokus:* Wie wählt ein Baum die beste Trennfrage? (Intuition von Reinheit / Informationsgewinn); Kontrolle der Baumtiefe (Overfitting vs. Underfitting); **Ensemble Learning** (*„Weisheit der Vielen“*):
+  - *90-Min-Folien-Fokus:* Visueller & methodischer Vergleich der wichtigsten Klassifikations-Modellfamilien (**Logistische Regression, k-NN, SVM, Naive Bayes, Entscheidungsbaum, Random Forest, XGBoost**); wie wählt ein Baum die beste Trennfrage? (Intuition von Reinheit / Informationsgewinn); Kontrolle der Baumtiefe (Overfitting vs. Underfitting); **Ensemble Learning** (*„Weisheit der Vielen“*):
     - **Bagging → Random Forest:** Viele unabhängige Bäume auf Zufallsstichproben stimmen ab (reduziert Varianz).
     - **Boosting → Gradient Boosting (XGBoost / LightGBM):** Bäume lernen nacheinander gezielt aus den Fehlern der Vorgänger (höchste Genauigkeit auf Tabellen).
     - **Feature Importance:** Welche Merkmale treiben die Entscheidung?

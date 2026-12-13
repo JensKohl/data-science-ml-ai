@@ -66,7 +66,7 @@ Bereits im Dezember 2009 brachte der damalige Google-Vorstandschef **Eric Schmid
 <div class="ml-card">
 <strong>Was kam heraus &amp; was ist daran gefährlich?</strong>
 <ul>
-<li><strong>650.000 Segmente</strong> inkl. <em>Schwangerschaftstests, Depressionsneigung, Krankheit &amp; Finanznot</em> [@keegan2023xandr] werden in Echtzeit-Auktionen versteigert (gezieltes Ausnutzen Verwundbarer, VL 09).</li>
+<li><strong>650.000 Segmente</strong> inkl. <em>Schwangerschaftstests, Depressionsneigung, Krankheit &amp; Finanznot</em> [@keegan2023xandr] werden in Echtzeit-Auktionen versteigert (gezieltes Ausnutzen verwundbarer Personen, VL 09).</li>
 <li>Kontrast zu E. Schmidt (2009): <em>„If you have something that you don't want anyone to know…“</em> [@schmidt2009privacy].</li>
 </ul>
 </div>
