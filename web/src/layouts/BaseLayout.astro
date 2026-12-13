@@ -1,0 +1,128 @@
+---
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import '../styles/prose.css';
+import { COURSE } from '../course.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = COURSE.subtitle } = Astro.props;
+const pageTitle = title ? `${title} | ${COURSE.title}` : COURSE.title;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('ml-theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--color-cream)] text-[var(--color-charcoal)] dark:bg-[var(--color-charcoal)] dark:text-[var(--color-cream)]">
+    <div id="reading-progress" aria-hidden="true"></div>
+    <slot />
+
+    <script is:inline>
+      // Reading progress bar
+      const progressBar = document.getElementById('reading-progress');
+      const updateProgress = () => {
+        if (!progressBar) return;
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = `${pct}%`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // Add copy buttons to all Shiki code blocks
+      document.querySelectorAll('.chapter-prose pre.astro-code').forEach((pre) => {
+        if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'code-block-wrapper';
+        pre.parentNode?.insertBefore(wrapper, pre);
+        wrapper.appendChild(pre);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-button';
+        btn.textContent = 'Kopieren';
+        btn.addEventListener('click', async () => {
+          const text = pre.textContent || '';
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = 'Kopiert!';
+            setTimeout(() => (btn.textContent = 'Kopieren'), 1500);
+          } catch {
+            btn.textContent = 'Fehler';
+          }
+        });
+        wrapper.appendChild(btn);
+      });
+    </script>
+
+    <!-- Theme-aware Mermaid renderer -->
+    <script type="module">
+      const mermaidNodes = document.querySelectorAll('.mermaid');
+      if (mermaidNodes.length > 0) {
+        const { default: mermaid } = await import(
+          'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'
+        );
+        const sources = Array.from(mermaidNodes).map((el) => el.textContent || '');
+
+        const renderAll = async () => {
+          const isDark = document.documentElement.classList.contains('dark');
+          mermaid.initialize({
+            startOnLoad: false,
+            theme: isDark ? 'dark' : 'base',
+            themeVariables: isDark
+              ? {
+                  primaryColor: '#1f4d63',
+                  primaryTextColor: '#f5f4ed',
+                  primaryBorderColor: '#6db3d0',
+                  lineColor: '#7ab7d1',
+                  secondaryColor: '#1e2124',
+                  tertiaryColor: '#24292e',
+                  edgeLabelBackground: 'transparent',
+                  fontFamily: 'DM Sans Variable, sans-serif',
+                }
+              : {
+                  primaryColor: '#edf2f5',
+                  primaryTextColor: '#333537',
+                  primaryBorderColor: '#8aa3b2',
+                  lineColor: '#2c5f76',
+                  secondaryColor: '#f4f6f7',
+                  tertiaryColor: '#ffffff',
+                  edgeLabelBackground: 'transparent',
+                  fontFamily: 'DM Sans Variable, sans-serif',
+                },
+          });
+          for (let i = 0; i < mermaidNodes.length; i++) {
+            const el = mermaidNodes[i];
+            el.removeAttribute('data-processed');
+            el.textContent = sources[i];
+          }
+          await mermaid.run({ nodes: mermaidNodes });
+        };
+
+        await renderAll();
+        window.addEventListener('ml-theme-change', () => {
+          renderAll();
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+# Glossar: Kanonische Fachbegriffe (Deutsch ↔ Englisch)
+
+Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch mit dem englischen Begriff in Klammern eingeführt und hier mit einer einheitlichen Übersetzung für die spätere englische Ausgabe gepflegt.
+
+| Deutsch (kanonisch) | Englisch | Kanonische Woche | Kurzhinweis |
+|---|---|---|---|
+| Data Science | Data Science | 01 / 02 | Systematische Analyse und Visualisierung von Daten durch Menschen |
+| Künstliche Intelligenz (KI) | Artificial Intelligence (AI) | 01 | Oberbegriff für Systeme mit intelligentem Verhalten |
+| Maschinelles Lernen / Machine Learning (ML) | Machine Learning (ML) | 01 | Algorithmen, die Muster aus Daten komprimieren und lernen |
+| Tiefes Lernen / Deep Learning | Deep Learning | 01 / 07 | Mehrschichtige neuronale Netze |
+| Generative KI / Generative AI (GenAI) | Generative AI (GenAI) | 01 / 11 | Modelle, die neue Texte, Bilder, Code oder Audio erzeugen |
+| KI-Agent | AI Agent | 01 / 12 | LLM-basiertes System mit Planung, Speicher und Werkzeugnutzung |
+| Unüberwachtes Lernen | Unsupervised Learning | 01 / 03 | Lernen von Strukturen ohne vorgegebene Zielwerte |
+| Überwachtes Lernen | Supervised Learning | 01 / 04 | Lernen aus Beispielen mit bekannten Zielwerten |
+| Bestärkendes Lernen (Reinforcement Learning) | Reinforcement Learning (RL) | 01 / 13 | Lernen durch Interaktion und zeitverzögerte Belohnung |
+| Generalisierung | Generalization | 01 / 06 | Verlässliche Leistung auf unbekannten neuen Daten |
+| Inferenz | Inference | 01 | Anwendung eines fertig trainierten Modells auf neue Eingaben |
+| Latenz | Latency | 01 | Antwortzeit eines Systems auf eine Anfrage |
+| Überanpassung (Overfitting) | Overfitting | 04 / 06 | Auswendiglernen von Trainingsrauschen statt allgemeiner Muster |
+| Unteranpassung (Underfitting) | Underfitting | 04 / 06 | Zu einfaches Modell, erfasst Grundmuster nicht |
+| Merkmal (Feature) | Feature | 02 | Eingabevariable eines Modells |
+| Zielvariable (Label / Target) | Label / Target | 04 | Vorherzusagender Wert im überwachten Lernen |
+| Explorative Datenanalyse (EDA) | Exploratory Data Analysis (EDA) | 02 | Visuelle und statistische Untersuchung von Rohdaten |
+| Einbettung (Embedding) | Embedding | 03 | Kompakte Zahlenliste (Vektor), die Eigenschaften codiert |
+| Datenleck (Data Leakage) | Data Leakage | 06 | Unbeabsichtigtes Einfließen von Ziel- oder Testinformation |
+| Datendrift (Data Drift) | Data Drift | 06 | Veränderung realer Eingabedaten nach dem Modell-Deployment |
+| Machine Learning Operations (MLOps) | Machine Learning Operations (MLOps) | 06 | Betrieb, Überwachung und Aktualisierung produktiver ML-Modelle |
+| Modelldestillation | Model Distillation | 01 / 07 | Kleines Modell lernt das Verhalten eines großen Modells nachzuahmen |
+| Verzerrung (Bias) | Bias | 06 / 09 | Systematischer Fehler (statistisch oder gesellschaftlich) |
+| Erklärbare KI (Explainable AI, XAI) | Explainable AI (XAI) | 09 | Verfahren zur Nachvollziehbarkeit von Modellentscheidungen |
+| Halluzination | Hallucination | 11 | Plausibel klingende, faktisch falsche Modellausgabe |
+| Belohnungsfunktion (Reward Function) | Reward Function | 13 | Rückmeldungssignal im Reinforcement Learning |

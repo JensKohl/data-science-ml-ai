@@ -1,0 +1,170 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const nodes = [
+  { id: '01', x: 110, y: 65, act: 1, title: '01 Übersicht', sub: 'Daten & Systeme', href: `${base}/01-einfuehrung-und-uebersicht/` },
+  { id: '02', x: 295, y: 65, act: 1, title: '02 Data Science', sub: 'EDA & Hypothesen', href: `${base}/02-grundlagen-data-science/` },
+  { id: '03', x: 490, y: 65, act: 1, title: '03 Unsupervised', sub: 'Cluster & Embeddings', href: `${base}/03-unueberwachtes-lernen/` },
+
+  { id: '04', x: 110, y: 170, act: 2, title: '04 Regression', sub: 'Loss & Gradient Descent', href: `${base}/04-ueberwachtes-lernen-regression/` },
+  { id: '05', x: 295, y: 170, act: 2, title: '05 Bäume', sub: 'RF & XGBoost', href: `${base}/05-ueberwachtes-lernen-klassifikation/` },
+  { id: '06', x: 490, y: 170, act: 2, title: '06 Evaluation', sub: 'Leakage & Bayes', href: `${base}/06-modell-evaluation/` },
+
+  { id: '07', x: 110, y: 275, act: 3, title: '07 Neuronale Netze', sub: 'PyTorch & Backprop', href: `${base}/07-neuronale-netze/` },
+  { id: '08', x: 295, y: 275, act: 3, title: '08 Vision & CNN', sub: 'Transfer Learning', href: `${base}/08-computer-vision-cnn/` },
+  { id: '09', x: 490, y: 275, act: 3, title: '09 XAI & Fairness', sub: 'SHAP, Grad-CAM, AI Act', href: `${base}/09-explainable-ai-fairness/` },
+
+  { id: '10', x: 110, y: 380, act: 4, title: '10 Transformer', sub: 'Attention & LLMs', href: `${base}/10-sequenzen-transformer-llm/` },
+  { id: '11', x: 295, y: 380, act: 4, title: '11 GenAI Praxis', sub: 'Prompting, RAG, Diffusion', href: `${base}/11-generative-ai-praxis/` },
+  { id: '12', x: 490, y: 380, act: 4, title: '12 Agentic AI', sub: 'ReAct, Tools & Evals', href: `${base}/12-agentic-ai/` },
+  { id: '13', x: 685, y: 380, act: 4, title: '13 Reinforcement', sub: 'PPO, RLHF & Reasoning', href: `${base}/13-reinforcement-learning/` },
+];
+
+const edges: [string, string, string][] = [
+  ['01', '02', 'Datenfluss'],
+  ['02', '03', 'Mensch → Maschine'],
+  ['03', '04', 'Ohne → mit Labels'],
+  ['04', '05', 'Linear → Bäume'],
+  ['05', '06', 'Modelle prüfen'],
+  ['04', '07', 'Gradient Descent'],
+  ['07', '08', 'MLP → CNN'],
+  ['08', '09', 'Grad-CAM Audit'],
+  ['03', '10', 'Embeddings'],
+  ['07', '10', 'Deep Learning'],
+  ['10', '11', 'LLM → RAG'],
+  ['11', '12', 'Prompt → Agent'],
+  ['12', '13', 'Feedback → RL'],
+];
+
+const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+---
+
+<div class="rounded-xl border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-[var(--color-cream)] dark:bg-[var(--color-dark-surface)]/70 p-4 md:p-6">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-4 font-sans">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)]">
+        Kurs-Konzeptkarte
+      </span>
+      <p class="text-sm text-[var(--color-muted)] mt-0.5">
+        Fahren Sie über ein Kapitel, um fachliche Verbindungen hervorzuheben, oder klicken Sie direkt hinein.
+      </p>
+    </div>
+    <span id="concept-map-hint" class="text-xs font-mono text-[var(--color-muted)]">
+      13 Wochen · 4 Akte
+    </span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <svg
+      id="concept-map-svg"
+      viewBox="0 0 790 435"
+      class="w-full min-w-[640px] h-auto select-none font-sans"
+      role="img"
+      aria-label="Interaktive Konzeptkarte der 13 Vorlesungswochen"
+    >
+      <defs>
+        <marker id="cm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+        </marker>
+      </defs>
+
+      <!-- Act row labels -->
+      <text x="8" y="24" font-size="10" font-weight="700" class="fill-[var(--color-muted)]">AKT I · GRUNDLAGEN</text>
+      <text x="8" y="130" font-size="10" font-weight="700" class="fill-[var(--color-muted)]">AKT II · KLASSISCHES ML</text>
+      <text x="8" y="235" font-size="10" font-weight="700" class="fill-[var(--color-muted)]">AKT III · DEEP LEARNING &amp; VERANTWORTUNG</text>
+      <text x="8" y="340" font-size="10" font-weight="700" class="fill-[var(--color-muted)]">AKT IV · GENAI, AGENTEN &amp; RL</text>
+
+      <!-- Connections -->
+      {edges.map(([from, to, label]) => {
+        const a = byId[from];
+        const b = byId[to];
+        const isRowJump = a.y !== b.y;
+        const pathD = isRowJump
+          ? `M ${a.x} ${a.y + 26} C ${a.x} ${(a.y + b.y) / 2}, ${b.x} ${(a.y + b.y) / 2}, ${b.x} ${b.y - 26}`
+          : `M ${a.x + 76} ${a.y} L ${b.x - 76} ${b.y}`;
+        return (
+          <path
+            d={pathD}
+            fill="none"
+            stroke-width="1.6"
+            marker-end="url(#cm-arrow)"
+            data-edge-from={from}
+            data-edge-to={to}
+            data-edge-label={label}
+            class="cm-edge text-[var(--color-border)] dark:text-[#494944] stroke-current transition-all duration-150"
+          />
+        );
+      })}
+
+      <!-- Nodes -->
+      {nodes.map((n) => (
+        <a href={n.href} data-node-id={n.id} data-node-title={`${n.title}: ${n.sub}`} class="cm-node group cursor-pointer">
+          <rect
+            x={n.x - 74}
+            y={n.y - 24}
+            width="148"
+            height="48"
+            rx="8"
+            class="cm-rect fill-[var(--color-beige)] dark:fill-[#1a1a18] stroke-[var(--color-border)] dark:stroke-[#3a3a36] group-hover:stroke-[var(--color-terracotta)] transition-colors"
+            stroke-width="1.5"
+          />
+          <text
+            x={n.x}
+            y={n.y - 4}
+            text-anchor="middle"
+            font-size="12"
+            font-weight="700"
+            class="fill-[var(--color-charcoal)] dark:fill-[var(--color-cream)] group-hover:fill-[var(--color-terracotta)]"
+          >
+            {n.title}
+          </text>
+          <text
+            x={n.x}
+            y={n.y + 13}
+            text-anchor="middle"
+            font-size="10"
+            class="fill-[var(--color-muted)]"
+          >
+            {n.sub}
+          </text>
+        </a>
+      ))}
+    </svg>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const svg = document.getElementById('concept-map-svg');
+    const hint = document.getElementById('concept-map-hint');
+    if (!svg) return;
+    const edges = Array.from(svg.querySelectorAll('.cm-edge'));
+    const nodes = Array.from(svg.querySelectorAll('.cm-node'));
+
+    nodes.forEach((node) => {
+      const id = node.getAttribute('data-node-id');
+      const title = node.getAttribute('data-node-title') || '';
+
+      node.addEventListener('mouseenter', () => {
+        if (hint) hint.textContent = title;
+        edges.forEach((e) => {
+          const connected =
+            e.getAttribute('data-edge-from') === id || e.getAttribute('data-edge-to') === id;
+          e.style.opacity = connected ? '1' : '0.2';
+          e.style.strokeWidth = connected ? '2.4' : '1.4';
+          if (connected) e.style.color = 'var(--color-terracotta)';
+          else e.style.color = '';
+        });
+      });
+
+      node.addEventListener('mouseleave', () => {
+        if (hint) hint.textContent = '13 Wochen · 4 Akte';
+        edges.forEach((e) => {
+          e.style.opacity = '';
+          e.style.strokeWidth = '';
+          e.style.color = '';
+        });
+      });
+    });
+  })();
+</script>

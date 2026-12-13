@@ -1,0 +1,17 @@
+flowchart LR
+  DS["Data Science<br/>Menschliche Analyse,<br/>Visualisierung &amp; Datenqualität"]
+
+  subgraph KI["Künstliche Intelligenz (KI)"]
+    subgraph ML["Machine Learning (Lernen aus Daten)"]
+      subgraph DL["Deep Learning (Tiefe Netze)"]
+        GEN["Generative AI &amp; KI-Agenten<br/>LLMs, Diffusion, Tool-Nutzung"]
+      end
+    end
+  end
+
+  DS -. "liefert saubere Daten<br/>&amp; Fragestellungen" .-> ML
+
+  classDef ds fill:#1b2c2a,stroke:#5fa89b,stroke-width:2px,color:#eefaf6,rx:8
+  classDef gen fill:#182b3a,stroke:#6db3d0,stroke-width:2px,color:#eef7fc,rx:8
+  class DS ds
+  class GEN gen

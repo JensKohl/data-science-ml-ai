@@ -1,0 +1,134 @@
+---
+import { COURSE } from '../course.config';
+import SearchModal from './SearchModal.astro';
+
+interface Props {
+  showSidebarToggle?: boolean;
+  slidesHref?: string;
+}
+
+const { showSidebarToggle = false, slidesHref } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<header
+  class="sticky top-0 z-40 h-14 border-b border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white/95 dark:bg-[var(--color-dark-surface)]/95 backdrop-blur-sm"
+>
+  <div class="max-w-[100rem] mx-auto h-full px-4 md:px-6 flex items-center justify-between gap-4 font-sans">
+    <div class="flex items-center gap-3 min-w-0">
+      {showSidebarToggle && (
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Navigation umschalten"
+          class="lg:hidden p-1.5 rounded-md text-[var(--color-muted)] hover:text-[var(--color-charcoal)] dark:hover:text-[var(--color-cream)] hover:bg-[var(--color-beige)] dark:hover:bg-[var(--color-dark-surface)]"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      )}
+      <a
+        href={`${base}/`}
+        class="text-sm font-semibold tracking-tight text-[var(--color-charcoal)] dark:text-[var(--color-cream)] hover:text-[var(--color-terracotta)] transition-colors truncate"
+      >
+        {COURSE.title}
+      </a>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        id="search-open"
+        type="button"
+        aria-label="Suche öffnen"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs text-[var(--color-muted)] border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] hover:text-[var(--color-charcoal)] dark:hover:text-[var(--color-cream)] transition-colors cursor-pointer"
+        title="Kurssuche öffnen (⌘K / Strg+K)"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" stroke-linecap="round" />
+        </svg>
+        <span class="hidden sm:inline">Suche</span>
+        <kbd class="hidden md:inline font-mono text-[10px] opacity-75">⌘K</kbd>
+      </button>
+
+      {slidesHref && (
+        <a
+          href={slidesHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--color-petrol)] text-white hover:opacity-90 transition-opacity"
+          title="90-Minuten-Vorlesungsfolien im neuen Tab öffnen"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <path d="M8 21h8M12 17v4" stroke-linecap="round" />
+          </svg>
+          <span>Folien</span>
+        </a>
+      )}
+
+      {showSidebarToggle && (
+        <button
+          id="focus-toggle"
+          type="button"
+          class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium text-[var(--color-muted)] hover:text-[var(--color-charcoal)] dark:hover:text-[var(--color-cream)] hover:bg-[var(--color-beige)] dark:hover:bg-[var(--color-dark-surface)] transition-colors cursor-pointer"
+          title="Fokusmodus umschalten (Seitenleisten ausblenden)"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3" stroke-linecap="round" />
+          </svg>
+          <span class="focus-label">Fokus</span>
+        </button>
+      )}
+
+      <a
+        href={COURSE.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub Repository"
+        class="p-1.5 rounded-md text-[var(--color-muted)] hover:text-[var(--color-charcoal)] dark:hover:text-[var(--color-cream)] hover:bg-[var(--color-beige)] dark:hover:bg-[var(--color-dark-surface)] transition-colors"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.42.36.79 1.07.79 2.16v3.2c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+        </svg>
+      </a>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Hell-/Dunkelmodus umschalten"
+        class="p-1.5 rounded-md text-[var(--color-muted)] hover:text-[var(--color-charcoal)] dark:hover:text-[var(--color-cream)] hover:bg-[var(--color-beige)] dark:hover:bg-[var(--color-dark-surface)] transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
+        </svg>
+        <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<SearchModal />
+
+<script is:inline>
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('ml-theme', isDark ? 'dark' : 'light');
+    window.dispatchEvent(new CustomEvent('ml-theme-change', { detail: { isDark } }));
+  });
+
+  document.getElementById('focus-toggle')?.addEventListener('click', () => {
+    const active = document.documentElement.classList.toggle('focus-mode');
+    const lbl = document.querySelector('#focus-toggle .focus-label');
+    if (lbl) lbl.textContent = active ? 'Beenden' : 'Fokus';
+  });
+
+  document.getElementById('mobile-menu-toggle')?.addEventListener('click', () => {
+    const drawer = document.getElementById('mobile-sidebar');
+    drawer?.classList.toggle('hidden');
+  });
+</script>

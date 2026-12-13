@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" role="img" aria-labelledby="ty dy">
+  <title id="ty">YouTube System-Design &amp; Zweistufige Deep-Learning-Empfehlungsarchitektur</title>
+  <desc id="dy">Schrittweiser Aufbau von YouTube: Video-Upload und Transkodierung, globales CDN-Streaming sowie zweistufige ML-Empfehlung (Deep Candidate Generation und Deep Ranking mit Watch-Time-Optimierung) nach Covington et al. 2016.</desc>
+  <defs>
+    <marker id="ay-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a9ec2"/>
+    </marker>
+    <marker id="ay-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5fa89b"/>
+    </marker>
+    <style>
+      .bg { fill: #171a1d; }
+      .lane-i { fill: rgba(74,158,194,0.08); stroke: rgba(74,158,194,0.42); stroke-width: 1.4; rx: 10; }
+      .lane-m { fill: rgba(95,168,155,0.09); stroke: rgba(95,168,155,0.48); stroke-width: 1.5; rx: 10; }
+      .box-i { fill: #1d262f; stroke: #4a9ec2; stroke-width: 1.7; rx: 9; }
+      .box-m { fill: #1a2c29; stroke: #5fa89b; stroke-width: 2; rx: 9; }
+      .box-c { fill: #22262b; stroke: #9fb3c4; stroke-width: 1.7; rx: 9; }
+      .title { font-family: 'DM Sans', system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .sub { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11.5px; fill: #b8c6d1; }
+      .tag-i { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11.5px; font-weight: 700; fill: #84c5e2; }
+      .tag-m { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11.5px; font-weight: 700; fill: #8ad4c6; }
+      .mono { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; fill: #88d0ff; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="440" rx="14" class="bg"/>
+  <text x="28" y="34" class="title" style="font-size:17.5px;">Case Study YouTube: Video-Infrastruktur &amp; Zweistufige ML-Empfehlung (Covington et al., 2016)</text>
+
+  <!-- Lane 1: Video Upload & Streaming Infrastructure -->
+  <rect x="26" y="54" width="1068" height="132" class="lane-i"/>
+  <text x="42" y="75" class="tag-i">1. VIDEO-INFRASTRUKTUR (Faktor 100–1.000 größere Dateien als Fotos · Transkodierung &amp; globales Streaming)</text>
+
+  <rect x="42" y="90" width="166" height="80" class="box-c"/>
+  <text x="125" y="121" text-anchor="middle" class="title">Creator Upload</text>
+  <text x="125" y="141" text-anchor="middle" class="sub">Rohvideo (100 MB–GB)</text>
+  <text x="125" y="157" text-anchor="middle" class="mono">POST UploadVideo</text>
+
+  <rect x="242" y="90" width="218" height="80" class="box-i"/>
+  <text x="351" y="119" text-anchor="middle" class="title">Queue &amp; Transkodierung</text>
+  <text x="351" y="139" text-anchor="middle" class="sub">Zerlegung in Segmente &amp;</text>
+  <text x="351" y="155" text-anchor="middle" class="sub">Auflösungen (360p bis 4K)</text>
+
+  <rect x="494" y="90" width="214" height="80" class="box-m"/>
+  <text x="601" y="119" text-anchor="middle" class="title">ML-Analyse beim Upload</text>
+  <text x="601" y="139" text-anchor="middle" class="sub">Copyright (Content ID),</text>
+  <text x="601" y="155" text-anchor="middle" class="sub">Untertitel &amp; Safety-Prüfung</text>
+
+  <rect x="742" y="90" width="334" height="80" class="box-i"/>
+  <text x="909" y="119" text-anchor="middle" class="title">Object Storage &amp; Video-CDN (Edge-Server)</text>
+  <text x="909" y="139" text-anchor="middle" class="sub">Beliebte Videos liegen direkt beim Internetanbieter</text>
+  <text x="909" y="155" text-anchor="middle" class="sub">→ flüssiges Streaming ohne Puffer-Unterbrechung</text>
+
+  <line x1="208" y1="130" x2="238" y2="130" stroke="#4a9ec2" stroke-width="2" marker-end="url(#ay-b)"/>
+  <line x1="460" y1="130" x2="490" y2="130" stroke="#4a9ec2" stroke-width="2" marker-end="url(#ay-b)"/>
+  <line x1="708" y1="130" x2="738" y2="130" stroke="#5fa89b" stroke-width="2" marker-end="url(#ay-g)"/>
+
+  <!-- Lane 2: Two-Stage Deep Recommender -->
+  <rect x="26" y="206" width="1068" height="212" class="lane-m"/>
+  <text x="42" y="228" class="tag-m">2. ZWEISTUFIGE DEEP-LEARNING-EMPFEHLUNG (Millionen Videos → Top Dutzend in Millisekunden)</text>
+
+  <rect x="42" y="248" width="176" height="148" class="box-c"/>
+  <text x="130" y="276" text-anchor="middle" class="title">Videokorpus</text>
+  <text x="130" y="298" text-anchor="middle" class="sub">Millionen bis Milliarden</text>
+  <text x="130" y="315" text-anchor="middle" class="sub">Videos im Bestand</text>
+  <text x="130" y="344" text-anchor="middle" class="sub">+ Nutzer-Signale:</text>
+  <text x="130" y="361" text-anchor="middle" class="sub">Seh- &amp; Suchhistorie,</text>
+  <text x="130" y="378" text-anchor="middle" class="sub">Gerät, Sprache</text>
+
+  <rect x="256" y="248" width="276" height="148" class="box-m"/>
+  <text x="394" y="272" text-anchor="middle" class="tag-m">STUFE 1: CANDIDATE GENERATION</text>
+  <text x="394" y="295" text-anchor="middle" class="title">Grober Deep-Learning-Filter</text>
+  <text x="394" y="319" text-anchor="middle" class="sub">Verdichtet Millionen Videos auf</text>
+  <text x="394" y="336" text-anchor="middle" class="sub">wenige Hundert passende Kandidaten</text>
+  <text x="394" y="361" text-anchor="middle" class="sub">Nutzer- &amp; Video-Embeddings + ANN</text>
+  <text x="394" y="381" text-anchor="middle" class="mono">Fokus: hohe Trefferbreite (Recall)</text>
+
+  <rect x="572" y="248" width="286" height="148" class="box-m"/>
+  <text x="715" y="272" text-anchor="middle" class="tag-m">STUFE 2: DEEP RANKING</text>
+  <text x="715" y="295" text-anchor="middle" class="title">Präzises Ranking-Netz</text>
+  <text x="715" y="319" text-anchor="middle" class="sub">Wertet hunderte feine Merkmale aus</text>
+  <text x="715" y="336" text-anchor="middle" class="sub">(Aktualität, Kanalbindung, Abbruchrate)</text>
+  <text x="715" y="361" text-anchor="middle" class="sub" style="fill:#ffffff;font-weight:700;">Ziel: Erwartete Wiedergabedauer</text>
+  <text x="715" y="381" text-anchor="middle" class="mono">(Watch Time statt bloßer Klicks!)</text>
+
+  <rect x="896" y="248" width="180" height="148" class="box-i"/>
+  <text x="986" y="276" text-anchor="middle" class="title">Startseite &amp;</text>
+  <text x="986" y="296" text-anchor="middle" class="title">„Nächstes Video“</text>
+  <text x="986" y="324" text-anchor="middle" class="sub">Top Dutzend Videos</text>
+  <text x="986" y="342" text-anchor="middle" class="sub">personalisiert nach</text>
+  <text x="986" y="360" text-anchor="middle" class="sub">Nutzen &amp; Vielfalt</text>
+  <text x="986" y="381" text-anchor="middle" class="mono">→ Latenz &lt; 100 ms</text>
+
+  <line x1="218" y1="322" x2="252" y2="322" stroke="#5fa89b" stroke-width="2.2" marker-end="url(#ay-g)"/>
+  <line x1="532" y1="322" x2="568" y2="322" stroke="#5fa89b" stroke-width="2.2" marker-end="url(#ay-g)"/>
+  <line x1="858" y1="322" x2="892" y2="322" stroke="#4a9ec2" stroke-width="2.2" marker-end="url(#ay-b)"/>
+</svg>

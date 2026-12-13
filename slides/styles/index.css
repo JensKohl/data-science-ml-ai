@@ -1,0 +1,512 @@
+/* Custom Slidev Dark Theme matching Dr. Jens Kohl's existing PPTX style */
+:root {
+  --ml-bg: #141414;
+  --ml-surface: #1e2124;
+  --ml-petrol: #156082;
+  --ml-cyan: #45b0e1;
+  --ml-cyan-soft: #88d0ff;
+  --ml-text: #f5f5f5;
+  --ml-muted: #b8c0c8;
+}
+
+/* Fix Slidev v51.8 Goto autocomplete remaining visible while dialog is closed */
+#slidev-goto-dialog.-top-20 {
+  pointer-events: none;
+}
+#slidev-goto-dialog.-top-20 .autocomplete-list {
+  display: none !important;
+}
+
+.slidev-layout {
+  background-color: var(--ml-bg) !important;
+  background-image:
+    radial-gradient(ellipse 85% 42% at 50% 108%, rgba(69, 176, 225, 0.14), transparent 72%),
+    radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px;
+  background-position: center bottom, 0 415px;
+  background-repeat: no-repeat, repeat-x;
+  color: var(--ml-text);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  padding: 1.7rem 3.2rem 2.35rem 3.2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Top-right Hochschule Fresenius logo in exact PPTX proportions (31x30px on 980px canvas) */
+.slidev-layout::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  width: 31px;
+  height: 30px;
+  border-radius: 4px;
+  background-color: #ffffff;
+  background-image: url('/figures/fresenius-logo.jpeg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 27px 26px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  z-index: 5;
+}
+
+/* Centered PPTX-style slide headings */
+.slidev-layout h1 {
+  color: #ffffff;
+  font-size: 1.92rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.16;
+  margin: 0 2rem 0.22rem 2rem;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
+}
+
+.slidev-layout h2 {
+  color: #d6dde4;
+  font-size: 1.08rem;
+  font-weight: 400;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 0.65rem;
+  line-height: 1.25;
+  opacity: 0.88;
+  flex-shrink: 0;
+}
+
+.slidev-layout h3 {
+  color: var(--ml-cyan-soft);
+  font-size: 1.16rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+/* Vertically balanced main slide body — prevents half-empty slides! */
+.slidev-layout .ml-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.25rem 0 0.45rem 0;
+  overflow: hidden;
+}
+
+.slidev-layout p,
+.slidev-layout li {
+  font-size: 1.12rem;
+  line-height: 1.54;
+  color: #eef2f5;
+}
+
+.slidev-layout ul,
+.slidev-layout ol {
+  margin-top: 0.2rem;
+  margin-bottom: 0.2rem;
+  padding-left: 1.45rem;
+}
+
+.slidev-layout li {
+  margin-bottom: 0.72rem;
+}
+
+.slidev-layout li:last-child {
+  margin-bottom: 0;
+}
+
+.slidev-layout li::marker {
+  color: var(--ml-cyan);
+}
+
+.slidev-layout strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.slidev-layout a {
+  color: var(--ml-cyan);
+  border-bottom: 1px solid rgba(69, 176, 225, 0.45);
+}
+
+/* Standard IEEE inline citations on slides (clickable + hover tooltip, same baseline & size) */
+.slidev-layout span.ieee-cite {
+  font-size: inherit;
+  vertical-align: baseline;
+  color: var(--ml-cyan-soft);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.slidev-layout span.ieee-cite a.ieee-cite-link,
+.slidev-layout span.ieee-cite span.ieee-cite-link {
+  position: relative;
+  color: var(--ml-cyan-soft);
+  border-bottom: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.slidev-layout span.ieee-cite a.ieee-cite-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.slidev-layout span.ieee-cite .ieee-cite-link[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(4px);
+  width: max-content;
+  max-width: 310px;
+  white-space: normal;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.35;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  background: #101418;
+  color: #f0f5f8;
+  border: 1px solid rgba(109, 179, 208, 0.55);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 130ms ease, transform 130ms ease;
+  z-index: 50;
+}
+
+.slidev-layout span.ieee-cite .ieee-cite-link[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Iconic full-width petrol-blue takeaway bar with full-height white triangle */
+.slidev-layout blockquote {
+  position: relative;
+  margin: 0.35rem 0 0.28rem 0;
+  padding: 0.68rem 1.25rem 0.68rem 2.55rem;
+  background: var(--ml-petrol) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 4px;
+  font-size: 0.96rem;
+  font-style: normal;
+  line-height: 1.38;
+  flex-shrink: 0;
+}
+
+.slidev-layout blockquote::before {
+  content: '';
+  position: absolute;
+  left: 0.72rem;
+  top: 0.42rem;
+  bottom: 0.42rem;
+  width: 18px;
+  background: #ffffff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.slidev-layout blockquote p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.38;
+  color: #ffffff;
+}
+
+/* Tables */
+.slidev-layout table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  margin: 0.2rem 0;
+}
+
+.slidev-layout th {
+  background: var(--ml-petrol);
+  color: #ffffff;
+  padding: 0.52rem 0.75rem;
+  text-align: left;
+  border: 1px solid #2b4452;
+  font-weight: 600;
+}
+
+.slidev-layout td {
+  background: rgba(255, 255, 255, 0.035);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #2c3136;
+  color: #eef2f5;
+  line-height: 1.42;
+}
+
+/* Images, SVG diagrams, and captions */
+.slidev-layout img {
+  max-height: 270px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+  border-radius: 6px;
+}
+
+.slidev-layout .ml-body > p:has(> img) {
+  margin: 0.1rem 0 0.2rem 0;
+  text-align: center;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slidev-layout .ml-body > p:has(> img) img {
+  max-height: 275px;
+}
+
+.slidev-layout .ml-body > p:has(> img) + p {
+  margin: 0.1rem 0 0 0;
+  text-align: center;
+}
+
+.slidev-layout .ml-body > p:has(> img) + p > em {
+  display: block;
+  text-align: center;
+  font-size: 0.76rem;
+  color: #9ba5b0;
+  line-height: 1.28;
+}
+
+/* Stylish, bounded Mermaid diagrams (never overflow or clip!) */
+.slidev-layout .mermaid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  width: 100%;
+  max-height: 315px;
+  overflow: visible;
+}
+
+.slidev-layout .mermaid svg {
+  max-height: 305px !important;
+  height: 305px !important;
+  max-width: 100% !important;
+  width: auto !important;
+}
+
+.slidev-layout .mermaid .edgeLabel rect,
+.slidev-layout .mermaid .edgeLabel .labelBkg {
+  fill: transparent !important;
+  background-color: transparent !important;
+  opacity: 0 !important;
+}
+
+.slidev-layout .mermaid .edgeLabel span,
+.slidev-layout .mermaid .edgeLabel p {
+  background-color: transparent !important;
+  color: #dce9f2 !important;
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+}
+
+/* Embedded live interactive demo inside Slidev */
+.slidev-layout .ml-demo-iframe {
+  width: 100%;
+  height: 336px;
+  border: 1px solid rgba(109, 179, 208, 0.4);
+  border-radius: 8px;
+  background: #ffffff;
+  display: block;
+}
+
+/* Optional subtle intro lead line above bullets on Slide 3 etc. */
+.slidev-layout .ml-lead {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--ml-cyan-soft);
+  text-align: center;
+  margin: 0 0 0.85rem 0;
+}
+
+/* Two-column and three-column helpers for cards and side-by-side images */
+.ml-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.95rem;
+  margin: 0.2rem 0;
+}
+
+.ml-cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin: 0.2rem 0;
+  align-items: stretch;
+}
+
+.ml-card {
+  background: rgba(255, 255, 255, 0.048);
+  border: 1px solid rgba(69, 176, 225, 0.35);
+  border-radius: 8px;
+  padding: 0.85rem 1.05rem;
+  font-size: 0.94rem;
+  line-height: 1.46;
+}
+
+.ml-card ul {
+  margin-top: 0.45rem;
+  padding-left: 1.25rem;
+}
+
+.ml-card li {
+  font-size: 0.92rem;
+  line-height: 1.42;
+  margin-bottom: 0.42rem;
+}
+
+.ml-card strong {
+  color: var(--ml-cyan-soft);
+}
+
+.ml-img-card {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.ml-img-card img {
+  max-height: 235px;
+  width: 100%;
+  object-fit: contain;
+  margin: 0 auto 0.4rem auto;
+  border-radius: 4px;
+}
+
+.ml-img-card span {
+  font-size: 0.82rem;
+  color: #c8d2dc;
+  line-height: 1.32;
+}
+
+/* Cover & Section slides */
+.slidev-layout.cover,
+.slidev-layout.section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 4.5rem;
+}
+
+.slidev-layout.cover h1 {
+  font-size: 2.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.slidev-layout.cover h2 {
+  font-size: 1.5rem;
+  color: var(--ml-cyan-soft);
+  margin-bottom: 1.15rem;
+}
+
+.slidev-layout.section h1 {
+  font-size: 2.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.slidev-layout.section h2 {
+  font-size: 1.4rem;
+  color: var(--ml-cyan);
+}
+
+/* Roadmap two-column list scaled to fill the full slide cleanly */
+.ml-roadmap .ml-body {
+  justify-content: center;
+  width: 100%;
+}
+
+.ml-roadmap ol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, auto);
+  column-gap: 3rem;
+  row-gap: 0.72rem;
+  width: 100%;
+  font-size: 1.18rem;
+  line-height: 1.45;
+  margin: 0;
+  padding-left: 1.8rem;
+}
+
+.ml-roadmap li {
+  color: #b4bec8;
+  margin-bottom: 0;
+  font-size: 1.16rem;
+  line-height: 1.4;
+}
+
+.ml-roadmap li strong {
+  color: var(--ml-cyan-soft);
+  font-weight: 700;
+}
+
+/* Compact clickable IEEE bibliography slide at end of deck */
+.ml-bib-slide .ml-bib-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  columns: 2;
+  column-gap: 1.8rem;
+}
+
+.ml-bib-slide .ml-bib-list li {
+  break-inside: avoid;
+  font-size: 0.78rem;
+  line-height: 1.38;
+  color: #d6dfe7;
+  margin-bottom: 0.48rem;
+}
+
+.ml-bib-slide .ml-bib-num {
+  color: var(--ml-cyan-soft);
+  font-weight: 700;
+  margin-right: 0.25rem;
+}
+
+.ml-bib-slide .ml-bib-list a {
+  color: #eef5fa;
+  border-bottom: 1px dotted rgba(136, 208, 255, 0.5);
+  text-decoration: none;
+}
+
+.ml-bib-slide .ml-bib-list a:hover {
+  color: var(--ml-cyan-soft);
+}
+
+/* Consistent slide footer & page number */
+.ml-footer {
+  position: absolute;
+  left: 3.2rem;
+  right: 2.2rem;
+  bottom: 0.7rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  color: #8f98a2;
+  pointer-events: none;
+}

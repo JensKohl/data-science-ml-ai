@@ -1,0 +1,8 @@
+# Verifizierte Zitate & menschliche Freigaben (`verified-quotes.md`)
+
+Jedes wörtliche Zitat aus einem Buch oder Paper wird hier entweder durch direkte Primärprüfung (`status: primary-verified`) oder durch menschliche Bestätigung am Originalbuch (`status: human-verified` / `override: accepted`) dokumentiert. `scripts/check --strict` prüft Zitate gegen diese Liste.
+
+| Key | Quelle | Seite / Abschnitt | Status | Verifiziertes Originalzitat |
+|---|---|---|---|---|
+| `domingos2012` | P. Domingos, *Communications of the ACM*, 55(10), 2012 | S. 85, Spalte 1 („More Data Beats a Cleverer Algorithm“) | `primary-verified` | „As a rule of thumb, a dumb algorithm with lots and lots of data beats a clever one with modest amounts of it.“ |
+| `schmidhuber2009compression` | J. Schmidhuber, *arXiv:0812.4360v2*, 2009 | Abschnitt 1.1 („Outline“), PDF S. 4 | `primary-verified` | „In particular, we reject the traditional Boltzmann / Shannon notion of surprise, and demonstrate that both science and art can be regarded as by-products of the desire to create / discover more data that is compressible in hitherto unknown ways.“ |

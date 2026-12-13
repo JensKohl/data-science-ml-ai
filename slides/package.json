@@ -1,0 +1,10 @@
+{
+  "name": "ml-intro-lecture-slides",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@slidev/cli": "^51.6.0",
+    "@slidev/theme-default": "^0.25.0"
+  }
+}

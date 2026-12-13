@@ -1,0 +1,97 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ChapterNav from '../components/ChapterNav.astro';
+import { getActMeta } from '../course.config';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  lecture: CollectionEntry<'lectures'>;
+  allLectures: CollectionEntry<'lectures'>[];
+  headings: Heading[];
+}
+
+const { lecture, allLectures, headings } = Astro.props;
+const sorted = [...allLectures].sort((a, b) => a.data.order - b.data.order);
+const idx = sorted.findIndex((l) => l.id === lecture.id);
+const prev = idx > 0 ? sorted[idx - 1] : undefined;
+const next = idx < sorted.length - 1 ? sorted[idx + 1] : undefined;
+const actMeta = getActMeta(lecture.data.act);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const slidesHref =
+  lecture.data.hasSlides && lecture.data.status === 'ready'
+    ? `${base}/slides/${lecture.id}/`
+    : undefined;
+---
+
+<BaseLayout title={`${lecture.data.id}: ${lecture.data.title}`} description={lecture.data.leitfrage}>
+  <Header showSidebarToggle={true} slidesHref={slidesHref} />
+
+  <div class="flex max-w-[100rem] mx-auto">
+    <Sidebar lectures={sorted} currentSlug={lecture.id} />
+
+    <main class="lecture-main flex-1 min-w-0 px-4 md:px-6 lg:px-8 py-6 md:py-8">
+      <div class="bg-white dark:bg-[var(--color-dark-surface)] border border-[var(--color-border)] dark:border-[var(--color-dark-border)] rounded-xl px-6 md:px-10 py-8 md:py-10 shadow-xs">
+        <!-- Act / Part Banner -->
+        <div class="mb-8 pb-6 border-b border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-sans">
+            <span class="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta-dark)] dark:text-[var(--color-terracotta)]">
+              {actMeta.label} · {actMeta.title}
+            </span>
+            <span class="font-mono text-xs text-[var(--color-muted)]">
+              Kapitel {lecture.data.id} · {lecture.data.duration}
+            </span>
+          </div>
+
+          <h1 class="text-3xl md:text-4xl font-bold leading-tight text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-2">
+            {lecture.data.title}
+          </h1>
+          {lecture.data.subtitle && (
+            <p class="text-lg text-[var(--color-muted)] mb-4">
+              {lecture.data.subtitle}
+            </p>
+          )}
+
+          <p class="text-sm italic text-[var(--color-secondary)] dark:text-[#cfcdc3] bg-[var(--color-cream)] dark:bg-[#24282c] px-4 py-3 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+            <strong class="not-italic font-sans text-xs uppercase tracking-wider text-[var(--color-terracotta-dark)] dark:text-[var(--color-terracotta)] mr-2">Leitfrage:</strong>
+            {lecture.data.leitfrage}
+          </p>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3 font-sans text-xs text-[var(--color-muted)]">
+            <span>
+              Hinweis: Mit <strong class="text-[var(--color-terracotta-dark)] dark:text-[var(--color-terracotta)]">Vertiefung (optional)</strong> markierte Boxen bieten mathematische und technische Details zum Aufklappen.
+            </span>
+            {slidesHref && (
+              <a
+                href={slidesHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-[var(--color-petrol)] dark:text-[#88d0ff] font-semibold hover:underline"
+              >
+                Präsentationsfolien öffnen (90 Min) ↗
+              </a>
+            )}
+          </div>
+        </div>
+
+        <article class="chapter-prose">
+          <slot />
+        </article>
+
+        <div>
+          <ChapterNav prev={prev} next={next} />
+        </div>
+      </div>
+    </main>
+
+    <TableOfContents headings={headings} />
+  </div>
+</BaseLayout>

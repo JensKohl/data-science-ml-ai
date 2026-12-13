@@ -1,0 +1,92 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ACTS } from '../course.config';
+
+interface Props {
+  lectures: CollectionEntry<'lectures'>[];
+  currentSlug: string;
+}
+
+const { lectures, currentSlug } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const grouped = ACTS.map((act) => ({
+  ...act,
+  items: lectures
+    .filter((l) => l.data.act === act.id)
+    .sort((a, b) => a.data.order - b.data.order),
+})).filter((g) => g.items.length > 0);
+---
+
+<aside
+  class="lecture-sidebar hidden lg:block w-56 shrink-0 border-r border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white/60 dark:bg-transparent sticky top-14 h-[calc(100vh-3.5rem)] overflow-y-auto py-6 px-3.5 font-sans"
+>
+  <nav aria-label="Vorlesungskapitel" class="space-y-5">
+    {grouped.map((group) => (
+      <details open class="group">
+        <summary class="list-none cursor-pointer flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)] mb-2 select-none">
+          <span>{group.label}: {group.title}</span>
+          <span class="text-[var(--color-muted)] transition-transform group-open:rotate-90">▸</span>
+        </summary>
+        <ul class="space-y-1">
+          {group.items.map((item) => {
+            const isActive = item.id === currentSlug;
+            return (
+              <li>
+                <a
+                  href={`${base}/${item.id}/`}
+                  class:list={[
+                    'flex items-baseline gap-2 px-2.5 py-1.5 rounded-md text-sm transition-colors',
+                    isActive
+                      ? 'bg-[var(--color-beige)] dark:bg-[var(--color-dark-surface)] text-[var(--color-terracotta)] font-semibold'
+                      : 'text-[var(--color-secondary)] dark:text-[#d2d0c6] hover:bg-[var(--color-beige)]/70 dark:hover:bg-[var(--color-dark-surface)]',
+                  ]}
+                >
+                  <span class="font-mono text-xs text-[var(--color-muted)] shrink-0">{item.data.id}</span>
+                  <span class="leading-snug">{item.data.title}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </details>
+    ))}
+  </nav>
+</aside>
+
+<!-- Mobile drawer -->
+<div
+  id="mobile-sidebar"
+  class="hidden fixed inset-0 top-14 z-30 lg:hidden bg-[var(--color-cream)] dark:bg-[var(--color-charcoal)] overflow-y-auto p-6 font-sans"
+>
+  <nav class="space-y-6 max-w-md mx-auto">
+    {grouped.map((group) => (
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)] mb-2">
+          {group.label}: {group.title}
+        </div>
+        <ul class="space-y-1">
+          {group.items.map((item) => {
+            const isActive = item.id === currentSlug;
+            return (
+              <li>
+                <a
+                  href={`${base}/${item.id}/`}
+                  class:list={[
+                    'flex items-baseline gap-2 px-2.5 py-2 rounded-md text-sm',
+                    isActive
+                      ? 'bg-[var(--color-beige)] dark:bg-[var(--color-dark-surface)] text-[var(--color-terracotta)] font-semibold'
+                      : 'text-[var(--color-secondary)] dark:text-[#d2d0c6]',
+                  ]}
+                >
+                  <span class="font-mono text-xs text-[var(--color-muted)]">{item.data.id}</span>
+                  <span>{item.data.title}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))}
+  </nav>
+</div>

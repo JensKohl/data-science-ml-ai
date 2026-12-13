@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regeln von Hand vs. Lernen aus Daten (Marimo-Experiment)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f5f6;
+      --border: #d8dce0;
+      --heading: #333537;
+      --text: #585c60;
+      --muted: #7c8288;
+      --accent: #2c5f76;
+      --accent-dark: #1f485b;
+      --petrol: #1f4d63;
+      --warn: #b8732a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 20px;
+      font-family: system-ui, -apple-system, 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    body.slide-embed {
+      padding: 8px 12px;
+      font-size: 12.5px;
+      overflow: hidden;
+    }
+    body.slide-embed .tabs { display: none; }
+    body.slide-embed .grid { grid-template-columns: 245px 1fr; gap: 12px; align-items: center; }
+    body.slide-embed .panel { padding: 10px 11px; }
+    body.slide-embed .control { margin-bottom: 8px; }
+    body.slide-embed .toggle-row { padding: 6px 8px; margin-bottom: 8px; font-size: 12px; }
+    body.slide-embed .metric { padding: 5px 8px; }
+    body.slide-embed .metric-val { font-size: 16px; }
+    body.slide-embed .rule-box { margin-top: 7px; padding: 6px 8px; font-size: 11px; }
+    body.slide-embed .note { display: none; }
+    body.slide-embed .plot-wrap { padding: 6px; }
+    body.slide-embed svg { max-height: 304px; width: auto; margin: 0 auto; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--heading);
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .control { margin-bottom: 12px; }
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--heading);
+      margin-bottom: 4px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--heading);
+      margin-bottom: 12px;
+    }
+    .toggle-row input { accent-color: var(--accent); width: 15px; height: 15px; }
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .metric {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .metric-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric-val { font-size: 20px; font-weight: 700; color: var(--heading); }
+    .metric-val.ml { color: var(--accent-dark); }
+    .rule-box {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: #ffffff;
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      font-size: 12px;
+      color: var(--heading);
+    }
+    .plot-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    svg { width: 100%; height: auto; display: block; }
+    .note {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .hidden { display: none; }
+    .code-wrap {
+      background: #1c1f23;
+      color: #e6edf3;
+      border-radius: 8px;
+      padding: 14px;
+      max-height: 490px;
+      overflow: auto;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: pre;
+    }
+    .code-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .copy-btn {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #ffffff;
+      color: var(--heading);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+  </style>
+</head>
+<body>
+  <div class="tabs">
+    <button id="tab-exp" class="tab-btn active" type="button">Interaktives Experiment</button>
+    <button id="tab-code" class="tab-btn" type="button">Python- / Marimo-Code ansehen</button>
+  </div>
+
+  <div id="view-exp" class="grid">
+    <div class="panel">
+      <div class="control">
+        <label for="slope">
+          <span>Manuelle Steigung (m)</span>
+          <span id="slope-val">-1.00</span>
+        </label>
+        <input id="slope" type="range" min="-2.5" max="0.0" step="0.05" value="-1.0" />
+      </div>
+
+      <div class="control">
+        <label for="intercept">
+          <span>Manueller Achsenabschnitt (b)</span>
+          <span id="intercept-val">11.50</span>
+        </label>
+        <input id="intercept" type="range" min="6.0" max="17.0" step="0.1" value="11.5" />
+      </div>
+
+      <label class="toggle-row">
+        <input id="show-ml" type="checkbox" />
+        <span>Gelerntes ML-Modell anzeigen</span>
+      </label>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-lbl">Ihre Regel</div>
+          <div id="manual-acc" class="metric-val">–</div>
+        </div>
+        <div class="metric">
+          <div class="metric-lbl">ML-Modell</div>
+          <div id="ml-acc" class="metric-val ml">–</div>
+        </div>
+      </div>
+
+      <div id="rule-text" class="rule-box"></div>
+      <p class="note">
+        Hinweis: Beide Trefferquoten werden hier auf denselben 60 Beispielen berechnet (Trainingsdaten). Warum echte Evaluation immer separate Testdaten braucht, vertieft Vorlesung 6.
+      </p>
+    </div>
+
+    <div class="plot-wrap">
+      <svg id="chart" viewBox="0 0 600 395" role="img" aria-label="Streudiagramm Lernstunden gegen Schlafstunden mit manueller und gelernter Trennlinie"></svg>
+    </div>
+  </div>
+
+  <div id="view-code" class="hidden">
+    <div class="code-bar">
+      <span>Vollständige Marimo-Datei: <code>notebooks/marimo/01_regeln_vs_ml.py</code> · Lokal startbar mit <code>uvx marimo edit notebooks/marimo/01_regeln_vs_ml.py</code></span>
+      <button id="copy-btn" class="copy-btn" type="button">Code kopieren</button>
+    </div>
+    <div id="code-box" class="code-wrap">Lade Python-Code...</div>
+  </div>
+
+  <script>
+    // Deterministic Mulberry32 PRNG + Box-Muller for reproducible 60 exam data points
+    function mulberry32(a) {
+      return function() {
+        let t = a += 0x6D2B79F5;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    const rand = mulberry32(42);
+    function gauss() {
+      const u1 = Math.max(1e-9, rand());
+      const u2 = rand();
+      return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+    }
+
+    const points = [];
+    for (let i = 0; i < 60; i++) {
+      const study = +(0.5 + rand() * 9.0).toFixed(2);
+      const sleep = +(3.5 + rand() * 6.0).toFixed(2);
+      const score = 0.9 * study + 0.65 * sleep - 8.7 + gauss() * 0.75;
+      points.push({ study, sleep, passed: score >= 0 ? 1 : 0 });
+    }
+
+    // Standardized Logistic Regression via Gradient Descent (matches 01_regeln_vs_ml.py)
+    const n = points.length;
+    const mx = points.reduce((s, p) => s + p.study, 0) / n;
+    const my = points.reduce((s, p) => s + p.sleep, 0) / n;
+    const sx = Math.sqrt(points.reduce((s, p) => s + (p.study - mx) ** 2, 0) / n);
+    const sy = Math.sqrt(points.reduce((s, p) => s + (p.sleep - my) ** 2, 0) / n);
+
+    let w1 = 0, w2 = 0, b = 0;
+    for (let step = 0; step < 1200; step++) {
+      let g1 = 0, g2 = 0, gb = 0;
+      for (const p of points) {
+        const xs = (p.study - mx) / sx;
+        const ys = (p.sleep - my) / sy;
+        const z = Math.max(-20, Math.min(20, w1 * xs + w2 * ys + b));
+        const prob = 1 / (1 + Math.exp(-z));
+        const err = prob - p.passed;
+        g1 += err * xs;
+        g2 += err * ys;
+        gb += err;
+      }
+      w1 -= (0.4 * g1) / n;
+      w2 -= (0.4 * g2) / n;
+      b -= (0.4 * gb) / n;
+    }
+
+    const rawW1 = w1 / sx;
+    const rawW2 = w2 / sy;
+    const rawB = b - (w1 * mx) / sx - (w2 * my) / sy;
+    const mlSlope = -rawW1 / rawW2;
+    const mlIntercept = -rawB / rawW2;
+    const mlCorrect = points.filter(p => ((rawW1 * p.study + rawW2 * p.sleep + rawB) >= 0 ? 1 : 0) === p.passed).length;
+    const mlAccPct = Math.round((mlCorrect / n) * 100);
+
+    const slopeEl = document.getElementById('slope');
+    const interceptEl = document.getElementById('intercept');
+    const showMlEl = document.getElementById('show-ml');
+    const slopeValEl = document.getElementById('slope-val');
+    const interceptValEl = document.getElementById('intercept-val');
+    const manualAccEl = document.getElementById('manual-acc');
+    const mlAccEl = document.getElementById('ml-acc');
+    const ruleTextEl = document.getElementById('rule-text');
+    const svg = document.getElementById('chart');
+
+    const padL = 56, padR = 24, padT = 38, padB = 46;
+    const plotW = 600 - padL - padR;
+    const plotH = 395 - padT - padB;
+    const sxPx = x => padL + (x / 10) * plotW;
+    const syPx = y => padT + plotH - ((y - 3) / 7) * plotH;
+
+    function render() {
+      const m = parseFloat(slopeEl.value);
+      const c = parseFloat(interceptEl.value);
+      const showMl = showMlEl.checked;
+
+      slopeValEl.textContent = m.toFixed(2);
+      interceptValEl.textContent = c.toFixed(2);
+
+      const manualCorrect = points.filter(p => ((p.sleep >= m * p.study + c) ? 1 : 0) === p.passed).length;
+      const manualPct = Math.round((manualCorrect / n) * 100);
+      manualAccEl.textContent = `${manualPct} %`;
+      mlAccEl.textContent = showMl ? `${mlAccPct} %` : 'verborgen';
+
+      const sign = m < 0 ? '−' : '+';
+      ruleTextEl.innerHTML = `<strong>Ihre Regel:</strong> Bestanden, falls Schlaf ≥ ${c.toFixed(1)} ${sign} ${Math.abs(m).toFixed(2)} · Lernstunden (${manualCorrect}/60 korrekt).` +
+        (showMl ? `<br/><strong>ML-Grenze:</strong> Schlaf ≥ ${mlIntercept.toFixed(1)} − ${Math.abs(mlSlope).toFixed(2)} · Lernstunden (${mlCorrect}/60 korrekt).` : '');
+
+      let grid = '';
+      for (let xv = 0; xv <= 10; xv += 2) {
+        const px = sxPx(xv);
+        grid += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT + plotH}" stroke="#ececec" stroke-width="1"/>`;
+        grid += `<text x="${px}" y="${padT + plotH + 18}" text-anchor="middle" font-size="11" fill="#8a8a8a">${xv}</text>`;
+      }
+      for (let yv = 3; yv <= 10; yv += 1) {
+        const py = syPx(yv);
+        grid += `<line x1="${padL}" y1="${py}" x2="${padL + plotW}" y2="${py}" stroke="#ececec" stroke-width="1"/>`;
+        grid += `<text x="${padL - 10}" y="${py + 4}" text-anchor="end" font-size="11" fill="#8a8a8a">${yv}</text>`;
+      }
+
+      const dots = points.map(p => {
+        const cx = sxPx(p.study).toFixed(1);
+        const cy = syPx(p.sleep).toFixed(1);
+        const fill = p.passed ? '#2c7a6b' : '#b8732a';
+        return `<circle cx="${cx}" cy="${cy}" r="5.2" fill="${fill}" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.2"/>`;
+      }).join('');
+
+      const manLine = `<line x1="${sxPx(0)}" y1="${syPx(c)}" x2="${sxPx(10)}" y2="${syPx(m * 10 + c)}" stroke="#333537" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+      const mlLine = showMl
+        ? `<line x1="${sxPx(0)}" y1="${syPx(mlIntercept)}" x2="${sxPx(10)}" y2="${syPx(mlSlope * 10 + mlIntercept)}" stroke="#1f4d63" stroke-width="2.8"/>`
+        : '';
+
+      svg.innerHTML = `
+        <defs>
+          <clipPath id="plot-clip">
+            <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}"/>
+          </clipPath>
+        </defs>
+        <g font-size="11.5" fill="#333537">
+          <circle cx="62" cy="18" r="5" fill="#2c7a6b"/><text x="72" y="22">Bestanden</text>
+          <circle cx="155" cy="18" r="5" fill="#b8732a"/><text x="165" y="22">Nicht bestanden</text>
+          <line x1="278" y1="18" x2="302" y2="18" stroke="#333537" stroke-width="2.4" stroke-dasharray="5 3"/><text x="308" y="22">Manuelle Regel</text>
+          ${showMl ? '<line x1="422" y1="18" x2="446" y2="18" stroke="#1f4d63" stroke-width="2.8"/><text x="452" y="22" font-weight="600" fill="#1f4d63">Gelerntes ML-Modell</text>' : ''}
+        </g>
+        ${grid}
+        <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="none" stroke="#c8c8c8" stroke-width="1.2"/>
+        <g clip-path="url(#plot-clip)">
+          ${dots}
+          ${manLine}
+          ${mlLine}
+        </g>
+        <text x="${padL + plotW / 2}" y="387" text-anchor="middle" font-size="12" font-weight="600" fill="#3c3b3b">Lernstunden</text>
+        <text x="16" y="${padT + plotH / 2}" text-anchor="middle" font-size="12" font-weight="600" fill="#3c3b3b" transform="rotate(-90 16 ${padT + plotH / 2})">Schlafstunden</text>
+      `;
+    }
+
+    if (new URLSearchParams(window.location.search).get('embed') === 'slide') {
+      document.body.classList.add('slide-embed');
+    }
+
+    slopeEl.addEventListener('input', render);
+    interceptEl.addEventListener('input', render);
+    showMlEl.addEventListener('change', render);
+    render();
+
+    // Tabs + inline Python source loader
+    const tabExp = document.getElementById('tab-exp');
+    const tabCode = document.getElementById('tab-code');
+    const viewExp = document.getElementById('view-exp');
+    const viewCode = document.getElementById('view-code');
+    const codeBox = document.getElementById('code-box');
+    let codeLoaded = false;
+
+    tabExp.addEventListener('click', () => {
+      tabExp.classList.add('active');
+      tabCode.classList.remove('active');
+      viewExp.classList.remove('hidden');
+      viewCode.classList.add('hidden');
+    });
+    tabCode.addEventListener('click', async () => {
+      tabCode.classList.add('active');
+      tabExp.classList.remove('active');
+      viewCode.classList.remove('hidden');
+      viewExp.classList.add('hidden');
+      if (!codeLoaded) {
+        try {
+          const res = await fetch('/notebooks/marimo/01_regeln_vs_ml.py');
+          codeBox.textContent = res.ok ? await res.text() : '# Python-Datei nicht gefunden.';
+          codeLoaded = true;
+        } catch {
+          codeBox.textContent = '# Fehler beim Laden von notebooks/marimo/01_regeln_vs_ml.py';
+        }
+      }
+    });
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(codeBox.textContent);
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = 'Kopiert!';
+        setTimeout(() => { btn.textContent = 'Code kopieren'; }, 1500);
+      } catch {}
+    });
+  </script>
+</body>
+</html>

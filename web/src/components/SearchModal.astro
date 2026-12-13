@@ -1,0 +1,126 @@
+---
+import { getCollection } from 'astro:content';
+
+const lectures = (await getCollection('lectures')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const searchIndex = lectures.map((l) => {
+  const plainBody = (l.body || '')
+    .replace(/^:::(slides-only|slide-only)[\s\S]*?^:::\s*$/gm, ' ')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/[#*_>`\[\]()]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 2200);
+  return {
+    id: l.data.id,
+    title: l.data.title,
+    subtitle: l.data.subtitle || '',
+    leitfrage: l.data.leitfrage,
+    href: `${base}/${l.id}/`,
+    body: plainBody,
+  };
+});
+---
+
+<div
+  id="search-modal"
+  class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-start justify-center pt-20 px-4 font-sans"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Kurssuche"
+>
+  <div class="w-full max-w-xl rounded-xl border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-[var(--color-cream)] dark:bg-[var(--color-dark-surface)] shadow-2xl overflow-hidden">
+    <div class="flex items-center gap-3 px-4 py-3 border-b border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+      <svg class="w-4 h-4 text-[var(--color-muted)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" stroke-linecap="round" />
+      </svg>
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Kapitel, Begriffe oder Leitfragen durchsuchen…"
+        class="w-full bg-transparent text-sm text-[var(--color-charcoal)] dark:text-[var(--color-cream)] outline-none placeholder:text-[var(--color-muted)]"
+      />
+      <button
+        id="search-close"
+        type="button"
+        class="text-xs px-2 py-0.5 rounded border border-[var(--color-border)] dark:border-[var(--color-dark-border)] text-[var(--color-muted)] hover:text-[var(--color-charcoal)] dark:hover:text-[var(--color-cream)] cursor-pointer"
+      >
+        ESC
+      </button>
+    </div>
+
+    <div id="search-results" class="max-h-96 overflow-y-auto divide-y divide-[var(--color-border)]/40 dark:divide-[var(--color-dark-border)]/60 p-2">
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ searchIndex }}>
+  (() => {
+    const modal = document.getElementById('search-modal');
+    const input = document.getElementById('search-input');
+    const results = document.getElementById('search-results');
+    const closeBtn = document.getElementById('search-close');
+    const openBtn = document.getElementById('search-open');
+
+    if (!modal || !input || !results) return;
+
+    const render = (q) => {
+      const term = q.trim().toLowerCase();
+      const hits = !term
+        ? searchIndex.slice(0, 8)
+        : searchIndex.filter((item) =>
+            `${item.id} ${item.title} ${item.subtitle} ${item.leitfrage} ${item.body}`
+              .toLowerCase()
+              .includes(term)
+          );
+
+      if (hits.length === 0) {
+        results.innerHTML = `<p class="p-4 text-sm text-[var(--color-muted)] text-center">Keine Treffer für „${q}“.</p>`;
+        return;
+      }
+
+      results.innerHTML = hits
+        .slice(0, 10)
+        .map(
+          (h) => `
+          <a href="${h.href}" class="block p-3 rounded-lg hover:bg-[var(--color-beige)] dark:hover:bg-[var(--color-charcoal)] transition-colors">
+            <div class="flex items-baseline gap-2">
+              <span class="font-mono text-xs text-[var(--color-terracotta)]">${h.id}</span>
+              <span class="font-semibold text-sm text-[var(--color-charcoal)] dark:text-[var(--color-cream)]">${h.title}</span>
+            </div>
+            <p class="text-xs text-[var(--color-muted)] mt-0.5 line-clamp-2">${h.leitfrage}</p>
+          </a>`
+        )
+        .join('');
+    };
+
+    const open = () => {
+      modal.classList.remove('hidden');
+      render(input.value);
+      setTimeout(() => input.focus(), 10);
+    };
+
+    const close = () => {
+      modal.classList.add('hidden');
+    };
+
+    openBtn?.addEventListener('click', open);
+    closeBtn?.addEventListener('click', close);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) close();
+    });
+    input.addEventListener('input', () => render(input.value));
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        modal.classList.contains('hidden') ? open() : close();
+      } else if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        close();
+      }
+    });
+  })();
+</script>

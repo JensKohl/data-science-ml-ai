@@ -1,0 +1,65 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const visible = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{visible.length > 0 && (
+  <aside
+    class="lecture-toc hidden 2xl:block w-52 shrink-0 sticky top-14 h-[calc(100vh-3.5rem)] overflow-y-auto py-8 px-4 font-sans"
+  >
+    <p class="text-[0.7rem] font-semibold uppercase tracking-widest text-[var(--color-muted)] mb-3">
+      Auf dieser Seite
+    </p>
+    <ul class="space-y-2 text-xs leading-relaxed">
+      {visible.map((h) => (
+        <li class={h.depth === 3 ? 'pl-3' : ''}>
+          <a
+            href={`#${h.slug}`}
+            data-toc-link={h.slug}
+            class="block text-[var(--color-muted)] hover:text-[var(--color-terracotta)] transition-colors"
+          >
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
+
+<script is:inline>
+  const tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+  if (tocLinks.length > 0) {
+    const headings = tocLinks
+      .map((a) => document.getElementById(a.getAttribute('data-toc-link') || ''))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            tocLinks.forEach((a) => {
+              const active = a.getAttribute('data-toc-link') === id;
+              a.classList.toggle('text-[var(--color-terracotta)]', active);
+              a.classList.toggle('font-semibold', active);
+              a.classList.toggle('text-[var(--color-muted)]', !active);
+            });
+          }
+        }
+      },
+      { rootMargin: '-80px 0px -70% 0px' }
+    );
+
+    headings.forEach((h) => observer.observe(h));
+  }
+</script>

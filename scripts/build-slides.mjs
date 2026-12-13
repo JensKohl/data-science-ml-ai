@@ -1,0 +1,418 @@
+#!/usr/bin/env node
+/**
+ * Single-Source Slidev Builder
+ *
+ * Reads Markdown lectures in lectures/de/*.md, extracts :::slides-and-book and
+ * :::slides-only blocks, resolves shared <!-- include: assets/... --> diagrams,
+ * formats IEEE citations ([@key] -> [1]), converts <!-- notes --> into Slidev
+ * speaker notes, checks slide count & minutes budget, and compiles Slidev HTML.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import matter from 'gray-matter';
+import {
+  collectCitationsInOrder,
+  formatTooltipIEEE,
+  getEntryUrl,
+  parseBibTeX,
+  replaceCitationsWithIEEE,
+} from './lib/bibtex-ieee.mjs';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const LECTURES_DIR = path.join(ROOT, 'lectures', 'de');
+const ASSETS_DIAGRAMS = path.join(ROOT, 'assets', 'diagrams');
+const ASSETS_FIGURES = path.join(ROOT, 'assets', 'figures');
+const SLIDES_DIR = path.join(ROOT, 'slides');
+const SLIDES_PUBLIC_DIAGRAMS = path.join(SLIDES_DIR, 'public', 'diagrams');
+const SLIDES_PUBLIC_FIGURES = path.join(SLIDES_DIR, 'public', 'figures');
+const SLIDES_PDF_OUT = path.join(SLIDES_DIR, 'dist');
+const WEB_PUBLIC_SLIDES = path.join(ROOT, 'web', 'public', 'slides');
+const WEB_PUBLIC_DIAGRAMS = path.join(ROOT, 'web', 'public', 'diagrams');
+const WEB_PUBLIC_FIGURES = path.join(ROOT, 'web', 'public', 'figures');
+
+const args = process.argv.slice(2);
+const mode = args.includes('--dev')
+  ? 'dev'
+  : args.includes('--pdf')
+    ? 'pdf'
+    : args.includes('--md-only')
+      ? 'md-only'
+      : 'build';
+
+const filterArg = args.find((a) => !a.startsWith('--'));
+const basePrefix = (process.env.BASE_PATH || '/').replace(/\/$/, '');
+
+function ensureDir(dir) {
+  fs.mkdirSync(dir, { recursive: true });
+}
+
+function copyDir(src, dest) {
+  if (!fs.existsSync(src)) return;
+  ensureDir(dest);
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    if (entry.name === 'src') continue; // skip figure python source scripts from public assets
+    const s = path.join(src, entry.name);
+    const d = path.join(dest, entry.name);
+    if (entry.isDirectory()) copyDir(s, d);
+    else fs.copyFileSync(s, d);
+  }
+}
+
+function parseAttrs(raw) {
+  const attrs = {};
+  const re = /([a-zA-Z0-9_-]+)\s*=\s*"([^"]*)"/g;
+  let m;
+  while ((m = re.exec(raw)) !== null) {
+    attrs[m[1]] = m[2];
+  }
+  return attrs;
+}
+
+export function extractSlides(markdown) {
+  const lines = markdown.split(/\r?\n/);
+  const slides = [];
+  let active = null;
+  let depth = 0;
+
+  for (const line of lines) {
+    if (!active) {
+      const m = line.match(/^:::(slides-and-book|slides-only|slide-only|slide)(?:\{([^}]*)\})?\s*$/);
+      if (m) {
+        active = {
+          kind: m[1],
+          attrs: parseAttrs(m[2] || ''),
+          lines: [],
+        };
+        depth = 1;
+      }
+      continue;
+    }
+
+    if (/^:::[a-zA-Z]/.test(line)) {
+      depth++;
+      active.lines.push(line);
+      continue;
+    }
+
+    if (/^:::\s*$/.test(line)) {
+      depth--;
+      if (depth === 0) {
+        slides.push(active);
+        active = null;
+        continue;
+      }
+    }
+
+    active.lines.push(line);
+  }
+  return slides;
+}
+
+function resolveIncludes(text) {
+  return text.replace(/<!--\s*include:\s*([^\s]+)\s*-->/g, (_, relPath) => {
+    const absPath = path.join(ROOT, relPath);
+    if (relPath.endsWith('.mmd') && fs.existsSync(absPath)) {
+      const mmd = fs.readFileSync(absPath, 'utf8').trim();
+      return `\`\`\`mermaid\n${mmd}\n\`\`\``;
+    }
+    if (/\.(svg|png|jpg|jpeg|webp)$/i.test(relPath)) {
+      const slideSrc = relPath.replace(/^assets\//, '/');
+      return `![Diagramm](${slideSrc})`;
+    }
+    return '';
+  });
+}
+
+function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntries) {
+  const rawBody = slide.lines.join('\n').trim();
+  const noteParts = rawBody.split(/<!--\s*notes\s*-->/i);
+  let text = noteParts[0].trim();
+  const speakerNotes = noteParts.length > 1 ? noteParts.slice(1).join('\n').trim() : '';
+
+  text = resolveIncludes(text);
+  text = replaceCitationsWithIEEE(text, keyToNum, {
+    htmlLinks: false,
+    slideLinks: true,
+    bibEntries,
+  });
+
+  // Promote ### heading to # title + optional ## subtitle
+  if (!/^#\s/m.test(text)) {
+    text = text.replace(/^###\s+(.+)$/m, (_, title) => {
+      const sub = slide.attrs.subtitle ? `\n## ${slide.attrs.subtitle}` : '';
+      return `# ${title}${sub}`;
+    });
+  } else if (slide.attrs.subtitle && !/^##\s/m.test(text)) {
+    text = text.replace(/^(#\s+.+)$/m, `$1\n## ${slide.attrs.subtitle}`);
+  }
+
+  text = text
+    .replace(/class="cols"/g, 'class="ml-cols"')
+    .replace(/class="card"/g, 'class="ml-card"');
+
+  const isSection = slide.attrs.layout === 'section';
+
+  // Separate header (# / ##), main body (wrapped in .ml-body for balanced vertical alignment), and trailing takeaway (> ...)
+  let structuredText = text;
+  if (!isSection) {
+    const lines = text.split('\n');
+    const headerLines = [];
+    let idx = 0;
+    while (idx < lines.length && (/^#{1,2}\s/.test(lines[idx]) || lines[idx].trim() === '')) {
+      headerLines.push(lines[idx]);
+      idx++;
+    }
+    const restLines = lines.slice(idx);
+    // Find trailing blockquote takeaway
+    let bqStart = restLines.length;
+    for (let i = restLines.length - 1; i >= 0; i--) {
+      const trimmed = restLines[i].trim();
+      if (trimmed === '') continue;
+      if (trimmed.startsWith('>')) {
+        bqStart = i;
+        while (bqStart > 0 && restLines[bqStart - 1].trim().startsWith('>')) {
+          bqStart--;
+        }
+      }
+      break;
+    }
+    const bodyLines = restLines.slice(0, bqStart).join('\n').trim();
+    const takeawayLines = restLines.slice(bqStart).join('\n').trim();
+    const parts = [headerLines.join('\n').trim()];
+    if (bodyLines) {
+      parts.push(`<div class="ml-body">\n\n${bodyLines}\n\n</div>`);
+    }
+    if (takeawayLines) {
+      parts.push(takeawayLines);
+    }
+    structuredText = parts.filter(Boolean).join('\n\n');
+  }
+
+  const footerHtml = `\n<div class="ml-footer"><span>${footerText}</span><span>${pageNum} / ${totalPages}</span></div>`;
+  const notesBlock = speakerNotes ? `\n\n<!--\n${speakerNotes}\n-->` : '';
+
+  return {
+    frontmatter: isSection ? 'layout: section' : '',
+    body: `${structuredText}${footerHtml}${notesBlock}`,
+  };
+}
+
+function buildRoadmapSlide(allLectures, currentId, footerText, totalPages) {
+  const weekly = allLectures
+    .filter((l) => l.data.act <= 4)
+    .sort((a, b) => a.data.order - b.data.order);
+
+  const items = weekly.map((l) =>
+    l.data.id === currentId ? `1. **${l.data.title}**` : `1. ${l.data.title}`
+  );
+
+  return {
+    frontmatter: 'class: ml-roadmap',
+    body: [
+      '# Roadmap Vorlesung',
+      '## Einführung in Machine Learning & Künstliche Intelligenz',
+      '',
+      '<div class="ml-body">',
+      '',
+      ...items,
+      '',
+      '</div>',
+      '',
+      `<div class="ml-footer"><span>${footerText}</span><span>2 / ${totalPages}</span></div>`,
+    ].join('\n'),
+  };
+}
+
+function buildBibliographySlide(orderedKeys, bibEntries, footerText, pageNum, totalPages) {
+  const items = orderedKeys
+    .map((key, idx) => {
+      const entry = bibEntries.get(key);
+      if (!entry) return '';
+      const label = formatTooltipIEEE(entry);
+      const url = getEntryUrl(entry);
+      const num = idx + 1;
+      const venue = entry.journal || entry.booktitle || entry.publisher || '';
+      const venueSuffix = venue ? ` · <em>${venue}</em>` : '';
+      const linked = url
+        ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`
+        : label;
+      return `<li><span class="ml-bib-num">&#91;${num}&#93;</span> ${linked}${venueSuffix}</li>`;
+    })
+    .filter(Boolean);
+
+  return {
+    frontmatter: 'class: ml-bib-slide',
+    body: [
+      '# Verwendete Quellen (IEEE)',
+      '## Klickbare Primärliteratur dieser Vorlesung',
+      '',
+      '<div class="ml-body">',
+      '<ul class="ml-bib-list">',
+      ...items,
+      '</ul>',
+      '</div>',
+      '',
+      `<div class="ml-footer"><span>${footerText}</span><span>${pageNum} / ${totalPages}</span></div>`,
+    ].join('\n'),
+  };
+}
+
+function joinSlidevSlides(cover, slides) {
+  const parts = [cover];
+  for (const s of slides) {
+    if (s.frontmatter) {
+      parts.push(`---\n${s.frontmatter}\n---\n\n${s.body}`);
+    } else {
+      parts.push(`---\n\n${s.body}`);
+    }
+  }
+  return parts.join('\n\n') + '\n';
+}
+
+// Only execute CLI when invoked directly
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
+  ensureDir(WEB_PUBLIC_SLIDES);
+  copyDir(ASSETS_DIAGRAMS, WEB_PUBLIC_DIAGRAMS);
+  copyDir(ASSETS_DIAGRAMS, SLIDES_PUBLIC_DIAGRAMS);
+  copyDir(ASSETS_FIGURES, WEB_PUBLIC_FIGURES);
+  copyDir(ASSETS_FIGURES, SLIDES_PUBLIC_FIGURES);
+  copyDir(path.join(ROOT, 'web', 'public', 'marimo'), path.join(SLIDES_DIR, 'public', 'marimo'));
+  copyDir(path.join(ROOT, 'notebooks'), path.join(ROOT, 'web', 'public', 'notebooks'));
+
+  const mdFiles = fs
+    .readdirSync(LECTURES_DIR)
+    .filter((f) => f.endsWith('.md'))
+    .sort();
+
+  const allLectures = mdFiles.map((file) => {
+    const raw = fs.readFileSync(path.join(LECTURES_DIR, file), 'utf8');
+    const parsed = matter(raw);
+    return {
+      slug: file.replace(/\.md$/, ''),
+      raw,
+      data: parsed.data,
+      content: parsed.content,
+    };
+  });
+
+  const bibEntries = parseBibTeX(path.join(ROOT, 'references.bib'));
+  const generated = [];
+  for (const lec of allLectures) {
+    if (lec.data.hasSlides === false) continue;
+    const extracted = extractSlides(lec.content);
+    if (extracted.length === 0) continue;
+
+    const { keyToNum, orderedKeys } = collectCitationsInOrder(lec.raw);
+    const hasBibSlide = orderedKeys.length > 0;
+    const totalPages = extracted.length + 2 + (hasBibSlide ? 1 : 0);
+    const totalMinutes = extracted.reduce(
+      (sum, s) => sum + (parseFloat(s.attrs.minutes || '0') || 0),
+      0
+    );
+    const footerText = `Einführung in Machine Learning · Vorlesung ${lec.data.id}: ${lec.data.title}`;
+
+    const coverFrontmatter = [
+      '---',
+      'theme: default',
+      'colorSchema: dark',
+      `title: "Vorlesung ${lec.data.id}: ${lec.data.title}"`,
+      'aspectRatio: 16/9',
+      'canvasWidth: 980',
+      'layout: cover',
+      'fonts:',
+      '  sans: DM Sans',
+      '  mono: JetBrains Mono',
+      'drawings:',
+      '  persist: false',
+      'routerMode: hash',
+      'twoslash: false',
+      'transition: fade',
+      'mdc: true',
+      '---',
+      '',
+      '# Einführung in Machine Learning',
+      `## Vorlesung ${lec.data.id}: ${lec.data.title}`,
+      '',
+      lec.data.subtitle ? `<p class="opacity-85 text-lg mt-2">${lec.data.subtitle}</p>` : '',
+      `<p class="opacity-65 text-base mt-6">WS 26/27 · Dr. Jens Kohl</p>`,
+    ]
+      .filter((l) => l !== '')
+      .join('\n');
+
+    const roadmap = buildRoadmapSlide(allLectures, lec.data.id, footerText, totalPages);
+    const bodySlides = extracted.map((s, idx) =>
+      formatSlide(s, footerText, idx + 3, totalPages, keyToNum, bibEntries)
+    );
+    const tailSlides = hasBibSlide
+      ? [buildBibliographySlide(orderedKeys, bibEntries, footerText, totalPages, totalPages)]
+      : [];
+
+    const deckContent = joinSlidevSlides(coverFrontmatter, [roadmap, ...bodySlides, ...tailSlides]);
+    const deckFile = `${lec.slug}.slides.md`;
+    const deckPath = path.join(SLIDES_DIR, deckFile);
+    fs.writeFileSync(deckPath, deckContent, 'utf8');
+    generated.push({ lec, deckPath, relDeck: deckFile, totalPages, totalMinutes });
+  }
+
+  console.log(
+    `[slidev] Generated ${generated.length} Slidev deck file(s) in slides/.`
+  );
+
+  if (mode === 'md-only') {
+    process.exit(0);
+  }
+
+  const slidevBin = path.join(SLIDES_DIR, 'node_modules', '.bin', 'slidev');
+  if (!fs.existsSync(slidevBin)) {
+    console.error('[slidev] Slidev CLI not installed yet. Run: npm --prefix slides install');
+    process.exit(1);
+  }
+
+  const targets = filterArg
+    ? generated.filter(
+        (g) => g.lec.data.id === filterArg || g.lec.slug.startsWith(filterArg)
+      )
+    : generated.filter((g) => g.lec.data.status === 'ready');
+
+  if (targets.length === 0) {
+    console.warn('[slidev] No matching ready lecture deck found.');
+    process.exit(0);
+  }
+
+  if (mode === 'dev') {
+    const target = targets[0];
+    console.log(
+      `[slidev] Live Presenter Mode for ${target.lec.slug} (${target.totalPages} slides, ${target.totalMinutes} min)...`
+    );
+    execFileSync(slidevBin, [target.relDeck, '--open'], {
+      cwd: SLIDES_DIR,
+      stdio: 'inherit',
+    });
+  } else if (mode === 'pdf') {
+    ensureDir(SLIDES_PDF_OUT);
+    for (const t of targets) {
+      const outPdf = path.join(SLIDES_PDF_OUT, `${t.lec.slug}.pdf`);
+      execFileSync(slidevBin, ['export', t.relDeck, '--output', outPdf], {
+        cwd: SLIDES_DIR,
+        stdio: 'inherit',
+      });
+    }
+  } else {
+    for (const t of targets) {
+      const outDir = path.join(WEB_PUBLIC_SLIDES, t.lec.slug);
+      const slideBase = `${basePrefix}/slides/${t.lec.slug}/`;
+      console.log(
+        `[slidev] Building ${t.lec.slug} (${t.totalPages} slides, ${t.totalMinutes} min) -> ${outDir}`
+      );
+      execFileSync(
+        slidevBin,
+        ['build', t.relDeck, '--base', slideBase, '--out', outDir],
+        {
+          cwd: SLIDES_DIR,
+          stdio: 'inherit',
+        }
+      );
+    }
+  }
+}

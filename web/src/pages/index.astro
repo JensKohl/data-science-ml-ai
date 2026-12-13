@@ -1,0 +1,259 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import ConceptMap from '../components/ConceptMap.astro';
+import { ACTS, COURSE } from '../course.config';
+
+const allLectures = (await getCollection('lectures')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const firstLecture = allLectures[0];
+
+const grouped = ACTS.map((act) => ({
+  ...act,
+  items: allLectures.filter((l) => l.data.act === act.id),
+})).filter((g) => g.items.length > 0);
+---
+
+<BaseLayout>
+  <Header showSidebarToggle={false} />
+
+  <main class="max-w-5xl mx-auto px-5 md:px-8 py-12 md:py-16">
+    <!-- Hero matching claude-code-from-source.com editorial style -->
+    <section class="text-center mb-16 md:mb-20">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-sans font-medium bg-[var(--color-beige)] dark:bg-[var(--color-dark-surface)] text-[var(--color-muted)] mb-6 border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+        <span>{COURSE.semester}</span>
+        <span>·</span>
+        <span>{COURSE.author}</span>
+        <span>·</span>
+        <span>Open Webbook</span>
+      </div>
+
+      <h1 class="text-3xl md:text-5xl font-bold tracking-tight leading-tight text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-5">
+        {COURSE.title}
+      </h1>
+
+      <p class="text-lg md:text-xl text-[var(--color-secondary)] dark:text-[#d5d3c9] max-w-2xl mx-auto leading-relaxed mb-8">
+        In <span class="text-[var(--color-terracotta)] font-semibold">13 Vorlesungen</span> von Data Science und klassischem Machine Learning über Deep Learning und XAI bis zu Transformern, RAG, Agentic AI und Reinforcement Learning.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-3 font-sans">
+        {firstLecture && (
+          <a
+            href={`${base}/${firstLecture.id}/`}
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[var(--color-terracotta)] hover:bg-[var(--color-terracotta-dark)] text-white font-semibold text-sm transition-colors shadow-sm"
+          >
+            <span>Mit Vorlesung 1 starten</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
+        <a
+          href="#inhaltsverzeichnis"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] text-[var(--color-charcoal)] dark:text-[var(--color-cream)] font-medium text-sm transition-colors"
+        >
+          <span>Inhaltsverzeichnis</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- What you'll learn (2x2 editorial cards, formal Sie) -->
+    <section class="mb-14">
+      <h2 class="text-2xl font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-6">
+        Was Sie erwartet
+      </h2>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="p-5 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white dark:bg-[var(--color-dark-surface)]">
+          <div class="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)] mb-2">
+            Intuition zuerst
+          </div>
+          <h3 class="text-lg font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-2">
+            Verständlich für alle Fachrichtungen
+          </h3>
+          <p class="text-sm text-[var(--color-secondary)] dark:text-[#cfcdc3] leading-relaxed">
+            Gedacht für Studierende aus Wirtschaft, Psychologie, Sozial-, Natur- und Ingenieurwissenschaften. Jedes Kapitel beginnt mit Alltagsrelevanz und klarem Verständnis statt Formelwänden.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white dark:bg-[var(--color-dark-surface)]">
+          <div class="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)] mb-2">
+            Optionale Vertiefung
+          </div>
+          <h3 class="text-lg font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-2">
+            Tiefe auf Wunsch zum Aufklappen
+          </h3>
+          <p class="text-sm text-[var(--color-secondary)] dark:text-[#cfcdc3] leading-relaxed">
+            Jedes Kapitel enthält klar markierte <strong>Vertiefung (optional)</strong> Boxen sowie die Anhänge zu Python und Mathematik für alle, die Formeln und technische Details nachvollziehen möchten.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white dark:bg-[var(--color-dark-surface)]">
+          <div class="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)] mb-2">
+            Single Source
+          </div>
+          <h3 class="text-lg font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-2">
+            Webbook & 90-Minuten-Folien aus einer Quelle
+          </h3>
+          <p class="text-sm text-[var(--color-secondary)] dark:text-[#cfcdc3] leading-relaxed">
+            Diese Webseite dient als ausführliches Skript ohne Zeitlimit. Die dunklen 90-Minuten-Präsentationsfolien (Slidev) entstehen automatisch aus denselben Markdown-Quelldateien.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white dark:bg-[var(--color-dark-surface)]">
+          <div class="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)] mb-2">
+            Interaktiv & reproduzierbar
+          </div>
+          <h3 class="text-lg font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-2">
+            Diagramme, Marimo & Colab-Notebooks
+          </h3>
+          <p class="text-sm text-[var(--color-secondary)] dark:text-[#cfcdc3] leading-relaxed">
+            Mit interaktiven Marimo-Notebooks im Browser, ausführlichen Fallstudien in Google Colab (PyTorch & scikit-learn) und verifizierten Primärquellen im IEEE-Stil.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Course Concept Map -->
+    <section class="mb-16">
+      <ConceptMap />
+    </section>
+
+    <!-- Table of contents grouped by Act + Anhang -->
+    <section id="inhaltsverzeichnis" class="mb-16 scroll-mt-20">
+      <h2 class="text-2xl font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-8">
+        Inhaltsverzeichnis
+      </h2>
+
+      <div class="space-y-10">
+        {grouped.map((group) => (
+          <div>
+            <div class="mb-3 pb-2 border-b border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+              <span class="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)]">
+                {group.label}
+              </span>
+              <h3 class="text-xl font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mt-0.5">
+                {group.title}
+              </h3>
+              <p class="text-sm italic text-[var(--color-muted)] mt-0.5">
+                {group.subtitle}
+              </p>
+            </div>
+
+            <div class="divide-y divide-[var(--color-border)]/45 dark:divide-[var(--color-dark-border)]/60">
+              {group.items.map((item) => {
+                const slidesHref =
+                  item.data.hasSlides && item.data.status === 'ready'
+                    ? `${base}/slides/${item.id}/`
+                    : undefined;
+                return (
+                  <div class="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3 px-3 -mx-3 rounded-lg hover:bg-[var(--color-beige)] dark:hover:bg-[var(--color-dark-surface)] transition-colors">
+                    <a href={`${base}/${item.id}/`} class="flex-1 min-w-0">
+                      <div class="flex items-baseline gap-3">
+                        <span class="font-mono text-xs text-[var(--color-muted)] shrink-0 w-7">
+                          {item.data.id}
+                        </span>
+                        <div>
+                          <div class="font-sans font-semibold text-base text-[var(--color-charcoal)] dark:text-[var(--color-cream)] group-hover:text-[var(--color-terracotta)] transition-colors">
+                            {item.data.title}
+                            {item.data.status === 'ready' && (
+                              <span class="ml-2 align-middle text-[0.65rem] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#2a7b4f]/15 text-[#2a7b4f] dark:text-[#6ee7a8]">
+                                Fertig
+                              </span>
+                            )}
+                          </div>
+                          <p class="text-sm text-[var(--color-muted)] mt-0.5 leading-snug">
+                            {item.data.leitfrage}
+                          </p>
+                        </div>
+                      </div>
+                    </a>
+
+                    <div class="flex items-center gap-2 pl-10 sm:pl-0 shrink-0 font-sans">
+                      <a
+                        href={`${base}/${item.id}/`}
+                        class="text-xs font-medium px-2.5 py-1 rounded border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] text-[var(--color-secondary)] dark:text-[#d2d0c6]"
+                      >
+                        Webbook
+                      </a>
+                      {slidesHref && (
+                        <a
+                          href={slidesHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-xs font-medium px-2.5 py-1 rounded bg-[var(--color-petrol)]/10 text-[var(--color-petrol)] dark:bg-[var(--color-petrol)]/30 dark:text-[#88d0ff] hover:bg-[var(--color-petrol)] hover:text-white transition-colors"
+                        >
+                          Folien ↗
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Acknowledgements / Danksagung & Gestaltungshinweise -->
+    <section id="danksagung" class="mb-14 scroll-mt-20 p-6 md:p-8 rounded-xl bg-white dark:bg-[var(--color-dark-surface)] border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+      <div class="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta-dark)] dark:text-[var(--color-terracotta)] mb-1">
+        Danksagung &amp; Gestaltungshinweise
+      </div>
+      <h2 class="text-2xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-4">
+        Acknowledgements
+      </h2>
+      <div class="grid md:grid-cols-2 gap-6 text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
+        <div>
+          <h3 class="font-sans font-semibold text-base text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-2">
+            Design, Struktur &amp; Open-Source-Werkzeuge
+          </h3>
+          <ul class="space-y-1.5 list-disc pl-5">
+            <li>
+              <strong>Webbook-Struktur &amp; Concept Map:</strong> Inspiriert von{' '}
+              <a href="https://claude-code-from-source.com/" target="_blank" rel="noopener noreferrer" class="text-[var(--color-terracotta-dark)] dark:text-[var(--color-terracotta)] hover:underline">
+                Claude Code from Source
+              </a>{' '}
+              (Alejandro Balderas).
+            </li>
+            <li>
+              <strong>Farbpalette &amp; Designsprache:</strong> Inspiriert von{' '}
+              <a href="https://html5up.net/future-imperfect" target="_blank" rel="noopener noreferrer" class="text-[var(--color-terracotta-dark)] dark:text-[var(--color-terracotta)] hover:underline">
+                Future Imperfect (HTML5 UP)
+              </a>{' '}
+              von AJ (<code>@ajlkn</code>, CCA 3.0).
+            </li>
+            <li>
+              <strong>Technische Basis:</strong> Erstellt als Single-Source-Publikation mit Astro, Tailwind CSS, Slidev, Marimo, Mermaid und KaTeX.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-sans font-semibold text-base text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-2">
+            Dank an Mitwirkende &amp; Korrekturlesende
+          </h3>
+          <p class="mb-2">
+            Ein herzlicher Dank gilt allen Studierenden, Kolleginnen und Kollegen sowie Korrekturlesenden, die mit kritischem Feedback, Fehlerhinweisen und Praxisbeispielen zur Qualität dieses offenen Lehrbuchs beitragen.
+          </p>
+          <p class="text-xs font-sans text-[var(--color-muted)] italic">
+            Diese Liste wird nach Abschluß der Korrektur- und Review-Phase namentlich erweitert.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-[var(--color-border)] dark:border-[var(--color-dark-border)] pt-8 pb-6 text-center text-sm text-[var(--color-muted)] font-sans">
+      <p>
+        {COURSE.title} · {COURSE.author} · Open Educational Resource
+      </p>
+      <p class="mt-1">
+        Quellcode, Markdown-Quelldateien &amp; Authoring Guide auf{' '}
+        <a href={COURSE.repoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--color-terracotta)] hover:underline">
+          GitHub
+        </a>
+        .
+      </p>
+    </footer>
+  </main>
+</BaseLayout>

@@ -1,0 +1,27 @@
+.DS_Store
+
+# Raw original materials and temporary extractions (private / large binaries)
+original_material/
+assets/original/
+research/extracted/
+
+# Dependencies
+node_modules/
+slides/node_modules/
+web/node_modules/
+
+# Generated Slidev & Astro build outputs (reproduced via `npm run build`)
+slides/*.slides.md
+slides/public/
+slides/dist/
+web/dist/
+web/.astro/
+web/public/slides/
+web/public/diagrams/
+web/public/figures/
+web/public/notebooks/
+
+# Python caches & virtual environments
+__pycache__/
+*.pyc
+.venv/
