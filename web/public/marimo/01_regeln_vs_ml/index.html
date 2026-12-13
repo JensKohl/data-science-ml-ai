@@ -408,7 +408,7 @@
       viewExp.classList.add('hidden');
       if (!codeLoaded) {
         try {
-          const res = await fetch('/notebooks/marimo/01_regeln_vs_ml.py');
+          const res = await fetch('../../notebooks/marimo/01_regeln_vs_ml.py');
           codeBox.textContent = res.ok ? await res.text() : '# Python-Datei nicht gefunden.';
           codeLoaded = true;
         } catch {

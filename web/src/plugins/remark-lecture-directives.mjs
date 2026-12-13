@@ -28,6 +28,8 @@ export function remarkLectureDirectives() {
     const bibEntries = parseBibTeX(path.join(repoRoot, 'references.bib'));
     const rawDoc = String(file?.value || '');
     const { keyToNum, orderedKeys } = collectCitationsInOrder(rawDoc);
+    const basePrefix = (process.env.BASE_PATH || '').replace(/\/$/, '');
+    const withBase = (p) => (basePrefix && p.startsWith('/') && !p.startsWith('//') && !p.startsWith(`${basePrefix}/`) ? `${basePrefix}${p}` : p);
 
     // 1. Expand <!-- include: assets/... --> HTML comments & <!-- bibliography -->
     visit(tree, 'html', (node, index, parent) => {
@@ -45,7 +47,7 @@ export function remarkLectureDirectives() {
             value: `<div class="diagram-card"><div class="mermaid">${escapeHtml(mmd)}</div></div>`,
           };
         } else if (/\.(svg|png|jpg|jpeg|webp)$/i.test(relPath)) {
-          const webSrc = relPath.replace(/^assets\//, '/');
+          const webSrc = withBase(relPath.replace(/^assets\//, '/'));
           parent.children[index] = {
             type: 'html',
             value: `<figure class="diagram-card"><img src="${escapeHtml(webSrc)}" alt="Diagramm" loading="lazy" /></figure>`,
@@ -137,9 +139,11 @@ export function remarkLectureDirectives() {
         const autoLocalHtml = baseName
           ? path.join(repoRoot, 'web', 'public', 'marimo', baseName, 'index.html')
           : '';
-        const src =
+        const src = withBase(
           attrs.src ||
-          (autoLocalHtml && fs.existsSync(autoLocalHtml) ? `/marimo/${baseName}/index.html` : '');
+          (autoLocalHtml && fs.existsSync(autoLocalHtml) ? `/marimo/${baseName}/index.html` : '')
+        );
+        const sourcePyHref = sourcePy ? withBase(sourcePy) : '';
         const height = attrs.height || '580';
         const description =
           attrs.description ||
@@ -149,8 +153,8 @@ export function remarkLectureDirectives() {
           src
             ? `<a href="${escapeHtml(src)}" target="_blank" rel="noopener noreferrer" class="marimo-link marimo-link-primary">Vollbild öffnen ↗</a>`
             : '',
-          sourcePy
-            ? `<a href="${escapeHtml(sourcePy)}" class="marimo-link" download>Marimo-Datei (.py)</a>`
+          sourcePyHref
+            ? `<a href="${escapeHtml(sourcePyHref)}" class="marimo-link" download>Marimo-Datei (.py)</a>`
             : '',
         ]
           .filter(Boolean)
@@ -181,6 +185,24 @@ export function remarkLectureDirectives() {
           type: 'html',
           value: replaced,
         };
+      });
+    }
+
+    // 5. Prefix BASE_PATH on root-relative image/link/HTML paths for GitHub Pages subpath hosting
+    if (basePrefix) {
+      visit(tree, 'image', (node) => {
+        if (typeof node.url === 'string') node.url = withBase(node.url);
+      });
+      visit(tree, 'link', (node) => {
+        if (typeof node.url === 'string') node.url = withBase(node.url);
+      });
+      visit(tree, 'html', (node) => {
+        if (typeof node.value === 'string') {
+          node.value = node.value.replace(
+            /(src|href)="(\/(?:figures|diagrams|marimo|notebooks|slides|anhang-)[^"]*)"/g,
+            (_, attr, url) => `${attr}="${withBase(url)}"`
+          );
+        }
       });
     }
   };

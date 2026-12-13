@@ -131,6 +131,12 @@ function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntrie
   const speakerNotes = noteParts.length > 1 ? noteParts.slice(1).join('\n').trim() : '';
 
   text = resolveIncludes(text);
+  // Ensure root-relative asset paths (/figures/, /diagrams/, /marimo/) work under GitHub Pages BASE_PATH too
+  if (basePrefix) {
+    text = text
+      .replace(/\]\(\/(figures|diagrams|marimo|notebooks)\//g, `](${basePrefix}/$1/`)
+      .replace(/(src|href)="\/(figures|diagrams|marimo|notebooks)\//g, `$1="${basePrefix}/$2/`);
+  }
   text = replaceCitationsWithIEEE(text, keyToNum, {
     htmlLinks: false,
     slideLinks: true,

@@ -6,7 +6,7 @@ import rehypeKatex from 'rehype-katex';
 import { remarkLectureDirectives } from './src/plugins/remark-lecture-directives.mjs';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://example.github.io',
+  site: process.env.SITE_URL || 'https://jenskohl.github.io',
   base: process.env.BASE_PATH || '/',
   vite: {
     plugins: [tailwindcss()],

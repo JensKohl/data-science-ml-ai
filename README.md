@@ -1,6 +1,9 @@
-# Einführung in Machine Learning & Künstliche Intelligenz
+# Data Science, Machine Learning & Künstliche Intelligenz (`data-science-ml-ai`)
 
 Offener, interdisziplinärer 13-Wochen-Kurs als **Webbook (ausführliches Vorlesungsskript)** und **interaktive 90-Minuten-Präsentationsfolien (Slidev, ohne PowerPoint oder Office)** aus einer einzigen Markdown-Quelle (**Single Source of Truth**).
+
+- **Webbook (GitHub Pages):** https://jenskohl.github.io/data-science-ml-ai/
+- **Repository:** https://github.com/JensKohl/data-science-ml-ai
 
 Die vollständigen Qualitäts-, Zitations-, Review- und Bauvorgaben sind in [AUTHORING_GUIDE.md](AUTHORING_GUIDE.md) dokumentiert.
 

@@ -13,7 +13,7 @@ export const COURSE = {
   author: 'Dr. Jens Kohl',
   semester: 'WS 26/27',
   language: 'de',
-  repoUrl: 'https://github.com/JensKohl/Lecture_Machine_Learning',
+  repoUrl: 'https://github.com/JensKohl/data-science-ml-ai',
 };
 
 export const ACTS: ActMeta[] = [
