@@ -8,14 +8,14 @@
 
 ---
 
-## Kursarchitektur im Überblick (4 Akte, 13 Wochen)
+## Kursarchitektur im Überblick (4 Parts, 13 Wochen)
 
-| Akt | Woche | Titel | Leitfrage |
+| Part | Woche | Titel | Leitfrage |
 |---|---|---|---|
 | **I. Grundlagen: Daten & Muster** | 01 | Einführung & Übersicht: Von Daten zu Künstlicher Intelligenz | Warum verändern Daten, ML & KI heute fast jede Disziplin, und wie kam es zu diesem Durchbruch? |
 | | 02 | Grundlagen Data Science: Workflow, Visualisierung & EDA | Wie entdecken *Menschen* systematisch Muster und Hypothesen in Daten? Wie lassen sich diese verifizieren? |
 | | 03 | Unüberwachtes Lernen: Muster, Anomalien & Embeddings | Wie entdeckt erstmals die *Maschine* selbstständig Muster, Anomalien, Gruppen und Ähnlichkeiten? |
-| **II. Klassisches Machine Learning** | 04 | Überwachtes Lernen I: Regression, Verlustfunktionen & Gradient Descent | Wie *lernt* ein Modell überhaupt? |
+| **II. Klassisches Machine Learning** | 04 | Überwachtes Lernen I: Regression | Wie lernt ein Modell selbständig aus Beispielen und eigenen Fehlern präzise Vorhersagen zu treffen, ohne Zufälle bloß auswendig zu lernen? |
 | | 05 | Überwachtes Lernen II: Klassifikation, Entscheidungsbäume & Ensembles | Wie treffen moderne Modelle Entscheidungen für tabellarische Daten? |
 | | 06 | Modell-Evaluation, Generalisierung & Fallstricke in der Praxis | Woher wissen wir, ob ein Modell wirklich gut ist oder uns täuscht? Welche systematischen Schwächen gibt es, und was kann man dagegen tun? |
 | **III. Deep Learning & Verantwortung** | 07 | Neuronale Netze & Deep Learning Grundlagen *(PyTorch)* | Wie funktionieren Neuronale Netze, und warum lösen sie Probleme, an denen klassische Modelle scheitern? |

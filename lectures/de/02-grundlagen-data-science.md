@@ -686,7 +686,7 @@ Die vier Hypothesen knapp zusammenfassen und direkt auf die nächste Folie über
 
 *Abbildung 12: Warum Einzelkorrelationen scheitern und erst nichtlineare Kombinationen aus Audio-Features und Genre aussagekräftige Muster im Spotify-Datensatz liefern.*
 
-> **Brücke zu Akt II & III:** Wo einfache lineare Statistik an ihre Grenzen stößt, lernen Entscheidungsbäume (VL 5) und neuronale Netze (VL 7) gezielt solche mehrdimensionalen Kombinationen.
+> **Brücke zu Part II & III:** Wo einfache lineare Statistik an ihre Grenzen stößt, lernen Entscheidungsbäume (VL 5) und neuronale Netze (VL 7) gezielt solche mehrdimensionalen Kombinationen.
 <!-- notes -->
 Links die drei Stufen durchgehen (1 Merkmal < 1 %, ~15 Merkmale linear ~5–10 %, nichtlineare Kombinationen deutlich höher). Rechts an Muster A (5 Attribute als Zahnräder) und Muster B (niedrige Energy + hohe Acousticness wirkt in Acoustic positiv, in EDM negativ → hebt sich linear auf!) greifbar machen, warum wir später Bäume und Deep Learning brauchen.
 :::
@@ -708,7 +708,7 @@ Die vier Analysestufen lassen sich systematisch gegenüberstellen:
 | **Stufe 3** | Alle ~15 Audio-Attribute gemeinsam | Multiple lineare Regression (VL 4) | **~5–10 %** | Kombiniert alle numerischen Spalten additiv, scheitert aber an gegensätzlichen Genre-Trends (links). |
 | **Stufe 4** | Audio-Attribute **×** `track_genre` (Wechselwirkungen) | Entscheidungsbäume / Ensembles (VL 5) & Neuronale Netze (VL 7) | **Deutlich höher** | Lernt kontextabhängige Wenn-Dann-Kombinationen (z. B. *Muster A* & *Muster B*); ein unvorhersagbarer Rest (Zufall / Musikgeschmack) bleibt dennoch bestehen. |
 
-*(Hinweis für das Selbststudium: Ein zweites, durchgängiges Referenz-Fallbeispiel auf dem **Titanic-Datensatz**, das den gesamten Bogen von multivariater Data-Science-Exploration über Feature Engineering bis zu den Machine-Learning-Modellen aus Akt II schlägt, stellen wir gesondert im Anhang bereit.)*
+*(Hinweis für das Selbststudium: Ein zweites, durchgängiges Referenz-Fallbeispiel auf dem **Titanic-Datensatz**, das den gesamten Bogen von multivariater Data-Science-Exploration über Feature Engineering bis zu den Machine-Learning-Modellen aus Part II schlägt, stellen wir gesondert im Anhang bereit.)*
 
 ---
 
@@ -790,7 +790,7 @@ Den Bogen sauber spannen: In VL 2 war der Mensch der Mustererkenner; ab VL 3 (Un
 
 **Leseempfehlungen zur Einordnung:**
 - **Grundlagen & Leitbild:** *Donoho (2017)* [@donoho2017fifty] liefert den klarsten historischen und methodischen Gesamtüberblick, was Data Science als Wissenschaft ausmacht; *Tukey (1977)* [@tukey1977eda] begründete die Explorative Datenanalyse als eigenständige Disziplin; *Spiegelhalter (2019)* [@spiegelhalter2019art] erklärt statistisches Denken, Unsicherheit und Hypothesenprüfung ohne unnötigen Formelballast für alle Fachrichtungen.
-- **Lehrbuch-Anker für Data Science & Klassisches Machine Learning:** *James, Witten, Hastie, Tibshirani & Taylor (2023, ISLP)* [@james2023islp] ist als kostenloses PDF auf `statlearning.com` verfügbar und deckt **Data Science, Statistik sowie klassisches Machine Learning (inkl. Clustering und Grundlagen Deep Learning)** hervorragend mit Python-Beispielen ab; für moderne Generative AI, LLMs und Agentic AI (Akt IV) nutzen wir ab Woche 10 aktuelle Primärpublikationen.
+- **Lehrbuch-Anker für Data Science & Klassisches Machine Learning:** *James, Witten, Hastie, Tibshirani & Taylor (2023, ISLP)* [@james2023islp] ist als kostenloses PDF auf `statlearning.com` verfügbar und deckt **Data Science, Statistik sowie klassisches Machine Learning (inkl. Clustering und Grundlagen Deep Learning)** hervorragend mit Python-Beispielen ab; für moderne Generative AI, LLMs und Agentic AI (Part IV) nutzen wir ab Woche 10 aktuelle Primärpublikationen.
 - **Visualisierung, Datenqualität, Biases & Kausalitäts-Klassiker:** *Wang & Strong (1996)* [@wang1996dataquality] (das grundlegende MIT-TDQM-Paper zu Datenqualitätsdimensionen), *Anscombe (1973)* [@anscombe1973graphs] (nur fünf Seiten lang, Pflichtlektüre zur Bedeutung von Grafiken), *Cleveland & McGill (1984)* [@cleveland1984graphical] (warum Balken Kreisen überlegen sind), *Huff (1954)* [@huff1954lie] (der zeitlose Klassiker *How to Lie with Statistics*), *Bickel, Hammel & O'Connell (1975)* [@bickel1975sex] (das klassische *Science*-Paper zu Simpson's Paradox in Berkeley), *Suresh & Guttag (2021)* [@suresh2021harm] (systematische Bias-Taxonomie entlang des gesamten ML-Lebenszyklus) sowie *Vigen (2015)* [@vigen2015spurious] zu Scheinkorrelationen. Ergänzend zu iterativem Hypothesentesten: Eric Ries, *The Lean Startup* (2011).
 
 ### Weitere Links

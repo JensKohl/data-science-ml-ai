@@ -115,7 +115,7 @@ Innerhalb des unüberwachten Lernens begegnen Ihnen in Wissenschaft und Unterneh
 
 > **Das Wichtigste in Kürze:** Ohne Zielvariable $y$ kann ein Algorithmus nichts „beweisen"; er strukturiert und komprimiert Daten über ein mathematisches Maß für **Ähnlichkeit**.
 <!-- notes -->
-Oben kurz die drei Paradigmen aus VL 01 in Erinnerung rufen (heute nur X, kein y; ab nächster Woche in Akt II kommt y dazu; in VL 13 der Reward). Unten die vier Säulen der heutigen Vorlesung ankündigen: Gruppen (Clustering), Ausreißer (Anomalieerkennung), kompakte Koordinaten (Dimensionsreduktion & Embeddings) und gemeinsame Warenkörbe (Assoziationsregeln).
+Oben kurz die drei Paradigmen aus VL 01 in Erinnerung rufen (heute nur X, kein y; ab nächster Woche in Part II kommt y dazu; in VL 13 der Reward). Unten die vier Säulen der heutigen Vorlesung ankündigen: Gruppen (Clustering), Ausreißer (Anomalieerkennung), kompakte Koordinaten (Dimensionsreduktion & Embeddings) und gemeinsame Warenkörbe (Assoziationsregeln).
 :::
 
 ### Das Grundprinzip: Ähnlichkeit als geometrischer Abstand
@@ -515,7 +515,7 @@ Wie verwandelt man solche unstrukturierten Objekte überhaupt erst in sinnvolle 
 - **Vorteile:**
   1. *Massive Kompression ohne Handarbeit:* Verwandelt Millionen unstrukturierter Wörter, Lieder, Bilder oder Produkte vollautomatisch in kompakte Vektoren fester Länge (z. B. 128 Zahlen), auf denen Suche und Clustering in Millisekunden laufen.
   2. *Feine semantische Nuancen:* Erfaßt Stimmungen, Synonyme und implizite Ähnlichkeiten weit präziser als starre Kategorien oder Stichwortsuche.
-  3. *Universeller Baustein:* Einmal gelernte Embeddings lassen sich als fertige Eingabemerkmale für spätere überwachte Modelle (**Akt II & Vorlesung 7**) weiterverwenden.
+  3. *Universeller Baustein:* Einmal gelernte Embeddings lassen sich als fertige Eingabemerkmale für spätere überwachte Modelle (**Part II & Vorlesung 7**) weiterverwenden.
 - **Nachteile & systematische Risiken:**
   1. *Fehlende Interpretierbarkeit einzelner Achsen:* Was genau Koordinate `47` mit dem Wert `-0,31` inhaltlich bedeutet, kann kein Mensch direkt ablesen (**Vorlesung 9: Explainable AI**).
   2. *Eingefrorene gesellschaftliche Vorurteile (Bias):* Weil Embeddings unkritisch aus historischen Texten oder Nutzerdaten lernen, bilden sie menschliche Stereotype direkt als geometrische Nähe ab, etwa geschlechtsspezifische Berufs-Assoziationen (**Vorlesung 9: Bias & Fairness**).
@@ -728,7 +728,7 @@ Selbst mit kompakten 128-D-Vektoren wäre eine exakte Abstandsberechnung zwische
 Links betonen: Das Clustering läuft im echten 128-D-Raum (nicht auf dem 2D-t-SNE-Bild, das dient nur uns Menschen zur Anschauung!). Rechts zeigen: Statt 100 Millionen Abstände zu rechnen, prüft ANN nur wenige tausend Kandidaten rund um das passende Clusterzentrum und antwortet in unter 20 Millisekunden.
 :::
 
-*(Ausblick auf das reale Gesamtsystem: Um selbst einen funkelnagelneuen Song zu empfehlen, der noch in **gar keiner** Playlist liegt, kombiniert Spotify diese Playlist-Embeddings zusätzlich mit Audio-Spektrogramm-Netzen aus **Vorlesung 8** sowie einem überwachten Ranking-Modell aus **Akt II & III**, das im zweiten Schritt Ihre persönliche Skip- und Hörhistorie einrechnet.)*
+*(Ausblick auf das reale Gesamtsystem: Um selbst einen funkelnagelneuen Song zu empfehlen, der noch in **gar keiner** Playlist liegt, kombiniert Spotify diese Playlist-Embeddings zusätzlich mit Audio-Spektrogramm-Netzen aus **Vorlesung 8** sowie einem überwachten Ranking-Modell aus **Part II & III**, das im zweiten Schritt Ihre persönliche Skip- und Hörhistorie einrechnet.)*
 
 :::slides-only{layout="section" minutes="0.5"}
 # Case Study Teil 2: Online Retail
@@ -905,12 +905,12 @@ Beide Seiten kurz kontrastieren: Links oben links sieht man übrigens auch zwei 
 
 :::slides-only{layout="section" minutes="0.5"}
 # Zusammenfassung & Ausblick
-## Stärken, Grenzen & Brücke zum überwachten Lernen (Akt II)
+## Stärken, Grenzen & Brücke zum überwachten Lernen (Part II)
 :::
 
 ### Entdecken, nicht beweisen: Stärken und Grenzen des unüberwachten Lernens
 
-Ziehen wir am Ende von **Akt I (Grundlagen: Daten & Muster)** eine nüchterne Bilanz. In älteren Praxisleitfäden liest man mitunter, unüberwachtes Lernen sei „besonders einfach anwendbar", weil man sich das mühsame Beschriften von Trainingsdaten spare. Das Gegenteil ist richtig: **Gerade weil die richtige Antwort $y$ fehlt, verlangt unüberwachtes Lernen besonders viel methodische Sorgfalt.** Ein überwachtes Modell in Vorlesung 4 wird Ihnen erbarmungslos in Euro oder Prozent anzeigen, wie stark seine Vorhersage danebenliegt; K-Means hingegen gibt *immer* bunt eingefärbte Gruppen aus, selbst auf reinem Zufallsrauschen oder unskalierten Hausnummern!
+Ziehen wir am Ende von **Part I (Grundlagen: Daten & Muster)** eine nüchterne Bilanz. In älteren Praxisleitfäden liest man mitunter, unüberwachtes Lernen sei „besonders einfach anwendbar", weil man sich das mühsame Beschriften von Trainingsdaten spare. Das Gegenteil ist richtig: **Gerade weil die richtige Antwort $y$ fehlt, verlangt unüberwachtes Lernen besonders viel methodische Sorgfalt.** Ein überwachtes Modell in Vorlesung 4 wird Ihnen erbarmungslos in Euro oder Prozent anzeigen, wie stark seine Vorhersage danebenliegt; K-Means hingegen gibt *immer* bunt eingefärbte Gruppen aus, selbst auf reinem Zufallsrauschen oder unskalierten Hausnummern!
 
 :::slides-only{minutes="3" subtitle="Kritische Bilanz"}
 ### Entdecken, nicht beweisen: Stärken & Preis des unüberwachten Lernens
@@ -933,7 +933,7 @@ Ziehen wir am Ende von **Akt I (Grundlagen: Daten & Muster)** eine nüchterne Bi
 </div>
 </div>
 
-> **Leitsatz zum Abschluß von Akt I:** Unüberwachtes Lernen liefert strukturierte **Hypothesen und Repräsentationen**, keine fertigen Beweise!
+> **Leitsatz zum Abschluß von Part I:** Unüberwachtes Lernen liefert strukturierte **Hypothesen und Repräsentationen**, keine fertigen Beweise!
 <!-- notes -->
 Diese Gegenüberstellung schärft das kritische Urteilsvermögen: „Einfach aufrufen" (.fit_predict) dauert in Python eine Sekunde; beurteilen, ob die gefundenen Cluster stabil, fair und geschäftlich nützlich sind, ist die eigentliche Kunst.
 :::
@@ -977,9 +977,9 @@ Zwei moderne Entwicklungen haben die Grundideen dieser Vorlesung zum Motor der h
 - **Self-Supervised Learning & Contrastive Embeddings:** Große Sprachmodelle (VL 10) und moderne Bild-Text-Modelle wie *CLIP* starten ihr Training nicht mit Millionen teurer Hand-Labels, sondern wandeln unbeschriftete Rohdaten in Milliarden kleiner Lücken- oder Nachbarschaftsaufgaben um (*„Welches Wort folgt im Kontext?"*, *„Welches Bild und welche Bildunterschrift gehören im Embedding-Raum eng zusammen?"*). Das ist die direkte Skalierung des *Word2Vec*- und *Item2Vec*-Prinzips auf tiefe Transformer-Architekturen.
 - **Vektordatenbanken (*Vector Databases*) & Retrieval-Augmented Generation (RAG):** Weil sich heute nicht nur Songs, sondern ganze Fachbücher, PDFs, Verträge und Bilder als hochdimensionale Embeddings speichern lassen, nutzen moderne Unternehmens-KI-Systeme genau dieselbe **Approximate-Nearest-Neighbor-Suche** wie Spotify (z. B. *HNSW*-Graphen oder produktquantisierte K-Means-Indizes in *FAISS*, *pgvector* oder *Qdrant*), um einem Sprachmodell in Millisekunden die relevantesten Textpassagen herauszusuchen (**Vorlesung 11**).
 
-Damit schließen wir **Akt I (Grundlagen: Daten & Muster)** ab. In **Vorlesung 4 (Überwachtes Lernen I: Regression, Verlustfunktionen & Gradient Descent)** schlagen wir das nächste große Kapitel auf: Was wird möglich, wenn wir zu unseren Merkmalen $X$ tatsächlich die **wahre Zielgröße $y$ kennen** (etwa Immobilienpreise, Umsätze oder Diagnosen), und über welchen universellen Mechanismus *lernt* eine Maschine aus ihren eigenen Vorhersagefehlern?
+Damit schließen wir **Part I (Grundlagen: Daten & Muster)** ab. In **Vorlesung 4 (Überwachtes Lernen I: Regression)** schlagen wir das nächste große Kapitel auf: Was wird möglich, wenn wir zu unseren Merkmalen $X$ tatsächlich die **wahre Zielgröße $y$ kennen** (etwa Immobilienpreise, Umsätze oder Diagnosen), und über welchen universellen Mechanismus *lernt* eine Maschine aus ihren eigenen Vorhersagefehlern?
 
-:::slides-only{minutes="3" subtitle="Ausblick & Start in Akt II"}
+:::slides-only{minutes="3" subtitle="Ausblick & Start in Part II"}
 ### Ausblick & Nächste Woche (Vorlesung 4: Überwachtes Lernen I)
 <div class="ml-cols">
 <div class="ml-card">
@@ -990,7 +990,7 @@ Damit schließen wir **Akt I (Grundlagen: Daten & Muster)** ab. In **Vorlesung 4
 </ul>
 </div>
 <div class="ml-card">
-<strong>Nächste Woche: Start in Akt II!</strong>
+<strong>Nächste Woche: Start in Part II!</strong>
 <ul>
 <li><strong>Von <em>X</em> zu (<em>X</em>, <em>y</em>):</strong> Erstmals kennt der Algorithmus die richtige Antwort (z. B. echte Miet- oder Hauspreise).</li>
 <li><strong>Verlustfunktionen (Loss):</strong> Wie mißt ein Modell seinen eigenen Vorhersagefehler?</li>
@@ -1001,7 +1001,7 @@ Damit schließen wir **Akt I (Grundlagen: Daten & Muster)** ab. In **Vorlesung 4
 
 > **Nächste Woche (Vorlesung 4):** Wie *lernt* ein Modell überhaupt aus Fehlern? Wir öffnen den Motorraum des überwachten Lernens!
 <!-- notes -->
-Akt I rund abschließen: VL 01 hat den Systemrahmen gespannt, VL 02 das menschliche Datenhandwerk gelegt, VL 03 gezeigt, wie Maschinen ohne Labels Struktur und Embeddings finden. Ab VL 04 (Akt II) lernen Maschinen gezielt Vorhersagen anhand bekannter Zielwerte y!
+Part I rund abschließen: VL 01 hat den Systemrahmen gespannt, VL 02 das menschliche Datenhandwerk gelegt, VL 03 gezeigt, wie Maschinen ohne Labels Struktur und Embeddings finden. Ab VL 04 (Part II) lernen Maschinen gezielt Vorhersagen anhand bekannter Zielwerte y!
 :::
 
 ---

@@ -2,7 +2,7 @@
 id: "05"
 order: 5
 act: 2
-title: "Überwachtes Lernen II"
+title: "Überwachtes Lernen II: Klassifikation"
 subtitle: "Klassifikation, Entscheidungsbäume & Ensembles"
 leitfrage: "Wie treffen moderne Modelle Entscheidungen für tabellarische Daten?"
 duration: "90 Min"

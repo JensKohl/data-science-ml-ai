@@ -262,6 +262,11 @@
   line-height: 1.32;
 }
 
+.slidev-layout th,
+.slidev-layout td code {
+  white-space: nowrap;
+}
+
 .slidev-layout table + p > em {
   display: block;
   text-align: center;

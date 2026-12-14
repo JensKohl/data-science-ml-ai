@@ -19,25 +19,25 @@ export const COURSE = {
 export const ACTS: ActMeta[] = [
   {
     id: 1,
-    label: 'Akt I',
+    label: 'Part I',
     title: 'Grundlagen: Daten & Muster',
     subtitle: 'Vom menschlichen Entdecken in Daten zu ersten selbstlernenden Algorithmen',
   },
   {
     id: 2,
-    label: 'Akt II',
+    label: 'Part II',
     title: 'Klassisches Machine Learning',
     subtitle: 'Wie Modelle aus Fehlern lernen, tabellarische Daten meistern und ehrlich evaluiert werden',
   },
   {
     id: 3,
-    label: 'Akt III',
+    label: 'Part III',
     title: 'Deep Learning & Verantwortung',
     subtitle: 'Neuronale Netze, Computer Vision mit PyTorch sowie Erklärbarkeit, Fairness und Regulierung',
   },
   {
     id: 4,
-    label: 'Akt IV',
+    label: 'Part IV',
     title: 'GenAI, Agenten & Reinforcement Learning',
     subtitle: 'Transformer, Prompting, RAG, Diffusion, autonome Agenten und Lernen durch Belohnung',
   },

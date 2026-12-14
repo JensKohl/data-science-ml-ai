@@ -258,7 +258,6 @@ def build_california_housing() -> None:
     style_ax(ax)
     ax.scatter(y_te * 100, p_poly * 100, s=10, color=C_BLUE, alpha=0.35, edgecolors="none", label="4.128 Test-Bezirke")
     ax.plot([15, 500], [15, 500], color=C_TEAL, linewidth=2.2, label="Ideale Trefferlinie (ŷ = y)")
-    ax.axvline(500, color=C_WARN, linestyle="--", linewidth=1.6, label="500.000-$-Deckelung im Zensus!")
     ax.set_xlim(0, 535)
     ax.set_ylim(0, 560)
     ax.set_title("California Housing (Testdaten): Vorhersage vs. Wahrheit", color=TEXT_MAIN, fontsize=11.1, fontweight="bold", pad=9)
@@ -297,9 +296,58 @@ def build_california_housing() -> None:
     plt.close(fig)
 
 
+def build_underfit_optimal_overfit() -> None:
+    rng = np.random.default_rng(7)
+    x_tr = np.array([0.20, 0.58, 0.96, 1.38, 1.82, 2.24, 2.68, 3.12, 3.55, 3.98, 4.40, 4.78])
+    true_fn = lambda x: 1.5 + 1.15 * np.sin(0.88 * x) - 0.08 * (x - 2.2) ** 2
+    y_tr = true_fn(x_tr) + rng.normal(0, 0.36, size=len(x_tr))
+
+    x_te = np.array([0.38, 0.77, 1.18, 1.60, 2.02, 2.46, 2.90, 3.34, 3.76, 4.20, 4.60])
+    y_te = true_fn(x_te) + rng.normal(0, 0.22, size=len(x_te))
+
+    xg = np.linspace(0.14, 4.84, 300).reshape(-1, 1)
+    y_base = float(np.mean(y_tr))
+
+    specs = [
+        ("1. Underfit (zu einfach)", LinearRegression(), C_AMBER),
+        ("2. Optimal (Generalisierung)", make_pipeline(StandardScaler(), PolynomialFeatures(3), Ridge(alpha=0.2)), C_TEAL),
+        ("3. Overfit (zu viele Freiheitsgrade)", make_pipeline(StandardScaler(), PolynomialFeatures(11), LinearRegression()), C_WARN),
+    ]
+
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 4.15), dpi=160, sharex=True, sharey=True)
+    fig.patch.set_facecolor(BG_OUTER)
+
+    for idx, (ax, (title, mdl, col)) in enumerate(zip(axes, specs)):
+        style_ax(ax)
+        mdl.fit(x_tr.reshape(-1, 1), y_tr)
+        r2_tr = r2_score(y_tr, mdl.predict(x_tr.reshape(-1, 1)))
+        r2_te = r2_score(y_te, mdl.predict(x_te.reshape(-1, 1)))
+        pred_g = np.clip(mdl.predict(xg), -0.6, 3.6)
+
+        ax.axhline(y_base, color="#94a3b8", linestyle="--", linewidth=1.6, label="Baseline ȳ (R² = 0,00)")
+        ax.scatter(x_tr, y_tr, s=42, color=C_BLUE, edgecolors="#ffffff", linewidths=0.7, zorder=5, label="Trainingsdaten")
+        ax.scatter(x_te, y_te, s=42, facecolors="none", edgecolors="#e2e8f0", linewidths=1.4, zorder=5, label="Testdaten (ungesehen)")
+        ax.plot(xg.ravel(), pred_g, color=col, linewidth=2.5, label="Modell f(x)")
+
+        r2_tr_s = f"{r2_tr:.2f}".replace(".", ",")
+        r2_te_s = f"{r2_te:.2f}".replace(".", ",")
+        ax.set_title(f"{title}\nTrain-R² = {r2_tr_s} | Test-R² = {r2_te_s}", color=TEXT_MAIN, fontsize=10.2, fontweight="bold", pad=8)
+        ax.set_xlabel("Eingabemerkmal x", color=TEXT_MUTED, fontsize=9.6)
+        ax.set_ylim(-0.25, 3.35)
+        ax.set_xlim(0.0, 5.0)
+        if idx == 0:
+            ax.set_ylabel("Zielgröße y", color=TEXT_MUTED, fontsize=9.6)
+            style_legend(ax, "lower left", fontsize=8.0)
+
+    plt.tight_layout(pad=1.1)
+    fig.savefig(FIG_DIR / "04-underfit-optimal-overfit.png", facecolor=BG_OUTER)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     build_mse_vs_mae()
     build_sine_comparison()
     build_ridge_vs_lasso()
+    build_underfit_optimal_overfit()
     build_california_housing()
     print("All VL 04 figures generated successfully.")
