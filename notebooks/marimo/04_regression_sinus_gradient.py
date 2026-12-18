@@ -11,6 +11,7 @@ def _():
     import matplotlib.pyplot as plt
     from sklearn.linear_model import LinearRegression, Ridge
     from sklearn.neighbors import KNeighborsRegressor
+    from sklearn.svm import SVR
     from sklearn.tree import DecisionTreeRegressor
     from sklearn.preprocessing import PolynomialFeatures, StandardScaler
     from sklearn.pipeline import make_pipeline
@@ -22,6 +23,7 @@ def _():
         LinearRegression,
         PolynomialFeatures,
         Ridge,
+        SVR,
         StandardScaler,
         make_pipeline,
         mean_squared_error,
@@ -56,6 +58,7 @@ def _(mo):
             "Polynom-Regression + Ridge": "poly",
             "k-NN-Regressor": "knn",
             "Entscheidungsbaum-Regressor": "tree",
+            "Support Vector Regression (SVR, RBF-Kernel)": "svr",
         },
         value="Polynom-Regression + Ridge",
         label="Modellfamilie",
@@ -73,10 +76,17 @@ def _(mo):
     depth_slider = mo.ui.slider(
         start=1, stop=8, step=1, value=4, label="Baumtiefe max_depth"
     )
+    svr_c_slider = mo.ui.slider(
+        start=0.5, stop=20.0, step=0.5, value=2.0, label="SVR-Strafe C"
+    )
+    svr_eps_slider = mo.ui.slider(
+        start=0.05, stop=0.35, step=0.05, value=0.10, label="SVR-Schlauchbreite epsilon"
+    )
     mo.vstack(
         [
             mo.hstack([model_select, degree_slider, alpha_slider]),
             mo.hstack([k_slider, weight_select, depth_slider]),
+            mo.hstack([svr_c_slider, svr_eps_slider]),
         ]
     )
     return (
@@ -85,6 +95,8 @@ def _(mo):
         depth_slider,
         k_slider,
         model_select,
+        svr_c_slider,
+        svr_eps_slider,
         weight_select,
     )
 
@@ -96,6 +108,7 @@ def _(
     LinearRegression,
     PolynomialFeatures,
     Ridge,
+    SVR,
     StandardScaler,
     alpha_slider,
     degree_slider,
@@ -108,6 +121,8 @@ def _(
     np,
     plt,
     r2_score,
+    svr_c_slider,
+    svr_eps_slider,
     weight_select,
 ):
     rng = np.random.RandomState(1)
@@ -133,6 +148,13 @@ def _(
             n_neighbors=k_slider.value, weights=weight_select.value
         )
         label = f"k-NN (k={k_slider.value}, {weight_select.value})"
+    elif kind == "svr":
+        c_val = svr_c_slider.value
+        eps_val = svr_eps_slider.value
+        mdl = make_pipeline(
+            StandardScaler(), SVR(kernel="rbf", C=c_val, epsilon=eps_val)
+        )
+        label = f"SVR (RBF-Kernel, C={c_val:.1f}, eps={eps_val:.2f})"
     else:
         mdl = DecisionTreeRegressor(max_depth=depth_slider.value, random_state=0)
         label = f"Entscheidungsbaum (max_depth={depth_slider.value})"

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 315" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="540" height="315" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="270" y="27" text-anchor="middle" font-size="14.2" font-weight="700" fill="#1e293b">Vorzeichen der Ableitung ∂L/∂w auf der Fehlerparabel</text>
+
+  <!-- Axes -->
+  <line x1="56" y1="258" x2="502" y2="258" stroke="#64748b" stroke-width="1.6"/>
+  <polygon points="502,258 494,254 494,262" fill="#64748b"/>
+  <line x1="56" y1="258" x2="56" y2="48" stroke="#64748b" stroke-width="1.6"/>
+  <polygon points="56,48 52,56 60,56" fill="#64748b"/>
+  <text x="498" y="276" text-anchor="end" font-size="11.5" font-weight="600" fill="#475569">Gewicht w</text>
+  <text x="66" y="57" font-size="11.5" font-weight="600" fill="#475569">Fehler L(w)</text>
+
+  <!-- Exact parabola L(w): y(x) = 232 - 0.0044 * (x - 275)^2, vertex at (275, 232) -->
+  <!-- With control point (275, 396) for endpoints x=82 (y=68) and x=468 (y=68) -->
+  <path d="M 82 68 Q 275 396 468 68" fill="none" stroke="#2c5f76" stroke-width="3.2"/>
+
+  <!-- Vertical dashed line at minimum w* = 275 -->
+  <line x1="275" y1="232" x2="275" y2="258" stroke="#2c7a6b" stroke-width="1.6" stroke-dasharray="3,3"/>
+  <text x="275" y="275" text-anchor="middle" font-size="12" font-weight="700" fill="#1c5348">Talboden w*</text>
+
+  <!-- LEFT SIDE: x = 155 -> y = 232 - 0.0044*(120)^2 = 168.6, dy/dx = +1.056 (down-right in SVG = negative math slope) -->
+  <line x1="112" y1="123.2" x2="198" y2="214.0" stroke="#b8732a" stroke-width="2.4" stroke-dasharray="5,3"/>
+  <circle cx="155" cy="168.6" r="6.5" fill="#b8732a" stroke="#ffffff" stroke-width="1.8"/>
+  <!-- Step arrow pointing RIGHT toward valley -->
+  <line x1="164" y1="168.6" x2="224" y2="168.6" stroke="#1c5348" stroke-width="3"/>
+  <polygon points="231,168.6 221,163.6 221,173.6" fill="#1c5348"/>
+
+  <!-- Left explanation badge -->
+  <rect x="70" y="64" width="166" height="52" rx="7" fill="#fffaf3" stroke="#b8732a" stroke-width="1.5"/>
+  <text x="153" y="83" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8f5416">Links vom Tal (w &lt; w*)</text>
+  <text x="153" y="99" text-anchor="middle" font-size="10.8" fill="#334155">Steigung &lt; 0 (fällt nach rechts)</text>
+  <text x="153" y="112" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1c5348">− η · (−)  ⇒  Schritt nach rechts →</text>
+
+  <!-- RIGHT SIDE: x = 395 -> y = 168.6, dy/dx = -1.056 (up-right in SVG = positive math slope) -->
+  <line x1="352" y1="214.0" x2="438" y2="123.2" stroke="#2c5f76" stroke-width="2.4" stroke-dasharray="5,3"/>
+  <circle cx="395" cy="168.6" r="6.5" fill="#2c5f76" stroke="#ffffff" stroke-width="1.8"/>
+  <!-- Step arrow pointing LEFT toward valley -->
+  <line x1="386" y1="168.6" x2="326" y2="168.6" stroke="#1c5348" stroke-width="3"/>
+  <polygon points="319,168.6 329,163.6 329,173.6" fill="#1c5348"/>
+
+  <!-- Right explanation badge -->
+  <rect x="314" y="64" width="174" height="52" rx="7" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="401" y="83" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f485b">Rechts vom Tal (w &gt; w*)</text>
+  <text x="401" y="99" text-anchor="middle" font-size="10.8" fill="#334155">Steigung &gt; 0 (steigt nach rechts)</text>
+  <text x="401" y="112" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1c5348">− η · (+)  ⇒  ← Schritt nach links</text>
+
+  <!-- MINIMUM AT VERTEX (275, 232): flat horizontal tangent -->
+  <line x1="227" y1="232" x2="323" y2="232" stroke="#2c7a6b" stroke-width="2.4"/>
+  <circle cx="275" cy="232" r="7" fill="#2c7a6b" stroke="#ffffff" stroke-width="2"/>
+  <rect x="206" y="194" width="138" height="27" rx="6" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="275" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#1c5348">Steigung = 0  ⇒  Stopp!</text>
+
+  <text x="270" y="301" text-anchor="middle" font-size="11" fill="#475569">Update-Formel:  w_neu = w_alt − η · (∂L / ∂w)   →   führt von beiden Seiten automatisch ins Minimum w*</text>
+</svg>

@@ -4,7 +4,7 @@ order: 4
 act: 2
 title: "Überwachtes Lernen I: Regression"
 subtitle: "Verlustfunktionen, Gradient Descent & Regularisierung"
-leitfrage: "Wie lernt ein Modell selbständig aus Beispielen und eigenen Fehlern präzise Vorhersagen zu treffen, ohne Zufälle bloß auswendig zu lernen?"
+leitfrage: "Wie lernt ein Modell selbständig aus Beispielen und eigenen Fehlern präzise Vorhersagen zu treffen, ohne auswendig zu lernen?"
 duration: "90 Min"
 hasSlides: true
 status: "ready"
@@ -26,7 +26,7 @@ Warum müssen Sie die Mechanik dieses Kapitels auch dann beherrschen, wenn Sie s
 
 :::slides-only{minutes="3" subtitle="Motivation & Alltagsrelevanz"}
 ### Willkommen in Part II: Wo Regressionsmodelle täglich Zahlen vorhersagen
-- **Brücke aus VL 01 bis 03:** Bisher betrachteten wir verschiedene Merkmale $X$ ohne einen Lösungswert $y$; ab heute lernt die Maschine aus Paaren **$(X, y)$ mit bekannter Zielgröße $y$** (*Supervised Learning*).
+- **Brücke aus VL 01 bis 03:** Bisher betrachteten wir verschiedene Merkmale $X$ ohne einen Lösungswert $y$; jetzt lernt der Algorithmus aus Paaren **$(X, y)$ mit bekannter Zielgröße $y$** (*Supervised Learning*).
 - **Regression heißt: eine stetige Zahl ($y \in \mathbb{R}$) vorhersagen:**
   - **Immobilien & Mieten:** Erwarteter Marktpreis aus Fläche, Alter, Einkommen und Lage [@pace1997california].
   - **Navigation & Logistik:** Ankunftszeit (*Estimated Time of Arrival*) auf die Minute genau.
@@ -42,10 +42,10 @@ Wie sich das überwachte Lernen systematisch vom unüberwachten Lernen der Vorwo
 
 :::slides-and-book{minutes="3" subtitle="Einordnung Part II"}
 #### Überwachtes vs. Unüberwachtes Lernen im direkten Vergleich
-<div class="ml-cols-wide">
+<div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
-<img src="/figures/04-orig-supervised-vs-unsupervised.png" alt="Tabellarische Gegenüberstellung von überwachtem und unüberwachtem Lernen nach Eingabe, Eignung, Vorgehen, Ausgabe, Datenmenge, Trainingsumfeld, Hauptanwendungen sowie Vor- und Nachteilen" style="max-height:208px;width:auto;background:#ffffff;padding:5px;border-radius:6px;" />
-<span style="font-size:0.73rem;line-height:1.24;"><strong>Quelle:</strong> Gegenüberstellung der beiden Lernparadigmen nach S. Gröner &amp; S. Heinecke, <em>Kollege KI</em> (2019) [@groener2019kollege].</span>
+<img src="/figures/04-orig-supervised-vs-unsupervised.png" class="ml-book-tall" alt="Tabellarische Gegenüberstellung von überwachtem und unüberwachtem Lernen nach Eingabe, Eignung, Vorgehen, Ausgabe, Datenmenge, Trainingsumfeld, Hauptanwendungen sowie Vor- und Nachteilen" style="max-height:224px;width:auto;background:#ffffff;padding:5px;border-radius:6px;" />
+<span style="font-size:0.74rem;line-height:1.25;"><strong>Quelle:</strong> Gegenüberstellung der beiden Lernparadigmen nach S. Gröner &amp; S. Heinecke, <em>Kollege KI</em> (2019) [@groener2019kollege].</span>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
@@ -191,11 +191,13 @@ $$\hat{y}_i = w \cdot x_i + b$$
 Jedes Symbol in dieser kurzen Gleichung trägt eine feste Bedeutung, die uns durch den gesamten Kurs begleitet:
 - **$x_i$ (Eingabemerkmal / *Feature*):** Der gemessene Wert der $i$-ten Wohnung, z. B. $60\,\text{m}^2$.
 - **$\hat{y}_i$ (gesprochen „y-Dach", Modellvorhersage / *Prediction*):** Was unsere Gerade für diese Wohnung schätzt, im Unterschied zum tatsächlich beobachteten Mietpreis $y_i$.
-- **$w$ (Gewicht / Steigung / *Weight*):** Um wie viele Euro steigt die geschätzte Miete pro zusätzlichem Quadratmeter? (In der klassischen Statistik schreibt man oft $\beta_1$, im Machine Learning und Deep Learning fast durchgängig $w$.)
-- **$b$ (Achsenabschnitt / *Bias* oder *Intercept*):** Der Grundbetrag der Geraden bei $x = 0$ (statistisch $\beta_0$), im Mietbeispiel anschaulich ein Sockelbetrag unabhängig von der Fläche.
+- **$w$ (Gewicht / Steigung / *Weight*):** Um wie viele Euro steigt die geschätzte Miete pro zusätzlichem Quadratmeter? Geometrisch dreht $w$ den Neigungswinkel der Geraden. (In der klassischen Statistik schreibt man oft $\beta_1$, im Machine Learning und Deep Learning fast durchgängig $w$.)
+- **$b$ (Achsenabschnitt / *Bias* oder *Intercept*):** Der Grundbetrag der Geraden bei $x = 0$ (statistisch $\beta_0$), im Mietbeispiel anschaulich ein Sockelbetrag unabhängig von der Fläche; geometrisch verschiebt $b$ die gesamte Gerade parallel nach oben oder unten.
 - **$e_i = y_i - \hat{y}_i$ (Residuum / Vorhersagefehler):** Die Abweichung zwischen tatsächlich beobachtetem Wert $y_i$ und unserer Modellvorhersage $\hat{y}_i$. Liegt eine Wohnung `120 €` über der Geraden, beträgt ihr Residuum `+120 €`.
 
-Beide Stellschrauben $w$ und $b$ werden gemeinsam benötigt: Ohne $b$ wäre jede Gerade starr gezwungen, durch den Nullpunkt $(0, 0)$ zu laufen; ohne $w$ bliebe sie eine waagerechte Linie auf Durchschnittshöhe und würde das Merkmal $x$ komplett ignorieren.
+> **Hinweis: Warum braucht selbst das einfachste Modell zwingend beide Parameter $w$ und $b$?**
+> - **Ohne Achsenabschnitt $b$** ($\hat{y} = w \cdot x$) wäre jede Gerade starr durch den Ursprung $(0, 0)$ gezwungen. Sobald es im Alltag einen fixen Sockelwert oder verschobene Skalen gibt (etwa `250 €` Grundmiete oder Körpertemperatur um `37 °C`), würde die erzwungene Ursprungsgerade schief durch die Punktwolke kippen.
+> - **Ohne Gewicht $w$** ($\hat{y} = b$) bliebe das Modell eine waagerechte Linie auf Höhe der Mittelwert-Baseline $\bar{y}$ und würde das Eingabemerkmal $x$ vollständig ignorieren. Erst das Zusammenspiel aus **Verschiebung ($b$)** und **Steigung ($w$)** erlaubt es, Lage und Trend der Daten unabhängig voneinander zu treffen.
 
 Unterscheiden Sie an dieser Stelle scharf zwischen zwei Begriffen, die in Prüfungen und Praxisgesprächen häufig verwechselt werden:
 - **Modellparameter (*Model Parameters*, hier $w$ und $b$):** Interne Stellschrauben des Modells, die der Algorithmus während `.fit(X_train, y_train)` **automatisch aus den Daten lernt**. Ein kleines Mietmodell hat zwei Parameter; ein großes Sprachmodell hat Milliarden solcher Gewichte $w$.
@@ -228,7 +230,7 @@ Unterscheiden Sie an dieser Stelle scharf zwischen zwei Begriffen, die in Prüfu
 Den Unterschied Parameter vs. Hyperparameter ganz klar verankern: w und b sucht der Computer selbst; wie steil ein Baum wachsen darf (max_depth) oder wie groß die Lernschritte η sind, stellen wir als Ingenieure außen am Regler ein.
 :::
 
-Wie findet der Computer nun aus anfangs völlig falschen Werten für $w$ und $b$ Schritt für Schritt die beste Gerade? Das folgende Schaubild zeigt den **universellen Lernzyklus des überwachten Lernens**: Nach dem einmaligen Abspalten der Testdaten (Schritt 0) durchläuft das Training eine Rückkopplungsschleife aus **Vorhersage berechnen** (Schritt 1), **Gesamtabweichung zwischen Modellvorhersagen $\hat{y}_i$ und wahren Zielwerten $y_i$ in einer Verlustzahl $\mathcal{L}$ bündeln** (Schritt 2) und **Gewichte entgegen der Fehlerrichtung korrigieren** (Schritt 3). Dieser Trainingsdurchlauf aus Schritt 1 bis 3 wird nicht nur einmal ausgeführt, sondern über viele Wiederholungen (**Epochen**) hinweg durchlaufen, bis sich der Verlust kaum noch weiter senken läßt; erst ganz am Ende wird die fertige Formel einmalig auf den ungesehenen Testdaten geprüft (Schritt 4).
+Wie findet der Computer nun aus anfangs völlig falschen Werten für $w$ und $b$ Schritt für Schritt die beste Gerade? Das folgende Schaubild zeigt den **universellen Lernzyklus des überwachten Lernens**: Nach dem einmaligen Abspalten der Testdaten (Schritt 0) durchläuft das Training eine Rückkopplungsschleife aus **Vorhersage berechnen** (Schritt 1), **Gesamtabweichung zwischen Modellvorhersagen $\hat{y}_i$ und wahren Zielwerten $y_i$ in einer Verlustzahl $\mathcal{L}$ bündeln** (Schritt 2) und **Gewichte entgegen der Fehlerrichtung korrigieren** (Schritt 3). Dieser Trainingsdurchlauf aus Schritt 1 bis 3 wird nicht nur einmal ausgeführt, sondern über viele Wiederholungen (**Epochen**) hinweg durchlaufen, bis sich der Verlust kaum noch weiter senken läßt; erst ganz am Ende wird die fertige Formel einmalig auf den ungesehenen Testdaten geprüft (Schritt 4). 
 
 :::slides-and-book{minutes="3" subtitle="Der Lernmotor"}
 #### Wie lernt ein Modell überhaupt? Der 4-Schritt-Lernzyklus
@@ -363,16 +365,33 @@ Auf riesigen Datensätzen mit Millionen Zeilen wäre es viel zu aufwendig, für 
 
 :::slides-only{minutes="3" subtitle="Optimierungsprinzip"}
 ### Gradient Descent: Schritt für Schritt in das Minimum der Fehlerkurve
-- **Mathematisches Prinzip (A.-L. Cauchy, 1847 [@cauchy1847gradient]):** Iteratives Verfahren des steilsten Abstiegs; der **Gradient $\nabla \mathcal{L}$** (die Ableitung) zeigt an jeder Stelle in die Richtung des steilsten Fehleranstiegs *(anschaulich wie die Hangneigung unter den Füßen bei einer Bergwanderung im Nebel)*.
-- **Update-Regel entgegen dem Anstieg:** $w_{\text{neu}} = w_{\text{alt}} - \eta \cdot \frac{\partial \mathcal{L}}{\partial w}$
-  - **$w$ liegt rechts vom Minimum:** Fehlerkurve steigt nach rechts an (*Steigung $> 0$*) $\rightarrow$ Minuszeichen verkleinert $w$ nach **links** zum Talboden.
-  - **$w$ liegt links vom Minimum:** Fehlerkurve fällt nach rechts ab (*Steigung $< 0$*) $\rightarrow$ Minus mal Minus vergrößert $w$ nach **rechts** zum Talboden.
-  - **Im Minimum** ist die Steigung $0$ $\rightarrow$ das Gewicht kommt von selbst zur Ruhe!
-- **Große Datenmengen (Robbins & Monro, 1951 [@robbins1951stochastic]):** **Mini-Batch SGD** schätzt die Steigung auf kleinen Datenpaketen (z. B. 64 Zeilen); 1 voller Datendurchlauf = **1 Epoche**.
+<div class="ml-cols-wide">
+<div class="ml-img-card">
+<img src="/diagrams/04-gradient-descent-vorzeichen.drawio.svg" alt="Fehlerparabel L(w) mit Tangentensteigungen: Links vom Talboden ist die Steigung negativ und der Schritt führt nach rechts; rechts vom Talboden ist die Steigung positiv und der Schritt führt nach links; direkt im Talboden w* ist die Steigung null" style="max-height:218px;width:auto;" />
+<span style="font-size:0.73rem;line-height:1.22;">Das Vorzeichen der Tangentensteigung weist von beiden Seiten zum Talboden <code>w*</code>.</span>
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Update-Regel (Cauchy, 1847 [@cauchy1847gradient])</strong>
+<ul>
+<li><code>w_neu = w_alt − η · (∂L / ∂w)</code></li>
+<li><strong>Links vom Tal:</strong> Steigung &lt; 0 → <code>− η · (−)</code> schiebt <code>w</code> nach <strong>rechts</strong>.</li>
+<li><strong>Rechts vom Tal:</strong> Steigung &gt; 0 → <code>− η · (+)</code> schiebt <code>w</code> nach <strong>links</strong>.</li>
+<li><strong>Im Talboden:</strong> Steigung = 0 → Gewicht stoppt von selbst.</li>
+</ul>
+</div>
+<div class="ml-card">
+<strong>Große Datenmengen (Robbins &amp; Monro, 1951 [@robbins1951stochastic])</strong>
+<ul>
+<li><strong>Mini-Batch SGD</strong> schätzt die Steigung schnell auf kleinen Paketen (z. B. 64 Zeilen); 1 voller Durchlauf = <strong>1 Epoche</strong>.</li>
+</ul>
+</div>
+</div>
+</div>
 
-> **Kernidee:** Die Ableitung verrät, auf welcher Seite des Minimums unser Gewicht gerade steht; die **Lernrate $\eta$** steuert die Schrittgröße zum Talboden.
+> **Kernidee:** Die Steigung zeigt, in welcher Richtung der Fehler kleiner wird; die Lernrate $\eta$ steuert, wie stark das Gewicht für die nächste Iteration angepaßt wird. So wandert es Schritt für Schritt bergab bis zum tiefsten Punkt des Tals (Fehlerminimum).
 <!-- notes -->
-Am Vorzeichen einmal kurz mit den Händen zeigen: Rechts vom Parabelboden steigt die Kurve an (positive Steigung), wir müssen aber zurück nach links; genau deshalb steht in der Formel ein Minus vor η · Ableitung!
+An der Grafik links das Vorzeichen direkt ablesen lassen: Links vom Tal fällt die Kurve nach rechts ab (negative Steigung), Minus mal Minus ergibt Plus, wir gehen nach rechts. Rechts vom Tal steigt die Kurve an (positive Steigung), das Minuszeichen in der Formel schickt uns zurück nach links.
 :::
 
 ### Der wichtigste Hyperparameter beim Training: Die Lernrate $\eta$
@@ -403,18 +422,37 @@ Rechts das rote Zickzack-Bild hervorheben: Das ist kein theoretischer Sonderfall
 
 Was geschieht nun, wenn der wahre Zusammenhang in der Natur **keine Gerade**, sondern eine geschwungene Kurve ist? Untersuchen wir dazu ein klassisches kontrolliertes Experiment (direkt aus dem Begleit-Notebook dieser Vorlesung): Die wahre Gesetzmäßigkeit sei die glatte Sinuskurve $y = \sin(x)$ auf dem Intervall $x \in [0, 5]$. In der Realität kennen wir diese wahre Formel jedoch nicht, sondern beobachten nur **80 Trainingspunkte**, von denen jeder fünfte **bewußt künstlich durch spürbares Meßrauschen nach oben oder unten verschoben wurde**, damit ein flexibles Modell nicht einfach trivial die reine Sinus-Funktion ablesen kann, sondern wie auf echten Praxisdaten Signal von Störrauschen trennen muß.
 
-Im folgenden interaktiven Experiment lassen Sie **vier grundverschiedene Regressionsverfahren** auf exakt diese 80 verrauschten Trainingspunkte los und beobachten parallel im zweiten Reiter den **Gradientenabstieg** live. Achten Sie im ersten Reiter besonders auf die Kluft zwischen dem **Train-$R^2$** (gemessen auf den 80 verrauschten Punkten) und dem **wahren Test-$R^2$** (gemessen gegen die echte Kurve $\sin(x)$): Wählen Sie einmal *k-NN mit Abstandsgewichtung (`1/Distanz`)* oder ein ungebremstes *Polynom vom Grad $d = 12$ mit $\alpha = 0$*!
+Im folgenden interaktiven Experiment lassen Sie **fünf grundverschiedene Regressionsverfahren** (darunter auch die **Support Vector Regression, SVR**, mit einstellbarem $\varepsilon$-Toleranzschlauch!) auf exakt diese 80 verrauschten Trainingspunkte los und beobachten parallel im zweiten Reiter den **Gradientenabstieg** live. Achten Sie im ersten Reiter besonders auf die Kluft zwischen dem **Train-$R^2$** (gemessen auf den 80 verrauschten Punkten) und dem **wahren Test-$R^2$** (gemessen gegen die echte Kurve $\sin(x)$): Wählen Sie einmal *k-NN mit Abstandsgewichtung (`1/Distanz`)* oder ein ungebremstes *Polynom vom Grad $d = 12$ mit $\alpha = 0$*, und vergleichen Sie beide mit *Polynom Grad 4 + Ridge* sowie *SVR*!
 
-:::marimo{title="Verrauschte Sinuskurve & Gradient-Descent-Simulator" source="/notebooks/marimo/04_regression_sinus_gradient.py" description="Tab 1: Vergleichen Sie Lineare Regression, Polynom + Ridge, k-NN und Entscheidungsbaum auf 80 verrauschten Sinuspunkten (Train-R² vs. wahres Test-R²). Tab 2: Steuern Sie Lernrate η und MSE vs. MAE im Gradientenabstieg."}
+:::marimo{title="Verrauschte Sinuskurve & Gradient-Descent-Simulator" source="/notebooks/marimo/04_regression_sinus_gradient.py" description="Tab 1: Vergleichen Sie Lineare Regression, Polynom + Ridge, k-NN, Entscheidungsbaum und Support Vector Regression (SVR) auf 80 verrauschten Sinuspunkten (Train-R² vs. wahres Test-R²). Tab 2: Steuern Sie Lernrate η und MSE vs. MAE im Gradientenabstieg."}
 :::
+
+```python
+from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.svm import SVR
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.pipeline import make_pipeline
+
+models = {
+    "Lineare Regression": LinearRegression(),
+    "Polynom Grad 4 + Ridge": make_pipeline(StandardScaler(), PolynomialFeatures(4), Ridge(alpha=0.1)),
+    "k-NN (1/Distanz)": KNeighborsRegressor(n_neighbors=5, weights="distance"),
+    "Entscheidungsbaum": DecisionTreeRegressor(max_depth=5, random_state=0),
+    "SVR (RBF-Kernel)": make_pipeline(StandardScaler(), SVR(kernel="rbf", C=4.0, epsilon=0.10)),
+}
+```
+
+In diesen wenigen `scikit-learn`-Zeilen folgen alle fünf Modellfamilien exakt derselben einheitlichen `.fit(X_tr, y_tr)`- und `.predict(X_test)`-Schnittstelle; beachten Sie, daß sowohl die Polynom-Regression mit Ridge als auch die kernelbasierte **Support Vector Regression (`SVR`)** zwingend einen vorgeschalteten `StandardScaler()` in einer `Pipeline` erhalten.
 
 :::slides-only{minutes="4" subtitle="Live-Experiment"}
 ### Live-Demo: Modellvergleich an der Sinuskurve & Gradient Descent
-<iframe src="/marimo/04_regression_sinus_gradient/index.html?embed=slide" title="Interaktiver Vergleich von Regressionsmodellen auf der verrauschten Sinuskurve sowie Gradient-Descent-Simulator" class="ml-demo-iframe"></iframe>
+<iframe src="/marimo/04_regression_sinus_gradient/index.html?embed=slide" title="Interaktiver Vergleich von fünf Regressionsmodellen inklusive SVR auf der verrauschten Sinuskurve sowie Gradient-Descent-Simulator" class="ml-demo-iframe"></iframe>
 
-> **Live-Beobachtung:** *k-NN (1/Distanz)* erreicht `Train-R² = 1,00`, fällt auf der wahren Kurve aber hinter das glatte *Polynom Grad 4 + Ridge* (`Test-R² = 0,98`) zurück; im Tab 2 divergiert Gradient Descent ab $\eta > 1{,}00$!
+> **Was Sie hier sehen:** Zu einfache Modelle verfehlen die Kurve (**Underfitting**), zu komplexe lernen zufälliges Rauschen (**Overfitting**), ausgewogene treffen das wahre Muster. Der **Gradient-Descent-Tab** zeigt, wie die Lernrate $\eta$ über die Güte der Annäherung entscheidet.
 <!-- notes -->
-Im Hörsaal in Tab 1 der Reihe nach durchschalten: 1. Lineare Regression (Gerade, Underfitting, Test-R² = 0,62) → 2. Polynom d=4, α=0,10 (glatt, Test-R² = 0,98!) → 3. k-NN distance (Zacken durch jeden Rauschpunkt: Train-R² = 1,00, aber Test-R² sinkt auf 0,91!) → 4. Entscheidungsbaum (Treppenstufen, bei Tiefe 8 Overfitting). Danach kurz Tab 2 anklicken, η = 0,25 zeigen (schneller Abstieg) und einmal η = 1,07 klicken (Zickzack-Explosion!).
+Im Hörsaal in Tab 1 der Reihe nach durchschalten: 1. Lineare Regression (Gerade, Underfitting, Test-R² = 0,62) → 2. Polynom d=4, α=0,10 (glatt, Test-R² = 0,98!) → 3. k-NN distance (Zacken durch jeden Rauschpunkt: Train-R² = 1,00, aber Test-R² sinkt auf 0,91!) → 4. Entscheidungsbaum (Treppenstufen) → 5. SVR mit ±ε-Toleranzschlauch (ignoriert Rauschen glatt, Test-R² = 0,99!). Danach kurz Tab 2 anklicken und η > 1,00 zeigen.
 :::
 
 Halten wir den direkten Vierervergleich auch statisch fest (Abbildung 4) und besprechen das Funktionsprinzip sowie die Stärken und Schwächen jeder Modellfamilie im Detail:
@@ -542,30 +580,30 @@ Kehren wir mit unserem erweiterten Werkzeugkasten noch einmal zu dem **Prüfungs
 - **Overfitting (*zu viele ungebremste Freiheitsgrade*):** „Viele Freiheitsgrade" bedeutet anschaulich, daß das Modell im Verhältnis zur Anzahl der Trainingspunkte **zu viele frei drehbare Stellschrauben** besitzt (etwa zwölf ungebremste Polynomgewichte $w_1 \dots w_{12}$ für ein Dutzend Datenpunkte oder beliebig tiefe Baumverzweigungen). Wie ein biegsamer Draht windet sich die Kurve mit riesigen, gegeneinander arbeitenden Gewichten ($w_3 = +48.000$, $w_4 = -47.995$) exakt durch jeden einzelnen Zufallspunkt der Übungsbögen: Das Trainings-$R^2$ klettert auf `1,00`, doch auf neuen Testpunkten und an den Rändern bricht die Vorhersage Richtung Baseline (oder sogar darunter, $R^2 < 0$) ein!
 
 :::slides-and-book{minutes="3" subtitle="Das Grunddilemma"}
-#### Underfitting, Optimum & Overfitting im Vergleich zur Baseline
+#### Underfitting, Optimum & Overfitting
 <div class="ml-img-full">
 <img src="/figures/04-underfit-optimal-overfit.png" alt="Dreiteilige Grafik mit gestrichelter horizontaler Mittelwert-Baseline (R2 = 0,00), blauen Trainingspunkten und weißen Testpunkten: 1. Underfit mit zu einfacher Gerade (Train-R2 0,43, Test-R2 0,54); 2. Optimal mit glattem Bogen (Train-R2 0,92, Test-R2 0,89); 3. Overfit mit 11 Freiheitsgraden, die jeden Trainingspunkt exakt treffen (Train-R2 1,00), aber auf Testpunkten und an den Rändern stark ausschlagen (Test-R2 0,76)" />
-<span><strong>Eigene Darstellung in Anlehnung an James et al. (2023, ISLP, Kap. 2.2) [@james2023islp]:</strong> Jedes Modell muß sich auf Trainings- <em>und</em> Testdaten klar von der gestrichelten Mittelwert-Baseline ȳ abheben.</span>
+<span><strong>Eigene Darstellung nach ISLP [@james2023islp]:</strong> Jedes Modell muß sich auf Trainings- <em>und</em> Testdaten klar von der Mittelwert-Baseline ȳ abheben.</span>
 </div>
 <div class="ml-cols">
 <div class="ml-card">
 <strong>Diagnose über Baseline, Training &amp; Test</strong>
 <ul>
-<li><strong>Underfit (zu einfach):</strong> Bildet die Realität nicht ab; Train- und Testgüte liegen beide nahe der Baseline ȳ.</li>
-<li><strong>Optimal:</strong> Train- und Testgüte liegen beide deutlich über der Baseline (kleine Lücke).</li>
-<li><strong>Overfit (Prüfungsbögen auswendig gelernt):</strong> Train-Güte fast perfekt, aber Testgüte fällt stark zurück!</li>
+<li><strong>Underfit (zu einfach):</strong> Bildet die Realität kaum ab; Train- und Testgüte bleiben nahe der Baseline ȳ.</li>
+<li><strong>Optimal:</strong> Train- und Testgüte liegen beide klar über ȳ (kleine Lücke).</li>
+<li><strong>Overfit (auswendig gelernt):</strong> Train-Güte fast perfekt, Testgüte bricht ein!</li>
 </ul>
 </div>
 <div class="ml-card">
 <strong>Freiheitsgrade kontrollieren statt Rauschen lernen</strong>
 <ul>
-<li><strong>Ungebremste Freiheitsgrade:</strong> Zu viele freie Parameter <code>w<sub>j</sub></code> winden die Kurve durch jeden Zufallsfehler.</li>
-<li><strong>Gegenmittel:</strong> Mehr Trainingsdaten sammeln oder <strong>Regularisierung</strong> (große Gewichte <code>w<sub>j</sub></code> direkt im Loss bestrafen)!</li>
+<li><strong>Ungebremste Freiheitsgrade:</strong> Zu viele freie Gewichte <code>w<sub>j</sub></code> winden die Kurve durch jeden Zufallsfehler.</li>
+<li><strong>Gegenmittel:</strong> Mehr Trainingsdaten oder <strong>Regularisierung</strong> (große <code>w<sub>j</sub></code> im Loss bestrafen)!</li>
 </ul>
 </div>
 </div>
 
-> **Diagnose-Kompaß:** Ein Modell hat erst dann gelernt, wenn seine Trainings- **und** seine Testgüte deutlich über der Mittelwert-Baseline liegen und eng beieinanderbleiben!
+> **Faustregel:** Ein Modell hat erst dann gelernt, wenn seine Trainings- **und** seine Testgüte deutlich über der Mittelwert-Baseline liegen und eng beieinanderbleiben!
 <!-- notes -->
 Oben im Dreierbild zuerst die gestrichelte waagerechte Linie zeigen: Das ist unsere Mittelwert-Baseline ȳ (R² = 0,00). Links ist die Gerade zu simpel für den Bogen (Underfit). Rechts hat das Polynom 11 freie Gewichte für 12 blaue Trainingspunkte: Es trifft jeden blauen Punkt zu 100 % (Train-R² = 1,00!), verfehlt aber die weißen Testpunkte dazwischen und schießt am Rand steil weg.
 :::

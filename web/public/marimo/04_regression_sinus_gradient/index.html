@@ -14,25 +14,25 @@
       background: var(--bg); color: var(--text); font-size: 13.5px; line-height: 1.45; }
 
     /* Compact Slidev embed mode (fits 336px iframe cleanly with 0px clipping) */
-    body.slide-embed { padding: 5px 10px; font-size: 11px; overflow: hidden; }
-    body.slide-embed .tabs { margin-bottom: 5px; padding-bottom: 4px; gap: 6px; }
-    body.slide-embed .tab-btn { padding: 3px 9px; font-size: 10.8px; }
+    body.slide-embed { padding: 4px 9px; font-size: 10.8px; overflow: hidden; }
+    body.slide-embed .tabs { margin-bottom: 4px; padding-bottom: 3px; gap: 6px; }
+    body.slide-embed .tab-btn { padding: 2px 8px; font-size: 10.5px; }
     body.slide-embed #tab-code, body.slide-embed .intro, body.slide-embed .note { display: none; }
-    body.slide-embed .grid { grid-template-columns: 278px 1fr; gap: 10px; align-items: start; }
-    body.slide-embed .panel { padding: 6px 8px; }
-    body.slide-embed .control { margin-bottom: 4px; }
-    body.slide-embed .control label { font-size: 10.2px; margin-bottom: 1px; }
-    body.slide-embed select { padding: 2px 5px; font-size: 10.5px; }
-    body.slide-embed .btns { gap: 4px; margin-bottom: 4px; }
-    body.slide-embed .btn { padding: 2px 6px; font-size: 10px; }
-    body.slide-embed .metrics { grid-template-columns: 1fr 1fr; gap: 4px; }
-    body.slide-embed .metric { padding: 3px 5px; }
-    body.slide-embed .metric-lbl { font-size: 8.5px; }
-    body.slide-embed .metric-val { font-size: 11.5px !important; line-height: 1.2; }
-    body.slide-embed .plot-wrap { padding: 4px 7px; }
-    body.slide-embed svg.main { max-height: 196px; width: 100%; margin: 0 auto; }
-    body.slide-embed .explain-box { margin-top: 5px; padding: 4px 7px; font-size: 10px; line-height: 1.28; }
-    body.slide-embed .explain-box .pm-row { gap: 8px; margin-top: 2px; }
+    body.slide-embed .grid { grid-template-columns: 268px 1fr; gap: 9px; align-items: start; }
+    body.slide-embed .panel { padding: 5px 7px; }
+    body.slide-embed .control { margin-bottom: 3px; }
+    body.slide-embed .control label { font-size: 10px; margin-bottom: 1px; }
+    body.slide-embed select { padding: 2px 5px; font-size: 10.2px; }
+    body.slide-embed .btns { gap: 4px; margin-bottom: 3px; }
+    body.slide-embed .btn { padding: 2px 6px; font-size: 9.8px; }
+    body.slide-embed .metrics { grid-template-columns: 1fr 1fr; gap: 3px; }
+    body.slide-embed .metric { padding: 2px 5px; }
+    body.slide-embed .metric-lbl { font-size: 8.2px; }
+    body.slide-embed .metric-val { font-size: 11px !important; line-height: 1.18; }
+    body.slide-embed .plot-wrap { padding: 3px 6px; }
+    body.slide-embed svg.main { max-height: 162px; width: 100%; margin: 0 auto; }
+    body.slide-embed .explain-box { margin-top: 4px; padding: 4px 7px; font-size: 9.5px; line-height: 1.24; }
+    body.slide-embed .explain-box .pm-row { gap: 8px; margin-top: 2px; font-size: 9.3px; line-height: 1.22; }
 
     .intro { margin: 0 0 10px; color: var(--heading); font-size: 13px; }
     .tabs { display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; flex-wrap: wrap; }
@@ -76,7 +76,7 @@
   </style>
 </head>
 <body>
-  <p class="intro"><strong>Worum geht es?</strong> Im ersten Reiter nähern vier Regressionsverfahren dieselben <strong>80 verrauschten Trainingspunkte</strong> einer Sinuskurve an: Vergleichen Sie das <strong>Train-R²</strong> auf den bekannten Punkten mit dem <strong>wahren Test-R²</strong> auf <code>sin(x)</code>. Im zweiten Reiter steuern Sie den <strong>Gradientenabstieg</strong> (Lernrate η sowie MSE gegen MAE bei einem Ausreißer).</p>
+  <p class="intro"><strong>Worum geht es?</strong> Im ersten Reiter nähern fünf Regressionsverfahren dieselben <strong>80 verrauschten Trainingspunkte</strong> einer Sinuskurve an: Vergleichen Sie das <strong>Train-R²</strong> auf den bekannten Punkten mit dem <strong>wahren Test-R²</strong> auf <code>sin(x)</code>. Im zweiten Reiter steuern Sie den <strong>Gradientenabstieg</strong> (Lernrate η sowie MSE gegen MAE bei einem Ausreißer).</p>
 
   <div class="tabs">
     <button id="tab-sin" class="tab-btn active" type="button">1. Verrauschte Sinuskurve &amp; Modelle</button>
@@ -94,6 +94,7 @@
           <option value="poly" selected>2. Polynom-Regression + Ridge</option>
           <option value="knn">3. k-NN-Regressor (Nachbarn)</option>
           <option value="tree">4. Entscheidungsbaum-Regressor</option>
+          <option value="svr">5. Support Vector Regression (SVR)</option>
         </select>
       </div>
 
@@ -126,6 +127,17 @@
         <div class="control">
           <label for="depth"><span>Maximale Baumtiefe</span><span id="depth-val">4</span></label>
           <input id="depth" type="range" min="1" max="8" step="1" value="4" />
+        </div>
+      </div>
+
+      <div id="ctrl-svr" class="hidden">
+        <div class="control">
+          <label for="svr-eps"><span>Schlauchbreite ε (Toleranz)</span><span id="svr-eps-val">0,10</span></label>
+          <input id="svr-eps" type="range" min="0.05" max="0.35" step="0.05" value="0.10" />
+        </div>
+        <div class="control">
+          <label for="svr-g"><span>Kernel-Schärfe γ (RBF)</span><span id="svr-g-val">1,0</span></label>
+          <input id="svr-g" type="range" min="0" max="4" step="1" value="1" />
         </div>
       </div>
 
@@ -321,26 +333,74 @@
       return x => predOne(tree, x);
     }
 
+    const SVR_GAMMAS = [0.4, 1.0, 4.0, 25.0, 120.0];
+    function fitSVR(eps, gamma, C = 4.0) {
+      const n = X_TR.length;
+      const xm = X_TR.reduce((a, b) => a + b, 0) / n;
+      const xs = Math.sqrt(X_TR.reduce((s, x) => s + (x - xm) ** 2, 0) / n);
+      const Z = X_TR.map(x => (x - xm) / xs);
+      const K = Array.from({ length: n }, (_, i) =>
+        Array.from({ length: n }, (__, j) => Math.exp(-gamma * (Z[i] - Z[j]) ** 2))
+      );
+      const beta = new Array(n).fill(0);
+      let b = 0.15;
+      const f = new Array(n).fill(0);
+      for (let it = 0; it < 220; it++) {
+        for (let i = 0; i < n; i++) {
+          const r = (f[i] - beta[i]) + b - Y_TR[i];
+          let bNew = 0;
+          if (-r > eps) bNew = Math.min(C, -r - eps);
+          else if (-r < -eps) bNew = Math.max(-C, -r + eps);
+          const diff = bNew - beta[i];
+          if (Math.abs(diff) > 1e-8) {
+            beta[i] = bNew;
+            const Ki = K[i];
+            for (let k = 0; k < n; k++) f[k] += diff * Ki[k];
+          }
+        }
+        let sumB = 0, cntB = 0;
+        for (let i = 0; i < n; i++) {
+          const ab = Math.abs(beta[i]);
+          if (ab > 1e-5 && ab < C - 1e-5) {
+            sumB += Y_TR[i] - f[i] - (beta[i] > 0 ? eps : -eps);
+            cntB++;
+          }
+        }
+        if (cntB > 0) b = sumB / cntB;
+      }
+      return x => {
+        const z = (x - xm) / xs;
+        let s = b;
+        for (let i = 0; i < n; i++) if (beta[i] !== 0) s += beta[i] * Math.exp(-gamma * (z - Z[i]) ** 2);
+        return s;
+      };
+    }
+
     const EXPLAIN = {
       linear: {
-        how: '<strong>Lineare Regression (OLS):</strong> Legt eine einzige Gerade <code>ŷ = w·x + b</code> so durch die Daten, daß die Summe der quadrierten vertikalen Fehler minimal wird.',
-        plus: 'Extrem schnell, direkt interpretierbar (Steigung pro Einheit) und unempfindlich gegen Overfitting.',
-        minus: 'Zu starr für gekrümmte Zusammenhänge wie eine Sinuskurve (typisches Underfitting).'
+        how: '<strong>Lineare Regression (OLS):</strong> Legt eine einzige Gerade <code>ŷ = w·x + b</code> per Kleinster Quadrate durch die Daten.',
+        plus: 'Extrem schnell, direkt interpretierbar und unempfindlich gegen Overfitting.',
+        minus: 'Zu starr für gekrümmte Verläufe wie eine Sinuskurve (Underfitting).'
       },
       poly: {
-        how: '<strong>Polynom-Regression + Ridge:</strong> Erweitert <code>x</code> um Potenzen <code>x², x³, …, xᵈ</code> und bremst zu große Gewichte über den Strafterm <code>α · Σ wⱼ²</code>.',
-        plus: 'Schmiegt sich bei moderatem Grad (z. B. d = 4) glatt an die wahre Sinuskurve an.',
-        minus: 'Ohne Regularisierung (α = 0) schwingen hohe Grade (d ≥ 10) an Rauschpunkten und Rändern wild über.'
+        how: '<strong>Polynom-Regression + Ridge:</strong> Erweitert <code>x</code> um Potenzen <code>x², …, xᵈ</code> und bremst große Gewichte mit <code>α · Σ wⱼ²</code>.',
+        plus: 'Schmiegt sich bei moderatem Grad (d = 4) glatt an die wahre Sinuskurve an.',
+        minus: 'Ohne Regularisierung (α = 0) schwingen hohe Grade (d ≥ 10) an Rändern wild über.'
       },
       knn: {
-        how: '<strong>k-NN-Regressor:</strong> Sucht zu jedem neuen Punkt die <em>k</em> nächstgelegenen Trainingspunkte auf der x-Achse und mittelt deren y-Werte.',
-        plus: 'Keine feste Funktionsform nötig; erfaßt lokale Krümmungen sofort ohne Trainingsphase.',
-        minus: 'Bei Gewichtung <em>1/Distanz</em> geht die Kurve exakt durch jeden Ausreißer (Train-R² = 1,00 als Täuschung!); kann außerhalb des Wertebereichs nicht extrapolieren.'
+        how: '<strong>k-NN-Regressor:</strong> Sucht die <em>k</em> nächsten Trainingspunkte auf der x-Achse und mittelt deren y-Werte.',
+        plus: 'Keine Funktionsform nötig; lokal sofort anpassungsfähig.',
+        minus: 'Mit <em>1/Distanz</em> geht die Kurve durch jeden Ausreißer (Train-R² = 1,00 als Täuschung!); keine Extrapolation.'
       },
       tree: {
-        how: '<strong>Entscheidungsbaum-Regressor:</strong> Teilt die x-Achse rekursiv an Schwellenwerten in Intervalle und sagt pro Blatt den Mittelwert voraus (Treppenfunktion).',
-        plus: 'Unabhängig von Merkmalsskalierung; modelliert Sprünge und Wechselwirkungen natürlich.',
-        minus: 'Erzeugt eckige Stufen statt glatter Kurven und lernt ab großer Tiefe einzelne Rauschspitzen als schmale Zacken auswendig.'
+        how: '<strong>Entscheidungsbaum:</strong> Teilt die x-Achse an Schwellenwerten in Intervalle mit konstantem Blatt-Mittelwert (Treppenstufen).',
+        plus: 'Keine Skalierung nötig; erfaßt Sprünge und Wechselwirkungen.',
+        minus: 'Eckige Stufen; lernt ab großer Tiefe einzelne Rauschspitzen auswendig.'
+      },
+      svr: {
+        how: '<strong>Support Vector Regression (SVR, RBF-Kernel):</strong> Legt einen fehlertoleranten Schlauch der Breite <code>±ε</code> um eine glatte Kernel-Kurve.',
+        plus: 'Ignoriert kleines Rauschen im ε-Schlauch und dämpft Ausreißer außerhalb nur linear (Test-R² ≈ 0,99!).',
+        minus: 'Skalierungspflicht; bei sehr scharfem Kernel (γ ≥ 25) droht ebenfalls Overfitting; auf großen Tabellen langsamer.'
       }
     };
 
@@ -349,22 +409,28 @@
       document.getElementById('ctrl-poly').classList.toggle('hidden', kind !== 'poly');
       document.getElementById('ctrl-knn').classList.toggle('hidden', kind !== 'knn');
       document.getElementById('ctrl-tree').classList.toggle('hidden', kind !== 'tree');
+      document.getElementById('ctrl-svr').classList.toggle('hidden', kind !== 'svr');
 
       const deg = +document.getElementById('deg').value;
       const alpha = ALPHAS[+document.getElementById('alpha').value];
       const k = +document.getElementById('knn-k').value;
       const kw = document.getElementById('knn-w').value;
       const depth = +document.getElementById('depth').value;
+      const svrEps = +document.getElementById('svr-eps').value;
+      const svrGamma = SVR_GAMMAS[+document.getElementById('svr-g').value];
 
       document.getElementById('deg-val').textContent = deg;
       document.getElementById('alpha-val').textContent = fmt(alpha, 2);
       document.getElementById('knn-k-val').textContent = k;
       document.getElementById('depth-val').textContent = depth;
+      document.getElementById('svr-eps-val').textContent = fmt(svrEps, 2);
+      document.getElementById('svr-g-val').textContent = fmt(svrGamma, 1);
 
       let predict;
       if (kind === 'linear') predict = fitPolyRidge(1, 0);
       else if (kind === 'poly') predict = fitPolyRidge(deg, alpha);
       else if (kind === 'knn') predict = fitKNN(k, kw);
+      else if (kind === 'svr') predict = fitSVR(svrEps, svrGamma, 4.0);
       else predict = fitTree(depth);
 
       const predTr = X_TR.map(predict);
@@ -412,8 +478,13 @@
         el('circle', { cx: ax(p[0]), cy: ay(p[1]), r: noisy ? 3.8 : 3.1, fill: noisy ? '#b8732a' : '#2c5f76', 'fill-opacity': noisy ? 0.9 : 0.72 }, svg);
       });
 
-      // Model curve
+      // Model curve (+ optional SVR ±ε tolerance tube)
       const mdlCol = diagEl.textContent.startsWith('Over') ? '#c0483a' : (diagEl.textContent === 'Underfitting' ? '#2c5f76' : '#2c7a6b');
+      if (kind === 'svr') {
+        const upPts = X_GRID.map((x, i) => `${ax(x).toFixed(1)},${ay(predTe[i] + svrEps).toFixed(1)}`);
+        const dnPts = X_GRID.map((x, i) => `${ax(x).toFixed(1)},${ay(predTe[i] - svrEps).toFixed(1)}`).reverse();
+        el('polygon', { points: upPts.concat(dnPts).join(' '), fill: mdlCol, 'fill-opacity': 0.14, stroke: mdlCol, 'stroke-opacity': 0.35, 'stroke-width': 1, 'stroke-dasharray': '3,3' }, svg);
+      }
       const predPts = X_GRID.map((x, i) => `${ax(x).toFixed(1)},${ay(predTe[i]).toFixed(1)}`).join(' ');
       el('polyline', { points: predPts, fill: 'none', stroke: mdlCol, 'stroke-width': 2.6 }, svg);
 
@@ -434,7 +505,7 @@
         `<div><span class="pm-minus">−</span> <strong>Nachteil:</strong> ${ex.minus}</div></div>`;
     }
 
-    ['mdl', 'deg', 'alpha', 'knn-k', 'knn-w', 'depth'].forEach(id =>
+    ['mdl', 'deg', 'alpha', 'knn-k', 'knn-w', 'depth', 'svr-eps', 'svr-g'].forEach(id =>
       document.getElementById(id).addEventListener('input', updateSine)
     );
 
