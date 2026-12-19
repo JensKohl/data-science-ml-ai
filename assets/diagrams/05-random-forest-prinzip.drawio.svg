@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="540" height="300" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="270" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">Wie ein Random Forest vielfältige Bäume erzeugt</text>
+
+  <!-- Original Table -->
+  <rect x="120" y="38" width="300" height="38" rx="7" fill="#ffffff" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="270" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#1f485b">Original-Tabelle (n Zeilen, p = 10 Spalten)</text>
+  <text x="270" y="69" text-anchor="middle" font-size="9.4" fill="#475569">Blutwerte: Thrombozyten, Leukozyten, Hämatokrit, Alter …</text>
+
+  <!-- Arrows down -->
+  <line x1="210" y1="76" x2="95" y2="104" stroke="#2c5f76" stroke-width="1.6"/>
+  <line x1="270" y1="76" x2="270" y2="104" stroke="#2c5f76" stroke-width="1.6"/>
+  <line x1="330" y1="76" x2="445" y2="104" stroke="#2c5f76" stroke-width="1.6"/>
+
+  <!-- Tree 1 -->
+  <rect x="16" y="106" width="158" height="106" rx="8" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="95" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#1f485b">Baum 1</text>
+  <text x="95" y="139" text-anchor="middle" font-size="9.2" fill="#334155">1. Zufalls-Zeilen (Bootstrap)</text>
+  <rect x="24" y="147" width="142" height="32" rx="5" fill="#ffffff" stroke="#bdd0db"/>
+  <text x="95" y="161" text-anchor="middle" font-size="8.9" font-weight="700" fill="#1c5348">2. Zufalls-Spalten (3 aus 10):</text>
+  <text x="95" y="173" text-anchor="middle" font-size="8.9" fill="#475569">{Thrombo., Alter, MCV}</text>
+  <text x="95" y="199" text-anchor="middle" font-size="10" font-weight="700" fill="#8f5416">Urteil 1: „Stationär (1)“</text>
+
+  <!-- Tree 2 -->
+  <rect x="193" y="106" width="154" height="106" rx="8" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="270" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#1f485b">Baum 2</text>
+  <text x="270" y="139" text-anchor="middle" font-size="9.5" fill="#334155">1. Andere Zufalls-Zeilen</text>
+  <rect x="203" y="147" width="134" height="32" rx="5" fill="#ffffff" stroke="#bdd0db"/>
+  <text x="270" y="161" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1c5348">2. Andere 3 Spalten:</text>
+  <text x="270" y="173" text-anchor="middle" font-size="9.2" fill="#475569">{Leuko., Hämatokrit, Sex}</text>
+  <text x="270" y="199" text-anchor="middle" font-size="10.2" font-weight="700" fill="#8f5416">Urteil 2: „Stationär (1)“</text>
+
+  <!-- Tree B -->
+  <rect x="368" y="106" width="154" height="106" rx="8" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="445" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#1f485b">… Baum 200</text>
+  <text x="445" y="139" text-anchor="middle" font-size="9.5" fill="#334155">1. Andere Zufalls-Zeilen</text>
+  <rect x="378" y="147" width="134" height="32" rx="5" fill="#ffffff" stroke="#bdd0db"/>
+  <text x="445" y="161" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1c5348">2. Andere 3 Spalten:</text>
+  <text x="445" y="173" text-anchor="middle" font-size="9.2" fill="#475569">{Hämoglobin, MCH, Alter}</text>
+  <text x="445" y="199" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1f485b">Urteil 200: „Ambulant (0)“</text>
+
+  <!-- Voting arrows -->
+  <line x1="95" y1="212" x2="215" y2="244" stroke="#2c7a6b" stroke-width="1.7"/>
+  <line x1="270" y1="212" x2="270" y2="244" stroke="#2c7a6b" stroke-width="1.7"/>
+  <line x1="445" y1="212" x2="325" y2="244" stroke="#2c7a6b" stroke-width="1.7"/>
+
+  <!-- Final Vote -->
+  <rect x="85" y="246" width="370" height="38" rx="7" fill="#2c7a6b"/>
+  <text x="270" y="263" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">Gleichgewichtete Abstimmung: 148× Stationär, 52× Ambulant</text>
+  <text x="270" y="277" text-anchor="middle" font-size="10" fill="#eaf5f2">⇒ Geschätzte Wahrscheinlichkeit p = 0,74  →  Klasse 1 („Stationär“)</text>
+</svg>

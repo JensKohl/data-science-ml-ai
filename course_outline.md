@@ -16,7 +16,7 @@
 | | 02 | Grundlagen Data Science: Workflow, Visualisierung & EDA | Wie entdecken *Menschen* systematisch Muster und Hypothesen in Daten? Wie lassen sich diese verifizieren? |
 | | 03 | Unüberwachtes Lernen: Muster, Anomalien & Embeddings | Wie entdeckt erstmals die *Maschine* selbstständig Muster, Anomalien, Gruppen und Ähnlichkeiten? |
 | **II. Klassisches Machine Learning** | 04 | Überwachtes Lernen I: Regression | Wie lernt ein Modell selbständig aus Beispielen und eigenen Fehlern präzise Vorhersagen zu treffen, ohne Zufälle bloß auswendig zu lernen? |
-| | 05 | Überwachtes Lernen II: Klassifikation, Entscheidungsbäume & Ensembles | Wie treffen moderne Modelle Entscheidungen für tabellarische Daten? |
+| | 05 | Überwachtes Lernen II: Klassifikation, Entscheidungsbäume & Ensembles | Wie lernen Modelle, Daten verläßlich in Kategorien einzuteilen? |
 | | 06 | Modell-Evaluation, Generalisierung & Fallstricke in der Praxis | Woher wissen wir, ob ein Modell wirklich gut ist oder uns täuscht? Welche systematischen Schwächen gibt es, und was kann man dagegen tun? |
 | **III. Deep Learning & Verantwortung** | 07 | Neuronale Netze & Deep Learning Grundlagen *(PyTorch)* | Wie funktionieren Neuronale Netze, und warum lösen sie Probleme, an denen klassische Modelle scheitern? |
 | | 08 | Computer Vision: CNNs, Data Augmentation & Transfer Learning *(PyTorch)* | Wie „sehen“ Maschinen Bilder? Wie nutzen wir vortrainiertes Wissen und was bringt das? |

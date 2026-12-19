@@ -46,3 +46,16 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Lernrate | Learning Rate | 04 | Schrittweiten-Hyperparameter beim Gradientenabstieg |
 | Regularisierung (Ridge / Lasso) | Regularization (Ridge / Lasso) | 04 | Strafterm gegen zu große Modellgewichte zur Vermeidung von Overfitting |
 | One-Hot-Codierung | One-Hot Encoding | 04 | Umwandlung kategorialer Spalten in binäre 0/1-Indikatorspalten |
+| Logistische Regression | Logistic Regression | 05 | Linearer Klassifikator, der über die Sigmoid-Funktion Klassenwahrscheinlichkeiten schätzt |
+| Sigmoid-Funktion | Sigmoid Function | 05 | S-förmige Funktion $\sigma(z) = 1/(1+e^{-z})$, die reelle Zahlen auf $(0, 1)$ abbildet |
+| Kreuzentropie-Verlust (Log-Loss) | Binary Cross-Entropy (Log Loss) | 05 | Verlustfunktion für Wahrscheinlichkeitsvorhersagen in der Klassifikation |
+| Entscheidungsgrenze | Decision Boundary | 05 | Trennlinie oder Hyperfläche im Merkmalsraum, an der die vorhergesagte Klasse wechselt |
+| Stützvektormaschine (SVM) | Support Vector Machine (SVM) | 05 | Klassifikator, der eine Trennebene mit maximalem Sicherheitsrand (Margin) legt |
+| Entscheidungsbaum | Decision Tree | 05 | Baummodell, das Daten durch achsenparallele Wenn-Dann-Fragen rekursiv aufteilt |
+| Gini-Unreinheit | Gini Impurity | 05 | Maß dafür, wie gemischt die Klassen innerhalb eines Baumknotens sind |
+| Entropie / Informationsgewinn | Entropy / Information Gain | 05 | Informationstheoretisches Maß für Ungewißheit bzw. deren Reduktion durch einen Split |
+| Ensemble-Lernen | Ensemble Learning | 05 | Kombination vieler Einzelmodelle zu einer genaueren, stabileren Gesamtvorhersage |
+| Bagging (Bootstrap Aggregating) | Bagging (Bootstrap Aggregating) | 05 | Paralleles Training unabhängiger Modelle auf Zufallsstichproben zur Varianzreduktion |
+| Zufallswald (Random Forest) | Random Forest | 05 | Bagging-Ensemble aus Entscheidungsbäumen mit zusätzlicher Zufallsauswahl der Merkmale pro Split |
+| Gradient Boosting | Gradient Boosting | 05 | Sequentielles Ensemble, bei dem jeder neue Baum die Residuenfehler der Vorgänger korrigiert |
+| Merkmalswichtigkeit | Feature Importance | 05 | Kennzahl, wie stark ein Merkmal im Mittel zu den Vorhersagen eines Modells beiträgt |
