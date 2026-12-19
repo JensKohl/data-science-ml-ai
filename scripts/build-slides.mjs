@@ -143,13 +143,14 @@ function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntrie
     bibEntries,
   });
 
-  // Promote ### or #### heading to # title + optional ## subtitle
-  if (!/^#\s/m.test(text)) {
+  // Promote ### or #### heading (outside fenced code blocks!) to # title + optional ## subtitle
+  const textOutsideCode = text.replace(/```[\s\S]*?```/g, '');
+  if (!/^#\s/m.test(textOutsideCode)) {
     text = text.replace(/^#{3,4}\s+(.+)$/m, (_, title) => {
       const sub = slide.attrs.subtitle ? `\n## ${slide.attrs.subtitle}` : '';
       return `# ${title}${sub}`;
     });
-  } else if (slide.attrs.subtitle && !/^##\s/m.test(text)) {
+  } else if (slide.attrs.subtitle && !/^##\s/m.test(textOutsideCode)) {
     text = text.replace(/^(#\s+.+)$/m, `$1\n## ${slide.attrs.subtitle}`);
   }
 

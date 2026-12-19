@@ -148,8 +148,23 @@ export function replaceCitationsWithIEEE(
   keyToNum,
   { htmlLinks = false, slideLinks = false, bibEntries = null } = {}
 ) {
+  // Automatically coalesce adjacent citation brackets like "[@a], [@b]" or "[@a] [@b]" into "[@a; @b]" -> "[1, 2]"
+  const coalesced = text.replace(
+    /\[(@[a-zA-Z0-9_:-]+(?:\s*[,;]\s*@[a-zA-Z0-9_:-]+)*)\](?:\s*[,;]\s*|\s+)(?=\[@[a-zA-Z0-9_:-]+)/g,
+    '[$1; '
+  );
+  // Repeat until all chains of 3+ adjacent citations ("[@a], [@b], [@c]") are merged into one bracket
+  let merged = coalesced;
+  while (true) {
+    const next = merged.replace(
+      /\[((?:@[a-zA-Z0-9_:-]+)(?:\s*[,;]\s*@[a-zA-Z0-9_:-]+)*);\s*\[(@[a-zA-Z0-9_:-]+(?:\s*[,;]\s*@[a-zA-Z0-9_:-]+)*)\]/g,
+      '[$1; $2]'
+    );
+    if (next === merged) break;
+    merged = next;
+  }
   const citeRe = /\[((?:@[a-zA-Z0-9_:-]+)(?:\s*[,;]\s*@[a-zA-Z0-9_:-]+)*)\]/g;
-  return text.replace(citeRe, (_, group) => {
+  return merged.replace(citeRe, (_, group) => {
     const keys = group
       .split(/\s*[,;]\s*/)
       .map((s) => s.replace(/^@/, '').trim())

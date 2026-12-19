@@ -11,7 +11,7 @@ Wird nach Abschluss jeder Vorlesung um 4 kompakte Einträge ergänzt, damit Nota
 - **Vertiefungen (Webbook):** Datenmanagement at Scale (SQL, Data Warehouse/Star Schema, NoSQL, ETL), Statistische Verteilungen & p-Wert.
 - **Vorgemerkt:**
   - **Anhang E:** Durchgängiges Fallbeispiel Titanic (inkl. aufgeräumtem Colab-Notebook).
-  - **Abschluß-Überarbeitung (Rückwärts-Integration in VL 04):** Die neue Ablauf-Grafik aus VL 06 (*Datenaufteilung → Trainingsschleife mit Parameter-Updates → Prüfung mit eingefrorenem Modell → Betrieb*) beim Gesamt-Abschluß-Audit direkt am Einstieg von Part II (**Vorlesung 04**) als gemeinsames Grundschema für Überwachtes Lernen verankern; Vorlesung 06 legt dann die *Fehler-Landkarte* genau über dasselbe Schema.
+  - **Abschluß-Überarbeitung (Rückwärts-Integration in VL 04 & Zitatklammern VL 01–05):** (a) Die Ablauf-Grafik aus VL 06 (*Datenaufteilung → Trainingsschleife mit Parameter-Updates → Prüfung mit eingefrorenem Modell → Betrieb*) beim Gesamt-Abschluß-Audit direkt am Einstieg von Part II (**Vorlesung 04**) als gemeinsames Grundschema für Überwachtes Lernen verankern. (b) Mehrfachzitate stehen im Quelltext künftig in einer Klammer (`[@a; @b]` → `[1, 2]`; der zentrale Parser in `bibtex-ieee.mjs` verschmilzt aufeinanderfolgende Zitate bereits automatisch für alle Kapitel 01–13).
   - **Public-Launch-Reminder:** Sobald `data-science-ml-ai` öffentlich geschaltet wird, „Fehler melden / Feedback geben“-Button (GitHub Issues Template + optional GitHub Discussions) in jedes Kapitel und auf die Startseite einbauen!
 
 ## Vorlesung 03: Unüberwachtes Lernen (`03-unueberwachtes-lernen.md`)

@@ -117,7 +117,7 @@ def build_bias_variance_curve() -> None:
     ax.set_xlim(1.0, 10.0)
     ax.set_ylim(0.0, 0.53)
     ax.set_xticks([1.5, 4.75, 8.8])
-    ax.set_xticklabels(["Sehr einfach\n(Gerade / Tiefe 1)", "Ausgewogen\n(Flacher Wald / Ridge)", "Sehr komplex\n(Ungebremster Baum)"],
+    ax.set_xticklabels(["Sehr einfach\n(Gerade / Tiefe 1)", "Ausgewogen\n(Flacher Wald / Ridge)", "Sehr komplex\n(Tiefer Einzelbaum)"],
                        color=TEXT_MAIN, fontsize=8.9)
     ax.set_ylabel("Vorhersagefehler (Loss / Fehlerrate)", color=TEXT_MUTED, fontsize=9.6)
     ax.set_title("Der Bias-Varianz-Kompromiß: Warum Trainingsfehler allein täuschen",
@@ -324,6 +324,55 @@ def build_roc_vs_pr_curves(clean_pair) -> None:
     fig.savefig(FIG_DIR / "06-roc-vs-pr-kurve.png", facecolor=BG_OUTER)
     plt.close(fig)
 
+    # Single-panel exports for airy two-slide explanation (ROC vs. PR separately)
+    fig_r, ax_r = plt.subplots(figsize=(6.3, 4.7), dpi=160)
+    fig_r.patch.set_facecolor(BG_OUTER)
+    style_ax(ax_r)
+    ax_r.fill_between(fpr, tpr, alpha=0.15, color=C_BLUE)
+    ax_r.plot(fpr, tpr, color=C_BLUE, linewidth=2.8, label=f"Bank-Modell (ROC-AUC = {fmt_dec(roc_auc)})")
+    ax_r.plot([0, 1], [0, 1], color="#8a94a0", linestyle="--", linewidth=1.3, label="Zufallsraten (ROC-AUC = 0,500)")
+    ax_r.scatter([fpr_10], [tpr_10], color=C_AMBER, s=85, zorder=7, edgecolor="#ffffff", linewidth=1.3)
+    ax_r.annotate(f"Schwelle t = 0,10:\nRecall = {fmt_pct(tpr_10*100)}\nFPR = {fmt_pct(fpr_10*100)} ({fp_str} Fehlalarme!)",
+                  xy=(fpr_10, tpr_10), xytext=(0.31, 0.42),
+                  color=C_AMBER, fontsize=8.9, fontweight="bold",
+                  bbox=dict(**box_kw, edgecolor=C_AMBER),
+                  arrowprops=dict(arrowstyle="->", color=C_AMBER, lw=1.3))
+    ax_r.set_xlim(-0.01, 1.01)
+    ax_r.set_ylim(-0.01, 1.03)
+    ax_r.set_xlabel("Falsch-Positiv-Rate FPR = FP / (FP + TN)", color=TEXT_MUTED, fontsize=9.6)
+    ax_r.set_ylabel("Sensitivität / Recall TPR = TP / (TP + FN)", color=TEXT_MUTED, fontsize=9.6)
+    ax_r.set_title("ROC-Kurve (12.357 Bank-Testkunden, 88,7 % Nicht-Käufer)",
+                   color=TEXT_MAIN, fontsize=10.4, fontweight="bold", pad=9)
+    style_legend(ax_r, loc="lower right", fontsize=8.5)
+    plt.tight_layout(pad=1.05)
+    fig_r.savefig(FIG_DIR / "06-roc-kurve-einzeln.png", facecolor=BG_OUTER)
+    plt.close(fig_r)
+
+    fig_p, ax_p = plt.subplots(figsize=(6.3, 4.7), dpi=160)
+    fig_p.patch.set_facecolor(BG_OUTER)
+    style_ax(ax_p)
+    ax_p.fill_between(rec, prec, alpha=0.15, color=C_TEAL)
+    ax_p.plot(rec, prec, color=C_TEAL, linewidth=2.8, label=f"Gleiches Modell (PR-AUC = {fmt_dec(pr_auc)})")
+    ax_p.axhline(base_rate, color="#8a94a0", linestyle="--", linewidth=1.3,
+                 label=f"Zufalls-Grundquote ({fmt_pct(base_rate*100)} Käufer)")
+    ax_p.scatter([tpr_10], [prec_10], color=C_AMBER, s=85, zorder=7, edgecolor="#ffffff", linewidth=1.3)
+    calls_str = f"{tp + fp:,}".replace(",", ".")
+    ax_p.annotate(f"Gleiche Schwelle t = 0,10:\nRecall = {fmt_pct(tpr_10*100)}\nPrecision = {fmt_pct(prec_10*100)} ({tp} / {calls_str} Anrufe)",
+                  xy=(tpr_10, prec_10), xytext=(0.33, 0.72),
+                  color=C_AMBER, fontsize=8.9, fontweight="bold",
+                  bbox=dict(**box_kw, edgecolor=C_AMBER),
+                  arrowprops=dict(arrowstyle="->", color=C_AMBER, lw=1.3))
+    ax_p.set_xlim(-0.01, 1.01)
+    ax_p.set_ylim(0.0, 1.03)
+    ax_p.set_xlabel("Recall / Sensitivität = TP / (TP + FN)", color=TEXT_MUTED, fontsize=9.6)
+    ax_p.set_ylabel("Precision = TP / (TP + FP)", color=TEXT_MUTED, fontsize=9.6)
+    ax_p.set_title("Precision-Recall-Kurve (zeigt echte Trefferquote der Anrufe)",
+                   color=TEXT_MAIN, fontsize=10.4, fontweight="bold", pad=9)
+    style_legend(ax_p, loc="upper right", fontsize=8.5)
+    plt.tight_layout(pad=1.05)
+    fig_p.savefig(FIG_DIR / "06-pr-kurve-einzeln.png", facecolor=BG_OUTER)
+    plt.close(fig_p)
+
 
 def build_bank_leakage_and_drift(clean_pair, leak_pair, chr_pair) -> None:
     scenarios = [
@@ -357,7 +406,7 @@ def build_bank_leakage_and_drift(clean_pair, leak_pair, chr_pair) -> None:
                 ha="center", va="bottom", color=TEXT_MAIN, fontsize=9.2, fontweight="bold")
 
     box_kw = dict(boxstyle="round,pad=0.30", facecolor="#12161c", linewidth=1.3)
-    ax.text(0, 1.115, "Labor-Täuschung (Leakage)!\nIm Live-Einsatz unbrauchbar", ha="center", va="center",
+    ax.text(0, 1.115, "Scheingenauigkeit (Leakage)!\nIm Live-Einsatz unbrauchbar", ha="center", va="center",
             color=C_WARN, fontsize=8.5, fontweight="bold", bbox=dict(**box_kw, edgecolor=C_WARN))
     ax.text(1, 1.115, "Ehrliche Modellgüte\nvor dem Telefonat", ha="center", va="center",
             color=C_TEAL, fontsize=8.5, fontweight="bold", bbox=dict(**box_kw, edgecolor=C_TEAL))
@@ -450,6 +499,51 @@ def build_bank_profit_curve(clean_pair) -> None:
     plt.close(fig)
 
 
+def build_aws_shaded_architecture() -> None:
+    import matplotlib.image as mpimg
+    from matplotlib.patches import FancyBboxPatch
+
+    src_path = ROOT / "research" / "extracted" / "vl06" / "v06_image10.png"
+    if not src_path.exists():
+        src_path = FIG_DIR / "06-orig-aws-referenzarchitektur.png"
+    img = mpimg.imread(src_path)
+    h, w = img.shape[:2]
+
+    fig, ax = plt.subplots(figsize=(10.2, 6.25), dpi=160)
+    fig.patch.set_facecolor("#ffffff")
+    ax.set_facecolor("#ffffff")
+    ax.imshow(img, extent=[0, w, h, 0], zorder=3)
+
+    # Subtle hatched background zones behind/around the 3 functional areas (normalized to w, h)
+    zones = [
+        # (x0, y0, width, height, edge_col, face_col, label, lx, ly)
+        (0.015 * w, 0.18 * h, 0.415 * w, 0.30 * h, "#2c5f76", (0.17, 0.37, 0.46, 0.065),
+         "1. Echtzeit-Schnittstelle & Steuerung", 0.025 * w, 0.165 * h),
+        (0.470 * w, 0.02 * h, 0.510 * w, 0.620 * h, "#2c7a6b", (0.17, 0.48, 0.42, 0.065),
+         "2. Modell-Inferenz & Modell-/Datenspeicher", 0.480 * w, 0.012 * h),
+        (0.275 * w, 0.695 * h, 0.708 * w, 0.292 * h, "#b8732a", (0.72, 0.45, 0.16, 0.070),
+         "3. Laufende Protokollierung & Drift-Monitoring", 0.285 * w, 0.686 * h),
+    ]
+    for zx, zy, zw, zh, ecol, fcol, lbl, lx, ly in zones:
+        # Clean translucent tint + crisp colored border frame (no diagonal hatching)
+        tint = FancyBboxPatch((zx, zy), zw, zh, boxstyle="round,pad=0.0,rounding_size=12",
+                              facecolor=fcol, edgecolor="none", zorder=1)
+        ax.add_patch(tint)
+        border = FancyBboxPatch((zx, zy), zw, zh, boxstyle="round,pad=0.0,rounding_size=12",
+                                facecolor="none", edgecolor=ecol, linewidth=2.1, zorder=5)
+        ax.add_patch(border)
+        ax.text(lx, ly, lbl, color="#ffffff", fontsize=9.2, fontweight="bold",
+                ha="left", va="bottom", zorder=6,
+                bbox=dict(boxstyle="round,pad=0.26", facecolor=ecol, edgecolor=ecol, lw=1.0))
+
+    ax.set_xlim(0, w)
+    ax.set_ylim(h * 1.01, -0.055 * h)
+    ax.axis("off")
+    plt.tight_layout(pad=0.25)
+    fig.savefig(FIG_DIR / "06-aws-referenzarchitektur-annotiert.png", facecolor="#ffffff")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     build_bias_variance_curve()
@@ -458,4 +552,5 @@ if __name__ == "__main__":
     build_roc_vs_pr_curves(clean_p)
     build_bank_leakage_and_drift(clean_p, leak_p, chr_p)
     build_bank_profit_curve(clean_p)
-    print("Generated all 5 figures for Vorlesung 06 successfully.")
+    build_aws_shaded_architecture()
+    print("Generated all 6 figures for Vorlesung 06 successfully.")

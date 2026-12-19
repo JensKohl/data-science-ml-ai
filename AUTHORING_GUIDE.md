@@ -155,11 +155,11 @@ Vortragsnotiz: Mit der Prüfungs-Analogie starten (Altklausuren auswendig lernen
   auf `scholar.google.com`) und frei zugängliche Open-Access-Quellen (z. B. ISLP, Molnar,
   Sutton & Barto, Nielsen, arXiv).
 
-### Standard-IEEE-Zitation im Text (`[@key]` → `[1]`, `[2]`)
-- Im Markdown-Quelltext wird mit semantischen BibTeX-Schlüsseln zitiert (z. B. `[@vaswani2017]`).
+### Standard-IEEE-Zitation im Text (`[@key]` → `[1]`, `[@k1; @k2]` → `[1, 2]`)
+- Im Markdown-Quelltext wird mit semantischen BibTeX-Schlüsseln zitiert (z. B. `[@vaswani2017]`); mehrere Quellen an derselben Stelle stehen **immer gemeinsam in einer einzigen eckigen Klammer** (`[@kaufman2012leakage; @kapoor2023leakage]` → **`[1, 2]`**, niemals getrennt als `[1], [2]`).
 - Astro (Webbook) und `scripts/build-slides.mjs` (Slidev) nummerieren Zitate pro Kapitel
   automatisch im **IEEE-Stil** nach Reihenfolge des ersten Auftretens (**`[1]`**, **`[2]`**,
-  **`[1, 3]`**) und verlinken direkt auf das nummerierte IEEE-Literaturverzeichnis in Abschnitt 6.
+  **`[1, 3]`**) und fassen auch direkt aufeinanderfolgende Zitatklammern automatisch in einer Klammer zusammen.
 - Vorteile: Keine kaputte Hand-Nummerierung bei Überarbeitungen und 100 % automatische Prüfung
   gegen `references.bib` durch `scripts/check`.
 

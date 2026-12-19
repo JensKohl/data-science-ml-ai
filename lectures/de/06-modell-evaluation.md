@@ -2,7 +2,7 @@
 id: "06"
 order: 6
 act: 2
-title: "Modell-Evaluation & Fallstricke"
+title: "Modell-Evaluation & typische Fehlerquellen"
 subtitle: "Generalisierung, Konfusionsmatrix, Data Leakage & Satz von Bayes"
 leitfrage: "Woher wissen wir, ob ein Modell wirklich gut ist oder uns täuscht? Welche systematischen Schwächen gibt es, und was kann man dagegen tun?"
 duration: "90 Min"
@@ -14,48 +14,48 @@ status: "ready"
 
 *Stufe 1: Einstieg*
 
-Stellen Sie sich vor, ein Software-Anbieter präsentiert einer Bank ein neues KI-System zur Betrugserkennung auf Kreditkartenzahlungen oder einer Klinik einen neuen Schnelltest für eine seltene Stoffwechselerkrankung. Das Verkaufsargument klingt unwiderlegbar: **„Unser Modell erreicht im Test 99,0 % Genauigkeit (*Accuracy*)!"** Sollten Sie das System kaufen?
+Stellen Sie sich vor, ein Software-Anbieter präsentiert einer Bank ein neues KI-System zur Betrugserkennung auf Kreditkartenzahlungen oder einer Klinik einen neuen Schnelltest für eine seltene Stoffwechselerkrankung. Das Verkaufsargument lautet: **„Unser Modell erreicht im Test 99,0 % Genauigkeit (*Accuracy*)!"** Sollten Sie das System einsetzen?
 
-Rechnen wir zehn Sekunden im Kopf nach: Wenn im Alltag nur `1 %` aller Kartenzahlungen betrügerisch sind (bzw. nur `1 %` aller Getesteten die seltene Krankheit trägt) und `99 %` völlig unauffällig sind, dann erreicht ein winziges Programm aus einer einzigen Codezeile (`gib immer „unauffällig" zurück`) ebenfalls exakt **`99,0 %` Genauigkeit**, ohne jemals einen einzigen Betrugsfall oder eine einzige kranke Person zu erkennen! Noch tückischer wird es im umgekehrten Fall: Selbst wenn der Test tatsächlich `99 %` aller Kranken erkennt und bei `95 %` aller Gesunden Entwarnung gibt, sind bei einer seltenen `1-%`-Erkrankung am Ende **fünf von sechs positiven Alarmen reine Fehlalarme** (**Prävalenz-Falle / *Base-Rate Fallacy*** [@eddy1982clinical], [@gigerenzer1995frequencies]).
+Rechnen wir kurz nach: Wenn im Alltag nur `1 %` aller Kartenzahlungen betrügerisch sind (bzw. nur `1 %` aller Getesteten die seltene Krankheit trägt) und `99 %` unauffällig sind, dann erreicht ein Programm aus einer einzigen Codezeile (`gib immer „unauffällig" zurück`) ebenfalls exakt **`99,0 %` Genauigkeit**, ohne jemals einen einzigen Betrugsfall oder eine einzige kranke Person zu erkennen. Selbst im umgekehrten Fall gilt: Wenn ein Test tatsächlich `99 %` aller Kranken erkennt und bei `95 %` aller Gesunden Entwarnung gibt, sind bei einer seltenen `1-%`-Erkrankung am Ende **fünf von sechs positiven Alarmen Fehlalarme** (**Prävalenz-Falle / *Base-Rate Fallacy*** [@eddy1982clinical; @gigerenzer1995frequencies]).
 
-Genau an einer solchen Schwelle hatten wir **Vorlesung 5** beendet: Auf unserem Krankenhaus-Datensatz (`krankenhaus.csv`, 4.412 Patienten [@sadikin2020ehr]) schlug der **Random Forest** mit **`76,0 %` Test-Genauigkeit** alle einfachen Verfahren deutlich. Doch bei der voreingestellten Standardschwelle `0,50` übersah selbst dieses beste Modell **`35,3 %` aller stationär behandlungsbedürftigen Patienten** (`189` von `535` echten Notfällen im Testset!). Wer Modelle nur nach einer einzigen Prozentzahl beurteilt oder ein Trainingsprotokoll ungeprüft übernimmt, tappt in der Praxis fast unweigerlich in kostspielige oder gefährliche Fehlentscheidungen [@domingos2012], [@kapoor2023leakage].
+Genau an einer solchen Frage hatten wir **Vorlesung 5** beendet: Auf unserem Krankenhaus-Datensatz (`krankenhaus.csv`, 4.412 Patienten [@sadikin2020ehr]) übertraf der **Random Forest** mit **`76,0 %` Test-Genauigkeit** alle einfachen Verfahren deutlich. Doch bei der voreingestellten Standardschwelle `0,50` übersah selbst dieses Modell **`35,3 %` aller stationär behandlungsbedürftigen Patienten** (`189` von `535` stationären Fällen in der Testmenge). Wer Modelle nur nach einer einzelnen Prozentzahl beurteilt oder ein Trainingsprotokoll ungeprüft übernimmt, riskiert in der Praxis teure oder folgenreiche Fehlentscheidungen [@domingos2012; @kapoor2023leakage].
 
-- **Medizin & Psychologie:** Ein übersehener Tumor (*False Negative*) hat völlig andere menschliche Folgen als eine vorsorgliche Zweituntersuchung (*False Positive*); zudem hängt die Aussagekraft jedes positiven Befunds drastisch von der Grundhäufigkeit (*Prävalenz*) ab [@eddy1982clinical].
-- **Wirtschaft, Marketing & Finanzen:** Im Direktmarketing kostet ein vergeblicher Telefonanruf wenige Euro, während ein gewonnener Festgeldvertrag ein Vielfaches einbringt [@moro2014bank]. Umgekehrt vernichtet ein einziger unentdeckter Kreditausfall die Zinsmarge Dutzender guter Verträge.
-- **Wissenschaft & KI-Projekte:** Eine vielbeachtete Untersuchung von **Sayash Kapoor und Arvind Narayanan (2023)** deckte in Hunderten veröffentlichter wissenschaftlicher ML-Studien aus 17 Fachdisziplinen versteckte **Datenlecks (*Data Leakage*)** auf, durch die Modelle im Labor glänzten und auf echten neuen Daten versagten [@kapoor2023leakage].
+- **Medizin & Psychologie:** Ein übersehener Befund (*False Negative*) hat ganz andere Folgen als eine vorsorgliche Zweituntersuchung (*False Positive*); zudem hängt die Zuverlässigkeit jedes positiven Testergebnisses stark von der Grundhäufigkeit (*Prävalenz*) ab, wie wir heute auch am Beispiel von **Corona-Schnelltests** sehen werden [@eddy1982clinical].
+- **Wirtschaft, Marketing & Finanzen:** Im Direktmarketing kostet ein vergeblicher Telefonanruf wenige Euro, während ein gewonnener Festgeldvertrag ein Vielfaches einbringt [@moro2014bank]. Umgekehrt wiegt ein unentdeckter Kreditausfall schwerer als mehrere abgelehnte Grenzfälle.
+- **Wissenschaft & KI-Projekte:** Eine systematische Übersichtsarbeit von **Sayash Kapoor und Arvind Narayanan (2023)** wies in Hunderten veröffentlichter wissenschaftlicher ML-Studien aus 17 Fachdisziplinen unbeabsichtigte **Datenlecks (*Data Leakage*)** nach, durch die Modelle auf den Testdaten scheinbar sehr gut abschnitten, auf echten neuen Daten aber versagten [@kapoor2023leakage].
 
-:::slides-only{minutes="3" subtitle="Motivation & Alltagsrelevanz"}
-### Wenn „99 % Genauigkeit" wertlos ist: Warum Evaluation Sie vor Täuschung schützt
-- **Das 99-%-Rätsel:** Sind nur `1 %` aller Kartenzahlungen Betrug, schafft ein Einzeiler (*„immer regulär"*) sofort **99,0 % Genauigkeit**, erkennt aber **0 % aller Betrugsfälle**!
-- **Offene Rechnung aus VL 05 (`krankenhaus.csv`):** Unser bester Random Forest erreichte `76,0 %` Test-Accuracy, **übersah bei Schwelle `0,50` aber 189 von 535 stationären Notfällen (`35,3 %`)** [@sadikin2020ehr].
-- **Wissenschaft & Praxis:** Hunderte publizierter KI-Studien stellten sich nachträglich als **Data Leakage** (unbemerkter Blick in die Lösung) heraus [@kapoor2023leakage].
-- **Warum das jede Disziplin betrifft:** Egal ob Sie Modelle selbst bauen, in Fachabteilungen einkaufen oder in Studien begutachten: **Evaluation ist Ihr Schutzschild gegen Selbstbetrug.**
+:::slides-only{minutes="2.5" subtitle="Motivation & Alltagsrelevanz"}
+### Wenn „99 % Genauigkeit" nicht weiterhilft: Warum Evaluation entscheidend ist
+- **Beispiel Betrugserkennung (`1 %` Betrugsfälle):** Ein Programm, das jede Zahlung als korrekt einstuft, erreicht sofort **99,0 % Genauigkeit (*Accuracy*)**, erkennt aber **keinen einzigen Betrugsfall**.
+- **Offene Frage aus VL 05 (`krankenhaus.csv`):** Unser Random Forest erreichte `76,0 %` Test-Accuracy, **übersah bei Schwelle `0,50` aber 189 von 535 stationären Fällen (`35,3 %`)** [@sadikin2020ehr].
+- **Wissenschaft & Praxis:** In Hunderten publizierter ML-Studien führten unbemerkte **Datenlecks (*Data Leakage*)** zu künstlich überhöhten Kennzahlen [@kapoor2023leakage].
+- **Relevanz für alle Fachrichtungen:** Egal ob Sie Modelle selbst entwickeln, in Fachabteilungen bewerten oder in Studien prüfen: **Saubere Evaluation schützt vor Fehlschlüssen.**
 
-> Ein Modell zu trainieren dauert heute in Python drei Zeilen Code; verläßlich zu prüfen, ob es im echten Alltag trägt oder nur täuscht, ist die eigentliche Kernkompetenz im Machine Learning!
+> Ein Modell zu trainieren erfordert in Python oft nur wenige Zeilen Code; verläßlich zu prüfen, ob es auf neuen Daten trägt, ist die zentrale methodische Aufgabe im Machine Learning.
 <!-- notes -->
-Mit der Einkaufsfrage in den Hörsaal starten: „Wer von Ihnen würde einen Betrugsfilter mit 99 % Genauigkeit kaufen?" Kurz warten, dann auflösen: Ohne Vergleichsmaßstab (Baseline), ohne Blick auf die einzelnen Fehlerarten und ohne Prüfung auf Datenlecks ist jede einzelne Genauigkeitszahl wertlos!
+Mit der einfachen Einstiegsfrage beginnen: „Würden Sie einen Betrugsfilter mit 99 % Genauigkeit kaufen?" Kurz wirken lassen und auflösen: Ohne Vergleichsmaßstab (Baseline), ohne Trennung der Fehlerarten und ohne Prüfung auf Datenlecks sagt eine einzelne Prozentzahl fast nichts aus.
 :::
 
-Um systematisch zu verstehen, *wo* ein Modell uns täuschen kann, brauchen wir zuerst ein glasklares Bild davon, **welche Schritte ein überwachtes Modell vom Rohdatensatz über das Training und die Prüfung bis in den Live-Betrieb durchläuft** (Abbildung 1). Während in der **Trainingsschleife (Schritt 2)** die Modellgewichte $(w, b)$ nach jedem Fehlervergleich verändert werden, wird das Modell für die **Abschlußprüfung (Schritt 3)** und den **Live-Betrieb (Schritt 4)** fest eingefroren:
+Um systematisch einzuordnen, *wo* typische Fehler entstehen, betrachten wir zunächst den **genauen Ablauf eines überwachten Modells vom Rohdatensatz über das Training und die Prüfung bis in den Live-Betrieb** (Abbildung 1). Während in der **Trainingsschleife (Schritt 2)** die Modellgewichte $(w, b)$ nach jedem Fehlervergleich angepaßt werden, bleibt das Modell für die **Abschlußprüfung auf den zurückgehaltenen Testdaten (Schritt 3)** und für den **Live-Betrieb (Schritt 4)** unverändert eingefroren:
 
-:::slides-and-book{minutes="3" subtitle="Gesamtablauf im Überblick"}
+:::slides-and-book{minutes="2.5" subtitle="Gesamtablauf im Überblick"}
 #### Vom Rohdatensatz zum Live-Betrieb: Training, eingefrorene Prüfung & Produktion
 
-![Vierteiliges Ablaufdiagramm des überwachten Lernens: 1. Datenaufteilung zerlegt die Gesamttabelle (X, y) in Trainingsdaten (60 bis 70 % für Gewichte), Validierung bzw. k-Fold CV (für Hyperparameter) und den versiegelten Testtresor (20 bis 30 %); 2. Training mit offenen Gewichten durchläuft Vorwärtsrechnung, Fehlermessung gegen y_train und Parameter-Update über Batches und Epochen; 3. Prüfung mit fest eingefrorenen Gewichten berechnet Konfusionsmatrix, ROC-AUC, PR-AUC sowie kostenoptimale Schwellenwerte auf X_test; 4. Live-Betrieb in der Cloud beantwortet Echtzeit-Anfragen per API und überwacht das System auf Data und Concept Drift für gezieltes Retraining](/diagrams/06-training-vs-evaluation-ablauf.drawio.svg)
+![Vierteiliges Ablaufdiagramm des überwachten Lernens: 1. Datenaufteilung zerlegt die Gesamttabelle (X, y) in Trainingsdaten (60 bis 70 % für Gewichte), Validierung bzw. k-Fold CV (für Hyperparameter) und zurückgehaltene Testdaten (20 bis 30 %, unberührt bis zur einmaligen Abschlußprüfung); 2. Training mit offenen Gewichten durchläuft Vorwärtsrechnung, Fehlermessung gegen y_train und Parameter-Update über Batches und Epochen; 3. Prüfung mit fest eingefrorenen Gewichten berechnet Konfusionsmatrix, ROC-AUC, PR-AUC sowie kostenoptimale Schwellenwerte auf X_test; 4. Live-Betrieb in der Cloud beantwortet Echtzeit-Anfragen per API und überwacht das System auf Data und Concept Drift für gezieltes Retraining](/diagrams/06-training-vs-evaluation-ablauf.drawio.svg)
 
-*Abbildung 1: Die vier Phasen eines überwachten ML-Systems. Entscheidend ist die scharfe Grenze zwischen **Schritt 2 (Gewichte offen, Lernen erlaubt)** und **Schritt 3 (Gewichte eingefroren, ehrliche Prüfung auf ungesehenen Testdaten)** [@james2023islp], [@ng2018yearning].*
+*Abbildung 1: Die vier Phasen eines überwachten ML-Systems. Entscheidend ist die Grenze zwischen **Schritt 2 (Gewichte offen, Lernen erlaubt)** und **Schritt 3 (Gewichte eingefroren, einmalige Prüfung auf zurückgehaltenen Testdaten)** [@james2023islp; @ng2018yearning].*
 
-> **Grundregel:** Solange noch irgendein Parameter, eine Skalierung oder ein Hyperparameter angepaßt wird, befinden Sie sich im **Training (Schritt 2)**; der **Testtresor (Schritt 3)** wird erst ein einziges Mal mit vollständig eingefrorenem Modell geöffnet!
+> **Grundregel:** Solange noch ein Modellgewicht, eine Skalierung oder ein Hyperparameter angepaßt wird, befinden Sie sich im **Training (Schritt 2)**; die **zurückgehaltenen Testdaten (Schritt 3)** werden erst ganz am Schluß mit eingefrorenem Modell ausgewertet!
 <!-- notes -->
-Diese Grafik verankert das Fundament aus Vorlesung 04 und 05: Links die strikte Dreiteilung der Daten, in der Mitte die Trainingsschleife (Vorhersage -> Fehler messen -> Gewichte anpassen), rechts daneben das eingefrorene Modell auf dem Testtresor und schließlich rechts außen der Live-Betrieb in der Cloud, in dem es gar kein bekanntes y mehr gibt!
+Diese Grafik faßt das Grundprinzip aus Vorlesung 04 und 05 zusammen: Links die Dreiteilung der Daten, in der Mitte die Trainingsschleife (Vorhersage -> Fehler messen -> Gewichte anpassen), rechts daneben das eingefrorene Modell auf den zurückgehaltenen Testdaten und rechts außen der Live-Betrieb, in dem die wahren Zielwerte y zunächst gar nicht bekannt sind.
 :::
 
 Nach diesem sechsten Kapitel (dem Abschluß von **Part II: Klassisches Machine Learning**) können Sie:
-1. Anhand der **Fehler-Landkarte des ML-Lebenszyklus** erklären, in welcher Projektphase welche systematischen Fehler entstehen, und den **Bias-Varianz-Kompromiß** sowie die **3-stufige Baseline-Hierarchie** sicher anwenden.
-2. Daten sauber per **Train/Validation/Test**, **stratifizierter k-Fold Cross-Validation** [@kohavi1995cv] und **zeitlichem Split** prüfen, Hyperparameter effizient mit **Random Search** [@bergstra2012randomsearch] abstimmen und die drei Hauptformen von **Data Leakage** [@kaufman2012leakage], [@kapoor2023leakage] durch Pipelines verhindern.
-3. Aus der **Konfusionsmatrix** die Kennzahlen **Precision**, **Recall (Sensitivität)**, **Spezifität** und **F1-Score** ableiten, erklären, warum die **Precision-Recall-Kurve** bei seltenen Zielklassen ehrlicher informiert als die **ROC-Kurve** [@fawcett2006roc], [@saito2015pr], und den **Entscheidungsschwellenwert** nach asymmetrischen Fehlerkosten einstellen.
-4. Mit dem **Satz von Bayes** [@bayes1763essay] und **natürlichen Häufigkeiten** [@gigerenzer1995frequencies] die **Prävalenz-Falle (*Base-Rate Fallacy*)** auflösen und den Effekt eines zweiten Bestätigungstests berechnen.
-5. Auf dem realen **Direktmarketing-Datensatz einer portugiesischen Bank** (41.188 Telefonkontakte [@moro2014bank], [@moro2014bankdataset]) ein verstecktes Target Leakage (`duration`) sowie einen Finanzkrisen-Drift entlarven und den Kampagnengewinn in Euro über den Schwellenwert optimieren.
+1. Anhand der **Fehler-Landkarte des ML-Lebenszyklus** einordnen, in welcher Projektphase welche systematischen Fehlerquellen auftreten, den Unterschied zwischen **Bias und Varianz** am Zielscheiben-Modell sowie an der U-Kurve erklären und die **3-stufige Baseline-Hierarchie** anwenden.
+2. Daten sauber per **Train/Validation/Test**, **stratifizierter k-Fold Cross-Validation** [@kohavi1995cv] und **zeitlichem Split** aufteilen, Hyperparameter effizient mit **Random Search** [@bergstra2012randomsearch] abstimmen und die drei Hauptformen von **Data Leakage** [@kaufman2012leakage; @kapoor2023leakage] durch `Pipeline`-Kapselung verhindern.
+3. Aus der **Konfusionsmatrix** die Kennzahlen **Precision**, **Recall (Sensitivität)**, **Spezifität** und **F1-Score** berechnen, begründen, warum die **Precision-Recall-Kurve** bei seltenen Zielklassen aussagekräftiger ist als die **ROC-Kurve** [@fawcett2006roc; @saito2015pr], und den **Entscheidungsschwellenwert** in Python gezielt nach Fehlerkosten einstellen.
+4. Den **Satz von Bayes** [@bayes1763essay] über das **Mengendiagramm**, den **3-Schritt-Rechenweg** und **natürliche Häufigkeiten** [@gigerenzer1995frequencies] auf medizinische Tests sowie **Corona-Schnelltests** anwenden und den Effekt eines zweiten Bestätigungstests berechnen.
+5. Auf dem realen **Direktmarketing-Datensatz einer portugiesischen Bank** (41.188 Telefonkontakte [@moro2014bank; @moro2014bankdataset]) ein Target Leakage (`duration`) sowie einen Finanzkrisen-Drift aufdecken und den Kampagnengewinn in Euro über den Schwellenwert optimieren.
 
 ---
 
@@ -68,79 +68,95 @@ Nach diesem sechsten Kapitel (dem Abschluß von **Part II: Klassisches Machine L
 ## Fehler-Landkarte, Bias-Varianz-Kompromiß & Baseline-Hierarchie
 :::
 
-### Die Fehler-Landkarte: Wo schleichen sich Täuschungen entlang des Lebenszyklus ein?
+### Die Fehler-Landkarte: Wo entstehen systematische Fehler entlang des Lebenszyklus?
 
-Wenn ein Machine-Learning-System in der Realität scheitert, liegt die Ursache fast nie daran, daß `scikit-learn` eine Summe falsch ausgerechnet hätte. Vielmehr schleichen sich **systematische Verzerrungen und methodische Fehler** genau an den Übergängen unseres Lebenszyklus ein [@suresh2021harm], [@kapoor2023leakage]. Legen wir eine diagnostische Lupe direkt über die Phasen aus Abbildung 1, erhalten wir die **Fehler-Landkarte** dieser Vorlesung (Abbildung 2):
+Wenn ein Machine-Learning-System in der Praxis scheitert, liegt die Ursache fast nie daran, daß ein ML-Algorithmus, wie beispielsweise aus `scikit-learn`, intern falsch gerechnet hätte. Vielmehr entstehen **systematische Verzerrungen und methodische Fehler** an den Übergängen zwischen den fünf Phasen des Lebenszyklus [@suresh2021harm; @kapoor2023leakage] (Abbildung 2):
 
-1. **Beim Datensammeln (Phase 1):** Fehlen ganze Bevölkerungsgruppen oder überleben nur erfolgreiche Fälle in der Datenbank (*Selection* und *Survivorship Bias* aus **Vorlesung 2**), lernt das Modell auf einem Zerrbild der Wirklichkeit. Ist die gesuchte Zielklasse extrem selten (z. B. `1 %` Betrug), legt das bereits den Grundstein für das Accuracy-Paradoxon und die Prävalenz-Falle.
-2. **Beim Aufbereiten & Aufteilen (Phase 2):** Hier lauert mit **Data Leakage** die gefährlichste technische Falle der Praxis [@kaufman2012leakage]: Fließt Wissen aus den Testdaten oder gar aus der Zukunft (wie die Gesprächsdauer `duration` *nach* einem Werbeanruf) in das Training ein, erzielt das Modell traumhafte Laborwerte und bricht am ersten Tag im Live-Betrieb ein.
-3. **Beim Trainieren & Tunen (Phase 3):** Ein zu starres Modell übersieht das Grundmuster (**Underfitting**), ein ungebremstes Modell lernt zufälliges Rauschen auswendig (**Overfitting**). Und wer dutzende Male an Hyperparametern dreht und jedes Mal auf denselben Testdatensatz schaut, paßt sein Modell schleichend an genau diesen Testbogen an (*Testset-Overfitting*).
-4. **Beim Evaluieren & Entscheiden (Phase 4):** Falsche Metriken (*Accuracy* bei unbalancierten Klassen), das blinde Festhalten an der Standardschwelle `0,50` trotz völlig ungleicher Fehlerkosten sowie die Vernachlässigung der Grundhäufigkeit (**Satz von Bayes**) führen trotz sauber trainierter Modelle zu teuren Fehlentscheidungen.
-5. **Im Live-Betrieb (Phase 5):** Selbst ein ehrlich geprüftes Modell altert, sobald sich draußen in der Welt die Eingangsdaten (**Data Drift**) oder das Verhalten der Menschen (**Concept Drift**, etwa nach einem Zinssturz in einer Finanzkrise) verändern [@sculley2015debt].
+1. **Beim Datensammeln (Phase 1):** Fehlen relevante Gruppen oder sind nur erfolgreiche Fälle in der Datenbank erhalten (*Selection* und *Survivorship Bias* aus **Vorlesung 2**), lernt das Modell auf einer verzerrten Stichprobe. Ist die gesuchte Zielklasse zudem sehr selten (z. B. `1 %` Betrug oder Krankheit), bereitet das bereits zwei spätere Bewertungsfehler vor.
+2. **Beim Aufbereiten & Aufteilen (Phase 2):** Hier entsteht **Data Leakage (*Datenleck*)** [@kaufman2012leakage]: Fließt Wissen aus den Testdaten oder aus der Zukunft (wie die Gesprächsdauer `duration` *nach* einem Werbeanruf) unbemerkt in das Training ein, liefert das Modell auf den Testdaten scheinbar hervorragende Werte, versagt aber im echten Einsatz.
+3. **Beim Trainieren & Tunen (Phase 3):** Ein zu einfaches, starres Modell übersieht das Grundmuster (**Underfitting**); ein zu komplexes Modell ohne Begrenzung seiner Freiheitsgrade (etwa ein beliebig tiefer Entscheidungsbaum) lernt zufälliges Rauschen auswendig (**Overfitting**). Und wer wiederholt an Hyperparametern dreht und jedes Mal auf dieselbe Testmenge schaut, paßt sein Modell schrittweise an genau diese Testdaten an.
+4. **Beim Evaluieren & Entscheiden (Phase 4):** Hier drohen drei klassische Fehlurteile:
+   - das **Accuracy-Paradoxon**: Bei stark ungleichen Klassen (z. B. `99 %` reguläre Zahlungen, `1 %` Betrug) erzielt ein Modell allein durch die sture Vorhersage *„immer regulär"* `99 %` Gesamt-Trefferquote (*Accuracy*), obwohl es keinen einzigen der gesuchten Fälle erkennt;
+   - das ungeprüfte Festhalten an der **Standardschwelle `0,50`**, obwohl ein übersehener Notfall viel schwerer wiegt als ein Fehlalarm;
+   - **Fehlalarme bei seltenen Ereignissen (*Prävalenz-Falle / Satz von Bayes*):** Man verwechselt die Zuverlässigkeit eines Tests mit der Wahrscheinlichkeit, tatsächlich betroffen zu sein. Ist eine Krankheit selten (z. B. `10` Kranke und `990` Gesunde unter `1.000` Personen), erzeugt selbst eine kleine Fehlalarmquote von `5 %` unter den `990` Gesunden rund **`50` Fehlalarme** gegenüber nur **`10` echten Treffern**, so daß die große Mehrheit aller positiven Alarme falsch ist.
+5. **Im Live-Betrieb (Phase 5):** Selbst ein sauber geprüftes Modell verliert an Güte, sobald sich im laufenden Betrieb die Verteilung der Eingangsdaten (**Data Drift**) oder das Verhalten der Menschen (**Concept Drift**, etwa nach einem Zinsrutsch in einer Finanzkrise) verschiebt [@sculley2015debt].
 
 :::slides-and-book{minutes="3" subtitle="Wegweiser durch Vorlesung 06"}
-#### Fehler-Landkarte im ML-Lebenszyklus: Systematische Fallen & Gegenmaßnahmen
+#### Fehler-Landkarte im ML-Lebenszyklus: Systematische Fehlerquellen & Gegenmaßnahmen
 
-![Fünfspaltige Fehler-Landkarte entlang des ML-Lebenszyklus mit roten Fehlerboxen in der Mitte und grünen Gegenmaßnahmen unten: 1. Datensammeln (Selection/Survivorship Bias, seltene Zielklasse -> EDA und Grundquote prüfen); 2. Aufbereiten und Split (Data Leakage durch Skalieren vor dem Split, Zukunftsspalten wie duration oder Zufalls-Split bei Zeitreihen -> erst teilen, dann Pipeline und zeitlicher Split); 3. Training und Tuning (Underfitting, Overfitting, Tuning auf X_test -> stratifizierte k-Fold CV und versiegeltes X_test); 4. Evaluation und Urteil (Accuracy-Paradoxon, starre Schwelle 0,50, Prävalenz-Falle -> Baseline, Konfusionsmatrix, PR-Kurve, Kosten-Schwelle und Häufigkeitsbaum); 5. Live-Betrieb (Data Drift, Concept Drift, Feedback-Schleifen -> MLOps-Monitoring, Retraining und A/B-Tests)](/diagrams/06-fehlerquellen-lebenszyklus.drawio.svg)
+![Fünfspaltige Fehler-Landkarte entlang des ML-Lebenszyklus mit roten Fehlerboxen in der Mitte und grünen Gegenmaßnahmen unten: 1. Datensammeln (Selection/Survivorship Bias, seltene Zielklasse -> EDA und Grundquote prüfen); 2. Aufbereiten und Split (Data Leakage durch Skalieren vor dem Split, Zukunftsspalten wie duration oder Zufalls-Split bei Zeitreihen -> erst teilen, dann Pipeline und zeitlicher Split); 3. Training und Tuning (Underfitting, Overfitting, Tuning auf X_test -> stratifizierte k-Fold CV und unberührtes X_test); 4. Evaluation und Urteil (Accuracy-Paradoxon, starre Schwelle 0,50, bei seltener Klasse überwiegen Fehlalarme nach Bayes -> Baseline, Konfusionsmatrix, PR-Kurve, Kosten-Schwelle und Häufigkeitsbaum); 5. Live-Betrieb (Data Drift, Concept Drift, Feedback-Schleifen -> MLOps-Monitoring, Retraining und A/B-Tests)](/diagrams/06-fehlerquellen-lebenszyklus.drawio.svg)
 
-*Abbildung 2: Systematische Fehlerquellen von der Datenerhebung bis zum Live-Betrieb und ihre jeweiligen Gegenmaßnahmen (eigene Darstellung in Anlehnung an Suresh & Guttag, 2021 [@suresh2021harm], sowie Kapoor & Narayanan, 2023 [@kapoor2023leakage]).*
+*Abbildung 2: Systematische Fehlerquellen von der Datenerhebung bis zum Live-Betrieb und ihre jeweiligen Gegenmaßnahmen (eigene Darstellung nach Suresh & Guttag, 2021 [@suresh2021harm], sowie Kapoor & Narayanan, 2023 [@kapoor2023leakage]).*
 
-> **Leitidee:** Jede Phase des Lebenszyklus hat ihre eigene typische Täuschung, und für jede dieser Täuschungen gibt es eine konkrete handwerkliche Schutzmaßnahme!
+> **Leitidee:** Jede Phase des ML-Lebenszyklus birgt eigene typische Fehlerquellen, die sich durch klare methodische Gegenmaßnahmen gezielt vermeiden lassen.
 <!-- notes -->
-Diese Übersicht dient als Landkarte für die gesamte heutige Sitzung: Phase 1 kennen die Studierenden aus Vorlesung 02; heute meistern wir systematisch Phase 2 (Data Leakage), Phase 3 (Bias-Varianz & Cross-Validation), Phase 4 (Konfusionsmatrix, Kosten-Schwellenwert & Bayes) und im Ausblick sowie in der Case Study Phase 5 (Drift im Live-Betrieb)!
+Diese Übersicht strukturiert die gesamte Vorlesung: Phase 1 ist aus Vorlesung 02 bekannt; heute behandeln wir nacheinander Phase 2 (Data Leakage), Phase 3 (Bias-Varianz & Cross-Validation), Phase 4 (Konfusionsmatrix, Schwellenwert & Satz von Bayes) sowie in der Case Study und im Ausblick Phase 5 (Drift & MLOps).
 :::
 
-### Generalisierung und der Bias-Varianz-Kompromiß
+### Generalisierung: Das Zielscheiben-Modell und die Bias-Varianz-Kurve
 
-Knüpfen wir an unsere **Kernthese des gesamten Kurses** aus Vorlesung 1 an: *Machine Learning bedeutet, Muster in Daten so zu komprimieren, daß sie auf unbekannte Fälle generalisieren [@schmidhuber2009compression], [@domingos2012].* Die bekannte **Prüfungsvorbereitungs-Analogie** bringt die beiden entgegengesetzten Irrwege sofort auf den Punkt:
-- **Underfitting (*Unteranpassung / hoher Bias*):** Sie lesen vor der Klausur nur das Inhaltsverzeichnis. Ihr mentales Modell ist viel zu grob: Sie scheitern schon an den Übungsaufgaben zu Hause (**hoher Trainingsfehler**) und erst recht in der echten Klausur (**hoher Testfehler**). Beispiele aus Vorlesung 4 und 5: eine starre Gerade auf einer Wellenlinie oder auf U-förmigen Blutwert-Risiken.
-- **Overfitting (*Überanpassung / hohe Varianz*):** Sie fotografieren drei alte Klausuren ab und lernen jede einzelne Lösung samt Druckfehlern Wort für Wort auswendig, ohne die Regeln dahinter zu verstehen. Zu Hause auf den Altklausuren erzielen Sie **`100 %` (`Trainingsfehler ≈ 0`)**; sobald in der echten Prüfung neue Zahlen stehen, stürzen Sie ab (**hoher Testfehler**). Warum heißt das *hohe Varianz*? Weil ein zweiter Studierender, der zufällig drei *andere* Altklausuren auswendig lernt, völlig andere Zufallsregeln abspeichert: Das Modell schwankt extrem von Stichprobe zu Stichprobe [@james2023islp].
+Knüpfen wir an unsere **Kernthese des Kurses** aus Vorlesung 1 an: *Machine Learning bedeutet, Muster in Daten so zu komprimieren, daß sie auf unbekannte Fälle generalisieren [@schmidhuber2009compression; @domingos2012].* Wenn ein Modell auf neuen Daten danebenliegt, setzt sich sein Gesamtfehler (neben unvermeidbarem Zufallsrauschen in den Daten selbst) aus zwei grundverschiedenen Fehlerarten zusammen, die sich am bekannten **Zielscheiben-Modell** nach **Scott Fortmann-Roe (2012)** [@fortmannroe2012biasvariance] sofort unterscheiden lassen (Abbildung 3):
 
-Trägt man die Modellkomplexität von links (sehr einfach) nach rechts (sehr komplex) auf, sinkt der **Trainingsfehler** monoton immer weiter ab. Der entscheidende **Validierungs- und Testfehler** bildet dagegen eine charakteristische **U-Kurve** (Abbildung 3), deren Talsohle das bestmögliche Generalisierungs-Modell markiert:
+- **Bias (*systematische Verzerrung*):** Wie weit liegt das Modell *im Durchschnitt* neben dem wahren Muster im Zentrum der Zielscheibe? Ein **hoher Bias** entsteht, wenn das Modell zu einfach und zu starr gebaut ist (**Underfitting**, z. B. eine Gerade auf einer Kurve): Selbst wenn wir es zehnmal auf frischen Stichproben neu trainieren, treffen alle Schüsse eng gebündelt denselben falschen Fleck abseits der Mitte (Abbildung 3, unten links).
+- **Varianz (*Stichproben-Empfindlichkeit / Streuung*):** Wie stark springen die Vorhersagen hin und her, wenn man das Modell auf einer leicht veränderten Trainingsstichprobe neu trainiert? Eine **hohe Varianz** entsteht, wenn ein Modell zu komplex gewählt wird (**Overfitting**, z. B. ein sehr tiefer Einzelbaum ohne Tiefenbegrenzung): Es paßt sich jedem zufälligen Ausreißer seiner jeweiligen Trainingsdaten an, so daß die Treffer weit über die gesamte Scheibe verstreut liegen (Abbildung 3, oben rechts) [@fortmannroe2012biasvariance; @james2023islp].
 
-:::slides-and-book{minutes="3" subtitle="Kernprinzip der Generalisierung"}
+:::slides-and-book{minutes="2.5" subtitle="Zwei Arten von Modellfehlern"}
+#### Bias vs. Varianz anschaulich: Das Zielscheiben-Modell
+
+![Vierfeldertafel mit vier Zielscheiben zum Unterschied zwischen Bias und Varianz: 1. Oben links Niedriger Bias und Niedrige Varianz (Zielzustand / gute Generalisierung: alle Treffer eng im roten Zentrum, z. B. Random Forest oder Ridge); 2. Oben rechts Niedriger Bias und Hohe Varianz (Overfitting / zu komplexes Modell: Treffer liegen im Mittel ums Zentrum, streuen aber weit über alle Ringe); 3. Unten links Hoher Bias und Niedrige Varianz (Underfitting / zu starres Modell: Treffer liegen eng zusammen, aber systematisch rechts oben neben dem Zentrum); 4. Unten rechts Hoher Bias und Hohe Varianz (ungünstigster Fall: systematisch verschoben und stark verstreut)](/diagrams/06-bias-varianz-zielscheibe.drawio.svg)
+
+*Abbildung 3: Das Zielscheiben-Modell nach **Scott Fortmann-Roe (2012)** [@fortmannroe2012biasvariance] trennt systematische Abweichung (**Bias**, Zeilen) von Stichproben-Streuung (**Varianz**, Spalten): Jeder Punkt steht für ein Modell auf einer neuen Trainingsstichprobe [@james2023islp].*
+
+> **Kurzformel:** **Hoher Bias (Underfitting)** zielt stabil am wahren Muster vorbei; **hohe Varianz (Overfitting)** reagiert überempfindlich auf Zufälle der jeweiligen Trainingsstichprobe!
+<!-- notes -->
+Anschaulicher Rückbezug auf Vorlesung 05: Warum hat unser Random Forest aus 200 tiefen Bäumen gewonnen? Ein einzelner tiefer Baum sitzt oben rechts (niedriger Bias, aber hohe Varianz). Indem der Random Forest über 200 verschiedene Zufallsbäume mittelt, zieht er die weit verstreuten Schüsse von oben rechts nach oben links ins Zentrum!
+:::
+
+Auch unsere **Prüfungsvorbereitungs-Analogie** ordnet sich hier nahtlos ein: Wer vor der Klausur nur das Inhaltsverzeichnis überfliegt (**Underfitting / hoher Bias**), macht schon bei den Übungsaufgaben zu Hause und erst recht in der Prüfung viele Fehler. Wer dagegen drei alte Klausuren samt Tippfehlern auswendig lernt (**Overfitting / hohe Varianz**), erzielt zu Hause `100 %`, scheitert aber an neuen Prüfungsfragen. Trägt man die Modellkomplexität auf der X-Achse auf, sinkt der **Trainingsfehler** immer weiter, während der Fehler auf ungesehenen Daten eine **U-Kurve** bildet (Abbildung 4):
+
+:::slides-and-book{minutes="2.5" subtitle="Verlauf über die Modellkomplexität"}
 #### Der Bias-Varianz-Kompromiß: Trainingsfehler vs. U-Kurve auf neuen Daten
 
 ![Kurvendiagramm des Bias-Varianz-Kompromisses über der Modellkomplexität von sehr einfach links bis sehr komplex rechts: Oben verläuft waagerecht gestrichelt die simpelste Baseline; die blaue Kurve des Trainingsfehlers fällt stetig gegen null ab; die rote Kurve des Validierungs- und Testfehlers bildet eine U-Kurve mit hohem Fehler links im gelben Bereich 1. Underfitting (Hoher Bias: zu starr), ihrem Minimum in der grünen Mitte 2. Bestes Modell (Generalisierung) und starkem Wiederanstieg rechts im roten Bereich 3. Overfitting (Hohe Varianz: Rauschen), wo eine große Lücke zum niedrigen Trainingsfehler klafft](/figures/06-bias-varianz-kurve.png)
 
-*Abbildung 3: Mit wachsender Modellkomplexität sinkt der Trainingsfehler (blau) immer weiter, während der Fehler auf ungesehenen Daten (rot) ab dem Optimum wieder ansteigt (**Overfitting**) [@james2023islp], [@domingos2012].*
+*Abbildung 4: Mit steigender Modellkomplexität sinkt der Trainingsfehler (blau) stetig, während der Fehler auf ungesehenen Daten (rot) nach dem Optimum wieder ansteigt (**Overfitting**) [@james2023islp; @domingos2012].*
 
-> Ein niedriger Trainingsfehler beweist überhaupt nichts über Generalisierung: Erst der Scheitelpunkt der **U-Kurve auf ungesehenen Daten** trennt echte Muster-Kompression von bloßem Auswendiglernen!
+> Ein niedriger Trainingsfehler allein belegt keine Generalisierung: Entscheidend ist das Minimum der **U-Kurve auf ungesehenen Daten**!
 <!-- notes -->
-Drei Diagnose-Blicke einüben, die in jedem Praxisprojekt sofort helfen: 1. Train schlecht UND Test schlecht -> Underfitting (komplexeres Modell oder bessere Merkmale nötig). 2. Train sehr gut, Test viel schlechter (große Lücke rechts!) -> Overfitting (Regularisierung, Tiefengrenze, Ensemble oder mehr Trainingsdaten nötig). 3. Noch schlechter als die gestrichelte Baseline -> Bug oder unbrauchbare Merkmale!
+Anhand der Kurve drei typische Projektdiagnosen ablesen: 1. Trainings- und Testfehler beide hoch -> Underfitting (links). 2. Trainingsfehler winzig, Testfehler hoch (große Lücke rechts) -> Overfitting (Regularisierung, Tiefenbegrenzung, Ensemble oder mehr Daten nutzen). 3. Fehler noch über der gestrichelten Baseline -> Programmierfehler oder Merkmale ohne Informationsgehalt.
 :::
 
-### Die 3-stufige Baseline-Hierarchie: Woran erkennen wir, ob ein Modell „gut" ist?
+### Die 3-stufige Baseline-Hierarchie: Woran messen wir echte Modellgüte?
 
-Auf Abbildung 3 verläuft oben eine gestrichelte horizontale Linie: die **Baseline**. Ob `76 %` Genauigkeit in der Notaufnahme oder `63.000 $` RMSE bei Immobilienpreisen gut oder schlecht sind, läßt sich niemals an der nackten Zahl allein ablesen, sondern immer erst an einer **dreistufigen Vergleichsleiter** [@ng2018yearning]:
-1. **Stufe 1: Triviale Null-Regel (`DummyRegressor` / `DummyClassifier`):** Was erreicht ein System völlig ohne Merkmalswissen allein durch Vorhersage des Trainings-Mittelwerts (Regression, VL 04) bzw. der häufigsten Klasse (Klassifikation, VL 05)? Schlägt Ihr Modell nicht einmal diese Latte, steckt ein Programmierfehler im Code oder die Merkmale tragen kein Signal.
-2. **Stufe 2: Einfaches, transparentes Referenzmodell + Heuristik:** Was leistet die bisherige Faustregel der Fachabteilung (z. B. *„Rufe Kunden an, die schon letztes Jahr gekauft haben"*) oder eine sauber skalierte Lineare bzw. Logistische Regression? Ein komplexes Ensemble oder tiefes Netz rechtfertigt seinen Mehraufwand nur, wenn es diese einfache Referenz spürbar schlägt.
-3. **Stufe 3: Menschliche Leistung (*Human-Level Baseline*) bzw. theoretisches Datenlimit (*Bayes Error*):** Wie treffsicher urteilt eine erfahrene Ärztin anhand *genau derselben* zehn Laborwerte [@ng2018yearning]? Erinnern wir uns an den Schluß von Vorlesung 5: Liegen gesunde und kranke Patienten in denselben Blutwerten biologisch übereinander, kann *kein* Algorithmus der Welt auf diesen zehn Spalten `99 %` erreichen; die Decke läßt sich dann nur durch bessere Eingabedaten anheben.
+In Abbildung 4 markiert die gestrichelte Linie oben die **Baseline**. Ob `76 %` Genauigkeit in der Notaufnahme oder `63.000 $` RMSE bei Immobilienpreisen gut sind, zeigt erst der Vergleich mit drei klaren Referenzstufen [@ng2018yearning]:
+1. **Stufe 1: Triviale Null-Regel (`DummyRegressor` / `DummyClassifier`):** Was erreicht man ganz ohne Merkmalswissen allein durch Vorhersage des Trainings-Mittelwerts (Regression, VL 04) bzw. der häufigsten Klasse (Klassifikation, VL 05)? Übertrifft ein Modell diese Stufe nicht, liegt ein Fehler vor oder die Spalten enthalten kein nutzbares Signal.
+2. **Stufe 2: Einfaches Referenzmodell oder Fach-Faustregel:** Was leistet die bisherige Entscheidungsregel der Fachabteilung oder eine sauber skalierte Lineare bzw. Logistische Regression? Ein komplexeres Verfahren lohnt sich nur, wenn es diese einfache Referenz merklich übertrifft.
+3. **Stufe 3: Menschliche Leistung (*Human-Level Baseline*) bzw. theoretische Datengrenze:** Wie genau entscheidet eine erfahrene Fachperson anhand *genau derselben* Tabellenspalten [@ng2018yearning]? Überlappen sich gesunde und kranke Personen in denselben zehn Blutwerten biologisch, stößt dort jeder Algorithmus an eine natürliche Obergrenze; weitere Fortschritte erfordern dann zusätzliche Eingabemerkmale.
 
 :::slides-only{minutes="2.5" subtitle="Vergleichsmaßstab"}
-### Die 3-stufige Baseline-Hierarchie: Wann ist ein Modell wirklich gut?
+### Drei Vergleichsstufen zur Einordnung der Modellgüte
 <div class="ml-cols">
 <div class="ml-card">
-<strong>Die 3 Vergleichsstufen vor jedem Jubel</strong>
+<strong>Die drei Referenzstufen</strong>
 <ol>
-<li><strong>Triviale Null-Regel (<code>Dummy</code>):</strong> Mittelwert bzw. häufigste Klasse (z. B. <code>59,6 %</code> Klinik, <code>88,7 %</code> Bank).</li>
-<li><strong>Einfache Referenz:</strong> Bisherige Fach-Faustregel oder skalierte <strong>Lineare / Logistische Regression</strong>.</li>
-<li><strong>Mensch / Datenlimit:</strong> Fachperson auf <em>denselben</em> Merkmalen [@ng2018yearning].</li>
+<li><strong>Einfachste Null-Regel (<code>Dummy</code>):</strong> Mittelwert bzw. häufigste Klasse (z. B. <code>59,6 %</code> Klinik, <code>88,7 %</code> Bank).</li>
+<li><strong>Einfaches Referenzmodell:</strong> Bisherige Fachregel oder skalierte <strong>Lineare / Logistische Regression</strong>.</li>
+<li><strong>Mensch / Datengrenze:</strong> Fachperson auf <em>denselben</em> Eingabemerkmalen [@ng2018yearning].</li>
 </ol>
 </div>
 <div class="ml-card">
-<strong>Schnelldiagnose für Ihr Projekt</strong>
+<strong>Praktische Konsequenz</strong>
 <ul>
 <li><strong>Modell ≤ Stufe 1:</strong> Code-Fehler oder Merkmale ohne Vorhersagekraft.</li>
-<li><strong>Komplexes Modell ≈ Stufe 2:</strong> Einfaches, erklärbares Modell bevorzugen!</li>
-<li><strong>Modell ≈ Stufe 3, aber zu schwach:</strong> Nicht weiter tunen, sondern <strong>bessere Merkmale</strong> erheben (VL 05).</li>
+<li><strong>Komplexes Modell ≈ Stufe 2:</strong> Einfaches, leicht erklärbares Modell vorziehen.</li>
+<li><strong>Modell ≈ Stufe 3, aber noch zu ungenau:</strong> Statt weiterem Parameter-Tuning <strong>bessere Merkmale</strong> erheben.</li>
 </ul>
 </div>
 </div>
 
-> **Merksatz:** Nennen Sie in Berichten, Abschlußarbeiten und Präsentationen **niemals** eine Modellmetrik ohne die zugehörige **Baseline** direkt daneben!
+> **Merksatz:** Geben Sie in Berichten und Präsentationen zu jeder Modellmetrik immer die zugehörige **Baseline** als Vergleichswert an.
 <!-- notes -->
-Diese 3er-Leiter (aus Folie 52 der alten Vorlesung 06 weiterentwickelt mit Andrew Ngs Machine Learning Yearning) spart in der Praxis Monate: Wer nahe am menschlichen Limit auf denselben 10 Spalten feststeckt, verschwendet mit Hyperparameter-Tuning nur Rechenzeit und braucht statt dessen neue Datenquellen!
+Diese drei Stufen geben jedem Projekt eine klare Orientierung: Wer bereits dicht an der Datengrenze (Stufe 3) liegt, gewinnt durch wochenlanges Hyperparameter-Tuning kaum noch etwas hinzu, sondern braucht reichhaltigere Eingangsdaten.
 :::
 
 ---
@@ -150,38 +166,38 @@ Diese 3er-Leiter (aus Folie 52 der alten Vorlesung 06 weiterentwickelt mit Andre
 *Stufe 2: Intuition, Mechanik, systematische Schwächen & Python-Praxis*
 
 :::slides-only{layout="section" minutes="0.5"}
-# Detaillierung I: Sauber prüfen & Data Leakage verhindern
-## Kreuzvalidierung, Hyperparameter-Suche & die Nr.-1-Praxisfalle
+# Detaillierung I: Saubere Datenaufteilung & Vermeidung von Data Leakage
+## Kreuzvalidierung, Hyperparameter-Suche & lecksichere Pipelines
 :::
 
 ### Train / Validation / Test, Kreuzvalidierung und zeitliche Splits
 
-Warum genügt der einfache `70/30`-Split aus Vorlesung 4 und 5 nicht mehr, sobald wir **verschiedene Algorithmen vergleichen und Hyperparameter einstellen** (etwa Baumtiefe `max_depth`, Anzahl Nachbarn `k` oder Lernrate $\eta$)?
+Warum reicht ein einfacher `70/30`-Split nicht mehr aus, sobald wir **mehrere Algorithmen vergleichen und Hyperparameter abstimmen** (etwa Baumtiefe `max_depth`, Nachbarzahl `k` oder Lernrate $\eta$)?
 
-Angenommen, Sie probieren `50` verschiedene Hyperparameter-Kombinationen aus und prüfen jede davon auf `X_test`. Selbst wenn einige Kombinationen nur durch pures Zufallsglück auf genau diesen Testpersonen `1,2 Prozentpunkte` besser abschneiden, wählen Sie am Ende den glücklichsten Zufallssieger aus. Ihr gemeldeter Testwert ist dann **systematisch zu optimistisch**: Sie haben Ihr Modell über die Hintertür der Modellauswahl an `X_test` angepaßt!
+Wer `50` verschiedene Einstellungen ausprobiert und jede davon direkt auf `X_test` bewertet, wählt am Ende diejenige Einstellung aus, die auf genau dieser Testmenge zufällig am günstigsten lag. Die gemeldete Testgüte fällt dadurch systematisch zu hoch aus, weil `X_test` bereits zur Auswahlentscheidung benutzt wurde.
 
-Deshalb trennt man Modellauswahl und Endprüfung strikt voneinander [@james2023islp], [@kohavi1995cv]:
-- **Bei sehr großen Datensätzen ($n > 50.000$):** Eine feste Dreiteilung in **Training** (z. B. `70 %`), **Validierung** (`15 %`, für Modellwahl und Hyperparameter) und **Testtresor** (`15 %`, einmalige Endprüfung).
-- **Der Goldstandard bei kleinen bis mittleren Tabellen ($n \le 50.000$): $k$-fache Kreuzvalidierung (*$k$-Fold Cross-Validation*, Abbildung 4 oben):** Man legt zunächst `20–30 %` als unberührten **Testtresor** beiseite. Die verbleibenden Trainingsdaten teilt man in $k$ gleich große Scheiben (*Falten / Folds*, standardmäßig $k = 5$ oder $k = 10$ [@kohavi1995cv]). Nun wird fünfmal hintereinander trainiert: Jedes Mal dient eine andere Scheibe als Validierungsmenge und die übrigen vier als Trainingsmenge. Bei Klassifikation nutzt man grundsätzlich **`StratifiedKFold`**, damit jede Scheibe denselben Klassenanteil behält [@kohavi1995cv]. Am Ende mittelt man alle fünf Ergebnisse (inklusive Standardabweichung, z. B. `ROC-AUC = 0,795 ± 0,011` für unseren Klinik-Random-Forest): So wurde jede Trainingszeile genau einmal fair geprüft, ohne eine einzige Zeile aus dem Testtresor anzurühren!
-- **Pflicht-Ausnahme bei Zeitstempeln oder Gruppen (Abbildung 4 unten):** Haben Zeilen eine **zeitliche Reihenfolge** (Aktien, Wetter, Verkäufe von 2008 bis 2010), darf **niemals** zufällig gemischt werden, weil sonst Ereignisse vom Mittwoch genutzt werden, um den Dienstag vorherzusagen! Hier liegen Trainingsdaten streng in der Vergangenheit und Validierungs-/Testdaten in der Zukunft (`TimeSeriesSplit`). Stammen mehrere Zeilen von **derselben Person** (z. B. zehn Laborbesuche desselben Patienten), hält `GroupKFold` alle Zeilen einer Person zusammen in derselben Scheibe, damit das Modell nicht bloß den Patienten wiedererkennt.
+Deshalb trennt man **Modellauswahl** und **einmalige Endprüfung** strikt voneinander [@james2023islp; @kohavi1995cv]:
+- **Bei sehr großen Datensätzen ($n > 50.000$):** Eine feste Dreiteilung in **Training** (z. B. `70 %`), **Validierung** (`15 %`, für Modellwahl und Hyperparameter) und **zurückgehaltene Testdaten** (`15 %`, einmalige Abschlußprüfung).
+- **Standard bei kleinen bis mittleren Tabellen ($n \le 50.000$): $k$-fache Kreuzvalidierung (*$k$-Fold Cross-Validation*, Abbildung 5 oben):** Zunächst werden `20–30 %` als unabhängige Testmenge (`X_test`, `y_test`) zurückgehalten. Die Trainingsmenge (`X_train`, `y_train`) wird in $k$ gleich große Teilmengen (*Falten / Folds*, meist $k = 5$ oder $k = 10$ [@kohavi1995cv]) zerlegt. In fünf Durchläufen dient abwechselnd jeweils ein Fünftel als Validierungsmenge und die übrigen vier Fünftel als Trainingsdaten; bei Klassifikation sichert **`StratifiedKFold`** in jeder Falte denselben Klassenanteil [@kohavi1995cv]. Der Mittelwert über alle fünf Läufe (z. B. `ROC-AUC = 0,795 ± 0,011` für unseren Klinik-Random-Forest) entscheidet über Modell und Hyperparameter, ohne eine einzige Zeile von `X_test` zu berühren.
+- **Ausnahme bei Zeitstempeln oder Gruppen (Abbildung 5 unten):** Besitzen Daten eine **zeitliche Ordnung** (Finanzmärkte, Wetter, Kampagnen von 2008 bis 2010), darf nicht zufällig gemischt werden: Trainingsdaten müssen zeitlich vor den Validierungs- und Testdaten liegen (`TimeSeriesSplit`). Stammen mehrere Zeilen von **derselben Person** (z. B. mehrere Klinikbesuche), hält `GroupKFold` alle Einträge einer Person in derselben Falte zusammen.
 
 :::slides-and-book{minutes="3" subtitle="Robuste Datenaufteilung"}
 #### Stratifizierte 5-Fold Cross-Validation & Zeitlicher Split bei Zeitreihen
 
-![Zweiteiliges Schema zur Datenaufteilung: Oben Teil A zeigt die stratifizierte 5-Fold Cross-Validation auf den 70 % Trainingsdaten mit fünf Läufen, in denen das grüne Validierungs-Fünftel schrittweise von links nach rechts durchwandert und die vier blauen Fünftel trainieren, während rechts die 30 % unberührten Testdaten als gesperrter Testtresor nur einmal ganz am Schluß geöffnet werden; unten Teil B zeigt den zeitlichen Split bei Zeitstempeln, bei dem die Vergangenheit (z. B. Mai 2008 bis Juli 2009) das Training bildet und ausschließlich auf die Zukunft (2009 bis November 2010) getestet wird](/diagrams/06-cv-und-splits.drawio.svg)
+![Zweiteiliges Schema zur Datenaufteilung: Oben Teil A zeigt die stratifizierte 5-Fold Cross-Validation auf den 70 % Trainingsdaten mit fünf Läufen, in denen das grüne Validierungs-Fünftel schrittweise von links nach rechts durchwandert und die vier blauen Fünftel trainieren, während rechts die zurückgehaltenen Testdaten während aller fünf Läufe unberührt bleiben und nur einmal am Schluß ausgewertet werden; unten Teil B zeigt den zeitlichen Split bei Zeitstempeln, bei dem die Vergangenheit (z. B. Mai 2008 bis Juli 2009) das Training bildet und ausschließlich auf die Zukunft (2009 bis November 2010) getestet wird](/diagrams/06-cv-und-splits.drawio.svg)
 
-*Abbildung 4: Oben rotiert die **5-Fold Cross-Validation** fünfmal durch die Trainingsdaten, während der Testtresor rechts versiegelt bleibt [@kohavi1995cv]; unten erzwingt eine Zeitachse die strikte Trennung in Vergangenheit und Zukunft.*
+*Abbildung 5: Oben rotiert die **5-Fold Cross-Validation** fünfmal durch `X_train`, während `X_test` rechts unberührt bleibt [@kohavi1995cv]; unten trennt ein zeitlicher Split Vergangenheit und Zukunft.*
 
-> **Merksatz:** Nutzen Sie **stratifizierte 5-Fold Cross-Validation** für Modellwahl und Hyperparameter, **zeitliche Splits** bei Zeitstempeln und öffnen Sie den **Testtresor** erst ganz am Schluß für das fertige Siegermodell!
+> **Merksatz:** Stimmen Sie Modelle und Hyperparameter per **stratifizierter 5-Fold Cross-Validation** auf `X_train` ab (bzw. per **zeitlichem Split** bei Zeitreihen) und werten Sie `X_test` erst ein einziges Mal ganz am Schluß aus!
 <!-- notes -->
-Warum ist 5-Fold CV besser als ein einzelnes kleines Validierungsset? Weil bei 3.000 Trainingszeilen ein einzelnes 15-%-Validierungsset nur 450 Zeilen hätte und stark vom Zufall des Schnitts abhinge. Über 5 rotierende Läufe dient jede der 3.000 Trainingszeilen genau einmal als Prüfung, und wir sehen sofort an der Streuung (± 0,011), wie stabil der Algorithmus arbeitet!
+Der Vorteil gegenüber einem einzelnen kleinen Validierungsset liegt auf der Hand: Bei 5-Fold CV wird jede Trainingszeile genau einmal zur Validierung genutzt, und die Streuung zwischen den 5 Läufen zeigt sofort, wie stabil das Verfahren arbeitet.
 :::
 
 #### Hyperparameter effizient abstimmen: Warum Random Search besser sucht als Grid Search
 
-Wie findet man mit Kreuzvalidierung nun gute Hyperparameter? Zwei Verfahren stehen in `scikit-learn` bereit:
-- **Rastersuche (`GridSearchCV`):** Sie legen für drei Hyperparameter je `5` feste Stufen fest; der Computer probiert starr alle $5 \times 5 \times 5 = 125$ Gitterpunkte durch (bei 5-Fold CV also `625` Modelltrainings!).
-- **Zufallssuche (`RandomizedSearchCV`):** **James Bergstra und Yoshua Bengio (2012)** zeigten in einer berühmt gewordenen Arbeit, warum zufälliges Ziehen aus Wertebereichen dem starren Gitter fast immer überlegen ist [@bergstra2012randomsearch]: In der Praxis hängt die Modellgüte meist stark von *einem* wichtigen Hyperparameter ab (z. B. der Lernrate $\eta$) und kaum von einem zweiten. Ein `5 × 5`-Gitter mit `25` Versuchen testet trotz `25` Läufen nur **`5` verschiedene Lernraten** (weil es jede Lernrate fünfmal mit unwichtigen Nebenparametern wiederholt), während `RandomizedSearchCV` mit denselben `25` Versuchen **`25` verschiedene Lernraten** erkundet! *(Noch gezielter arbeiten heute Verfahren der **Bayes'schen Optimierung** wie `Optuna`, die aus bisherigen Versuchen lernen, wo vielversprechende Regionen liegen.)*
+Für die automatisierte Hyperparameter-Suche mittels Kreuzvalidierung bietet `scikit-learn` zwei Grundstrategien:
+- **Rastersuche (`GridSearchCV`):** Prüft alle Kombinationen vorgegebener fester Stufen (bei drei Parametern mit je `5` Stufen bereits $5 \times 5 \times 5 = 125$ Kombinationen, mit 5-Fold CV also `625` Modelltrainings).
+- **Zufallssuche (`RandomizedSearchCV`):** **James Bergstra und Yoshua Bengio (2012)** zeigten, warum eine zufällige Stichprobe aus Wertebereichen dem starren Gitter meist deutlich überlegen ist [@bergstra2012randomsearch]: Häufig bestimmt ein einziger Hyperparameter (etwa die Lernrate $\eta$) den Großteil der Leistung, während ein zweiter kaum Einfluß hat. Ein `5 × 5`-Gitter mit `25` Läufen prüft trotz `25` Versuchen nur **`5` verschiedene Lernraten**, während `RandomizedSearchCV` mit denselben `25` Versuchen **`25` verschiedene Lernraten** abdeckt. *(Aufwendigere Projekte nutzen ergänzend **Bayes'sche Optimierung** wie `Optuna`, die neue Kandidaten gezielt dort vorschlägt, wo bisherige Läufe erfolgreich waren.)*
 
 :::slides-only{minutes="2.5" subtitle="Hyperparameter-Optimierung"}
 ### Hyperparameter-Suche: Warum Random Search das starre Gitter schlägt
@@ -189,67 +205,65 @@ Wie findet man mit Kreuzvalidierung nun gute Hyperparameter? Zwei Verfahren steh
 <div class="ml-card">
 <strong>1. Starres Gitter (<code>GridSearchCV</code>)</strong>
 <ul>
-<li>Testet alle Kombinationen fester Stufen (z. B. <code>5 × 5 × 5 = 125</code> Modelle × 5 Folds = <code>625</code> Trainingsläufe).</li>
-<li><strong>Schwäche:</strong> Verschwendet viel Rechenzeit auf unwichtige Nebenparameter und prüft den wichtigsten Parameter nur auf wenigen Stufen!</li>
+<li>Prüft jede Kombination fester Stufen (z. B. <code>5 × 5 × 5 = 125</code> Modelle × 5 Folds = <code>625</code> Trainingsläufe).</li>
+<li><strong>Nachteil:</strong> Verwendet viel Rechenzeit auf unwichtige Nebenparameter und testet den wichtigsten Parameter nur auf wenigen Stufen.</li>
 </ul>
 </div>
 <div class="ml-card">
 <strong>2. Zufallssuche (<code>RandomizedSearchCV</code>) [@bergstra2012randomsearch]</strong>
 <ul>
-<li>Zieht eine feste Anzahl Kandidaten (z. B. <code>25</code> Kombinationen) zufällig aus Wertebereichen.</li>
-<li><strong>Vorteil:</strong> Prüft in 25 Läufen <strong>25 verschiedene Werte</strong> des wichtigsten Parameters statt nur 5 → findet gute Einstellungen deutlich schneller!</li>
+<li>Zieht eine vorgegebene Zahl von Kandidaten (z. B. <code>25</code> Kombinationen) zufällig aus Wertebereichen.</li>
+<li><strong>Vorteil:</strong> Prüft in 25 Läufen <strong>25 verschiedene Werte</strong> des wichtigsten Parameters statt nur 5 und findet gute Einstellungen deutlich effizienter.</li>
 </ul>
 </div>
 </div>
 
-> **Praxisregel:** Starten Sie mit guten Standardwerten, suchen Sie bei Bedarf mit **`RandomizedSearchCV(..., cv=5)`** auf den Trainingsdaten nach Verbesserungen und bewerten Sie erst das fertige `best_estimator_`-Modell einmalig auf `X_test`!
+> **Praxisregel:** Starten Sie mit bewährten Standardwerten, optimieren Sie bei Bedarf mit **`RandomizedSearchCV(..., cv=5)`** auf `X_train` und prüfen Sie erst das fertige `best_estimator_`-Modell einmalig auf `X_test`.
 <!-- notes -->
-Anschaulicher Vergleich von Bergstra & Bengio (2012): Bei einem 3x3-Schachbrett prüft man in 9 Versuchen nur 3 verschiedene X-Positionen. Setzt man 9 Punkte zufällig, prüft man 9 verschiedene X-Positionen! Und falls nur X wirklich zählt, hat man eine dreimal feinere Auflösung bei exakt denselben Rechenkosten.
+Anschauliches Bild nach Bergstra & Bengio (2012): Auf einem 3x3-Gitter testen 9 Punkte nur 3 verschiedene Werte auf der horizontalen Achse; 9 zufällig verteilte Punkte testen dagegen 9 verschiedene horizontale Werte bei exakt gleichem Rechenaufwand.
 :::
 
-### Data Leakage: Die gefährlichste Praxisfalle und wie man sie verhindert
+### Data Leakage: Die drei häufigsten Datenlecks und warum man `Pipeline` statt Handarbeit nutzt
 
-Unter **Data Leakage (*Datenleck*)** versteht man jedes unbeabsichtigte Einfließen von Informationen in das Modelltraining, die zum echten Vorhersagezeitpunkt im Alltag noch gar nicht vorliegen dürften [@kaufman2012leakage], [@kapoor2023leakage]. Das Heimtückische an Data Leakage ist: **Es erzeugt keine Fehlermeldung in Python, sondern scheinbar brillante Ergebnisse!** In der Praxis begegnen Ihnen vor allem drei Formen:
+Unter **Data Leakage (*Datenleck*)** versteht man jedes unbeabsichtigte Einfließen von Informationen in das Training, die zum realen Vorhersagezeitpunkt noch gar nicht verfügbar sind [@kaufman2012leakage; @kapoor2023leakage]. Besonders tückisch ist dabei: **Data Leakage erzeugt keine Fehlermeldung im Code, sondern künstlich überhöhte Genauigkeitswerte auf Trainings- und Testdaten.** Drei Hauptformen treten regelmäßig auf:
 
-1. **Vorverarbeitungs-Leck (*Preprocessing Leakage*):** Sie berechnen Mittelwert und Standardabweichung (`StandardScaler`), Ersatzwerte für Lücken (`SimpleImputer`), eine Merkmalsauswahl oder künstliche Minderheits-Punkte (`SMOTE`) **auf der gesamten Tabelle `X`, bevor `train_test_split` aufgerufen wird**. Damit steckt Wissen über die Verteilung und Ausreißer der Testmenge bereits in der Skalierung (und bei Kreuzvalidierung leckt die Validierungsscheibe in die vier Trainingsscheiben). Auf hochdimensionalen Tabellen mit wenigen Zeilen (z. B. Genexpressions- oder Fragebogendaten) kann allein eine Merkmalsauswahl *vor* dem Split aus reinem Zufallsrauschen über `90 %` scheinbare Test-Accuracy zaubern [@james2023islp], [@kapoor2023leakage]!
-2. **Zielvariablen-Leck aus der Zukunft (*Target Leakage*):** Eine Eingabespalte verrät indirekt schon das Ergebnis, weil sie erst *nach* oder *während* des Zielereignisses entsteht [@kaufman2012leakage]. Klassische Beispiele:
-   - In unserem Bank-Direktmarketing-Datensatz steht die Spalte **`duration`** (Dauer des Telefonats in Sekunden [@moro2014bank]): Bevor die Bank zum Hörer greift, um zu entscheiden, *wen* sie anrufen soll, ist die Gesprächsdauer selbstverständlich unbekannt! Wer nach fünf Sekunden auflegt (`duration = 5`), kauft kein Festgeld; wer zehn Minuten Konditionen bespricht (`duration = 600`), schließt häufig ab.
-   - In medizinischen Tabellen verrät mitunter eine Spalte `Antibiotikum_verabreicht` oder eine interne `Stations_ID` bereits die spätere Diagnose [@kapoor2023leakage].
-3. **Zeitliches, Gruppen- oder Duplikat-Leck (*Temporal / Group / Duplicate Leakage*):** Doppelte Zeilen vor dem Split landen gleichzeitig in Training und Test; mehrere Aufnahmen desselben Patienten werden zufällig auf Training und Test verteilt; oder zukünftige Wirtschaftsdaten (wie der Zins im Jahr 2010) stehen beim Zufalls-Split schon im Training für das Jahr 2008 bereit.
+1. **Vorverarbeitungs-Leck (*Preprocessing Leakage*):** Mittelwert und Streuung (`StandardScaler`), Lücken-Ersatzwerte (`SimpleImputer`), Merkmalsauswahl oder künstliche Minderheits-Beispiele (`SMOTE`) werden **auf der gesamten Tabelle `X` vor `train_test_split` berechnet**. Dadurch fließen Verteilung und Ausreißer von `X_test` in das Training ein [@james2023islp; @kapoor2023leakage].
+   - *Warum genügt es nicht, `X_train` einmal von Hand zu skalieren, statt eine `Pipeline` zu bauen?* Auf einem einzelnen Train/Test-Split funktioniert `scaler.fit_transform(X_train)` gefolgt von `scaler.transform(X_test)` tatsächlich fehlerfrei. Sobald Sie aber **5-Fold Cross-Validation** (`cross_val_score` oder `RandomizedSearchCV`) aufrufen, teilt Python `X_train` intern fünfmal neu in je vier Trainingsfalten und eine Validierungsfalte auf! Haben Sie ganz `X_train` vorher von Hand skaliert, steckt die jeweilige Validierungsfalte bereits im Mittelwert der Trainingsfalten. Nur eine **`scikit-learn`-`Pipeline`** führt `fit` automatisch **getrennt innerhalb jeder einzelnen Falte** nur auf den vier aktiven Trainingsfalten aus (vgl. **Anhang A**)!
+2. **Zielvariablen-Leck aus der Zukunft (*Target Leakage*):** Eine Spalte enthält Informationen, die erst *während* oder *nach* dem vorherzusagenden Ereignis entstehen [@kaufman2012leakage]. In unserem Bank-Direktmarketing-Datensatz ist das die Spalte **`duration`** (Dauer des geführten Telefonats in Sekunden [@moro2014bank]): Bevor das Callcenter entscheidet, wen es anruft, steht die Gesprächsdauer noch gar nicht fest; lange Telefonate spiegeln bereits das Verkaufsgespräch wider.
+3. **Zeitliches, Gruppen- oder Duplikat-Leck (*Temporal / Group / Duplicate Leakage*):** Doppelte Zeilen oder mehrere Messungen derselben Person landen gleichzeitig in `X_train` und `X_test`, oder zukünftige Marktdaten (etwa das Zinsniveau von 2010) stehen durch einen Zufalls-Split schon beim Training für das Jahr 2008 bereit.
 
-:::slides-only{minutes="3.5" subtitle="Systematische Schwäche Nr. 1"}
-### Data Leakage: Die drei gefährlichsten Datenlecks in der Praxis
+:::slides-only{minutes="3" subtitle="Typische Fehlerquelle in Phase 2"}
+### Data Leakage: Die drei häufigsten Datenlecks in Projekten
 <div class="ml-cols">
 <div class="ml-card">
 <strong>1. Vorverarbeitungs-Leck (Preprocessing)</strong>
 <ul>
-<li><code>StandardScaler</code>, Imputation oder Spaltenauswahl auf dem <strong>gesamten Datensatz vor dem Split</strong> berechnet.</li>
-<li>Test- und Validierungsscheiben fließen unsichtbar in das Training ein [@kapoor2023leakage].</li>
+<li><code>StandardScaler</code>, Imputation oder Spaltenauswahl auf dem <strong>gesamten Datensatz vor dem Split</strong> (oder vor der Kreuzvalidierung) berechnet [@kapoor2023leakage].</li>
 </ul>
 <strong style="display:block;margin-top:0.45rem;">2. Zukunftsspalten (Target Leakage) [@kaufman2012leakage]</strong>
 <ul>
-<li>Merkmal entsteht erst <em>nach</em> der Entscheidung (z. B. Anrufdauer <code>duration</code> beim Telefonmarketing oder Therapie-Code vor Diagnose).</li>
+<li>Merkmal entsteht erst <em>nach</em> der Entscheidung (z. B. Gesprächsdauer <code>duration</code> beim Telefonmarketing oder Therapie-Code vor Diagnose).</li>
 </ul>
 </div>
 <div class="ml-card">
 <strong>3. Zeit-, Gruppen- &amp; Duplikat-Leck</strong>
 <ul>
-<li><strong>Duplikate / gleicher Patient</strong> gleichzeitig in Train &amp; Test → Modell erkennt Personen statt Krankheitsmuster!</li>
-<li><strong>Zufalls-Split auf Zeitreihen:</strong> Zukunftsdaten verraten dem Training schon den morgigen Marktzustand.</li>
+<li><strong>Duplikate / gleiche Person</strong> gleichzeitig in <code>X_train</code> &amp; <code>X_test</code> → Modell erkennt Personen statt allgemeiner Muster.</li>
+<li><strong>Zufalls-Split auf Zeitreihen:</strong> Zukunftsdaten fließen in das Training vergangener Zeiträume ein.</li>
 </ul>
-<strong style="display:block;margin-top:0.45rem;color:#e0a952;">Alarmsignal in jedem Projekt</strong>
+<strong style="display:block;margin-top:0.45rem;color:#e0a952;">Typisches Warnsignal</strong>
 <ul>
-<li>Ungewöhnlich hohe Genauigkeit (<code>AUC &gt; 0,95</code>) oder eine einzelne verdächtig dominante Spalte in der Feature Importance!</li>
+<li>Unerwartet hohe Kennzahlen (<code>AUC &gt; 0,95</code>) oder eine einzelne auffällig dominante Spalte in der Feature Importance.</li>
 </ul>
 </div>
 </div>
 
-> **Merksatz:** Data Leakage wirft keinen Python-Fehler, sondern belohnt Sie im Labor mit Traumwerten, die am ersten Tag im Live-Betrieb zusammenbrechen!
+> **Merksatz:** Data Leakage löst keine Fehlermeldung aus, sondern führt auf Trainings- und Testdaten zu scheinbar sehr hohen Kennzahlen, die im realen Einsatz sofort einbrechen.
 <!-- notes -->
-Die goldene Detektivfrage gegen Target Leakage mitgeben: Bei JEDER einzelnen Spalte der Tabelle den Finger drauflegen und fragen: „Steht dieser exakte Zahlenwert in der Datenbank wirklich schon eine Sekunde BEVOR mein Modell im Alltag seine Vorhersage abgeben muß?" Falls nein -> Spalte sofort entfernen!
+Praktische Prüfregel gegen Target Leakage für jede einzelne Tabellenspalte: „Liegt genau dieser Zahlenwert in der Datenbank bereits vor, BEVOR das Modell im Alltag seine Entscheidung treffen muß?" Wenn nein, muß die Spalte vor dem Training entfernt werden.
 :::
 
-Der folgende kompakte Python-Ausschnitt zeigt, wie `make_pipeline` Vorverarbeitung, Modell und Kreuzvalidierung so verkapselt, daß `StandardScaler` und `SimpleImputer` in jedem einzelnen der fünf CV-Durchläufe **ausschließlich auf den jeweiligen vier Trainingsfalten** berechnet werden:
+Der folgende Python-Ausschnitt zeigt das saubere Standardmuster mit durchgehender Benennung `X_train`, `X_test`, `y_train`, `y_test`, bei dem `make_pipeline` Imputation und Skalierung in jedem Faltendurchlauf frisch auf den jeweiligen Trainingsfalten lernt:
 
 ```python
 from sklearn.model_selection import train_test_split, StratifiedKFold, RandomizedSearchCV
@@ -259,305 +273,383 @@ from sklearn.pipeline import make_pipeline
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score
 
-# 1. ZUERST Testtresor abspalten; 2. Vorverarbeitung IN die Pipeline legen
-X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.30, random_state=42, stratify=y)
+# 1. ZUERST unabhängige Testmenge abspalten; 2. Vorverarbeitung IN die Pipeline kapseln
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.30, random_state=42, stratify=y)
 pipe = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(),
                      RandomForestClassifier(n_estimators=200, random_state=42))
 params = {"randomforestclassifier__max_depth": [4, 6, 8, 12, None],
           "randomforestclassifier__min_samples_leaf": [1, 3, 5, 10]}
 
-# 3. Random Search mit stratifizierter 5-Fold CV NUR auf X_tr; erst danach 1x X_te prüfen
+# 3. Random Search mit 5-Fold CV NUR auf X_train; erst danach einmalig X_test auswerten
 cv5 = StratifiedKFold(5, shuffle=True, random_state=42)
-search = RandomizedSearchCV(pipe, params, n_iter=8, cv=cv5, scoring="roc_auc", random_state=42).fit(X_tr, y_tr)
-print("CV-AUC:", round(search.best_score_, 3), "| Test:", round(roc_auc_score(y_te, search.predict_proba(X_te)[:, 1]), 3))
+search = RandomizedSearchCV(pipe, params, n_iter=8, cv=cv5, scoring="roc_auc", random_state=42).fit(X_train, y_train)
+print("CV-AUC:", round(search.best_score_, 3), "| Test-AUC:", round(roc_auc_score(y_test, search.predict_proba(X_test)[:, 1]), 3))
 ```
 
-Durch diese Kapselung (vgl. **Anhang A** zu Pipelines in `scikit-learn`) ist Vorverarbeitungs-Leakage technisch ausgeschlossen: Selbst innerhalb der acht getesteten Hyperparameter-Kandidaten berechnet `RandomizedSearchCV` den Median und die Skalierung in jedem der $8 \times 5 = 40$ Faltendurchläufe frisch auf den jeweiligen Trainingszeilen, während `X_te` bis zur letzten Zeile unberührt bleibt.
+Damit werden Median und Skalierung in allen $8 \times 5 = 40$ Faltendurchläufen isoliert innerhalb der jeweiligen Trainingsfalten berechnet, während `X_test` erst in der letzten Zeile ein einziges Mal ausgewertet wird.
 
 :::slides-only{minutes="3" subtitle="Gegenmaßnahmen in Python"}
-### Lecksichere Architektur: Erst teilen, Zukunft prüfen, alles in `Pipeline`
+### Lecksichere Architektur: Warum `Pipeline` statt Handarbeit?
 <div class="ml-cols">
 <div class="ml-card">
-<strong>Die 4 Sicherheitsregeln gegen Data Leakage</strong>
+<strong>Vier Regeln gegen Data Leakage</strong>
 <ol>
-<li><strong>Zeitpunkt-Check je Spalte:</strong> Ist der Wert <em>vor</em> der Entscheidung bekannt? (Sonst löschen!)</li>
-<li><strong>Erst teilen, dann rechnen:</strong> <code>train_test_split</code> (bzw. Zeit-/Gruppen-Split) steht <strong>vor</strong> jeder Statistik.</li>
-<li><strong>Alles in <code>Pipeline</code>:</strong> Imputation, Skalierung &amp; One-Hot-Encoding gehören in <code>make_pipeline(...)</code>.</li>
-<li><strong>CV statt Test-Blick:</strong> <code>RandomizedSearchCV</code> arbeitet nur auf <code>X_tr</code>.</li>
+<li><strong>Zeitpunkt-Prüfung:</strong> Steht jede Spalte <em>vor</em> der Vorhersage fest? (Sonst entfernen!)</li>
+<li><strong>Erst teilen:</strong> <code>train_test_split</code> in <code>X_train</code> und <code>X_test</code> steht am Anfang.</li>
+<li><strong>Warum <code>Pipeline</code>?</strong> Bei 5-Fold CV wird <code>X_train</code> intern 5× geteilt: Nur <code>Pipeline</code> skaliert jede Trainingsfalte isoliert!</li>
+<li><strong>Endprüfung:</strong> <code>X_test</code> erst am Schluß einmalig auswerten.</li>
 </ol>
 </div>
 <div class="ml-card">
-<strong>Kompaktes Muster in <code>scikit-learn</code></strong>
-<pre style="font-size:0.70rem;line-height:1.34;margin-top:0.35rem;"><code>&#35; 1. Testtresor sofort versiegeln
-X_tr, X_te, y_tr, y_te = train_test_split(
+<strong>Standardmuster in <code>scikit-learn</code></strong>
+
+```python
+# 1. Testmenge zuerst abspalten
+X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.30, stratify=y, random_state=42)
-&#35; 2. Lecksichere Pipeline + 5-Fold CV auf X_tr
+# 2. Pipeline + 5-Fold CV nur auf X_train
 pipe = make_pipeline(
     SimpleImputer(), StandardScaler(), clf)
 search = RandomizedSearchCV(
     pipe, params, n_iter=10, cv=5, scoring="roc_auc"
-).fit(X_tr, y_tr)
-&#35; 3. Einmalige Endprüfung auf dem Testtresor
-auc = roc_auc_score(y_te, search.predict_proba(X_te)[:, 1])</code></pre>
+).fit(X_train, y_train)
+# 3. Einmalige Endprüfung auf X_test
+p_test = search.predict_proba(X_test)[:, 1]
+auc = roc_auc_score(y_test, p_test)
+```
+
 </div>
 </div>
 
-> **Merksatz:** Wenn jede Datentransformation innerhalb einer `scikit-learn`-`Pipeline` liegt und der Split der allererste Schritt ist, hat Vorverarbeitungs-Leakage keine Chance!
+> **Merksatz:** Kapseln Sie jede Datentransformation in `make_pipeline(...)`, damit Skalierung und Imputation auch innerhalb jeder Kreuzvalidierungs-Falte strikt getrennt bleiben.
 <!-- notes -->
-Auf das Code-Muster rechts hinweisen: Genau diese 8 Zeilen sind die universelle Schablone für jedes saubere Projekt im Semesterprojekt (Anhang D) und im Berufsleben!
+Den häufigen Denkfehler von Hand-Skalierung kurz betonen: Wer `X_train_scaled = scaler.fit_transform(X_train)` schreibt und danach `cross_val_score(clf, X_train_scaled, y_train, cv=5)` aufruft, hat bereits alle 5 Validierungsfalten in den Mittelwert einfließen lassen! In der Pipeline rechts passiert das nicht.
 :::
 
 :::slides-only{layout="section" minutes="0.5"}
 # Detaillierung II: Konfusionsmatrix, Fehlerkosten & Kurven
-## Warum Accuracy täuscht und wie der Schwellenwert Entscheidungen steuert
+## Fehlerarten trennen und Entscheidungen über den Schwellenwert steuern
 :::
 
 ### Konfusionsmatrix und die vier Grundmetriken der Klassifikation
 
-Warum verbirgt eine einzelne Zahl wie `76,0 %` Accuracy in der Notaufnahme oder `90,2 %` Accuracy im Direktmarketing das eigentliche Geschehen? Weil sie **zwei völlig unterschiedliche Arten von Fehlern** blind in denselben Topf wirft!
+Warum reicht eine einzelne Zahl wie `76,0 %` Accuracy in der Notaufnahme oder `90,2 %` Accuracy im Direktmarketing für eine fundierte Beurteilung nicht aus? Weil sie **zwei grundverschiedene Fehlerarten** ohne Unterscheidung zusammenzählt.
 
-Sobald wir Vorhersage (`0` oder `1`) und Realität (`0` oder `1`) in einer Vierfeldertafel gegenüberstellen, erhalten wir die **Konfusionsmatrix (*Confusion Matrix*)**. Das wohl einprägsamste Bild der Statistikgeschichte stammt von **Paul D. Ellis (2010)** [@ellis2010effectsize] und illustriert die vier Felder am Beispiel einer Schwangerschaftsdiagnose (Abbildung 5):
-- **True Positive ($\text{TP}$, richtig positiv):** Realität `1`, Vorhersage `1` (schwangere Frau erhält Befund *„schwanger"*; stationärer Notfall wird aufgenommen).
-- **True Negative ($\text{TN}$, richtig negativ):** Realität `0`, Vorhersage `0` (nicht schwangere Person erhält Befund *„nicht schwanger"*; ambulanter Fall geht heim).
-- **False Positive ($\text{FP}$, falsch positiv / *Fehler 1. Art / Fehlalarm*):** Realität `0`, Vorhersage `1` (Arzt sagt einem Mann: *„Sie sind schwanger!"*; gesunder Patient erhält einen vorsorglichen Zusatzcheck; Bank ruft einen Kunden an, der kein Festgeld möchte).
-- **False Negative ($\text{FN}$, falsch negativ / *Fehler 2. Art / übersehener Fall*):** Realität `1`, Vorhersage `0` (Ärztin sagt einer hochschwangeren Frau: *„Sie sind nicht schwanger!"*; akut kranker Notfall wird nach Hause geschickt; Betrugszahlung rutscht unbemerkt durch).
+Stellt man Vorhersage (`0` oder `1`) und tatsächliche Klasse (`0` oder `1`) in einer Vierfeldertafel gegenüber, erhält man die **Konfusionsmatrix (*Confusion Matrix*)**. Eine anschauliche Gegenüberstellung der vier Felder stammt von **Paul D. Ellis (2010)** [@ellis2010effectsize] am Beispiel einer Schwangerschaftsuntersuchung (Abbildung 6):
+- **True Positive ($\text{TP}$, richtig positiv):** Realität `1`, Vorhersage `1` (tatsächlich positiver Fall wird korrekt erkannt).
+- **True Negative ($\text{TN}$, richtig negativ):** Realität `0`, Vorhersage `0` (tatsächlich negativer Fall wird korrekt abgewiesen).
+- **False Positive ($\text{FP}$, falsch positiv / *Fehler 1. Art / Fehlalarm*):** Realität `0`, Vorhersage `1` (Arzt sagt einem Mann: *„Sie sind schwanger!"*; gesunde Person erhält einen Zusatzcheck; vergeblicher Werbeanruf).
+- **False Negative ($\text{FN}$, falsch negativ / *Fehler 2. Art / übersehener Fall*):** Realität `1`, Vorhersage `0` (Ärztin sagt einer hochschwangeren Frau: *„Sie sind nicht schwanger!"*; stationärer Notfall wird nach Hause geschickt; unentdeckter Betrug).
 
 :::slides-and-book{minutes="2.5" subtitle="Vierfeldertafel der Entscheidungen"}
 #### Zwei grundverschiedene Fehlerarten: False Positive vs. False Negative
 
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
-<img src="/figures/06-orig-schwangerschaft-konfusionsmatrix.jpeg" class="ml-book-tall" alt="Klassische viergeteilte Illustration der Konfusionsmatrix am Beispiel einer Schwangerschaftsuntersuchung nach Paul D. Ellis: Links oben True Negative (Arzt sagt männlichem Patienten: You're not pregnant), rechts oben False Positive / Type 1 Error (Arzt sagt männlichem Patienten: You're pregnant), links unten False Negative / Type 2 Error (Ärztin sagt hochschwangerer Patientin: You're not pregnant), rechts unten True Positive (Ärztin sagt hochschwangerer Patientin: You're pregnant)" style="max-height:208px;width:auto;background:#ffffff;padding:4px;border-radius:6px;" />
+<img src="/figures/06-orig-schwangerschaft-konfusionsmatrix.jpeg" class="ml-book-tall" alt="Viergeteilte Illustration der Konfusionsmatrix am Beispiel einer Schwangerschaftsuntersuchung nach Paul D. Ellis: Links oben True Negative (Arzt sagt männlichem Patienten: You're not pregnant), rechts oben False Positive / Type 1 Error (Arzt sagt männlichem Patienten: You're pregnant), links unten False Negative / Type 2 Error (Ärztin sagt hochschwangerer Patientin: You're not pregnant), rechts unten True Positive (Ärztin sagt hochschwangerer Patientin: You're pregnant)" style="max-height:208px;width:auto;background:#ffffff;padding:4px;border-radius:6px;" />
 <span style="font-size:0.72rem;line-height:1.22;"><strong>Quelle:</strong> Fehler 1. und 2. Art nach P. D. Ellis, <em>Effect Size FAQs / The Essential Guide to Effect Sizes</em> (2010) [@ellis2010effectsize].</span>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
-<strong>Die vier Ausgänge jeder binären Entscheidung</strong>
+<strong>Die vier Ausgänge einer binären Klassifikation</strong>
 <ul>
-<li><strong>TP &amp; TN (blau umrandet):</strong> Richtige Treffer auf Klasse <code>1</code> und Klasse <code>0</code>.</li>
-<li><strong>False Positive (FP, Typ-I-Fehler):</strong> <em>Fehlalarm</em> (gesunde Person wird nachuntersucht; vergeblicher Werbeanruf).</li>
-<li><strong>False Negative (FN, Typ-II-Fehler):</strong> <em>Übersehener Ernstfall</em> (kranker Notfall wird heimgeschickt; unentdeckter Betrug).</li>
+<li><strong>TP &amp; TN (blau umrandet):</strong> Korrekte Entscheidungen auf Klasse <code>1</code> und Klasse <code>0</code>.</li>
+<li><strong>False Positive (FP, Typ-I-Fehler):</strong> <em>Fehlalarm</em> (vorsorgliche Nachuntersuchung; vergeblicher Anruf).</li>
+<li><strong>False Negative (FN, Typ-II-Fehler):</strong> <em>Übersehener Fall</em> (kranker Notfall wird heimgeschickt; unentdeckter Betrug).</li>
 </ul>
 </div>
 <div class="ml-card">
-<strong>Warum Accuracy das verdeckt</strong>
+<strong>Grenze der Gesamt-Accuracy</strong>
 <ul>
-<li><code>Accuracy = (TP + TN) / Gesamt</code> behandelt <code>1 FP</code> und <code>1 FN</code> als <strong>exakt gleich schlimm</strong>!</li>
+<li><code>Accuracy = (TP + TN) / Gesamt</code> gewichtet <code>1 FP</code> und <code>1 FN</code> <strong>exakt gleich</strong>.</li>
 </ul>
 </div>
 </div>
 </div>
 
-> **Kernfrage vor jeder Modellbewertung:** Welcher der beiden Fehler ist in Ihrem Anwendungsfall teurer oder gefährlicher: ein **Fehlalarm (FP)** oder ein **übersehener Fall (FN)**?
+> **Leitfrage vor jeder Bewertung:** Welcher Fehler wiegt in Ihrer Anwendung schwerer: ein **Fehlalarm (FP)** oder ein **übersehener Fall (FN)**?
 <!-- notes -->
-Das Original-Meme aus den Vorlesungsfolien wirkt im Hörsaal sofort als Eselsbrücke fürs ganze Semester: Niemand vergißt danach mehr den Unterschied zwischen False Positive (Fehlalarm beim Mann) und False Negative (übersehene Hochschwangere)!
+Anhand dieser Darstellung prägt sich der Unterschied dauerhaft ein: Rechts oben der Fehlalarm (False Positive / Fehler 1. Art), links unten der übersehene echte Fall (False Negative / Fehler 2. Art).
 :::
 
-Aus den vier Zahlen $\text{TP}$, $\text{FP}$, $\text{FN}$ und $\text{TN}$ leiten sich vier gezielte Kennzahlen ab, die jeweils eine klar abgegrenzte Fachfrage beantworten [@fawcett2006roc], [@james2023islp]. Rechnen wir jede davon direkt an unserem **Klinik-Random-Forest aus Vorlesung 5** bei Standardschwelle `0,50` nach (`1.324` Testpatienten: `535` wirklich stationär `1`, `789` wirklich ambulant `0`; Modell liefert $\text{TP} = 346$, $\text{FN} = 189$, $\text{FP} = 129$, $\text{TN} = 660$):
+Aus $\text{TP}$, $\text{FP}$, $\text{FN}$ und $\text{TN}$ ergeben sich vier präzise Kennzahlen [@fawcett2006roc; @james2023islp]. Berechnen wir jede direkt an unserem **Klinik-Random-Forest aus Vorlesung 5** bei Standardschwelle `0,50` (`1.324` Testpatienten: `535` tatsächlich stationär `1`, `789` tatsächlich ambulant `0`; Modell liefert $\text{TP} = 346$, $\text{FN} = 189$, $\text{FP} = 129$, $\text{TN} = 660$):
 
-1. **Recall (*Trefferquote / Sensitivität / True Positive Rate, TPR*):** *„Von allen tatsächlich positiven Fällen ($\text{TP} + \text{FN}$), wie viele haben wir gefunden?"*
+1. **Recall (*Trefferquote / Sensitivität / True Positive Rate, TPR*):** *„Welchen Anteil aller tatsächlich positiven Fälle ($\text{TP} + \text{FN}$) erkennt das Modell?"*
    $$\text{Recall (Sensitivität)} = \frac{\text{TP}}{\text{TP} + \text{FN}} = \frac{346}{346 + 189} = \frac{346}{535} = \mathbf{64{,}7\,\%}$$
-   Wichtigste Kennzahl überall dort, wo **übersehene Fälle ($\text{FN}$) gefährlich oder sehr teuer sind** (Krebsvorsorge, Notaufnahme-Triage, Sicherheitstechnik).
-2. **Precision (*Präzision / Relevanz / Positive Predictive Value, PPV*):** *„Von allen Fällen, bei denen unser Modell Alarm geschlagen hat ($\text{TP} + \text{FP}$), wie viele stimmten wirklich?"*
+   Zentral überall dort, wo **übersehene Fälle ($\text{FN}$) schwerwiegende Folgen haben** (Medizin, Sicherheit).
+2. **Precision (*Präzision / Relevanz / Positive Predictive Value, PPV*):** *„Welcher Anteil aller positiven Alarme ($\text{TP} + \text{FP}$) ist tatsächlich positiv?"*
    $$\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}} = \frac{346}{346 + 129} = \frac{346}{475} = \mathbf{72{,}8\,\%}$$
-   Wichtigste Kennzahl überall dort, wo **Fehlalarme ($\text{FP}$) ärgerlich oder kostspielig sind** (Spam-Filter darf keine echte Bewerbungs-E-Mail löschen; automatische Kontosperrung im Urlaub).
-3. **Spezifität (*Specificity / True Negative Rate, TNR*):** *„Von allen tatsächlich negativen Fällen ($\text{TN} + \text{FP}$), wie viele haben wir korrekt in Ruhe gelassen?"*
+   Zentral überall dort, wo **Fehlalarme ($\text{FP}$) teuer oder unerwünscht sind** (Spam-Filter, Kontosperrung).
+3. **Spezifität (*Specificity / True Negative Rate, TNR*):** *„Welchen Anteil aller tatsächlich negativen Fälle ($\text{TN} + \text{FP}$) erkennt das Modell korrekt als negativ?"*
    $$\text{Spezifität} = \frac{\text{TN}}{\text{TN} + \text{FP}} = \frac{660}{660 + 129} = \frac{660}{789} = \mathbf{83{,}7\,\%}$$
-   Ihr Gegenstück `1 - Spezifität` ist die **Falsch-Positiv-Rate ($\text{FPR} = \text{FP}/(\text{TN}+\text{FP}) = 16{,}3\,\%$)**, also der Anteil gesunder Personen, die einen Fehlalarm erhalten.
-4. **F1-Score (*Harmonisches Mittel aus Precision und Recall*):** Würde man einfach den normalen Durchschnitt aus `100 %` Recall (*„schlage einfach bei jedem Menschen Alarm!"*) und `2 %` Precision bilden, ergäbe das stolze `51 %`. Das **harmonische Mittel** bestraft einseitige Extreme dagegen streng und wird nur dann hoch, wenn *beide* Werte solide sind:
+   Ihr Gegenstück `1 - Spezifität` ist die **Falsch-Positiv-Rate ($\text{FPR} = \text{FP}/(\text{TN}+\text{FP}) = 16{,}3\,\%$)**.
+4. **F1-Score (*Ausgewogener Kompromiß aus Precision und Recall*):** Das harmonische Mittel aus beiden Größen wird nur dann hoch, wenn *sowohl* Recall *als auch* Precision solide Werte erreichen:
    $$F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}} = 2 \cdot \frac{0{,}728 \cdot 0{,}647}{0{,}728 + 0{,}647} = \mathbf{0{,}685}$$
 
-*(Beachten Sie in `scikit-learn`: `confusion_matrix(y_true, y_pred)` ordnet Zeile `0` der Klasse `0` (`[TN, FP]`) und Zeile `1` der Klasse `1` (`[FN, TP]`) zu; über `.ravel()` entpacken Sie daher immer in der Reihenfolge `tn, fp, fn, tp = confusion_matrix(y_true, y_pred).ravel()`!)*
+*(Hinweis für `scikit-learn`: Über `tn, fp, fn, tp = confusion_matrix(y_test, y_pred).ravel()` entpacken Sie die vier Felder immer in dieser festen Reihenfolge.)*
 
-:::slides-only{minutes="3.5" subtitle="Die vier Klassifikations-Kennzahlen"}
+:::slides-only{minutes="3" subtitle="Die vier Klassifikations-Kennzahlen"}
 ### Precision, Recall, Spezifität & F1-Score am Notaufnahme-Beispiel
 <div class="ml-cols">
 <div class="ml-card">
-<strong>1. Recall (Sensitivität): Keine Kranken übersehen!</strong>
+<strong>1. Recall (Sensitivität): Positive Fälle finden</strong>
 <ul>
 <li><code>Recall = TP / (TP + FN)</code> = <code>346 / 535</code> = <strong>64,7 %</strong>.</li>
-<li>Fragt: <em>„Wie viel Prozent aller wirklich Kranken finden wir?"</em> (Zentral bei Triage, Krebs-Screening, Betrug).</li>
+<li>Fragt: <em>„Wie viel Prozent aller wirklich Kranken werden erkannt?"</em> (Wichtig bei Triage, Screening, Betrug).</li>
 </ul>
-<strong style="display:block;margin-top:0.45rem;">2. Precision: Keine falschen Alarme!</strong>
+<strong style="display:block;margin-top:0.45rem;">2. Precision: Fehlalarme begrenzen</strong>
 <ul>
 <li><code>Precision = TP / (TP + FP)</code> = <code>346 / 475</code> = <strong>72,8 %</strong>.</li>
-<li>Fragt: <em>„Wenn das Modell Alarm schlägt, wie oft stimmt er?"</em> (Zentral bei Spam-Filter, Kontosperrung).</li>
+<li>Fragt: <em>„Wenn das Modell Alarm gibt, wie oft stimmt er?"</em> (Wichtig bei Spam-Filter, Kontosperrung).</li>
 </ul>
 </div>
 <div class="ml-card">
-<strong>3. Spezifität: Gesunde korrekt entlasten</strong>
+<strong>3. Spezifität: Negative Fälle korrekt erkennen</strong>
 <ul>
 <li><code>Spezifität = TN / (TN + FP)</code> = <code>660 / 789</code> = <strong>83,7 %</strong>.</li>
-<li>Gegenstück: Falsch-Positiv-Rate <code>FPR = 1 − Spezifität = 16,3 %</code>.</li>
+<li>Ergänzung: Falsch-Positiv-Rate <code>FPR = 1 − Spezifität = 16,3 %</code>.</li>
 </ul>
-<strong style="display:block;margin-top:0.45rem;">4. F1-Score: Kompromiß in einer Zahl</strong>
+<strong style="display:block;margin-top:0.45rem;">4. F1-Score: Ausgewogener Kompromiß</strong>
 <ul>
 <li>Harmonisches Mittel <code>2 · (Prec · Rec) / (Prec + Rec)</code> = <strong>0,685</strong>.</li>
-<li>Wird nur hoch, wenn <strong>Precision und Recall gleichzeitig</strong> stimmen!</li>
+<li>Erreicht nur dann hohe Werte, wenn <strong>Precision und Recall zugleich</strong> hoch sind.</li>
 </ul>
 </div>
 </div>
 
-> **Einfache Eselsbrücke:** **Recall** schaut auf alle *wirklich Positiven* (Schutz vor Übersehen `FN`); **Precision** schaut auf alle *positiven Alarme* (Schutz vor Fehlalarm `FP`).
+> **Eselsbrücke:** **Recall** teilt durch alle *tatsächlich Positiven* (Schutz vor Übersehen `FN`); **Precision** teilt durch alle *positiven Vorhersagen* (Schutz vor Fehlalarm `FP`).
 <!-- notes -->
-Die Nenner klar kontrastieren: Bei Recall und Precision steht derselbe Zähler TP = 346 oben! Nur der Nenner wechselt: Teilen wir durch alle 535 tatsächlich stationären Patienten -> Recall (64,7 %). Teilen wir durch alle 475 vom Modell eingewiesenen Patienten -> Precision (72,8 %).
+Beide Brüche haben denselben Zähler TP = 346: Beim Recall steht unten die Gesamtzahl aller 535 wirklich stationären Patienten, bei der Precision steht unten die Zahl aller 475 vom Modell eingewiesenen Patienten.
 :::
 
-### Schwellenwert-Steuerung unter asymmetrischen Fehlerkosten: Das Klinik-Dilemma lösen
+### Wie senkt man den Schwellenwert konkret? Das Klinik-Problem aus VL 05 lösen
 
-Jetzt können wir unser offenes Problem aus **Vorlesung 5** ohne Nachtrainieren eines einzigen Baumes lösen! Unser Random Forest gibt für jeden Patienten zuerst eine Wahrscheinlichkeit $\hat{p} = P(y = 1 \mid x)$ zwischen `0` und `1` aus. Die voreingestellte Schwelle `t = 0,50` von `.predict(X_te)` unterstellt stillschweigend, daß ein Fehlalarm ($\text{FP}$, Kosten $C_{\text{FP}}$) und ein übersehener Notfall ($\text{FN}$, Kosten $C_{\text{FN}}$) **gleich schlimm** sind.
+Wie verändern wir nun konkret den Entscheidungsschwellenwert eines bereits trainierten Modells, um die `189` übersehenen Notfälle aus Vorlesung 5 deutlich zu senken?
+- Der Standardbefehl `rf.predict(X_test)` nutzt intern starr die Grenze `0,50`.
+- Statt dessen lesen wir über **`probs = rf.predict_proba(X_test)[:, 1]`** die geschätzten Wahrscheinlichkeiten für Klasse `1` (`stationär`) aus und vergleichen sie mit unserer selbst gewählten Schwelle $t$, in Python in einer einzigen Zeile:
+  `y_pred_30 = (rf.predict_proba(X_test)[:, 1] >= 0.30).astype(int)`
 
-In der Entscheidungstheorie gilt jedoch eine wunderbar einfache Formel für den **kostenoptimalen Schwellenwert $t^*$** (sofern die geschätzten Wahrscheinlichkeiten gut kalibriert sind):
+Welches $t^*$ ist optimal, wenn ein Fehlalarm die Kosten $C_{\text{FP}}$ und ein übersehener Fall die Kosten $C_{\text{FN}}$ verursacht? Für gut kalibrierte Wahrscheinlichkeiten liefert die Entscheidungstheorie den kostenoptimalen Schwellenwert:
 $$t^* = \frac{C_{\text{FP}}}{C_{\text{FP}} + C_{\text{FN}}}$$
-- Sind beide Fehler gleich teuer ($C_{\text{FP}} = C_{\text{FN}}$), ergibt sich $t^* = \frac{1}{1+1} = 0{,}50$.
-- Wiegt in der Notaufnahme das Übersehen eines stationär behandlungsbedürftigen Menschen beispielsweise **viermal schwerer** als eine vorsorgliche ärztliche Zweituntersuchung ($C_{\text{FN}} = 4 \cdot C_{\text{FP}}$), sinkt die optimale Schwelle auf $t^* = \frac{1}{1 + 4} = 0{,}20$ bis **`0,30`**!
+Sind beide Fehler gleich teuer ($C_{\text{FP}} = C_{\text{FN}}$), folgt $t^* = 0{,}50$. Wiegt ein übersehener stationärer Notfall jedoch z. B. viermal schwerer als eine vorsorgliche Nachuntersuchung ($C_{\text{FN}} = 4 \cdot C_{\text{FP}}$), sinkt die Schwelle auf `0,20` bis **`0,30`**. Abbildung 7 zeigt auf unseren `1.324` Klinik-Testpatienten: Durch Absenken auf **`t = 0,30`** steigt der **Recall von `64,7 %` auf `82,6 %`**, und die übersehenen Notfälle **halbieren sich von `189` auf `93`** (während die Precision von `72,8 %` auf `55,7 %` nachgibt):
 
-Abbildung 6 zeigt diesen Hebel live auf unseren `1.324` Klinik-Testfällen: Senken wir die Schwelle lediglich von `0,50` auf **`t = 0,30`**, klettert der **Recall von `64,7 %` auf `82,6 %`**, und die Zahl übersehener Notfälle **halbiert sich von `189` auf `93`**! Der Preis dafür ist transparent und beherrschbar: Die Precision sinkt von `72,8 %` auf `55,7 %`, weil mehr Grenzfälle vorsorglich untersucht werden:
-
-:::slides-and-book{minutes="3.5" subtitle="Versprechen aus VL 05 eingelöst"}
-#### Notaufnahme-Triage: Konfusionsmatrix & Rettung übersehener Notfälle über Schwelle t
-
+:::book-only
 ![Zweigeteilte Grafik auf den 1.324 Klinik-Testpatienten: Links die 2x2-Konfusionsmatrix des Random Forest bei Standardschwelle 0,50 mit TN = 660, FP = 129, rot hervorgehobenem FN = 189 übersehenen Notfällen (35,3 % verpaßt) und TP = 346 (Recall 64,7 %); rechts die Schwellenwert-Kurven von t = 0,10 bis 0,85, auf denen das Absenken der Schwelle von 0,50 auf die Klinik-Schwelle t = 0,30 den Recall von 64,7 % auf 82,6 % anhebt und die übersehenen Notfälle von 189 auf 93 halbiert, während Precision und Gesamt-Accuracy nachgeben](/figures/06-krankenhaus-konfusionsmatrix-schwelle.png)
 
-*Abbildung 6: Links die Fehlerbilanz unseres Random Forest aus Vorlesung 5 bei `t = 0,50`; rechts der Verlauf von Recall, Precision und Accuracy bei Veränderung der Entscheidungsschwelle $t$ [@sadikin2020ehr], [@fawcett2006roc].*
-
-> Statt ein neues Modell zu suchen, senken wir auf denselben Wahrscheinlichkeiten die Schwelle von `0,50` auf **`t = 0,30`**: Sofort steigt der Klinik-Recall von **`64,7 %` auf `82,6 %`**, und fast hundert zusätzliche Akutfälle werden rechtzeitig erkannt!
-<!-- notes -->
-Wichtige Praxisbotschaft: Das Modell selbst (die 200 Bäume im Random Forest) hat sich um kein einziges Bit verändert! Nur die Entscheidungsregel am Ausgang (`predict_proba >= 0.30` statt `0.50`) wurde an die medizinische Verantwortung angepaßt. Wichtig: Auch den Schwellenwert t wählt man in Projekten auf Validierungsdaten (CV) und prüft ihn danach auf X_test!
+*Abbildung 7: Links die Konfusionsmatrix bei `rf.predict(X_test)` (`t = 0,50`); rechts die Steuerung über `(rf.predict_proba(X_test)[:, 1] >= t)`: Bei `t = 0,30` steigt der Recall auf `82,6 %` [@sadikin2020ehr; @fawcett2006roc].*
 :::
 
-### ROC-Kurve vs. Precision-Recall-Kurve: Wann täuscht `ROC-AUC`?
+:::slides-only{minutes="3" subtitle="Lösung des Klinik-Problems aus VL 05 (189 → 93 Übersehene)"}
+### Schwellenwert mit `predict_proba` senken
+<img src="/figures/06-krankenhaus-konfusionsmatrix-schwelle.png" alt="Links Konfusionsmatrix bei Schwelle 0,50 mit 189 übersehenen Notfällen, rechts Schwellenkurve mit Halbierung auf 93 übersehene Notfälle bei t = 0,30" style="max-height:224px;width:auto;margin:0 auto 0.3rem auto;border-radius:6px;border:1px solid rgba(255,255,255,0.14);" />
+<div class="ml-cols">
+<div class="ml-stack">
+<div class="ml-card" style="padding:0.45rem 0.78rem;">
+<strong>1. Schwelle in Python senken (ohne Nachtrainieren)</strong>
+<ol>
+<li><code>p = rf.predict_proba(X_test)[:, 1]</code> liefert Wahrscheinlichkeiten <code>0..1</code> statt starrer Grenze <code>0,50</code> [@sadikin2020ehr].</li>
+<li><code>y_pred = (p &gt;= 0.30).astype(int)</code> stuft ab <code>30 %</code> Risiko als <em>stationär</em> ein.</li>
+</ol>
+</div>
+</div>
+<div class="ml-stack">
+<div class="ml-card" style="padding:0.45rem 0.78rem;">
+<strong>2. Passende Grenze <code>t</code> über Fehlerkosten wählen</strong>
+<ul>
+<li>Kostenformel [@fawcett2006roc]: <code>t* = C_FP / (C_FP + C_FN)</code> (bei <code>FN ≈ 2,3–4× FP</code> → <strong><code>t ≈ 0,20–0,30</code></strong>).</li>
+<li><strong>Effekt bei <code>t = 0,30</code>:</strong> Übersehene Notfälle halbieren sich (<strong><code>189 → 93</code></strong>, Recall <code>64,7 % → 82,6 %</code>).</li>
+</ul>
+</div>
+</div>
+</div>
 
-Wenn jedes $t$ ein anderes Paar aus Trefferquote und Fehlalarmen erzeugt, wie vergleicht man dann zwei Modelle **unabhängig von einem einzelnen Schwellenwert** über alle möglichen Schwellen $t \in [0, 1]$ hinweg? Dafür gibt es zwei Standardkurven (Abbildung 7):
+> Mit `predict_proba(X_test)[:, 1] >= t` erhöhen wir den Recall gezielt auf Kosten zusätzlicher Fehlalarme.
+<!-- notes -->
+Die zwei Schritte in der linken Box betonen: Das Modell selbst wird NICHT neu trainiert! Wir fragen mit predict_proba lediglich seine geschätzte Einweisungswahrscheinlichkeit ab und stufen ab 30 % statt erst ab 50 % vorsorglich zur ärztlichen Abklärung ein.
+:::
 
-1. **Die ROC-Kurve (*Receiver Operating Characteristic*, Fläche darunter: `ROC-AUC` [@fawcett2006roc]):** Trägt den **Recall ($\text{TPR}$)** auf der Y-Achse gegen die **Falsch-Positiv-Rate ($\text{FPR} = \text{FP} / (\text{FP} + \text{TN})$)** auf der X-Achse auf. Ein Zufallsmodell liegt auf der Diagonalen (`ROC-AUC = 0,500`), ein perfekter Sortierer erreicht `1,000`. Anschaulich ist der `ROC-AUC` exakt die Wahrscheinlichkeit, daß das Modell einem zufällig gezogenen positiven Fall einen höheren Score $\hat{p}$ gibt als einem zufällig gezogenen negativen Fall [@fawcett2006roc].
-2. **Die systematische Schwäche der ROC-Kurve bei seltenen Zielklassen (Takaya Saito & Marc Rehmsmeier, 2015 [@saito2015pr]):** Schauen Sie genau auf den Nenner der X-Achse: $\text{FPR} = \text{FP} / (\text{FP} + \mathbf{\text{TN}})$. Auf unserem Bank-Direktmarketing-Datensatz wollen `10.965` der `12.357` Testkunden *kein* Festgeld (`88,7 %` Negative). Erzeugt das Modell bei Schwelle `t = 0,10` stolze **`1.754` Fehlalarme** gegenüber `940` echten Käufern, sieht die Falsch-Positiv-Rate auf der ROC-Kurve mit $1.754 / 10.965 = \mathbf{16{,}0\,\%}$ trotzdem harmlos klein aus, weil die riesige Masse der `9.211` True Negatives den Nenner aufbläht (`ROC-AUC = 0,812`, Abbildung 7 links)!
-3. **Die ehrliche Alternative bei Klassenungleichgewicht: Die Precision-Recall-Kurve (`PR-AUC` / *Average Precision* [@saito2015pr]):** Sie ersetzt die X-Achse durch den **Recall** und die Y-Achse durch die **Precision ($\text{TP} / (\text{TP} + \text{FP})$)**, in der $\text{TN}$ überhaupt nicht vorkommt! Ihre Zufalls-Basislinie liegt nicht bei `0,50`, sondern exakt auf der **Grundquote der positiven Klasse** (hier `11,3 %` = `0,113`). Sofort zeigt Abbildung 7 rechts unverblümt (`PR-AUC = 0,488`), daß bei `67,5 %` Recall nur rund jeder dritte Anruf (`34,9 %` Precision) ein Treffer ist:
+### ROC-Kurve vs. Precision-Recall-Kurve: Wie liest man beide Diagramme?
 
-:::slides-and-book{minutes="3" subtitle="Kurven über alle Schwellenwerte"}
-#### ROC-Kurve vs. Precision-Recall-Kurve bei unbalancierten Daten (11,3 % Käufer)
+Um zwei Modelle unabhängig von einer einzelnen Schwelle über **alle möglichen Schwellenwerte $t$ zwischen `0` und `1`** zu vergleichen, verschiebt der Computer $t$ schrittweise von `1,00` bis `0,00` und zeichnet für jedes $t$ einen Punkt in ein Diagramm (Abbildung 8):
 
+1. **Links: Die ROC-Kurve (*Receiver Operating Characteristic*, Fläche darunter: `ROC-AUC` [@fawcett2006roc]):**
+   - **Y-Achse:** **Recall ($\text{TPR} = \text{TP} / (\text{TP} + \text{FN})$)**, also *wie viel Prozent aller tatsächlichen Käufer* erkannt werden.
+   - **X-Achse:** **Falsch-Positiv-Rate ($\text{FPR} = \text{FP} / (\text{FP} + \text{TN})$)**, also *wie viel Prozent aller Nicht-Käufer* fälschlich angerufen werden. Je weiter die Kurve links oben über der gestrichelten Zufallsdiagonalen (`0,500`) wölbt, desto besser sortiert das Modell (`1,000` = perfekt).
+   - **Warum wirkt die ROC-Kurve bei seltenen Zielklassen zu optimistisch?** Auf unserem Bank-Datensatz gibt es `10.965` Nicht-Käufer (`88,7 %` Negative). Ruft das Modell bei `t = 0,10` neben `940` Käufern auch **`1.754` Nicht-Käufer vergeblich an ($\text{FP}$)**, teilt die ROC-X-Achse diese `1.754` Fehlalarme durch alle `10.965` Nicht-Käufer: $\text{FPR} = 1.754 / 10.965 = \mathbf{16{,}0\,\%}$. Wegen des riesigen Nenners aus Nicht-Käufern bleibt der Punkt weit links, und `ROC-AUC = 0,812` sieht sehr hoch aus [@saito2015pr].
+2. **Rechts: Die Precision-Recall-Kurve (`PR-AUC` / *Average Precision* [@saito2015pr]):**
+   - **X-Achse:** **Recall** (`67,5 %` gefundene Käufer bei `t = 0,10`).
+   - **Y-Achse:** **Precision ($\text{TP} / (\text{TP} + \text{FP})$)**, also *wie viel Prozent der getätigten Anrufe tatsächlich zu einem Abschluß führen*. Hier kommen die tausenden korrekt ignorierten Nicht-Käufer ($\text{TN}$) gar nicht vor! Sofort sieht man am exakt selben Punkt `t = 0,10`, daß unter den `940 + 1.754 = 2.694` Anrufen nur **`34,9 %` Treffer** sind (`PR-AUC = 0,488` gegenüber der Zufalls-Grundquote von `11,3 %`):
+
+:::book-only
 ![Gegenüberstellung zweier Kurven desselben sauberen Bank-Marketing-Modells auf 12.357 Testkunden: Links die ROC-Kurve mit scheinbar hohem ROC-AUC = 0,812, auf der bei Schwelle t = 0,10 die Falsch-Positiv-Rate mit 16,0 % klein wirkt, obwohl dahinter 1.754 Fehlalarme stecken; rechts die Precision-Recall-Kurve mit PR-AUC = 0,488 gegenüber der Zufalls-Grundquote von 11,3 %, die am selben Punkt t = 0,10 ehrlich zeigt, daß bei 67,5 % Recall die Precision auf 34,9 % sinkt](/figures/06-roc-vs-pr-kurve.png)
 
-*Abbildung 7: Dasselbe Modell, zwei Perspektiven: Bei starkem Übergewicht der negativen Klasse (`88,7 %`) zeichnet die **ROC-Kurve** links ein rosiges Bild, während die **Precision-Recall-Kurve** rechts die tatsächliche Trefferdichte unter den Alarmen offenlegt [@fawcett2006roc], [@saito2015pr].*
-
-> **Faustregel nach Saito & Rehmsmeier (2015):** Nutzen Sie **`ROC-AUC`** bei annähernd ausgewogenen Klassen (wie `60:40` in der Klinik), wechseln Sie bei seltenen Zielklassen (`< 15–20 %`, Betrug, Marketing, seltene Diagnosen) aber zwingend auf die **Precision-Recall-Kurve (`PR-AUC`)**!
-<!-- notes -->
-Beide Punkte mit dem gelben Kreis verbinden: Es ist exakt dasselbe Modell am exakt selben Schwellenwert t = 0,10! Links jubelt man über 0,812 ROC-AUC und nur 16 % FPR; rechts sieht das Callcenter die echte Arbeitslast: Um zwei Drittel aller Käufer zu erwischen (67,5 % Recall), ist nur jeder dritte Anruf ein Treffer (34,9 % Precision)!
+*Abbildung 8: Jeder Kurvenpunkt entspricht einem Schwellenwert $t$: Links teilt die **ROC-X-Achse** die `1.754` Fehlalarme durch alle `10.965` Nicht-Käufer (`16,0 %` wirkt klein); rechts teilt die **PR-Y-Achse** die `940` Treffer direkt durch alle `2.694` Anrufe (`34,9 %` echte Trefferdichte) [@fawcett2006roc; @saito2015pr].*
 :::
 
-:::slides-only{minutes="3" subtitle="Orientierung für Projekte"}
-### Kompakter Metrik-Wegweiser: Welche Kennzahl für welche Frage?
+:::slides-only{minutes="2" subtitle="Modellvergleich über alle Schwellenwerte (1/2)"}
+### Die ROC-Kurve: Aufbau & warum sie bei seltenen Klassen täuscht
+<div class="ml-cols">
+<div class="ml-img-card">
+<img src="/figures/06-roc-kurve-einzeln.png" alt="ROC-Kurve des Bank-Marketing-Modells mit ROC-AUC = 0,812 und Markierung bei t = 0,10 (Recall 67,5 %, FPR 16,0 % entspricht 1.754 Fehlalarmen)" style="max-height:248px;width:auto;border-radius:6px;" />
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Wie liest man die ROC-Kurve [@fawcett2006roc]?</strong>
+<ol>
+<li><strong>Entstehung:</strong> Man verschiebt die Schwelle <code>t</code> von <code>1,00</code> bis <code>0,00</code>; jedes <code>t</code> ergibt einen Kurvenpunkt.</li>
+<li><strong>Achsen &amp; Fläche (<code>ROC-AUC</code>):</strong> <strong>Y = Recall</strong> (<code>% erkannter Käufer</code>) gegen <strong>X = Falsch-Positiv-Rate</strong> <code>FP / (FP + TN)</code> (<code>0,50</code> = Zufall, <code>1,00</code> = perfekt).</li>
+<li><strong>Schwäche bei seltenen Klassen (<code>t = 0,10</code>) [@saito2015pr]:</strong> <code>1.754</code> Fehlalarme geteilt durch <strong>alle <code>10.965</code> Nicht-Käufer</strong> ergibt nur <code>16,0 %</code>; die vielen <code>TN</code> lassen <code>ROC-AUC = 0,812</code> sehr hoch wirken!</li>
+</ol>
+</div>
+</div>
+</div>
 
-| Ihre Situation & Fehlerstruktur | Falsche Metrik | Richtige Leitmetrik |
-|---|---|---|
-| **Ausgewogene Klassen (`~50:50`), gleiche Fehlerkosten** | Nur Trainings-Accuracy | **Test-Accuracy** &amp; **`ROC-AUC`** [@fawcett2006roc] |
-| **Seltene Zielklasse (`< 15 %`, Betrug, Marketing, Seltene Krankheit)** | Accuracy (`99 %` durch Nichtstun!) &amp; alleiniger `ROC-AUC` | **`PR-AUC`** (*Average Precision*) &amp; **F1-Score** [@saito2015pr] |
-| **Übersehen (`FN`) ist gefährlich / extrem teuer** *(Notaufnahme, Screening, Bauteilriß)* | Standardschwelle `0,50` | **Hoher Recall** (z. B. `≥ 85 %`) durch **niedrigere Schwelle `t`** |
-| **Fehlalarm (`FP`) ist teuer / unzumutbar** *(Spam-Löschung, automatische Kontosperre)* | Nur Recall maximieren | **Hohe Precision** durch **höhere Schwelle `t`** |
-| **Konkrete Euro-Beträge für `FP` und `FN` bekannt** | Abstrakte Statistikmaße | **Direkte Kosten-/Gewinnfunktion in €** über `t` optimieren! |
-
-> **Merksatz:** Wählen Sie Ihr Basismodell über **`ROC-AUC` bzw. `PR-AUC`** aus und legen Sie anschließend den **Schwellenwert `t`** nach den realen Fehlerkosten Ihres Einsatzgebiets fest!
+> **Merksatz zur ROC-Kurve:** Bei ausgewogenen Klassen (`~50:50`) ist **`ROC-AUC`** ein gutes Gesamtmaß; bei einem großen Überschuß an Negativen (`TN`) verdeckt die X-Achse jedoch tausende Fehlalarme.
 <!-- notes -->
-Diese Tabelle direkt als Spickzettel für das eigene Semesterprojekt empfehlen: In Schritt 1 des Projekts (Problem Framing) muß genau diese Zeile festgelegt werden, noch bevor die erste Zeile Modellcode entsteht!
+Schritt für Schritt am gelben Punkt t = 0,10 zeigen: Das Modell ruft 1.754 Menschen vergeblich an (FP). Weil im Nenner der ROC-X-Achse aber alle 10.965 Nicht-Käufer der Datenbank stehen (1.754 / 10.965 = 16,0 %), bleibt der Punkt weit links und die Kurve sieht scheinbar hervorragend aus.
+:::
+
+:::slides-only{minutes="2" subtitle="Modellvergleich über alle Schwellenwerte (2/2)"}
+### Die Precision-Recall-Kurve: Ehrliche Trefferquote bei seltenen Klassen
+<div class="ml-cols">
+<div class="ml-img-card">
+<img src="/figures/06-pr-kurve-einzeln.png" alt="Precision-Recall-Kurve desselben Bank-Marketing-Modells mit PR-AUC = 0,488 gegenüber 11,3 % Zufalls-Grundquote und Markierung bei t = 0,10 (Recall 67,5 %, Precision 34,9 % aus 940 Treffern bei 2.694 Anrufen)" style="max-height:248px;width:auto;border-radius:6px;" />
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Was macht die PR-Kurve anders [@saito2015pr]?</strong>
+<ol>
+<li><strong>Andere Y-Achse:</strong> Zeigt über alle Schwellen <code>t</code> den <strong>Recall (X)</strong> direkt gegen die <strong>Precision (Y)</strong> <code>TP / (TP + FP)</code>.</li>
+<li><strong>Kein <code>TN</code>-Polster:</strong> Die <code>9.211</code> gar nicht erst angerufenen Nicht-Käufer (<code>TN</code>) fallen aus der Formel weg (Zufallslinie = <strong>Grundquote <code>11,3 %</code></strong>).</li>
+<li><strong>Gleicher Punkt <code>t = 0,10</code> ehrlich gelesen:</strong> Unter <code>940 + 1.754 = 2.694</code> Anrufen sind nur <strong><code>34,9 %</code> Abschlüsse</strong> (fast zwei Drittel Fehlalarme, <code>PR-AUC = 0,488</code>).</li>
+</ol>
+</div>
+</div>
+</div>
+
+> **Leseregel nach Saito & Rehmsmeier (2015):** Sobald die gesuchte Zielklasse selten ist (`< 15–20 %`), nutzen Sie die **Precision-Recall-Kurve (`PR-AUC`)**, weil sie direkt zeigt, wie viele Alarme echte Treffer sind!
+<!-- notes -->
+Der direkte Vergleich mit der vorherigen Folie bringt den Aha-Moment: Es ist exakt dasselbe Modell und exakt derselbe gelbe Punkt t = 0,10! Aber hier fragt die Y-Achse aus Sicht des Callcenters: „Wie viel Prozent unserer 2.694 Anrufe führen wirklich zum Abschluß?" Antwort: 34,9 %.
+:::
+
+Und wie geht man vor, wenn für Fehlalarme und echte Treffer **konkrete Euro-Beträge** vorliegen? Dann braucht man keinen abstrakten Kompromiß wie den F1-Score zu schätzen, sondern rechnet für jeden Kandidaten-Schwellenwert $t$ (z. B. in `0,01`-Schritten auf Validierungsdaten) aus den Feldern $\text{TP}(t)$ und $\text{FP}(t)$ direkt den wirtschaftlichen Gesamtwert aus:
+$$\text{Gesamtgewinn}(t) = \text{TP}(t) \cdot \text{Netto-Ertrag je Treffer} - \text{FP}(t) \cdot \text{Kosten je Fehlalarm}$$
+*(bzw. minimiert die Gesamtkosten $\text{FN}(t) \cdot C_{\text{FN}} + \text{FP}(t) \cdot C_{\text{FP}}$)* und wählt genau dasjenige $t^*$, bei dem der Euro-Gewinn am höchsten bzw. der Gesamtschaden am kleinsten ist!
+
+:::slides-only{minutes="3" subtitle="Orientierung für Projekte"}
+### Metrik-Wegweiser & Optimierung mit Euro-Beträgen
+
+| Projektsituation | Ungeeignet | Richtige Vorgehensweise |
+|---|---|---|
+| **Ausgewogene Klassen (`~50:50`)** | Nur Train-Acc | **Test-Accuracy** &amp; **`ROC-AUC`** [@fawcett2006roc] |
+| **Seltene Zielklasse (`< 15 %`)** | Accuracy / nur `ROC-AUC` | **`PR-AUC`** (*Average Precision*) &amp; **F1-Score** [@saito2015pr] |
+| **Übersehen (`FN`) kritisch** *(Triage)* | Schwelle `0,50` | **Mindest-Recall** vorgeben → Schwelle `t` via `predict_proba` senken |
+| **Fehlalarm (`FP`) kritisch** *(Spam)* | Nur Recall | **Hohe Precision** erzwingen → Schwelle `t` anheben |
+| **Fehlerkosten &amp; Nutzen bezifferbar** *(z. B. Kampagne, Kredit)* | Abstrakte Maße | Für jedes `t`: **`Gewinn(t) = TP(t)·Netto-Ertrag − FP(t)·FP-Kosten`** berechnen &amp; Maximum `t*` wählen! |
+
+> **Merksatz:** Wählen Sie das beste Wahrscheinlichkeitsmodell über **`ROC-AUC` bzw. `PR-AUC`** und bestimmen Sie danach den **Schwellenwert `t*`** über Ihre fachliche Kosten- oder Gewinnformel.
+<!-- notes -->
+Auf die unterste Zeile besonders hinweisen: Sobald die Fachabteilung sagen kann, was ein Fehlalarm (FP) kostet und was ein Treffer (TP) bringt, übersetzt diese einfache Summenformel jede Konfusionsmatrix direkt in Euro, genau wie wir es gleich in der Direktmarketing-Case-Study tun!
 :::
 
 :::slides-only{layout="section" minutes="0.5"}
 # Detaillierung III: Satz von Bayes & Prävalenz-Falle
-## Warum ein „99 %-Test" zu 83 % Fehlalarme liefern kann
+## Mengendiagramm, Corona-Schnelltest & natürliche Häufigkeiten
 :::
 
-### Bayes'sches Denken, natürliche Häufigkeiten und die Prävalenz-Falle
+### Satz von Bayes: Mengendiagramm, 3-Schritt-Rechenweg und Corona-Schnelltests
 
-Kehren wir nun zu unserem zweiten Eingangs-Rätsel zurück, an dem selbst erfahrene Fachleute regelmäßig scheitern. Berühmt wurde das Phänomen durch eine klassische medizinische Untersuchung von **David M. Eddy (1982)** zur Brustkrebs-Diagnostik [@eddy1982clinical]: Bei einer Grundquote von `1 %` in der untersuchten Gruppe, rund `80 %` Sensitivität und `90 %` Spezifität lag die wahre Erkrankungswahrscheinlichkeit nach einem positiven Befund unter **`8 %` (`7,7 %`)**; dennoch schätzten **95 von 100 befragten Ärzten** sie fälschlich auf rund **`75 %`**, weil sie Sensitivität und Vorhersagewert verwechselten!
+Betrachten wir nun die **Prävalenz-Falle (*Base-Rate Fallacy*)**, die **Thomas Bayes (1763)** [@bayes1763essay] mathematisch begründete und **David M. Eddy (1982)** [@eddy1982clinical] in der Medizin berühmt machte: In Eddys Untersuchung zur Brustkrebs-Diagnostik (`1 %` Grundquote / Prävalenz, rund `80 %` Sensitivität und `90 %` Spezifität) lag die tatsächliche Erkrankungswahrscheinlichkeit bei einem positiven Befund nur bei **`7,7 %`**; dennoch schätzten **95 von 100 befragten Ärzten** sie auf rund **`75 %`**, weil sie `Pr(Test + | Krank)` (Sensitivität) mit der umgekehrten Frage `Pr(Krank | Test +)` verwechselten! Selbst bei unserem noch genaueren Eingangs-Beispiel (`1 %` Prävalenz, `99 %` Sensitivität, `95 %` Spezifität) beträgt die wahre Trefferquote nur **`16,7 %`**.
 
-Prüfen wir denselben Effekt an einem noch großzügigeren, glatten Screening-Beispiel aus unserem Eingangs-Hook:
-- In einer beschwerdefreien Bevölkerungsgruppe hat **`1 %`** der untersuchten Personen tatsächlich die Erkrankung (**Grundquote / *Prävalenz*** = `1 %`, also `99 %` gesund).
-- Ist eine Person krank, schlägt der Test sogar zu **`99 %`** positiv an (**Sensitivität / Recall** = `99 %`).
-- Ist eine Person gesund, gibt der Test zu **`95 %`** korrekt Entwarnung (**Spezifität** = `95 %`, das heißt in `5 %` der Fälle entsteht ein Fehlalarm).
-- **Frage:** *Eine Person aus dieser Gruppe erhält ein positives Testergebnis. Mit welcher Wahrscheinlichkeit hat sie die Krankheit wirklich?*
-
-Auch bei diesen glatten `99 % / 95 %`-Zahlen tippen fast alle Befragten spontan auf über **`80 %` bis `95 %`**. Das wahre Ergebnis lautet jedoch: **nur `16,7 %` (exakt ein Sechstel; fünf von sechs positiven Befunden sind Fehlalarme!)**.
-
-Warum irrt die menschliche Intuition hier so gewaltig, und wie lösen Sie jedes solche Problem in dreißig Sekunden im Kopf ohne Taschenrechner? Der Psychologe **Gerd Gigerenzer und Ulrich Hoffrage (1995)** wiesen nach, daß unser Gehirn bedingte Prozentzahlen schlecht verrechnet, bei **natürlichen Häufigkeiten (*Natural Frequencies*)** an `1.000` konkreten Personen aber sofort fehlerfrei urteilt [@gigerenzer1995frequencies] (Abbildung 8):
-1. Stellen Sie sich **`1.000` untersuchte Personen** im Wartezimmer vor.
-2. Wegen der Grundquote von `1 %` sind darunter **`10` Personen wirklich krank** und **`990` Personen wirklich gesund**.
-3. Von den `10` Kranken erkennt der Test (`99 %` Sensitivität) fast alle: **`9,9 ≈ 10` echte Treffer ($\text{TP}$)**.
-4. Von den `990` Gesunden erhalten `95 %` korrekt Entwarnung (`940,5`), aber `5 %` erhalten einen Fehlalarm: $0{,}05 \times 990 = \mathbf{49{,}5 \approx 50}$ **Fehlalarme ($\text{FP}$)**!
-5. Insgesamt piept das Testgerät also bei $9{,}9 + 49{,}5 = \mathbf{59{,}4 \approx 60}$ Personen. Darunter befinden sich aber nur `9,9` tatsächlich Kranke:
-   $$\text{Wahre Trefferquote (Precision / PPV)} = \frac{9{,}9}{9{,}9 + 49{,}5} = \frac{9{,}9}{59{,}4} = \mathbf{16{,}7\,\%}$$
-
-:::slides-only{minutes="3" subtitle="Systematische Denk- & Praxis-Falle"}
-### Das Screening-Rätsel (nach Eddy, 1982): Warum „99 % Sensitivität" täuschen
+:::slides-only{minutes="2.5" subtitle="Grundproblem bedingter Wahrscheinlichkeiten"}
+### Das Screening-Problem (nach Eddy, 1982): Zwei Richtungen nicht verwechseln
 <div class="ml-cols">
 <div class="ml-card">
-<strong>Die Ausgangslage (Screening / Betrugsfilter)</strong>
+<strong>Bekannte Testeigenschaften (Herstellerangaben)</strong>
 <ul>
-<li><strong>Grundquote (Prävalenz):</strong> Nur <code>1 %</code> aller Fälle sind wirklich positiv (<code>99 %</code> sind gesund / regulär).</li>
-<li><strong>Sensitivität (Recall):</strong> <code>99 %</code> aller Kranken werden erkannt.</li>
-<li><strong>Spezifität:</strong> <code>95 %</code> aller Gesunden erhalten Entwarnung (also <code>5 %</code> Fehlalarmrate).</li>
-<li><strong>Der Test schlägt Alarm (+):</strong> Wie wahrscheinlich ist die Person wirklich krank?</li>
+<li><strong>Grundquote (Prävalenz) <code>Pr(Krank)</code>:</strong> Anteil tatsächlich Erkrankter in der Gruppe (z. B. <code>1 %</code>).</li>
+<li><strong>Sensitivität <code>Pr(Test + | Krank)</code>:</strong> Anteil erkannter Fälle unter den Kranken (z. B. <code>99 %</code>).</li>
+<li><strong>Spezifität <code>Pr(Test − | Gesund)</code>:</strong> Anteil korrekter Entwarnungen unter Gesunden (z. B. <code>95 %</code> → <code>5 %</code> Fehlalarmrate).</li>
 </ul>
 </div>
 <div class="ml-card">
-<strong>Menschliche Schätzung vs. Realität</strong>
+<strong>Gesuchte Größe im Alltag: <code>Pr(Krank | Test +)</code></strong>
 <ul>
-<li><strong>Historischer Befund (Eddy, 1982 [@eddy1982clinical]):</strong> Bei <code>1 %</code> Prävalenz (<code>~80 %</code> Sens. / <code>~90 %</code> Spez.) tippten <strong>95 von 100 Ärzten auf ~75 %</strong> (wahrer Wert: nur <strong>7,7 %</strong>!).</li>
-<li><strong>Selbst bei unserem <code>99 % / 95 %</code>-Test [@bayes1763essay]:</strong> Wahrer Wert nur <strong>16,7 %</strong> (5 von 6 Alarmen sind falsch!).</li>
-<li><strong>Prävalenz-Falle (<em>Base-Rate Fallacy</em>):</strong> Die <code>5 %</code> Fehlalarme treffen auf die <strong>99-mal größere Gruppe der Gesunden</strong>!</li>
+<li><strong>Befund von Eddy (1982) [@eddy1982clinical]:</strong> Bei <code>1 %</code> Prävalenz (<code>~80 %</code> Sens. / <code>~90 %</code> Spez.) schätzten <strong>95 von 100 Ärzten ~75 %</strong>; der wahre Wert betrug nur <strong>7,7 %</strong>.</li>
+<li><strong>Auch bei <code>99 % / 95 %</code> [@bayes1763essay]:</strong> Wahrer Wert nur <strong>16,7 %</strong> (5 von 6 Alarmen sind Fehlalarme).</li>
+<li><strong>Ursache:</strong> Die <code>5 %</code> Fehlalarme treffen auf die <strong>99-mal größere Gruppe der Gesunden</strong>!</li>
 </ul>
 </div>
 </div>
 
-> **Merksatz:** Ein noch so empfindlicher Klassifikator erzeugt bei seltenen Ereignissen überwiegend Fehlalarme, solange seine Spezifität nicht extrem nahe an `100 %` liegt oder eine zweite Prüfstufe folgt!
+> **Kernunterscheidung:** `Pr(Test + | Krank)` (*Sensitivität*) und `Pr(Krank | Test +)` (*Zuverlässigkeit eines positiven Befunds*) sind zwei völlig verschiedene Wahrscheinlichkeiten!
 <!-- notes -->
-Im Hörsaal zuerst kurz per Handzeichen abstimmen lassen: „Wer tippt auf über 90 %? Wer auf 50 bis 90 %? Wer auf unter 25 %?" Fast immer tippt die große Mehrheit auf > 80 %. Dieser Aha-Moment bleibt dauerhaft hängen!
+Genau diese Verwechslung der Bedingungsrichtung ist der Kern der Prävalenz-Falle: „Fast jeder Kranke hat einen positiven Test" bedeutet bei seltenen Krankheiten eben NICHT „Fast jeder positive Test stammt von einem Kranken"!
 :::
 
-Wie rettet man ein solches System nun in der Medizin, bei Dopingkontrollen oder in der Betrugsabwehr? Durch **zweistufiges Prüfen (*Bayes'sches Updating*)** (Abbildung 8 rechts): Schickt man ausschließlich die `~60` positiv getesteten Personen zu einem **unabhängigen zweiten Bestätigungstest** mit denselben Kennwerten (`99 %` Sensitivität, `95 %` Spezifität), starten diese `60` Personen nicht mehr mit `1 %` Grundquote, sondern bereits mit **`16,7 %` Vorwahrscheinlichkeit**! Der zweite Test erkennt erneut fast alle `10` Kranken (`9,8`), halbiert und siebt von den `49,5` Fehlalarmen aber `95 %` aus (nur noch $0{,}05 \times 49{,}5 = \mathbf{2{,}5}$ doppelte Fehlalarme): Damit springt die Zuverlässigkeit von `16,7 %` auf $9{,}80 / (9{,}80 + 2{,}48) = \mathbf{79{,}8\,\%}$! *(Genau deshalb folgt auf einen schnellen Antigen- oder Mammographie-Suchtest ein unabhängiger PCR- bzw. Biopsie-Bestätigungstest und auf einen KI-Kreditkartenalarm eine Push-Bestätigung auf Ihrem Smartphone!)*
+Warum das passiert und wie man `Pr(Krank | Test +)` sowie die Fehlalarmquote `Pr(Gesund | Test +)` Schritt für Schritt ausrechnet, zeigt Abbildung 9 links als **Mengendiagramm** und rechts als **zweipfadiges 3-Schritt-Flußdiagramm** am Beispiel eines **Corona-Antigen-Schnelltests** mit den typischen Mindestkriterien des Paul-Ehrlich-Instituts und RKI (**`80 %` Sensitivität**, **`97 %` Spezifität**, also `3 %` Fehlalarmrate unter Nicht-Infizierten):
 
-:::slides-and-book{minutes="3.5" subtitle="Auflösung nach Gigerenzer & Hoffrage (1995)"}
-#### Die Prävalenz-Falle im 1.000-Personen-Häufigkeitsbaum & Rettung durch den 2. Test
+1. **Schritt 1 (Multiplizieren auf beiden Pfaden):** Im **Sommer bei niedriger Inzidenz (`0,5 %` Prävalenz**, `Pr(Krank) = 0,005`, `Pr(Gesund) = 0,995`) liefern die Kranken `0,005 · 0,80 = 0,0040` echte Treffer (`0,40 %` aller Menschen), die `99,5 %` Gesunden dagegen `0,995 · 0,03 = 0,02985` Fehlalarme (`2,99 %` aller Menschen, rotes Feld im Mengendiagramm!).
+2. **Schritt 2 (Addieren):** Zusammen erhalten `Pr(Test +) = 0,0040 + 0,02985 = 0,03385` (`3,39 %`) aller Getesteten einen positiven Streifen (gestrichelter Rahmen im Mengendiagramm).
+3. **Schritt 3 (Teilen durch `Pr(Test +)`):** Der Anteil tatsächlich Infizierter an allen positiven Schnelltests beträgt im Sommer nur `0,0040 / 0,03385` = **`11,8 %`**, während **`88,2 %`** (`0,02985 / 0,03385`) Fehlalarme sind (weshalb im Sommer zwingend ein PCR-Bestätigungstest folgte!).
+- **Kontrast in einer Winterwelle oder bei klaren Symptomen (`15 %` Prävalenz, `Pr(Krank) = 0,15`):** Exakt derselbe Schnelltest liefert nun `0,15 · 0,80 = 0,1200` echte Treffer gegen nur `0,85 · 0,03 = 0,0255` Fehlalarme $\Rightarrow 0{,}1200 / 0{,}1455 = \mathbf{82{,}5\,\%}$ **echte Trefferquote** (nur `17,5 %` Fehlalarme)!
+
+:::slides-and-book{minutes="3.5" subtitle="Flächenbild & 3-Schritt-Flußdiagramm"}
+#### Satz von Bayes im Mengendiagramm & 3-Schritt-Flußdiagramm (Corona-Schnelltest)
+
+![Zweigeteiltes Schaubild zum Satz von Bayes: Links das Mengendiagramm aller untersuchten Menschen (100 %), darin links die kleine grüne Teilmenge Krank Pr(Krank) und darübergelegt der gestrichelte Rahmen aller positiven Tests Pr(Test +), der sich in das kleine dunkelgrüne Feld Echte Treffer (TP) und das viel größere rote Feld Fehlalarme bei Gesunden (FP) teilt; rechts das zweipfadige 3-Schritt-Flußdiagramm am Corona-Schnelltest (80 % Sensitivität, 97 % Spezifität, Sommer-Prävalenz 0,5 %): Vom linken Pfad Pr(Krank) = 0,005 und rechten Pfad Pr(Gesund) = 0,995 führt 1. Multiplizieren zu 0,0040 echten Treffern und 0,02985 Fehlalarmen, 2. Addieren bündelt beide zu Pr(Test +) = 0,03385, und 3. Teilen liefert unten nebeneinander Pr(Krank | Test +) = nur 11,8 % sowie Fehlalarm Pr(Gesund | Test +) = 88,2 % (darunter der Kontrast zur Winterwelle mit 15 % Prävalenz und 82,5 % Trefferquote)](/diagrams/06-bayes-mengendiagramm-rechenweg.drawio.svg)
+
+*Abbildung 9: Links macht das **Mengendiagramm** sichtbar, warum bei kleiner Grundquote `Pr(Krank)` das rote Fehlalarm-Feld innerhalb der gestrichelten `Test +`-Box überwiegt; rechts berechnet das **zweipfadige 3-Schritt-Flußdiagramm** für denselben Corona-Schnelltest (`80 %` / `97 %`) im Sommer `11,8 %` Trefferquote (`88,2 %` Fehlalarm) gegenüber `82,5 %` in einer Winterwelle [@bayes1763essay].*
+
+> **Praxiseinsicht am Corona-Schnelltest:** Die Zuverlässigkeit eines positiven Tests ist keine feste Gerätekonstante, sondern steigt und fällt drastisch mit der aktuellen **Grundhäufigkeit (Prävalenz)**!
+<!-- notes -->
+Diese Folie verbindet Ihre ursprünglichen Bayes-Folien (Mengendiagramm + 3 Rechenschritte + Corona-Werte 80 % / 97 %) in einem klaren Gesamtbild: Links versteht man visuell über die Flächengrößen sofort, warum das rote FP-Rechteck dominiert; rechts sieht man an Sommer (0,5 % -> 11,8 %) gegen Winter/Symptome (15 % -> 82,5 %), warum derselbe Test im Sommer immer per PCR bestätigt werden mußte!
+:::
+
+Noch schneller gelingt dieselbe Rechnung ganz ohne Dezimalbrüche über **natürliche Häufigkeiten (*Natural Frequencies*)** an `1.000` Personen nach **Gerd Gigerenzer und Ulrich Hoffrage (1995)** [@gigerenzer1995frequencies] (Abbildung 10). Gleichzeitig zeigt Abbildung 10 rechts die praktische Lösung bei niedriger Grundquote: Schickt man nur die `~60` positiv Getesteten aus unserem `1-%`-Screening (`99 %` Sensitivität / `95 %` Spezifität) zu einem **bedingt unabhängigen zweiten Bestätigungstest**, starten diese `60` Personen bereits mit **`16,7 %` neuer Grundquote**; der zweite Test siebt `95 %` der `50` Fehlalarme aus (nur noch `~2,5` Fehlalarme auf `~10` Kranke) und hebt die Trefferquote auf **`79,8 %`** (bzw. mit einem hochspezifischen PCR-Test auf über `98 %`):
+
+:::slides-and-book{minutes="3" subtitle="Natürliche Häufigkeiten & Zweittest"}
+#### Der 1.000-Personen-Häufigkeitsbaum & Rettung durch den 2. Bestätigungstest
 
 ![Häufigkeitsbaum für 1.000 untersuchte Personen bei 1 % Prävalenz: Links 10 wirklich Kranke, von denen bei 99 % Sensitivität rund 10 positiv erkannt werden (TP, genau 9,9); rechts 990 wirklich Gesunde, von denen bei 95 % Spezifität zwar rund 940 negativ bleiben (TN), aber 5 % gleich rund 50 Fehlalarme auslösen (FP, genau 49,5). Unten laufen beide zusammen zu rund 60 positiven Alarmen (10 Kranke + 50 Gesunde), woraus sich nur 16,7 % wahre Trefferquote ergibt; der grüne Kasten rechts zeigt, wie ein unabhängiger zweiter Bestätigungstest auf diesen 60 Personen 95 % der 50 Fehlalarme herausfiltert und die Trefferquote auf 79,8 % hebt](/diagrams/06-bayes-haeufigkeitsbaum.drawio.svg)
 
-*Abbildung 8: Natürliche Häufigkeiten machen den Satz von Bayes ohne Bruchformel sofort durchschaubar: `5 %` Fehlalarme aus `990` Gesunden (`~50`) übertönen die `10` echten Treffer um das Fünffache; erst ein unabhängiger zweiter Test hebt die Trefferquote auf `79,8 %` [@gigerenzer1995frequencies], [@bayes1763essay].*
+*Abbildung 10: Dieselbe Bayes-Rechnung in natürlichen Häufigkeiten an `1.000` Personen (`9,9 / 59,4 = 16,7 %`) sowie die Wirkung eines unabhängigen zweiten Bestätigungstests (`79,8 %`) [@gigerenzer1995frequencies; @bayes1763essay].*
 
-> **Rechentrick für Alltag & Klausur:** Rechnen Sie bedingte Wahrscheinlichkeiten nie direkt in Prozenten, sondern übersetzen Sie sie sofort in einen **Baum aus `1.000` oder `10.000` konkreten Fällen**!
+> **Kopfrechen-Regel:** Übersetzen Sie Prozentangaben sofort in `1.000` oder `10.000` konkrete Fälle, und sichern Sie Alarme bei seltenen Ereignissen immer durch eine **zweite unabhängige Prüfstufe** ab!
 <!-- notes -->
-Schritt für Schritt am Baum entlanggehen: Oben 1.000 Menschen -> links 10 Kranke, rechts 990 Gesunde. Selbst 95 % Spezifität lassen rechts 50 Gesunde durchrutschen, und 10 geteilt durch (10 + 50) sieht jeder sofort als 1/6 = 16,7 %! Rechts den Praxis-Kniff zeigen: Zweistufiges Screening (Schnelltest -> Bestätigungstest; KI-Vorfilter -> SMS-Freigabe).
+Beide Werkzeuge zusammen ergeben volle Sicherheit: Das Mengendiagramm + 3-Schritt-Schema für Wahrscheinlichkeiten Pr(...) und der 1.000-Personen-Baum fürs fehlerfreie Kopfrechnen in 20 Sekunden! Rechts die Systemarchitektur-Konsequenz: Schnelltest -> PCR, Mammographie -> Biopsie, KI-Betrugsscore -> Push-Freigabe in der Banking-App.
 :::
 
 :::vertiefung{title="Vertiefung: Formales Bayes-Theorem, mehrstufiges Updating & die Brücke zu Naive Bayes"}
-Der Häufigkeitsbaum aus Abbildung 8 ist mathematisch exakt äquivalent zum berühmten **Satz von Bayes** (posthum 1763 veröffentlicht von **Thomas Bayes** und **Richard Price** [@bayes1763essay]). Bezeichnet $K$ das Ereignis *„Person ist krank"* und $+$ das Ereignis *„Test ist positiv"*, gilt für die gesuchte **A-posteriori-Wahrscheinlichkeit** $P(K \mid +)$:
+Der 3-Schritt-Rechenweg (Abbildung 9) und der Häufigkeitsbaum (Abbildung 10) entsprechen exakt dem **Satz von Bayes** (1763 [@bayes1763essay]). Bezeichnet $K$ das Ereignis *„Person ist krank"* und $+$ das Ereignis *„Test ist positiv"*, gilt für die **A-posteriori-Wahrscheinlichkeit** $P(K \mid +)$:
 
 $$P(K \mid +) = \frac{P(+ \mid K) \cdot P(K)}{P(+)} = \frac{P(+ \mid K) \cdot P(K)}{P(+ \mid K)\cdot P(K) + P(+ \mid \neg K)\cdot P(\neg K)}$$
 
-Setzen wir unsere drei Größen **A-priori-Grundquote (*Prior*)** $P(K) = 0{,}01$ ($P(\neg K) = 0{,}99$), **Sensitivität (*Likelihood*)** $P(+ \mid K) = 0{,}99$ und **Falsch-Positiv-Rate** $P(+ \mid \neg K) = 1 - 0{,}95 = 0{,}05$ ein, erhalten wir bis auf den gemeinsamen Faktor `1.000` exakt dieselben Zahlen wie im Baum:
+Für unser Screening-Beispiel mit **A-priori-Grundquote (*Prior*)** $P(K) = 0{,}01$ ($P(\neg K) = 0{,}99$), **Sensitivität** $P(+ \mid K) = 0{,}99$ und **Falsch-Positiv-Rate** $P(+ \mid \neg K) = 1 - 0{,}95 = 0{,}05$ ergibt sich:
 
 $$P(K \mid +) = \frac{0{,}99 \cdot 0{,}01}{0{,}99 \cdot 0{,}01 + 0{,}05 \cdot 0{,}99} = \frac{0{,}0099}{0{,}0099 + 0{,}0495} = \frac{0{,}0099}{0{,}0594} = \frac{1}{6} \approx \mathbf{0{,}1667\;(16{,}7\,\%)}$$
 
-Besonders elegant wird das **Bayes'sche Lernen aus fortlaufender Evidenz**: Nach dem ersten positiven Test wird der bisherige *Posterior* $P_1(K) = \frac{1}{6}$ einfach zum neuen *Prior* für einen **bedingt unabhängigen** zweiten Test $+_2$ (unabhängige Fehlerquellen gegeben den wahren Status $K$ bzw. $\neg K$: denselben fehlerhaften Sensor zweimal auf dieselbe Blutprobe zu halten wäre *nicht* unabhängig, ein anderes Meßverfahren dagegen schon!):
+Beim **fortlaufenden Bayes'schen Updating** wird dieser *Posterior* $P_1(K) = \frac{1}{6}$ zum neuen *Prior* für einen **bedingt unabhängigen** zweiten Test $+_2$ (unabhängige Fehlerquellen gegeben den wahren Status $K$ bzw. $\neg K$: denselben fehlerhaften Sensor zweimal auf dieselbe Probe anzuwenden wäre *nicht* unabhängig, ein zweites Meßverfahren dagegen schon):
 
 $$P(K \mid +_1, +_2) = \frac{0{,}99 \cdot \frac{1}{6}}{0{,}99 \cdot \frac{1}{6} + 0{,}05 \cdot \frac{5}{6}} = \frac{0{,}99}{0{,}99 + 0{,}25} = \frac{0{,}99}{1{,}24} \approx \mathbf{0{,}7984\;(79{,}8\,\%)}$$
 
-Genau dieses schrittweise Multiplizieren von Prior und Einzel-Evidenzen steckt auch hinter dem **Naive-Bayes-Klassifikator** aus **Vorlesung 5** [@hand2001naivebayes]: Dort startet das Modell mit der Klassenhäufigkeit $P(y = 1)$ im Trainingsdatensatz und aktualisiert diese Vorwahrscheinlichkeit Merkmal für Merkmal mit $P(x_1 \mid y=1) \cdot P(x_2 \mid y=1) \cdots P(x_p \mid y=1)$ unter der vereinfachenden („naiven") Annahme, daß die einzelnen Merkmale wie unabhängige Einzeltests wirken. *(Weitere Grundlagen der Wahrscheinlichkeitsrechnung finden Sie in **Anhang B**.)*
+Dasselbe Prinzip nutzt auch der **Naive-Bayes-Klassifikator** aus **Vorlesung 5** [@hand2001naivebayes]: Er startet mit der Klassenhäufigkeit $P(y = 1)$ im Trainingsdatensatz und multipliziert schrittweise die Einzel-Evidenzen $P(x_1 \mid y=1) \cdots P(x_p \mid y=1)$ auf. *(Grundlagen der Wahrscheinlichkeitsrechnung finden Sie in **Anhang B**.)*
 :::
 
-### Interaktives Experiment: Schwellenwert-, Kosten- und Bayes-Simulator
+### Interaktives Experiment: Schwellenwert-, Kosten- und Corona-/Bayes-Simulator
 
-Im folgenden interaktiven Experiment können Sie beide Kernwerkzeuge dieser Vorlesung selbst ausprobieren. Im ersten Reiter verschieben Sie live den **Entscheidungsschwellenwert $t$** und das **Kostenverhältnis** auf den echten Testvorhersagen unseres **Klinik-Random-Forest (`1.324` Patienten)** sowie unseres **sauberen Bank-Direktmarketing-Modells (`12.357` Kunden)** und sehen sofort, wie sich Konfusionsmatrix und Nutzenkurve bewegen. Im zweiten Reiter verstellen Sie **Prävalenz, Sensitivität und Spezifität** an `10.000` Personen:
+Im folgenden Simulator erproben Sie beide Konzepte an unseren Echtdaten. Im **ersten Reiter** sehen Sie auf der **Notaufnahme (`1.324` Patienten)** rechts die echten **Recall-, Precision- und Accuracy-Kurven** über dem Schwellenwert $t$ samt einstellbarem klinischem Mindest-Recall; schalten Sie auf **Bank-Direktmarketing (`12.357` Kunden)** um, erscheint rechts die betriebswirtschaftliche **Gewinnkurve in Euro**. Im **zweiten Reiter** können Sie direkt zwischen dem `1-%`-Screening und dem **Corona-Schnelltest im Sommer (`0,5 %`) vs. Winter (`15 %`)** umschalten:
 
-:::marimo{title="Schwellenwert-, Fehlerkosten- & Bayes-Simulator" source="/notebooks/marimo/06_evaluation_schwelle_bayes.py" description="Tab 1: Verschieben Sie den Schwellenwert t und das Fehlerkosten-Verhältnis live auf den echten Testvorhersagen aus Notaufnahme (1.324 Patienten) und Bank-Direktmarketing (12.357 Kunden). Tab 2: Erkunden Sie die Prävalenz-Falle und den Effekt eines zweiten Bestätigungstests an 10.000 Personen."}
+:::marimo{title="Schwellenwert-, Fehlerkosten- & Corona-/Bayes-Simulator" source="/notebooks/marimo/06_evaluation_schwelle_bayes.py" description="Tab 1: Steuern Sie auf Notaufnahme-Daten (1.324 Patienten) Recall, Precision und übersehene Notfälle und auf Bank-Direktmarketing-Daten (12.357 Kunden) die Gewinnkurve in Euro. Tab 2: Vergleichen Sie medizinisches Screening und Corona-Schnelltests bei Sommer- und Winter-Inzidenz an 10.000 Personen."}
 :::
 
-:::slides-only{minutes="4" subtitle="Live-Experiment"}
-### Live-Demo: Schwellenwert, Fehlerkosten & Satz von Bayes interaktiv
-<iframe src="/marimo/06_evaluation_schwelle_bayes/index.html?embed=slide" title="Interaktiver Simulator für Konfusionsmatrix, Schwellenwert-Steuerung und Fehlerkosten sowie den Satz von Bayes in natürlichen Häufigkeiten" class="ml-demo-iframe"></iframe>
+:::slides-only{minutes="3.5" subtitle="Live-Experiment"}
+### Live-Demo: Schwellenwert, Gewinnkurve & Corona-/Bayes-Simulator
+<iframe src="/marimo/06_evaluation_schwelle_bayes/index.html?embed=slide" title="Interaktiver Simulator für Konfusionsmatrix, klinische Recall-Steuerung, Euro-Gewinnkurve sowie Satz von Bayes am Corona-Schnelltest" class="ml-demo-iframe"></iframe>
 
-> **Zum Mitdenken:** Senken Sie in Tab 1 auf dem Klinik-Datensatz `t` von `0,50` auf `0,30` (übersehene Notfälle halbieren sich!) und schalten Sie dann auf Bank-Direktmarketing (`t* ≈ 0,12` verdoppelt den Gewinn!). In Tab 2 zeigt eine Senkung der Prävalenz auf `0,2 %`, wie selbst bei `99 %` Spezifität die Fehlalarme überwiegen!
+> **Zum Ausprobieren:** In **Tab 1** auf *Notaufnahme* die Schwelle auf `0,30` senken (Recall/Precision-Kurve) und danach auf *Bank-Direktmarketing* wechseln (Euro-Gewinnkurve mit Maximum bei `t* ≈ 0,12`)! In **Tab 2** zwischen *Corona-Schnelltest Sommer (`11,8 %`)* und *Winter (`82,5 %`)* umschalten.
 <!-- notes -->
-Im Hörsaal zwei kurze Klickfolgen vorführen: 1. Tab 1 auf Notaufnahme lassen und t von 0,50 nach links auf 0,30 ziehen -> FN im roten Feld fällt von 189 auf 93! Dann oben links auf „2. Bank-Direktmarketing" wechseln -> Gewinn klettert von +22.984 € bei t=0,50 auf über +54.000 € bei t=0,12! 2. Kurz Tab 2 anklicken und die Spezifität von 95 % auf 99,5 % schieben, um zu zeigen, wie extrem präzise ein einstufiger Massentest bei 1 % Prävalenz sein müßte.
+Kurz beide Modi demonstrieren: In Tab 1 sieht man bei Notaufnahme rechts Recall, Precision und Accuracy in Prozent; beim Wechsel auf Bank-Direktmarketing schaltet das rechte Diagramm auf die Gewinnkurve in Euro um! Danach in Tab 2 per Dropdown Corona Sommer (0,5 %) gegen Corona Winter (15 %) anklicken.
 :::
 
 ---
@@ -571,51 +663,49 @@ Im Hörsaal zwei kurze Klickfolgen vorführen: 1. Tab 1 auf Notaufnahme lassen u
 ## 41.188 Anrufe zwischen Accuracy-Paradoxon, Data Leakage, Finanzkrise & Euro-Gewinn
 :::
 
-### Ausgangslage und der 88,7-%-Baseline-Schock
+### Ausgangslage und die 88,7-%-Mehrheits-Baseline
 
-In unserer Case Study untersuchen wir einen der bekanntesten realen Wirtschaftsdatensätze des Machine Learning: die **Direktmarketing-Kampagnen einer portugiesischen Bank** von **Sérgio Moro, Paulo Cortez und Paulo Rita (2014)** (`datasets/bank_marketing.csv`, `41.188` Telefonkontakte zwischen **Mai 2008 und November 2010**, frei lizenziert unter **CC BY 4.0** [@moro2014bank], [@moro2014bankdataset]).
+In unserer Case Study analysieren wir einen realen Datensatz aus der Unternehmenspraxis: die **Direktmarketing-Kampagnen einer portugiesischen Bank** von **Sérgio Moro, Paulo Cortez und Paulo Rita (2014)** (`datasets/bank_marketing.csv`, `41.188` Telefonkontakte zwischen **Mai 2008 und November 2010**, Lizenz **CC BY 4.0** [@moro2014bank; @moro2014bankdataset]).
 
-Das Geschäftsziel klingt einfach: Bevor das Callcenter zum Telefon greift, soll ein Klassifikationsmodell aus `20` Merkmalen (Alter, Beruf, Familienstand, Bildung, Kreditstatus, bisherige Kontakte sowie gesamtwirtschaftliche Zins- und Beschäftigungsindikatoren wie dem 3-Monats-Euribor `euribor3m`) vorhersagen, ob eine Kundin oder ein Kunde ein **Festgeldkonto abschließt (`y = yes`, Klasse `1`)** oder ablehnt (`y = no`, Klasse `0`).
+Vor jedem Anruf soll ein Klassifikationsmodell aus `20` Merkmalen (Alter, Beruf, Familienstand, Bildung, Kreditstatus, Vor-Kontakte sowie gesamtwirtschaftliche Zins- und Beschäftigungsindikatoren wie dem 3-Monats-Euribor `euribor3m`) vorhersagen, ob eine Person ein **Festgeldkonto abschließt (`y = yes`, Klasse `1`)** oder ablehnt (`y = no`, Klasse `0`).
 
-Ein erster Blick auf die Zielvariable offenbart sofort das **Accuracy-Paradoxon**:
-- Von `41.188` angerufenen Kunden schlossen **`36.548` (`88,73 %`) kein Festgeld** ab; lediglich **`4.640` (`11,27 %`)** sagten zu.
-- Ein trivialer `DummyClassifier(strategy="most_frequent")`, der dem Callcenter rät, **überhaupt niemanden anzurufen**, erreicht auf Anhieb **`88,73 %` Test-Accuracy**, erwirtschaftet aber **`0 €` Kampagnengewinn** (`Recall = 0,0 %`)! Jedes Modell mit `89 %` oder `90 %` Accuracy muß sich also nicht an `50 %`, sondern an dieser `88,73-%`-Mauer und vor allem an seinem realen Euro-Ertrag messen lassen.
+Die Verteilung der Zielvariable zeigt unmittelbar das **Accuracy-Paradoxon**:
+- Von `41.188` kontaktierten Personen lehnten **`36.548` (`88,73 %`)** ab; nur **`4.640` (`11,27 %`)** schlossen einen Vertrag ab.
+- Ein `DummyClassifier(strategy="most_frequent")`, der empfiehlt, **niemanden anzurufen**, erreicht sofort **`88,73 %` Test-Accuracy**, erzielt aber **`0 €` Kampagnengewinn** (`Recall = 0,0 %`). Jedes sinnvolle Modell muß sich daher an seiner `PR-AUC` und seinem realen Euro-Ertrag messen lassen.
 
-:::slides-only{minutes="3" subtitle="Praxis-Datensatz (Moro, Cortez & Rita, 2014)"}
-### Case Study Direktmarketing: 41.188 Bankanrufe & der Baseline-Schock
+:::slides-only{minutes="2.5" subtitle="Praxis-Datensatz (Moro, Cortez & Rita, 2014)"}
+### Case Study Direktmarketing: 41.188 Bankanrufe & die 88,7-%-Baseline
 <div class="ml-cols">
 <div class="ml-card">
-<strong>Der UCI Bank-Marketing-Datensatz [@moro2014bank], [@moro2014bankdataset]</strong>
+<strong>Der UCI Bank-Marketing-Datensatz [@moro2014bank; @moro2014bankdataset]</strong>
 <ul>
-<li><strong>Umfang:</strong> <code>41.188</code> echte Telefonkontakte einer portugiesischen Bank (CC BY 4.0), chronologisch geordnet von <strong>Mai 2008 bis November 2010</strong>.</li>
-<li><strong>Merkmale:</strong> Kundendaten (Alter, Beruf, Bildung, Kredite), Vor-Kampagnen &amp; Makroökonomie (<code>euribor3m</code>, Beschäftigung).</li>
-<li><strong>Ziel <code>y</code>:</strong> Zeichnet der Kunde ein Festgeld (<code>yes = 1</code>) oder nicht (<code>no = 0</code>)?</li>
+<li><strong>Umfang:</strong> <code>41.188</code> Telefonkontakte einer portugiesischen Bank (CC BY 4.0), chronologisch geordnet von <strong>Mai 2008 bis November 2010</strong>.</li>
+<li><strong>Merkmale:</strong> Stammdaten (Alter, Beruf, Bildung, Kredite), Vor-Kontakte &amp; Makrodaten (<code>euribor3m</code>, Beschäftigung).</li>
+<li><strong>Ziel <code>y</code>:</strong> Festgeldabschluß (<code>yes = 1</code>) oder Ablehnung (<code>no = 0</code>).</li>
 </ul>
 </div>
 <div class="ml-card">
-<strong>Falle 1: Das Accuracy-Paradoxon</strong>
+<strong>Ausgangspunkt: Das Accuracy-Paradoxon</strong>
 <ul>
 <li><strong>88,73 %</strong> lehnen ab (<code>36.548</code>), nur <strong>11,27 %</strong> schließen ab (<code>4.640</code>).</li>
-<li>Ein <code>DummyClassifier</code> (*„niemanden anrufen"*) erzielt sofort <strong>88,73 % Accuracy</strong> bei <strong>0 % Recall</strong> und <strong>0 € Gewinn</strong>!</li>
-<li><strong>Auftrag:</strong> Versteckte Datenlecks aufspüren, Zeitverlauf prüfen und den <strong>Euro-Gewinn</strong> optimieren.</li>
+<li>Ein <code>DummyClassifier</code> (*„niemanden anrufen"*) erreicht sofort <strong>88,73 % Accuracy</strong> bei <strong>0 % Recall</strong> und <strong>0 € Gewinn</strong>.</li>
+<li><strong>Auftrag:</strong> Datenlecks prüfen, Zeitverlauf analysieren und den <strong>Euro-Gewinn</strong> optimieren.</li>
 </ul>
 </div>
 </div>
 
-> **Ausgangspunkt:** Auf diesem einzigen realen Datensatz treffen alle vier Hauptthemen aus Vorlesung 06 aufeinander: **Klassenungleichgewicht, Target Leakage, zeitlicher Drift und asymmetrische Kosten**!
+> **Besonderheit der Fallstudie:** An einem einzigen Datensatz lassen sich **Klassenungleichgewicht, Target Leakage, zeitlicher Drift und asymmetrische Kosten** gemeinsam untersuchen.
 <!-- notes -->
-Kurz die Brücke zu Ihrem ursprünglichen Direktmarketing-Übungsnotebook schlagen: Viele Studierende freuten sich dort über 91 bis 92 % Accuracy. Wenn Nichtstun schon 88,73 % liefert, sehen 90 % plötzlich ganz anders aus!
+Rückbezug auf frühere Übungsabgaben zu diesem Datensatz: Wer ohne Baseline auf 90 % Accuracy schaut, hält das Modell für sehr stark, obwohl Nichtstun bereits 88,73 % liefert!
 :::
 
-### Detektivarbeit: Das `duration`-Datenleck und der Zinssturz der Finanzkrise
+### Fehleranalyse: Das `duration`-Datenleck und der Zinsrutsch der Finanzkrise
 
-Trainiert man ein `HistGradientBoostingClassifier`-Ensemble unbedacht auf allen `20` Spalten des Originaldatensatzes, geschieht etwas Verblüffendes (Abbildung 9, linkes Balkenpaar): Das Modell erreicht einen sensationellen **`ROC-AUC` von `0,950`** (`PR-AUC = 0,675`, `91,85 %` Accuracy), und in der Feature Importance thront eine einzige Spalte weit vor allen anderen: **`duration`**!
+Trainiert man ein `HistGradientBoostingClassifier`-Ensemble ungeprüft auf allen `20` Spalten des Datensatzes, erreicht es scheinbar einen sehr hohen **`ROC-AUC` von `0,950`** (`PR-AUC = 0,675`, `91,85 %` Accuracy, Abbildung 11 links), wobei die Spalte **`duration`** die Feature Importance klar dominiert.
 
-Was mißt `duration`? Die **Gesprächsdauer des getätigten Anrufs in Sekunden** [@moro2014bank]! Genau hier schlägt **Target Leakage** zu [@kaufman2012leakage]:
-- Wenn ein Kunde nach `10` Sekunden dankend ablehnt, ist `duration = 10` und `y = no`. Läßt er sich `12` Minuten lang Vertragsdetails vorlesen (`duration = 720`), unterschreibt er sehr oft (`y = yes`).
-- Zum echten Einsatzzeitpunkt, **bevor** das Callcenter entscheidet, wen es morgen früh anruft, existiert `duration` aber noch gar nicht! Sobald wir diese illegitime Zukunftsspalte pflichtgemäß entfernen (`df.drop(columns=["y", "duration"])`), fällt das Luftschloß zusammen und zeigt die **ehrliche Vorhersagegüte vor dem Telefonat** (Abbildung 9, Mitte): **`ROC-AUC = 0,812`** und **`PR-AUC = 0,488`** (bei Schwelle `0,50` werden nur noch `24,2 %` der Käufer erkannt).
+Hier liegt ein klassisches **Target Leakage** vor [@moro2014bank; @kaufman2012leakage]: `duration` speichert die **Gesprächsdauer des Telefonats in Sekunden**. Legt jemand nach `10` Sekunden auf, ist `y = no`; dauert das Beratungsgespräch `12` Minuten, folgt häufig ein Abschluß. Bevor das Callcenter morgen früh eine Nummer wählt, ist `duration` jedoch unbekannt! Entfernen wir diese Zukunftsspalte (`df.drop(columns=["y", "duration"])`), sinken die Kennzahlen auf die tatsächliche Vorhersagegüte vor dem Telefonat (Abbildung 11 Mitte): **`ROC-AUC = 0,812`** und **`PR-AUC = 0,488`** (bei Schwelle `0,50` beträgt der Recall `24,2 %`).
 
-Doch es steckt noch eine zweite reale Überraschung in den Daten (Abbildung 9, rechts): Die `41.188` Zeilen stammen aus den Jahren **Mai 2008 bis November 2010**, also mitten aus dem Ausbruch der globalen Finanzkrise! Prüfen wir statt eines zufälligen `70/30`-Splits einen **strengen zeitlichen Split** (erste `70 %` der Zeilen bis Sommer 2009 als Training, letzte `30 %` bis Ende 2010 als Zukunftstest), bricht der **`ROC-AUC` von `0,812` auf `0,565`** ein (und der Recall bei Schwelle `0,50` fällt auf `0,0 %`!). Warum? Im Trainingszeitraum lag der 3-Monats-Euribor im Schnitt bei **`4,69 %`** und nur **`5,57 %`** der Angerufenen zeichneten Festgeld; nach den dramatischen Zinssenkungen der Europäischen Zentralbank lag der Euribor im Testzeitraum bei **`1,14 %`** (**Data Drift** in den Eingaben), zugleich veränderte sich das Kundenverhalten und **`24,55 %`** schlossen ab (**kombinierter Data- und Concept-Drift**)! Ohne laufendes **Drift-Monitoring und Retraining** auf aktuellen Quartalsdaten versagt selbst ein sauber gebautes Modell in einer sich wandelnden Wirtschaft:
+Zugleich zeigt der Datensatz den Einfluß der globalen Finanzkrise **2008 bis 2010** (Abbildung 11 rechts): Ersetzen wir den zufälligen `70/30`-Split durch einen **zeitlichen Split** (erste `70 %` der Zeilen bis Sommer 2009 als Training, letzte `30 %` bis Ende 2010 als Zukunftstest), fällt der **`ROC-AUC` von `0,812` auf `0,565`** (`Recall` bei `0,50`: `0,0 %`). Im Trainingszeitraum lag der 3-Monats-Euribor im Mittel bei **`4,69 %`** bei **`5,57 %`** Abschlußquote; nach den Zinssenkungen der Zentralbank lag er im Testzeitraum bei **`1,14 %`** (**Data Drift**), während die Abschlußquote auf **`24,55 %`** stieg (**kombinierter Data- und Concept-Drift**):
 
 ```python
 import pandas as pd
@@ -626,7 +716,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import average_precision_score
 
-# 1. Zukunftsspalte 'duration' zwingend vor dem Modellbau entfernen!
+# 1. Zukunftsspalte 'duration' vor dem Modellbau entfernen
 bm = pd.read_csv("datasets/bank_marketing.csv", sep=";")
 y, X_clean = (bm["y"] == "yes").astype(int).to_numpy(), bm.drop(columns=["y", "duration"])
 cat_c = X_clean.select_dtypes(include=["object", "string"]).columns.tolist()
@@ -636,60 +726,58 @@ prep = ColumnTransformer([("num", StandardScaler(), num_c),
 pipe = make_pipeline(prep, HistGradientBoostingClassifier(max_depth=6, learning_rate=0.06, max_iter=200, random_state=42))
 
 # 2. Zufalls-Split (gleiche Marktphase) vs. Zeitlicher Split (Finanzkrise 2008->2010)
-X_tr, X_te, y_tr, y_te = train_test_split(X_clean, y, test_size=0.30, random_state=42, stratify=y)
+X_train, X_test, y_train, y_test = train_test_split(X_clean, y, test_size=0.30, random_state=42, stratify=y)
 s = int(len(bm) * 0.70)
-print("Zufalls-Split PR-AUC:", round(average_precision_score(y_te, pipe.fit(X_tr, y_tr).predict_proba(X_te)[:, 1]), 3),
+print("Zufalls-Split PR-AUC:", round(average_precision_score(y_test, pipe.fit(X_train, y_train).predict_proba(X_test)[:, 1]), 3),
       "| Zeit-Split PR-AUC:", round(average_precision_score(y[s:], pipe.fit(X_clean.iloc[:s], y[:s]).predict_proba(X_clean.iloc[s:])[:, 1]), 3))
 ```
 
-Bereits dieser Zehnzeiler macht beide Effekte quantitativ sichtbar: Ohne `duration` liegt der ehrliche `PR-AUC` innerhalb derselben Marktphase bei `0,488` (mehr als viermal höher als die Zufalls-Grundquote `0,113`), während der unkompensierte Zinsschock über die Jahresgrenze 2009 hinweg sofort ein Nachtrainieren erzwingt.
+Ohne `duration` erreicht der `PR-AUC` innerhalb derselben Marktphase `0,488` (mehr als das Vierfache der Grundquote `0,113`), während der Zinsumbruch über 2009 hinweg ein regelmäßiges Nachtrainieren auf aktuellen Daten erforderlich macht.
 
-:::slides-and-book{minutes="3.5" subtitle="Falle 2 & 3 auf Echtdaten entlarvt"}
-#### Direktmarketing-Detektivfall: Target Leakage (`duration`) & Finanzkrisen-Drift
+:::slides-and-book{minutes="3.5" subtitle="Target Leakage & Drift auf Echtdaten"}
+#### Direktmarketing-Analyse: Target Leakage (`duration`) & Finanzkrisen-Drift
 
-![Gruppiertes Balkendiagramm von ROC-AUC (blau) und PR-AUC (grün) über drei Szenarien auf dem Bank-Marketing-Datensatz: 1. Mit Spalte duration (Target Leakage, rote Warnbox Labor-Täuschung): ROC-AUC = 0,950, PR-AUC = 0,675; 2. Ohne duration auf sauberem Zufalls-Split (grüne Box Ehrliche Modellgüte vor dem Telefonat): ROC-AUC = 0,812, PR-AUC = 0,488; 3. Ohne duration auf zeitlichem Split 2008/09 auf 2010 (gelbe Box Euribor fällt von 4,69 % auf 1,14 %, Retraining nötig): ROC-AUC = 0,565, PR-AUC = 0,294](/figures/06-bank-leakage-und-drift.png)
+![Gruppiertes Balkendiagramm von ROC-AUC (blau) und PR-AUC (grün) über drei Szenarien auf dem Bank-Marketing-Datensatz: 1. Mit Spalte duration (Target Leakage, rote Warnbox Scheingenauigkeit): ROC-AUC = 0,950, PR-AUC = 0,675; 2. Ohne duration auf sauberem Zufalls-Split (grüne Box Ehrliche Modellgüte vor dem Telefonat): ROC-AUC = 0,812, PR-AUC = 0,488; 3. Ohne duration auf zeitlichem Split 2008/09 auf 2010 (gelbe Box Euribor fällt von 4,69 % auf 1,14 %, Retraining nötig): ROC-AUC = 0,565, PR-AUC = 0,294](/figures/06-bank-leakage-und-drift.png)
 
-*Abbildung 9: Drei Auswertungen desselben Datensatzes: Die Spalte `duration` täuscht mit `ROC-AUC = 0,950` ein Wunder vor (links); ohne `duration` erreicht das Modell solide `0,812` / `PR-AUC = 0,488` (Mitte), bricht aber ohne Retraining nach dem Zinssturz der Finanzkrise auf `0,565` ein (rechts) [@moro2014bank], [@kapoor2023leakage].*
+*Abbildung 11: Drei Auswertungen desselben Datensatzes: Mit `duration` entsteht eine unbrauchbare Scheingenauigkeit (`ROC-AUC = 0,950`, links); ohne `duration` erreicht das Modell `0,812` / `PR-AUC = 0,488` (Mitte), verliert aber ohne Retraining nach dem Zinsrutsch der Finanzkrise stark an Trennschärfe (`0,565`, rechts) [@moro2014bank; @kapoor2023leakage].*
 
-> **Zwei Lektionen auf einen Blick:** Entfernen Sie `duration` (**Target Leakage**, erst nach dem Gespräch bekannt!), und überwachen Sie Makro-Merkmale wie den Zins im Live-Betrieb auf **Drift**, damit rechtzeitig neu trainiert wird!
+> **Zwei Befunde:** `duration` muß als **Target Leakage** entfernt werden, und gesamtwirtschaftliche Merkmale wie der Zins erfordern im Betrieb eine laufende **Drift-Überwachung mit Retraining**.
 <!-- notes -->
-Die drei Balkenpaare erzählen eine komplette reale Projektgeschichte: Team A läßt `duration` drin, feiert 0,950 AUC, geht live, dort steht `duration = 0`, Totalausfall! Team B entfernt `duration` ehrlich (Mitte, 0,812 AUC), läßt das Modell aus dem Hochzinsjahr 2008 aber 18 Monate lang ohne Retraining durch die Finanzkrise weiterlaufen -> Absturz auf 0,565 (rechts)!
+Alle drei Balkenpaare zeigen reale Projekterfahrungen: Links ein Modell, das vor dem Anruf gar nicht einsetzbar ist, weil `duration` noch fehlt; in der Mitte die reale Vorhersagekraft innerhalb stabiler Rahmenbedingungen; rechts der Leistungsabfall, wenn ein 2008 trainiertes Zinsmodell unverändert im Niedrigzinsjahr 2010 weiterläuft.
 :::
 
 ### Vom Wahrscheinlichkeits-Score zum Euro-Gewinn: Den optimalen Schwellenwert bestimmen
 
-Betrachten wir nun unser sauberes Modell innerhalb einer aktuellen Marktphase (`12.357` Testkunden, darunter `1.392` tatsächliche Festgeld-Interessenten) aus Sicht der Kampagnenleitung. Welche **konkrete Anrufentscheidung** holt den höchsten wirtschaftlichen Nutzen heraus?
+Bewerten wir unser lecksicheres Modell nun innerhalb einer aktuellen Marktphase (`12.357` Testkunden, darunter `1.392` tatsächliche Interessenten) kaufmännisch:
+- Jeder Telefonanruf verursacht **`8 €`** Kosten ($C_{\text{FP}} = 8\,\text{EUR}$ bei vergeblichem Anruf).
+- Jeder abgeschlossene Festgeldvertrag bringt **`80 €`** Brutto-Deckungsbeitrag, also nach Abzug der `8 €` Anrufkosten **`+72 €` Netto-Ertrag** je True Positive (genau diese `72 €` entgehen der Bank bei einem verpaßten Käufer: $C_{\text{FN}} = 72\,\text{EUR}$).
 
-Kalkulieren wir mit realistischen Callcenter-Zahlen:
-- Jeder geführte Telefonanruf kostet die Bank **`8 €`** (Personalzeit, Telefonie, Nachbearbeitung).
-- Jeder erfolgreich abgeschlossene Festgeldvertrag erwirtschaftet **`80 €`** Deckungsbeitrag (abzüglich der `8 €` Anrufkosten bringt ein **True Positive** also netto **`+72 €`**, während ein vergeblicher Anruf / **False Positive** **`-8 €`** kostet; wer nicht angerufen wird, verursacht `0 €` direkte Anrufkosten).
-
-Nach unserer Kostenformel kostet ein Fehlalarm $C_{\text{FP}} = 8\,\text{EUR}$, während ein übersehener Käufer ($\text{FN}$) den **entgangenen Nettogewinn** $C_{\text{FN}} = 80\,\text{EUR} - 8\,\text{EUR} = 72\,\text{EUR}$ kostet; ein Anruf lohnt sich daher bereits ab einer geschätzten Abschlußwahrscheinlichkeit von:
+Setzen wir diese Beträge in unsere Schwellenwert-Formel ein, lohnt sich ein Anruf bereits ab einer geschätzten Abschlußwahrscheinlichkeit von:
 $$t_{\text{theor}}^* = \frac{C_{\text{FP}}}{C_{\text{FP}} + C_{\text{FN}}} = \frac{8\,\text{EUR}}{8\,\text{EUR} + 72\,\text{EUR}} = \frac{8\,\text{EUR}}{80\,\text{EUR}} = \mathbf{0{,}10\;(10\,\%)}$$
-weil schon ab `10 %` Erfolgschance der erwartete Ertrag ($0{,}10 \times 80\,\text{EUR} = 8\,\text{EUR}$) die Anrufkosten deckt! Abbildung 10 zeigt die tatsächliche Gewinnkurve über alle Schwellenwerte auf unseren `12.357` Testkunden: Während die voreingestellte Standardschwelle `t = 0,50` nur `497` „todsichere" Kunden anruft und über **`31.000 €` Gewinn auf der Straße liegenläßt** (`+22.984 €`), erreicht die Kurve genau im Bereich um `t = 0,10` (`+53.648 €`) bis **`t* = 0,125`** ihr empirisches Maximum von **`+54.384 €`** bei lediglich `2.292` gezielten Anrufen *(in Produktivprojekten setzt man $t^*$ direkt über die Kostenformel `0,10` oder bestimmt das empirische Optimum per Cross-Validation auf `X_tr`, bevor der Testtresor geöffnet wird)*!
+weil ab `10 %` Erfolgschance der erwartete Ertrag ($0{,}10 \times 80\,\text{EUR} = 8\,\text{EUR}$) die Anrufkosten deckt. Werten wir $\text{Gewinn}(t) = \text{TP}(t)\cdot 72\,\text{EUR} - \text{FP}(t)\cdot 8\,\text{EUR}$ über alle Schwellenwerte aus (Abbildung 12), erzielt die Standardschwelle `t = 0,50` nur `+22.984 €`, während der Bereich um `t = 0,10` (`+53.648 €`) bis **`t* = 0,125`** mit **`+54.384 €`** bei `2.292` gezielten Anrufen den höchsten Gewinn erreicht *(in Produktivprojekten legt man $t^*$ über die Kostenformel `0,10` oder per Cross-Validation auf `X_train` fest, bevor `X_test` ausgewertet wird)*:
 
 :::slides-and-book{minutes="3.5" subtitle="Geschäftsentscheidung unter Fehlerkosten"}
-#### Gewinnkurve auf 12.357 Bankkunden: Warum Standardschwelle 0,50 über 31.000 € verschenkt
+#### Gewinnkurve auf 12.357 Bankkunden: Kostenoptimum nahe 0,12 statt Standardschwelle 0,50
 
 ![Gewinnkurve in Tausend Euro über dem Entscheidungsschwellenwert t von 0,00 bis 0,80 auf 12.357 Testkunden bei 8 Euro Kosten je Anruf und 80 Euro Ertrag je Abschluß: Waagerecht bei 0 Euro liegt der Mehrheits-Dummy (0 Anrufe, 88,7 % Accuracy); links bei t = 0,00 (alle 12.357 blind anrufen) bleiben nur +12.504 Euro; die grüne Kurve steigt steil auf ihr Maximum beim Kostenoptimum t* = 0,12 mit +54.384 Euro Gewinn bei 2.292 gezielten Anrufen und fällt rechts zur Standardschwelle t = 0,50 auf nur +22.984 Euro ab](/figures/06-bank-gewinnkurve.png)
 
-*Abbildung 10: Ökonomische Bewertung desselben Modells auf `12.357` Testkunden (`8 €` Anrufkosten, `80 €` Ertrag je Abschluß): Das Kostenoptimum nahe $8/80 = 0{,}10$ (`t* = 0,125`) mehr als verdoppelt den Gewinn gegenüber der Standardschwelle `0,50` und vervierfacht ihn gegenüber blindem Anrufen aller Kunden [@moro2014bank].*
+*Abbildung 12: Wirtschaftliche Auswertung auf `12.357` Testkunden (`8 €` Anrufkosten, `80 €` Ertrag je Abschluß): Ein Schwellenwert nahe $8/80 = 0{,}10$ (`t* = 0,125`) mehr als verdoppelt den Gewinn gegenüber der Standardschwelle `0,50` [@moro2014bank].*
 
-> **Ökonomisches Fazit:** Bei `8 €` Anrufkosten gegen `80 €` Ertrag liegt die optimale Schwelle nicht bei `0,50`, sondern nahe **`8 / 80 = 0,10` (`t* = 0,12`)**: Mit nur **`18,5 %` der Anrufe** erzielt die Bank **`+54.384 €` Gewinn** statt `+12.504 €` bei einer Gießkannen-Kampagne!
+> **Ökonomisches Fazit:** Bei `8 €` Anrufkosten und `80 €` Ertrag liegt die optimale Schwelle nahe **`8 / 80 = 0,10` (`t* = 0,12`)**: Mit nur **`18,5 %` der Anrufe** erzielt die Kampagne **`+54.384 €` Gewinn** gegenüber `+22.984 €` bei `t = 0,50` und `+12.504 €` bei ungezielten Anrufen.
 <!-- notes -->
-Diese Kurve verbindet Statistik und Betriebswirtschaft in einem einzigen Bild: Wer nach höchster Accuracy sucht, landet rechts bei t = 0,50 (90,17 % Accuracy, aber nur +22.984 € Gewinn!). Wer den Schwellenwert nach dem Kosten-Nutzen-Verhältnis 8 € / 80 € auf ~0,12 setzt, akzeptiert bewußt etwas niedrigere Gesamt-Accuracy (84,9 %), holt aber +54.384 € Gewinn bei 81 % weniger Telefonaten als beim blinden Anrufen!
+Die Kurve zeigt direkt, wie `Gewinn(t) = TP(t) * 72 € - FP(t) * 8 €` arbeitet: Rechts bei t = 0,50 ist die Accuracy am höchsten (90,17 %), aber es werden viel zu wenige Interessenten angerufen; links bei t = 0,125 erreicht der Euro-Gewinn sein Maximum.
 :::
 
-Stellen wir alle vier Handlungsstrategien auf den `12.357` Testkunden abschließend in einer gemeinsamen Entscheidungsbilanz gegenüber:
+Die folgende Tabelle faßt alle vier Strategien auf den `12.357` Testkunden zusammen:
 
 | Kampagnen-Strategie (`12.357` Kunden, davon `1.392` Interessenten) | Getätigte Anrufe | Gewonnene Verträge (`TP`) | Recall | Precision | Test-Accuracy | Netto-Gewinn (`8 €` / `80 €`) |
 |---|---:|---:|---:|---:|---:|---:|
 | **1. Niemanden anrufen (`Dummy`, `t > 1`)** | `0` | `0` | `0,0 %` | `0,0 %` | `88,74 %` | **`0 €`** |
-| **2. Alle blind anrufen (`t = 0,00`)** | `12.357` (`100 %`) | `1.392` | `100,0 %` | `11,3 %` | `11,26 %` | **`+12.504 €`** |
+| **2. Alle ungefiltert anrufen (`t = 0,00`)** | `12.357` (`100 %`) | `1.392` | `100,0 %` | `11,3 %` | `11,26 %` | **`+12.504 €`** |
 | **3. Modell mit Standardschwelle (`t = 0,50`)** | `497` (`4,0 %`) | `337` | `24,2 %` | `67,8 %` | **`90,17 %`** | **`+22.984 €`** |
 | **4. Modell mit Kosten-Schwelle (`t* = 0,125`)** | **`2.292` (`18,5 %`)** | **`909`** | **`65,3 %`** | **`39,7 %`** | `84,90 %` | **`+54.384 €`** |
 
-Beachten Sie die letzte Zeile genau: Strategie 4 hat mit **`84,90 %` eine niedrigere Accuracy als das Nichtstun (`88,74 %`)**, erwirtschaftet für das Unternehmen aber **`+54.384 €` Höchstgewinn** und erspart `81,5 %` aller vergeblichen Telefonate! Einen klareren Beweis dafür, warum *Accuracy* niemals blind als Geschäftsziel dienen darf, gibt es kaum.
+Strategie 4 weist mit **`84,90 %` eine niedrigere Accuracy auf als das Nichtstun (`88,74 %`)**, liefert aber mit **`+54.384 €`** das beste wirtschaftliche Ergebnis und spart `81,5 %` der Telefonate gegenüber einer ungefilterten Kampagne ein. Das Beispiel zeigt deutlich, warum die Gesamt-Trefferquote (*Accuracy*) bei ungleichen Fehlerkosten kein geeignetes Optimierungsziel ist.
 
 :::slides-only{minutes="3" subtitle="Gesamtbilanz der Case Study"}
 ### Vier Strategien im Direktmarketing-Bilanzvergleich (`12.357` Kunden)
@@ -697,13 +785,13 @@ Beachten Sie die letzte Zeile genau: Strategie 4 hat mit **`84,90 %` eine niedri
 | Strategie (`8 €` Kosten / `80 €` Ertrag) | Anrufe | Verträge (`TP`) | Recall | Precision | Accuracy | Kampagnen-Gewinn |
 |---|---:|---:|---:|---:|---:|---:|
 | **1. Niemanden anrufen (`Dummy`)** | `0` | `0` | `0,0 %` | `0,0 %` | `88,7 %` | `0 €` |
-| **2. Alle blind anrufen (`t = 0,00`)** | `12.357` | `1.392` | `100,0 %` | `11,3 %` | `11,3 %` | `+12.504 €` |
+| **2. Alle anrufen (`t = 0,00`)** | `12.357` | `1.392` | `100,0 %` | `11,3 %` | `11,3 %` | `+12.504 €` |
 | **3. Modell Standardschwelle (`t = 0,50`)** | `497` | `337` | `24,2 %` | `67,8 %` | **`90,2 %`** | `+22.984 €` |
 | **4. Modell Kostenoptimum (`t* = 0,125`)** | **`2.292`** | **`909`** | **`65,3 %`** | **`39,7 %`** | `84,9 %` | **`+54.384 €`** |
 
-> **Pointe der Tabelle:** Die wirtschaftlich beste Strategie (`+54.384 €`) hat mit **`84,9 %` eine niedrigere Accuracy als das Nichtstun (`88,7 %`)**! Gute Modelle liefern kalibrierte Wahrscheinlichkeiten; gute Fachleute setzen daraus die richtige Kostenschwelle.
+> **Kernaussage der Tabelle:** Die wirtschaftlich beste Strategie (`+54.384 €`) hat mit **`84,9 %` eine niedrigere Accuracy als das Nichtstun (`88,7 %`)**. Modelle schätzen Wahrscheinlichkeiten; erst der kostenbasierte Schwellenwert macht daraus eine gute Entscheidung.
 <!-- notes -->
-Auf diese Schlußpointe den Finger legen: Hätte die Bankleitung dem Data-Science-Team befohlen „Maximiert die Test-Accuracy!", hätte das Team Strategie 3 geliefert (90,2 % Accuracy) und über 31.000 Euro Gewinn verschenkt!
+Wichtiger Praxisschluß: Würde man ein Team ausschließlich auf maximale Accuracy verpflichten, käme Strategie 3 heraus (90,2 % Accuracy, aber über 31.000 € weniger Ertrag als Strategie 4).
 :::
 
 *Zum eigenständigen Nachprogrammieren stehen Ihnen die geprüften Begleit-Notebooks unter `notebooks/exercises/06_direktmarketing_evaluation.ipynb` (Übung) sowie `notebooks/solutions/06_direktmarketing_evaluation_loesung.ipynb` (vollständige Musterlösung) zur Verfügung.*
@@ -716,138 +804,136 @@ Auf diese Schlußpointe den Finger legen: Hätte die Bankleitung dem Data-Scienc
 
 :::slides-only{layout="section" minutes="0.5"}
 # Zusammenfassung & Ausblick
-## Praxis-Checkliste, MLOps in der Cloud & Brücke zu Part III (Deep Learning)
+## Praxis-Checkliste, Cloud-Betrieb (MLOps) & Ausblick auf Part III
 :::
 
-### Praxis-Checkliste: Sieben Pflichtfragen vor jedem Modell-Go-Live
+### Praxis-Checkliste: Sieben Prüfsteine vor jedem Modell-Einsatz
 
-Bevor Sie ein eigenes Modell im Semesterprojekt (**Anhang D**), in einer wissenschaftlichen Arbeit oder im Unternehmen freigeben, haken Sie diese **sieben Prüfsteine** der Reihe nach ab:
+Bevor Sie ein Modell im Semesterprojekt (**Anhang D**), in einer Abschlußarbeit oder in der Praxis freigeben, prüfen Sie diese **sieben Punkte**:
 
-1. **Ist die Baseline geschlagen?** Liegt das Modell auf der fachlich relevanten Metrik klar über dem `Dummy`-Modell *und* über einer einfachen Linearen/Logistischen Referenz [@ng2018yearning]?
-2. **Stimmt die Split-Strategie zur Datenstruktur?** Wurde bei Zeitstempeln chronologisch geteilt, bei mehreren Zeilen pro Person nach Gruppen getrennt (`GroupKFold`) und sonst stratifiziert (`StratifiedKFold`) [@kohavi1995cv]?
-3. **Ist jede Spalte frei von Zukunftswissen (*Target Leakage*)?** Stand jeder einzelne Merkmalswert in genau dieser Form schon *vor* dem Vorhersagezeitpunkt fest [@kaufman2012leakage], [@kapoor2023leakage]?
-4. **Steckt die gesamte Vorverarbeitung in einer `Pipeline`?** Werden Imputation, Skalierung, Codierung und Merkmalsauswahl ausschließlich auf den jeweiligen Trainingsfalten gelernt?
-5. **Blieb der Testtresor während des Tunings verschlossen?** Wurden Modellwahl und Hyperparameter (`RandomizedSearchCV` [@bergstra2012randomsearch]) allein per Kreuzvalidierung auf `X_train` entschieden?
-6. **Paßt die Leitmetrik zur Klassenverteilung?** Wurden bei seltenen Zielklassen (`< 15–20 %`) Konfusionsmatrix und **`PR-AUC`** statt bloßer Accuracy und `ROC-AUC` ausgewertet [@saito2015pr]?
-7. **Sind Schwellenwert $t$ und Grundquote (Bayes) berücksichtigt?** Wurde $t$ an die asymmetrischen Kosten von Fehlalarmen ($\text{FP}$) und Übersehen ($\text{FN}$) angepaßt und die wahre Trefferquote an der realen Alltags-Prävalenz gespiegelt [@gigerenzer1995frequencies]?
+1. **Wurde die Baseline übertroffen?** Liegt das Modell auf der fachlich passenden Leitmetrik klar über dem `Dummy`-Modell *und* über einer einfachen Linearen/Logistischen Referenz [@ng2018yearning]?
+2. **Paßt die Aufteilung zur Datenstruktur?** Wurde bei Zeitstempeln chronologisch geteilt, bei mehreren Zeilen pro Person nach Gruppen getrennt (`GroupKFold`) und sonst stratifiziert (`StratifiedKFold`) [@kohavi1995cv]?
+3. **Ist jede Spalte frei von Zukunftswissen (*Target Leakage*)?** Stand jeder Merkmalswert bereits *vor* dem Vorhersagezeitpunkt fest [@kaufman2012leakage; @kapoor2023leakage]?
+4. **Liegt die Vorverarbeitung in einer `Pipeline`?** Warum nicht von Hand? Weil bei einer 5-Fold Cross-Validation `X_train` intern fünfmal neu geteilt wird und nur eine `Pipeline` sicherstellt, daß Skalierung und Imputation in jedem Lauf ausschließlich auf den jeweiligen vier Trainingsfalten berechnet werden!
+5. **Blieben die zurückgehaltenen Testdaten während des Tunings unberührt?** Wurden Modellwahl und Hyperparameter (`RandomizedSearchCV` [@bergstra2012randomsearch]) allein per Kreuzvalidierung auf `X_train` entschieden?
+6. **Stimmt die Metrik zur Klassenverteilung?** Wurden bei seltenen Zielklassen (`< 15–20 %`) Konfusionsmatrix und **`PR-AUC`** statt bloßer Accuracy und `ROC-AUC` herangezogen [@saito2015pr]?
+7. **Sind Schwellenwert $t$ und Grundhäufigkeit (Bayes) berücksichtigt?** Wurde $t$ an die realen Fehlerkosten angepaßt (`predict_proba >= t`) und die Trefferquote an der tatsächlichen Prävalenz geprüft [@gigerenzer1995frequencies]?
 
-:::slides-only{minutes="3" subtitle="Für Ihre eigene Projektarbeit"}
-### Praxis-Checkliste: 7 Pflichtfragen vor jedem Modell-Go-Live
+:::slides-only{minutes="2.5" subtitle="Für Ihre Projektarbeit"}
+### Praxis-Checkliste: 7 Prüfsteine vor jedem Modell-Einsatz
 <div class="ml-cols">
 <div class="ml-card">
 <strong>Daten &amp; Leckschutz (Phasen 1–3)</strong>
 <ol>
-<li><strong>Baseline dokumentiert?</strong> Schlägt das Modell <code>Dummy</code> &amp; einfache Referenz klar?</li>
-<li><strong>Richtiger Split?</strong> Zeitlich bei Zeitachsen, nach Gruppen bei Mehrfachmessungen, sonst stratifiziert.</li>
-<li><strong>Kein Zukunftswissen?</strong> Jede Spalte <em>vor</em> der Entscheidung bekannt (kein <code>duration</code>-Leck)?</li>
-<li><strong>Alles in <code>Pipeline</code> &amp; CV?</strong> Skalierung nur auf Trainingsfalten; <code>X_test</code> bis zum Schluß versiegelt!</li>
+<li><strong>Wurde die Baseline übertroffen?</strong> Klarer Vorsprung vor <code>Dummy</code> &amp; einfacher Referenz.</li>
+<li><strong>Passender Split?</strong> Zeitlich bei Zeitreihen, nach Gruppen bei Mehrfachmessungen, sonst stratifiziert.</li>
+<li><strong>Kein Zukunftswissen?</strong> Jede Spalte <em>vor</em> der Entscheidung bekannt (kein <code>duration</code>-Leck).</li>
+<li><strong>Vorverarbeitung in <code>Pipeline</code>?</strong> Verhindert Falt-Lecks innerhalb der 5-Fold CV; <code>X_test</code> bleibt bis zuletzt unberührt.</li>
 </ol>
 </div>
 <div class="ml-card">
-<strong>Urteil &amp; Einsatz (Phasen 4–5)</strong>
+<strong>Urteil &amp; Betrieb (Phasen 4–5)</strong>
 <ol start="5">
-<li><strong>Ehrliche Kurve gewählt?</strong> Bei seltenen Klassen <strong><code>PR-AUC</code></strong> statt bloßer Accuracy / <code>ROC-AUC</code> [@saito2015pr].</li>
-<li><strong>Schwelle <code>t</code> nach Kosten gesetzt?</strong> Nicht blind bei <code>0,50</code> stehenbleiben!</li>
-<li><strong>Prävalenz &amp; Drift bedacht?</strong> Natürliche Häufigkeiten (Bayes) geprüft &amp; Retraining-Plan für den Live-Betrieb definiert.</li>
+<li><strong>Passende Kurve gewählt?</strong> Bei seltenen Klassen <strong><code>PR-AUC</code></strong> statt bloßer Accuracy / <code>ROC-AUC</code> [@saito2015pr].</li>
+<li><strong>Schwelle <code>t</code> nach Kosten gesetzt?</strong> Über <code>predict_proba &gt;= t</code> statt starrer Grenze <code>0,50</code>.</li>
+<li><strong>Prävalenz &amp; Drift geprüft?</strong> Grundhäufigkeit (Bayes) beachtet &amp; Überwachung für den Live-Betrieb eingeplant.</li>
 </ol>
 </div>
 </div>
 
-> **Merksatz:** Ein mittelmäßiger Algorithmus mit sauberer Evaluation liefert in der Praxis verläßlicheren Nutzen als der modernste Algorithmus mit einem versteckten Datenleck!
+> **Merksatz:** Ein solides Standardmodell mit fehlerfreier Evaluation liefert in der Praxis verläßlichere Ergebnisse als ein komplexes Modell mit einem unbemerkten Datenleck.
 <!-- notes -->
-Diese Checkliste können die Studierenden eins zu eins als Abnahme-Liste für ihr eigenes Semesterprojekt verwenden.
+Diese sieben Fragen eignen sich direkt als Checkliste für die Abgabe des eigenen Semesterprojekts (Anhang D).
 :::
 
 ### Selbsttest und Übungen
 
 **Stufe 1: Verständnisfragen (ohne Code beantwortbar)**
 
-1. Ein Start-up wirbt für ein KI-Modell zur Vorhersage von Maschinenausfällen (Ausfallquote im Werk: `0,5 %` pro Tag) mit **`99,3 %` Test-Accuracy**. Warum reicht diese Angabe nicht aus, wie hoch liegt bereits die triviale Mehrheits-Baseline, und welche beiden Kennzahlen verlangen Sie statt dessen?
-2. Erklären Sie an je einem konkreten Satz, warum sowohl (a) der Aufruf `X_scaled = StandardScaler().fit_transform(X)` *vor* `train_test_split` als auch (b) die Spalte `duration` im Bank-Marketing-Datensatz Beispiele für **Data Leakage** sind, obwohl beide Fehler technisch an völlig verschiedenen Stellen entstehen.
-3. Bei einer seltenen Krankheit (Prävalenz `0,5 %`, also `5` Kranke unter `1.000` Personen) hat ein Schnelltest **`100 %` Sensitivität** und **`96 %` Spezifität**. Berechnen Sie mit einem kurzen Häufigkeitsbaum an `1.000` Personen im Kopf, wie hoch die Wahrscheinlichkeit ist, bei einem positiven Testergebnis tatsächlich krank zu sein!
+1. Ein Anbieter bewirbt ein Modell zur Vorhersage von Maschinenausfällen (reale Ausfallquote: `0,5 %` pro Tag) mit **`99,3 %` Test-Accuracy**. Warum genügt diese Zahl nicht, wie hoch liegt bereits die Mehrheits-Baseline, und welche beiden Kennzahlen verlangen Sie statt dessen?
+2. Erklären Sie, warum eine manuelle Skalierung `X_train_scaled = StandardScaler().fit_transform(X_train)` noch *vor* `cross_val_score(clf, X_train_scaled, y_train, cv=5)` zu **Data Leakage** führt und wie `make_pipeline(StandardScaler(), clf)` dieses Problem behebt.
+3. Ein Corona-Antigen-Schnelltest habe **`80 %` Sensitivität** und **`97 %` Spezifität**. Berechnen Sie an `10.000` Personen, wie hoch der Anteil tatsächlich Infizierter unter allen positiven Schnelltests ist, wenn die aktuelle Grundhäufigkeit (a) im Sommer bei **`0,5 %`** (`50` Infizierte) bzw. (b) im Winter bei **`15 %`** (`1.500` Infizierte) liegt!
 
 **Stufe 2: Anwendungs- und Interpretationsaufgaben**
 
-4. In der Notaufnahme-Studie lieferte unser Random Forest bei Schwelle `0,50` die Werte $\text{TP} = 346$, $\text{FN} = 189$, $\text{FP} = 129$, $\text{TN} = 660$, bei Schwelle `0,30` dagegen $\text{TP} = 442$, $\text{FN} = 93$, $\text{FP} = 352$, $\text{TN} = 437$. Berechnen Sie für `t = 0,30` Recall, Precision und Spezifität und begründen Sie, unter welchem Kostenverhältnis $C_{\text{FN}} / C_{\text{FP}}$ der Wechsel auf `t = 0,30` insgesamt vorteilhaft ist.
-5. Öffnen Sie den interaktiven Simulator (oder `notebooks/marimo/06_evaluation_schwelle_bayes.py`), wählen Sie im ersten Reiter **„2. Bank-Direktmarketing"** und stellen Sie den Ertrag je Festgeldabschluß einmal auf **`24 €` (`3×` Anrufkosten)** und einmal auf **`120 €` (`15×` Anrufkosten)**. Wie verschiebt sich der gewinnoptimale Schwellenwert $t^*$, und warum stimmt die Richtung mit der Formel $t^* \approx \text{Kosten} / \text{Ertrag}$ überein?
+4. In der Notaufnahme-Studie lieferte unser Random Forest bei `t = 0,50` die Werte $\text{TP} = 346$, $\text{FN} = 189$, $\text{FP} = 129$, $\text{TN} = 660$, bei `t = 0,30` dagegen $\text{TP} = 442$, $\text{FN} = 93$, $\text{FP} = 352$, $\text{TN} = 437$. Wie lautet die Python-Zeile für `t = 0,30`, wie hoch sind Recall, Precision und Spezifität, und ab welchem Schadensverhältnis $C_{\text{FN}} / C_{\text{FP}}$ lohnt sich `t = 0,30`?
+5. Öffnen Sie den interaktiven Simulator (oder `notebooks/marimo/06_evaluation_schwelle_bayes.py`), schalten Sie in **Tab 1** auf **„2. Bank-Direktmarketing"** und vergleichen Sie einen Ertrag von **`24 €` (`3×` Anrufkosten)** mit **`120 €` (`15×` Anrufkosten)**. Wie verschiebt sich der gewinnmaximale Schwellenwert $t^*$, und warum deckt sich das mit $t^* \approx \text{Kosten} / \text{Ertrag}$?
 
 **Stufe 3: Vertiefungs-Challenge (Zeitlicher Drift & Retraining im Notebook)**
 
-6. Öffnen Sie `notebooks/exercises/06_direktmarketing_evaluation.ipynb`: Wir hatten gesehen, daß ein auf den ersten `70 %` der Zeilen (`s = int(len(df) * 0.70)`, `2008–Sommer 2009`, Hochzinsphase) trainiertes Modell auf den letzten `30 %` (`Sommer 2009–2010`, Niedrigzinsphase) auf `ROC-AUC = 0,565` (`PR-AUC = 0,294`) einbricht. Testen Sie zwei Gegenmaßnahmen: (a) Entfernen Sie die fünf stark driftenden Makro-Spalten (`euribor3m`, `emp.var.rate`, `nr.employed`, `cons.price.idx`, `cons.conf.idx`), auf denen sich die Baum-Splits an alte Zinsniveaus geklammert haben, und (b) simulieren Sie ein **Retraining**, bei dem die ersten `15 %` des Zukunftsfensters (`s2 = s + int(0.15 * (len(df) - s))`) mit ins Training aufgenommen werden. Wie stark erholen sich `ROC-AUC` und `PR-AUC` auf den verbleibenden `10.504` Zukunftskontakten?
+6. Öffnen Sie `notebooks/exercises/06_direktmarketing_evaluation.ipynb`: Auf dem zeitlichen `70/30`-Split (`s = int(len(df) * 0.70)`, Hochzinsphase → Niedrigzinsphase) fiel der `ROC-AUC` auf `0,565` (`PR-AUC = 0,294`). Prüfen Sie zwei Gegenmaßnahmen: (a) Entfernen Sie die fünf stark driftenden Makro-Spalten (`euribor3m`, `emp.var.rate`, `nr.employed`, `cons.price.idx`, `cons.conf.idx`), und (b) simulieren Sie ein **Retraining**, das die ersten `15 %` des Zukunftsfensters (`s2 = s + int(0.15 * (len(df) - s))`) mit ins Training aufnimmt. Wie verändern sich `ROC-AUC` und `PR-AUC` auf den verbleibenden `10.504` Zukunftskontakten?
 
 :::vertiefung{title="Lösungshinweise zum Selbsttest"}
-- **Zu 1:** Die triviale Mehrheits-Baseline (*„nie Wartungsalarm auslösen"*) erreicht bereits **`99,5 %` Accuracy**! Mit `99,3 %` liegt das Start-up-Modell sogar *darunter*. Verlangen Sie die **Konfusionsmatrix** (bzw. **Recall** und **Precision**) sowie den **`PR-AUC`** gegenüber der Grundquote `0,005`.
-- **Zu 2:** (a) **Preprocessing-Leakage:** Mittelwert und Standardabweichung von `X` enthalten bereits Informationen aus `X_test` (bzw. aus den Validierungsfalten). (b) **Target Leakage:** `duration` mißt die Länge des Telefonats, steht also vor dem Wählen der Nummer noch gar nicht zur Verfügung und verrät indirekt schon den Gesprächsausgang.
-- **Zu 3:** Unter `1.000` Personen sind **`5` krank** und **`995` gesund**. Alle `5` Kranken testen positiv (`TP = 5`). Von den `995` Gesunden erhalten `4 %` (`100 % - 96 %`) einen Fehlalarm: $0{,}04 \times 995 = \mathbf{39{,}8 \approx 40}$ Fehlalarme (`FP`). Von rund `45` positiven Tests sind also nur `5` echt krank: $5 / 44{,}8 \approx \mathbf{11{,}2\,\%}$!
-- **Zu 4:** Bei `t = 0,30` gilt: $\text{Recall} = 442 / (442 + 93) = \mathbf{82{,}6\,\%}$, $\text{Precision} = 442 / (442 + 352) = \mathbf{55{,}7\,\%}$, $\text{Spezifität} = 437 / (437 + 352) = \mathbf{55{,}4\,\%}$. Gegenüber `t = 0,50` werden $189 - 93 = \mathbf{96}$ zusätzliche Notfälle gerettet, wofür $352 - 129 = \mathbf{223}$ zusätzliche Vorsichts-Untersuchungen anfallen (`2,32` Zusatzchecks pro gerettetem Notfall). Sobald ein übersehener Notfall mehr als **`2,32-mal`** so schwer wiegt wie ein Zusatzcheck ($C_{\text{FN}} > 2{,}32 \cdot C_{\text{FP}}$), senkt `t = 0,30` die Gesamtschadenssumme!
-- **Zu 5:** Bei `24 €` Ertrag (`8 €` Kosten) lohnt sich ein Anruf erst ab rund $8/24 \approx \mathbf{0{,}33}$ Abschlußchance ($t^*$ wandert deutlich nach rechts, viel weniger Anrufe). Bei `120 €` Ertrag genügt schon $8/120 \approx \mathbf{0{,}07}$ Erfolgschance ($t^*$ wandert nach links auf ca. `0,07–0,08`, mehr Kunden werden kontaktiert).
-- **Zu 6:** Im zeitlichen Split klammerten sich die Bäume an Regeln wie `euribor3m < 4,1 %`, die 2008 selten waren, ab Sommer 2009 (`euribor3m ≈ 1,1 %`) aber plötzlich auf *alle* Kunden zutrafen! Schon das Weglassen der fünf Makro-Spalten hebt den `ROC-AUC` auf dem 70/30-Zeitsplit von `0,565` auf **`0,643`** (`PR-AUC`: `0,294 → 0,350`). Nimmt man per **Retraining** die ersten `15 %` der neuen Zinsphase (`s2 = 30.684`) ins Training auf, klettert der `ROC-AUC` auf den verbleibenden `10.504` Zukunftskontakten auf **`0,702`** und der **`PR-AUC` von `0,294` auf `0,484`** (bei fünfstufigem rollierendem Retraining über das gesamte Zukunftsfenster sogar auf **`ROC-AUC = 0,745`**; vollständiger Code in `notebooks/solutions/06_direktmarketing_evaluation_loesung.ipynb`).
+- **Zu 1:** Die Mehrheits-Baseline (*„nie Wartungsalarm geben"*) erreicht bereits **`99,5 %` Accuracy**; mit `99,3 %` liegt das Modell darunter. Aussagekräftig sind die **Konfusionsmatrix** (**Recall** und **Precision**) sowie der **`PR-AUC`** im Vergleich zur Grundquote `0,005`.
+- **Zu 2:** Bei manueller Skalierung von ganz `X_train` fließen alle fünf Teilfalten in Mittelwert und Standardabweichung ein; in jedem der fünf CV-Läufe steckt somit Information der jeweiligen Validierungsfalte im Skalierer. In `make_pipeline(StandardScaler(), clf)` ruft `cross_val_score` das `fit` des Skalierers dagegen in jedem Lauf frisch nur auf den vier aktiven Trainingsfalten auf.
+- **Zu 3:** **(a) Sommer (`0,5 %` von `10.000`):** `50` Infizierte $\rightarrow 0{,}80 \cdot 50 = \mathbf{40}$ echte Treffer (`TP`); `9.950` Nicht-Infizierte $\rightarrow 0{,}03 \cdot 9.950 = \mathbf{298{,}5}$ Fehlalarme (`FP`). Trefferquote: $40 / (40 + 298{,}5) \approx \mathbf{11{,}8\,\%}$. **(b) Winter (`15 %` von `10.000`):** `1.500` Infizierte $\rightarrow \mathbf{1.200}$ echte Treffer (`TP`); `8.500` Nicht-Infizierte $\rightarrow 0{,}03 \cdot 8.500 = \mathbf{255}$ Fehlalarme (`FP`). Trefferquote: $1.200 / (1.200 + 255) \approx \mathbf{82{,}5\,\%}$.
+- **Zu 4:** Codezeile: `y_pred = (rf.predict_proba(X_test)[:, 1] >= 0.30).astype(int)`. Kennzahlen: $\text{Recall} = 442 / 535 = \mathbf{82{,}6\,\%}$, $\text{Precision} = 442 / 794 = \mathbf{55{,}7\,\%}$, $\text{Spezifität} = 437 / 789 = \mathbf{55{,}4\,\%}$. Für $189 - 93 = \mathbf{96}$ zusätzlich erkannte Notfälle fallen $352 - 129 = \mathbf{223}$ zusätzliche Untersuchungen an (`2,32` je gerettetem Notfall); `t = 0,30` lohnt sich also ab $C_{\text{FN}} > 2{,}32 \cdot C_{\text{FP}}$.
+- **Zu 5:** Bei `24 €` Ertrag (`8 €` Kosten) liegt die Schwelle bei rund $8/24 \approx \mathbf{0{,}33}$ ($t^*$ wandert nach rechts, weniger Anrufe). Bei `120 €` Ertrag genügt schon rund $8/120 \approx \mathbf{0{,}07}$ Erfolgschance ($t^*$ wandert nach links, deutlich mehr Kunden werden angerufen).
+- **Zu 6:** Durch Weglassen der fünf Makro-Spalten steigt der `ROC-AUC` auf dem 70/30-Zeitsplit von `0,565` auf **`0,643`** (`PR-AUC`: `0,294 → 0,350`). Durch **Retraining** mit den ersten `15 %` der neuen Zinsphase (`s2 = 30.684`) steigt der `ROC-AUC` auf den restlichen `10.504` Zukunftskontakten auf **`0,702`** und der **`PR-AUC` von `0,294` auf `0,484`** (bei fünfstufigem rollierendem Retraining auf **`ROC-AUC = 0,745`**; vollständiger Code in `notebooks/solutions/06_direktmarketing_evaluation_loesung.ipynb`).
 :::
 
-### Ausblick: Vom Notebook in die Cloud (MLOps, Drift-Monitoring & Part III)
+### Ausblick: Vom Notebook in die Cloud (MLOps, A/B-Tests & Part III)
 
-Was passiert nun in Phase 5 unserer Fehler-Landkarte, nachdem ein Modell alle sieben Qualitätsprüfungen bestanden hat und wie unsere **Instagram- oder YouTube-Systeme aus Vorlesung 1** rund um die Uhr Millionen Anfragen in der Cloud (Amazon Web Services, Google Cloud oder Microsoft Azure) beantworten soll?
+Was ist nötig, damit ein fertig evaluiertes Modell wie unsere **Systembeispiele aus Vorlesung 1** zuverlässig im laufenden Cloud-Betrieb (Amazon Web Services, Google Cloud oder Microsoft Azure) arbeitet?
 
-**D. Sculley und Kollegen (Google Research, 2015)** zeigten in ihrem Klassiker *Hidden Technical Debt in Machine Learning Systems*, daß der eigentliche ML-Modellcode in einem realen Produktivsystem nur ein **winziges Kästchen von kaum `5 %` des Gesamtsystems** ausmacht [@sculley2015debt]. Die übrigen `95 %`, heute unter dem Begriff **MLOps (*Machine Learning Operations*)** zusammengefaßt, kümmern sich um zuverlässigen Betrieb, Versionierung und Überwachung (Abbildung 11):
-- **Entkoppelte Echtzeit-Inferenz & Skalierung:** Das fertig trainierte und versionierte Modell (z. B. ein `XGBoost`-Betrugsmodell zusammen mit einem unüberwachten Anomaliedetektor aus Vorlesung 3 in einem Cloud-Speicher wie *Amazon S3*) wird hinter einer geschützten Schnittstelle (*API Gateway* + *Serverless Function / Container*) bereitgestellt. Beim Bezahlen an der Kasse schickt das Kartenterminal die Merkmalszeile per API, erhält in wenigen Millisekunden den Risiko-Score $\hat{p}$ zurück, während das rechenintensive Training getrennt davon nur bei Bedarf auf großen Cloud-Rechnern läuft.
-- **Protokollierung, Drift-Monitoring & kontrolliertes Retraining:** Weil im Live-Betrieb die wahren Labels $y$ oft erst Wochen später eintreffen (etwa wenn ein Kunde eine Kreditkartenabrechnung reklamiert), protokolliert ein Datenstrom (*Kinesis / Event-Log*) sämtliche Eingaben und Modell-Scores in Echtzeit. Weicht die Verteilung der aktuellen Eingangsdaten (**Data Drift**, z. B. plötzlicher Zinsrutsch beim `euribor3m`) oder die Trefferquote (**Concept Drift**) von der Trainingsbasis ab, schlägt das Monitoring-Dashboard Alarm, stößt ein **Retraining** auf frischen Daten an und rollt die neue Modellversion erst nach einem bestandenen **A/B-Test** (z. B. zunächst auf `5 %` des Datenverkehrs) vollständig aus.
-- **Wahrscheinlichkeits-Kalibrierung & Conformal Prediction:** In der aktuellen Forschung ergänzt man Klassifikatoren zunehmend um Verfahren wie **Conformal Prediction**, die zu jeder Vorhersage mathematisch garantierte Unsicherheitsmengen liefern, so daß ein System im Zweifel ehrlich melden kann: *„Fall unsicher: bitte an einen Menschen übergeben!"*
+**D. Sculley und Kollegen (Google Research, 2015)** zeigten in *Hidden Technical Debt in Machine Learning Systems*, daß der eigentliche ML-Modellcode in einem produktiven Gesamtsystem oft nur rund **`5 %`** des Aufwands ausmacht [@sculley2015debt]. Die übrigen Bausteine werden unter **MLOps (*Machine Learning Operations*)** zusammengefaßt. Abbildung 13 zeigt eine reale Cloud-Referenzarchitektur zur Betrugserkennung mit drei farbig eingerahmten Funktionsbereichen:
 
-:::slides-and-book{minutes="3" subtitle="Phase 5: Modelle im echten Cloud-Betrieb"}
-#### Vom Notebook in die Cloud: Echtzeit-Inferenz, Protokollierung & Drift-Monitoring (MLOps)
+1. **Bereich 1: Echtzeit-Schnittstelle & Steuerung (*Amazon API Gateway + AWS Lambda*):** Prüft Berechtigungen und Authentifizierung eingehender Anfragen (z. B. einer Kartenzahlung an der Kasse), ruft über eine leichtgewichtige Funktion die Modelle auf und gibt das Ergebnis in wenigen Millisekunden zurück, ohne daß rund um die Uhr teure Trainingsrechner laufen müssen.
+2. **Bereich 2: Modell-Inferenz & Modell-/Datenspeicher (*Amazon SageMaker + Amazon S3*):** Im Objektspeicher (*S3*) liegen historische Trainingsdaten sowie **versionierte Modellstände (*Model Registry*)**. Bemerkenswert für unseren Kurs: In dieser Referenzarchitektur arbeiten ein **unüberwachter Anomaliedetektor** (*Random Cut Forest* für neuartige Ausreißer, vgl. **Vorlesung 3**) und ein **überwachtes Baum-Ensemble** (*XGBoost* für bekannte Betrugsmuster, **Vorlesung 5**) parallel zusammen!
+3. **Bereich 3: Laufende Protokollierung & Drift-Monitoring (*Amazon Kinesis Data Firehose + S3 Results + Amazon QuickSight*):** Jeder einzelne Modellaufruf samt Eingabemerkmalen und Risiko-Score wird über einen Datenstrom (*Kinesis*) dauerhaft protokolliert und im Dashboard (*QuickSight*) überwacht. Verschieben sich die Eingangsverteilungen (**Data Drift**, wie beim `euribor3m` 2009) oder läßt die Trefferquote nach (**Concept Drift**), wird ein **automatisiertes Retraining** auf aktuellen Daten angestoßen.
+4. **Kontrolliertes Ausrollen per A/B-Test & weitere MLOps-Bausteine:** Ein neu trainiertes Modell ersetzt das bisherige System im Live-Betrieb fast nie schlagartig zu `100 %`. Statt dessen führt man einen **Online-A/B-Test** durch: Das bisherige Modell (*Variante A*) bedient weiterhin z. B. `90 %` der Anfragen, während das neue Modell (*Variante B*) parallel `10 %` zufällig ausgewählte Echtzeit-Anfragen übernimmt. Erst wenn Variante B über einen definierten Prüfzeitraum auf den realen Geschäfts- und Fehlermetriken (etwa tatsächliche Betrugsausfälle und Antwortlatenz) statistisch belastbar besser abschneidet, wird der gesamte Datenverkehr umgestellt (ergänzt um einen *Feature Store* für konsistente Merkmale zwischen Training und Live-API sowie automatische *Rollback*-Mechanismen bei Fehlern).
+
+:::slides-and-book{minutes="3.5" subtitle="Phase 5: Produktiver Cloud-Betrieb"}
+#### Vom Notebook in die Cloud: Echtzeit-Inferenz & Drift-Monitoring (MLOps)
 
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
-<img src="/figures/06-orig-aws-referenzarchitektur.png" class="ml-book-tall" alt="Cloud-Referenzarchitektur am Beispiel Amazon Web Services: Anfragen laufen über Amazon API Gateway und AWS Lambda parallel an zwei Amazon-SageMaker-Modelle (Random Cut Forest für Anomalieerkennung und XGBoost für Betrugserkennung), gespeist aus einem Amazon-S3-Bucket für Modelle und Trainingsdaten; sämtliche Vorhersagen fließen unten über Amazon Kinesis Data Firehose in einen Ergebnis-S3-Bucket und ein Amazon-QuickSight-Monitoring-Dashboard" style="max-height:198px;width:auto;background:#ffffff;padding:5px;border-radius:6px;" />
-<span style="font-size:0.72rem;line-height:1.22;"><strong>Quelle:</strong> Cloud-Referenzarchitektur für Echtzeit-Betrugserkennung (AWS Architecture / SageMaker; Prinzip bei Google Cloud &amp; Azure identisch).</span>
+<img src="/figures/06-aws-referenzarchitektur-annotiert.png" class="ml-book-tall" alt="Cloud-Referenzarchitektur zur Betrugserkennung auf Amazon Web Services mit drei farbig eingerahmten Funktionsbereichen: Bereich 1 Echtzeit-Schnittstelle und Steuerung (Amazon API Gateway und AWS Lambda), Bereich 2 Modell-Inferenz und Modell-/Datenspeicher (Amazon SageMaker mit Random Cut Forest zur Anomalieerkennung und XGBoost zur Betrugserkennung sowie Amazon S3 für Modelle und Trainingsdaten), Bereich 3 Laufende Protokollierung und Drift-Monitoring (Amazon Kinesis Data Firehose, Ergebnis-S3-Bucket und Amazon QuickSight)" style="max-height:192px;width:auto;background:#ffffff;padding:4px;border-radius:6px;" />
+<span style="font-size:0.69rem;line-height:1.2;"><strong>Quelle:</strong> AWS-Referenzarchitektur (<a href="https://aws.amazon.com/de/solutions/implementations/fraud-detection-using-machine-learning/" target="_blank" rel="noopener noreferrer">Fraud Detection Using Machine Learning</a>; Google Cloud &amp; Azure analog).</span>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
-<strong>Warum das Notebook erst 5 % ist [@sculley2015debt]</strong>
+<strong>Kernelemente eines produktiven ML-Systems [@sculley2015debt]</strong>
 <ul>
-<li><strong>Oben rechts (S3 + SageMaker):</strong> Versionierte Daten &amp; Modelle (Unüberwacht VL 03 + <code>XGBoost</code> VL 05 kombiniert!).</li>
-<li><strong>Links (API Gateway + Lambda):</strong> Geprüfte Echtzeit-Anfragen in Millisekunden ohne Dauer-Trainingsserver.</li>
-</ul>
-</div>
-<div class="ml-card">
-<strong>Schutz vor Alterung (Unten: Kinesis → Dashboard)</strong>
-<ul>
-<li>Protokolliert alle Live-Inputs &amp; Scores → erkennt <strong>Data &amp; Concept Drift</strong> frühzeitig → löst <strong>Retraining &amp; A/B-Test</strong> aus!</li>
+<li><strong>1. Schnittstelle &amp; Steuerung (API Gateway, Lambda):</strong> Zugriffsschutz &amp; Echtzeit-Aufruf in Millisekunden.</li>
+<li><strong>2. Inferenz &amp; Speicher (SageMaker, S3):</strong> Versionierte Daten &amp; Modelle (Anomalieerkennung VL 03 + <code>XGBoost</code> VL 05).</li>
+<li><strong>3. Protokollierung &amp; Monitoring (Kinesis, QuickSight):</strong> Speichert alle Anfragen &amp; Scores zur Erkennung von <strong>Data &amp; Concept Drift</strong>.</li>
+<li><strong>Weitere Bausteine:</strong> <em>Model Registry</em> (Rollback), Retraining-Pipeline &amp; <strong>Live-A/B-Test</strong> (z. B. erst auf <code>10 %</code> des Verkehrs).</li>
 </ul>
 </div>
 </div>
 </div>
 
-> **MLOps-Grundsatz:** Ein produktives Modell ist kein fertiges Denkmal, sondern ein **lebender Regelkreis** aus API-Inferenz, laufender Drift-Überwachung und kontrolliertem Retraining!
+> Im Produktivbetrieb braucht ein Modell feste Schnittstellen, Versionierung, Drift-Überwachung und A/B-Tests, weil sich reale Daten im Zeitverlauf verschieben (Drift), Fehlvorhersagen sofort reale Kosten auslösen und bei Problemen verläßlich auf eine geprüfte Vorversion zurückgeschaltet werden muß.
 <!-- notes -->
-Schöner Rückbezug auf Vorlesung 01, 03 und 05 anhand Ihrer Original-AWS-Grafik: In echten Zahlungssystemen laufen sogar ein unüberwachter Anomaliedetektor (oben, für völlig neue Betrugsmuster!) und ein überwachtes XGBoost-Modell (Mitte, für bekannte Betrugsmuster!) Hand in Hand, während unten über Kinesis und QuickSight genau der Drift überwacht wird, der unser Bankmodell 2009 zu Fall brachte!
+Die drei farbig markierten Bereiche im Bild der Reihe nach durchgehen: 1. Blau = Türsteher und Steuerung für Echtzeitanfragen; 2. Grün = die beiden gelernten Modelle (Random Cut Forest + XGBoost) samt versioniertem S3-Speicher; 3. Orange = das Gedächtnis im Betrieb, das jeden Aufruf mitprotokolliert, Drift sichtbar macht und vor dem Austausch per A/B-Test warnt.
 :::
 
-Damit haben wir **Part II (Klassisches Machine Learning)** vollständig abgeschlossen! Auf strukturierten Tabellen beherrschen Sie nun den gesamten Bogen von der Regression (VL 04) über Klassifikations- und Baum-Ensembles (VL 05) bis zur wasserdichten Evaluation unter realen Fehlerkosten (VL 06). Ab nächster Woche öffnen wir **Part III (Deep Learning & Verantwortung)**: In **Vorlesung 07 (Neuronale Netze & Deep Learning Grundlagen mit PyTorch)** bauen wir aus den bekannten Bausteinen *gewichtete Summe + Sigmoid/ReLU + Kreuzentropie + Gradient Descent* mehrschichtige **Neuronale Netze**, mit denen Maschinen erstmals Bilder, Audio und Sprache erschließen!
+Damit ist **Part II (Klassisches Machine Learning)** abgeschlossen: Für strukturierte Tabellendaten kennen Sie nun den gesamten Weg von der Regression (VL 04) über Klassifikations- und Baum-Ensembles (VL 05) bis zur methodisch sauberen Evaluation unter realen Fehlerkosten (VL 06). In der nächsten Woche beginnt **Part III (Deep Learning & Verantwortung)**: In **Vorlesung 07 (Neuronale Netze & Deep Learning Grundlagen)** untersuchen wir, wie aus einfachen künstlichen Neuronen, Aktivierungsfunktionen, mehrschichtigen Netzen und Backpropagation leistungsfähige Modelle entstehen, die auch unstrukturierte Daten wie Bilder, Audio und Text verarbeiten können.
 
-:::slides-only{minutes="3" subtitle="Abschluß Part II & Vorschau Part III"}
-### Meilenstein erreicht: Part II abgeschlossen & Ausblick auf Vorlesung 07
+:::slides-only{minutes="2.5" subtitle="Rückblick & Vorschau"}
+### Zusammenfassung Part II & Ausblick auf Vorlesung 07 (Neuronale Netze)
 <div class="ml-cols">
 <div class="ml-card">
-<strong>Ihr Werkzeugkasten aus Part I &amp; II (VL 01–06)</strong>
+<strong>Rückblick auf Part I &amp; II (Vorlesungen 01–06)</strong>
 <ul>
-<li><strong>Part I (VL 01–03):</strong> EDA, Skalierung, K-Means, Isolation Forest &amp; Embeddings.</li>
-<li><strong>VL 04–05:</strong> Lineare/Logistische Regression, Verlustfunktionen, Gradient Descent, Bäume, <strong>Random Forest &amp; Boosting</strong>.</li>
-<li><strong>VL 06 (heute):</strong> Kreuzvalidierung, Leckschutz-Pipelines, Konfusionsmatrix, <strong>PR-Kurve, Kosten-Schwelle &amp; Bayes</strong>.</li>
+<li><strong>Part I (VL 01–03):</strong> Explorative Datenanalyse, Skalierung, K-Means, Isolation Forest &amp; Embeddings.</li>
+<li><strong>VL 04–05:</strong> Lineare &amp; Logistische Regression, Verlustfunktionen, Gradient Descent, Entscheidungsbäume, <strong>Random Forest &amp; Boosting</strong>.</li>
+<li><strong>VL 06:</strong> Kreuzvalidierung, Leckschutz-Pipelines, Konfusionsmatrix, <strong>PR-Kurve, Kostenschwelle &amp; Satz von Bayes</strong>.</li>
 </ul>
 </div>
 <div class="ml-card">
-<strong>Nächste Woche: Start Part III (Deep Learning)</strong>
+<strong>Vorschau auf Vorlesung 07 (Start Part III)</strong>
 <ul>
-<li><strong>Wo klassische Modelle scheitern:</strong> Rohe Pixel von Bildern, Audiosignale und natürliche Sprache.</li>
-<li><strong>Vorlesung 07 (PyTorch):</strong> Vom einzelnen künstlichen Neuron (= Logistische Regression aus VL 05!) zum tiefen <strong>Multi-Layer Perceptron</strong> mit Aktivierungsfunktionen, Backpropagation &amp; Dropout!</li>
+<li><strong>Grenze klassischer Tabellenmodelle:</strong> Unstrukturierte Daten wie Bilder, Audiosignale und Texte.</li>
+<li><strong>Neuronale Netze &amp; Deep Learning Grundlagen:</strong> Aufbau künstlicher Neuronen (direkt aufbauend auf der Logistischen Regression aus VL 05), mehrschichtige Netze, Aktivierungsfunktionen, Forward Pass, Backpropagation &amp; Schutz vor Overfitting.</li>
 </ul>
 </div>
 </div>
 
-> **Fazit zu Part II:** Sie kennen nun sowohl die stärksten Verfahren für tabellarische Daten als auch das methodische Rüstzeug, um echte Generalisierung von teuren Täuschungen zu unterscheiden!
+> **Fazit zu Part II:** Auf tabellarischen Daten verfügen Sie nun sowohl über die wichtigsten Modellfamilien als auch über die Prüfmethoden, um deren Zuverlässigkeit und wirtschaftlichen Nutzen realistisch zu bewerten.
 <!-- notes -->
-Motivierender Übergang in die zweite Semesterhälfte: Wer Vorlesung 04 (Gradient Descent), Vorlesung 05 (Logistische Regression & Log-Loss) und Vorlesung 06 (Overfitting & Validierungskurven) verstanden hat, hat bereits 80 % der Mathematik eines Neuronalen Netzes in der Tasche!
+Ruhiger Brückenschlag in die nächste Woche: Das einzelne künstliche Neuron in Vorlesung 07 ist mathematisch exakt unsere Logistische Regression aus Vorlesung 05 (gewichtete Summe + Bias + Aktivierungsfunktion), und trainiert wird es mit Gradient Descent aus Vorlesung 04 und überwacht mit den Validierungskurven aus Vorlesung 06!
 :::
 
 ---
@@ -860,14 +946,14 @@ Motivierender Übergang in die zweite Semesterhälfte: Wer Vorlesung 04 (Gradien
 
 ### Kommentierte Leseempfehlungen für Studierende
 
-- **A. Ng (2018), *Machine Learning Yearning* [@ng2018yearning] & G. James u. a. (2023), *An Introduction to Statistical Learning (ISLP)*, Kapitel 5 (*Resampling Methods*) [@james2023islp]:** Beide Werke sind kostenlos online lesbar; Andrew Ng erklärt auf jeweils ein bis zwei knappen Seiten pro Kapitel, wie man Baselines, Train/Dev/Test-Splits und Fehleranalysen in echten Projekten aufsetzt, während ISLP die Kreuzvalidierung mit Python-Code vertieft.
-- **S. Kapoor & A. Narayanan (2023), *Leakage and the reproducibility crisis in machine-learning-based science* [@kapoor2023leakage]:** Sehr gut lesbarer Open-Access-Übersichtsartikel aus *Patterns*, der acht wiederkehrende Data-Leakage-Muster in wissenschaftlichen Studien systematisiert und eine Checkliste für eigene Arbeiten mitliefert.
-- **T. Fawcett (2006), *An introduction to ROC analysis* [@fawcett2006roc] & T. Saito, M. Rehmsmeier (2015), *The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets* [@saito2015pr]:** Das ideale Duo, um Konfusionsmatrizen, Schwellenwerte sowie den Unterschied zwischen ROC- und PR-Kurven von Grund auf zu durchdringen (Saito & Rehmsmeier ist frei bei *PLOS ONE* verfügbar).
-- **G. Gigerenzer & U. Hoffrage (1995), *How to Improve Bayesian Reasoning Without Instruction: Frequency Formats* [@gigerenzer1995frequencies]:** Ein Klassiker der Kognitionspsychologie, der anschaulich zeigt, wie natürliche Häufigkeiten Ärzten, Juristen und Studierenden helfen, die Prävalenz-Falle ohne Auswendiglernen von Formeln zu vermeiden.
+- **A. Ng (2018), *Machine Learning Yearning* [@ng2018yearning] & G. James u. a. (2023), *An Introduction to Statistical Learning (ISLP)*, Kapitel 5 (*Resampling Methods*) [@james2023islp]:** Beide Werke erklären kompakt und praxisnah, wie man Baselines, Train/Validation/Test-Splits und Kreuzvalidierung in Projekten aufsetzt (ISLP ist kostenlos als PDF mit Python-Code verfügbar).
+- **S. Kapoor & A. Narayanan (2023), *Leakage and the reproducibility crisis in machine-learning-based science* [@kapoor2023leakage]:** Gut lesbarer Open-Access-Übersichtsartikel aus *Patterns*, der wiederkehrende Data-Leakage-Muster in wissenschaftlichen Studien systematisiert und eine Prüfcheckliste bereitstellt.
+- **T. Fawcett (2006), *An introduction to ROC analysis* [@fawcett2006roc] & T. Saito, M. Rehmsmeier (2015), *The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets* [@saito2015pr]:** Grundlegende Arbeiten zu Konfusionsmatrizen, Schwellenwerten sowie zum Unterschied zwischen ROC- und PR-Kurven bei seltenen Zielklassen (Saito & Rehmsmeier ist frei bei *PLOS ONE* verfügbar).
+- **G. Gigerenzer & U. Hoffrage (1995), *How to Improve Bayesian Reasoning Without Instruction: Frequency Formats* [@gigerenzer1995frequencies]:** Zeigt anschaulich, wie natürliche Häufigkeiten helfen, bedingte Wahrscheinlichkeiten und medizinische Testergebnisse fehlerfrei einzuordnen.
 
 ### Weitere geprüfte Links
 
 - **MLU-Explain (Amazon Machine Learning University): Interaktive visuelle Artikel zu *Precision & Recall*, *ROC & AUC* sowie *Bias-Variance Tradeoff*:** [https://mlu-explain.github.io/](https://mlu-explain.github.io/)
-- **3Blue1Brown (Grant Sanderson): *Bayes theorem, the geometry of changing beliefs* (visuelle Herleitung auf YouTube):** [https://www.youtube.com/watch?v=HZGCoVF3YvM](https://www.youtube.com/watch?v=HZGCoVF3YvM)
-- **Google Research: *Deep Learning Tuning Playbook* (praxiserprobter Leitfaden zur systematischen Hyperparameter-Suche):** [https://github.com/google-research/tuning_playbook](https://github.com/google-research/tuning_playbook)
+- **3Blue1Brown (Grant Sanderson): *Bayes theorem, the geometry of changing beliefs* (visuelle Herleitung über Flächen und Mengendiagramme):** [https://www.youtube.com/watch?v=HZGCoVF3YvM](https://www.youtube.com/watch?v=HZGCoVF3YvM)
+- **AWS-Referenzarchitektur zur Betrugserkennung mit Machine Learning:** [https://aws.amazon.com/de/solutions/implementations/fraud-detection-using-machine-learning/](https://aws.amazon.com/de/solutions/implementations/fraud-detection-using-machine-learning/)
 - **Originaldatensatz der Case Study (*UCI Bank Marketing Dataset*, Moro, Cortez & Rita 2014, CC BY 4.0):** [https://doi.org/10.24432/C5K306](https://doi.org/10.24432/C5K306)

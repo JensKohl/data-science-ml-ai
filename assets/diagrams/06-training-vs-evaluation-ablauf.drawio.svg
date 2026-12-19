@@ -21,9 +21,9 @@
   <text x="108" y="191" text-anchor="middle" font-size="8.8" fill="#334155">Wahl der Hyperparameter</text>
 
   <rect x="28" y="207" width="160" height="48" rx="6" fill="#fff7eb" stroke="#b8732a" stroke-width="1.6"/>
-  <text x="108" y="224" text-anchor="middle" font-size="10.2" font-weight="700" fill="#9a5b13">Testtresor (z. B. 20–30 %)</text>
-  <text x="108" y="238" text-anchor="middle" font-size="8.7" fill="#6b4415">Versiegelt bis zur allerletzten</text>
-  <text x="108" y="249" text-anchor="middle" font-size="8.7" fill="#6b4415">Abschlußprüfung!</text>
+  <text x="108" y="223" text-anchor="middle" font-size="9.6" font-weight="700" fill="#9a5b13">Zurückgehaltene Testdaten</text>
+  <text x="108" y="237" text-anchor="middle" font-size="8.6" fill="#6b4415">Unberührt (20–30 %) bis zur</text>
+  <text x="108" y="249" text-anchor="middle" font-size="8.6" fill="#6b4415">einmaligen Abschlußprüfung!</text>
 
   <!-- ARROW 1->2 -->
   <line x1="202" y1="133" x2="219" y2="133" stroke="#2c5f76" stroke-width="2.1"/>

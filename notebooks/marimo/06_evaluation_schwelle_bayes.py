@@ -117,11 +117,21 @@ def _(mo):
         label="Praxis-Datensatz",
     )
     thr_slider = mo.ui.slider(0.05, 0.85, value=0.50, step=0.01, label="Entscheidungsschwellenwert t")
-    cost_ratio_slider = mo.ui.slider(1, 15, value=5, step=1, label="Kostenverhältnis (FN-Schaden / FP-Kosten bzw. Ertrag / Anruf)")
-    prev_slider = mo.ui.slider(0.2, 30.0, value=1.0, step=0.2, label="Grundquote / Prävalenz (%)")
+    cost_ratio_slider = mo.ui.slider(2, 15, value=10, step=1, label="Klinik: Mindest-Recall-Stufe | Bank: Ertrag / Anruf")
+    preset_select = mo.ui.dropdown(
+        options={
+            "1. Seltene Diagnose (1,0 % Prävalenz, 99 % Sens., 95 % Spez.)": "screen",
+            "2. Corona-Schnelltest Sommer (0,5 % Prävalenz, 80 % Sens., 97 % Spez.)": "c_low",
+            "3. Corona-Schnelltest Winter (15,0 % Prävalenz, 80 % Sens., 97 % Spez.)": "c_high",
+            "Eigene Regler-Werte": "custom",
+        },
+        value="1. Seltene Diagnose (1,0 % Prävalenz, 99 % Sens., 95 % Spez.)",
+        label="Praxis-Szenario",
+    )
+    prev_slider = mo.ui.slider(0.2, 30.0, value=1.0, step=0.1, label="Grundquote / Prävalenz (%)")
     sens_slider = mo.ui.slider(60.0, 99.9, value=99.0, step=0.5, label="Sensitivität / Recall (%)")
     spec_slider = mo.ui.slider(60.0, 99.9, value=95.0, step=0.5, label="Spezifität (%)")
-    return cost_ratio_slider, ds_select, prev_slider, sens_slider, spec_slider, thr_slider
+    return cost_ratio_slider, ds_select, preset_select, prev_slider, sens_slider, spec_slider, thr_slider
 
 
 @app.cell
@@ -131,6 +141,7 @@ def _(
     cost_ratio_slider,
     ds_select,
     mo,
+    preset_select,
     prev_slider,
     probs_bm,
     probs_kh,
@@ -155,12 +166,14 @@ def _(
     ratio = cost_ratio_slider.value
 
     if is_kh:
-        summary = f"Folgekosten-Index: **{fn * ratio + fp} Einheiten** ({fn} übersehene Notfälle × {ratio} + {fp} Zusatzchecks)"
+        target_rec = 55.0 + ratio * 2.5
+        status = "erreicht" if rec >= target_rec else "noch nicht erreicht (Schwelle t senken!)"
+        summary = f"Klinisches Ziel (`Recall ≥ {target_rec:.1f} %`): **{status}** · Übersehene Notfälle: **`{fn}` von `535`**"
     else:
         call_cost = 8
         margin = call_cost * ratio
         profit = tp * (margin - call_cost) - fp * call_cost
-        summary = f"Kampagnen-Ergebnis ({call_cost} € Anruf / {margin} € Abschluß): **{profit:+,d} €** bei {tp + fp} Anrufen"
+        summary = f"Kampagnengewinn ({call_cost} € Anruf / {margin} € Abschluß): **`{profit:+,d} €`** bei `{tp + fp}` Anrufen"
 
     tab1_view = mo.vstack([
         mo.hstack([ds_select, thr_slider, cost_ratio_slider]),
@@ -174,9 +187,15 @@ def _(
     ])
 
     n_pop = 10000
-    prev = prev_slider.value / 100.0
-    sens = sens_slider.value / 100.0
-    spec = spec_slider.value / 100.0
+    if preset_select.value == "screen":
+        prev, sens, spec = 0.01, 0.99, 0.95
+    elif preset_select.value == "c_low":
+        prev, sens, spec = 0.005, 0.80, 0.97
+    elif preset_select.value == "c_high":
+        prev, sens, spec = 0.15, 0.80, 0.97
+    else:
+        prev, sens, spec = prev_slider.value / 100.0, sens_slider.value / 100.0, spec_slider.value / 100.0
+
     sick = n_pop * prev
     healthy = n_pop - sick
     tp_b = sick * sens
@@ -187,21 +206,21 @@ def _(
     ppv2 = tp_b2 / max(tp_b2 + fp_b2, 1e-9) * 100.0
 
     tab2_view = mo.vstack([
+        preset_select,
         mo.hstack([prev_slider, sens_slider, spec_slider]),
         mo.md(
             f"""
-            ### Satz von Bayes an 10.000 Personen
-            - **Wirklich betroffen:** `{sick:.0f}` Personen $\\rightarrow$ davon **`{tp_b:.1f}` positiv erkannt (TP)**
-            - **Wirklich unbelastet:** `{healthy:.0f}` Personen $\\rightarrow$ davon **`{fp_b:.1f}` Fehlalarme (FP)**
-            - **Wahre Trefferquote nach 1. Test ($P(\\text{{positiv}} \\mid +)$):** **`{ppv1:.1f} %`**
-            - **Nach bedingt unabhängigem 2. Bestätigungstest:** **`{ppv2:.1f} %`**
+            ### Satz von Bayes an 10.000 Personen (Prävalenz `{prev*100:.1f} %`, Sens. `{sens*100:.1f} %`, Spez. `{spec*100:.1f} %`)
+            - **1. Multiplizieren:** `{sick:.0f}` Kranke $\\rightarrow$ **`{tp_b:.1f}` echte Treffer (TP)** · `{healthy:.0f}` Gesunde $\\rightarrow$ **`{fp_b:.1f}` Fehlalarme (FP)**
+            - **2. Addieren:** Summe aller positiven Tests = **`{tp_b + fp_b:.1f}`**
+            - **3. Teilen ($P(\\text{{krank}} \\mid +)$):** **`{ppv1:.1f} %`** (steigt nach bedingt unabhängigem 2. Test auf **`{ppv2:.1f} %`**)
             """
         ),
     ])
 
     mo.ui.tabs({
-        "1. Konfusionsmatrix, Schwellenwert & Kosten": tab1_view,
-        "2. Satz von Bayes & Prävalenz-Falle": tab2_view,
+        "1. Konfusionsmatrix & Schwellenwert": tab1_view,
+        "2. Satz von Bayes & Corona-Schnelltest": tab2_view,
     })
     return
 

@@ -17,7 +17,7 @@
 | | 03 | Unüberwachtes Lernen: Muster, Anomalien & Embeddings | Wie entdeckt erstmals die *Maschine* selbstständig Muster, Anomalien, Gruppen und Ähnlichkeiten? |
 | **II. Klassisches Machine Learning** | 04 | Überwachtes Lernen I: Regression | Wie lernt ein Modell selbständig aus Beispielen und eigenen Fehlern präzise Vorhersagen zu treffen, ohne Zufälle bloß auswendig zu lernen? |
 | | 05 | Überwachtes Lernen II: Klassifikation, Entscheidungsbäume & Ensembles | Wie lernen Modelle, Daten verläßlich in Kategorien einzuteilen? |
-| | 06 | Modell-Evaluation, Generalisierung & Fallstricke in der Praxis | Woher wissen wir, ob ein Modell wirklich gut ist oder uns täuscht? Welche systematischen Schwächen gibt es, und was kann man dagegen tun? |
+| | 06 | Modell-Evaluation, Generalisierung & typische Fehlerquellen | Woher wissen wir, ob ein Modell wirklich gut ist oder uns täuscht? Welche systematischen Schwächen gibt es, und was kann man dagegen tun? |
 | **III. Deep Learning & Verantwortung** | 07 | Neuronale Netze & Deep Learning Grundlagen *(PyTorch)* | Wie funktionieren Neuronale Netze, und warum lösen sie Probleme, an denen klassische Modelle scheitern? |
 | | 08 | Computer Vision: CNNs, Data Augmentation & Transfer Learning *(PyTorch)* | Wie „sehen“ Maschinen Bilder? Wie nutzen wir vortrainiertes Wissen und was bringt das? |
 | | 09 | Explainable AI (XAI), Bias, Fairness & KI-Regulierung | Warum trifft ein Modell eine Entscheidung? Sind solche Entscheidungen fair und legal? Was sind Herausforderungen und wie kann man diese lösen? |
@@ -187,7 +187,7 @@
 
 ---
 
-## Vorlesung 06: Modell-Evaluation, Generalisierung & Fallstricke in der Praxis
+## Vorlesung 06: Modell-Evaluation, Generalisierung & typische Fehlerquellen
 
 - [ ] **Übersicht & Alltagsrelevanz**
   - Ein Betrugs- oder Krankheitstest mit **„99 % Genauigkeit“** kann in der Praxis völlig wertlos sein, und ein Modell, das im Labor glänzt, kann im Alltag katastrophal versagen.
