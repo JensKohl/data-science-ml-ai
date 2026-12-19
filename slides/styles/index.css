@@ -464,9 +464,14 @@
   line-height: 1.46;
 }
 
-.ml-card ul {
+.ml-card ul,
+.ml-card ol {
   margin-top: 0.45rem;
-  padding-left: 1.25rem;
+  padding-left: 1.35rem;
+}
+
+.ml-card ol {
+  list-style-type: decimal;
 }
 
 .ml-card li {

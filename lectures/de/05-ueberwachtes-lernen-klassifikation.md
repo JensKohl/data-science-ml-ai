@@ -180,7 +180,7 @@ Knüpfen wir direkt dort an, wo **Vorlesung 4** aufgehört hat! Dort berechnete 
 
 $$z = w_1 x_1 + w_2 x_2 + \dots + w_p x_p + b = w^\top x + b$$
 
-Warum können wir diese Gerade nicht einfach unverändert auf `0/1`-Klassen (`0 = ambulant`, `1 = stationär`) anwenden? Das linke Teilbild von Abbildung 2 weiter unten zeigt das Problem sofort: Eine Gerade liefert für kleine $x$-Werte Ergebnisse unter `0` (z. B. `-0,25`, eine sinnlose „negative Wahrscheinlichkeit") und für große $x$-Werte Zahlen über `1` (`+1,30`). Außerdem ziehen extrem eindeutige Fälle weit rechts am Rand die gesamte Gerade flacher und verschieben den kritischen Übergangspunkt bei `0,5`!
+Warum können wir diese Gerade nicht einfach unverändert auf `0/1`-Klassen (`0 = ambulant`, `1 = stationär`) anwenden? Abbildung 2 weiter unten zeigt das Problem sofort: Eine Gerade liefert für kleine $x$-Werte Ergebnisse unter `0` (z. B. `-0,25`, eine sinnlose „negative Wahrscheinlichkeit") und für große $x$-Werte Zahlen über `1` (`+1,30`). Außerdem ziehen extrem eindeutige Fälle weit rechts am Rand die gesamte Gerade flacher und verschieben den kritischen Übergangspunkt bei `0,5`!
 
 Die Lösung formulierte der britische Statistiker **David R. Cox im Jahr 1958** [@cox1958logistic]: Wir berechnen im ersten Schritt exakt denselben linearen Zahlenwert $z = w^\top x + b \in (-\infty, +\infty)$ wie in Vorlesung 4, übersetzen ihn im zweiten Schritt aber über eine S-förmige Kurve in eine gültige Wahrscheinlichkeit zwischen `0` und `1`, die **Sigmoid-Funktion (*Sigmoid Function*, auch *logistische Funktion*)**:
 
@@ -191,7 +191,7 @@ Trotz ihres Namens ist die **Logistische Regression (*Logistic Regression*)** al
 - **Großer negativer Wert ($z = -5$):** Wegen $e^{-(-5)} = e^{5} \approx 148{,}4$ folgt $\sigma(-5) = \frac{1}{1 + 148{,}4} \approx 0{,}007$, also nur **0,7 % Wahrscheinlichkeit für Klasse 1** (fast sicher Klasse 0).
 - **Genau in der Mitte ($z = 0$):** Wegen $e^{0} = 1$ gilt $\sigma(0) = \frac{1}{1 + 1} = 0{,}50$ (**50 : 50 unentschieden**). Bei der Standardschwelle `0,50` liegt die **Entscheidungsgrenze** somit genau dort, wo $w^\top x + b = 0$ gilt, also geometrisch auf einer **Geraden** (bei 2 Merkmalen) bzw. einer flachen **Trennebene** (bei $p$ Merkmalen) [@james2023islp].
 
-:::slides-and-book{minutes="3.5" subtitle="Nahtlose Brücke aus VL 04"}
+:::slides-and-book{minutes="3" subtitle="Nahtlose Brücke aus VL 04"}
 #### Funktionsweise der Logistischen Regression in drei Schritten
 
 ![Dreistufiges Architekturdiagramm der Logistischen Regression: Schritt 1 berechnet aus den Eingabemerkmalen die bekannte lineare Summe z = w1 x1 + ... + wp xp + b mit Wertebereich von minus unendlich bis plus unendlich; Schritt 2 schickt z durch die S-förmige Sigmoid-Kurve sigma(z) = 1 / (1 + exp(-z)) mit Wert 0,5 bei z = 0; Schritt 3 gibt die Wahrscheinlichkeit p = P(y = 1 | x) zwischen 0 und 1 aus und teilt ab p >= 0,5 der Klasse 1, darunter der Klasse 0 zu, während unten der Log-Loss per Gradient Descent die Gewichte anpaßt](/diagrams/05-sigmoid-logistische-regression.drawio.svg)
@@ -203,28 +203,60 @@ Trotz ihres Namens ist die **Logistische Regression (*Logistic Regression*)** al
 Die drei Kästen ruhig von links nach rechts erklären: 1. Links wird für jeden Patienten ein Punktwert z berechnet (positiv spricht für stationär, negativ für ambulant). 2. In der Mitte staucht die S-Kurve diesen Punktwert sanft zwischen 0 und 1, wobei z = 0 genau 50 % entspricht. 3. Rechts fällt ab 50 % die Entscheidung für Klasse 1, darunter für Klasse 0.
 :::
 
+:::slides-and-book{minutes="2.5" subtitle="Sigmoid statt Gerade"}
+#### Warum eine Gerade für Klassen nicht funktioniert: Gerade vs. Sigmoid-Kurve
+<div class="ml-cols-wide ml-book-stack">
+<div class="ml-img-card">
+<img src="/figures/05-gerade-vs-sigmoid.png" class="ml-book-tall" alt="Vergleich einer rot gestrichelten linearen Regressionsgeraden mit der grünen S-förmigen Sigmoid-Kurve auf 0/1-Klassendaten: Die Gerade schießt links in den unmöglichen Bereich unter 0 (p < 0) und rechts über 1 (p > 1) hinaus, während die Sigmoid-Kurve glatt zwischen 0 und 1 bleibt und bei p = 0,50 die Grenze zwischen Klasse 0 und Klasse 1 bildet" style="max-height:208px;width:auto;border-radius:6px;" />
+<span style="font-size:0.72rem;line-height:1.22;"><strong>Abbildung 2:</strong> Lineare Gerade (rot gestrichelt) vs. Sigmoid-Kurve (grün) auf 0/1-Klassen [@cox1958logistic].</span>
+</div>
+<div class="ml-card">
+<strong>Was die Grafik Schritt für Schritt zeigt</strong>
+<ul class="ml-pm-list">
+<li class="ml-pm-minus"><strong>Rote Gerade versagt:</strong> Liefert unmögliche Werte unter <code>0 %</code> (<code>p &lt; 0</code>) und über <code>100 %</code> (<code>p &gt; 1</code>).</li>
+<li class="ml-pm-plus"><strong>Grüne Sigmoid-Kurve σ(z):</strong> Hält jede Vorhersage garantiert zwischen <code>0</code> und <code>1</code> [@cox1958logistic].</li>
+<li class="ml-pm-plus"><strong>Schwelle <code>p = 0,50</code> (bei <code>z = 0</code>):</strong> Links davon Vorhersage <em>Klasse 0</em>, rechts <em>Klasse 1</em>.</li>
+</ul>
+</div>
+</div>
+
+> Eine Gerade schießt unter `0` und über `1` hinaus; erst die S-förmige **Sigmoid-Kurve** macht aus dem linearen Punktwert $z = w^\top x + b$ eine gültige Wahrscheinlichkeit zwischen `0 %` und `100 %`.
+<!-- notes -->
+Links im Plot die beiden rot hinterlegten Verbotszonen zeigen: Eine Wahrscheinlichkeit von minus 25 % oder plus 125 % ergibt keinen Sinn. Die grüne Sigmoid-Kurve legt sich dagegen flach an 0 % und 100 % an und hat ihren steilsten Übergang genau bei 50 % (z = 0).
+:::
+
 Mit welcher Verlustfunktion lernt die Logistische Regression nun ihre Gewichte $w$ und $b$ per **Gradient Descent**? Würde man die Sigmoid-Wahrscheinlichkeit einfach in den quadratischen Fehler **MSE** aus Vorlesung 4 einsetzen, wäre die Fehlerkurve an den flachen Enden der S-Kurve fast waagerecht: Das Modell läge komplett falsch, bekäme dort aber kaum noch Steigung für die Korrektur.
 
 Deshalb nutzt man in der Klassifikation den **Kreuzentropie-Verlust (*Binary Cross-Entropy* oder *Log-Loss*)**, der auf Claude Shannons Informationstheorie (1948) [@shannon1948entropy] zurückgeht. Für einen Datenpunkt mit wahrer Klasse $y_i \in \{0, 1\}$ und vom Modell geschätzter Wahrscheinlichkeit $\hat{p}_i$ lautet er:
 
 $$\mathcal{L}_{\text{Log}}(y_i, \hat{p}_i) = -\Bigl[\, y_i \ln(\hat{p}_i) + (1 - y_i) \ln(1 - \hat{p}_i) \,\Bigr]$$
 
-Weil $y_i$ nur `1` oder `0` sein kann, bleibt für jeden Fall nur eine der beiden Hälften übrig (rechtes Teilbild von Abbildung 2):
-- **Wahre Klasse ist `1` ($y_i = 1$):** Der Verlust lautet $-\ln(\hat{p}_i)$. Schätzt das Modell passend $\hat{p}_i = 0{,}98$, ist der Strafwert $-\ln(0{,}98) \approx 0{,}02$ fast null. Schätzt das Modell bei einem kranken Patienten jedoch fälschlich nur **$\hat{p}_i = 0{,}08$ (`8 %` Risiko, also zu `92 %` sicher „gesund")**, steigt der Strafwert steil auf $-\ln(0{,}08) \approx 2{,}53$ (und nahe $\hat{p}_i \to 0$ gegen unendlich!).
+Weil $y_i$ nur `1` oder `0` sein kann, bleibt für jeden Fall nur eine der beiden Hälften übrig (Abbildung 3):
+- **Wahre Klasse ist `1` ($y_i = 1$):** Der Verlust lautet $-\ln(\hat{p}_i)$. Schätzt das Modell passend $\hat{p}_i = 0{,}95$, ist der Fehlerwert $-\ln(0{,}95) \approx 0{,}05$ fast null. Ist es unentschieden ($\hat{p}_i = 0{,}50$), liegt der Fehler moderat bei `0,69`. Schätzt es bei einem kranken Patienten jedoch fälschlich nur **$\hat{p}_i = 0{,}08$ (`8 %` Risiko für Klasse 1)**, steigt der Strafwert steil auf $-\ln(0{,}08) \approx 2{,}53$ (und nahe $\hat{p}_i \to 0$ gegen unendlich!).
 - **Wahre Klasse ist `0` ($y_i = 0$):** Der Verlust lautet $-\ln(1 - \hat{p}_i)$ und bestraft umgekehrt einen Fehlalarm mit fälschlich hoher Wahrscheinlichkeit nahe `1,0` besonders stark.
 
 Über alle Trainingspunkte gemittelt bildet der Log-Loss wieder ein **einziges glattes Fehlertal ohne Nebenmulden**, in dem Gradient Descent zuverlässig die optimalen Gewichte findet [@james2023islp].
 
-:::slides-and-book{minutes="3" subtitle="Sigmoid & Kreuzentropie"}
-#### Sigmoid statt Gerade & warum der Log-Loss sichere Fehlvorhersagen stark bestraft
+:::slides-and-book{minutes="2.5" subtitle="Verlustfunktion der Klassifikation"}
+#### Wie der Log-Loss falsche Wahrscheinlichkeiten bestraft
+<div class="ml-cols-wide ml-book-stack">
+<div class="ml-img-card">
+<img src="/figures/05-logloss-kurve.png" class="ml-book-tall" alt="Fehlerkurve der Kreuzentropie (Log-Loss) für einen wahren Krankheitsfall y = 1 über der geschätzten Wahrscheinlichkeit p von 0 bis 1 mit drei markierten Beispielpunkten: Punkt 1 weit daneben bei p = 0,08 mit sehr hohem Fehler 2,53; Punkt 2 unsicher 50:50 bei p = 0,50 mit mittlerem Fehler 0,69; Punkt 3 fast richtig bei p = 0,95 mit Fehler fast null bei 0,05" style="max-height:208px;width:auto;border-radius:6px;" />
+<span style="font-size:0.72rem;line-height:1.22;"><strong>Abbildung 3:</strong> Kreuzentropie (Log-Loss) für einen echten Fall der Klasse 1 (<em>krank</em>) [@shannon1948entropy].</span>
+</div>
+<div class="ml-card">
+<strong>Beispiel: Patient gehört in Wahrheit zu Klasse 1</strong>
+<ol>
+<li><strong>Weit daneben (<code>p = 0,08</code>, rot):</strong> Nur 8 % geschätzt trotz Krankheit → <strong>hoher Strafwert (<code>2,53</code>)</strong>!</li>
+<li><strong>Unsicher (<code>p = 0,50</code>, gelb):</strong> Modell schätzt 50:50 → <strong>mittlerer Fehler (<code>0,69</code>)</strong>.</li>
+<li><strong>Fast richtig (<code>p = 0,95</code>, grün):</strong> Modell schätzt 95 % → <strong>Fehler fast null (<code>0,05</code>)</strong>.</li>
+</ol>
+</div>
+</div>
 
-![Zweiteilige Grafik: Links schneidet die rot gestrichelte lineare Regressionsgerade durch 0/1-Klassenpunkte unter 0 und über 1 hinaus, während sich die grüne Sigmoid-Kurve der Logistischen Regression glatt zwischen 0 und 1 schmiegt und bei p = 0,50 die Entscheidungsgrenze markiert; rechts zeigt der Kreuzentropie-Verlust (Log-Loss) für y = 1 die fallende Kurve -ln(p) und für y = 0 die steigende Kurve -ln(1 - p) mit steilem Strafanstieg bei einer Fehlvorhersage p = 0,08 trotz wahrem y = 1](/figures/05-sigmoid-und-logloss.png)
-
-*Abbildung 2: Links hält die Sigmoid-Kurve jede Vorhersage im gültigen Wahrscheinlichkeitsbereich $(0, 1)$ [@cox1958logistic]; rechts vergibt der Log-Loss [@shannon1948entropy] einen umso höheren Strafwert, je sicherer sich das Modell auf der falschen Seite festlegt.*
-
-> **Merksatz zur Verlustfunktion:** Sagt ein Klassifikator bei einem echten Krankheitsfall (`y = 1`) fälschlich eine sehr niedrige Wahrscheinlichkeit voraus (z. B. `p = 0,08`), vergibt der **Log-Loss** einen besonders hohen Strafwert und zwingt Gradient Descent zu einer kräftigen Gewichtskorrektur.
+> Je weiter die geschätzte Wahrscheinlichkeit von der wahren Klasse abweicht, desto steiler wächst der **Log-Loss** und zwingt Gradient Descent zu einer kräftigen Gewichtskorrektur.
 <!-- notes -->
-Im rechten Bild den rot markierten Punkt erklären: Sagt das Modell vorsichtig „50:50" (p = 0,50), beträgt der Fehler nur 0,69. Sagt es dagegen mit 92 % Sicherheit „gesund!" (p = 0,08 für stationär), obwohl der Patient stationär aufgenommen werden muß, springt der Strafwert auf 2,53!
+Die drei Punkte auf der grünen Kurve von rechts nach links durchgehen: Der Patient gehört in Wahrheit ins Krankenhaus (Klasse 1). Schätzt das Modell 95 %, ist der Fehler fast 0. Sagt es vorsichtig 50:50, ist der Fehler 0,69. Sagt es aber fälschlich nur 8 % voraus, schießt der Fehler steil nach oben auf 2,53!
 :::
 
 Fassen wir die **Stärken und Schwächen** der Logistischen Regression präzise zusammen:
@@ -308,14 +340,14 @@ Alle sieben Modelle werden anschließend mit denselben Befehlen `clf.fit(X_train
 Im Hörsaal in Tab 1 kurz durchklicken: 1. Logistische Regression (starre Gerade schneidet durch beide Bögen) → 2. SVM mit RBF-Kernel (geschwungene Kurve trennt beide Halbmonde glatt!) → 3. Entscheidungsbaum Tiefe 4 vs. Tiefe 12 (rote Mini-Inseln um einzelne Rauschpunkte!) → 4. Random Forest (die Ausreißer-Inseln verschwinden!) → 5. Oben links auf „Krankenhaus 2D" umschalten.
 :::
 
-Jeder Algorithmus bringt eine eigene eingebaute Grundannahme darüber mit, **welche Form eine Trennlinie haben darf** (in der Fachliteratur oft *induktive Annahme* oder *Inductive Bias* genannt [@domingos2012]): Die Logistische Regression erlaubt nur eine Gerade, k-NN richtet sich lokal nach den nächsten Nachbarn, die SVM mit RBF-Kernel formt glatte Bögen, und Entscheidungsbäume zerlegen die Fläche in rechtwinklige Stufen (Abbildung 3). Achten Sie in Bild 5 unten Mitte besonders auf den unbegrenzten Einzelbaum: Er umzäunt jeden einzelnen verrauschten Trainingspunkt mit schmalen Rechteck-Streifen (`Train 100,0 %`), fällt auf neuen Testpunkten (`83,0 %`) aber sogar hinter die einfache Gerade zurück!
+Jeder Algorithmus bringt eine eigene eingebaute Grundannahme darüber mit, **welche Form eine Trennlinie haben darf** (in der Fachliteratur oft *induktive Annahme* oder *Inductive Bias* genannt [@domingos2012]): Die Logistische Regression erlaubt nur eine Gerade, k-NN richtet sich lokal nach den nächsten Nachbarn, die SVM mit RBF-Kernel formt glatte Bögen, und Entscheidungsbäume zerlegen die Fläche in rechtwinklige Stufen (Abbildung 4). Achten Sie in Teilbild 5 unten Mitte besonders auf den unbegrenzten Einzelbaum: Er umzäunt jeden einzelnen verrauschten Trainingspunkt mit schmalen Rechteck-Streifen (`Train 100,0 %`), fällt auf neuen Testpunkten (`83,0 %`) aber sogar hinter die einfache Gerade zurück!
 
 :::slides-and-book{minutes="3" subtitle="Trennlinien im Vergleich"}
 #### Sechs Klassifikationsalgorithmen auf denselben Daten: Train- vs. Test-Genauigkeit
 
 ![Sechsteiliges Raster auf denselben verrauschten Halbmond-Daten mit blauen und orangen Trainingspunkten sowie weißer bzw. roter Trennlinie: 1. Logistische Regression mit starrer Schräggerade (Train 88,0 %, Test 84,8 %); 2. Gaussian Naive Bayes mit leicht gekrümmter Grenze (Train 88,0 %, Test 83,9 %); 3. k-NN mit k=7 und lokaler Nachbarschaftskontur (Train 89,4 %, Test 86,6 %); 4. SVM mit RBF-Kernel und glatter S-förmiger Trennlinie (Train 88,5 %, Test 88,4 %); 5. Unbegrenzter Einzelbaum mit scharfkantigen roten Rausch-Streifen (Train 100,0 %, Test 83,0 %, Overfit!); 6. Random Forest aus 100 Bäumen mit geglätteter Stufenkontur (Train 97,1 %, Test 85,7 %)](/figures/05-entscheidungsgrenzen-vergleich.png)
 
-*Abbildung 3: Gleiche Daten, sechs verschiedene Arten, Klassen durch Trennlinien abzugrenzen. Der unbegrenzte Einzelbaum (unten Mitte) erreicht `100,0 %` im Training, schneidet im Test (`83,0 %`) aber am schwächsten ab [@domingos2012], [@schmidhuber2009compression].*
+*Abbildung 4: Gleiche Daten, sechs verschiedene Arten, Klassen durch Trennlinien abzugrenzen. Der unbegrenzte Einzelbaum (unten Mitte) erreicht `100,0 %` im Training, schneidet im Test (`83,0 %`) aber am schwächsten ab [@domingos2012], [@schmidhuber2009compression].*
 
 > Wer jeden (möglicherweise verrauschten) Trainingspunkt richtig klassifizieren will (Trainings-Accuracy nahe `100 %`), lernt Zufälle auswendig und trifft im realen Einsatz auf neuen Fällen schlechtere Entscheidungen!
 <!-- notes -->
@@ -336,10 +368,10 @@ Bevor wir Entscheidungsbäume und Ensembles im Detail aufbauen, ordnen wir die d
    - *Stärken & Schwächen:* Sehr leicht verständlich und flexibel für krumme Grenzen, aber zwingend auf `StandardScaler` angewiesen, langsam bei großen Datenmengen und empfindlich gegenüber unwichtigen Zusatzspalten, die den Abstand verwässern.
 
 3. **Support Vector Machine (*Stützvektormaschine*, SVM, Grundidee der Trennebene mit maximalem Abstand von Vladimir Vapnik & Alexey Chervonenkis, 1974 [@vapnik1974pattern]; heutige fehlertolerante Standardform mit Kerneln von Corinna Cortes & Vladimir Vapnik, 1995 [@cortes1995svm]):**
-   Stellen Sie sich vor, Sie sollen auf einem Blatt Papier eine Gerade zwischen blauen und orangen Punkten ziehen, und es gibt viele mögliche Linien, die beide Gruppen trennen. Welche ist die sicherste? Die SVM legt bildlich gesprochen eine **möglichst breite freie Straße** zwischen beide Punktwolken! Die **Mittellinie dieser Straße** ist die Entscheidungsgrenze, die Straßenbreite heißt **Sicherheitsabstand (*Margin*)**, und die wenigen grenznahen Punkte beider Klassen, die direkt am linken und rechten „Bordstein" stehen und die Lage der Straße festlegen, heißen **Stützvektoren (*Support Vectors*)**. Lassen sich die Gruppen (wie unsere Halbmonde in Abbildung 3) nicht durch eine gerade Straße trennen, rechnet der **Kernel-Trick** (meist `kernel="rbf"`) die Abstände so um, daß im Diagramm eine glatte, geschwungene Trennlinie mit maximalem Sicherheitsabstand entsteht.
+   Stellen Sie sich vor, Sie sollen auf einem Blatt Papier eine Gerade zwischen blauen und orangen Punkten ziehen, und es gibt viele mögliche Linien, die beide Gruppen trennen. Welche ist die sicherste? Die SVM legt bildlich gesprochen eine **möglichst breite freie Straße** zwischen beide Punktwolken! Die **Mittellinie dieser Straße** ist die Entscheidungsgrenze, die Straßenbreite heißt **Sicherheitsabstand (*Margin*)**, und die wenigen grenznahen Punkte beider Klassen, die direkt am linken und rechten „Bordstein" stehen und die Lage der Straße festlegen, heißen **Stützvektoren (*Support Vectors*)**. Lassen sich die Gruppen (wie unsere Halbmonde in Abbildung 4) nicht durch eine gerade Straße trennen, rechnet der **Kernel-Trick** (meist `kernel="rbf"`) die Abstände so um, daß im Diagramm eine glatte, geschwungene Trennlinie mit maximalem Sicherheitsabstand entsteht.
    - *Stärken & Schwächen:* Liefert auf sauber skalierten kleinen bis mittelgroßen Datensätzen (bis ca. `20.000–50.000` Zeilen) sehr präzise, glatte Grenzen, verlangt aber zwingend `StandardScaler`, ein sorgfältiges Einstellen der Hyperparameter `C` (Fehlertoleranz am Straßenrand) und `gamma` (Krümmungsstärke) und wird bei hunderttausenden Zeilen sehr rechenintensiv.
 
-:::slides-only{minutes="3.5" subtitle="Klassifikations-Kompaß"}
+:::slides-only{minutes="3" subtitle="Klassifikations-Kompaß"}
 ### Drei klassische Verfahren im Vergleich: Naive Bayes, k-NN & SVM
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.55rem;">
 <div class="ml-card">
@@ -380,7 +412,7 @@ Die drei Bilder im Kopf verankern: Naive Bayes = jede Spalte einzeln wie beim Sp
 
 ### Entscheidungsbäume (CART): Wenn-Dann-Fragen, Reinheit und Overfitting
 
-Wie gelingt es einem Algorithmus, ganz ohne Skalierung sowohl beidseitige Blutwert-Schwellen als auch kombinierte Bedingungen wie *„Kein Eigenheim UND Einkommen > 5.000 €"* selbständig zu entdecken? Das **CART-Verfahren (*Classification and Regression Trees*)**, 1984 von **Leo Breiman, Jerome Friedman, Richard Olshen und Charles Stone** vorgestellt [@breiman1984cart] (parallel zu **J. Ross Quinlans ID3-Verfahren** von 1986 [@quinlan1986id3]), baut von oben nach unten einen Baum aus einfachen *Ja/Nein*-Fragen auf (Abbildung 4):
+Wie gelingt es einem Algorithmus, ganz ohne Skalierung sowohl beidseitige Blutwert-Schwellen als auch kombinierte Bedingungen wie *„Kein Eigenheim UND Einkommen > 5.000 €"* selbständig zu entdecken? Das **CART-Verfahren (*Classification and Regression Trees*)**, 1984 von **Leo Breiman, Jerome Friedman, Richard Olshen und Charles Stone** vorgestellt [@breiman1984cart] (parallel zu **J. Ross Quinlans ID3-Verfahren** von 1986 [@quinlan1986id3]), baut von oben nach unten einen Baum aus einfachen *Ja/Nein*-Fragen auf (Abbildung 5):
 1. **Wurzelknoten (*Root Node*):** Ganz oben starten alle Trainingsfälle gemeinsam in einer gemischten Ausgangsgruppe.
 2. **Innere Entscheidungsknoten (*Splits*):** Auf jeder Stufe prüft der Computer jede Spalte und jeden möglichen Schwellenwert (z. B. `Alter > 50 Jahre?`) und teilt die Gruppe in einen linken (*Ja*) und einen rechten (*Nein*) Teilast auf.
 3. **Blattknoten (*Leaf Nodes*):** Wo die Aufteilung endet, gibt das Endblatt den Klassenanteil der dort gelandeten Trainingsfälle als Wahrscheinlichkeit sowie die häufigere Klasse als Entscheidung aus.
@@ -390,7 +422,7 @@ Wie gelingt es einem Algorithmus, ganz ohne Skalierung sowohl beidseitige Blutwe
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
 <img src="/diagrams/05-entscheidungsbaum-kredit.drawio.svg" class="ml-book-tall" alt="Vektordiagramm eines Entscheidungsbaums zur Kreditvergabe: Wurzelknoten fragt Alter über 50 Jahre; bei Ja folgt Hochschulabschluß (Ja führt zu Kredit Ja, Nein zu Kein Kredit); bei Nein folgt Eigenheim vorhanden (Ja führt direkt zu Kredit Ja, Nein prüft Einkommen über 5.000 Euro im Monat mit Kredit Ja bei Ja und Kein Kredit bei Nein)" style="max-height:208px;width:auto;" />
-<span style="font-size:0.72rem;line-height:1.22;"><strong>Eigene Darstellung</strong> nach S. Gröner &amp; S. Heinecke, <em>Kollege KI</em> (2019) [@groener2019kollege].</span>
+<span style="font-size:0.72rem;line-height:1.22;"><strong>Abbildung 5:</strong> Eigene Darstellung nach S. Gröner &amp; S. Heinecke, <em>Kollege KI</em> (2019) [@groener2019kollege].</span>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
@@ -416,7 +448,7 @@ Wie gelingt es einem Algorithmus, ganz ohne Skalierung sowohl beidseitige Blutwe
 Am neu gezeichneten Baum links zeigen: Rechts führt „Alter ≤ 50 → Eigenheim: Nein → Einkommen > 5.000 €: Ja" zu „Kredit: Ja". Der Baum entdeckt solche mehrstufigen Kombinationen vollautomatisch aus den Trainingsdaten!
 :::
 
-Nach welchem mathematischen Maßstab entscheidet der Computer aber, welche Frage an einem Knoten „die beste" ist? Das Ziel jeder Frage ist es, eine gemischte Gruppe in zwei Untergruppen zu teilen, die in sich jeweils möglichst **einheitlich („rein")** sind, also überwiegend nur noch *eine* Klasse enthalten. Dafür mißt der Algorithmus die **Unreinheit (*Impurity*)** eines Knotens mit einer von zwei eng verwandten Kennzahlen (linkes Teilbild von Abbildung 5):
+Nach welchem mathematischen Maßstab entscheidet der Computer aber, welche Frage an einem Knoten „die beste" ist? Das Ziel jeder Frage ist es, eine gemischte Gruppe in zwei Untergruppen zu teilen, die in sich jeweils möglichst **einheitlich („rein")** sind, also überwiegend nur noch *eine* Klasse enthalten. Dafür mißt der Algorithmus die **Unreinheit (*Impurity*)** eines Knotens mit einer von zwei eng verwandten Kennzahlen (Abbildung 6):
 
 1. **Gini-Unreinheit (*Gini Impurity*, Standard in `scikit-learn` / CART [@breiman1984cart]):**
    Stellen Sie sich einen Baumknoten als Schachtel mit **10 Patientenakten** vor. Sie ziehen blind eine Akte heraus und raten deren Klasse zufällig nach dem Mischungsverhältnis in dieser Schachtel. Wie oft liegen Sie dabei im Schnitt falsch?
@@ -433,18 +465,50 @@ Nach welchem mathematischen Maßstab entscheidet der Computer aber, welche Frage
 
 Warum mittelt der Baum die beiden neuen Teilgruppen nach einer Frage nicht einfach 50:50, sondern berechnet ihre **nach Gruppengröße gewichtete durchschnittliche Unreinheit**? Ein kurzes Zahlenbeispiel zeigt sofort den Grund: Angenommen, Sie haben `100` gemischte Patienten (`50` stationär, `50` ambulant, $G_{\text{vorher}} = 0{,}50$). Eine spitzfindige Frage wie `Alter > 97 Jahre?` trennt links **`2` Patienten** ab, die beide stationär sind ($G_{\text{links}} = 0{,}00$, perfekt rein!), läßt aber rechts **`98` Patienten** fast unverändert bunt gemischt zurück ($G_{\text{rechts}} \approx 0{,}50$). Ohne Gewichtung sähe `(0,00 + 0,50) / 2 = 0,25` nach einem tollen Fortschritt aus, obwohl für 98 von 100 Menschen gar nichts geklärt wurde! Gewichtet man dagegen fair mit den Gruppenanteilen $\frac{2}{100} \cdot 0{,}00 + \frac{98}{100} \cdot 0{,}50 = 0{,}49$, erkennt der Computer sofort, daß diese Frage insgesamt kaum hilft, und wählt stattdessen eine Frage, die **große und zugleich deutlich reinere Teilgruppen** schafft!
 
-Was passiert jedoch, wenn man den Baum ohne Stoppregel immer weiter teilen läßt (`max_depth=None`)? Das rechte Teilbild von Abbildung 5 zeigt das Ergebnis auf unserem **Krankenhaus-Datensatz**: Mit jeder zusätzlichen Fragetiefe schnürt der Baum kleinere Sonderblätter für einzelne Trainingspersonen, bis seine Trainings-Genauigkeit bei **`100,0 %`** landet, während die Test-Genauigkeit auf neuen Patienten ab **Tiefe `5` (`73,9 %`)** kontinuierlich bis auf **`66,1 %`** fällt! Ein einzelner Entscheidungsbaum braucht daher immer eine **Begrenzung der Komplexität**, vor allem über die maximale Fragetiefe `max_depth` oder eine Mindestgröße je Blatt `min_samples_leaf`.
+:::slides-and-book{minutes="2.5" subtitle="Auswahlkriterium im Baum"}
+#### Wie wählt ein Entscheidungsbaum die beste Frage aus? (Reinheit / Gini)
+<div class="ml-cols-wide ml-book-stack">
+<div class="ml-img-card">
+<img src="/figures/05-baum-gini-reinheit.png" class="ml-book-tall" alt="Bogenkurve der Gini-Unreinheit G(p) = 2p(1-p) und halbierten Entropie H(p)/2 über dem Klassenanteil p von 0 % bis 100 % mit drei visuellen Punkte-Gruppen: links bei 0 % sechs blaue Punkte mit Gini = 0,00 (rein), oben in der Mitte bei 50:50 drei blaue und drei orange Punkte mit größter Unordnung Gini = 0,50, rechts bei 100 % sechs orange Punkte mit Gini = 0,00 (rein)" style="max-height:208px;width:auto;border-radius:6px;" />
+<span style="font-size:0.72rem;line-height:1.22;"><strong>Abbildung 6:</strong> Unreinheit eines Baumknotens von 0 % bis 100 % [@breiman1984cart], [@quinlan1986id3].</span>
+</div>
+<div class="ml-card">
+<strong>Prinzip der besten Ja/Nein-Frage</strong>
+<ul>
+<li><strong>Ziel:</strong> Jede Frage soll eine gemischte Gruppe in zwei möglichst <strong>einheitliche („reine") Teilgruppen</strong> spalten.</li>
+<li><strong>Gini = <code>0,00</code> (links &amp; rechts):</strong> Nur eine einzige Klasse in der Gruppe → perfekt einheitlich.</li>
+<li><strong>Gini = <code>0,50</code> (Mitte, <code>50:50</code>):</strong> Größte Durchmischung → der Baum wählt die Frage, die den gewichteten Gini-Wert am stärksten Richtung <code>0</code> senkt!</li>
+</ul>
+</div>
+</div>
 
-:::slides-and-book{minutes="3.5" subtitle="Reinheit vs. Overfitting"}
-#### Wie ein Baum Fragen auswählt (Reinheit) & warum große Tiefe schadet
-
-![Zweiteilige Grafik: Links verlaufen Gini-Unreinheit G(p) = 2p(1-p) und halbierte Entropie H(p)/2 als glatte Bögen mit Wert 0 bei reinen Knoten (p=0 und p=1) und Maximum 0,50 bei 50:50-Mischung; rechts zeigt der Krankenhaus-Datensatz über max_depth von 1 bis 20, wie die rote Trainingskurve des Einzelbaums auf 100,0 % steigt, die blaue Testkurve bei max_depth = 5 ihr Optimum von 73,9 % erreicht und danach auf 66,1 % fällt, während die grün gestrichelte Linie des Random Forest stabil bei 76,0 % liegt](/figures/05-baum-reinheit-und-tiefe.png)
-
-*Abbildung 5: Links messen Gini-Unreinheit und Entropie, wie stark die Klassen in einem Knoten gemischt sind (`0` = nur eine Klasse, Maximum bei `50 : 50`) [@breiman1984cart]; rechts öffnet sich beim Einzelbaum ab Tiefe `5` die Overfitting-Schere, während ein Random Forest aus 200 Bäumen stabil bei `76,0 %` bleibt [@breiman2001randomforest].*
-
-> **Was beide Kurven zeigen:** Ein Baum wählt Fragen, die gemischte Knoten (Gini nahe `0,50`) Richtung `0` („rein") drücken. Fragt ein Einzelbaum aber zu tief weiter (rechts ab `max_depth > 5`), lernt er Einzelpersonen auswendig: Trainings-Genauigkeit steigt auf `100 %`, Test-Genauigkeit fällt auf `66,1 %`!
+> Ein Entscheidungsbaum probiert an jedem Knoten alle möglichen Schwellenfragen durch und wählt diejenige, nach der die beiden Teilgruppen am wenigsten gemischt sind (**Gini möglichst nahe `0`**).
 <!-- notes -->
-Beide Hälften nacheinander ablesen: Links die Spielregel für eine einzelne Frage („Wie gemischt ist die Gruppe? 0 heißt völlig einheitlich, 0,5 heißt 50:50 durcheinander"). Rechts die Gefahr, wenn man zu viele Fragen hintereinander erlaubt: Ab 5 Fragen wird der Baum im Training immer besser (rot → 100 %) und auf neuen Patienten immer schlechter (blau → 66,1 %)!
+Die drei Punkte-Boxen in der Grafik zeigen: Oben bei 50:50 liegen blaue und orange Fälle bunt gemischt (Gini = 0,50, maximale Unordnung). Der Baum sucht nun genau diejenige Frage (z. B. Thrombozyten < 140?), die die Daten möglichst weit nach links unten (fast nur blau, Gini nahe 0) und rechts unten (fast nur orange, Gini nahe 0) auseinandersortiert!
+:::
+
+Was passiert jedoch, wenn man einen einzelnen Baum ohne Stoppregel immer weiter teilen läßt (`max_depth=None`)? Abbildung 7 zeigt das Ergebnis auf unserem **Krankenhaus-Datensatz**: Mit jeder zusätzlichen Frageschicht schnürt der Baum kleinere Sonderblätter für einzelne Trainingspersonen, bis seine Trainings-Genauigkeit bei **`100,0 %`** landet, während die Test-Genauigkeit auf neuen Patienten ab **Tiefe `5` (`73,9 %`)** kontinuierlich bis auf **`66,1 %`** fällt! Ein einzelner Entscheidungsbaum braucht daher immer eine **Begrenzung der Komplexität**, vor allem über die maximale Fragetiefe `max_depth` oder eine Mindestgröße je Blatt `min_samples_leaf`.
+
+:::slides-and-book{minutes="2.5" subtitle="Grenze des Einzelbaums"}
+#### Warum zu viele Fragen einem einzelnen Baum schaden (Overfitting)
+<div class="ml-cols-wide ml-book-stack">
+<div class="ml-img-card">
+<img src="/figures/05-baum-tiefe-overfitting.png" class="ml-book-tall" alt="Verlauf von Trainings- und Test-Genauigkeit eines einzelnen Entscheidungsbaums über die Fragetiefe max_depth von 1 bis 20 mit drei Zonen: Zu flach (1 bis 2), Gute Balance mit bestem Testergebnis bei 5 Fragen hintereinander (73,9 %), und Zu tief (ab 7 Fragen) mit Auswendiglernen, wo die rote Trainingskurve auf 100,0 % steigt und die blaue Testkurve auf 66,1 % sinkt" style="max-height:208px;width:auto;border-radius:6px;" />
+<span style="font-size:0.72rem;line-height:1.22;"><strong>Abbildung 7:</strong> Trainings- vs. Test-Genauigkeit eines einzelnen Baums über <code>max_depth</code> [@sadikin2020ehr].</span>
+</div>
+<div class="ml-card">
+<strong>Drei Zonen der Baumtiefe (<code>max_depth</code>)</strong>
+<ul class="ml-pm-list">
+<li class="ml-pm-minus"><strong>Zu flach (<code>1–2</code> Fragen):</strong> Zu grobe Einteilung, wichtige Muster fehlen (<em>Underfitting</em>).</li>
+<li class="ml-pm-plus"><strong>Gute Balance (<code>~5</code> Fragen):</strong> Bestes Ergebnis auf neuen Fällen (<strong><code>73,9 %</code> Test-Genauigkeit</strong>).</li>
+<li class="ml-pm-minus"><strong>Zu tief (<code>&gt; 6</code> Fragen):</strong> Blätter enthalten Einzelpersonen → <strong><code>100 %</code> Train</strong>, aber Absturz auf <strong><code>66,1 %</code> Test</strong>!</li>
+</ul>
+</div>
+</div>
+
+> Ein einzelner Entscheidungsbaum muß in seiner Fragetiefe begrenzt werden (`max_depth`), sonst lernt er Zufälle auswendig; noch besser kombiniert man viele Bäume zum **Ensemble**!
+<!-- notes -->
+Die Schere im Plot wirkt sofort selbsterklärend: Bis zu 5 Fragen lernen beide Kurven gemeinsam echte Muster. Ab Frage 6 klettert nur noch die rote Trainingskurve bis auf 100 %, während die blaue Testkurve auf neuen Patienten wieder nach unten kippt. Und genau diese Schwäche eines einzelnen Baums motiviert jetzt im nächsten Abschnitt das Ensemble-Lernen!
 :::
 
 :::vertiefung{title="Vertiefung 1: Gini-Unreinheit & Informationsgewinn konkret an 10 Patienten nachgerechnet"}
@@ -468,14 +532,14 @@ Der Algorithmus wählt eindeutig **Frage A**. *(Die Rechenregeln für Logarithme
 
 Ein einzelner Entscheidungsbaum steckt in einer Zwickmühle: Begrenzen wir ihn auf sehr wenige Fragen (`max_depth=2`), bleibt er stabil, übersieht aber feinere Zusammenhänge (**Underfitting**); lassen wir ihn tief wachsen, reagiert er extrem empfindlich auf zufällige Ausreißer im Trainingsdatensatz (**hohe Varianz / Overfitting**).
 
-Das **Ensemble-Lernen (*Ensemble Learning*)** löst diesen Zielkonflikt, indem es nicht *einen* Baum allein entscheiden läßt, sondern **viele Bäume rechnerisch kombiniert**. Dafür gibt es zwei grundverschiedene Baupläne (Abbildung 6): **Bagging (parallel)** und **Boosting (sequentiell)**.
+Das **Ensemble-Lernen (*Ensemble Learning*)** löst diesen Zielkonflikt, indem es nicht *einen* Baum allein entscheiden läßt, sondern **viele Bäume rechnerisch kombiniert**. Dafür gibt es zwei grundverschiedene Baupläne (Abbildung 8): **Bagging (parallel)** und **Boosting (sequentiell)**.
 
-:::slides-and-book{minutes="3.5" subtitle="Zwei Ensemble-Strategien"}
+:::slides-and-book{minutes="3" subtitle="Zwei Ensemble-Strategien"}
 #### Ensemble Learning: Bagging (parallel) vs. Boosting (sequentiell)
 
 ![Zweigeteiltes Architekturdiagramm: Links zeigt Bagging (Random Forest), wie aus den Trainingsdaten parallel viele unabhängige tiefe Bäume auf Zufallsstichproben mit Zufalls-Spalten trainiert werden und per gleichgewichteter Mehrheitsabstimmung ein gemeinsames Urteil bilden, was Zufallsschwankungen verringert; rechts zeigt Boosting (Gradient Boosting / XGBoost), wie flache Bäume nacheinander trainiert werden, wobei Baum 2 gezielt den Fehler r1 von Baum 1 lernt und alle Korrekturen gedämpft mit Lernrate eta aufaddiert werden](/diagrams/05-bagging-vs-boosting.drawio.svg)
 
-*Abbildung 6: Die beiden zentralen Ensemble-Strategien im Vergleich: **Bagging** trainiert unabhängige Bäume parallel und mittelt ihre Vorhersagen [@breiman1996bagging], [@breiman2001randomforest]; **Boosting** baut flache Korrekturbäume Schritt für Schritt hintereinander auf [@friedman2001gbm], [@chen2016xgboost].*
+*Abbildung 8: Die beiden zentralen Ensemble-Strategien im Vergleich: **Bagging** trainiert unabhängige Bäume parallel und mittelt ihre Vorhersagen [@breiman1996bagging], [@breiman2001randomforest]; **Boosting** baut flache Korrekturbäume Schritt für Schritt hintereinander auf [@friedman2001gbm], [@chen2016xgboost].*
 
 > **Grundunterschied:** **Bagging (Random Forest)** trainiert viele Bäume unabhängig parallel und mittelt ihre Vorhersagen gleichgewichtet (verringert Zufallsschwankungen). **Boosting** trainiert flache Bäume nacheinander, wobei jeder neue Baum gezielt die Fehler der bisherigen Bäume korrigiert.
 <!-- notes -->
@@ -486,7 +550,7 @@ Betrachten wir beide zentralen Ensemble-Verfahren mit ihren jeweiligen Funktions
 
 #### 1. Bagging und Random Forest (Leo Breiman, 1996 & 2001)
 
-Damit eine Abstimmung über 200 Entscheidungsbäume überhaupt einen Mehrwert bringt, dürfen die 200 Bäume **nicht alle identisch aussehen** (denn 200 Kopien desselben Baums machen auch 200 Mal denselben Fehler!). **Leo Breiman** kombinierte deshalb zwei gezielte Zufallsmechanismen zum **Random Forest (*Zufallswald*)** [@breiman1996bagging], [@breiman2001randomforest] (Abbildung 7):
+Damit eine Abstimmung über 200 Entscheidungsbäume überhaupt einen Mehrwert bringt, dürfen die 200 Bäume **nicht alle identisch aussehen** (denn 200 Kopien desselben Baums machen auch 200 Mal denselben Fehler!). **Leo Breiman** kombinierte deshalb zwei gezielte Zufallsmechanismen zum **Random Forest (*Zufallswald*)** [@breiman1996bagging], [@breiman2001randomforest] (Abbildung 8, links):
 1. **Zufällige Datenzeilen pro Baum (*Bootstrap-Stichprobe / Bagging*, 1996):** Hat die Trainingstabelle $n$ Zeilen, zieht jeder Baum vor seinem Training $n$ Zeilen **zufällig mit Zurücklegen**. Dadurch erhält jeder Baum eine etwas andere Trainingsmischung (rund `63,2 %` der Originalzeilen, manche doppelt).
 2. **Zufällige Merkmalsspalten pro Knoten (*Feature Subsampling*, 2001):** Würde man nur die Zeilen variieren, gäbe es ein Problem: Existiert eine besonders starke Spalte (wie die *Thrombozyten* in unserer Klinik-Tabelle), würde trotzdem fast jeder Baum ganz oben zuerst nach den Thrombozyten fragen, und alle Bäume würden sich stark ähneln. Deshalb bekommt ein Random Forest **an jedem einzelnen Knoten nur eine kleine, neu ausgeloste Teilmenge von $m \approx \sqrt{p}$ Spalten zur Auswahl** (bei $p = 10$ Spalten also nur `3` zufällige Spalten pro Frage!). Fehlt darunter die Thrombozyten-Spalte, muß der Baum eigenständige Muster in *Leukozyten*, *Hämatokrit* oder *Alter* nutzen.
 
@@ -523,7 +587,7 @@ Links im Schaubild konkret zeigen: Baum 1 darf am Knoten nur aus {Thrombozyten, 
 
 #### 2. Gradient Boosting: XGBoost, LightGBM und `HistGradientBoosting`
 
-Das **Gradient Boosting**, 2001 von **Jerome H. Friedman** eingeführt [@friedman2001gbm], erreicht seine Genauigkeit auf dem umgekehrten Weg (Abbildung 8): Statt vieler tiefer Einzelbäume verwendet es **sehr flache, vorsichtige Bäume** (typischerweise `max_depth = 3` bis `5`), die **nacheinander** jeweils die verbleibenden Fehler ihrer Vorgänger korrigieren:
+Das **Gradient Boosting**, 2001 von **Jerome H. Friedman** eingeführt [@friedman2001gbm], erreicht seine Genauigkeit auf dem umgekehrten Weg (Abbildung 8, rechts): Statt vieler tiefer Einzelbäume verwendet es **sehr flache, vorsichtige Bäume** (typischerweise `max_depth = 3` bis `5`), die **nacheinander** jeweils die verbleibenden Fehler ihrer Vorgänger korrigieren:
 - **Schritt 0 (Startwert $F_0$):** Das Modell beginnt für alle Fälle mit einer ganz groben Grundschätzung, etwa der allgemeinen Klinikquote `p₀ = 0,40`. Für einen tatsächlich kranken Patienten ($y = 1{,}00$) bleibt damit ein **Restfehler (*Pseudo-Residuum*)** von $1{,}00 - 0{,}40 = +0{,}60$ offen.
 - **Schritt 1 (Flacher Baum 1):** Der erste kleine Baum lernt überhaupt nicht mehr die Originalklasse $y$, sondern **versucht gezielt diesen Restfehler vorherzusagen**. Um nicht über das Ziel hinauszuschießen, addiert das Modell den Korrekturvorschlag des Baums nur gedämpft mit einer kleinen **Lernrate $\eta$** (z. B. `0,05`, *Shrinkage*), wodurch die Schätzung für unseren Patienten etwa von `0,40` auf `0,65` steigt (neuer, kleinerer Restfehler: `+0,35`).
 - **Schritte 2 bis $M$:** Jeder weitere flache Baum kümmert sich gezielt um die Fälle, bei denen die bisherige Summe $F_m(x) = F_0 + \eta h_1(x) + \dots + \eta h_m(x)$ noch falsch liegt.
@@ -534,7 +598,7 @@ Drei eng verwandte Implementierungen prägen heute die Praxis auf tabellarischen
 
 Wichtiger Unterschied zum Random Forest: Weil Boosting Fehler aktiv nachkorrigiert, können **zu viele Bäume bei zu großer Lernrate $\eta$** am Ende doch Zufallsrauschen auswendig lernen. Deshalb kombiniert man beim Boosting stets eine kleine Lernrate (`learning_rate = 0.05`), flache Bäume (`max_depth = 3..6`) und **Early Stopping** (automatischer Trainingsstopp, sobald sich die Güte auf Validierungsdaten nicht mehr verbessert).
 
-:::slides-only{minutes="3.5" subtitle="Ensemble-Methode 2"}
+:::slides-only{minutes="3" subtitle="Ensemble-Methode 2"}
 ### Wie Gradient Boosting funktioniert: Schrittweise Fehlerkorrektur
 <div class="ml-cols-wide">
 <div class="ml-img-card">
@@ -658,7 +722,7 @@ Die Trennung auf eine eigene Folie zahlt sich gleich in der Case Study direkt au
 
 ### Ausgangslage: Ersteinschätzung anhand eines Blutbilds
 
-Versetzen wir uns in die Aufnahme eines Krankenhauses (Abbildung 7): Täglich werden zahlreiche Patientinnen und Patienten untersucht, denen routinemäßig ein kleines Blutbild abgenommen wird. Stationäre Betten sind knapp; gleichzeitig darf kein ernsthaft kranker Mensch unbehandelt nach Hause geschickt werden. Unsere Fragestellung lautet: **Wie genau läßt sich allein aus acht Standard-Blutwerten, dem Alter und dem Geschlecht vorhersagen, ob eine stationäre Aufnahme (`in = 1`) entschieden wurde oder eine ambulante Behandlung (`out = 0`) ausreichte?**
+Versetzen wir uns in die Aufnahme eines Krankenhauses (Abbildung 9): Täglich werden zahlreiche Patientinnen und Patienten untersucht, denen routinemäßig ein kleines Blutbild abgenommen wird. Stationäre Betten sind knapp; gleichzeitig darf kein ernsthaft kranker Mensch unbehandelt nach Hause geschickt werden. Unsere Fragestellung lautet: **Wie genau läßt sich allein aus acht Standard-Blutwerten, dem Alter und dem Geschlecht vorhersagen, ob eine stationäre Aufnahme (`in = 1`) entschieden wurde oder eine ambulante Behandlung (`out = 0`) ausreichte?**
 
 Wir nutzen dafür den unter **CC BY 4.0** veröffentlichten, anonymisierten Krankenhaus-Datensatz (*EHR Dataset for Patient Treatment Classification*) von **Mujiono Sadikin (2020)** [@sadikin2020ehr] (`datasets/krankenhaus.csv`) mit **4.412 Patientenakten** ohne fehlende Einträge:
 - **Rotes Blutbild & Sauerstofftransport (6 Spalten):** `HAEMATOCRIT` (Zellanteil am Blutvolumen in %), `HAEMOGLOBINS` (roter Blutfarbstoff in g/dl), `ERYTHROCYTE` (rote Blutkörperchen in Mio./µl) sowie die drei eng verwandten Kennwerte `MCV` (mittleres Zellvolumen), `MCH` (Hämoglobin je Zelle) und `MCHC` (Hämoglobinkonzentration). *Wichtiger EDA-Befund:* Diese sechs Werte beschreiben dasselbe Transportsystem und korrelieren biologisch stark miteinander.
@@ -670,7 +734,7 @@ Wir nutzen dafür den unter **CC BY 4.0** veröffentlichten, anonymisierten Kran
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
 <img src="/figures/05-orig-notaufnahme.png" class="ml-book-tall" alt="Blick durch die geöffnete Tür einer Krankenhaus-Notaufnahme mit Schild Notaufnahme Behandlung 1 bis 10, Sanitätern mit Krankentrage und Pflegepersonal auf dem Flur" style="max-height:214px;width:auto;border-radius:6px;" />
-<span style="font-size:0.72rem;line-height:1.22;"><strong>Abb. aus Vorlesungsmaterial · Datensatz:</strong> M. Sadikin (2020), 4.412 Patientenakten (CC BY 4.0) [@sadikin2020ehr].</span>
+<span style="font-size:0.72rem;line-height:1.22;"><strong>Abbildung 9:</strong> Abb. aus Vorlesungsmaterial · Datensatz: M. Sadikin (2020), 4.412 Patientenakten (CC BY 4.0) [@sadikin2020ehr].</span>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
@@ -799,7 +863,7 @@ Die drei Baum-Zeilen miteinander verbinden: Einzelbaum ohne Grenze = 66,1 % → 
 
 ### Wichtigste Laborwerte und der kritische Übergang zu Vorlesung 06
 
-Abbildung 8 faßt das Modell-Ranking (links) und die **Feature Importance** unseres Random Forest (rechts) visuell zusammen. Mit klarem Abstand wichtigstes Merkmal im Modell sind die **Thrombozyten (`21,6 %`)**, gefolgt von **Leukozyten (`12,3 %`)**, **Hämatokrit (`11,7 %`)**, **Erythrozyten (`10,2 %`)** und dem **Alter (`9,8 %`)**, während das **Geschlecht (`1,8 %`)** kaum Einfluß auf die Einweisung hat.
+Abbildung 10 faßt das Modell-Ranking (links) und die **Feature Importance** unseres Random Forest (rechts) visuell zusammen. Mit klarem Abstand wichtigstes Merkmal im Modell sind die **Thrombozyten (`21,6 %`)**, gefolgt von **Leukozyten (`12,3 %`)**, **Hämatokrit (`11,7 %`)**, **Erythrozyten (`10,2 %`)** und dem **Alter (`9,8 %`)**, während das **Geschlecht (`1,8 %`)** kaum Einfluß auf die Einweisung hat.
 
 Ein Blick in die Rohdaten bestätigt dabei exakt unsere Begründung aus Abschnitt 3.1, warum nicht-lineare Baum-Ensembles die Logistische Regression hier deutlich übertreffen: Bei niedrigen Thrombozyten (`< 150 Tsd./µl`) müssen **`78,2 %`** der Patienten stationär aufgenommen werden; im mittleren Normalbereich (`200–350 Tsd./µl`) fällt die stationäre Quote auf **`30,6 %`**, steigt bei stark erhöhten Werten (`> 450 Tsd./µl`: **`38,9 %`**, ab `600 Tsd./µl` sogar **`50,0 %`**) aber wieder spürbar an! Ebenso sehen wir den Korrelations-Effekt der Feature Importance bestätigt: Die sechs biologisch eng gekoppelten Spalten des roten Blutbilds teilen ihren großen gemeinsamen Beitrag von rund `55 %` gleichmäßig auf sechs Einzelbalken zwischen `7,7 %` und `11,7 %` auf.
 
@@ -808,7 +872,7 @@ Ein Blick in die Rohdaten bestätigt dabei exakt unsere Begründung aus Abschnit
 
 ![Zweiteiliges Balkendiagramm auf dem Krankenhaus-Datensatz: Links das horizontale Ranking der Test-Genauigkeit von der Mehrheits-Baseline bei 59,6 % über den unbegrenzten Einzelbaum (66,1 %, rot), Naive Bayes (68,7 %), Logistische Regression (71,7 %), Einzelbaum Tiefe 5 (73,9 %), SVM (74,9 %), HistGradientBoosting (75,2 %) und Gradient Boosting (75,8 %) bis zum Random Forest mit 76,0 %; rechts die Feature Importance des Random Forest mit Thrombozyten an der Spitze (21,6 %), gefolgt von Leukozyten (12,3 %), Hämatokrit (11,7 %), Erythrozyten (10,2 %), Alter (9,8 %) bis Geschlecht (1,8 %)](/figures/05-krankenhaus-case-study.png)
 
-*Abbildung 8: Links der Test-Vergleich auf 1.324 Patienten; rechts der relative Entscheidungsbeitrag (*Feature Importance*) der zehn Merkmale im Random Forest [@sadikin2020ehr], [@breiman2001randomforest].*
+*Abbildung 10: Links der Test-Vergleich auf 1.324 Patienten; rechts der relative Entscheidungsbeitrag (*Feature Importance*) der zehn Merkmale im Random Forest [@sadikin2020ehr], [@breiman2001randomforest].*
 
 > Wichtigste Merkmale im Random Forest sind **Blutplättchen (Thrombozyten, `21,6 %`)**, **weiße Blutkörperchen (Leukozyten, `12,3 %`)** und **Hämatokrit (`11,7 %`)**, während das **Geschlecht (`1,8 %`)** für die Einweisungsentscheidung kaum eine Rolle spielt.
 <!-- notes -->
