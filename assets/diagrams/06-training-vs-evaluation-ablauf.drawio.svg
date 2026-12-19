@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 286" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="860" height="286" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="430" y="23" text-anchor="middle" font-size="13.8" font-weight="700" fill="#1e293b">Vom Rohdatensatz zum Live-Betrieb: Was passiert beim Training, beim Testen und in Produktion?</text>
+
+  <!-- STEP 1: DATA & SPLIT -->
+  <rect x="14" y="38" width="188" height="232" rx="9" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="108" y="57" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1f485b">1. Datenaufteilung</text>
+
+  <rect x="28" y="67" width="160" height="32" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="108" y="82" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1e293b">Gesamttabelle (X, y)</text>
+  <text x="108" y="94" text-anchor="middle" font-size="8.8" fill="#475569">Merkmale X + wahre Zielwerte y</text>
+
+  <line x1="108" y1="99" x2="108" y2="112" stroke="#2c5f76" stroke-width="1.5"/>
+
+  <rect x="28" y="113" width="160" height="40" rx="6" fill="#e4f0f5" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="108" y="129" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1f485b">Trainingsdaten (z. B. 60–70 %)</text>
+  <text x="108" y="144" text-anchor="middle" font-size="8.8" fill="#334155">Lernen der Gewichte (w, b)</text>
+
+  <rect x="28" y="160" width="160" height="40" rx="6" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="108" y="176" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1c5348">Validierung / k-Fold CV</text>
+  <text x="108" y="191" text-anchor="middle" font-size="8.8" fill="#334155">Wahl der Hyperparameter</text>
+
+  <rect x="28" y="207" width="160" height="48" rx="6" fill="#fff7eb" stroke="#b8732a" stroke-width="1.6"/>
+  <text x="108" y="224" text-anchor="middle" font-size="10.2" font-weight="700" fill="#9a5b13">Testtresor (z. B. 20–30 %)</text>
+  <text x="108" y="238" text-anchor="middle" font-size="8.7" fill="#6b4415">Versiegelt bis zur allerletzten</text>
+  <text x="108" y="249" text-anchor="middle" font-size="8.7" fill="#6b4415">Abschlußprüfung!</text>
+
+  <!-- ARROW 1->2 -->
+  <line x1="202" y1="133" x2="219" y2="133" stroke="#2c5f76" stroke-width="2.1"/>
+  <polygon points="224,133 216,128.5 216,137.5" fill="#2c5f76"/>
+
+  <!-- STEP 2: TRAINING LOOP -->
+  <rect x="225" y="38" width="220" height="232" rx="9" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="335" y="57" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1f485b">2. Training (Gewichte offen)</text>
+
+  <rect x="240" y="68" width="190" height="36" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="335" y="84" text-anchor="middle" font-size="10.1" font-weight="700" fill="#1e293b">a) Vorwärtsrechnung (Forward)</text>
+  <text x="335" y="97" text-anchor="middle" font-size="8.8" fill="#475569">Modell schätzt p bzw. y je Trainingszeile</text>
+
+  <line x1="335" y1="104" x2="335" y2="116" stroke="#2c5f76" stroke-width="1.5"/>
+
+  <rect x="240" y="117" width="190" height="36" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="335" y="133" text-anchor="middle" font-size="10.1" font-weight="700" fill="#1e293b">b) Fehler messen (Loss / Cost)</text>
+  <text x="335" y="146" text-anchor="middle" font-size="8.8" fill="#475569">Abstand zur wahren Lösung y_train</text>
+
+  <line x1="335" y1="153" x2="335" y2="165" stroke="#2c5f76" stroke-width="1.5"/>
+
+  <rect x="240" y="166" width="190" height="42" rx="6" fill="#2c5f76"/>
+  <text x="335" y="183" text-anchor="middle" font-size="10.1" font-weight="700" fill="#ffffff">c) Parameter-Update (Δw, Δb)</text>
+  <text x="335" y="198" text-anchor="middle" font-size="8.8" fill="#e2eff5">Wiederholt über Batches &amp; Epochen</text>
+
+  <text x="335" y="228" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1c5348">+ Hyperparameter-Check (CV):</text>
+  <text x="335" y="243" text-anchor="middle" font-size="8.8" fill="#334155">Baumtiefe, Lernrate η, Regularisierung α</text>
+  <text x="335" y="256" text-anchor="middle" font-size="8.8" fill="#334155">auf Validierungsfalten abstimmen</text>
+
+  <!-- ARROW 2->3 -->
+  <line x1="445" y1="154" x2="462" y2="154" stroke="#2c7a6b" stroke-width="2.1"/>
+  <polygon points="467,154 459,149.5 459,158.5" fill="#2c7a6b"/>
+
+  <!-- STEP 3: FROZEN EVALUATION -->
+  <rect x="468" y="38" width="186" height="232" rx="9" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.6"/>
+  <text x="561" y="57" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1c5348">3. Prüfung (eingefroren!)</text>
+
+  <rect x="481" y="70" width="160" height="40" rx="6" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="561" y="87" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1c5348">Gewichte fest eingefroren</text>
+  <text x="561" y="101" text-anchor="middle" font-size="8.8" fill="#475569">Kein Lernen auf X_test erlaubt!</text>
+
+  <line x1="561" y1="110" x2="561" y2="124" stroke="#2c7a6b" stroke-width="1.5"/>
+
+  <rect x="481" y="125" width="160" height="48" rx="6" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="561" y="142" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1e293b">Metriken gegen y_test</text>
+  <text x="561" y="156" text-anchor="middle" font-size="8.7" fill="#475569">Konfusionsmatrix, Recall,</text>
+  <text x="561" y="167" text-anchor="middle" font-size="8.7" fill="#475569">Precision, ROC-AUC, PR-AUC</text>
+
+  <line x1="561" y1="173" x2="561" y2="187" stroke="#2c7a6b" stroke-width="1.5"/>
+
+  <rect x="481" y="188" width="160" height="52" rx="6" fill="#2c7a6b"/>
+  <text x="561" y="206" text-anchor="middle" font-size="10.0" font-weight="700" fill="#ffffff">Schwellenwert &amp; Kosten</text>
+  <text x="561" y="220" text-anchor="middle" font-size="8.7" fill="#e6f5f1">Schwelle t nach Fehlerkosten</text>
+  <text x="561" y="232" text-anchor="middle" font-size="8.7" fill="#e6f5f1">&amp; Basisrate (Bayes) setzen</text>
+
+  <!-- ARROW 3->4 -->
+  <line x1="654" y1="154" x2="671" y2="154" stroke="#2c5f76" stroke-width="2.1"/>
+  <polygon points="676,154 668,149.5 668,158.5" fill="#2c5f76"/>
+
+  <!-- STEP 4: PRODUCTION & DRIFT -->
+  <rect x="677" y="38" width="169" height="232" rx="9" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="761" y="57" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1f485b">4. Live-Betrieb (Cloud)</text>
+
+  <rect x="689" y="70" width="145" height="42" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="761" y="87" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1e293b">API-Inferenz (Echtzeit)</text>
+  <text x="761" y="101" text-anchor="middle" font-size="8.7" fill="#475569">Neue Anfragen ohne wahres y</text>
+
+  <line x1="761" y1="112" x2="761" y2="126" stroke="#2c5f76" stroke-width="1.5"/>
+
+  <rect x="689" y="127" width="145" height="48" rx="6" fill="#fff7eb" stroke="#b8732a" stroke-width="1.5"/>
+  <text x="761" y="144" text-anchor="middle" font-size="10.0" font-weight="700" fill="#9a5b13">Drift-Monitoring</text>
+  <text x="761" y="158" text-anchor="middle" font-size="8.6" fill="#6b4415">Ändern sich Eingaben (Data)</text>
+  <text x="761" y="169" text-anchor="middle" font-size="8.6" fill="#6b4415">oder Muster (Concept Drift)?</text>
+
+  <line x1="761" y1="175" x2="761" y2="189" stroke="#2c5f76" stroke-width="1.5"/>
+
+  <rect x="689" y="190" width="145" height="50" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="761" y="207" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1f485b">Retraining &amp; A/B-Test</text>
+  <text x="761" y="221" text-anchor="middle" font-size="8.6" fill="#475569">Neues Modell auf frischen</text>
+  <text x="761" y="232" text-anchor="middle" font-size="8.6" fill="#475569">Daten kontrolliert ausrollen</text>
+</svg>

@@ -288,19 +288,24 @@
 }
 
 .slidev-layout .ml-body > p:has(> img) {
-  margin: 0.05rem 0 0.15rem 0;
+  margin: 0.04rem 0 0.16rem 0;
   text-align: center;
   flex: 0 1 auto;
   min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .slidev-layout .ml-body > p:has(> img) img {
-  max-height: 252px;
+  max-height: min(232px, 100%);
+  height: auto;
 }
 
 .slidev-layout .ml-body > p:has(> img) + p {
-  margin: 0.1rem 0 0 0;
+  margin: 0.16rem 0 0 0;
   text-align: center;
+  flex-shrink: 0;
 }
 
 .slidev-layout .ml-body > p:has(> img) + p > em {

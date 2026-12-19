@@ -13,11 +13,11 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Unüberwachtes Lernen | Unsupervised Learning | 01 / 03 | Lernen von Strukturen ohne vorgegebene Zielwerte |
 | Überwachtes Lernen | Supervised Learning | 01 / 04 | Lernen aus Beispielen mit bekannten Zielwerten |
 | Bestärkendes Lernen (Reinforcement Learning) | Reinforcement Learning (RL) | 01 / 13 | Lernen durch Interaktion und zeitverzögerte Belohnung |
-| Generalisierung | Generalization | 01 / 06 | Verlässliche Leistung auf unbekannten neuen Daten |
+| Generalisierung | Generalization | 01 / 06 | Verläßliche Leistung auf unbekannten neuen Daten |
 | Inferenz | Inference | 01 | Anwendung eines fertig trainierten Modells auf neue Eingaben |
 | Latenz | Latency | 01 | Antwortzeit eines Systems auf eine Anfrage |
 | Überanpassung (Overfitting) | Overfitting | 04 / 06 | Auswendiglernen von Trainingsrauschen statt allgemeiner Muster |
-| Unteranpassung (Underfitting) | Underfitting | 04 / 06 | Zu einfaches Modell, erfasst Grundmuster nicht |
+| Unteranpassung (Underfitting) | Underfitting | 04 / 06 | Zu einfaches Modell, erfaßt Grundmuster nicht |
 | Merkmal (Feature) | Feature | 02 | Eingabevariable eines Modells |
 | Zielvariable (Label / Target) | Label / Target | 04 | Vorherzusagender Wert im überwachten Lernen |
 | Explorative Datenanalyse (EDA) | Exploratory Data Analysis (EDA) | 02 | Visuelle und statistische Untersuchung von Rohdaten |
@@ -59,3 +59,16 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Zufallswald (Random Forest) | Random Forest | 05 | Bagging-Ensemble aus Entscheidungsbäumen mit zusätzlicher Zufallsauswahl der Merkmale pro Split |
 | Gradient Boosting | Gradient Boosting | 05 | Sequentielles Ensemble, bei dem jeder neue Baum die Residuenfehler der Vorgänger korrigiert |
 | Merkmalswichtigkeit | Feature Importance | 05 | Kennzahl, wie stark ein Merkmal im Mittel zu den Vorhersagen eines Modells beiträgt |
+| Bias-Varianz-Kompromiß | Bias-Variance Trade-off | 06 | Zielkonflikt zwischen systematischer Unteranpassung (Bias) und Stichprobenschwankung (Varianz) |
+| Kreuzvalidierung | Cross-Validation (k-Fold CV) | 06 | Wiederholte Aufteilung der Trainingsdaten in $k$ Teilfalten zur robusten Modell- und Hyperparameterwahl |
+| Konfusionsmatrix | Confusion Matrix | 06 | Vierfeldertafel aus richtig/falsch Positiven (TP, FP) und richtig/falsch Negativen (TN, FN) |
+| Präzision (Relevanz) | Precision (Positive Predictive Value) | 06 | Anteil tatsächlich positiver Fälle unter allen positiv vorhergesagten Fällen ($\text{TP}/(\text{TP}+\text{FP})$) |
+| Trefferquote / Sensitivität | Recall (Sensitivity / True Positive Rate) | 06 | Anteil erkannter Fälle unter allen tatsächlich positiven Fällen ($\text{TP}/(\text{TP}+\text{FN})$) |
+| Spezifität | Specificity (True Negative Rate) | 06 | Anteil korrekt abgewiesener Fälle unter allen tatsächlich negativen Fällen ($\text{TN}/(\text{TN}+\text{FP})$) |
+| F1-Maß (F1-Score) | F1 Score | 06 | Harmonisches Mittel aus Precision und Recall |
+| Entscheidungsschwellenwert | Decision Threshold | 05 / 06 | Wahrscheinlichkeitsgrenze $t$, ab der ein Modell die positive Klasse zuweist |
+| ROC-Kurve & Fläche unter der Kurve | ROC Curve & ROC-AUC | 05 / 06 | Verlauf von Sensitivität gegen Falsch-Positiv-Rate über alle Schwellenwerte hinweg |
+| Präzisions-Trefferquoten-Kurve | Precision-Recall Curve (PR-AUC) | 06 | Verlauf von Precision gegen Recall; besonders aussagekräftig bei seltenen Zielklassen |
+| Satz von Bayes | Bayes' Theorem | 06 | Regel zur Aktualisierung einer A-priori-Wahrscheinlichkeit anhand neuer Evidenz |
+| Prävalenz-Falle | Base-Rate Fallacy | 06 | Fehleinschätzung positiver Testergebnisse durch Vernachlässigung einer niedrigen Grundhäufigkeit |
+| Konzeptdrift | Concept Drift | 06 | Zeitliche Veränderung des Zusammenhangs $P(y \mid X)$ zwischen Merkmalen und Zielgröße |
