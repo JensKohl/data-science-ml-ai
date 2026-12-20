@@ -24,4 +24,15 @@ status: "planned"
 
 ## Vertiefung & Weiterführende Links
 
-*(Wird parallel zu den Vorlesungen ausgebaut.)*
+### Woche 7: Die Kettenregel der Differentialrechnung (Grundlage der Backpropagation)
+
+Wenn eine Ausgangsgröße $y = f(g(x))$ über eine Zwischenstufe $u = g(x)$ von einer Eingangsgröße $x$ abhängt, beschreibt die **Kettenregel** (erstmals **1676** von **Gottfried Wilhelm Leibniz** formuliert [@leibniz1676chainrule]), wie empfindlich $y$ auf eine kleine Änderung von $x$ reagiert: Die Einzelsteigungen der Stufen werden miteinander **multipliziert**:
+
+$$\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} \qquad \text{bzw. in Funktionsschreibweise} \qquad \bigl(f(g(x))\bigr)' = f'(g(x)) \cdot g'(x)$$
+
+- **Elementare Ableitungen für Vorlesung 07:**
+  - **Lineare Schicht ($z = w \cdot x + b$):** $\frac{\partial z}{\partial w} = x$, $\quad \frac{\partial z}{\partial b} = 1$, $\quad \frac{\partial z}{\partial x} = w$.
+  - **ReLU-Aktivierung ($a = \max(0, z)$):** $\frac{da}{dz} = 1$ für $z > 0$ und $\frac{da}{dz} = 0$ für $z < 0$.
+  - **Sigmoid-Aktivierung ($a = \sigma(z) = \frac{1}{1 + e^{-z}}$):** $\frac{da}{dz} = \sigma(z)\cdot\bigl(1 - \sigma(z)\bigr) \in (0,\, 0{,}25]$.
+
+*(Wird parallel zu den weiteren Vorlesungen ausgebaut.)*

@@ -2,12 +2,13 @@
 """Reproduzierbares Grafik- und PyTorch-Experiment-Skript für Vorlesung 07
 (Neuronale Netze & Deep Learning Grundlagen mit PyTorch).
 
-Erzeugt alle 5 Konzept- und Echtdaten-Grafiken für Kapitel 07:
-1. 07-xor-und-raumfaltung.png (XOR-Schranke: 1 Neuron vs. 3 Schichten ohne Aktivierung vs. PyTorch-MLP mit ReLU)
-2. 07-aktivierungsfunktionen-vergleich.png (Sigmoid/Tanh inkl. Vanishing-Gradient-Zone, ReLU/GELU, Softmax-Ausgabe)
-3. 07-optimizer-und-batchsize.png (Echte PyTorch-Läufe auf UCI HAR Rohsignalen: SGD vs. Momentum vs. AdamW & Batch-Größen)
-4. 07-har-lernkurven-dropout.png (PyTorch-MLP auf 1.152 Smartphone-Rohsignalen: Overfitting vs. Dropout + AdamW + Early Stopping)
-5. 07-har-modellvergleich-konfusion.png (Modellvergleich & 6x6-Konfusionsmatrix auf 9 ungesehenen Testpersonen)
+Erzeugt alle 6 Konzept- und Echtdaten-Grafiken für Kapitel 07:
+1. 07-xor-und-raumfaltung.png (XOR & Aktivierungsfunktionen: Ohne Aktivierung/Linear vs. Sigmoid vs. Tanh vs. ReLU)
+2. 07-aktivierungsfunktionen-hidden.png (Zwei große Panels: Klassisch Sigmoid/Tanh inkl. Vanishing-Gradient-Zone vs. Modern ReLU/GELU)
+3. 07-softmax-ausgabeschicht.png (Zwei große Panels: Rohscores/Logits z_k vs. Softmax-Klassenwahrscheinlichkeiten mit Summe 100 %)
+4. 07-optimizer-und-batchsize.png (Echte PyTorch-Läufe auf UCI HAR Rohsignalen: SGD vs. Momentum vs. AdamW & Batch-Größen)
+5. 07-har-lernkurven-dropout.png (PyTorch-MLP auf 1.152 Smartphone-Rohsignalen: Overfitting vs. Dropout + AdamW + Early Stopping)
+6. 07-har-modellvergleich-konfusion.png (Modellvergleich & 6x6-Konfusionsmatrix auf 9 ungesehenen Testpersonen)
 
 Aufruf: MPLCONFIGDIR=/tmp/mpl .venv/bin/python assets/figures/src/07_generate_figures.py
 """
@@ -74,7 +75,7 @@ def set_seed(seed: int = 42) -> None:
 
 
 # ---------------------------------------------------------------------------
-# 1. XOR-Schranke & Nicht-Linearität (echtes PyTorch)
+# 1. XOR-Schranke & Aktivierungsfunktionen im Vergleich (echtes PyTorch)
 # ---------------------------------------------------------------------------
 def build_xor_figure() -> None:
     set_seed(42)
@@ -91,14 +92,19 @@ def build_xor_figure() -> None:
     xt = torch.from_numpy(X)
     yt = torch.from_numpy(y).unsqueeze(1)
 
-    m_single = nn.Sequential(nn.Linear(2, 1))
-    m_linear3 = nn.Sequential(nn.Linear(2, 16), nn.Linear(16, 16), nn.Linear(16, 1))
+    set_seed(42)
+    m_linear = nn.Sequential(nn.Linear(2, 16), nn.Linear(16, 1))
+    set_seed(42)
+    m_sigmoid = nn.Sequential(nn.Linear(2, 16), nn.Sigmoid(), nn.Linear(16, 1))
+    set_seed(42)
+    m_tanh = nn.Sequential(nn.Linear(2, 16), nn.Tanh(), nn.Linear(16, 1))
+    set_seed(42)
     m_relu = nn.Sequential(nn.Linear(2, 16), nn.ReLU(), nn.Linear(16, 1))
 
-    for mod in (m_single, m_linear3, m_relu):
-        opt = torch.optim.Adam(mod.parameters(), lr=0.03)
+    for mod, steps in ((m_linear, 350), (m_sigmoid, 600), (m_tanh, 400), (m_relu, 350)):
+        opt = torch.optim.Adam(mod.parameters(), lr=0.035)
         loss_fn = nn.BCEWithLogitsLoss()
-        for _ in range(350):
+        for _ in range(steps):
             opt.zero_grad()
             loss = loss_fn(mod(xt), yt)
             loss.backward()
@@ -107,13 +113,14 @@ def build_xor_figure() -> None:
     gx, gy = np.meshgrid(np.linspace(-1.85, 1.85, 180), np.linspace(-1.85, 1.85, 180))
     grid = torch.from_numpy(np.c_[gx.ravel(), gy.ravel()].astype(np.float32))
 
-    fig, axes = plt.subplots(1, 3, figsize=(11.4, 3.9), dpi=160)
+    fig, axes = plt.subplots(1, 4, figsize=(12.6, 3.65), dpi=160)
     fig.patch.set_facecolor(BG_OUTER)
 
     specs = [
-        (m_single, "1. Einzelnes Neuron (Log. Regr.)", "Nur 1 Gerade möglich"),
-        (m_linear3, "2. Drei Schichten OHNE Aktivierung", "Kollabiert zu 1 Geraden!"),
-        (m_relu, "3. MLP: 1 Hidden Layer + ReLU", "Raum gefaltet (XOR gelöst)"),
+        (m_linear, "1. Ohne Aktivierung (Linear)", "Kollabiert zu 1 Geraden"),
+        (m_sigmoid, "2. MLP mit Sigmoid", "Weiche Bogen-Grenze"),
+        (m_tanh, "3. MLP mit Tanh", "Symmetrisch gerundet"),
+        (m_relu, "4. MLP mit ReLU", "Scharfe Knick-Kanten"),
     ]
 
     for ax, (mod, title, sub) in zip(axes, specs):
@@ -127,25 +134,25 @@ def build_xor_figure() -> None:
         ax.contour(gx, gy, probs, levels=[0.5], colors=[C_AMBER], linewidths=2.2)
         m0 = y == 0
         m1 = y == 1
-        ax.scatter(X[m0, 0], X[m0, 1], c=C_BLUE, s=25, edgecolors="#0f1318", linewidths=0.5, label="Klasse 0 (gleich)")
-        ax.scatter(X[m1, 0], X[m1, 1], c=C_WARN, s=27, marker="^", edgecolors="#0f1318", linewidths=0.5, label="Klasse 1 (XOR)")
+        ax.scatter(X[m0, 0], X[m0, 1], c=C_BLUE, s=22, edgecolors="#0f1318", linewidths=0.45, label="Klasse 0 (gleich)")
+        ax.scatter(X[m1, 0], X[m1, 1], c=C_WARN, s=24, marker="^", edgecolors="#0f1318", linewidths=0.45, label="Klasse 1 (XOR)")
         ax.set_xlim(-1.85, 1.85)
         ax.set_ylim(-1.85, 1.85)
-        ax.set_xlabel("Merkmal $x_1$", color=TEXT_MUTED, fontsize=9.2)
+        ax.set_xlabel("Merkmal $x_1$", color=TEXT_MUTED, fontsize=9.0)
         if ax is axes[0]:
-            ax.set_ylabel("Merkmal $x_2$", color=TEXT_MUTED, fontsize=9.2)
-        ax.set_title(title, color=TEXT_MAIN, fontsize=10.1, fontweight="bold", pad=17)
-        ax.text(0.5, 1.025, f"{sub} · Treffer: {fmt_pct(acc)}", transform=ax.transAxes,
-                ha="center", va="bottom", color=C_TEAL if acc > 90 else C_WARN, fontsize=8.5, fontweight="bold")
+            ax.set_ylabel("Merkmal $x_2$", color=TEXT_MUTED, fontsize=9.0)
+        ax.set_title(title, color=TEXT_MAIN, fontsize=9.8, fontweight="bold", pad=17)
+        ax.text(0.5, 1.025, f"{sub} · {fmt_pct(acc)}", transform=ax.transAxes,
+                ha="center", va="bottom", color=C_TEAL if acc > 90 else C_WARN, fontsize=8.3, fontweight="bold")
 
-    style_legend(axes[0], loc="lower left", fontsize=7.9)
-    fig.tight_layout(pad=1.2)
+    style_legend(axes[0], loc="lower left", fontsize=7.5)
+    fig.tight_layout(pad=1.05)
     fig.savefig(FIG_DIR / "07-xor-und-raumfaltung.png", facecolor=BG_OUTER)
     plt.close(fig)
 
 
 # ---------------------------------------------------------------------------
-# 2. Aktivierungsfunktionen & Softmax
+# 2a & 2b. Aktivierungsfunktionen (Hidden Layers groß) & Softmax (separat groß)
 # ---------------------------------------------------------------------------
 def build_activations_figure() -> None:
     z = np.linspace(-5.0, 5.0, 400)
@@ -156,67 +163,97 @@ def build_activations_figure() -> None:
     zt = torch.from_numpy(z.astype(np.float32))
     gelu = nn.functional.gelu(zt).numpy()
 
-    fig, axes = plt.subplots(1, 3, figsize=(11.5, 3.95), dpi=160)
+    # --- Figure 2a: Two large panels for Hidden-Layer Activations ---
+    fig, axes = plt.subplots(1, 2, figsize=(10.9, 4.15), dpi=160)
     fig.patch.set_facecolor(BG_OUTER)
 
-    # Panel 1: Sigmoid & Tanh + Vanishing Gradient
     ax = axes[0]
     style_ax(ax)
-    ax.axvspan(-5.0, -2.7, color=C_WARN, alpha=0.11)
-    ax.axvspan(2.7, 5.0, color=C_WARN, alpha=0.11)
-    ax.plot(z, sig, color=C_BLUE, lw=2.3, label=r"Sigmoid $\sigma(z) \in (0, 1)$")
-    ax.plot(z, th, color=C_AMBER, lw=2.1, label=r"Tanh $\in (-1, 1)$")
-    ax.plot(z, sig_d, color=C_WARN, lw=1.8, ls="--", label=r"Steigung $\sigma'(z) \leq 0,25$")
-    ax.text(-3.82, 0.68, "Sättigung:\nSteigung ≈ 0", color=C_WARN, fontsize=8.0, ha="center", fontweight="bold")
-    ax.text(3.82, 0.44, "Vanishing\nGradient!", color=C_WARN, fontsize=8.0, ha="center", fontweight="bold")
+    ax.axvspan(-5.0, -2.7, color=C_WARN, alpha=0.12)
+    ax.axvspan(2.7, 5.0, color=C_WARN, alpha=0.12)
+    ax.plot(z, sig, color=C_BLUE, lw=2.5, label=r"Sigmoid $\sigma(z) \in (0, 1)$")
+    ax.plot(z, th, color=C_AMBER, lw=2.3, label=r"Tanh $\in (-1, 1)$")
+    ax.plot(z, sig_d, color=C_WARN, lw=2.0, ls="--", label=r"Ableitung $\sigma'(z) \leq 0,25$")
+    ax.text(-3.85, 0.66, "Sättigungszone:\nSteigung ≈ 0", color=C_WARN, fontsize=8.8, ha="center", fontweight="bold")
+    ax.text(3.85, 0.44, "Vanishing\nGradients!", color=C_WARN, fontsize=8.8, ha="center", fontweight="bold")
     ax.set_xlim(-5, 5)
-    ax.set_ylim(-1.12, 1.12)
-    ax.set_title("1. Klassisch: Sigmoid & Tanh", color=TEXT_MAIN, fontsize=10.2, fontweight="bold")
-    ax.set_xlabel("Knotenscore $z$", color=TEXT_MUTED, fontsize=9.2)
-    ax.set_ylabel("Aktivierung $\\phi(z)$", color=TEXT_MUTED, fontsize=9.2)
-    style_legend(ax, loc="lower right", fontsize=7.7)
+    ax.set_ylim(-1.14, 1.14)
+    ax.set_title("1. Klassische S-Kurven: Sigmoid & Tanh", color=TEXT_MAIN, fontsize=10.6, fontweight="bold")
+    ax.set_xlabel("Knotenscore $z = w^\\top x + b$", color=TEXT_MUTED, fontsize=9.4)
+    ax.set_ylabel("Aktivierung $\\phi(z)$ bzw. Steigung", color=TEXT_MUTED, fontsize=9.4)
+    style_legend(ax, loc="lower right", fontsize=8.4)
 
-    # Panel 2: ReLU & GELU
     ax = axes[1]
     style_ax(ax)
-    ax.plot(z, relu, color=C_TEAL, lw=2.5, label="ReLU = max(0, z) (Steigung 1)")
-    ax.plot(z, gelu, color=C_BLUE, lw=2.1, ls="--", label="GELU (glatt, Standard in LLMs)")
-    ax.axhline(0, color=TEXT_MUTED, lw=0.7, alpha=0.5)
-    ax.axvline(0, color=TEXT_MUTED, lw=0.7, alpha=0.5)
-    ax.annotate("Kein Schrumpfen für z > 0\n(Steigung konstant = 1)", xy=(3.1, 3.1), xytext=(-4.6, 2.75),
-                color=C_TEAL, fontsize=8.0, fontweight="bold",
-                arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.3))
-    ax.annotate("z < 0: Steigung = 0\n(Gefahr toter ReLUs)", xy=(-2.4, 0.0), xytext=(-4.65, 1.25),
-                color=C_AMBER, fontsize=8.0, fontweight="bold",
-                arrowprops=dict(arrowstyle="->", color=C_AMBER, lw=1.3))
+    ax.plot(z, relu, color=C_TEAL, lw=2.7, label="ReLU = max(0, z) (Steigung = 1 für z > 0)")
+    ax.plot(z, gelu, color=C_BLUE, lw=2.3, ls="--", label="GELU (sanft gerundet, Standard in LLMs)")
+    ax.axhline(0, color=TEXT_MUTED, lw=0.8, alpha=0.5)
+    ax.axvline(0, color=TEXT_MUTED, lw=0.8, alpha=0.5)
+    ax.annotate("Kein Schrumpfen für z > 0:\nSteigung bleibt konstant = 1", xy=(2.9, 2.9), xytext=(-4.55, 2.75),
+                color=C_TEAL, fontsize=8.7, fontweight="bold",
+                arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.4))
+    ax.annotate("z < 0: Ausgabe & Steigung = 0\n(Gefahr toter ReLUs\nbei zu hoher Lernrate)", xy=(-2.3, 0.0), xytext=(-4.65, 1.15),
+                color=C_AMBER, fontsize=8.3, fontweight="bold",
+                arrowprops=dict(arrowstyle="->", color=C_AMBER, lw=1.4))
     ax.set_xlim(-5, 5)
     ax.set_ylim(-0.65, 4.8)
-    ax.set_title("2. Modern (Hidden): ReLU & GELU", color=TEXT_MAIN, fontsize=10.2, fontweight="bold")
-    ax.set_xlabel("Knotenscore $z$", color=TEXT_MUTED, fontsize=9.2)
-    style_legend(ax, loc="upper left", fontsize=7.7)
+    ax.set_title("2. Moderne Standards (Hidden Layers): ReLU & GELU", color=TEXT_MAIN, fontsize=10.6, fontweight="bold")
+    ax.set_xlabel("Knotenscore $z = w^\\top x + b$", color=TEXT_MUTED, fontsize=9.4)
+    ax.set_ylabel("Aktivierung $\\phi(z)$", color=TEXT_MUTED, fontsize=9.4)
+    style_legend(ax, loc="upper left", fontsize=8.3)
 
-    # Panel 3: Softmax Output Layer over 6 HAR classes
-    ax = axes[2]
-    style_ax(ax)
-    classes = ["Gehen", "Tr. hoch", "Tr. runter", "Sitzen", "Stehen", "Liegen"]
-    logits = np.array([3.1, 1.4, 0.5, -1.2, -0.9, -2.1])
+    fig.tight_layout(pad=1.15)
+    fig.savefig(FIG_DIR / "07-aktivierungsfunktionen-hidden.png", facecolor=BG_OUTER)
+    plt.close(fig)
+
+    # --- Figure 2b: Dedicated two-panel Softmax Output Layer figure ---
+    fig2, axes2 = plt.subplots(1, 2, figsize=(10.7, 3.85), dpi=160)
+    fig2.patch.set_facecolor(BG_OUTER)
+
+    classes = ["Gehen", "Treppe hoch", "Treppe runter", "Stehen", "Sitzen", "Liegen"]
+    logits = np.array([3.1, 1.4, 0.5, -0.9, -1.2, -2.1])
     exps = np.exp(logits - logits.max())
     probs = exps / exps.sum() * 100.0
     y_pos = np.arange(len(classes))[::-1]
-    colors = [C_TEAL if i == 0 else C_BLUE for i in range(len(classes))]
-    bars = ax.barh(y_pos, probs, color=colors, height=0.58, edgecolor="#0f1318")
-    ax.set_yticks(y_pos)
-    ax.set_yticklabels([f"{c} (z={fmt_dec(l,1)})" for c, l in zip(classes, logits)], color=TEXT_MAIN, fontsize=8.3)
-    ax.set_xlim(0, 104)
-    for bar, p in zip(bars, probs):
-        ax.text(p + 1.8, bar.get_y() + bar.get_height() / 2, fmt_pct(p, 1),
-                va="center", color=TEXT_MAIN, fontsize=8.3, fontweight="bold")
-    ax.set_title("3. Output: Softmax (Summe = 100 %)", color=TEXT_MAIN, fontsize=10.1, fontweight="bold")
-    ax.set_xlabel("Klassenwahrscheinlichkeit $\\hat{p}_k$ (%)", color=TEXT_MUTED, fontsize=9.2)
 
-    fig.tight_layout(pad=1.15)
-    fig.savefig(FIG_DIR / "07-aktivierungsfunktionen-vergleich.png", facecolor=BG_OUTER)
-    plt.close(fig)
+    # Left: Raw unbounded logits z_k
+    ax = axes2[0]
+    style_ax(ax)
+    ax.axvline(0, color=TEXT_MUTED, lw=1.0, alpha=0.75)
+    logit_cols = [C_TEAL if l >= 0 else "#6b8ba4" for l in logits]
+    bars_l = ax.barh(y_pos, logits, color=logit_cols, height=0.56, edgecolor="#0f1318")
+    ax.set_yticks(y_pos)
+    ax.set_yticklabels(classes, color=TEXT_MAIN, fontsize=9.0)
+    ax.set_xlim(-3.2, 4.3)
+    for bar, l in zip(bars_l, logits):
+        offset = 0.14 if l >= 0 else -0.14
+        ha = "left" if l >= 0 else "right"
+        sign = "+" if l > 0 else ""
+        ax.text(l + offset, bar.get_y() + bar.get_height() / 2, f"{sign}{fmt_dec(l, 1)}",
+                va="center", ha=ha, color=TEXT_MAIN, fontsize=8.7, fontweight="bold")
+    ax.set_title("1. Vor Softmax: Rohscores (Logits $z_k \\in \\mathbb{R}$)", color=TEXT_MAIN, fontsize=10.3, fontweight="bold")
+    ax.set_xlabel("Unnormierter Ausgangswert $z_k$ (positiv & negativ)", color=TEXT_MUTED, fontsize=9.1)
+
+    # Right: Normalized Softmax probabilities summing to 100 %
+    ax = axes2[1]
+    style_ax(ax)
+    prob_cols = [C_TEAL if i == 0 else C_BLUE for i in range(len(classes))]
+    bars_p = ax.barh(y_pos, probs, color=prob_cols, height=0.56, edgecolor="#0f1318")
+    ax.set_yticks(y_pos)
+    ax.set_yticklabels(classes, color=TEXT_MAIN, fontsize=9.0)
+    ax.set_xlim(0, 102)
+    for bar, p in zip(bars_p, probs):
+        ax.text(p + 1.8, bar.get_y() + bar.get_height() / 2, fmt_pct(p, 1),
+                va="center", color=TEXT_MAIN, fontsize=8.8, fontweight="bold")
+    ax.text(98, 0.25, "Formel: $\\hat{p}_k = \\frac{e^{z_k}}{\\sum_j e^{z_j}}$\nSumme aller 6 Klassen = 100,0 %",
+            ha="right", va="bottom", color=C_AMBER, fontsize=8.4, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.35", facecolor="#12161c", edgecolor="#334050"))
+    ax.set_title("2. Nach Softmax: Wahrscheinlichkeiten (Summe = 100 %)", color=TEXT_MAIN, fontsize=10.0, fontweight="bold")
+    ax.set_xlabel("Klassenwahrscheinlichkeit $\\hat{p}_k$ (%)", color=TEXT_MUTED, fontsize=9.1)
+
+    fig2.tight_layout(pad=1.15)
+    fig2.savefig(FIG_DIR / "07-softmax-ausgabeschicht.png", facecolor=BG_OUTER)
+    plt.close(fig2)
 
 
 # ---------------------------------------------------------------------------
@@ -549,9 +586,9 @@ def build_har_case_study_figures(X_tr, y_tr, X_va, y_va, X_te, y_te, act_de) -> 
 
 
 def main() -> None:
-    print("1/4 Generating 07-xor-und-raumfaltung.png ...")
+    print("1/4 Generating 07-xor-und-raumfaltung.png (4-panel XOR activations) ...")
     build_xor_figure()
-    print("2/4 Generating 07-aktivierungsfunktionen-vergleich.png ...")
+    print("2/4 Generating 07-aktivierungsfunktionen-hidden.png & 07-softmax-ausgabeschicht.png ...")
     build_activations_figure()
     print("3/4 Loading UCI HAR 1.152 raw signals & generating 07-optimizer-und-batchsize.png ...")
     X_tr, y_tr, X_va, y_va, X_te, y_te, act_de = load_har_splits()

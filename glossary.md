@@ -88,3 +88,5 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Dropout | Dropout | 07 | Zufälliges Ausblenden eines Anteils $p$ der Knoten pro Trainings-Batch gegen Overfitting |
 | Frühzeitiger Abbruch | Early Stopping | 07 | Beenden des Trainings, sobald sich der Validierungsverlust über mehrere Epochen nicht mehr verbessert |
 | Verschwindende Gradienten | Vanishing Gradients | 07 | Exponentielles Schrumpfen rückpropagierter Ableitungen in tiefen Netzen, insbesondere bei Sigmoid/Tanh |
+| Repräsentationslernen (Automatische Merkmalsbildung) | Representation Learning | 07 | Selbständiges Lernen geeigneter interner Zwischenmerkmale direkt aus Rohdaten in den verdeckten Schichten |
+| Makro-F1 (Macro-F1) | Macro-Averaged F1 Score | 06 / 07 | Gleichgewichteter Durchschnitt der klassenweisen F1-Werte über alle $K$ Kategorien |

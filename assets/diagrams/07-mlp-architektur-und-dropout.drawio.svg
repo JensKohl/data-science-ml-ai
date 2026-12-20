@@ -108,8 +108,8 @@
   <text x="809" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">ŷ</text>
 
   <!-- Explanation box inside right panel -->
-  <rect x="510" y="220" width="320" height="44" rx="6" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.2"/>
-  <text x="670" y="236" text-anchor="middle" font-size="8.9" font-weight="700" fill="#1c5348">Training (model.train()): Zufällig Anteil p (z. B. 30 %) der Knoten stumm</text>
-  <text x="670" y="249" text-anchor="middle" font-size="8.5" fill="#334155">verhindert blindes Aufeinander-Verlassen; Test (model.eval()): alle aktiv!</text>
-  <text x="670" y="260" text-anchor="middle" font-size="8.1" fill="#64748b">(Vorläufer: Hanson 1990; Dropout: Hinton et al. 2012, Srivastava et al. 2014)</text>
+  <rect x="502" y="218" width="336" height="48" rx="6" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.2"/>
+  <text x="670" y="233" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1c5348">Training (model.train()): Zufällig 30 % der Knoten stumm</text>
+  <text x="670" y="246" text-anchor="middle" font-size="8.3" fill="#334155">Kein blindes Verlassen auf Nachbarn; Test (model.eval()): alle aktiv!</text>
+  <text x="670" y="259" text-anchor="middle" font-size="7.9" fill="#64748b">(Vorläufer: Hanson 1990; Dropout: Hinton 2012, Srivastava 2014)</text>
 </svg>
