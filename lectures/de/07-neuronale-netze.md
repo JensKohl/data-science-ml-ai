@@ -2,53 +2,895 @@
 id: "07"
 order: 7
 act: 3
-title: "Neuronale Netze & Deep Learning"
-subtitle: "Grundlagen mit PyTorch"
+title: "Neuronale Netze & Deep Learning Grundlagen"
+subtitle: "Vom künstlichen Neuron über Backpropagation zum ersten PyTorch-Modell"
 leitfrage: "Wie funktionieren Neuronale Netze, und warum lösen sie Probleme, an denen klassische Modelle scheitern?"
 duration: "90 Min"
 hasSlides: true
-status: "planned"
+status: "ready"
 ---
 
-## Übersicht & Alltagsrelevanz
+## Übersicht und Relevanz
 
-> *Dieses Kapitel befindet sich im Aufbau. Die detaillierte Gliederung steht bereits in `course_outline.md`.*
+*Stufe 1: Einstieg*
 
+Wenn Ihr Smartphone beim Joggen automatisch erkennt, ob Sie gerade ebenmäßig laufen, eine Treppe hinaufsteigen oder nach einem Sturz reglos am Boden liegen, wertet es in Echtzeit Hunderte roher Meßpunkte aus Beschleunigungssensor und Gyroskop aus [@anguita2013har]. Dasselbe Grundproblem begegnet Ihnen überall dort, wo Daten nicht mehr als aufgeräumte Tabelle vorliegen: Eine Sprachnotiz auf dem Telefon besteht aus Zehntausenden Luftdruck-Schwingungen pro Sekunde, ein EKG in der Kardiologie aus hochfrequenten Spannungskurven und ein Text aus langen Zeichenfolgen.
 
-:::slide{subtitle="Überblick"}
-### Neuronale Netze & Deep Learning: Grundlagen mit PyTorch
-- **Leitfrage:** Wie funktionieren Neuronale Netze, und warum lösen sie Probleme, an denen klassische Modelle scheitern?
-- Kapitelgerüst gemäß `course_outline.md` vorbereitet.
-- Inhalte, Diagramme und Case Study werden im nächsten Schritt ausgearbeitet.
+Warum stoßen die klassischen Modelle aus **Part II (Vorlesung 04 bis 06)** hier an eine Grenze? In **Vorlesung 05** haben wir gesehen, daß Entscheidungsbäume, Random Forests und Gradient Boosting auf **strukturierten, heterogenen Tabellen** (wie Patienten-Stammdaten, Kreditanträgen oder Marketing-Kampagnen) bis heute oft die erste Wahl sind [@grinsztajn2022tabular; @mcelfresh2023tabzilla]: Dort trägt jede einzelne Spalte (etwa *Alter = 68 Jahre* oder *Thrombozyten < 150*) bereits eine klare fachliche Bedeutung, so daß wenige achsenparallele Wenn-Dann-Schnitte genügen. Auf **rohen Sensorsignalen, Audiodaten oder hochdimensionalen dichten Merkmalsräumen** sagt ein einzelner Meßpunkt (*„Beschleunigung zum Zeitpunkt $t = 0{,}42\,\text{s}$ beträgt $+0{,}13\,g$"*) dagegen für sich allein fast nichts aus. Erst das Zusammenspiel Hunderter benachbarter Werte bildet ein sinnvolles Muster wie Schrittfrequenz, Bewegungsenergie oder Sprachmelodie.
 
-> **Single-Source-Prinzip:** Folien und Web-Skript entstehen automatisch aus dieser Datei.
+Früher mußten Fachleute solche Merkmale in wochenlanger Handarbeit konstruieren (**Feature Engineering**, vgl. **Vorlesung 02**). **Künstliche Neuronale Netze (*Artificial Neural Networks*, KNN)** und **Tiefes Lernen (*Deep Learning*)** gehen einen grundlegend anderen Weg: Sie lernen die benötigten Zwischenmerkmale (*interne Repräsentationen*) **selbständig Schicht für Schicht direkt aus den Rohdaten** [@rumelhart1986backprop; @goodfellow2016deeplearning]. Genau dieser Übergang markiert den Beginn von **Part III (Deep Learning & Verantwortung)** unseres Kurses:
+
+- **Gesundheit, Sport & Psychologie:** Tragbare Sensoren (*Wearables*), EKG-/EEG-Auswertungen und Stimmprofile liefern kontinuierliche Signalströme, in denen mehrschichtige Netze Bewegungsmuster, Schlafphasen oder Herzrhythmusstörungen erkennen, ohne daß jede Schwingungsform vorab von Hand als Formel programmiert werden muß [@anguita2013har].
+- **Wirtschaft, Plattformen & Empfehlungssysteme:** Sobald Millionen Zeilen laufend in Paketen (*Mini-Batches*) eintreffen und numerische Merkmale mit gelernten **Einbettungen (*Embeddings*, Vorlesung 03)** kombiniert werden (wie im zweistufigen Ranking von Instagram und YouTube aus **Vorlesung 01** [@covington2016youtube; @meta2023instagram]), spielen tiefe Netze ihre Skalierbarkeit voll aus.
+- **Fundament für alle modernen KI-Systeme:** Jedes System, das wir in den kommenden Wochen behandeln, von spezialisierten Bildnetzen (**Vorlesung 08**) über **Transformer und große Sprachmodelle (Vorlesung 10 und 11)** bis zu **KI-Agenten (Vorlesung 12)**, besteht im Kern aus denselben Bausteinen, die Sie heute kennenlernen.
+
+:::slides-only{minutes="2.5" subtitle="Start in Part III: Deep Learning"}
+### Warum klassische Tabellen-Modelle an Rohsignalen an Grenzen stoßen
+- **Rückblick Part II (VL 04 bis 06):** Auf strukturierten Tabellen (*Alter, Laborwert, Zinssatz*) trägt jede Spalte bereits eine feste Fachbedeutung; **Baum-Ensembles** sind dort stark [@grinsztajn2022tabular].
+- **Alltagsrealität bei Signalen, Audio & Sprache:** Ein Smartphone-Sensor liefert Hunderte roher Meßpunkte pro Sekunde [@anguita2013har]; ein einzelner Zeitpunkt sagt für sich allein fast nichts aus.
+- **Kernidee von Deep Learning:** Statt Merkmale mühsam von Hand zu programmieren (*Feature Engineering*), lernt ein mehrschichtiges Netz **geeignete Zwischenmerkmale selbständig aus den Daten** [@goodfellow2016deeplearning].
+- **Relevanz für den weiteren Kurs:** Fundament für Computer Vision (VL 08), Erklärbarkeit (VL 09) sowie Transformer & Sprachmodelle (VL 10 bis 12).
+
+> Ein Neuronales Netz ist kein rätselhaftes Kunstgehirn, sondern die konsequente Verschaltung bekannter Bausteine aus Vorlesung 04 bis 06: gewichtete Summen, Verlustfunktionen, Gradient Descent und Validierungskurven.
+<!-- notes -->
+Mit dem Smartphone in der Hosentasche einsteigen: Woher weiß das Gerät, ob Sie sitzen, stehen oder Treppen steigen? Auf 1.152 rohen Beschleunigungswerten bricht unsere Logistische Regression aus Vorlesung 05 auf rund 58 % Genauigkeit ein, während ein kleines mehrschichtiges Netz heute über 90 % erreicht, ganz ohne handgebaute Frequenzformeln.
 :::
 
+Wie ordnet sich **Deep Learning** präzise gegenüber den bisherigen Verfahren ein? Empirische Vergleichsstudien von **Léo Grinsztajn, Edouard Oyallon und Gaël Varoquaux (2022)** [@grinsztajn2022tabular] sowie die breit angelegte Benchmark-Untersuchung **TabZilla** von **Duncan McElfresh und Kollegen (2023)** [@mcelfresh2023tabzilla] zeigen ein klares, praxisnahes Bild: Auf klassischen, unregelmäßigen Tabellen mit gemischten Kategorien, schiefen Verteilungen und harten Schwellenwerten bleiben Gradient Boosting und Random Forests selbst bei größeren Stichproben erstaunlich oft vorn. Neuronale Netze gewinnen dagegen systematisch dort die Oberhand, wo **(1)** dichte, kontinuierliche oder unstrukturierte Rohsignale vorliegen, **(2)** riesige Datenströme inkrementell in kleinen Paketen (*Mini-Batches*) verarbeitet und mit Embeddings verknüpft werden oder **(3)** verschiedene Datentypen (*multimodal*: Zahlen, Signale, Text, Bild) gemeinsam in einem einzigen End-to-End-Modell gelernt werden.
+
+:::slides-only{minutes="2.5" subtitle="Einordnung nach Part II"}
+### Wo stehen wir? Klassisches Tabellen-ML vs. Neuronale Netze
+<div class="ml-cols">
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Stärken von Baum-Ensembles (VL 05) [@grinsztajn2022tabular; @mcelfresh2023tabzilla]</strong>
+<ul>
+<li><strong>Heterogene Tabellen:</strong> Gemischte Spalten, Ausreißer &amp; scharfe Wenn-Dann-Schwellen.</li>
+<li><strong>Wenig Aufwand:</strong> Kaum Skalierung nötig, schnelles Training auf CPU.</li>
+<li><strong>Uninformative Spalten:</strong> Werden von Bäumen beim Split leicht ignoriert.</li>
+</ul>
+</div>
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Stärken Neuronaler Netze (ab VL 07) [@goodfellow2016deeplearning; @prince2023udl]</strong>
+<ul>
+<li><strong>Repräsentationslernen:</strong> Lernt neue Merkmale direkt aus rohen Signalen, Audio, Text &amp; Bildern.</li>
+<li><strong>Skalierung &amp; Streaming:</strong> Trainiert in kleinen <em>Mini-Batches</em> auf Millionen Zeilen &amp; GPUs.</li>
+<li><strong>Baukasten-Prinzip:</strong> Beliebig kombinierbar mit Embeddings (VL 03) &amp; multimodalen Daten.</li>
+</ul>
+</div>
+</div>
+</div>
+
+> **Einordnung:** Deep Learning ersetzt die Methoden aus Part II nicht pauschal, sondern erschließt genau jene Datenwelten, in denen einzelne Rohspalten erst durch gelernte Kombinationen Bedeutung erhalten.
+<!-- notes -->
+Wichtige Erwartungsklärung gleich zu Beginn: Studierende sollen nicht mit dem Irrglauben herausgehen, Deep Learning schlage auf jeder kleinen Excel-Tabelle automatisch XGBoost. Beides hat sein klares Einsatzgebiet.
+:::
+
+Nach diesem siebten Kapitel können Sie:
+1. Erklären, wie ein einzelnes **künstliches Neuron (*Perzeptron*)** aufgebaut ist, warum es mit Sigmoid-Aktivierung exakt unserer **Logistischen Regression** aus **Vorlesung 05** entspricht und weshalb die populäre Gehirn-Metapher in die Irre führt [@mcculloch1943neuron; @rosenblatt1958perceptron].
+2. Anhand des historischen **XOR-Problems** [@minsky1969perceptrons] begründen, warum ein einzelnes Neuron nur eine Gerade ziehen kann und weshalb ein mehrschichtiges Netz **ohne nicht-lineare Aktivierungsfunktion** algebraisch wieder zu einer einzigen Geraden kollabiert.
+3. Die Architektur eines **Mehrschichtigen Perzeptrons (*Multi-Layer Perceptron*, MLP)** samt Parameterzahl, den wichtigsten Aktivierungsfunktionen (**ReLU** [@fukushima1969relu; @nair2010relu], **GELU** [@hendrycks2016gelu], **Sigmoid**, **Tanh**, **Softmax**) und den passenden Ausgabeschichten für Regression, binäre und Mehrklassen-Klassifikation bestimmen.
+4. Den **4-Schritte-Trainingszyklus** (**Forward Pass → Verlustberechnung → Backpropagation → Gewichts-Update**) [@linnainmaa1976autodiff; @werbos1974backprop; @rumelhart1986backprop], das Zusammenspiel von **Batch-Größe, Epochen, Lernrate und Optimierer (`SGD` vs. `AdamW`)** [@kingma2015adam; @loshchilov2019adamw] sowie Gegenmaßnahmen gegen typische Schwächen (**Vanishing Gradients, tote ReLUs, Overfitting → Dropout & Early Stopping** [@hanson1990stochastic; @srivastava2014dropout]) anwenden.
+5. In **PyTorch** [@paszke2019pytorch] ein eigenes `nn.Module` mit sauberem Trainings- und Prüfzyklus (`model.train()` vs. `model.eval()`) auf **1.152 rohen Smartphone-Sensordaten** (UCI HAR [@anguita2013har]) umsetzen und bewerten.
+
+---
 
 ## Kurze Einführung
 
-*(In Vorbereitung)*
+*Stufe 1: Einstieg*
 
-## Detaillieren
-
-*(In Vorbereitung)*
-
-:::vertiefung{title="Mathematische & technische Vertiefung (geplant)"}
-Optionale Vertiefungsinhalte für dieses Kapitel folgen gemäß `course_outline.md`.
+:::slides-only{layout="section" minutes="0.5"}
+# 1. Kurze Einführung
+## Vom einzelnen Neuron zur Macht der Nicht-Linearität
 :::
+
+### Die Black Box öffnen: Ein künstliches Neuron ist ein alter Bekannter
+
+Der Begriff *Neuronales Netz* klingt nach Neurowissenschaft und geheimnisvoller Denkmaschine. Öffnen wir jedoch einen einzelnen Knoten (*Node*) eines solchen Netzes, erleben wir eine unmittelbare Überraschung: **Sie kennen diesen Baustein bereits vollständig aus Vorlesung 04 und Vorlesung 05.**
+
+Ein einzelnes **künstliches Neuron** (oft auch **Perzeptron** genannt) führt für einen Eingabevektor $x = (x_1, x_2, \dots, x_p)$ lediglich zwei elementare Rechenschritte aus (Abbildung 1):
+1. **Gewichtete Summe plus Bias:** Jeder Eingang $x_j$ wird mit einem lernbaren **Gewicht** $w_j$ multipliziert (das angibt, wie stark und in welche Richtung dieses Merkmal den Knoten beeinflußt); dazu kommt ein **Bias** $b$ als Grundverschiebung, damit der Knoten auch dann feuern kann, wenn alle Eingaben gleich null sind:
+   $$z = w_1 x_1 + w_2 x_2 + \dots + w_p x_p + b = w^\top x + b$$
+   Das ist buchstäblich die lineare Gleichung aus **Vorlesung 04**!
+2. **Aktivierungsfunktion $\phi(z)$:** Das Zwischenergebnis $z$ wird anschließend durch eine nicht-lineare Funktion geschickt, die die Ausgabe $a = \phi(z)$ des Knotens formt. Setzen wir für $\phi(z)$ speziell die S-förmige **Sigmoid-Funktion** $\sigma(z) = 1 / (1 + e^{-z})$ ein, erhalten wir **eins zu eins die Logistische Regression aus Vorlesung 05** [@cox1958logistic].
+
+Ebenso wichtig ist eine klare Abgrenzung, **was ein künstliches Neuron *nicht* ist**: Als der Neurophysiologe **Warren McCulloch** und der Logiker **Walter Pitts** im Jahr **1943** das erste mathematische Schwellenwert-Neuron formulierten [@mcculloch1943neuron] und der Psychologe **Frank Rosenblatt** daraus **1958** das lernfähige **Perzeptron** entwickelte [@rosenblatt1958perceptron], ließen sich beide von Nervenzellen im Gehirn inspirieren. Moderne künstliche Netze ahmen jedoch **kein biologisches Gehirn** nach: Echte Nervenzellen kommunizieren über zeitlich getaktete elektrochemische Spannungsimpulse (*Spikes*), hunderte Botenstoffe und komplexe lokale Umbauprozesse. Ein künstliches Neuron ist dagegen eine schlichte, glatt ableitbare Rechenfunktion, die genau deshalb auf Grafikkarten milliardenfach parallel ausgewertet werden kann.
+
+:::slides-only{minutes="2.5" subtitle="Mentaler Anker"}
+### Die Black Box entzaubern: Ein einzelnes Neuron kennen Sie schon!
+<div class="ml-cols">
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Was ein künstliches Neuron WIRKLICH tut</strong>
+<ol>
+<li><strong>Gewichtete Summe (VL 04):</strong> Multipliziert Eingaben <code>xⱼ</code> mit Gewichten <code>wⱼ</code> und addiert den Bias <code>b</code> zum Score <code>z = wᵀx + b</code>.</li>
+<li><strong>Aktivierung (VL 05):</strong> Schickt <code>z</code> durch eine nicht-lineare Funktion <code>a = φ(z)</code>.</li>
+<li><strong>Aha-Effekt:</strong> Mit <code>φ = Sigmoid</code> ist ein einzelnes Neuron <strong>exakt unsere Logistische Regression!</strong></li>
+</ol>
+</div>
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Was es NICHT ist (Gehirn-Realitätscheck)</strong>
+<ul>
+<li><strong>Historische Inspiration:</strong> McCulloch &amp; Pitts (1943) [@mcculloch1943neuron] sowie Rosenblatt (1958) [@rosenblatt1958perceptron].</li>
+<li><strong>Keine Biologie:</strong> Keine elektrochemischen Impulse, keine Synapsen-Biochemie, kein „Denken".</li>
+<li><strong>Reine Algebra:</strong> Differenzierbare Rechenknoten, optimiert mit Gradient Descent (VL 04).</li>
+</ul>
+</div>
+</div>
+</div>
+
+> Wer Lineare Regression (VL 04) und Logistische Regression (VL 05) verstanden hat, versteht bereits den Grundbaustein jedes modernen Deep-Learning-Systems.
+<!-- notes -->
+Hier fällt bei vielen Studierenden die Ehrfurcht vor dem Begriff „Neuronales Netz" ab: Ein einzelner Knoten ist keine Magie, sondern unsere vertraute Geradengleichung plus eine einfache Knick- oder S-Kurve dahinter.
+:::
+
+:::slides-and-book{minutes="3.0" subtitle="Der Grundbaustein im Detail"}
+#### Anatomie eines künstlichen Neurons: Gewichtete Summe, Bias & Aktivierung
+
+![Aufbau eines künstlichen Neurons von links nach rechts: Links die Eingaben x_1, x_2 bis x_p, deren Verbindungspfeile mit den lernbaren Gewichten w_1, w_2 bis w_p beschriftet sind; in der Mitte Schritt 1 Gewichtete Summe plus Bias b ergibt den linearen Score z = w_1 x_1 + ... + w_p x_p + b (exakt wie in Vorlesung 04 und 05); rechts daneben Schritt 2 Aktivierungsfunktion phi(z) wie ReLU oder Sigmoid erzeugt den nicht-linearen Knick zur Ausgabe a; am unteren Rand der Hinweis, daß der Begriff Neuron historisch inspiriert ist, aber rein algebraisch rechnet](/diagrams/07-neuron-anatomie.drawio.svg)
+
+*Abbildung 1: Aufbau eines künstlichen Neurons (Perzeptron). Während **Gewichte $w_j$** und **Bias $b$** die im Training gelernten Modellparameter sind, sorgt erst die **Aktivierungsfunktion $\phi(z)$** dafür, daß zusammengeschaltete Knoten mehr können als eine einfache Gerade [@rosenblatt1958perceptron; @goodfellow2016deeplearning].*
+
+> **Rolle von Gewicht und Bias:** Die Gewichte $w_j$ bestimmen, wie stark jeder Eingang wirkt; der Bias $b$ verschiebt die Aktivierungsschwelle (genau wie der Achsenabschnitt bei $x = 0$ in **Vorlesung 04**).
+<!-- notes -->
+Die drei Elemente am Diagramm festmachen: 1. Gewichte w_j = Drehregler für Einflußstärke und Vorzeichen; 2. Bias b = Grundschwelle auch bei x = 0; 3. Aktivierungsfunktion phi(z) = der entscheidende nicht-lineare Baustein, dessen Bedeutung wir sofort auf der nächsten Folie am XOR-Problem sehen.
+:::
+
+### Warum ein einzelnes Neuron scheitert und warum Nicht-Linearität Pflicht ist
+
+Wenn ein einzelnes Neuron der Logistischen Regression entspricht, teilt es auch deren fundamentale Schwäche: Es kann den Merkmalsraum **nur mit einer einzigen geraden Linie** (bzw. Hyperebene) zerschneiden.
+
+Im Jahr **1969** bewiesen **Marvin Minsky und Seymour Papert** in ihrem berühmten Buch *Perceptrons* mathematisch, daß ein einschichtiges Perzeptron deshalb selbst an scheinbar kinderleichten logischen Verknüpfungen scheitert: dem **Exklusiv-Oder (*XOR*)** [@minsky1969perceptrons]. Beim XOR lautet die Antwort genau dann *„Ja" (Klasse 1)*, wenn **entweder** Merkmal $x_1$ **oder** Merkmal $x_2$ hoch ist, aber **nicht beide gleichzeitig** (Alltagsbeispiel: Ein Medikament wirkt nur, wenn Wirkstoff A *oder* Wirkstoff B gegeben wird; fehlen beide, wirkt nichts, und zusammen heben sie sich gegenseitig auf). Zeichnet man diese vier Fälle in ein Koordinatensystem (Abbildung 2, links), liegen zwei rote Dreiecke links oben und rechts unten sowie zwei blaue Kreise links unten und rechts oben übers Kreuz verteilt. Legen Sie ein Lineal beliebig auf dieses Bild: **Keine einzige gerade Linie der Welt kann beide Gruppen trennen.** Ein einzelnes Neuron kommt nicht über ~50 % Raten hinaus. Diese Erkenntnis trug Ende der 1960er-Jahre maßgeblich zum ersten „KI-Winter" bei (**Vorlesung 01**).
+
+Naheliegende Idee: *„Schalten wir doch einfach mehrere Schichten solcher Knoten hintereinander!"* Doch genau hier lauert eine entscheidende mathematische Falle: **Was passiert, wenn wir die Aktivierungsfunktion $\phi(z)$ weglassen** (oder rein linear wählen, $\phi(z) = z$)? Rechnen wir zwei hintereinandergeschaltete lineare Schichten kurz aus:
+$$h = W_1 x + b_1 \quad \Longrightarrow \quad \hat{y} = W_2 h + b_2 = W_2 (W_1 x + b_1) + b_2 = \underbrace{(W_2 W_1)}_{W_{\text{gesamt}}}\, x + \underbrace{(W_2 b_1 + b_2)}_{b_{\text{gesamt}}}$$
+Das Produkt zweier Matrizen ist wieder nur eine einzige Matrix! **Selbst wenn Sie 100 lineare Schichten ohne Aktivierungsfunktion übereinanderstapeln, bricht das gesamte tiefe Netz algebraisch zu einer einzigen Geraden zusammen** (Abbildung 2, Mitte).
+
+:::slides-only{minutes="2.5" subtitle="Warum Tiefe allein nicht genügt"}
+### Die XOR-Schranke & die Pflicht zur Nicht-Linearität
+<div class="ml-cols">
+<div class="ml-stack">
+<div class="ml-card">
+<strong>1. Das XOR-Problem (Minsky &amp; Papert 1969) [@minsky1969perceptrons]</strong>
+<ul>
+<li><strong>Exklusiv-Oder:</strong> Klasse 1 gilt bei „A <em>oder</em> B, aber nicht beides gleichzeitig" (Punkte liegen übers Kreuz).</li>
+<li><strong>Harte Grenze für 1 Neuron:</strong> Keine einzige gerade Linie kann die vier Quadranten trennen (~50 % Trefferquote).</li>
+</ul>
+</div>
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>2. Warum Nicht-Linearität zwingend ist</strong>
+<ul>
+<li><strong>Ohne Aktivierung (<code>φ(z) = z</code>):</strong> <code>W₂(W₁x + b₁) + b₂ = W_neu · x + b_neu</code>.</li>
+<li><strong>Konsequenz:</strong> Selbst 100 gestapelte lineare Schichten ergeben wieder nur <strong>eine einzige Gerade</strong>!</li>
+<li><strong>Lösung:</strong> Erst eine nicht-lineare „Knick-Funktion" (wie <strong>ReLU</strong>) zwischen den Schichten faltet den Raum.</li>
+</ul>
+</div>
+</div>
+</div>
+
+> **Grundgesetz des Deep Learning:** Tiefe (viele Schichten) entfaltet erst zusammen mit einer **nicht-linearen Aktivierungsfunktion** nach jeder verdeckten Schicht ihre Wirkung.
+<!-- notes -->
+Die kleine Rechnung rechts ist einer der wichtigsten Aha-Momente der gesamten Vorlesung: Eine lineare Funktion einer linearen Funktion bleibt immer linear. Erst der kleine Knick bei ReLU verhindert, daß sich alle Schichten zu einer einzigen Matrix zusammenmultiplizieren lassen.
+:::
+
+Sobald wir jedoch zwischen den Schichten eine einfache nicht-lineare „Knick-Funktion" wie die **Gleichrichter-Einheit (*Rectified Linear Unit*, ReLU)** $\text{ReLU}(z) = \max(0, z)$ einsetzen (die negative Werte auf null kappt und positive unverändert durchläßt [@fukushima1969relu; @nair2010relu]), ändert sich das Bild schlagartig (Abbildung 2, rechts): Jedes Neuron der Zwischenschicht legt einen eigenen Knick durch die Ebene, und die Ausgabeschicht kombiniert diese gefalteten Halbebenen so, daß alle vier XOR-Quadranten zu **100 %** sauber getrennt werden!
+
+:::slides-and-book{minutes="3.0" subtitle="Anschaulicher Beweis in PyTorch"}
+#### XOR im direkten Vergleich: 1 Neuron vs. 3 lineare Schichten vs. MLP mit ReLU
+
+![Dreiteiliger Entscheidungsgrenzen-Vergleich auf 180 verrauschten XOR-Datenpunkten in vier Quadranten: 1. Einzelnes Neuron (Logistische Regression) zieht nur eine schräge Gerade und erreicht 50,6 % Trefferquote; 2. Drei Schichten ohne Aktivierungsfunktion kollabieren algebraisch exakt zu derselben einzelnen Geraden mit 50,6 % Trefferquote; 3. Mehrschichtiges Perzeptron mit einem Hidden Layer (16 Knoten) und ReLU-Aktivierung faltet die Entscheidungsgrenze kreuzförmig um die Quadranten und erreicht 100,0 % Trefferquote](/figures/07-xor-und-raumfaltung.png)
+
+*Abbildung 2: Drei in PyTorch trainierte Modelle auf denselben vier XOR-Punktwolken: Ein einzelnes Neuron (links) und ein dreischichtiges Netz ohne Aktivierungsfunktion (Mitte) können nur eine Gerade ziehen (`50,6 %`); erst eine verdeckte Schicht mit **ReLU-Aktivierung** (rechts) faltet den Merkmalsraum und löst XOR vollständig (`100,0 %`) [@minsky1969perceptrons; @cybenko1989approximation].*
+
+> **Kernbotschaft der Grafik:** Nicht die bloße Anzahl der Schichten macht ein Netz mächtig, sondern das Wechselspiel aus **linearen Gewichtssummen** und **nicht-linearen Aktivierungen**!
+<!-- notes -->
+Links und Mitte haben völlig unterschiedliche Parameterzahlen (links 3 Parameter, Mitte über 300 Parameter!), liefern aber exakt dieselbe hilflose Gerade mit 50,6 %. Rechts hat das ReLU-Netz nur 65 Parameter und trennt das Muster zu 100 %. Das entkräftet sofort den Mythos „viel hilft viel ohne passende Struktur".
+:::
+
+---
+
+## Detaillierung
+
+*Stufe 2: Anwendung & Mechanik*
+
+:::slides-only{layout="section" minutes="0.5"}
+# 2. Aufbau eines Multi-Layer Perceptrons
+## Schichten, Aktivierungsfunktionen & Ausgabeköpfe
+:::
+
+### Vom einzelnen Knoten zum Mehrschichtigen Perzeptron (MLP)
+
+Schalten wir viele künstliche Neuronen schichtweise hintereinander, entsteht ein **Mehrschichtiges Perzeptron (*Multi-Layer Perceptron*, MLP)**, auch **vollvernetztes Feedforward-Netz** genannt (Abbildung 3, links). Historisch entwickelten **Alexey Ivakhnenko und Valentin Lapa** bereits **1965** die ersten funktionierenden Lernverfahren für tiefe mehrschichtige Vorwärtsnetze (*Group Method of Data Handling*, 1971 schon mit acht gelernten Schichten [@ivakhnenko1965cybernetic; @schmidhuber2022history]), lange bevor sich ab den 2000er-Jahren der Begriff **Deep Learning** für Netze mit mehreren verdeckten Schichten etablierte. Jedes MLP gliedert sich in drei Arten von Schichten:
+
+1. **Eingabeschicht (*Input Layer*):** Nimmt die $p$ Merkmale $x_1, \dots, x_p$ eines Datenpunkts entgegen und reicht sie unverändert weiter. Hier findet noch keinerlei Berechnung statt, es gibt also auch keine lernbaren Gewichte.
+2. **Verdeckte Schichten (*Hidden Layers*):** Eine oder mehrere Zwischenschichten zwischen Eingabe und Ausgabe. Ist jeder Knoten einer Schicht mit sämtlichen Knoten der Vorgängerschicht verbunden, spricht man von einer **vollvernetzten Schicht (*Fully Connected Layer* / in PyTorch `nn.Linear`, in älteren Bibliotheken auch `Dense Layer`)**. Die ersten verdeckten Schichten kombinieren Rohmerkmale zu einfachen Teilmustern; tiefere Schichten fügen diese Teilmuster zu immer abstrakteren Repräsentationen zusammen [@rumelhart1986backprop; @prince2023udl].
+3. **Ausgabeschicht (*Output Layer*):** Erzeugt das Endergebnis $\hat{y}$ des Netzes. Ihre Knotenanzahl richtet sich strikt nach Ihrer Fachaufgabe: `1` Knoten für Regression oder binäre Ja/Nein-Klassifikation, $K$ Knoten für eine Einteilung in $K$ Kategorien (etwa `6` Alltagsaktivitäten in unserer Smartphone-Fallstudie).
+
+:::slides-and-book{minutes="3.0" subtitle="Architektur & Schutz vor Auswendiglernen"}
+#### Mehrschichtiges Perzeptron (MLP): Vollvernetzte Schichten & Dropout
+
+![Zweigeteiltes Architekturdiagramm: Links a) Vollvernetztes Feedforward-Netz (MLP) mit Input Layer (reicht Merkmale x_1 bis x_p ohne Gewichte weiter), zwei verdeckten ReLU-Schichten (Hidden Layers lernen neue interne Merkmale) und Output Layer (1 Wert bzw. Sigmoid oder K Softmax-Klassen); rechts b) Dropout im Training (z. B. p = 0,3), bei dem pro Mini-Batch zufällig 30 % der verdeckten Knoten rot durchgestrichen und stummgeschaltet werden, während im Testmodus model.eval() alle Knoten aktiv sind](/diagrams/07-mlp-architektur-und-dropout.drawio.svg)
+
+*Abbildung 3: Links die Grundarchitektur eines vollvernetzten **Multi-Layer Perceptrons (MLP)**; rechts das Regularisierungsprinzip **Dropout** (Vorläufer: *Stochastic Delta Rule*, Hanson 1990 [@hanson1990stochastic]; moderne Formulierung: Hinton et al. 2012 & Srivastava et al. 2014 [@hinton2012dropout; @srivastava2014dropout]), das wir in Kürze gegen Overfitting einsetzen.*
+
+> **Architektur-Faustregel:** Die **Breite** (Knoten pro Schicht) bestimmt, wie viele Teilmuster parallel gebildet werden; die **Tiefe** (Anzahl der Hidden Layers) bestimmt, wie hierarchisch diese Teilmuster aufeinander aufbauen.
+<!-- notes -->
+Links die Informationsrichtung klarmachen: Feedforward heißt streng von links nach rechts ohne Schleifen. Rechts schon kurz auf Dropout hinweisen: Weil vollvernetzte Schichten sehr schnell Hunderttausende Gewichte besitzen, wird das zufällige Stummschalten einzelner Knoten im Training unser wichtigster Schutzschild gegen Auswendiglernen.
+:::
+
+Wie viele lernbare Parameter $(w, b)$ besitzt ein solches Netz? Zwischen einer Schicht mit $n_{\text{ein}}$ Eingängen und einer Folgeschicht mit $n_{\text{aus}}$ Knoten braucht jeder der $n_{\text{aus}}$ Zielknoten genau $n_{\text{ein}}$ Verbindungsgewichte plus `1` eigenen Bias, zusammen also **$(n_{\text{ein}} + 1) \cdot n_{\text{aus}}$ Parameter**. In unserer späteren Smartphone-Fallstudie (`1.152` Rohsignale → `256` → `128` → `6` Klassen) ergibt das bereits $(1.152 + 1)\cdot 256 + (256 + 1)\cdot 128 + (128 + 1)\cdot 6 = \mathbf{328.838}$ lernbare Zahlen!
+
+**George Cybenko** bewies **1989** mit dem **Universellen Approximationssatz (*Universal Approximation Theorem*)** [@cybenko1989approximation], daß theoretisch schon **ein einziger hinreichend breiter Hidden Layer** mit nicht-linearer Aktivierung jede beliebige stetige Funktion auf einem beschränkten Bereich beliebig genau annähern kann. Warum bauen wir in der Praxis trotzdem **tiefe** Netze mit mehreren moderat breiten Schichten statt einer einzigen gigantischen Schicht? Weil eine einzige Schicht exponentiell viele Knoten bräuchte und hoffnungslos auswendig lernen würde, während mehrere aufeinanderfolgende Schichten wiederkehrende Teilstrukturen **kompakt wiederverwenden** (unsere **Kernthese der Kompression** aus **Vorlesung 01**!) [@goodfellow2016deeplearning; @prince2023udl].
+
+:::slides-only{minutes="2.5" subtitle="Parameterzahl & theoretische Tragweite"}
+### Parameterzählung & Universeller Approximationssatz
+<div class="ml-cols">
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Wie viele Parameter lernt eine Schicht?</strong>
+<ul>
+<li><strong>Formel je <code>nn.Linear(n_ein, n_aus)</code>:</strong> <code>(n_ein · n_aus)</code> Gewichte <code>+ n_aus</code> Biases.</li>
+<li><strong>Rechenbeispiel Case Study (<code>1.152 → 256 → 128 → 6</code>):</strong>
+  <ul>
+  <li>Schicht 1: <code>1.152 × 256 + 256 = 295.168</code></li>
+  <li>Schicht 2: <code>256 × 128 + 128 = 32.896</code></li>
+  <li>Ausgabe: <code>128 × 6 + 6 = 774 ⇒</code> <strong>328.838</strong> Parameter!</li>
+  </ul>
+</li>
+</ul>
+</div>
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Universal Approximation (Cybenko 1989) [@cybenko1989approximation]</strong>
+<ul>
+<li><strong>Theorie:</strong> Schon <em>ein</em> genügend breiter Hidden Layer kann jede stetige Funktion beliebig genau annähern.</li>
+<li><strong>Praxis-Haken:</strong> „Existiert theoretisch" heißt nicht „lernt effizient ohne Overfitting".</li>
+<li><strong>Warum Tiefe gewinnt:</strong> Mehrere schmalere Schichten komprimieren Muster hierarchisch mit viel weniger Gewichten [@prince2023udl].</li>
+</ul>
+</div>
+</div>
+</div>
+
+> Ein vollvernetztes Netz besitzt oft Hunderttausende freie Gewichte: Das verleiht ihm enorme Ausdruckskraft, macht aber eine gezielte **Regularisierung gegen Overfitting** unverzichtbar.
+<!-- notes -->
+Kurz vorrechnen lassen: Allein die erste Schicht verschlingt fast 90 % aller Parameter (295.168 von 328.838). Genau diese Beobachtung erklärt übrigens nächste Woche sofort, warum man auf 48-Megapixel-Fotos kein vollvernetztes MLP loslassen kann!
+:::
+
+### Aktivierungsfunktionen und die passende Ausgabeschicht wählen
+
+Welche Aktivierungsfunktion $\phi(z)$ gehört in die **verdeckten Schichten**, und welche gehört in die **Ausgabeschicht**? Hier lohnt sich eine saubere Trennung, weil beide Stellen völlig unterschiedliche Aufgaben erfüllen (Abbildung 4):
+
+1. **Klassische S-Kurven (`Sigmoid` und `Tanh`):** Jahrzehntelang nutzte man in allen Schichten $\sigma(z) = 1/(1 + e^{-z}) \in (0, 1)$ oder den nullzentrierten Tangens hyperbolicus $\tanh(z) \in (-1, 1)$. Ihr gravierender Nachteil in tiefen Netzen liegt an den Rändern (Abbildung 4, links): Sobald $|z| > 3$ wird, verläuft die Kurve fast waagerecht; ihre Ableitung $\sigma'(z)$ beträgt selbst im steilsten Punkt bei $z = 0$ höchstens **`0,25`** und nahe den Rändern nahezu **`0,00`**. Multipliziert man beim Rückwärtslernen viele solcher Faktoren $\le 0{,}25$ über fünf oder zehn Schichten hinweg, versickert das Fehlersignal fast vollständig (**verschwindende Gradienten / *Vanishing Gradients***).
+2. **Moderne Standards für Hidden Layers (`ReLU` und `GELU`):** Die **Rectified Linear Unit** $\text{ReLU}(z) = \max(0, z)$ wurde bereits **1969** von **Kunihiko Fukushima** in mehrschichtigen analogen Netzen eingeführt [@fukushima1969relu; @schmidhuber2022history] und **2010** von **Vinod Nair und Geoffrey Hinton** als Durchbruch für modernes Deep Learning wiederentdeckt [@nair2010relu]. Ihre Stärke (Abbildung 4, Mitte): Für alle positiven Eingaben ($z > 0$) ist ihre **Steigung exakt konstant gleich `1`**, so daß Fehlersignale ungedämpft durch viele Schichten fließen, und die Berechnung `max(0, z)` kostet fast keine Rechenzeit. In modernen Sprachmodellen (**Vorlesung 10**) nutzt man häufig **GELU (*Gaussian Error Linear Unit*, Hendrycks & Gimpel 2016)** [@hendrycks2016gelu], eine sanft abgerundete Schwester der ReLU ohne harten Knick bei $z = 0$.
+3. **Die Ausgabeschicht (`Linear`, `Sigmoid` oder `Softmax`):** Am Ende des Netzes wollen wir keine Zwischenmerkmale mehr falten, sondern das gewünschte Zielformat ausgeben:
+   - **Regression ($y \in \mathbb{R}$, z. B. Immobilienpreis VL 04):** `1` Ausgang **ohne** Aktivierungsfunktion (rein linear), damit beliebige positive wie negative Zahlen vorhergesagt werden können; Verlustfunktion: **`MSELoss`** oder **`L1Loss` (MAE)**.
+   - **Binäre Klassifikation ($y \in \{0, 1\}$, z. B. stationär ja/nein VL 05):** `1` Ausgang mit **Sigmoid** liefert $\hat{p} \in (0, 1)$; Verlustfunktion: **Binäre Kreuzentropie** (in PyTorch numerisch stabil zusammengefaßt als **`nn.BCEWithLogitsLoss()`** direkt auf dem Rohscore $z$).
+   - **Mehrklassen-Klassifikation ($K \ge 3$ Kategorien, z. B. 6 Smartphone-Aktivitäten):** $K$ Ausgänge liefern zunächst unnormierte Rohscores (**Logits**) $z_1, \dots, z_K$. Die **Softmax-Funktion** rechnet diesen Vektor über die Exponentialfunktion in echte Klassenwahrscheinlichkeiten $\hat{p}_k \in (0, 1)$ um, die sich garantiert zu **`1,0` (`100 %`)** summieren (Abbildung 4, rechts):
+     $$\hat{p}_k = \text{Softmax}(z)_k = \frac{e^{z_k}}{\sum_{j=1}^{K} e^{z_j}}$$
+     In PyTorch übernimmt **`nn.CrossEntropyLoss()`** sowohl die Softmax-Umrechnung als auch den Kreuzentropie-Verlust in einem einzigen, numerisch stabilen Schritt *(deshalb darf vor `CrossEntropyLoss` im PyTorch-Modell kein zweites `nn.Softmax` mehr stehen!)*.
+
+:::slides-and-book{minutes="3.0" subtitle="Hidden Layers vs. Ausgabeschicht"}
+#### Aktivierungsfunktionen im Vergleich: Sigmoid, Tanh, ReLU, GELU & Softmax
+
+![Dreiteilige Grafik der Aktivierungsfunktionen: 1. Klassisch Sigmoid in (0, 1) und Tanh in (-1, 1) samt rot gestrichelter Ableitung sigma'(z) kleiner gleich 0,25 und rot hinterlegten Sättigungszonen links und rechts (Steigung nahe 0, Vanishing Gradient); 2. Modern für Hidden Layers ReLU = max(0, z) mit konstanter Steigung 1 für z > 0 sowie glatt abgerundete GELU-Kurve, inklusive Hinweis auf Steigung 0 für z < 0; 3. Output-Schicht Softmax für 6 Aktivitäten wandelt Rohscores z (z. B. Gehen z = 3,1, Treppe hoch z = 1,4) in Wahrscheinlichkeiten mit Gesamtsumme 100 % um (Gehen 77,3 %, Treppe hoch 14,1 %, Treppe runter 5,7 %)](/figures/07-aktivierungsfunktionen-vergleich.png)
+
+*Abbildung 4: Warum **ReLU** [@fukushima1969relu; @nair2010relu] und **GELU** [@hendrycks2016gelu] (Mitte) heute Sigmoid und Tanh (links) in verdeckten Schichten abgelöst haben: Für $z > 0$ bleibt die Ableitung konstant `1` statt an flachen Rändern zu verschwinden. Rechts wandelt **Softmax** $K$ Rohscores der Ausgabeschicht in eine Wahrscheinlichkeitsverteilung um.*
+
+> **Merksatz für die Praxis:** In **alle verdeckten Schichten** gehört standardmäßig **`ReLU`** (oder **`GELU`**); in die **Ausgabeschicht** gehört je nach Zielgröße **nichts** (Regression), **Sigmoid** (2 Klassen) oder **Softmax** ($K$ Klassen).
+<!-- notes -->
+Wichtige Korrektur eines verbreiteten Anfängerfehlers: Softmax ist keine 1D-Kurve für einzelne Knoten, sondern eine gemeinsame Normierung über alle K Ausgangsknoten der letzten Schicht, damit die Wahrscheinlichkeiten zusammen exakt 100 % ergeben.
+:::
+
+:::slides-only{minutes="3.0" subtitle="Baukasten für Ihre Modelle"}
+### Wegweiser: Welche Ausgabeschicht & Verlustfunktion für welche Aufgabe?
+
+| Aufgabe | Ausgabeknoten | Aktivierung am Ausgang | Verlustfunktion (Theorie) | Kanonische Wahl in PyTorch |
+|---|---:|---|---|---|
+| **Regression** (z. B. Preis, Temperatur, VL 04) | `1` | **Keine** (linear, $-\infty$ bis $+\infty$) | MSE oder MAE | Rohausgang + `nn.MSELoss()` |
+| **Binäre Klassifikation** (Ja / Nein, VL 05) | `1` | **Sigmoid** $\sigma(z) \in (0, 1)$ | Binäre Kreuzentropie (Log-Loss) | `1` Rohlogit + **`nn.BCEWithLogitsLoss()`** |
+| **Mehrklassen** ($K \ge 3$ Kategorien) | `K` | **Softmax** ($\sum \hat{p}_k = 1$) | Mehrklassen-Kreuzentropie | `K` Rohlogits + **`nn.CrossEntropyLoss()`** |
+
+> **Wichtige PyTorch-Stolperfalle:** `nn.BCEWithLogitsLoss()` und `nn.CrossEntropyLoss()` berechnen Sigmoid bzw. Softmax **bereits intern** numerisch stabil. Die letzte Schicht Ihres `nn.Module` gibt daher stets die **unveränderten Rohscores (`Logits`)** zurück!
+<!-- notes -->
+Diesen Praxis-Hinweis dick unterstreichen: Fast jeder PyTorch-Einsteiger baut einmal versehentlich `nn.Softmax()` ans Ende des Netzes und übergibt das Ergebnis dann an `nn.CrossEntropyLoss()`: das wendet Softmax doppelt an und bremst das Lernen massiv aus.
+:::
+
+---
+
+:::slides-only{layout="section" minutes="0.5"}
+# 3. Wie ein Neuronales Netz lernt
+## Backpropagation, Hyperparameter, Fallstricke & PyTorch
+:::
+
+### Der 4-Schritte-Trainingszyklus und die Intuition hinter Backpropagation
+
+Wie findet ein Netz für **328.838 Gewichte und Biases** gleichzeitig passende Zahlenwerte? Genau wie bei der Linearen Regression in **Vorlesung 04** durch wiederholtes Ausprobieren, Fehlermessen und Korrigieren entlang der steilsten Fehlersteigung (**Gradientenabstieg / *Gradient Descent*** [@cauchy1847gradient; @robbins1951stochastic]). Für jedes kleine Datenpaket (**Mini-Batch**, z. B. `64` Zeitfenster) durchläuft das Netz exakt **vier Schritte** (Abbildung 5):
+
+1. **Vorwärtsdurchlauf (*Forward Pass*):** Der Mini-Batch $X_{\text{Batch}}$ wandert Schicht für Schicht von links nach rechts durch das Netz, bis an der Ausgabeschicht die aktuellen Vorhersagen $\hat{y}$ anliegen. Zu Trainingsbeginn sind die Gewichte zufällig initialisiert, die erste Vorhersage ist also noch reines Raten.
+2. **Verlustberechnung (*Compute Loss*):** Die Verlustfunktion vergleicht $\hat{y}$ mit den wahren Zielwerten $y_{\text{Batch}}$ und verdichtet alle Abweichungen des Pakets zu einer einzigen Fehlerzahl $\mathcal{L}$ (in der Literatur wird der Einzel-Fehler oft *Loss* und der Durchschnitt über den Datensatz *Cost* genannt; in PyTorch heißt der Batch-Durchschnitt einheitlich `loss`).
+3. **Fehlerrückführung (*Backpropagation*):** Jetzt stellt sich die Kernfrage der **Verantwortungszuweisung (*Credit Assignment*)**: *Welches der 328.838 Gewichte tief im Inneren war zu welchem Anteil an diesem Fehler schuld?* Genau das beantwortet **Backpropagation**: Durch wiederholtes Anwenden der **Kettenregel der Differentialrechnung** von hinten nach vorn berechnet der Algorithmus in einem einzigen Rückwärtsdurchlauf für **jedes** Gewicht $w$ im gesamten Netz die exakte partielle Ableitung $\frac{\partial \mathcal{L}}{\partial w}$.
+4. **Gewichts-Update (*Optimizer Step*):** Der Optimierer verschiebt jedes Gewicht um einen kleinen, durch die **Lernrate $\eta$** gesteuerten Schritt in die Richtung, in der der Verlust sinkt (im einfachsten Fall $w \leftarrow w - \eta \cdot \frac{\partial \mathcal{L}}{\partial w}$).
+
+Auch hier lohnt der genaue Blick in die Wissenschaftsgeschichte [@schmidhuber2022history]: Das zugrundeliegende mathematische Verfahren, die **automatische Differentiation im Rückwärtsmodus**, wurde bereits **1970** vom finnischen Informatiker **Seppo Linnainmaa** in seiner Masterarbeit inklusive Programmcode beschrieben [@linnainmaa1976autodiff]. **Paul Werbos** schlug **1974** in seiner Harvard-Dissertation erstmals vor, genau dieses Verfahren zum Trainieren künstlicher Neuronaler Netze einzusetzen [@werbos1974backprop]. Weltweit bekannt wurde Backpropagation schließlich **1986** durch den *Nature*-Artikel von **David Rumelhart, Geoffrey Hinton und Ronald Williams**, die eindrucksvoll zeigten, wie verdeckte Schichten dadurch sinnvolle interne Merkmalsdarstellungen entwickeln [@rumelhart1986backprop].
+
+:::slides-and-book{minutes="3.5" subtitle="Das Herzstück jedes Trainingslaufs"}
+#### Der 4-Schritte-Trainingszyklus eines Neuronalen Netzes (pro Mini-Batch)
+
+![Kreisförmiges 4-Schritte-Diagramm des Trainingszyklus pro Mini-Batch mit den zugehörigen PyTorch-Befehlen: 1. Vorwärtsdurchlauf (Forward Pass, blau): Mini-Batch X_batch fließt von links nach rechts zur Vorhersage y_hat (logits = model(X_batch)); 2. Verlustberechnung (Compute Loss, gelb): Verlustfunktion vergleicht y_hat mit y_batch zur Fehlerzahl L (loss = criterion(logits, y_batch)); 3. Fehlerrückführung (Backpropagation, rot): Kettenregel zerlegt den Fehler rückwärts in Gradienten dL/dw für jedes Gewicht (optimizer.zero_grad(); loss.backward()); 4. Gewichts-Update (Optimizer Step, grün): Optimierer korrigiert alle Gewichte entgegen der Fehlersteigung (optimizer.step()), bevor der nächste Mini-Batch startet; in der Mitte der Hinweis: 1 Durchlauf aller Batches = 1 Epoche](/diagrams/07-trainingszyklus-backprop.drawio.svg)
+
+*Abbildung 5: Der vierstufige Lernzyklus pro Mini-Batch und seine direkte 1:1-Übersetzung in fünf Zeilen PyTorch-Code (historische Entwicklung der Fehlerrückführung: Linnainmaa 1970/1976 [@linnainmaa1976autodiff], Werbos 1974 [@werbos1974backprop], Rumelhart, Hinton & Williams 1986 [@rumelhart1986backprop]).*
+
+> **Warum Backpropagation alles veränderte:** Würde man jedes der `328.838` Gewichte einzeln leicht wackeln lassen, bräuchte man `328.838` Vorwärtsdurchläufe pro Schritt; **Backpropagation** liefert sämtliche `328.838` Ableitungen in **einem einzigen Rückwärtsdurchlauf**!
+<!-- notes -->
+Den Effizienzgewinn greifbar machen: Ohne Backpropagation müßte man für ein Sprachmodell mit 7 Milliarden Parametern 7 Milliarden Mal den gesamten Text durchrechnen, nur um einen einzigen Lernschritt zu machen. Mit Backpropagation kostet der Rückwärtsdurchlauf ungefähr genausoviel Rechenzeit wie ein einziger Vorwärtsdurchlauf!
+:::
+
+Wie funktioniert diese „Fehler-Zurechnung rückwärts" anschaulich ohne schwere Formeln? Denken Sie an eine dreistufige Produktionskette (*Zulieferer → Montage → Endkontrolle*): Weicht das fertige Werkstück um `+2 mm` vom Sollmaß ab, prüft man zuerst an der Endkontrolle, wie empfindlich das Endmaß auf die Montage reagiert, und reicht genau dieses gewichtete Fehlersignal an den Zulieferer weiter. War ein Pfad im Vorwärtsdurchlauf auf null geschaltet (etwa ein inaktives ReLU-Neuron mit $z < 0$), war dieser Knoten am aktuellen Ergebnis unbeteiligt und erhält folgerichtig auch **null Korrektur**; trug ein Knoten über ein starkes Gewicht viel zum Fehler bei, erhält er entsprechend eine große Korrektur.
+
+:::slides-only{minutes="3.0" subtitle="Intuition & Historie"}
+### Backpropagation intuitiv: Fehler-Zurechnung über die Kettenregel
+<div class="ml-cols">
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Die Kernidee ohne Formelflut</strong>
+<ul>
+<li><strong>Problem:</strong> Nur ganz hinten am Ausgang kennen wir den wahren Zielwert <code>y</code>; verdeckte Knoten im Inneren haben kein eigenes „Soll-Etikett".</li>
+<li><strong>Kettenregel rückwärts:</strong> Wie stark ändert sich der Verlust <code>L</code>, wenn Vorhersage <code>ŷ</code> und Knoten <code>a₁</code> wackeln, und wie stark hängt <code>a₁</code> vom verdeckten Gewicht <code>w₁</code> ab?</li>
+<li><strong>Multiplikation der Empfindlichkeiten:</strong> <code>∂L/∂w₁ = (∂L/∂ŷ) · (∂ŷ/∂a₁) · (∂a₁/∂z₁) · (∂z₁/∂w₁)</code>.</li>
+</ul>
+</div>
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Historische Priorität [@schmidhuber2022history]</strong>
+<ol>
+<li><strong>Seppo Linnainmaa (1970 / 1976):</strong> Automatische Differentiation im Rückwärtsmodus samt Programmcode [@linnainmaa1976autodiff].</li>
+<li><strong>Paul Werbos (1974):</strong> Erste Anwendung des Verfahrens auf künstliche Neuronale Netze [@werbos1974backprop].</li>
+<li><strong>Rumelhart, Hinton &amp; Williams (1986):</strong> Zeigten in <em>Nature</em>, wie verdeckte Schichten dadurch eigene Merkmale lernen [@rumelhart1986backprop].</li>
+</ol>
+</div>
+</div>
+</div>
+
+> **Merksatz:** Ein Gewicht wird genau dann stark angepaßt, wenn **(1)** sein Eingang aktiv war, **(2)** seine Aktivierung nicht flach gesättigt war und **(3)** sein Ausgang stark auf den Endfehler wirkte.
+<!-- notes -->
+An diesem einen Produkt aus vier Faktoren erkennt man später auch sofort das Vanishing-Gradient-Problem: Ist jeder mittlere Faktor bei Sigmoid höchstens 0,25, bleibt nach acht Schichten nur noch 0,25 hoch 8 = 0,000015 übrig: die erste Schicht spürt vom Fehler nichts mehr!
+:::
+
+:::vertiefung{title="Mathematische Vertiefung 1: Ein kompletter Backpropagation-Schritt mit konkreten Zahlen"}
+Rechnen wir einen vollständigen Zyklus von Hand an einem winzigen **2-Schichten-Mini-Netz** durch (für die Grundlagen der Ableitungen und der Kettenregel siehe **Anhang B**):
+- **Gegeben:** Ein Datenpunkt $x = 2{,}0$ mit wahrem Zielwert $y = 1{,}0$ und quadratischem Verlust $\mathcal{L} = \frac{1}{2}(\hat{y} - y)^2$.
+- **Startparameter:** Verdecktes Neuron mit $w_1 = 0{,}5$, $b_1 = 0{,}0$ und ReLU-Aktivierung $a_1 = \max(0, z_1)$; Ausgangsneuron (linear) mit $w_2 = -0{,}4$, $b_2 = 0{,}2$, Lernrate $\eta = 0{,}1$.
+
+1. **Forward Pass (von links nach rechts):**
+   $$z_1 = w_1 x + b_1 = 0{,}5 \cdot 2{,}0 + 0{,}0 = \mathbf{1{,}0} \quad \Longrightarrow \quad a_1 = \text{ReLU}(1{,}0) = \mathbf{1{,}0}$$
+   $$\hat{y} = w_2 a_1 + b_2 = (-0{,}4)\cdot 1{,}0 + 0{,}2 = \mathbf{-0{,}2}$$
+2. **Verlust $\mathcal{L}$ berechnen:**
+   $$\mathcal{L} = \frac{1}{2}(-0{,}2 - 1{,}0)^2 = \frac{1}{2}(-1{,}2)^2 = \mathbf{0{,}72}$$
+3. **Backpropagation (von rechts nach links per Kettenregel):**
+   - Ableitung am Ausgang: $\frac{\partial \mathcal{L}}{\partial \hat{y}} = \hat{y} - y = \mathbf{-1{,}2}$ (Vorhersage liegt um `1,2` zu tief).
+   - Gradienten der **Ausgabeschicht**:
+     $$\frac{\partial \mathcal{L}}{\partial w_2} = \frac{\partial \mathcal{L}}{\partial \hat{y}} \cdot a_1 = (-1{,}2)\cdot 1{,}0 = \mathbf{-1{,}2}, \qquad \frac{\partial \mathcal{L}}{\partial b_2} = \mathbf{-1{,}2}$$
+   - Fehlersignal zurück in die **verdeckte Schicht** reichen (da $z_1 = 1{,}0 > 0$, ist die ReLU-Steigung $\text{ReLU}'(z_1) = 1$):
+     $$\frac{\partial \mathcal{L}}{\partial a_1} = \frac{\partial \mathcal{L}}{\partial \hat{y}} \cdot w_2 = (-1{,}2)\cdot (-0{,}4) = \mathbf{+0{,}48} \quad \Longrightarrow \quad \frac{\partial \mathcal{L}}{\partial z_1} = +0{,}48 \cdot 1 = \mathbf{+0{,}48}$$
+     $$\frac{\partial \mathcal{L}}{\partial w_1} = \frac{\partial \mathcal{L}}{\partial z_1} \cdot x = 0{,}48 \cdot 2{,}0 = \mathbf{+0{,}96}, \qquad \frac{\partial \mathcal{L}}{\partial b_1} = \mathbf{+0{,}48}$$
+4. **Gewichts-Update ($\theta_{\text{neu}} = \theta - \eta \cdot \text{Gradient}$ mit $\eta = 0{,}1$):**
+   $$w_2^{\text{neu}} = -0{,}4 - 0{,}1\cdot(-1{,}2) = \mathbf{-0{,}28}, \quad b_2^{\text{neu}} = 0{,}2 - 0{,}1\cdot(-1{,}2) = \mathbf{+0{,}32}$$
+   $$w_1^{\text{neu}} = 0{,}5 - 0{,}1\cdot 0{,}96 = \mathbf{0{,}404}, \quad b_1^{\text{neu}} = 0{,}0 - 0{,}1\cdot 0{,}48 = \mathbf{-0{,}048}$$
+   *Probe im nächsten Forward Pass:* $z_1^{\text{neu}} = 0{,}404 \cdot 2 - 0{,}048 = 0{,}76 \Rightarrow \hat{y}^{\text{neu}} = -0{,}28 \cdot 0{,}76 + 0{,}32 = \mathbf{+0{,}107}$. Der Fehler $\mathcal{L}$ ist in einem einzigen Schritt von **`0,72` auf `0,399` fast halbiert**! Exakt diese Rechnung übernimmt `loss.backward()` in PyTorch automatisch für Hunderttausende Gewichte.
+:::
+
+### Die vier zentralen Stellschrauben (Hyperparameter) des Trainings
+
+Während Gewichte und Biases vom Netz selbst gelernt werden, legen Sie vor dem Start vier zusammenhängende **Hyperparameter** fest, die Geschwindigkeit, Stabilität und Generalisierung des Trainings steuern (Abbildung 6):
+
+1. **Batch-Größe (*Batch Size*):** Bestimmt, wie viele Trainingsbeispiele gemeinsam als Paket durch das Netz geschickt werden, bevor ein Gewichts-Update erfolgt.
+   - *Full-Batch* (alle `5.858` Zeitfenster auf einmal): Macht nur **ein einziges** Update pro Epoche, verbraucht viel Speicher und kommt extrem träge voran (Abbildung 6, rechts, rote gestrichelte Linie).
+   - *Reines Einzel-SGD (`Batch Size = 1`)*: Aktualisiert nach jedem Datenpunkt, springt aber nervös hin und her und lastet parallele Hardware schlecht aus.
+   - *Mini-Batch (`32`, `64` oder `128`, Praxisstandard)*: Vereint flotte Hardware-Parallelisierung mit vielen gezielten Updates pro Epoche (`92` Updates je Epoche bei `Batch Size = 64`), wobei das leichte Stichproben-Rauschen dem Netz sogar hilft, flache, gut generalisierende Minima zu finden [@goodfellow2016deeplearning].
+2. **Anzahl der Epochen (*Epochs*):** Eine **Epoche** bedeutet, daß das Netz **einmal den gesamten Trainingsdatensatz** (aufgeteilt in seine Mini-Batches) gesehen hat. Zu wenige Epochen führen zu **Underfitting**; zu viele Epochen ohne Bremse führen zu **Overfitting**. In der Praxis wählt man eine großzügige Obergrenze (z. B. `40` bis `100` Epochen) und stoppt automatisch über **Early Stopping** am besten Validierungspunkt.
+3. **Lernrate (*Learning Rate* $\eta$):** Der mit Abstand wichtigste Hyperparameter! Ist $\eta$ viel zu klein, kriecht das Training kaum vom Fleck; ist $\eta$ zu groß (z. B. $\eta = 0{,}025$ bei `AdamW` in Abbildung 6, links), überspringt der Optimierer das Tal und der Verlust schwankt heftig. Bewährter Startwert für `Adam` / `AdamW` ist **`0,001` (`1e-3`)** bis **`0,0005` (`5e-4`)**; fortgeschrittene Läufe senken $\eta$ gegen Trainingsende sanft ab (*Learning Rate Decay / Cosine Annealing*).
+4. **Optimierer (*Optimizer*, `SGD` vs. `Adam` / `AdamW`):** Klassischer **Stochastic Gradient Descent (`SGD`)** nutzt für alle `328.838` Gewichte dieselbe starre Schrittweite und kommt in engen Schluchten nur langsam voran; **Momentum** glättet die Richtung wie eine träge rollende Kugel. **Adam (*Adaptive Moment Estimation*, Kingma & Ba 2015)** [@kingma2015adam] kombiniert dieses Richtungs-Gedächtnis mit einer **individuell angepaßten Schrittweite für jedes einzelne Gewicht**. **Ilya Loshchilov und Frank Hutter (2019)** zeigten auf der ICLR, daß die klassische $L_2$-Gewichtsbremse innerhalb der adaptiven Skalierung von Adam verzerrt wird, und entkoppelten den Schrumpfungsschritt sauber als **`AdamW` (*Adam with Decoupled Weight Decay*)** [@loshchilov2019adamw]: heute der verläßliche Standard-Optimierer in PyTorch und modernen Sprachmodellen.
+
+:::slides-only{minutes="2.5" subtitle="Training effizient takten"}
+### Epochen & Mini-Batches: Warum `Batch Size = 32–128` der Standard ist
+
+| Strategie | Updates je Epoche (bei `5.858` Zeilen) | Rechengeschwindigkeit & Hardware | Lernverhalten & Generalisierung |
+|---|---:|---|---|
+| **Einzel-SGD (`Batch = 1`)** | `5.858` Updates | Langsam (keine Matrix-Parallelität) | Stark verrauschte Sprünge |
+| **Mini-Batch (`32` bis `128`)** | **`46` bis `184` Updates** | **Schnell** (ideal für CPU &amp; GPU) | **Bester Kompromiß:** stabil + hilfreiches Rauschen |
+| **Großer Batch (`512+`)** | `12` Updates | Schnelle Epoche, hoher Speicherbedarf | Wenige Schritte je Epoche, oft spitzere Minima |
+| **Full-Batch (`5.858`)** | Nur `1` Update! | Träge bei großen Datenmengen | Exakter Gradient, braucht sehr viele Epochen |
+
+> **Begriffs-Anker:** **`1` Epoche** = das gesamte Trainingsset wurde einmal durchlaufen; **`1` Iteration (Step)** = ein Vorwärts-/Rückwärts-Update auf genau **einem Mini-Batch**.
+<!-- notes -->
+Häufige Prüfungs- und Verständnisfrage kurz klären: Wenn 6.400 Trainingszeilen mit Batch Size 64 über 10 Epochen trainiert werden, wie oft werden die Gewichte aktualisiert? Pro Epoche 100 Batches = 100 Updates, über 10 Epochen also insgesamt 1.000 Gewichts-Updates!
+:::
+
+:::slides-and-book{minutes="3.0" subtitle="Echte PyTorch-Messung auf unseren Sensordaten"}
+#### Optimierer, Lernrate & Batch-Größe im direkten PyTorch-Vergleich
+
+![Zweiteilige PyTorch-Experimentgrafik auf den Smartphone-Sensordaten (UCI HAR): Links 1. Optimierer und Lernrate im Vergleich über 20 Epochen: AdamW mit zu hoher Lernrate 0,025 (rot gestrichelt) schwankt stark instabil über 1,0; klassisches SGD mit 0,008 (gelb) sinkt nur langsam; SGD mit Momentum 0,9 (blau) und AdamW mit moderater Lernrate 0,0005 (grün) erreichen bereits nach wenigen Epochen niedrige Validierungsverluste unter 0,20; Rechts 2. Einfluß der Batch-Größe bei gleicher Epochenzahl: Mini-Batch 64 (92 Updates/Epoche, grün) und Mini-Batch 16 (blau) erreichen rasch hohe Validierungs-Genauigkeit, während Full-Batch 5.858 (nur 1 Update/Epoche, rot gestrichelt) deutlich langsamer aufholt](/figures/07-optimizer-und-batchsize.png)
+
+*Abbildung 6: Reale PyTorch-Trainingsläufe eines dreischichtigen MLPs auf dem Smartphone-Datensatz: Links der Einfluß von Optimierer und Lernrate $\eta$ [@kingma2015adam; @loshchilov2019adamw]; rechts der Unterschied zwischen `92` Mini-Batch-Updates (`Batch Size = 64`) und einem einzigen Full-Batch-Update pro Epoche.*
+
+> **Bewährtes Startrezept für fast jedes neue MLP:** **`AdamW`** mit Lernrate **`η = 0,001`** (bzw. `5e-4`), **`Batch Size = 64`** und Überwachung des Validierungsverlusts für **Early Stopping**.
+<!-- notes -->
+Beide Hälften zeigen echte Messungen aus unserem PyTorch-Skript: Links sieht man sofort, wie eine um Faktor 25 zu große Lernrate (rot gestrichelt) das Training komplett ruiniert, während AdamW mit 0,001 in wenigen Epochen ins Tal fällt. Rechts sieht man, warum Full-Batch bei gleicher Epochenzahl chancenlos zurückbleibt: In 35 Epochen durfte Full-Batch nur 35 Schritte gehen, Mini-Batch 64 dagegen über 3.200 Schritte!
+:::
+
+### Systematische Herausforderungen beim Training tiefer Netze & Gegenmaßnahmen
+
+Weil tiefe Netze Hunderttausende gekoppelter Gewichte über viele Schichten hinweg multiplizieren, treten vier **typische systematische Schwächen** auf, die Sie an klaren Symptomen erkennen und gezielt abstellen können (Abbildung 7):
+
+1. **Unskalierte Eingaben & ungeeignete Startgewichte:** Haben Merkmale völlig verschiedene Größenordnungen (oder setzen Sie versehentlich alle Startgewichte auf exakt `0`), explodieren die Zwischensummen $z$ bis zu `NaN`-Fehlern bzw. lernen alle Knoten einer Schicht wegen identischer Symmetrie exakt dasselbe! *Gegenmaßnahme:* Eingaben stets mit einem auf `X_train` gefitteten `StandardScaler` normieren (**Vorlesung 03 & 06**) und die in PyTorch bereits voreingestellten Zufalls-Initialisierungen (**He-Initialisierung** für ReLU [@he2015delving], Xavier/Glorot für Tanh/Sigmoid) belassen.
+2. **Verschwindende Gradienten (*Vanishing Gradients*):** Bei Sigmoid- oder Tanh-Ketten schrumpft das rückpropagierte Fehlersignal von Schicht zu Schicht gegen null, so daß die vorderen Schichten praktisch eingefroren bleiben. *Gegenmaßnahme:* **`ReLU`** [@fukushima1969relu; @nair2010relu] oder **`GELU`** [@hendrycks2016gelu] in den verdeckten Schichten nutzen (und bei sehr tiefen Architekturen Normalisierungs- und Kurzschluß-Verbindungen ergänzen, siehe Ausblick).
+3. **Tote ReLU-Knoten (*Dead ReLUs*):** Stößt ein zu grober Lernschritt den Bias eines ReLU-Knotens so weit ins Negative, daß für *alle* Trainingspunkte $z < 0$ gilt, gibt der Knoten nur noch `0` aus: und weil seine Steigung links von null ebenfalls `0` ist, fließt nie wieder ein Gradient durch ihn hindurch. *Gegenmaßnahme:* Moderate Lernrate ($\eta \le 10^{-3}$) mit `AdamW` oder glatte Varianten wie `GELU` bzw. `LeakyReLU`.
+4. **Massives Overfitting (Auswendiglernen):** Mit `328.838` Parametern kann ein MLP problemlos die individuellen Eigenheiten einzelner Trainingspersonen auswendig lernen; der Trainingsverlust sinkt gegen `0,00`, während der **Validierungsverlust wieder ansteigt** (**Vorlesung 06**). *Drei zusammenwirkende Gegenmaßnahmen:*
+   - **Dropout:** Während jedes Trainings-Batches schaltet `nn.Dropout(p)` zufällig einen Anteil $p$ (typisch `0,2` bis `0,4`) der verdeckten Knoten vorübergehend auf `0` (und skaliert die verbleibenden Knoten im *Inverted Dropout* automatisch mit $\frac{1}{1-p}$ hoch). Dadurch darf sich kein Knoten blind auf einen bestimmten Nachbarknoten verlassen (*Co-Adaptation* wird unterbunden), und das Netz verhält sich wie ein Ensemble vieler ausgedünnter Teilnetze. Konzeptionell geht dieses stochastische Ausblenden während des Lernens bereits auf **Stephen J. Hansons *Stochastic Delta Rule* (1990)** zurück [@hanson1990stochastic; @schmidhuber2022history]; **Geoffrey Hinton und Kollegen (2012)** prägten den Namen **Dropout** [@hinton2012dropout], und **Nitish Srivastava u. a. (2014)** etablierten es als Standardwerkzeug im Deep Learning [@srivastava2014dropout].
+   - **Entkoppelter Weight Decay (`AdamW`):** Hält die Beträge der Gewichte analog zur Ridge-Regularisierung aus **Vorlesung 04** moderat [@loshchilov2019adamw].
+   - **Frühzeitiger Abbruch (*Early Stopping*):** Speichert nach jeder Epoche den Modellzustand (`state_dict`), solange der Validierungsverlust einen neuen Tiefstwert erreicht, und bricht das Training ab, sobald sich der Validierungsverlust über mehrere Gedulds-Epochen (*Patience*) nicht mehr verbessert.
+
+:::slides-and-book{minutes="3.0" subtitle="Systematische Diagnose & Abhilfe"}
+#### Vier typische systematische Schwächen tiefer Netze & ihre Gegenmaßnahmen
+
+![Vierspaltige Übersicht systematischer Deep-Learning-Schwächen mit roten Symptom-Karten oben und grünen Gegenmaßnahmen unten: 1. Unskalierte Eingaben (z in extremen Bereichen, Loss schwankt oder wird NaN -> StandardScaler nur auf X_train plus He-/Xavier-Startgewichte); 2. Vanishing Gradients (Sigmoid/Tanh-Ränder haben Steigung kleiner gleich 0,25, frühe Schichten lernen nichts -> ReLU oder GELU in Hidden Layers, bei sehr tiefen Netzen Skip Connections & BatchNorm); 3. Tote ReLUs / Instabilität (zu hohe Lernrate stößt Knoten dauerhaft in z < 0 mit Steigung 0 -> AdamW mit moderater Lernrate um 0,001, Scheduler oder GELU); 4. Starkes Overfitting (Train-Loss sinkt gegen 0, Val-Loss steigt wieder -> Dropout p = 0,2 bis 0,4, Weight Decay in AdamW und Early Stopping am Validierungs-Minimum)](/diagrams/07-fallstricke-und-gegenmassnahmen.drawio.svg)
+
+*Abbildung 7: Die vier häufigsten Fehlerquellen beim Trainieren mehrschichtiger Netze und ihre direkten technischen Gegenmaßnahmen [@he2015delving; @hanson1990stochastic; @srivastava2014dropout; @loshchilov2019adamw].*
+
+> **Praxis-Merksatz:** Wenn ein Neuronales Netz nicht lernt oder schlecht generalisiert, liegt es fast immer an einer dieser vier Stellen: **Skalierung**, **Aktivierung**, **Lernrate** oder **fehlender Regularisierung**.
+<!-- notes -->
+Diese vier Spalten sind der praktische Debugging-Leitfaden für Studierende: Bevor man blind Schichten hinzufügt, prüft man der Reihe nach: 1. Sind meine Daten skaliert? 2. Steht ReLU/GELU in den Hidden Layers? 3. Ist die Lernrate um 0,001? 4. Greifen Dropout und Early Stopping?
+:::
+
+:::slides-only{minutes="2.5" subtitle="Schutzschild gegen Auswendiglernen"}
+### Overfitting im Netz stoppen: Dropout, Weight Decay & Early Stopping
+<div class="ml-cols">
+<div class="ml-stack">
+<div class="ml-card">
+<strong>1. Dropout (<code>nn.Dropout(p=0.3)</code>)</strong>
+<ul>
+<li><strong>Prinzip:</strong> Schaltet im Training pro Batch zufällig <code>30 %</code> der Knoten stumm; verhindert blindes Aufeinander-Verlassen (<em>Co-Adaptation</em>).</li>
+<li><strong>Historie [@schmidhuber2022history]:</strong> Vorläufer <em>Stochastic Delta Rule</em> (Hanson 1990 [@hanson1990stochastic]) → Name &amp; Durchbruch Hinton et al. (2012) [@hinton2012dropout] &amp; Srivastava et al. (2014) [@srivastava2014dropout].</li>
+<li><strong>Wichtig:</strong> Bei der Prüfung (<code>model.eval()</code>) sind wieder <strong>alle</strong> Knoten aktiv!</li>
+</ul>
+</div>
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>2. Weight Decay (<code>AdamW</code>) &amp; Early Stopping</strong>
+<ul>
+<li><strong>Weight Decay [@loshchilov2019adamw]:</strong> Schrumpft zu große Gewichte sanft in jedem Schritt (wie Ridge-Bremse in VL 04).</li>
+<li><strong>Early Stopping:</strong> Prüft nach jeder Epoche den <strong>Validierungs-Verlust</strong> (ohne Gradienten-Update!).</li>
+<li><strong>Checkpoint sichern:</strong> Steigt der Validierungs-Verlust wieder an, lädt man die Gewichte der besten Epoche zurück.</li>
+</ul>
+</div>
+</div>
+</div>
+
+> **Zwingende Umschaltung in PyTorch:** Vor dem Training **`model.train()`** (Dropout eingeschaltet), vor jeder Validierung und jedem Test **`model.eval()`** (Dropout ausgeschaltet)!
+<!-- notes -->
+Der Hinweis auf `model.train()` vs. `model.eval()` spart Studierenden in der Praxis Stunden der Fehlersuche: Vergißt man beim Testen `model.eval()`, würfelt Dropout auch bei der Vorhersage weiter zufällig Knoten weg und verschlechtert die Testgenauigkeit unnötig.
+:::
+
+:::slides-only{minutes="2.5" subtitle="Lernkurven sicher interpretieren"}
+### Diagnose-Kompaß: Trainings- und Validierungskurven richtig lesen
+
+| Beobachtung im Verlust-Plot (Train-Loss vs. Val-Loss) | Diagnose | Konkreter nächster Schritt |
+|---|---|---|
+| **Beide Verluste bleiben hoch** und sinken kaum | **Underfitting** (oder $\eta$ viel zu klein) | Mehr Knoten/Schichten, länger trainieren oder Lernrate $\eta$ leicht anheben |
+| **Loss springt wild auf und ab** oder wird `NaN` | **Instabilität** ($\eta$ zu groß / unskaliert) | `StandardScaler` prüfen und Lernrate um **Faktor 5 bis 10 senken** |
+| **Train-Loss $\to 0$, aber Val-Loss steigt ab Epoche $k$ wieder** | **Overfitting** (Auswendiglernen!) | **Early Stopping** bei Epoche $k$, **Dropout** erhöhen (`0,2 → 0,4`), `weight_decay` |
+| **Train-Loss leicht höher als Val-Loss**, beide sinken ruhig | **Normal bei aktivem Dropout!** | Kein Fehler: Im Training fehlt ein Teil der Knoten, in `model.eval()` helfen alle mit |
+
+> **Überraschungseffekt bei Dropout:** Wundern Sie sich nicht, wenn der Validierungsverlust zu Beginn *niedriger* liegt als der Trainingsverlust: im Training kämpft das Netz mit verbundenen Augen (`Dropout` aktiv), bei der Validierung darf es mit voller Kraft rechnen!
+<!-- notes -->
+Die vierte Tabellenzeile beantwortet eine Frage, die garantiert in jedem Hands-on-Kurs kommt: „Warum ist mein Validierungsfehler plötzlich besser als mein Trainingsfehler: habe ich ein Datenleck?" Nein: Bei aktivem Dropout wird der Trainingsverlust mit gedrosselten Knoten gemessen, der Validierungsverlust in `model.eval()` dagegen mit dem vollständigen Netz!
+:::
+
+:::vertiefung{title="Mathematische & technische Vertiefung 2: Warum Kaiming-He-Initialisierung die Varianz über viele Schichten stabil hält"}
+Warum darf man alle Gewichte eines Netzes zu Beginn **niemals auf exakt `0`** setzen, aber auch nicht aus einer Standardnormalverteilung $\mathcal{N}(0, 1)$ würfeln?
+- **Das Symmetrie-Problem bei `W = 0`:** Starten alle Knoten einer verdeckten Schicht mit identischen Gewichten `0`, berechnen sie im Forward Pass exakt denselben Wert und erhalten im Backward Pass exakt denselben Gradienten: sämtliche `256` Knoten blieben für alle Zeiten identische Klone eines einzigen Neurons!
+- **Das Varianz-Problem bei zu großen oder zu kleinen Zufallszahlen:** Hat eine Schicht $n_{\text{ein}}$ unkorrelierte Eingänge mit Mittelwert `0` und Varianz `1` (z. B. $n_{\text{ein}} = 1.152$), dann gilt für die Varianz der Summe $z = \sum_{j=1}^{n_{\text{ein}}} w_j x_j$:
+  $$\text{Var}(z) = n_{\text{ein}} \cdot \text{Var}(w) \cdot \text{Var}(x)$$
+  Würfelt man $w \sim \mathcal{N}(0, 1)$, wächst die Varianz schon in der ersten Schicht um den Faktor $1.152$ an (nach wenigen Schichten Überlauf zu `Inf`/`NaN`). Weil eine nachgeschaltete **ReLU-Aktivierung** im Mittel genau die negative Hälfte aller Signale auf `0` kappt (die Varianz also halbiert), zeigten **Kaiming He, Xiangyu Zhang, Shaoqing Ren und Jian Sun (2015)** [@he2015delving], daß die Varianz über beliebig viele ReLU-Schichten genau dann konstant nahe `1` bleibt, wenn gilt:
+  $$\text{Var}(w) = \frac{2}{n_{\text{ein}}} \quad \Longleftrightarrow \quad \text{Standardabweichung } \sigma_w = \sqrt{\frac{2}{n_{\text{ein}}}}$$
+  Genau diese **He- (bzw. Kaiming-)Initialisierung** nutzt PyTorch in `nn.Linear` standardmäßig im Hintergrund (Details zu Erwartungswert und Varianz linearer Summen finden Sie in **Anhang B**).
+:::
+
+### Ihr erstes vollständiges Neuronales Netz in PyTorch
+
+Ab diesem Kapitel nutzen wir für alle Deep-Learning-Modelle **PyTorch** (**Adam Paszke u. a., NeurIPS 2019** [@paszke2019pytorch]), das sich in Forschung und Industrie durchgesetzt hat, weil sich jedes Modell wie ganz normaler, zeilenweise nachvollziehbarer Python-Code liest (*Define-by-Run* [@raschka2022pytorch; @zhang2023d2l]).
+
+Der folgende Codeblock zeigt, wie übersichtlich ein dreischichtiges MLP mit ReLU und Dropout als Unterklasse von `nn.Module` aufgebaut wird:
+
+```python
+import torch
+import torch.nn as nn
+
+class ActivityMLP(nn.Module):
+    def __init__(self, in_features: int = 1152, num_classes: int = 6, dropout: float = 0.35):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(in_features, 256),  # Verdeckte Schicht 1
+            nn.ReLU(),                    # Nicht-lineare Aktivierung
+            nn.Dropout(dropout),          # Zufälliges Ausblenden im Training
+            nn.Linear(256, 128),          # Verdeckte Schicht 2
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.Linear(128, num_classes),  # Ausgabeschicht: 6 Rohscores (Logits)
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.net(x)                # Vorwärtsdurchlauf von links nach rechts
+```
+
+PyTorch arbeitet statt mit NumPy-Arrays mit **`torch.Tensor`-Objekten**, die auf Wunsch per `.to("cuda")` ohne Änderung der Modelllogik auf einer Grafikkarte (GPU) berechnet werden und ihre gesamte Rechenhistorie für `loss.backward()` automatisch mitprotokollieren (*Autograd*).
+
+:::slides-only{minutes="3.0" subtitle="Saubere Modell-Definition"}
+### Ein komplettes MLP in PyTorch definieren (`nn.Module`)
+
+```python
+import torch.nn as nn
+
+class ActivityMLP(nn.Module):
+    def __init__(self, in_features: int = 1152, num_classes: int = 6, dropout: float = 0.35):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(in_features, 256), nn.ReLU(), nn.Dropout(dropout),  # Hidden Layer 1
+            nn.Linear(256, 128),         nn.ReLU(), nn.Dropout(dropout),  # Hidden Layer 2
+            nn.Linear(128, num_classes),  # Ausgabeschicht: 6 Rohscores (Logits, OHNE Softmax!)
+        )
+
+    def forward(self, x):
+        return self.net(x)
+```
+
+> **Klarer Aufbau [@paszke2019pytorch; @raschka2022pytorch]:** In `__init__` legen Sie die Bausteine an; in `forward` beschreiben Sie, wie ein Eingabetensor `x` von links nach rechts durch diese Bausteine fließt: den gesamten Rückwärtspass erzeugt PyTorch automatisch!
+<!-- notes -->
+Darauf hinweisen, wie lesbar das im Vergleich zu älteren Frameworks ist: Man sieht auf einen Blick die Zahlenkette 1152 -> 256 -> 128 -> 6, dazwischen jeweils ReLU und Dropout, und am Ende bewußt keine Softmax-Schicht, weil `CrossEntropyLoss` das übernimmt.
+:::
+
+Ebenso klar folgt die Trainingsschleife in PyTorch immer demselben **5-Zeilen-Muster pro Mini-Batch**, ergänzt um einen abgetrennten Validierungsblock unter `with torch.no_grad():` (der die Gradienten-Buchführung für schnellere, speichersparende Prüfung abschaltet):
+
+```python
+from torch.utils.data import TensorDataset, DataLoader
+
+train_loader = DataLoader(TensorDataset(X_tr_tensor, y_tr_tensor), batch_size=64, shuffle=True)
+model = ActivityMLP(in_features=1152, num_classes=6, dropout=0.35)
+criterion = nn.CrossEntropyLoss()
+optimizer = torch.optim.AdamW(model.parameters(), lr=8e-4, weight_decay=2e-2)
+
+for epoch in range(1, 41):
+    model.train()                               # Trainingsmodus (Dropout EIN)
+    for X_batch, y_batch in train_loader:
+        optimizer.zero_grad()                   # 1. Alte Gradienten auf 0 setzen!
+        logits = model(X_batch)                 # 2. Forward Pass
+        loss = criterion(logits, y_batch)       # 3. Verlust messen
+        loss.backward()                         # 4. Backpropagation (Kettenregel)
+        optimizer.step()                        # 5. Gewichte aktualisieren
+
+    model.eval()                                # Prüfmodus (Dropout AUS)
+    with torch.no_grad():                       # Kein Lernen auf Validierungsdaten!
+        val_loss = criterion(model(X_val_tensor), y_val_tensor).item()
+```
+
+Warum ist Zeile 1 (`optimizer.zero_grad()`) in jedem Batch unverzichtbar? Weil PyTorch neue Gradienten standardmäßig auf bestehende Gradienten **aufaddiert** (nützlich, wenn große Pakete auf kleinen Grafikkarten in Teil-Batches zerlegt werden). Ohne `zero_grad()` würden sich alte und neue Fehlersteigungen vermischen und die Schrittweite verfälschen.
+
+:::slides-only{minutes="3.0" subtitle="Die 5 kanonischen PyTorch-Zeilen"}
+### Der Trainings- und Prüfzyklus in PyTorch (`train()` vs. `eval()`)
+
+```python
+criterion = nn.CrossEntropyLoss()
+optimizer = torch.optim.AdamW(model.parameters(), lr=8e-4, weight_decay=2e-2)
+
+for epoch in range(1, 41):
+    model.train()                               # Trainingsmodus: Dropout EIN
+    for X_batch, y_batch in train_loader:
+        optimizer.zero_grad()                   # 1. Alte Gradienten löschen!
+        logits = model(X_batch)                 # 2. Forward Pass
+        loss = criterion(logits, y_batch)       # 3. Verlust berechnen
+        loss.backward()                         # 4. Backpropagation (dL/dw)
+        optimizer.step()                        # 5. Gewichte anpassen
+    model.eval()                                # Prüfmodus: Dropout AUS
+    with torch.no_grad():                       # Eingefrorene Validierungsprüfung (VL 06!)
+        val_loss = criterion(model(X_val_tensor), y_val_tensor).item()
+```
+
+> **Diese fünf Zeilen bleiben im gesamten weiteren Kurs gleich**: egal ob Sie heute ein MLP auf Sensordaten, nächste Woche ein Bildnetz oder in Vorlesung 10 einen Transformer trainieren!
+<!-- notes -->
+Direkte Brücke zu unserem 4-Phasen-Schema aus Vorlesung 06: Oben unter `model.train()` sind die Gewichte offen; unten unter `model.eval()` und `with torch.no_grad()` ist das Netz für die Validierungsprüfung strikt eingefroren.
+:::
+
+### Interaktives Experiment: Dem Neuronalen Netz live beim Falten des Raumes zuschauen
+
+Bevor wir auf unseren hochdimensionalen Smartphone-Datensatz wechseln, erproben Sie das Zusammenspiel aller Bausteine im folgenden **interaktiven MLP-Spielplatz** in zwei Dimensionen: Schalten Sie zwischen **XOR**, **konzentrischen Kreisen** und **zwei verschränkten Spiralen** um, vergleichen Sie `1 Neuron (Logistische Regression)` mit einem mehrschichtigen Netz, und testen Sie vor allem die Einstellung **`KEINE / Linear`**: Sie sehen sofort live, wie selbst ein breites Netz aus `20 → 16` Knoten ohne nicht-lineare Aktivierung zu einer starren Geraden zusammenfällt:
+
+:::marimo{title="Interaktiver MLP- & Backpropagation-Spielplatz" source="/notebooks/marimo/07_mlp_spielplatz.py" description="Trainieren Sie live im Browser ein Multi-Layer Perceptron auf XOR, Kreisen und Spiralen: Verändern Sie Architektur, Aktivierungsfunktion (ReLU, Tanh, Sigmoid, Linear), Lernrate und Dropout und beobachten Sie Entscheidungsgrenze sowie Trainings- und Validierungsverlust in Echtzeit."}
+:::
+
+:::slides-only{minutes="4.0" subtitle="Interaktives Live-Experiment"}
+### Live-Demo: Interaktiver MLP- & Backpropagation-Spielplatz
+<iframe src="/marimo/07_mlp_spielplatz/index.html?embed=slide" title="Interaktiver MLP- und Backpropagation-Spielplatz für XOR, Kreise und Spiralen mit wählbarer Architektur, Aktivierungsfunktion, Lernrate und Dropout" class="ml-demo-iframe"></iframe>
+
+> **Im Hörsaal testen:** 1. Bei *XOR* auf `1 Neuron` stellen (~50 % Grenze) → 2. Auf `Tiefes MLP (12 → 8)` mit `KEINE / Linear` stellen (immer noch nur 1 Gerade!) → 3. Auf **`ReLU`** umschalten (alle 4 Quadranten sofort getrennt) → 4. Auf *Zwei Spiralen* wechseln und live `▶ Trainieren` starten!
+<!-- notes -->
+Diese vier Klicks in 90 Sekunden machen die Theorie der letzten 40 Minuten unvergeßlich: Zuerst sieht jeder das Scheitern der einzelnen Geraden, dann den Kollaps ohne Aktivierungsfunktion, und beim Umschalten auf ReLU formt sich live vor den Augen der Studierenden die geschlossene Entscheidungsgrenze um die Punkte.
+:::
+
+---
 
 ## Case Study
 
-*(In Vorbereitung)*
+*Stufe 2: Vollständige Praxis-Fallstudie mit PyTorch auf realen Smartphone-Rohsignalen*
 
-## Ausblick
+:::slides-only{layout="section" minutes="0.5"}
+# 4. Case Study & Praxis-Kompaß
+## Smartphone-Aktivitätserkennung aus 1.152 Rohsignalen (PyTorch)
+:::
 
-*(In Vorbereitung)*
+### Ausgangslage: Alltagsaktivitäten direkt aus rohen Smartphone-Sensoren erkennen (UCI HAR)
 
-## Literatur
+Prüfen wir nun an einem echten, interdisziplinären Praxisdatensatz, was ein **Mehrschichtiges Perzeptron in PyTorch** leistet, wenn wir **auf jegliches manuelles Feature Engineering verzichten**. Wir nutzen den bekannten **UCI Human Activity Recognition Using Smartphones Dataset** von **Davide Anguita und Kollegen (2013)** [@anguita2013har; @anguita2013hardataset] (Lizenz CC BY 4.0):
 
-*(In Vorbereitung)*
+- **Versuchsaufbau:** `30` Probandinnen und Probanden im Alter von 19 bis 48 Jahren trugen ein handelsübliches Smartphone an der Hüfte und führten sechs Alltagsaktivitäten aus: **Gehen (`Gehen`), Treppe hinaufsteigen (`Treppe hoch`), Treppe hinabsteigen (`Treppe runter`), Sitzen (`Sitzen`), Stehen (`Stehen`)** und **Liegen (`Liegen`)**.
+- **Die rohen Eingabedaten (`1.152` Meßwerte je Zeitfenster):** Beschleunigungssensor (*Accelerometer*) und Drehratensensor (*Gyroskop*) zeichneten mit `50 Hz` in allen drei Raumachsen ($x, y, z$) auf. Jedes Zeitfenster von `2,56 Sekunden` umfaßt `128` aufeinanderfolgende Zeitpunkte über `9` Sensorkanäle (Körperbeschleunigung, Gesamtbeschleunigung inkl. Erdschwerkraft sowie Winkelgeschwindigkeit in $x, y, z$), zusammen also **`9 × 128 = 1.152` rohe kontinuierliche Sensorwerte** pro Zeile (insgesamt `10.299` Zeitfenster).
+- **Lecksichere Aufteilung nach Personen (Brücke zu Vorlesung 06!):** Würde man alle `10.299` Zeitfenster zufällig per `train_test_split` mischen, stammten benachbarte `2,56`-Sekunden-Fenster derselben Person sowohl im Training als auch im Test vor: ein klassisches **Gruppen-Datenleck** (**Vorlesung 06** [@kapoor2023leakage])! Der Datensatz trennt daher strikt **nach Personen**: `21` Personen (`7.352` Fenster) stehen für die Modellentwicklung bereit, während **`9` völlig unbekannte Personen (`2.947` Fenster)** erst ganz am Schluß zur einmaligen Abschlußprüfung herangezogen werden. Aus den `21` Entwicklungspersonen trennen wir ebenso strikt `4` Personen (`1.494` Fenster) als **Validierungsmenge** ab und fitten den `StandardScaler` ausschließlich auf den verbleibenden `17` Trainingspersonen (`5.858` Fenster).
 
-## Weitere Links
+:::slides-only{minutes="2.5" subtitle="Versuchsaufbau & Leckschutz"}
+### Case Study: Smartphone-Aktivitätserkennung (UCI HAR) [@anguita2013har]
+<div class="ml-cols">
+<div class="ml-stack">
+<div class="ml-card">
+<strong>1.152 rohe Sensorwerte statt Hand-Features</strong>
+<ul>
+<li><strong>30 Versuchspersonen</strong> mit Smartphone an der Hüfte, <strong>6 Aktivitäten:</strong> <em>Gehen, Treppe hoch, Treppe runter, Sitzen, Stehen, Liegen</em>.</li>
+<li><strong>Rohsignale (50 Hz, 2,56 s):</strong> <code>9</code> Achsen (Beschleunigung &amp; Gyroskop in <code>x, y, z</code>) × <code>128</code> Zeitpunkte = <strong><code>1.152</code> rohe Meßwerte je Fenster</strong>.</li>
+<li><strong>Herausforderung:</strong> Einzelne Zeitpunkte schwingen um <code>0</code>: erst nicht-lineare Kombinationen verraten Bewegung &amp; Lage!</li>
+</ul>
+</div>
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Strikter Personen-Split (kein Data Leakage, VL 06!)</strong>
+<ul>
+<li><strong>Training (<code>17</code> Personen, <code>5.858</code> Fenster):</strong> <code>StandardScaler</code> fitten &amp; Netzgewichte lernen.</li>
+<li><strong>Validierung (<code>4</code> Personen, <code>1.494</code> Fenster):</strong> Dropout &amp; <strong>Early-Stopping-Epoche</strong> bestimmen.</li>
+<li><strong>Test (<code>9</code> völlig neue Personen, <code>2.947</code> Fenster):</strong> Einmalige eingefrorene Abschlußprüfung (<code>model.eval()</code>).</li>
+</ul>
+</div>
+</div>
+</div>
 
-*(In Vorbereitung)*
+> **Methodische Disziplin aus VL 06:** Keine einzige Sekunde der `9` Testpersonen (und keine Sekunde der `4` Validierungspersonen) taucht im Training auf: das Netz muß auf fremde Gangarten verallgemeinern!
+<!-- notes -->
+Kurz betonen, warum dieser Datensatz so lehrreich ist: Würden wir per Zufalls-Split mischen, läge die scheinbare Genauigkeit sofort über 97 %, weil das Modell den individuellen Gang von Person 7 wiedererkennt. Auf wirklich neuen Menschen zu bestehen ist der einzig ehrliche Praxistest.
+:::
+
+### Overfitting auf fremden Personen beobachten und mit Dropout + Early Stopping abfangen
+
+Trainieren wir unser PyTorch-Modell `ActivityMLP` (`1.152 → 256 → 128 → 6`, `328.838` Parameter) über `40` Epochen auf den `17` Trainingspersonen einmal **ohne jede Regularisierung** (`dropout = 0,0`, kein Weight Decay) und einmal **mit Regularisierung** (`dropout = 0,35`, `AdamW` mit `weight_decay = 0,02` und Sicherung des besten Validierungs-Checkpoints), zeigt Abbildung 8 den Lehrbuchfall aus **Vorlesung 06**:
+
+- **Ohne Regularisierung (Abbildung 8, links):** Der blaue Trainingsverlust stürzt binnen weniger Epochen auf **`0,016`** ab (`~99,6 %` Trainingsgenauigkeit). Das Netz prägt sich die individuellen Schrittmuster der `17` Trainingspersonen bis ins kleinste Detail ein. Auf den `4` fremden Validierungspersonen erreicht der rote Verlust sein Minimum (`0,273`) bereits nach Epoche `2` und klettert danach immer weiter bis über **`0,42`** nach oben, weil das Netz immer selbstsicherer falsche personenspezifische Details verallgemeinert!
+- **Mit `Dropout (p = 0,35)` + `AdamW` + `Early Stopping` (Abbildung 8, rechts):** Durch das zufällige Ausblenden von `35 %` der Knoten in jedem Batch bleibt der Trainingsverlust bewußt etwas höher, dafür sinkt der grüne **Validierungsverlust** deutlich tiefer auf **`0,196`** (Epoche `4`, markiert durch den gelben Punkt) und verläuft insgesamt wesentlich flacher. Genau diesen gesicherten Bestzustand (`best_state_dict`) laden wir für die Abschlußprüfung zurück.
+
+:::slides-and-book{minutes="3.0" subtitle="Regularisierung in Aktion"}
+#### Lernkurven auf Smartphone-Rohsignalen: Overfitting vs. Dropout + Early Stopping
+
+![Zweiteiliger Verlustverlauf über 40 Epochen auf den 1.152 Smartphone-Rohsignalen: Links 1. Ohne Regularisierung (kein Dropout, Adam): Der blaue Trainings-Verlust fällt fast auf null (~0,016), während der rote Validierungs-Verlust auf den 4 fremden Personen ab Epoche 2 wieder steil über 0,40 bis 0,54 ansteigt (rot markierte Overfitting-Zone: Netz lernt 17 Trainingspersonen auswendig); Rechts 2. Mit Dropout (p = 0,35) plus AdamW plus Early Stopping: Der grüne Validierungs-Verlust erreicht bei Epoche 4 einen deutlich niedrigeren Tiefstwert von 0,196 (gelbe gestrichelte Linie: Bestes Modell gesichert) und bleibt flacher](/figures/07-har-lernkurven-dropout.png)
+
+*Abbildung 8: Echte PyTorch-Verlustkurven auf `1.152` Smartphone-Rohsignalen: Ohne Regularisierung (links) lernt das `328.838`-Parameter-Netz die `17` Trainingspersonen auswendig; **Dropout (`p = 0,35`)**, **Weight Decay (`AdamW`)** und **Early Stopping** (rechts) senken den Validierungsverlust von `0,273` auf **`0,196`** [@srivastava2014dropout; @loshchilov2019adamw].*
+
+> **Beachten Sie Epoche 1 bis 4 rechts:** Weil im Training `35 %` der Knoten durch Dropout stummgeschaltet sind, liegt der grüne Validierungsverlust (`model.eval()`, alle Knoten aktiv) anfangs sogar *unter* dem blauen Trainingsverlust!
+<!-- notes -->
+Links zeigen, wie trügerisch ein Blick nur auf den Trainingsverlust wäre: Nach 40 Epochen meldet das unregularisierte Netz stolz fast 0,000 Trainingsfehler, wird auf fremden Menschen aber von Epoche zu Epoche unsicherer. Rechts sichert Early Stopping exakt den Punkt bester Verallgemeinerung.
+:::
+
+### Modellvergleich auf 9 völlig neuen Personen & physikalische Fehleranalyse
+
+Werten wir nun sämtliche klassischen Modelle aus **Vorlesung 05** sowie unser eingefrorenes **PyTorch-MLP** auf denselben `1.152` rohen Sensordaten der **`9` ungesehenen Testpersonen (`2.947` Zeitfenster)** aus (Abbildung 9 und Tabelle):
+
+| Modell auf `1.152` rohen Sensorwerten (ohne Hand-Features) | Test-Accuracy (`9` neue Personen) | Macro-F1 | Einordnung des Ergebnisses |
+|---|---:|---:|---|
+| **1. Mehrheits-Baseline (`DummyClassifier`)** | `18,2 %` | `5,1 %` | Rät immer *Liegen* (`537 / 2.947` Fälle) |
+| **2. Logistische Regression (linear, VL 05)** | **`57,8 %`** | `54,8 %` | **Scheitert an Rohschwingungen** (Mittelwert einer Schwingung um `0` bleibt `0`!) |
+| **3. Einzelner Entscheidungsbaum (`max_depth=12`, VL 05)** | `73,4 %` | `72,5 %` | Einzelne Zeitpunkte $x_t \le c$ erfassen keine Bewegungsenergie |
+| **4. Random Forest (`200` Bäume, VL 05)** | `86,0 %` | `85,7 %` | Ensemble glättet, braucht aber hunderte Einzelpunkt-Schnitte |
+| **5. Gradient Boosting (`HistGradientBoosting`, VL 05)** | `90,5 %` | `90,3 %` | Stärkstes klassisches Modell durch sequentielle Fehlerkorrektur |
+| **6. PyTorch-MLP *ohne* Regularisierung (`40` Epochen)** | `89,3 %` | `89,4 %` | Überpaßt auf die `17` Trainingspersonen |
+| **7. PyTorch-MLP *mit* `Dropout (0,35)` + `AdamW` + `Early Stopping`** | **`90,9 %`** | **`90,8 %`** | **Bestes Modell auf Rohsignalen:** lernt eigene interne Signalmerkmale! |
+
+Zwei Ergebnisse dieser Tabelle verdienen besondere Beachtung:
+1. **Warum bricht die Logistische Regression auf `57,8 %` ein (während sie auf den `561` von Ingenieuren handgebauten Frequenz- und Energiemerkmalen desselben Datensatzes über `94 %` erreicht)?** Weil eine Gehbewegung den Beschleunigungssensor abwechselnd nach oben (`+0,8 g`) und nach unten (`-0,8 g`) auslenkt: und zu welchem exakten Zeitpunkt innerhalb des `2,56`-Sekunden-Fensters der Schritt beginnt, ist reiner Zufall! Eine einzelne gewichtete Summe $w^\top x$ kann keine Bewegungsintensität (wie Quadrate $x_t^2$ oder Beträge $|x_t|$) berechnen. Die verdeckten **ReLU-Schichten** unseres MLPs lernen solche Gleichrichtungs- und Energiemerkmale dagegen völlig selbständig!
+2. **Wo irrt selbst unser bestes PyTorch-MLP noch (Abbildung 9, rechts)?** Ein Blick in die **6×6-Konfusionsmatrix** offenbart ein bemerkenswert klares Muster: **Liegen** wird zu **`100,0 %` (`537` von `537` Fenstern!)** fehlerfrei erkannt, weil die Erdschwerkraft das Smartphone waagerecht durchdringt. Auch die drei Geh-Aktivitäten werden zu rund `90` bis `99 %` sauber getrennt. Von den insgesamt `269` Fehlklassifikationen im gesamten Testdatensatz entfallen **`152` Fehler (`82 + 70 = 56,5 %` aller Fehler!) auf eine einzige Verwechslung: `Sitzen` ↔ `Stehen`** (rot umrandet). Warum? Weil das Smartphone in dieser Studie **an der Hüfte** getragen wurde: und ein Hüftgurt hängt sowohl beim ruhigen Stehen als auch beim aufrechten Sitzen nahezu reglos und senkrecht im Schwerefeld der Erde!
+
+:::slides-and-book{minutes="3.0" subtitle="Ehrlicher Praxistest auf unbekannten Personen"}
+#### Modellvergleich auf 1.152 Rohsignalen & 6×6-Konfusionsmatrix
+
+![Zweiteilige Ergebnisgrafik auf den 2.947 Testfenstern von 9 neuen Personen: Links 1. Balkendiagramm der Test-Accuracy ohne Hand-Features: Mehrheits-Baseline 18,2 %, Logistische Regression 57,8 % (rot), Entscheidungsbaum 73,4 %, Random Forest 86,0 %, PyTorch-MLP ohne Dropout 89,3 %, Gradient Boosting 90,5 % und PyTorch-MLP mit Dropout, AdamW und Early Stopping an der Spitze mit 90,9 %; Rechts 2. Dunkle kontrastreiche 6x6-Konfusionsmatrix des PyTorch-MLP: Liegen wird perfekt erkannt (537/537), Gehen (462), Treppe hoch (422) und Treppe runter (414) sehr zuverlässig, während der rot gestrichelt markierte Block Sitzen vs. Stehen mit 82 plus 70 = 152 Verwechslungen über die Hälfte aller Fehler ausmacht](/figures/07-har-modellvergleich-konfusion.png)
+
+*Abbildung 9: Abschlußprüfung auf `9` völlig unbekannten Personen (`2.947` Zeitfenster, `1.152` Rohsignale ohne Hand-Features): Während die lineare Logistische Regression auf `57,8 %` einbricht, erreicht das regularisierte **PyTorch-MLP `90,9 %`** (links); über die Hälfte aller Restfehler entfällt auf die physikalisch kaum unterscheidbare Hüftlage **Sitzen ↔ Stehen** (rechts) [@anguita2013har].*
+
+> **Zwei zentrale Lehren:** **(1)** Tiefe ReLU-Schichten lernen fehlende Signalmerkmale selbständig (+`33` Prozentpunkte gegenüber Logistischer Regression); **(2)** wo den Sensordaten selbst die Information fehlt (*Hüfttelefon bei Sitzen vs. Stehen*), stößt auch jedes Neuronale Netz an eine physikalische Grenze.
+<!-- notes -->
+Rechts das rote gestrichelte Quadrat zeigen: Liegen hat 537 Treffer und 0 Fehler! Aber zwischen Sitzen und Stehen am Hüftgurt fehlt schlicht der Kniewinkel: ein wunderbares Beispiel dafür, daß Konfusionsmatrizen aus Vorlesung 06 uns sagen, wann wir nicht ein noch tieferes Netz, sondern einen Sensor am Oberschenkel oder Handgelenk brauchen!
+:::
+
+:::slides-only{minutes="2.5" subtitle="Was uns die Fehleranalyse lehrt"}
+### Lehren aus der Case Study: Repräsentationslernen vs. Grenze der Daten
+<div class="ml-cols">
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Warum das MLP (+33 %-Punkte vs. Log. Regr.) gewinnt</strong>
+<ul>
+<li><strong>Rohschwingung um 0:</strong> Ein Schritt pendelt zwischen <code>+0,8 g</code> und <code>−0,8 g</code> mit zufälliger Startphase: eine einzelne lineare Summe hebt sich gegenseitig auf (<code>57,8 %</code>).</li>
+<li><strong>Gelernte ReLU-Merkmale:</strong> <code>ReLU(z) = max(0, z)</code> wirkt wie ein elektronischer Gleichrichter und lernt Bewegungsenergie &amp; Achsenkopplung automatisch (<code>90,9 %</code>)!</li>
+</ul>
+</div>
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Warum Sitzen ↔ Stehen (<code>56,5 %</code> aller Fehler) bleibt</strong>
+<ul>
+<li><strong>Liegen (<code>537 / 537 = 100 %</code>):</strong> Schwerkraftvektor kippt um <code>90°</code>: eindeutig im Sensor sichtbar.</li>
+<li><strong>Sitzen vs. Stehen (<code>82 + 70</code> Fehler):</strong> Ein Smartphone <em>am Hüftgurt</em> hängt in beiden Haltungen ruhig und senkrecht.</li>
+<li><strong>Praxis-Konsequenz:</strong> Kein noch so tiefes Netz ersetzt fehlende Sensorinformation!</li>
+</ul>
+</div>
+</div>
+</div>
+
+> **Ingenieur-Fazit:** Deep Learning erspart Ihnen mühsames Hand-Feature-Engineering auf Rohsignalen: aber die **Fehleranalyse per Konfusionsmatrix (VL 06)** verrät Ihnen, wo die physikalische Grenze Ihrer Eingangsdaten liegt.
+<!-- notes -->
+Schöner Rückbezug auf Vorlesung 02 („Garbage in, garbage out" bzw. Informationsgehalt der Daten): Würde ein Produktteam hier drei Monate lang immer größere Netze trainieren, statt den Sensor ans Handgelenk oder in die Hosentasche am Oberschenkel zu verlegen, würde es am falschen Hebel drehen.
+:::
+
+*Zum eigenständigen Nachprogrammieren und Experimentieren stehen Ihnen die geprüften PyTorch-Notebooks unter `notebooks/exercises/07_smartphone_aktivitaet_pytorch.ipynb` (Übungs-Notebook mit Lücken) sowie `notebooks/solutions/07_smartphone_aktivitaet_pytorch_loesung.ipynb` (vollständige Musterlösung, direkt lauffähig lokal und in Google Colab) zur Verfügung.*
+
+---
+
+## Zusammenfassung und Ausblick
+
+*Stufe 2/3: Praxis-Kompaß, Mythos vs. Realität, Selbsttest & Ausblick*
+
+### Praxis-Kompaß & Mythos vs. Realität: Wann lohnt sich ein Neuronales Netz?
+
+Um für eigene Projekte (etwa Ihr Semesterprojekt in **Anhang D**) fundiert zwischen den Baum-Ensembles aus **Vorlesung 05** und einem Neuronalen Netz abzuwägen, fassen wir die wichtigsten Entscheidungsregeln sowie fünf hartnäckige Alltags-Mythen zusammen:
+
+| Frage / Kriterium | Baum-Ensemble (`Random Forest`, `XGBoost`, VL 05) | Neuronales Netz / Deep Learning (`PyTorch`, ab VL 07) |
+|---|---|---|
+| **Typische Datenform** | Strukturierte, heterogene Tabellen (Kategorien, Alter, Beträge, fehlende Werte) [@grinsztajn2022tabular] | Rohe Signale, Sensoren, Audio, Bilder (VL 08), Text/Sequenzen (VL 10) & multimodale Daten |
+| **Feature Engineering** | Spalten tragen bereits Fachbedeutung; bei Rohsignalen Hand-Features nötig | **Lernt interne Repräsentationen selbständig** in den verdeckten Schichten |
+| **Datensatzgröße & Streaming** | Sehr stark von `200` bis `500.000+` Tabellenzeilen [@mcelfresh2023tabzilla] | Skaliert über **Mini-Batches** & **Embeddings** auf Millionen Zeilen und laufende Datenströme |
+| **Vorverarbeitung & Tuning** | Kaum Skalierung nötig, wenige robuste Standardparameter | **Skalierung Pflicht**, empfindlicher gegenüber Lernrate $\eta$, Architektur & Dropout |
+| **Rechenaufwand & Erklärbarkeit** | Sekunden auf CPU; direkte Baumstruktur / Feature Importance | Höherer Trainingsaufwand (profitiert stark von GPUs); erfordert XAI-Verfahren (**Vorlesung 09**) |
+
+:::slides-only{minutes="2.5" subtitle="Entscheidungshilfe für die Praxis"}
+### Praxis-Kompaß: Wann Baum-Ensemble (VL 05), wann Neuronales Netz (VL 07)?
+
+| Kriterium | Baum-Ensemble (`XGBoost`, `Random Forest`) | Neuronales Netz (`PyTorch`) |
+|---|---|---|
+| **Datenstruktur** | Klassische, heterogene Tabellen [@grinsztajn2022tabular; @mcelfresh2023tabzilla] | Rohsignale, Audio, Bilder (VL 08), Sprache (VL 10), Multimodal |
+| **Merkmale** | Einzelspalten sind bereits fachlich aussagekräftig | **Repräsentationslernen** direkt aus gekoppelten Rohwerten |
+| **Skalierung &amp; Streaming** | Komplett im Speicher, extrem stark bis Hunderttausende Zeilen | **Mini-Batch-Training** auf Millionen Zeilen + lernbare Embeddings |
+| **Aufwand &amp; Pflege** | Kaum Skalierung nötig, schnell auf CPU | `StandardScaler`, Lernrate $\eta$, `Dropout` &amp; `Early Stopping` Pflicht |
+
+> **Goldene Praxisregel:** Starten Sie auf klassischen Tabellen immer zuerst mit einer linearen Baseline und einem **Baum-Ensemble**; greifen Sie zu **Neuronalen Netzen**, sobald Rohsignale, unstrukturierte Daten, Embeddings oder multimodale Eingaben ins Spiel kommen!
+<!-- notes -->
+Diese Tabelle verbindet Part II und Part III zu einem stimmigen Werkzeugkasten: Ein guter Data Scientist hat keinen „Hammer für alles", sondern wählt das Modell passend zur Struktur der Daten.
+:::
+
+Ebenso hilfreich ist es, fünf verbreitete **Mythen über Neuronale Netze** klar gegen die technische Realität abzugrenzen:
+
+1. **Mythos 1: *„Neuronale Netze funktionieren wie das menschliche Gehirn."***: *Realität:* Nur der Name stammt aus einer historischen Analogie von 1943 [@mcculloch1943neuron]; technisch handelt es sich um Matrizenmultiplikationen, einfache Knickfunktionen (`ReLU`) und die Kettenregel der Differentialrechnung (`Backpropagation`).
+2. **Mythos 2: *„Je mehr Schichten, desto besser das Ergebnis."***: *Realität:* Ohne nicht-lineare Aktivierung bringen 100 Schichten gar nichts (alles kollabiert zu einer Geraden), und auf begrenzten Daten führt ein unnötig großes Netz ohne Regularisierung lediglich zu schnellerem **Overfitting**.
+3. **Mythos 3: *„Deep Learning schlägt klassisches ML auf jedem Datensatz."***: *Realität:* Auf unregelmäßigen Tabellendaten liegen Gradient Boosting und Random Forests oft vorn und trainieren in einem Bruchteil der Zeit [@grinsztajn2022tabular; @mcelfresh2023tabzilla].
+4. **Mythos 4: *„Bei Deep Learning ist Datenvorverarbeitung überflüssig."***: *Realität:* Zwar entfällt oft das manuelle Bauen von Frequenz- oder Kantenmerkmalen, doch **Skalierung (`StandardScaler`)**, **saubere Gruppen-/Zeitsplits gegen Data Leakage (VL 06)** und **Datenqualität (VL 02)** bleiben unverzichtbar.
+5. **Mythos 5: *„Ein Trainingsverlust von `0,000` beweist ein perfektes Modell."***: *Realität:* Ein Trainingsverlust nahe null bei gleichzeitig steigendem Validierungsverlust ist das klassische Warnsignal für **Auswendiglernen** (Abbildung 8, links).
+
+:::slides-only{minutes="2.5" subtitle="Fünf verbreitete Irrtümer entkräftet"}
+### Mythos vs. Realität im Deep Learning
+- **Mythos 1: „Arbeitet wie ein biologisches Gehirn"** → **Realität:** Rein algebraische Ketten aus $w^\top x + b$, `ReLU` und Kettenregel (`Backpropagation`) [@rumelhart1986backprop].
+- **Mythos 2: „Mehr Schichten sind automatisch besser"** → **Realität:** Ohne Nicht-Linearität kollabiert alles zu einer Geraden; zu große Netze ohne `Dropout` überpassen sofort.
+- **Mythos 3: „Schlägt klassisches ML überall"** → **Realität:** Auf heterogenen Tabellen bleiben `XGBoost` &amp; `Random Forest` oft überlegen und deutlich schneller [@grinsztajn2022tabular; @mcelfresh2023tabzilla].
+- **Mythos 4: „Vorverarbeitung wird überflüssig"** → **Realität:** Hand-Features entfallen oft, aber **Skalierung** und **lecksichere Splits (VL 06)** bleiben Pflicht!
+- **Mythos 5: „Trainings-Loss `0,00` = perfektes Modell"** → **Realität:** Entscheidend ist allein das Minimum des **Validierungsverlusts** (*Early Stopping*) plus Test auf ungesehenen Daten.
+
+> **Rückbezug zur Kernthese des Kurses (VL 01):** Gute verdeckte Schichten **komprimieren** tausend verrauschte Rohwerte auf wenige tragfähige Muster; ein ungebremstes Netz speichert dagegen Rauschen und scheitert an neuen Personen.
+<!-- notes -->
+Jeder dieser fünf Punkte faßt einen Kernabschnitt der heutigen Vorlesung in einem einzigen einprägsamen Kontrastpaar zusammen.
+:::
+
+### Selbsttest und Übungen
+
+**Stufe 1: Verständnisfragen (ohne Code beantwortbar)**
+
+1. Ein Kommilitone baut ein sehr tiefes Netz aus fünf aufeinanderfolgenden `nn.Linear`-Schichten (`100 → 64 → 64 → 32 → 16 → 1`), vergißt aber sämtliche `nn.ReLU()`-Aufrufe dazwischen. Welche Art von Entscheidungsgrenze kann dieses Netz maximal lernen, und warum?
+2. Berechnen Sie die exakte Anzahl lernbarer Parameter (Gewichte plus Biases) eines MLPs für `20` Eingabemerkmale mit einer verdeckten ReLU-Schicht aus `50` Knoten und einer Ausgabeschicht für `4` Zielklassen. Welche Verlustfunktion wählen Sie in PyTorch, und warum steht vor ihr kein `nn.Softmax()` im Modell?
+3. Erklären Sie, warum beim Einsatz von `nn.Dropout(p=0.35)` vor der Validierung zwingend `model.eval()` aufgerufen werden muß und weshalb der Validierungsverlust in den ersten Epochen sogar niedriger ausfallen kann als der Trainingsverlust.
+
+**Stufe 2: Anwendungs- und Interpretationsaufgaben**
+
+4. Ein Trainingsdatensatz umfaßt `12.800` Beispiele. Sie trainieren mit `batch_size = 64` über `30` Epochen. Wie viele Vorwärts-/Rückwärts-Updates (`optimizer.step()`) führt PyTorch insgesamt aus? Was passiert, wenn Sie in der Schleife `optimizer.zero_grad()` vergessen?
+5. Öffnen Sie den interaktiven **MLP-Spielplatz** (oder `notebooks/marimo/07_mlp_spielplatz.py`), wählen Sie **„3. Zwei verschränkte Spiralen"** und `Tiefes MLP (12 → 8)`. Vergleichen Sie über `200` Epochen die Aktivierungen **`Sigmoid`** und **`ReLU`** bei Lernrate `0,020`. Warum lernt das Sigmoid-Netz die inneren Spiralwindungen deutlich schlechter?
+
+**Stufe 3: Vertiefungs-Challenge (PyTorch-Experiment im Smartphone-Notebook)**
+
+6. Öffnen Sie `notebooks/exercises/07_smartphone_aktivitaet_pytorch.ipynb`: Unser zweischichtiges `HarMLP` (`1.152 → 256 → 128 → 6`, `dropout = 0,35`) erreichte auf den `9` neuen Personen **`90,9 %` Test-Accuracy**. Prüfen Sie zwei gezielte Erweiterungen aus dem folgenden Ausblick: (a) Fügen Sie nach jeder `nn.Linear`-Schicht (vor `nn.ReLU()`) eine **`nn.BatchNorm1d`**-Schicht ein, und (b) ersetzen Sie `nn.ReLU()` durch **`nn.GELU()`**. Wie verändern sich bester Validierungsverlust, Trainingsstabilität und die Verwechslungszahl zwischen *Sitzen* und *Stehen*?
+
+:::vertiefung{title="Lösungshinweise zum Selbsttest"}
+- **Zu 1:** Das Netz kann **ausschließlich eine einzige lineare Hyperebene (Gerade)** lernen: exakt wie ein einzelnes Neuron! Weil $W_5(W_4(\dots(W_1 x + b_1)\dots)) = W_{\text{gesamt}} x + b_{\text{gesamt}}$ gilt, bricht jede Kette rein linearer Abbildungen ohne nicht-lineare Aktivierung zu einer einzigen linearen Schicht zusammen.
+- **Zu 2:** Schicht 1 (`20 → 50`): $20 \times 50 + 50 = \mathbf{1.050}$ Parameter; Ausgabeschicht (`50 → 4`): $50 \times 4 + 4 = \mathbf{204}$ Parameter; zusammen **`1.254` Parameter** (`ReLU` selbst hat `0` lernbare Parameter!). In PyTorch wählt man **`nn.CrossEntropyLoss()`**; da diese Funktion `LogSoftmax` intern numerisch stabil berechnet, würde ein vorgeschaltetes `nn.Softmax()` die Normierung doppelt ausführen und die Gradienten verfälschen.
+- **Zu 3:** Im Trainingsmodus (`model.train()`) schaltet Dropout in jedem Durchlauf zufällig `35 %` der Knoten ab. Bliebe Dropout beim Testen aktiv, wären Vorhersagen zufallsbehaftet und ungenauer; `model.eval()` aktiviert wieder `100 %` aller Knoten. Genau deshalb ist das vollständige Netz bei der Validierung in frühen Epochen oft schon treffsicherer als das künstlich gedrosselte Netz während des Trainings.
+- **Zu 4:** Pro Epoche gibt es $12.800 / 64 = \mathbf{200}$ Mini-Batches (also `200` Gewichts-Updates); über `30` Epochen führt PyTorch insgesamt $200 \times 30 = \mathbf{6.000}$ Gewichts-Updates aus. Ohne `optimizer.zero_grad()` addiert PyTorch die neuen Gradienten auf die sämtlicher vorherigen Batches auf, so daß die Updates rasch unkontrolliert überschießen.
+- **Zu 5:** Sigmoid hat eine maximale Ableitung von `0,25` (und an den Rändern nahe `0`). Über zwei verdeckte Schichten hinweg kommt an der ersten Schicht nur ein stark abgeschwächtes Fehlersignal an (*Vanishing Gradients*), während `ReLU` für alle aktiven Knoten ($z > 0$) die volle Steigung `1` durchreicht und die engen Krümmungen der Spirale viel rascher faltet.
+- **Zu 6:** Mit `nn.BatchNorm1d` und `nn.GELU()` verläuft der Validierungsverlust noch ruhiger und die Test-Accuracy auf den `9` unbekannten Personen steigt typischerweise um weitere `0,5` bis `1,2` Prozentpunkte an; die physikalische Grundverwechslung *Sitzen ↔ Stehen* bleibt jedoch die Hauptfehlerquelle, weil am Hüftgurt der Kniewinkel fehlt (vollständiger Code in `notebooks/solutions/07_smartphone_aktivitaet_pytorch_loesung.ipynb`).
+:::
+
+### Ausblick: Wie Netze mit hunderten Schichten trainierbar wurden
+
+Mit `ReLU`, `Dropout`, `AdamW` und `PyTorch` beherrschen Sie das Fundament moderner Neuronaler Netze. Drei weiterführende Bausteine machten es ab Mitte der 2010er-Jahre möglich, Netze von wenigen Schichten auf **hunderte Schichten** und **Milliarden Parameter** zu skalieren:
+
+1. **Normalisierungsschichten (*Batch Normalization* & *Layer Normalization*):** Selbst wenn wir die Eingangsdaten $X$ zu Beginn sauber mit dem `StandardScaler` normieren, verschieben sich die Verteilungen der Zwischenergebnisse *mitten im Netz* nach jedem Gewichts-Update ständig. **Sergey Ioffe und Christian Szegedy (2015)** führten deshalb **Batch Normalization (`nn.BatchNorm1d`)** ein [@ioffe2015batchnorm], die Zwischenaktivierungen direkt innerhalb des Netzes pro Mini-Batch wieder auf Mittelwert `0` und Varianz `1` zentriert (mit zwei lernbaren Feinreglern für Skalierung und Verschiebung). Das stabilisiert das Training erheblich und erlaubt größere Lernraten; in Sprachmodellen (**Vorlesung 10**) übernimmt die eng verwandte **Layer Normalization (`nn.LayerNorm`)** diese Rolle.
+2. **Kurzschluß-Verbindungen (*Skip / Residual Connections*):** Stapelt man `50` oder `100` Schichten übereinander, wird es selbst mit ReLU schwer, Signale und Gradienten verlustfrei durch das gesamte Netz zu transportieren. **Rupesh Kumar Srivastava, Klaus Greff und Jürgen Schmidhuber** lösten diese Barriere im **Mai 2015** mit **Highway Networks** [@srivastava2015highway; @schmidhuber2022history]: Über gelernte Durchlaß-Tore (*Gates*, inspiriert von LSTM-Speicherzellen) konnten Informationen erstmals ungehindert über **mehr als 100 Schichten** hinwegfließen. Wenige Monate später (**Dezember 2015 / CVPR 2016**) vereinfachten **Kaiming He und Kollegen** dieses Prinzip zu offenen, ungetakteten Additions-Brücken $y = F(x) + x$ (**Residual Networks / *ResNet*** [@he2016resnet]): Jede Schicht muß dann nur noch die kleine *Änderung (das Residuum)* $F(x)$ zum durchgereichten Eingang $x$ dazulernen: ein Grundprinzip, das heute in fast jedem tiefen Modell und jedem Transformer steckt!
+3. **Hardware-Beschleunigung auf GPUs und Ausblick auf Vorlesung 08:** Warum beschleunigen Grafikkarten (*GPUs*, **Vorlesung 01**) gerade Neuronale Netze um Größenordnungen? Weil `nn.Linear(1152, 256)` für einen Mini-Batch aus `64` Beispielen nichts anderes ist als **eine einzige dichte Matrixmultiplikation** $(64 \times 1.152) \cdot (1.152 \times 256)$, deren Tausende Skalarprodukte eine GPU mit tausenden Rechenkernen gleichzeitig in einem Takt erledigt. Für spezielle Daten mit fester räumlicher Nachbarschaft wie hochauflösende Fotos wäre ein vollvernetztes MLP dennoch verschwenderisch und blind gegenüber Verschiebungen: genau dafür lernen Sie in **Vorlesung 08 (*Computer Vision & Transfer Learning*)** spezialisierte Bildarchitekturen kennen.
+
+:::slides-only{minutes="2.5" subtitle="Über das Vorlesungsniveau hinaus & Vorschau"}
+### Ausblick: Was extrem tiefe Netze möglich machte & Vorschau auf VL 08
+<div class="ml-cols">
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Drei Schlüssel für hunderte Schichten</strong>
+<ul>
+<li><strong>1. Normalisierung im Netz:</strong> <em>BatchNorm</em> (Ioffe &amp; Szegedy 2015 [@ioffe2015batchnorm]) &amp; <em>LayerNorm</em> halten Zwischenwerte stabil um <code>0</code>.</li>
+<li><strong>2. Skip / Residual Connections:</strong> <em>Highway Networks</em> (Srivastava, Greff &amp; Schmidhuber, Mai 2015 [@srivastava2015highway]) &amp; <em>ResNet</em> (<code>y = F(x) + x</code>, He et al. 2016 [@he2016resnet]) leiten Gradienten direkt über 100+ Schichten.</li>
+<li><strong>3. GPU-Parallelität (VL 01):</strong> Ein ganzer Mini-Batch-Layer ist <em>eine</em> hochparallele Matrixmultiplikation.</li>
+</ul>
+</div>
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Vorschau auf Vorlesung 08 (Computer Vision)</strong>
+<ul>
+<li><strong>Heute erreicht:</strong> Sie verstehen Neuronen, <code>ReLU</code>, <code>Softmax</code>, <code>Backpropagation</code>, <code>Dropout</code>, <code>AdamW</code> und den PyTorch-Training-Loop.</li>
+<li><strong>Offene Grenze bei Fotos:</strong> Ein Smartphone-Foto hat Millionen Pixel mit fester räumlicher Nachbarschaft.</li>
+<li><strong>Nächste Woche:</strong> Wie Maschinen Bilder effizient „sehen" und wie wir vortrainierte Modelle per <strong>Transfer Learning</strong> nutzen!</li>
+</ul>
+</div>
+</div>
+</div>
+
+> **Fazit zu Vorlesung 07:** Die „Black Box" ist offen: Ein Neuronales Netz kombiniert einfache gewichtete Summen und nicht-lineare Knicke über die Kettenregel so geschickt, daß es eigene Merkmale direkt aus Rohdaten lernt.
+<!-- notes -->
+Ruhiger Bogen zum Abschluß: Alle Werkzeuge, die Studierende heute in PyTorch kennengelernt haben (`nn.Module`, `DataLoader`, `CrossEntropyLoss`, `AdamW`, `loss.backward()`, `Dropout`, `Early Stopping`), verwenden wir nächste Woche eins zu eins weiter!
+:::
+
+---
+
+## Literatur und weitere Links
+
+*Stufe 2/3: Verifizierte Primärquellen, Open-Access-Lehrbücher & interaktive Ressourcen*
+
+<!-- bibliography -->
+
+### Kommentierte Leseempfehlungen für Studierende
+
+- **S. J. D. Prince (2023), *Understanding Deep Learning* (MIT Press) [@prince2023udl]:** Herausragend illustriertes, modernes Lehrbuch, das vom Autor offiziell als **kostenloses PDF samt interaktiven Python-Notebooks** bereitgestellt wird und den Bogen von flachen Netzen und Backpropagation bis zu Transformern besonders anschaulich spannt.
+- **A. Zhang, Z. C. Lipton, M. Li & A. J. Smola (2023), *Dive into Deep Learning* (Cambridge University Press) [@zhang2023d2l] & S. Raschka, Y. Liu, V. Mirjalili (2022), *Machine Learning with PyTorch and Scikit-Learn* [@raschka2022pytorch]:** Zwei erstklassige Praxiswerke für sauberen PyTorch-Code (*Dive into Deep Learning* ist auf `d2l.ai` komplett frei mit ausführbaren Notebooks verfügbar).
+- **I. Goodfellow, Y. Bengio & A. Courville (2016), *Deep Learning* (MIT Press) [@goodfellow2016deeplearning]:** Das klassische mathematische Referenzwerk zu Feedforward-Netzen, Optimierung und Regularisierung (auf `deeplearningbook.org` frei im Browser lesbar).
+- **D. E. Rumelhart, G. E. Hinton & R. J. Williams (1986), *Learning representations by back-propagating errors* [@rumelhart1986backprop] & J. Schmidhuber (2022), *Annotated History of Modern AI and Deep Learning* [@schmidhuber2022history]:** Der historische vierseitige *Nature*-Artikel zum Repräsentationslernen zusammen mit Schmidhubers quellenkritischer Chronologie der tatsächlichen Erstentdeckungen (Ivakhnenko 1965, Fukushima 1969, Linnainmaa 1970, Werbos 1974, Hanson 1990, Highway Networks 2015).
+
+### Weitere geprüfte Links
+
+- **TensorFlow Playground (Daniel Smilkov & Shan Carter): Visueller Browser-Sandkasten für Schichten, Knoten und Aktivierungsfunktionen:** [https://playground.tensorflow.org/](https://playground.tensorflow.org/)
+- **3Blue1Brown (Grant Sanderson): *But what is a neural network?* & *What is backpropagation really doing?* (visuelle Video-Einführung):** [https://www.3blue1brown.com/topics/neural-networks](https://www.3blue1brown.com/topics/neural-networks)
+- **Simon J. D. Prince: *Understanding Deep Learning* (freies Buch-PDF & interaktive Colab-Notebooks):** [https://udlbook.github.io/udlbook/](https://udlbook.github.io/udlbook/)
+- **Offizielle PyTorch-Einsteiger-Tutorials (*Learn the Basics*):** [https://pytorch.org/tutorials/beginner/basics/intro.html](https://pytorch.org/tutorials/beginner/basics/intro.html)
+- **Originaldatensatz der Case Study (*UCI Human Activity Recognition Using Smartphones*, Anguita u. a. 2013, CC BY 4.0):** [https://doi.org/10.24432/C54S4K](https://doi.org/10.24432/C54S4K)

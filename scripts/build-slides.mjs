@@ -231,7 +231,7 @@ function buildRoadmapSlide(allLectures, currentId, footerText, totalPages) {
   };
 }
 
-function buildBibliographySlide(orderedKeys, bibEntries, footerText, pageNum, totalPages) {
+function buildBibliographySlides(orderedKeys, bibEntries, footerText, startPageNum, totalPages) {
   const items = orderedKeys
     .map((key, idx) => {
       const entry = bibEntries.get(key);
@@ -248,22 +248,34 @@ function buildBibliographySlide(orderedKeys, bibEntries, footerText, pageNum, to
     })
     .filter(Boolean);
 
-  const denseClass = items.length > 15 ? ' ml-bib-dense' : '';
-  return {
-    frontmatter: `class: ml-bib-slide${denseClass}`,
-    body: [
-      '# Verwendete Quellen (IEEE)',
-      '## Klickbare Primärliteratur dieser Vorlesung',
-      '',
-      '<div class="ml-body">',
-      '<ul class="ml-bib-list">',
-      ...items,
-      '</ul>',
-      '</div>',
-      '',
-      `<div class="ml-footer"><span>${footerText}</span><span>${pageNum} / ${totalPages}</span></div>`,
-    ].join('\n'),
-  };
+  if (items.length === 0) return [];
+  const maxPerSlide = 22;
+  const numSlides = Math.ceil(items.length / maxPerSlide);
+  const chunkSize = Math.ceil(items.length / numSlides);
+  const slides = [];
+
+  for (let p = 0; p < numSlides; p++) {
+    const chunk = items.slice(p * chunkSize, (p + 1) * chunkSize);
+    const denseClass = chunk.length > 14 ? ' ml-bib-dense' : '';
+    const partSuffix = numSlides > 1 ? ` (Teil ${p + 1}/${numSlides})` : '';
+    const pageNum = startPageNum + p;
+    slides.push({
+      frontmatter: `class: ml-bib-slide${denseClass}`,
+      body: [
+        `# Verwendete Quellen (IEEE)${partSuffix}`,
+        '## Klickbare Primärliteratur dieser Vorlesung',
+        '',
+        '<div class="ml-body">',
+        '<ul class="ml-bib-list">',
+        ...chunk,
+        '</ul>',
+        '</div>',
+        '',
+        `<div class="ml-footer"><span>${footerText}</span><span>${pageNum} / ${totalPages}</span></div>`,
+      ].join('\n'),
+    });
+  }
+  return slides;
 }
 
 function joinSlidevSlides(cover, slides) {
@@ -312,8 +324,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
     if (extracted.length === 0) continue;
 
     const { keyToNum, orderedKeys } = collectCitationsInOrder(lec.raw);
-    const hasBibSlide = orderedKeys.length > 0;
-    const totalPages = extracted.length + 2 + (hasBibSlide ? 1 : 0);
+    const bibSlideCount = orderedKeys.length > 0 ? Math.ceil(orderedKeys.length / 22) : 0;
+    const totalPages = extracted.length + 2 + bibSlideCount;
     const totalMinutes = extracted.reduce(
       (sum, s) => sum + (parseFloat(s.attrs.minutes || '0') || 0),
       0
@@ -352,9 +364,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
     const bodySlides = extracted.map((s, idx) =>
       formatSlide(s, footerText, idx + 3, totalPages, keyToNum, bibEntries)
     );
-    const tailSlides = hasBibSlide
-      ? [buildBibliographySlide(orderedKeys, bibEntries, footerText, totalPages, totalPages)]
-      : [];
+    const tailSlides =
+      bibSlideCount > 0
+        ? buildBibliographySlides(
+            orderedKeys,
+            bibEntries,
+            footerText,
+            extracted.length + 3,
+            totalPages
+          )
+        : [];
 
     const deckContent = joinSlidevSlides(coverFrontmatter, [roadmap, ...bodySlides, ...tailSlides]);
     const deckFile = `${lec.slug}.slides.md`;

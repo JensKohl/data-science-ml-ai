@@ -25,7 +25,7 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Datenleck (Data Leakage) | Data Leakage | 06 | Unbeabsichtigtes Einfließen von Ziel- oder Testinformation |
 | Datendrift (Data Drift) | Data Drift | 06 | Veränderung realer Eingabedaten nach dem Modell-Deployment |
 | Machine Learning Operations (MLOps) | Machine Learning Operations (MLOps) | 06 | Betrieb, Überwachung und Aktualisierung produktiver ML-Modelle |
-| Modelldestillation | Model Distillation | 01 / 07 | Kleines Modell lernt das Verhalten eines großen Modells nachzuahmen |
+| Modelldestillation | Model Distillation | 01 / 11 | Kleines Modell lernt das Verhalten eines großen Modells nachzuahmen |
 | Verzerrung (Bias) | Bias | 06 / 09 | Systematischer Fehler (statistisch oder gesellschaftlich) |
 | Erklärbare KI (Explainable AI, XAI) | Explainable AI (XAI) | 09 | Verfahren zur Nachvollziehbarkeit von Modellentscheidungen |
 | Halluzination | Hallucination | 11 | Plausibel klingende, faktisch falsche Modellausgabe |
@@ -72,3 +72,19 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Satz von Bayes | Bayes' Theorem | 06 | Regel zur Aktualisierung einer A-priori-Wahrscheinlichkeit anhand neuer Evidenz |
 | Prävalenz-Falle | Base-Rate Fallacy | 06 | Fehleinschätzung positiver Testergebnisse durch Vernachlässigung einer niedrigen Grundhäufigkeit |
 | Konzeptdrift | Concept Drift | 06 | Zeitliche Veränderung des Zusammenhangs $P(y \mid X)$ zwischen Merkmalen und Zielgröße |
+| Künstliches Neuronales Netz (KNN) | Artificial Neural Network (ANN) | 07 | Vernetztes Modell aus geschichteten, differenzierbaren Rechenknoten |
+| Künstliches Neuron (Perzeptron) | Artificial Neuron (Perceptron) | 07 | Einzelknoten, der eine gewichtete Eingabesumme plus Bias durch eine Aktivierungsfunktion schickt |
+| Mehrschichtiges Perzeptron (MLP) | Multi-Layer Perceptron (MLP) | 07 | Vollvernetztes Feedforward-Netz mit mindestens einer verdeckten Schicht |
+| Verdeckte Schicht | Hidden Layer | 07 | Zwischenschicht zwischen Eingabe- und Ausgabeschicht zum Lernen interner Repräsentationen |
+| Vollvernetzte Schicht | Fully Connected Layer (Dense Layer) | 07 | Schicht, in der jeder Knoten mit allen Knoten der Vorgängerschicht verbunden ist |
+| Aktivierungsfunktion | Activation Function | 07 | Nicht-lineare Funktion auf dem Knotenscore, ohne die tiefe Netze zu einem linearen Modell kollabieren |
+| Gleichrichter-Einheit (ReLU) | Rectified Linear Unit (ReLU) | 07 | Standard-Aktivierung $\text{ReLU}(z) = \max(0, z)$ für verdeckte Schichten |
+| Softmax-Funktion | Softmax Function | 07 | Normiert $K$ Rohscores (Logits) der Ausgabeschicht zu Klassenwahrscheinlichkeiten mit Summe $1$ |
+| Vorwärtsdurchlauf | Forward Pass | 07 | Schichtweise Berechnung der Modellvorhersage von den Eingaben bis zur Ausgabe |
+| Fehlerrückführung | Backpropagation | 07 | Effiziente Rückwärtsberechnung aller partiellen Verlust-Ableitungen über die Kettenregel |
+| Epoche | Epoch | 04 / 07 | Ein vollständiger Trainingsdurchlauf über sämtliche Beispiele der Trainingsmenge |
+| Mini-Batch & Batch-Größe | Mini-Batch & Batch Size | 04 / 07 | Teilpaket von Trainingsbeispielen (z. B. $32$ oder $64$), pro dem ein Gradienten-Update erfolgt |
+| Optimierer (Adam / AdamW) | Optimizer (Adam / AdamW) | 07 | Verfahren zur Anpassung der Modellgewichte anhand geglätteter Gradienten und entkoppeltem Weight Decay |
+| Dropout | Dropout | 07 | Zufälliges Ausblenden eines Anteils $p$ der Knoten pro Trainings-Batch gegen Overfitting |
+| Frühzeitiger Abbruch | Early Stopping | 07 | Beenden des Trainings, sobald sich der Validierungsverlust über mehrere Epochen nicht mehr verbessert |
+| Verschwindende Gradienten | Vanishing Gradients | 07 | Exponentielles Schrumpfen rückpropagierter Ableitungen in tiefen Netzen, insbesondere bei Sigmoid/Tanh |

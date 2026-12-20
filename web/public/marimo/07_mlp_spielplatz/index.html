@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neuronale Netze: Interaktiver MLP- &amp; Backpropagation-Spielplatz</title>
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f4f5f6; --border: #d8dce0; --heading: #333537; --text: #585c60;
+      --muted: #7c8288; --accent: #2c5f76; --accent-dark: #1f485b; --teal: #2c7a6b; --amber: #b8732a; --warn: #c0483a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px 16px; font-family: system-ui, -apple-system, 'DM Sans', sans-serif;
+      background: var(--bg); color: var(--text); font-size: 13.5px; line-height: 1.45; }
+
+    /* Compact Slidev embed mode (fits 336px iframe cleanly with 0px clipping) */
+    body.slide-embed { padding: 3px 8px; font-size: 10.3px; overflow: hidden; }
+    body.slide-embed .tabs, body.slide-embed #tab-code, body.slide-embed .intro, body.slide-embed .note { display: none; }
+    body.slide-embed .grid { grid-template-columns: 282px 1fr; gap: 9px; align-items: start; }
+    body.slide-embed .panel { padding: 5px 7px; }
+    body.slide-embed .control { margin-bottom: 3px; }
+    body.slide-embed .slider-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    body.slide-embed .control label { font-size: 9.1px; margin-bottom: 1px; }
+    body.slide-embed select { padding: 2px 5px; font-size: 9.5px; }
+    body.slide-embed .btn-row { gap: 4px; margin: 3px 0; }
+    body.slide-embed .action-btn { padding: 2px 6px; font-size: 9.4px; }
+    body.slide-embed .metrics { grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 3px; }
+    body.slide-embed .metric { padding: 2px 5px; }
+    body.slide-embed .metric-lbl { font-size: 7.7px; }
+    body.slide-embed .metric-val { font-size: 10.2px !important; line-height: 1.15; }
+    body.slide-embed .plot-wrap { padding: 4px 6px; }
+    body.slide-embed .canvas-row { gap: 8px; }
+    body.slide-embed canvas#boundary-cv { width: 176px; height: 176px; }
+    body.slide-embed svg#loss-svg { max-height: 176px; }
+    body.slide-embed .explain-box { margin-top: 4px; padding: 4px 7px; font-size: 9.0px; line-height: 1.2; }
+
+    .intro { margin: 0 0 10px; color: var(--heading); font-size: 13px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 11px; border-bottom: 1px solid var(--border); padding-bottom: 8px; flex-wrap: wrap; }
+    .tab-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface);
+      color: var(--heading); font-weight: 600; font-size: 12.5px; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .grid { display: grid; grid-template-columns: 306px 1fr; gap: 15px; align-items: start; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 11px; }
+    .control { margin-bottom: 7px; }
+    .control label { display: flex; justify-content: space-between; font-size: 11.7px; font-weight: 600; color: var(--heading); margin-bottom: 2px; }
+    select { width: 100%; padding: 5px 7px; border: 1px solid var(--border); border-radius: 5px; background: #fff;
+      color: var(--heading); font-size: 11.8px; font-weight: 600; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; margin: 0; }
+    .btn-row { display: flex; gap: 6px; margin: 7px 0; }
+    .action-btn { flex: 1; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--accent);
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 11.8px; cursor: pointer; }
+    .action-btn.secondary { background: #fff; color: var(--accent-dark); border-color: var(--border); }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .metric { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
+    .metric-lbl { font-size: 9.4px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric-val { font-size: 13.6px; font-weight: 700; color: var(--heading); }
+    .metric-val.teal { color: var(--teal); }
+    .metric-val.amber { color: var(--amber); }
+    .metric-val.warn { color: var(--warn); }
+    .plot-wrap { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 9px; }
+    .canvas-row { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+    @media (max-width: 620px) { .canvas-row { grid-template-columns: 1fr; justify-items: center; } }
+    canvas#boundary-cv { width: 248px; height: 248px; border-radius: 6px; border: 1px solid var(--border); display: block; }
+    svg { width: 100%; height: auto; display: block; }
+    .explain-box { margin-top: 8px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 7px; padding: 8px 11px; font-size: 11.9px; color: var(--heading); }
+    .note { margin-top: 7px; font-size: 11.2px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .code-wrap { background: #1c1f23; color: #e6edf3; border-radius: 8px; padding: 14px; max-height: 450px; overflow: auto;
+      font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.55; white-space: pre; }
+  </style>
+</head>
+<body>
+  <p class="intro"><strong>Worum geht es?</strong> Trainieren Sie live im Browser ein eigenes <strong>Mehrschichtiges Perzeptron (MLP)</strong> per Backpropagation! Testen Sie, warum ein einzelnes Neuron (Logistische Regression) und ein tiefes Netz <em>ohne</em> Aktivierungsfunktion an <strong>XOR, Kreisen und Spiralen</strong> scheitern, wie <strong>ReLU-Schichten</strong> den Merkmalsraum falten und wie <strong>Lernrate &amp; Dropout</strong> die Entscheidungsgrenze stabilisieren.</p>
+
+  <div class="tabs">
+    <button id="tab-mlp" class="tab-btn active" type="button">1. Live-MLP &amp; Entscheidungsgrenze</button>
+    <button id="tab-code" class="tab-btn" type="button">PyTorch- / Marimo-Code</button>
+  </div>
+
+  <div id="view-mlp" class="grid">
+    <div class="panel">
+      <div class="control">
+        <label for="ds-sel"><span>2D-Muster (Aufgabe)</span></label>
+        <select id="ds-sel">
+          <option value="xor" selected>1. XOR-Quadrat (Minsky &amp; Papert 1969)</option>
+          <option value="circles">2. Konzentrische Kreise</option>
+          <option value="spirals">3. Zwei verschränkte Spiralen</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="arch-sel"><span>Netz-Architektur</span></label>
+        <select id="arch-sel">
+          <option value="0">1 Neuron (Log. Regression, 0 Hidden)</option>
+          <option value="8">Flaches MLP: 1 Hidden Layer (8 Knoten)</option>
+          <option value="12-8" selected>Tiefes MLP: 2 Hidden Layers (12 → 8)</option>
+          <option value="20-16">Breites MLP: 2 Hidden Layers (20 → 16)</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="act-sel"><span>Aktivierungsfunktion φ(z)</span></label>
+        <select id="act-sel">
+          <option value="relu" selected>ReLU: max(0, z) (Praxis-Standard)</option>
+          <option value="tanh">Tanh: (-1 bis +1, glatte Kurven)</option>
+          <option value="sigmoid">Sigmoid: (0 bis 1, flache Gradienten!)</option>
+          <option value="linear">KEINE / Linear (kollabiert zur Geraden!)</option>
+        </select>
+      </div>
+      <div class="slider-pair">
+        <div class="control">
+          <label for="lr-rng"><span>Lernrate η</span><span id="lr-val">0,020</span></label>
+          <input id="lr-rng" type="range" min="2" max="120" step="2" value="20" />
+        </div>
+        <div class="control">
+          <label for="do-rng"><span>Dropout p</span><span id="do-val">0,00</span></label>
+          <input id="do-rng" type="range" min="0" max="40" step="5" value="0" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btn-play" class="action-btn" type="button">▶ Trainieren</button>
+        <button id="btn-step" class="action-btn secondary" type="button">+25 Ep.</button>
+        <button id="btn-reset" class="action-btn secondary" type="button">↺ Neu</button>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="metric-lbl">Epoche / Parameter</div><div id="m-ep" class="metric-val">0 / 141</div></div>
+        <div class="metric"><div class="metric-lbl">Val-Loss (BCE)</div><div id="m-loss" class="metric-val amber">0,693</div></div>
+        <div class="metric"><div class="metric-lbl">Train-Genauigkeit</div><div id="m-tr" class="metric-val">50,0 %</div></div>
+        <div class="metric"><div class="metric-lbl">Val-Genauigkeit</div><div id="m-va" class="metric-val teal">50,0 %</div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="plot-wrap">
+        <div class="canvas-row">
+          <canvas id="boundary-cv" width="160" height="160"></canvas>
+          <svg id="loss-svg" viewBox="0 0 310 210" aria-label="Verlauf von Trainings- und Validierungsverlust"></svg>
+        </div>
+      </div>
+      <div id="explain" class="explain-box"></div>
+      <p class="note">Blaue Kreise = Klasse 0, rote Dreiecke = Klasse 1 (verrauschte Stichprobe: 140 Trainings- und 80 Validierungspunkte). Die gelbe Kontur markiert die gelernte Entscheidungsgrenze p = 0,50.</p>
+    </div>
+  </div>
+
+  <div id="view-code" class="hidden">
+    <div class="code-wrap">import torch
+import torch.nn as nn
+
+# Mehrschichtiges Perzeptron (MLP) in PyTorch mit ReLU und Dropout
+class SimpleMLP(nn.Module):
+    def __init__(self, in_features: int = 2, dropout: float = 0.2):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(in_features, 12),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.Linear(12, 8),
+            nn.ReLU(),
+            nn.Linear(8, 1),  # Binäre Klassifikation: 1 Logit-Ausgang
+        )
+
+    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+        return self.net(x)
+
+model = SimpleMLP(in_features=2, dropout=0.2)
+criterion = nn.BCEWithLogitsLoss()
+optimizer = torch.optim.AdamW(model.parameters(), lr=0.02, weight_decay=1e-2)
+
+# Die 5 kanonischen PyTorch-Zeilen pro Trainings-Batch:
+for epoch in range(200):
+    model.train()                       # Dropout aktivieren
+    optimizer.zero_grad()               # 1. Alte Gradienten löschen
+    logits = model(X_train)             # 2. Forward Pass
+    loss = criterion(logits, y_train)   # 3. Verlust messen
+    loss.backward()                     # 4. Backpropagation (Kettenregel)
+    optimizer.step()                    # 5. Gewichte aktualisieren</div>
+  </div>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get("embed") === "slide") {
+      document.body.classList.add("slide-embed");
+    }
+
+    // Deterministic PRNG (Mulberry32)
+    function mulberry32(a) {
+      return function() {
+        let t = a += 0x6D2B79F5;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function randn(rng) {
+      let u = 0, v = 0;
+      while (u === 0) u = rng();
+      while (v === 0) v = rng();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+
+    function makeDataset(kind) {
+      const rng = mulberry32(42);
+      const tr = [], va = [];
+      const total = 220;
+      for (let i = 0; i < total; i++) {
+        let x1, x2, y;
+        if (kind === "xor") {
+          const q = i % 4;
+          const cx = (q === 0 || q === 3) ? -0.95 : 0.95;
+          const cy = (q === 0 || q === 1) ? -0.95 : 0.95;
+          y = (q === 1 || q === 3) ? 1 : 0; // (-,-)=0, (+,+)=0 is q=0,2 -> wait: q0(-,-)=0, q2(+,+)=0, q1(+,-)=1, q3(-,+)=1
+          x1 = cx + randn(rng) * 0.30;
+          x2 = cy + randn(rng) * 0.30;
+        } else if (kind === "circles") {
+          y = i % 2;
+          const r = (y === 0 ? 0.45 : 1.22) + randn(rng) * 0.16;
+          const a = rng() * Math.PI * 2;
+          x1 = r * Math.cos(a);
+          x2 = r * Math.sin(a);
+        } else {
+          y = i % 2;
+          const frac = Math.floor(i / 2) / (total / 2);
+          const r = 0.20 + frac * 1.32;
+          const theta = frac * 2.55 * Math.PI + (y === 1 ? Math.PI : 0) + randn(rng) * 0.15;
+          x1 = r * Math.cos(theta);
+          x2 = r * Math.sin(theta);
+        }
+        const pt = { x: [x1, x2], y };
+        if (i < 140) tr.push(pt); else va.push(pt);
+      }
+      return { tr, va };
+    }
+
+    // Lightweight MLP with Adam optimizer in pure JS
+    class TinyMLP {
+      constructor(sizes, act, seed = 7) {
+        this.sizes = sizes;
+        this.act = act;
+        const rng = mulberry32(seed);
+        this.W = []; this.b = [];
+        this.mW = []; this.vW = []; this.mb = []; this.vb = [];
+        this.t = 0;
+        this.paramCount = 0;
+        for (let l = 0; l < sizes.length - 1; l++) {
+          const fanIn = sizes[l], fanOut = sizes[l + 1];
+          const scale = act === "relu" ? Math.sqrt(2.0 / fanIn) : Math.sqrt(1.0 / fanIn);
+          const wl = [], mwl = [], vwl = [];
+          for (let j = 0; j < fanOut; j++) {
+            const row = [], mrow = [], vrow = [];
+            for (let k = 0; k < fanIn; k++) {
+              row.push(randn(rng) * scale);
+              mrow.push(0); vrow.push(0);
+              this.paramCount++;
+            }
+            wl.push(row); mwl.push(mrow); vwl.push(vrow);
+          }
+          const bl = new Array(fanOut).fill(0);
+          this.paramCount += fanOut;
+          this.W.push(wl); this.b.push(bl);
+          this.mW.push(mwl); this.vW.push(vwl);
+          this.mb.push(new Array(fanOut).fill(0));
+          this.vb.push(new Array(fanOut).fill(0));
+        }
+        this.dropRng = mulberry32(99);
+      }
+
+      activate(z) {
+        if (this.act === "relu") return z > 0 ? z : 0;
+        if (this.act === "tanh") return Math.tanh(z);
+        if (this.act === "sigmoid") return 1 / (1 + Math.exp(-Math.max(-25, Math.min(25, z))));
+        return z;
+      }
+
+      activateGrad(z, a) {
+        if (this.act === "relu") return z > 0 ? 1 : 0;
+        if (this.act === "tanh") return 1 - a * a;
+        if (this.act === "sigmoid") return a * (1 - a);
+        return 1;
+      }
+
+      predictProb(x) {
+        let a = x;
+        const L = this.W.length;
+        for (let l = 0; l < L; l++) {
+          const next = new Array(this.W[l].length);
+          for (let j = 0; j < this.W[l].length; j++) {
+            let s = this.b[l][j];
+            const row = this.W[l][j];
+            for (let k = 0; k < row.length; k++) s += row[k] * a[k];
+            next[j] = (l === L - 1) ? (1 / (1 + Math.exp(-Math.max(-25, Math.min(25, s))))) : this.activate(s);
+          }
+          a = next;
+        }
+        return a[0];
+      }
+
+      trainEpoch(samples, lr, dropout) {
+        const L = this.W.length;
+        const gW = this.W.map(wl => wl.map(row => new Array(row.length).fill(0)));
+        const gb = this.b.map(bl => new Array(bl.length).fill(0));
+        const n = samples.length;
+
+        for (let s = 0; s < n; s++) {
+          const acts = [samples[s].x];
+          const zs = [];
+          const masks = [];
+          let a = samples[s].x;
+          for (let l = 0; l < L; l++) {
+            const fanOut = this.W[l].length;
+            const zl = new Array(fanOut);
+            const al = new Array(fanOut);
+            const ml = new Array(fanOut).fill(1);
+            const isOut = (l === L - 1);
+            for (let j = 0; j < fanOut; j++) {
+              let sum = this.b[l][j];
+              const row = this.W[l][j];
+              for (let k = 0; k < row.length; k++) sum += row[k] * a[k];
+              zl[j] = sum;
+              if (isOut) {
+                al[j] = 1 / (1 + Math.exp(-Math.max(-25, Math.min(25, sum))));
+              } else {
+                let v = this.activate(sum);
+                if (dropout > 0) {
+                  if (this.dropRng() < dropout) { ml[j] = 0; v = 0; }
+                  else { ml[j] = 1 / (1 - dropout); v *= ml[j]; }
+                }
+                al[j] = v;
+              }
+            }
+            zs.push(zl); acts.push(al); masks.push(ml);
+            a = al;
+          }
+
+          let delta = [acts[L][0] - samples[s].y]; // d(BCE)/d(logit)
+          for (let l = L - 1; l >= 0; l--) {
+            const prevA = acts[l];
+            for (let j = 0; j < delta.length; j++) {
+              gb[l][j] += delta[j] / n;
+              for (let k = 0; k < prevA.length; k++) {
+                gW[l][j][k] += (delta[j] * prevA[k]) / n;
+              }
+            }
+            if (l > 0) {
+              const prevFan = this.W[l - 1].length;
+              const nextDelta = new Array(prevFan).fill(0);
+              for (let k = 0; k < prevFan; k++) {
+                if (masks[l - 1][k] === 0) continue;
+                let sum = 0;
+                for (let j = 0; j < delta.length; j++) sum += this.W[l][j][k] * delta[j];
+                const rawA = dropout > 0 ? acts[l][k] / masks[l - 1][k] : acts[l][k];
+                nextDelta[k] = sum * this.activateGrad(zs[l - 1][k], rawA) * masks[l - 1][k];
+              }
+              delta = nextDelta;
+            }
+          }
+        }
+
+        // Adam update step with light weight decay
+        this.t++;
+        const b1 = 0.9, b2 = 0.999, eps = 1e-8, wd = 0.002;
+        const c1 = 1 - Math.pow(b1, this.t);
+        const c2 = 1 - Math.pow(b2, this.t);
+        for (let l = 0; l < L; l++) {
+          for (let j = 0; j < this.W[l].length; j++) {
+            this.mb[l][j] = b1 * this.mb[l][j] + (1 - b1) * gb[l][j];
+            this.vb[l][j] = b2 * this.vb[l][j] + (1 - b2) * gb[l][j] * gb[l][j];
+            this.b[l][j] -= lr * (this.mb[l][j] / c1) / (Math.sqrt(this.vb[l][j] / c2) + eps);
+            for (let k = 0; k < this.W[l][j].length; k++) {
+              const g = gW[l][j][k];
+              this.mW[l][j][k] = b1 * this.mW[l][j][k] + (1 - b1) * g;
+              this.vW[l][j][k] = b2 * this.vW[l][j][k] + (1 - b2) * g * g;
+              this.W[l][j][k] = this.W[l][j][k] * (1 - lr * wd)
+                - lr * (this.mW[l][j][k] / c1) / (Math.sqrt(this.vW[l][j][k] / c2) + eps);
+            }
+          }
+        }
+      }
+    }
+
+    function evalSet(net, pts) {
+      let loss = 0, ok = 0;
+      for (const p of pts) {
+        const pr = Math.min(1 - 1e-6, Math.max(1e-6, net.predictProb(p.x)));
+        loss += -(p.y * Math.log(pr) + (1 - p.y) * Math.log(1 - pr));
+        if ((pr >= 0.5 ? 1 : 0) === p.y) ok++;
+      }
+      return { loss: loss / pts.length, acc: (ok / pts.length) * 100 };
+    }
+
+    const dsSel = document.getElementById("ds-sel");
+    const archSel = document.getElementById("arch-sel");
+    const actSel = document.getElementById("act-sel");
+    const lrRng = document.getElementById("lr-rng");
+    const doRng = document.getElementById("do-rng");
+    const btnPlay = document.getElementById("btn-play");
+    const btnStep = document.getElementById("btn-step");
+    const btnReset = document.getElementById("btn-reset");
+    const cv = document.getElementById("boundary-cv");
+    const ctx = cv.getContext("2d");
+    const lossSvg = document.getElementById("loss-svg");
+
+    let data = makeDataset("xor");
+    let net = null;
+    let epoch = 0;
+    let history = [];
+    let timer = null;
+
+    function parseSizes() {
+      const v = archSel.value;
+      if (v === "0") return [2, 1];
+      return [2, ...v.split("-").map(Number), 1];
+    }
+    function fmt(n, d = 1) { return n.toFixed(d).replace(".", ","); }
+
+    function resetAll(autoRun = 45) {
+      if (timer) { clearInterval(timer); timer = null; btnPlay.textContent = "▶ Trainieren"; }
+      data = makeDataset(dsSel.value);
+      net = new TinyMLP(parseSizes(), actSel.value, 17);
+      epoch = 0;
+      history = [];
+      recordMetrics();
+      if (autoRun > 0) stepEpochs(autoRun);
+      else renderAll();
+    }
+
+    function recordMetrics() {
+      const trM = evalSet(net, data.tr);
+      const vaM = evalSet(net, data.va);
+      history.push({ ep: epoch, trLoss: trM.loss, vaLoss: vaM.loss, trAcc: trM.acc, vaAcc: vaM.acc });
+      if (history.length > 180) history.shift();
+    }
+
+    function stepEpochs(k) {
+      const lr = Number(lrRng.value) / 1000;
+      const dp = Number(doRng.value) / 100;
+      for (let i = 0; i < k; i++) {
+        net.trainEpoch(data.tr, lr, dp);
+        epoch++;
+        if (i % 2 === 1 || i === k - 1) recordMetrics();
+      }
+      renderAll();
+    }
+
+    function renderCanvas() {
+      const W = cv.width, H = cv.height;
+      const G = 40;
+      const cellW = W / G, cellH = H / G;
+      const minC = -1.8, maxC = 1.8;
+      const gridP = [];
+      for (let gy = 0; gy < G; gy++) {
+        const row = [];
+        const x2 = maxC - ((gy + 0.5) / G) * (maxC - minC);
+        for (let gx = 0; gx < G; gx++) {
+          const x1 = minC + ((gx + 0.5) / G) * (maxC - minC);
+          const p = net.predictProb([x1, x2]);
+          row.push(p);
+          // Blend petrol-blue (#d5e8f2) to warm coral (#f7dad6)
+          const r = Math.round(213 + (247 - 213) * p);
+          const g = Math.round(232 + (218 - 232) * p);
+          const b = Math.round(242 + (214 - 242) * p);
+          ctx.fillStyle = `rgb(${r},${g},${b})`;
+          ctx.fillRect(gx * cellW, gy * cellH, Math.ceil(cellW), Math.ceil(cellH));
+        }
+        gridP.push(row);
+      }
+
+      // Draw p=0.50 contour cells
+      ctx.fillStyle = "#b8732a";
+      for (let gy = 0; gy < G - 1; gy++) {
+        for (let gx = 0; gx < G - 1; gx++) {
+          const a = gridP[gy][gx] >= 0.5;
+          if (a !== (gridP[gy][gx + 1] >= 0.5) || a !== (gridP[gy + 1][gx] >= 0.5)) {
+            ctx.fillRect(gx * cellW, gy * cellH, 2.5, 2.5);
+          }
+        }
+      }
+
+      // Draw points
+      const drawPts = (pts, isVal) => {
+        for (const p of pts) {
+          const px = ((p.x[0] - minC) / (maxC - minC)) * W;
+          const py = ((maxC - p.x[1]) / (maxC - minC)) * H;
+          ctx.lineWidth = isVal ? 1.5 : 0.9;
+          ctx.strokeStyle = isVal ? "#111827" : "#ffffff";
+          if (p.y === 0) {
+            ctx.fillStyle = "#2c5f76";
+            ctx.beginPath();
+            ctx.arc(px, py, isVal ? 3.2 : 3.6, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+          } else {
+            ctx.fillStyle = "#c0483a";
+            const s = isVal ? 3.6 : 4.0;
+            ctx.beginPath();
+            ctx.moveTo(px, py - s);
+            ctx.lineTo(px + s, py + s);
+            ctx.lineTo(px - s, py + s);
+            ctx.closePath();
+            ctx.fill(); ctx.stroke();
+          }
+        }
+      };
+      drawPts(data.tr, false);
+      drawPts(data.va, true);
+    }
+
+    function renderLossSvg() {
+      const W = 310, H = 210, padL = 36, padR = 12, padT = 22, padB = 28;
+      const pw = W - padL - padR, ph = H - padT - padB;
+      const maxL = Math.max(0.85, ...history.map(h => Math.max(h.trLoss, h.vaLoss)));
+      const n = Math.max(2, history.length);
+      const xAt = i => padL + (i / (n - 1)) * pw;
+      const yAt = v => padT + ph - (Math.min(maxL, Math.max(0, v)) / maxL) * ph;
+
+      let trPath = "", vaPath = "";
+      history.forEach((h, i) => {
+        const cmd = i === 0 ? "M" : "L";
+        trPath += `${cmd}${xAt(i).toFixed(1)},${yAt(h.trLoss).toFixed(1)} `;
+        vaPath += `${cmd}${xAt(i).toFixed(1)},${yAt(h.vaLoss).toFixed(1)} `;
+      });
+
+      lossSvg.innerHTML = `
+        <rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#f9fafb" stroke="#dde2e7"/>
+        <text x="${W / 2}" y="14" text-anchor="middle" font-size="10.8" font-weight="700" fill="#333537">Verlustverlauf (Cross-Entropy-Loss)</text>
+        <line x1="${padL}" y1="${yAt(0.693)}" x2="${W - padR}" y2="${yAt(0.693)}" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+        <text x="${W - padR - 3}" y="${yAt(0.693) - 3}" text-anchor="end" font-size="8.4" fill="#7c8288">Raten (0,69)</text>
+        <path d="${trPath}" fill="none" stroke="#2c5f76" stroke-width="2.1"/>
+        <path d="${vaPath}" fill="none" stroke="#2c7a6b" stroke-width="2.2" stroke-dasharray="4,2"/>
+        <line x1="${padL + 6}" y1="${padT + 10}" x2="${padL + 18}" y2="${padT + 10}" stroke="#2c5f76" stroke-width="2.2"/>
+        <text x="${padL + 22}" y="${padT + 13}" font-size="8.8" font-weight="700" fill="#2c5f76">Training</text>
+        <text x="${padL + 74}" y="${padT + 13}" font-size="8.8" font-weight="700" fill="#2c7a6b">- - Validierung</text>
+        <text x="${padL - 4}" y="${padT + 7}" text-anchor="end" font-size="8.5" fill="#7c8288">${fmt(maxL, 1)}</text>
+        <text x="${padL - 4}" y="${padT + ph}" text-anchor="end" font-size="8.5" fill="#7c8288">0,0</text>
+        <text x="${W / 2}" y="${H - 6}" text-anchor="middle" font-size="9.2" fill="#585c60">Trainingsverlauf bis Epoche ${epoch}</text>
+      `;
+    }
+
+    function renderAll() {
+      renderCanvas();
+      renderLossSvg();
+      const last = history[history.length - 1];
+      document.getElementById("lr-val").textContent = fmt(Number(lrRng.value) / 1000, 3);
+      document.getElementById("do-val").textContent = fmt(Number(doRng.value) / 100, 2);
+      document.getElementById("m-ep").textContent = `${epoch} / ${net.paramCount}`;
+      document.getElementById("m-loss").textContent = fmt(last.vaLoss, 3);
+      document.getElementById("m-tr").textContent = `${fmt(last.trAcc, 1)} %`;
+      const vaEl = document.getElementById("m-va");
+      vaEl.textContent = `${fmt(last.vaAcc, 1)} %`;
+      vaEl.className = "metric-val " + (last.vaAcc >= 85 ? "teal" : (last.vaAcc >= 68 ? "amber" : "warn"));
+
+      const ex = document.getElementById("explain");
+      if (archSel.value === "0") {
+        ex.innerHTML = "<strong>Diagnose (Einzelnes Neuron = Logistische Regression):</strong> Ohne Hidden Layer kann das Modell nur <em>eine einzige gerade Trennlinie</em> ziehen und bleibt bei XOR, Kreisen und Spiralen nahe 50–65 % stecken (Underfitting).";
+      } else if (actSel.value === "linear") {
+        ex.innerHTML = `<strong>Diagnose (Keine Nicht-Linearität!):</strong> Trotz <strong>${net.paramCount} Parametern</strong> kollabieren sämtliche linearen Schichten algebraisch wieder zu einer einzigen Geraden (W₂·(W₁·x) = W_gesamt·x). Schalten Sie auf <strong>ReLU</strong> um!`;
+      } else if (actSel.value === "sigmoid" && dsSel.value === "spirals") {
+        ex.innerHTML = "<strong>Diagnose (Sigmoid in Hidden Layers):</strong> Die flachen Ränder von Sigmoid (Steigung ≤ 0,25) bremsen den Gradientenfluß spürbar (<em>Vanishing Gradients</em>). Mit <strong>ReLU</strong> oder <strong>Tanh</strong> lernt das Netz die Spiralen wesentlich schneller.";
+      } else {
+        ex.innerHTML = `<strong>Diagnose (MLP mit ${actSel.value.toUpperCase()}):</strong> Die verdeckten Schichten falten den 2D-Raum in stückweise ${actSel.value === "relu" ? "lineare Knicke" : "glatte Kurven"} und trennen die Klassen mit <strong>${fmt(last.vaAcc, 1)} % Validierungs-Genauigkeit</strong>.`;
+      }
+    }
+
+    [dsSel, archSel, actSel].forEach(el => el.addEventListener("change", () => resetAll(55)));
+    lrRng.addEventListener("input", () => { document.getElementById("lr-val").textContent = fmt(Number(lrRng.value) / 1000, 3); });
+    doRng.addEventListener("input", () => { document.getElementById("do-val").textContent = fmt(Number(doRng.value) / 100, 2); });
+
+    btnPlay.addEventListener("click", () => {
+      if (timer) {
+        clearInterval(timer); timer = null;
+        btnPlay.textContent = "▶ Trainieren";
+      } else {
+        btnPlay.textContent = "⏸ Pause";
+        timer = setInterval(() => {
+          stepEpochs(4);
+          if (epoch >= 600) { clearInterval(timer); timer = null; btnPlay.textContent = "▶ Trainieren"; }
+        }, 65);
+      }
+    });
+    btnStep.addEventListener("click", () => stepEpochs(25));
+    btnReset.addEventListener("click", () => resetAll(0));
+
+    document.getElementById("tab-mlp").addEventListener("click", () => {
+      document.getElementById("tab-mlp").classList.add("active");
+      document.getElementById("tab-code").classList.remove("active");
+      document.getElementById("view-mlp").classList.remove("hidden");
+      document.getElementById("view-code").classList.add("hidden");
+    });
+    document.getElementById("tab-code").addEventListener("click", () => {
+      document.getElementById("tab-code").classList.add("active");
+      document.getElementById("tab-mlp").classList.remove("active");
+      document.getElementById("view-code").classList.remove("hidden");
+      document.getElementById("view-mlp").classList.add("hidden");
+    });
+
+    resetAll(55);
+  </script>
+</body>
+</html>
