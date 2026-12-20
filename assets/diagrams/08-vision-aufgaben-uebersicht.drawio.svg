@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 282" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="880" height="282" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="440" y="23" text-anchor="middle" font-size="13.6" font-weight="700" fill="#1e293b">Jenseits der Einzelbild-Klassifikation: Drei zentrale Aufgaben der modernen Computer Vision</text>
+
+  <!-- CARD 1: CLASSIFICATION -->
+  <rect x="18" y="40" width="268" height="198" rx="9" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.7"/>
+  <text x="152" y="60" text-anchor="middle" font-size="11.1" font-weight="700" fill="#1f485b">1. Bildklassifikation (VL 08)</text>
+  <text x="152" y="76" text-anchor="middle" font-size="9.1" font-weight="700" fill="#475569">Frage: „WAS ist auf dem Bild?“</text>
+
+  <!-- Illustration: single cell -->
+  <rect x="86" y="87" width="132" height="76" rx="6" fill="#1e293b"/>
+  <circle cx="152" cy="125" r="27" fill="#e5a3a3" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="161" cy="130" r="6.5" fill="#6b21a8"/>
+  <circle cx="155" cy="122" r="3.5" fill="#6b21a8"/>
+
+  <text x="152" y="181" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1f485b">Ausgabe: 1 Label je Gesamtbild</text>
+  <text x="152" y="197" text-anchor="middle" font-size="8.7" fill="#334155">z. B. „Infiziert: 99,1 % | Gesund: 0,9 %“</text>
+  <text x="152" y="214" text-anchor="middle" font-size="8.4" fill="#64748b">Typisch: ResNet, MobileNet, EfficientNet, ViT</text>
+  <text x="152" y="228" text-anchor="middle" font-size="8.4" fill="#64748b">(setzt bereits ausgeschnittene Objekte voraus)</text>
+
+  <!-- CARD 2: OBJECT DETECTION -->
+  <rect x="306" y="40" width="268" height="198" rx="9" fill="#fffaf3" stroke="#b8732a" stroke-width="1.7"/>
+  <text x="440" y="60" text-anchor="middle" font-size="11.1" font-weight="700" fill="#9a5b13">2. Objekterkennung (Detection)</text>
+  <text x="440" y="76" text-anchor="middle" font-size="9.1" font-weight="700" fill="#475569">Frage: „WAS befindet sich WO?“</text>
+
+  <!-- Illustration: blood smear with multiple cells & bounding boxes -->
+  <rect x="374" y="87" width="132" height="76" rx="6" fill="#f8e8ec" stroke="#cbd5e1"/>
+  <circle cx="403" cy="112" r="14" fill="#e5a3a3"/>
+  <rect x="387" y="96" width="32" height="32" fill="none" stroke="#2c7a6b" stroke-width="1.6"/>
+  <circle cx="448" cy="131" r="15" fill="#e5a3a3"/>
+  <circle cx="452" cy="133" r="4.5" fill="#6b21a8"/>
+  <rect x="431" y="114" width="34" height="34" fill="none" stroke="#c25447" stroke-width="2"/>
+  <circle cx="483" cy="109" r="13" fill="#e5a3a3"/>
+  <rect x="468" y="94" width="30" height="30" fill="none" stroke="#2c7a6b" stroke-width="1.6"/>
+
+  <text x="440" y="181" text-anchor="middle" font-size="9.3" font-weight="700" fill="#9a5b13">Ausgabe: Rahmen [x, y, b, h] + Klasse</text>
+  <text x="440" y="197" text-anchor="middle" font-size="8.7" fill="#334155">Findet Dutzende Objekte gleichzeitig in Echtzeit</text>
+  <text x="440" y="214" text-anchor="middle" font-size="8.4" fill="#64748b">Typisch: YOLO (Redmon et al. 2016), DETR</text>
+  <text x="440" y="228" text-anchor="middle" font-size="8.4" fill="#64748b">(Blutausstriche, Straßenverkehr, Logistik)</text>
+
+  <!-- CARD 3: SEGMENTATION -->
+  <rect x="594" y="40" width="268" height="198" rx="9" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.7"/>
+  <text x="728" y="60" text-anchor="middle" font-size="11.1" font-weight="700" fill="#1c5348">3. Bildsegmentierung</text>
+  <text x="728" y="76" text-anchor="middle" font-size="9.1" font-weight="700" fill="#475569">Frage: „WELCHES PIXEL gehört wozu?“</text>
+
+  <!-- Illustration: pixel-accurate contour masks -->
+  <rect x="662" y="87" width="132" height="76" rx="6" fill="#1e293b"/>
+  <ellipse cx="728" cy="125" rx="31" ry="25" fill="#34d399" fill-opacity="0.45" stroke="#34d399" stroke-width="2" stroke-dasharray="3,2"/>
+  <circle cx="737" cy="129" r="8" fill="#f87171" fill-opacity="0.85" stroke="#fecaca" stroke-width="1.5"/>
+
+  <text x="728" y="181" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1c5348">Ausgabe: Exakte Pixel-Maske je Objekt</text>
+  <text x="728" y="197" text-anchor="middle" font-size="8.7" fill="#334155">Mißt exakte Fläche, Form &amp; Grenzen</text>
+  <text x="728" y="214" text-anchor="middle" font-size="8.4" fill="#64748b">Typisch: U-Net, Segment Anything (SAM 2023)</text>
+  <text x="728" y="228" text-anchor="middle" font-size="8.4" fill="#64748b">(Tumorgrenzen, Chirurgie, Satellitenbilder)</text>
+
+  <!-- BOTTOM BAR -->
+  <rect x="18" y="247" width="844" height="25" rx="6" fill="#eef2f6" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="440" y="263" text-anchor="middle" font-size="9.3" fill="#334155"><tspan font-weight="700" fill="#1e293b">Gemeinsames Fundament:</tspan> Auch Objekterkenner (YOLO) und Segmentierungsnetze (SAM) nutzen intern dieselben vortrainierten CNN- oder ViT-Backbones!</text>
+</svg>

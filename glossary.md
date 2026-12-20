@@ -90,3 +90,13 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Verschwindende Gradienten | Vanishing Gradients | 07 | Exponentielles Schrumpfen rückpropagierter Ableitungen in tiefen Netzen, insbesondere bei Sigmoid/Tanh |
 | Repräsentationslernen (Automatische Merkmalsbildung) | Representation Learning | 07 | Selbständiges Lernen geeigneter interner Zwischenmerkmale direkt aus Rohdaten in den verdeckten Schichten |
 | Makro-F1 (Macro-F1) | Macro-Averaged F1 Score | 06 / 07 | Gleichgewichteter Durchschnitt der klassenweisen F1-Werte über alle $K$ Kategorien |
+| Faltungsnetz (CNN) | Convolutional Neural Network (CNN) | 08 | Auf Raster- und Bilddaten spezialisiertes tiefes Netz mit lokalen, geteilten Filtern (Weight Sharing) |
+| Faltungsschicht & Filterkern | Convolutional Layer & Kernel | 08 | Kleine lernbare Gewichtsmatrix (z. B. $3\times 3$), die per Skalarprodukt über das Bild gleitet |
+| Merkmalskarte | Feature Map (Activation Map) | 08 | Zweidimensionale Ausgabekarte eines CNN-Filters, die anzeigt, wo ein bestimmtes Muster im Bild auftritt |
+| Schrittweite & Rand-Auffüllung | Stride & Padding | 08 | Versatz des Faltungsfensters je Schritt (Stride) sowie Null-Rand um das Bild zum Erhalt der Bildgröße (Padding) |
+| Rezeptives Feld | Receptive Field | 08 | Bildausschnitt des Eingabebildes, der den Wert eines einzelnen Knotens in einer tieferen Schicht beeinflußt |
+| Pooling (Max-Pooling & Global Average Pooling) | Max-Pooling & Global Average Pooling (GAP) | 08 | Räumliche Verdichtung durch lokales Maximum ($2\times 2$) bzw. Mittelwert je ganzer Merkmalskarte vor dem Klassifikationskopf |
+| Datenaugmentierung | Data Augmentation | 08 | Erzeugung realitätsnaher Bildvarianten (Drehen, Spiegeln, Helligkeit) ausschließlich auf den Trainingsdaten gegen Overfitting |
+| Wissenstransfer & Nachtrainieren | Transfer Learning & Fine-Tuning | 08 | Übernahme eines auf Millionen Bildern vortrainierten Backbones (eingefroren oder mit kleiner Lernrate feinangepaßt) |
+| Domänenverschiebung | Domain Shift | 06 / 08 | Abweichung zwischen der Datenverteilung des Vortrainings (z. B. Alltagsfotos) und dem Ziel-Anwendungsfall (z. B. Mikroskopie) |
+| Vision Transformer (ViT) | Vision Transformer (ViT) | 08 / 10 | Bildarchitektur, die Fotos in feste Kacheln (z. B. $16\times 16$ Pixel-Patches) zerlegt und über Self-Attention verarbeitet |

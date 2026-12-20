@@ -35,4 +35,14 @@ $$\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} \qquad \text{bzw. in Funktio
   - **ReLU-Aktivierung ($a = \max(0, z)$):** $\frac{da}{dz} = 1$ für $z > 0$ und $\frac{da}{dz} = 0$ für $z < 0$.
   - **Sigmoid-Aktivierung ($a = \sigma(z) = \frac{1}{1 + e^{-z}}$):** $\frac{da}{dz} = \sigma(z)\cdot\bigl(1 - \sigma(z)\bigr) \in (0,\, 0{,}25]$.
 
+### Woche 8: Diskrete 2D-Faltung (Kreuzkorrelation) und Ausgabegrößen im CNN
+
+Für ein Einkanal-Bild $I \in \mathbb{R}^{H \times W}$ und einen Filterkern $K \in \mathbb{R}^{k \times k}$ berechnet eine `Conv2d`-Schicht an jeder Zielposition $(r, c)$ das verschobene Skalarprodukt (in Deep-Learning-Bibliotheken ohne Spiegelung des Kerns, formal also die **2D-Kreuzkorrelation**):
+
+$$Z_{r, c} = b + \sum_{u=0}^{k-1} \sum_{v=0}^{k-1} I_{\,r \cdot s + u,\, c \cdot s + v} \cdot K_{u, v}$$
+
+Bei Eingabegröße $H_{\text{ein}} \times W_{\text{ein}}$, Kernelgröße $k$, Null-Rand (*Padding*) $p$ und Schrittweite (*Stride*) $s$ beträgt die räumliche Ausgabegröße:
+
+$$H_{\text{aus}} = \left\lfloor \frac{H_{\text{ein}} + 2p - k}{s} \right\rfloor + 1, \qquad \text{Parameterzahl (`Conv2d`): } \bigl(C_{\text{ein}} \cdot k^2 + 1\bigr) \cdot C_{\text{aus}}$$
+
 *(Wird parallel zu den weiteren Vorlesungen ausgebaut.)*
