@@ -14,7 +14,10 @@ Aufruf: MPLCONFIGDIR=/tmp/mpl .venv/bin/python assets/figures/src/08_generate_fi
 """
 from __future__ import annotations
 import json
+import os
 from pathlib import Path
+
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/mpl")
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -144,7 +147,7 @@ def build_malaria_grid_figure() -> None:
     for col_idx in range(4):
         for row_idx, (p, tag, col) in enumerate([
             (hlt_files[col_idx], "Gesund (Uninfected)", C_TEAL),
-            (inf_files[col_idx], "Infiziert (Parasitized)", C_WARN),
+            (inf_files[col_idx], "Infiziert (Parasitized)", C_AMBER),
         ]):
             ax = axes[row_idx, col_idx]
             im = Image.open(p).convert("RGB")
@@ -223,7 +226,7 @@ def build_backbone_map_figure() -> None:
     # Official torchvision ImageNet-1K V1 weights specifications
     models_spec = [
         ("AlexNet (2012)", 61.1, 56.52, C_SLATE, (12, -6)),
-        ("VGG16 (2015)", 138.4, 71.59, C_WARN, (-118, -10)),
+        ("VGG16 (2015)", 138.4, 71.59, "#8d7bb8", (-118, -10)),
         ("ResNet50 (2016)", 25.6, 76.13, C_BLUE, (11, -11)),
         ("MobileNetV2 (2018)", 3.5, 71.88, C_TEAL, (10, -10)),
         ("EfficientNet-B0 (2019)", 5.3, 77.69, C_TEAL, (10, 6)),
@@ -260,7 +263,7 @@ def build_backbone_map_figure() -> None:
         "MobileNetV2 Phase 1\n(nur neuer Kopf!)",
     ]
     bars_vals = [138.36, 25.56, 3.16, 1.68, 0.093730, 0.002562]
-    bars_cols = [C_WARN, C_SLATE, C_AMBER, C_BLUE, C_TEAL, C_TEAL]
+    bars_cols = ["#8d7bb8", C_SLATE, C_AMBER, C_BLUE, C_TEAL, C_TEAL]
 
     y_pos = np.arange(len(bars_labels))
     ax2.barh(y_pos, bars_vals, color=bars_cols, edgecolor="#ffffff", linewidth=0.8, height=0.58)
@@ -290,7 +293,7 @@ def build_malaria_benchmark_figure() -> None:
 
     order = [
         ("mlp_pixels", "1. Vollvernetztes MLP\n(64×64 Pixel flach, 3,18 Mio.)", C_SLATE),
-        ("mobilenetv2_wrong_norm", "2. MobileNetV2 Frozen\n(FALSCHE BGR-Skalierung!)", C_WARN),
+        ("mobilenetv2_wrong_norm", "2. MobileNetV2 Frozen\n(FALSCHE BGR-Skalierung!)", "#8d7bb8"),
         ("mobilenetv2_frozen", "3. MobileNetV2 Phase 1\n(Eingefroren · 2.562 Gew.)", C_AMBER),
         ("efficientnet_b0_frozen", "4. EfficientNet-B0 Phase 1\n(Eingefroren · 2.562 Gew.)", C_AMBER),
         ("cnn_gap_aug", "5. Eigenes CNN (GAP + Aug.)\n(93.730 Gewichte)", C_BLUE),
@@ -349,7 +352,7 @@ def build_malaria_benchmark_figure() -> None:
             val = int(cm[r_i, c_i])
             row_pct = 100.0 * val / max(1, cm[r_i].sum())
             is_fn = (r_i == 1 and c_i == 0)
-            tcol = "#ffb4a8" if is_fn else "#ffffff"
+            tcol = "#f3c978" if is_fn else "#ffffff"
             ax2.text(
                 c_i, r_i,
                 f"{fmt_int(val)}\n({fmt_dec(row_pct, 1)} %)\n{cell_names[r_i][c_i]}",
@@ -409,7 +412,104 @@ def build_vit_patches_figure() -> None:
     plt.close(fig)
 
 
+def build_rgb_tensor_strip_figure() -> None:
+    """Compact 4-stage visual strip for Slide 5/6: Photo -> 6x6 Pixel Numbers -> R, G, B Channels -> Normalized."""
+    inf_p = sorted(SAMPLES_DIR.glob("infected_*.png"))[0]
+    im_rgb = np.asarray(Image.open(inf_p).convert("RGB").resize((128, 128), Image.BILINEAR), dtype=np.uint8)
+
+    # Find parasite dark/purple hotspot for 6x6 zoom patch
+    green_ch = im_rgb[:, :, 1].astype(np.float32)
+    red_ch = im_rgb[:, :, 0].astype(np.float32)
+    mask_score = (red_ch - green_ch) + (200.0 - green_ch) * 0.5
+    mask_score[:20, :] = -999
+    mask_score[-20:, :] = -999
+    mask_score[:, :20] = -999
+    mask_score[:, -20:] = -999
+    cy, cx = np.unravel_index(int(np.argmax(mask_score)), mask_score.shape)
+    y0, x0 = max(0, cy - 3), max(0, cx - 3)
+    patch6 = im_rgb[y0:y0 + 6, x0:x0 + 6, :]
+
+    fig, axes = plt.subplots(
+        1, 4, figsize=(12.6, 2.55), dpi=160, gridspec_kw={"width_ratios": [1.0, 1.08, 1.38, 1.2]}
+    )
+    fig.patch.set_facecolor(BG_OUTER)
+
+    # Panel 1: Original RGB cell with zoom box
+    ax = axes[0]
+    ax.set_facecolor(BG_PANEL)
+    ax.imshow(im_rgb)
+    rect = plt.Rectangle((x0 - 0.5, y0 - 0.5), 6, 6, fill=False, edgecolor=C_AMBER, linewidth=2.0)
+    ax.add_patch(rect)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_color(C_BLUE)
+    ax.set_title("1. Farbbild (128×128)", color=TEXT_MAIN, fontsize=9.4, fontweight="bold", pad=5)
+    ax.set_xlabel("49.152 Farbwerte", color=TEXT_MUTED, fontsize=8.3, labelpad=4)
+
+    # Panel 2: 6x6 zoomed pixel values (Green channel 0..255)
+    ax = axes[1]
+    ax.set_facecolor(BG_PANEL)
+    ax.imshow(patch6)
+    for r in range(6):
+        for c in range(6):
+            val = int(patch6[r, c, 1])
+            lum = 0.299 * patch6[r, c, 0] + 0.587 * patch6[r, c, 1] + 0.114 * patch6[r, c, 2]
+            tc = "#11151c" if lum > 138 else "#ffffff"
+            ax.text(c, r, str(val), ha="center", va="center", fontsize=7.2, fontweight="bold", color=tc)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_color(C_AMBER)
+    ax.set_title("2. Lupe: 6×6 Pixel (0..255)", color=C_AMBER, fontsize=9.4, fontweight="bold", pad=5)
+    ax.set_xlabel("8-Bit Ganzzahlen je Kanal", color=TEXT_MUTED, fontsize=8.3, labelpad=4)
+
+    # Panel 3: 3 stacked RGB channel maps side by side
+    ax = axes[2]
+    ax.set_facecolor(BG_PANEL)
+    small = np.asarray(Image.fromarray(im_rgb).resize((64, 64), Image.BILINEAR), dtype=np.float32) / 255.0
+    gap = np.full((64, 4, 3), 0.11, dtype=np.float32)
+    r_vis = np.stack([small[:, :, 0], small[:, :, 0] * 0.22, small[:, :, 0] * 0.22], axis=-1)
+    g_vis = np.stack([small[:, :, 1] * 0.22, small[:, :, 1], small[:, :, 1] * 0.22], axis=-1)
+    b_vis = np.stack([small[:, :, 2] * 0.25, small[:, :, 2] * 0.35, small[:, :, 2]], axis=-1)
+    strip_rgb = np.concatenate([r_vis, gap, g_vis, gap, b_vis], axis=1)
+    ax.imshow(np.clip(strip_rgb, 0, 1))
+    ax.text(32, 57, "R", ha="center", va="center", color="#ffffff", fontsize=8.5, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.18", facecolor="#12161ccc", edgecolor="none"))
+    ax.text(32 + 68, 57, "G", ha="center", va="center", color="#ffffff", fontsize=8.5, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.18", facecolor="#12161ccc", edgecolor="none"))
+    ax.text(32 + 136, 57, "B", ha="center", va="center", color="#ffffff", fontsize=8.5, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.18", facecolor="#12161ccc", edgecolor="none"))
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_color(GRID_COL)
+    ax.set_title("3. PyTorch-Tensor (C=3, H, W)", color=TEXT_MAIN, fontsize=9.4, fontweight="bold", pad=5)
+    ax.set_xlabel("3 getrennte Helligkeitsgitter", color=TEXT_MUTED, fontsize=8.3, labelpad=4)
+
+    # Panel 4: Normalized distribution around 0
+    ax = axes[3]
+    style_ax(ax)
+    norm_vals = ((im_rgb.astype(np.float32) / 255.0) - np.array([0.485, 0.456, 0.406])) / np.array([0.229, 0.224, 0.225])
+    bins = np.linspace(-2.4, 2.4, 34)
+    ax.hist(norm_vals[:, :, 0].ravel(), bins=bins, alpha=0.55, color="#d49a45", label="R", density=True)
+    ax.hist(norm_vals[:, :, 1].ravel(), bins=bins, alpha=0.55, color=C_TEAL, label="G", density=True)
+    ax.hist(norm_vals[:, :, 2].ravel(), bins=bins, alpha=0.55, color=C_BLUE, label="B", density=True)
+    ax.axvline(0.0, color="#ffffff", linestyle="--", linewidth=1.1)
+    ax.set_xlim(-2.4, 2.4)
+    ax.set_yticks([])
+    ax.tick_params(axis="x", labelsize=8.0)
+    ax.set_title("4. Normiert: (x/255 − μ) / σ", color=C_TEAL, fontsize=9.4, fontweight="bold", pad=5)
+    ax.set_xlabel("Zentriert um 0 → stabile Gradienten", color=TEXT_MUTED, fontsize=8.3, labelpad=4)
+    leg = ax.legend(loc="upper left", frameon=False, fontsize=7.5, handlelength=1.0, labelcolor=TEXT_MAIN)
+
+    plt.tight_layout(pad=0.65)
+    fig.savefig(FIG_DIR / "08-bild-als-rgb-tensor.png", facecolor=BG_OUTER)
+    plt.close(fig)
+
+
 def main() -> None:
+    build_rgb_tensor_strip_figure()
     build_labrador_sobel_figure()
     build_malaria_grid_figure()
     build_augmentation_figure()

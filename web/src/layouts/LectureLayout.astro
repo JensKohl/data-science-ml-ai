@@ -30,6 +30,7 @@ const slidesHref =
   lecture.data.hasSlides && lecture.data.status === 'ready'
     ? `${base}/slides/${lecture.id}/`
     : undefined;
+const chapterKey = lecture.data.id;
 ---
 
 <BaseLayout title={`${lecture.data.id}: ${lecture.data.title}`} description={lecture.data.leitfrage}>
@@ -40,9 +41,95 @@ const slidesHref =
 
     <main class="lecture-main flex-1 min-w-0 px-4 md:px-6 lg:px-8 py-6 md:py-8">
       <div class="bg-white dark:bg-[var(--color-dark-surface)] border border-[var(--color-border)] dark:border-[var(--color-dark-border)] rounded-xl px-6 md:px-10 py-8 md:py-10 shadow-xs">
-        <!-- Act / Part Banner -->
-        <div class="mb-8 pb-6 border-b border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-sans">
+        <!-- Act / Part Banner with subtle thematic background watermark icon -->
+        <div class="relative overflow-hidden mb-8 pb-6 border-b border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+          <div aria-hidden="true" class="pointer-events-none select-none absolute -right-2 -top-1 text-[var(--color-terracotta)] dark:text-[#88d0ff] opacity-[0.075] dark:opacity-[0.11]">
+            {chapterKey === '08' ? (
+              <!-- Computer Vision: 3x3 convolution grid + camera/eye focus frame -->
+              <svg class="w-32 h-32 md:w-40 md:h-40" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3">
+                <rect x="14" y="18" width="60" height="60" rx="6" />
+                <line x1="34" y1="18" x2="34" y2="78" stroke-width="2" />
+                <line x1="54" y1="18" x2="54" y2="78" stroke-width="2" />
+                <line x1="14" y1="38" x2="74" y2="38" stroke-width="2" />
+                <line x1="14" y1="58" x2="74" y2="58" stroke-width="2" />
+                <rect x="34" y="38" width="40" height="40" rx="4" fill="currentColor" fill-opacity="0.18" stroke-width="3.2" />
+                <circle cx="88" cy="84" r="20" stroke-width="3.2" />
+                <circle cx="88" cy="84" r="8" fill="currentColor" fill-opacity="0.3" />
+                <path d="M58 62 L72 72" stroke-width="2.8" stroke-linecap="round" />
+              </svg>
+            ) : chapterKey === '07' ? (
+              <!-- Neural Networks: multi-layer nodes -->
+              <svg class="w-32 h-32 md:w-40 md:h-40" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6">
+                <line x1="24" y1="28" x2="60" y2="42" /><line x1="24" y1="60" x2="60" y2="42" />
+                <line x1="24" y1="60" x2="60" y2="78" /><line x1="24" y1="92" x2="60" y2="78" />
+                <line x1="60" y1="42" x2="96" y2="60" /><line x1="60" y1="78" x2="96" y2="60" />
+                <circle cx="24" cy="28" r="7" fill="currentColor" fill-opacity="0.2" />
+                <circle cx="24" cy="60" r="7" fill="currentColor" fill-opacity="0.2" />
+                <circle cx="24" cy="92" r="7" fill="currentColor" fill-opacity="0.2" />
+                <circle cx="60" cy="42" r="8" fill="currentColor" fill-opacity="0.25" />
+                <circle cx="60" cy="78" r="8" fill="currentColor" fill-opacity="0.25" />
+                <circle cx="96" cy="60" r="9" fill="currentColor" fill-opacity="0.3" />
+              </svg>
+            ) : chapterKey === '06' ? (
+              <!-- Model Evaluation: target bullseye -->
+              <svg class="w-32 h-32 md:w-40 md:h-40" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3">
+                <circle cx="64" cy="58" r="40" />
+                <circle cx="64" cy="58" r="25" />
+                <circle cx="64" cy="58" r="10" fill="currentColor" fill-opacity="0.28" />
+                <line x1="64" y1="10" x2="64" y2="26" /><line x1="64" y1="90" x2="64" y2="106" />
+                <line x1="16" y1="58" x2="32" y2="58" /><line x1="96" y1="58" x2="112" y2="58" />
+              </svg>
+            ) : chapterKey === '05' ? (
+              <!-- Classification: decision tree -->
+              <svg class="w-32 h-32 md:w-40 md:h-40" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.8">
+                <rect x="46" y="16" width="28" height="18" rx="4" fill="currentColor" fill-opacity="0.2" />
+                <path d="M60 34 L34 58 M60 34 L86 58 M34 74 L22 94 M34 74 L46 94 M86 74 L74 94 M86 74 L98 94" />
+                <rect x="20" y="58" width="28" height="16" rx="4" />
+                <rect x="72" y="58" width="28" height="16" rx="4" />
+                <circle cx="22" cy="98" r="6" fill="currentColor" fill-opacity="0.25" />
+                <circle cx="46" cy="98" r="6" /><circle cx="74" cy="98" r="6" />
+                <circle cx="98" cy="98" r="6" fill="currentColor" fill-opacity="0.25" />
+              </svg>
+            ) : chapterKey === '04' ? (
+              <!-- Regression: axes + scatter + fitted line -->
+              <svg class="w-32 h-32 md:w-40 md:h-40" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3">
+                <path d="M20 20 V98 H102" stroke-linecap="round" />
+                <line x1="26" y1="88" x2="96" y2="28" stroke-width="3.2" stroke-linecap="round" />
+                <circle cx="34" cy="76" r="4" fill="currentColor" />
+                <circle cx="50" cy="70" r="4" fill="currentColor" />
+                <circle cx="64" cy="52" r="4" fill="currentColor" />
+                <circle cx="80" cy="46" r="4" fill="currentColor" />
+                <circle cx="90" cy="30" r="4" fill="currentColor" />
+              </svg>
+            ) : chapterKey === '03' ? (
+              <!-- Unsupervised: 3 clusters -->
+              <svg class="w-32 h-32 md:w-40 md:h-40" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4">
+                <circle cx="40" cy="40" r="20" stroke-dasharray="5 4" />
+                <circle cx="84" cy="44" r="18" stroke-dasharray="5 4" />
+                <circle cx="62" cy="84" r="20" stroke-dasharray="5 4" />
+                <circle cx="36" cy="36" r="4" fill="currentColor" /><circle cx="45" cy="44" r="4" fill="currentColor" />
+                <circle cx="82" cy="40" r="4" fill="currentColor" /><circle cx="88" cy="49" r="4" fill="currentColor" />
+                <circle cx="58" cy="82" r="4" fill="currentColor" /><circle cx="68" cy="87" r="4" fill="currentColor" />
+              </svg>
+            ) : chapterKey === '02' ? (
+              <!-- Data Science: bars + magnifying glass -->
+              <svg class="w-32 h-32 md:w-40 md:h-40" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3">
+                <rect x="20" y="62" width="14" height="34" rx="2" fill="currentColor" fill-opacity="0.18" />
+                <rect x="42" y="42" width="14" height="54" rx="2" fill="currentColor" fill-opacity="0.24" />
+                <rect x="64" y="28" width="14" height="68" rx="2" fill="currentColor" fill-opacity="0.18" />
+                <circle cx="84" cy="52" r="18" fill="white" fill-opacity="0.1" />
+                <line x1="97" y1="65" x2="109" y2="77" stroke-width="4" stroke-linecap="round" />
+              </svg>
+            ) : (
+              <!-- General AI / Compass / Graph watermark -->
+              <svg class="w-32 h-32 md:w-40 md:h-40" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.8">
+                <circle cx="60" cy="60" r="40" />
+                <polygon points="60,28 72,60 60,92 48,60" fill="currentColor" fill-opacity="0.2" />
+                <circle cx="60" cy="60" r="5" fill="currentColor" />
+              </svg>
+            )}
+          </div>
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-2 font-sans">
             <span class="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta-dark)] dark:text-[var(--color-terracotta)]">
               {actMeta.label} · {actMeta.title}
             </span>

@@ -87,11 +87,11 @@
 
   <!-- BOTTOM HEAD: LEGACY FLATTEN TRAP -->
   <rect x="572" y="156" width="292" height="104" rx="9" fill="#fdf2f0" stroke="#c25447" stroke-width="1.7"/>
-  <text x="718" y="175" text-anchor="middle" font-size="10.4" font-weight="700" fill="#9f3226">Vorsicht Falle: Direktes Flatten + Dense(512)</text>
-  <text x="718" y="193" text-anchor="middle" font-size="8.9" fill="#334155">Klopft 128 × 16 × 16 = 32.768 Werte flach:</text>
-  <text x="718" y="209" text-anchor="middle" font-size="9.2" font-weight="700" fill="#9f3226">Linear(32.768 → 512) = 16.777.728 Parameter!</text>
-  <rect x="588" y="220" width="260" height="29" rx="5" fill="#ffffff" stroke="#c25447" stroke-width="1.2"/>
-  <text x="718" y="238" text-anchor="middle" font-size="8.8" font-weight="700" fill="#9f3226">&gt;99 % aller Gewichte im Kopf → starke Overfitting-Gefahr!</text>
+  <text x="718" y="175" text-anchor="middle" font-size="10.2" font-weight="700" fill="#9f3226">Vorsicht Falle: Direktes Flatten + Dense(512)</text>
+  <text x="718" y="193" text-anchor="middle" font-size="8.8" fill="#334155">Klopft 128 × 16 × 16 = 32.768 Werte flach:</text>
+  <text x="718" y="209" text-anchor="middle" font-size="9.0" font-weight="700" fill="#9f3226">Linear(32.768 → 512) = 16.777.728 Parameter!</text>
+  <rect x="580" y="220" width="276" height="29" rx="5" fill="#ffffff" stroke="#c25447" stroke-width="1.2"/>
+  <text x="718" y="238" text-anchor="middle" font-size="8.2" font-weight="700" fill="#9f3226">&gt;99 % der Gewichte im Kopf (Overfitting-Gefahr!)</text>
 
   <!-- BOTTOM BAR -->
   <rect x="16" y="271" width="848" height="25" rx="6" fill="#eef2f6" stroke="#cbd5e1" stroke-width="1.2"/>

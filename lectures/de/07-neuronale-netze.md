@@ -656,7 +656,7 @@ Diese vier Klicks in 90 Sekunden machen die Theorie der letzten 40 Minuten unver
 
 :::slides-only{layout="section" minutes="0.5"}
 # 4. Case Study & Praxis-Kompaß
-## Alltagsbewegungen mit Smartphone-Sensoren erkennen & Entscheidungshilfe für die Praxis
+## Aktivitätserkennung aus Smartphone-Rohdaten & wann tiefe Netze sinnvoll sind
 :::
 
 ### Ausgangslage: Alltagsaktivitäten direkt aus rohen Smartphone-Sensoren erkennen (UCI HAR)

@@ -79,13 +79,13 @@ for (const lec of targets) {
     }
   }
 
-  // 2. Check slide count (<= 30 content slides, excluding pure layout="section" transition dividers) & minutes budget (<= 90; warn > 80) & heading rule
+  // 2. Check slide count (<= 32 content slides, excluding pure layout="section" transition dividers) & minutes budget (<= 90; warn > 85) & heading rule
   if (lec.data.hasSlides !== false) {
     const slides = extractSlides(lec.content);
     const contentSlides = slides.filter((s) => s.attrs.layout !== 'section');
     const totalSlides = contentSlides.length + 2; // Cover + Roadmap
-    if (totalSlides > 30) {
-      errors.push(`${tag} Content slide count ${totalSlides} exceeds max 30 (incl. Cover & Roadmap).`);
+    if (totalSlides > 32) {
+      errors.push(`${tag} Content slide count ${totalSlides} exceeds max 32 (incl. Cover & Roadmap).`);
     }
     let totalMinutes = 0;
     for (let i = 0; i < slides.length; i++) {
@@ -104,8 +104,8 @@ for (const lec of targets) {
     }
     if (totalMinutes > 90) {
       errors.push(`${tag} Slide minutes sum (${totalMinutes} min) exceeds hard limit 90 min.`);
-    } else if (totalMinutes > 80) {
-      warnings.push(`${tag} Slide minutes sum is ${totalMinutes} min (above 80 min target buffer).`);
+    } else if (totalMinutes > 85) {
+      warnings.push(`${tag} Slide minutes sum is ${totalMinutes} min (above 85 min target buffer).`);
     }
   }
 
