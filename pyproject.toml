@@ -1,0 +1,28 @@
+[project]
+name = "data-science-ml-ai"
+version = "0.1.0"
+description = "Begleitende Python-Umgebung (Grafikskripte, Fallstudien & Notebooks) zum 13-Wochen-Kurs Einführung in Machine Learning & Künstliche Intelligenz"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "matplotlib>=3.10.0",
+    "mlxtend>=0.23.0",
+    "numpy>=2.0.0",
+    "openpyxl>=3.1.0",
+    "pandas>=2.2.0",
+    "pillow>=11.0.0",
+    "scikit-learn>=1.6.0",
+    "scipy>=1.14.0",
+    "seaborn>=0.13.0",
+    "shap>=0.46.0",
+    "torch>=2.5.0",
+    "torchvision>=0.20.0",
+    "tqdm>=4.66.0",
+    "umap-learn>=0.5.7",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29.0",
+    "marimo>=0.11.0",
+]

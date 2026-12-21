@@ -100,3 +100,17 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Wissenstransfer & Nachtrainieren | Transfer Learning & Fine-Tuning | 08 | Übernahme eines auf Millionen Bildern vortrainierten Backbones (eingefroren oder mit kleiner Lernrate feinangepaßt) |
 | Domänenverschiebung | Domain Shift | 06 / 08 | Abweichung zwischen der Datenverteilung des Vortrainings (z. B. Alltagsfotos) und dem Ziel-Anwendungsfall (z. B. Mikroskopie) |
 | Vision Transformer (ViT) | Vision Transformer (ViT) | 08 / 10 | Bildarchitektur, die Fotos in feste Kacheln (z. B. $16\times 16$ Pixel-Patches) zerlegt und über Self-Attention verarbeitet |
+| Erklärbare KI (XAI) | Explainable AI (XAI) | 09 | Methoden und Werkzeuge, die Entscheidungen komplexer ML-Modelle für Menschen nachvollziehbar und überprüfbar machen |
+| Intrinsische Interpretierbarkeit | Intrinsic Interpretability | 09 | Eigenschaft transparenter Modelle (z. B. lineare Regression, flacher Baum), deren Entscheidungslogik direkt aus den Parametern ablesbar ist |
+| Post-hoc-Erklärung | Post-hoc Explanation | 09 | Nachträgliche Erklärung eines bereits trainierten Black-Box-Modells über Störungen, Gradienten oder Shapley-Werte |
+| Clever-Hans-Effekt | Clever Hans Effect / Shortcut Learning | 08 / 09 | Modell löst eine Aufgabe scheinbar präzise über ein zufälliges Hintergrund- oder Geräte-Artefakt statt über das wahre Fachmerkmal |
+| Permutation Feature Importance | Permutation Feature Importance | 09 | Modellagnostisches Wichtigkeitsmaß: mißt den Güteverlust auf Testdaten, wenn eine Merkmalsspalte zufällig durchmischt wird |
+| LIME | Local Interpretable Model-agnostic Explanations | 09 | Erklärt eine Einzelvorhersage, indem lokal um den Punkt künstlich gestörte Nachbarn erzeugt und durch ein einfaches Ersatzmodell angenähert werden |
+| SHAP / Shapley-Wert | SHapley Additive exPlanations / Shapley Value | 09 | Spieltheoretische, exakt additive Aufteilung der Differenz zwischen Einzelvorhersage und Durchschnittsprognose auf alle Eingabemerkmale |
+| Kontrafaktische Erklärung | Counterfactual Explanation | 09 | Kleinste realistische Änderung der Eingabemerkmale, die das Modellurteil umkehren würde („Was müßte sich ändern, damit der Kredit bewilligt wird?“) |
+| Grad-CAM | Gradient-weighted Class Activation Mapping | 09 | Erzeugt auf CNNs eine Klassen-Aufmerksamkeitskarte durch Gewichtung der letzten Faltungskarten mit ihren global gemittelten Gradienten |
+| Proxy-Variable | Proxy Variable | 09 | Scheinbar neutrales Ersatzmerkmal (z. B. Wohnstatus oder kurze Beschäftigungsdauer), das ein gelöschtes geschütztes Merkmal indirekt rekonstruiert |
+| Demographische Parität | Demographic Parity / Statistical Parity | 09 | Gruppen-Fairness-Kriterium gleicher positiver Zuteilungs- bzw. Bewilligungsquoten über Gruppen hinweg |
+| Chancen- / Fehlerratengleichheit | Equalized Odds / Equal Opportunity | 09 | Gruppen-Fairness-Kriterium gleicher Richtig-Positiv- und/oder Falsch-Positiv-Raten über Gruppen hinweg |
+| Unmöglichkeitstheorem der Fairness | Fairness Impossibility Theorem | 09 | Mathematischer Satz: Bei unterschiedlichen Gruppen-Basisraten können Demographische Parität, Fehlerratengleichheit und Kalibrierung nicht zugleich exakt gelten |
+| EU-KI-Verordnung (EU AI Act) | EU Artificial Intelligence Act | 09 | Vierstufiger, nach dem Einsatzzweck abgestufter Rechtsrahmen der Europäischen Union für KI-Systeme (VO (EU) 2024/1689) |

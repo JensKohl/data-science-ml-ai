@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="880" height="340" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="440" y="23" text-anchor="middle" font-size="13.4" font-weight="700" fill="#1e293b">Der EU AI Act (VO (EU) 2024/1689 + Digital Omnibus 2026/1744): Risikobasierte KI-Regulierung</text>
+
+  <!-- LEVEL 1: UNACCEPTABLE RISK (Red reserved strictly for prohibited / legal danger!) -->
+  <polygon points="180,44 320,44 352,102 148,102" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="250" y="68" text-anchor="middle" font-size="9.8" font-weight="700" fill="#991b1b">1. Unannehmbares Risiko</text>
+  <text x="250" y="84" text-anchor="middle" font-size="8.7" font-weight="700" fill="#b91c1c">VERBOTEN (Art. 5)</text>
+  <rect x="488" y="46" width="372" height="54" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="502" y="64" font-size="8.9" font-weight="700" fill="#991b1b">Seit 2. Feb. 2025 verboten (+ KI-Kompetenzpflicht Art. 4):</text>
+  <text x="502" y="79" font-size="8.4" fill="#1e293b">Staatliches/privates Social Scoring, unterschwellige Manipulation, Ausnutzen</text>
+  <text x="502" y="92" font-size="8.4" fill="#1e293b">Verwundbarer, Emotionserkennung am Arbeitsplatz &amp; in Hochschulen/Schulen</text>
+
+  <!-- LEVEL 2: HIGH RISK -->
+  <polygon points="144,110 356,110 392,178 108,178" fill="#fef3c7" stroke="#b8732a" stroke-width="1.8"/>
+  <text x="250" y="137" text-anchor="middle" font-size="10.2" font-weight="700" fill="#9a5b13">2. Hohes Risiko</text>
+  <text x="250" y="153" text-anchor="middle" font-size="8.6" font-weight="700" fill="#9a5b13">STRENGE AUFLAGEN</text>
+  <text x="250" y="167" text-anchor="middle" font-size="8.2" fill="#78350f">(Art. 6, Anhang I &amp; III)</text>
+  <rect x="488" y="110" width="372" height="68" rx="7" fill="#fffaf3" stroke="#d99b52" stroke-width="1.4"/>
+  <text x="502" y="127" font-size="8.7" font-weight="700" fill="#9a5b13">Kredit-Scoring, Bewerbung (HR), Bildung &amp; Medizinprodukte:</text>
+  <text x="502" y="142" font-size="8.4" fill="#1e293b">Risikomanagement, Daten-Governance (Bias-Prüfung), techn. Doku, Logging,</text>
+  <text x="502" y="155" font-size="8.4" fill="#1e293b">Transparenz &amp; wirksame menschliche Aufsicht (Human-in-the-Loop, Art. 14).</text>
+  <text x="502" y="169" font-size="7.8" font-weight="700" fill="#78350f">Frist (VO 2026/1744): Anhang III ab 2. Dez. 2027 · Anhang I ab 2. Aug. 2028</text>
+
+  <!-- LEVEL 3: TRANSPARENCY / LIMITED RISK -->
+  <polygon points="104,186 396,186 432,244 68,244" fill="#dbeafe" stroke="#2c5f76" stroke-width="1.7"/>
+  <text x="250" y="210" text-anchor="middle" font-size="10.1" font-weight="700" fill="#1f485b">3. Transparenzrisiko (Begrenztes Risiko)</text>
+  <text x="250" y="227" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a8a">KENNZEICHNUNGSPFLICHT (Art. 50)</text>
+  <rect x="488" y="186" width="372" height="58" rx="7" fill="#f1f7fa" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="502" y="203" font-size="8.9" font-weight="700" fill="#1f485b">Anwendbar seit 2. Aug. 2026 (+ Allzweck-KI / GPAI seit 2. Aug. 2025):</text>
+  <text x="502" y="218" font-size="8.4" fill="#1e293b">Chatbots müssen sich als KI zu erkennen geben; KI-generierte Audio-, Bild-,</text>
+  <text x="502" y="232" font-size="8.4" fill="#1e293b">Video- &amp; Nachrichtentexte (Deepfakes) müssen maschinenlesbar markiert sein</text>
+
+  <!-- LEVEL 4: MINIMAL RISK -->
+  <polygon points="64,252 436,252 470,304 30,304" fill="#dcfce7" stroke="#2c7a6b" stroke-width="1.7"/>
+  <text x="250" y="275" text-anchor="middle" font-size="10.2" font-weight="700" fill="#14532d">4. Minimales oder kein spezifisches Risiko</text>
+  <text x="250" y="292" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1c5348">FREI EINSETZBAR (Großteil aller Alltags-ML-Systeme)</text>
+  <rect x="488" y="252" width="372" height="52" rx="7" fill="#f1f8f6" stroke="#86efac" stroke-width="1.4"/>
+  <text x="502" y="270" font-size="8.9" font-weight="700" fill="#14532d">Keine zusätzlichen AI-Act-Zulassungspflichten (freiwillige Verhaltenskodizes):</text>
+  <text x="502" y="285" font-size="8.4" fill="#1e293b">Spam-Filter, Lagerbestands-Prognose, Empfehlungssysteme im Handel, Spiele-KI.</text>
+  <text x="502" y="298" font-size="8.2" font-weight="700" fill="#1c5348">Wichtig: Allgemeines Recht (insb. DSGVO Art. 22 &amp; Urheberrecht) gilt weiterhin!</text>
+
+  <!-- Connectors -->
+  <line x1="336" y1="73" x2="486" y2="73" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <line x1="374" y1="144" x2="486" y2="144" stroke="#b8732a" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <line x1="414" y1="215" x2="486" y2="215" stroke="#2c5f76" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <line x1="453" y1="278" x2="486" y2="278" stroke="#2c7a6b" stroke-width="1.4" stroke-dasharray="3,2"/>
+
+  <!-- Bottom takeaway -->
+  <rect x="20" y="311" width="840" height="22" rx="5" fill="#eef2f6" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="440" y="325" text-anchor="middle" font-size="8.4" fill="#1e293b"><tspan font-weight="700" fill="#1f485b">Merksatz:</tspan> Reguliert wird der <tspan font-weight="700">Einsatzzweck</tspan> (nicht der Algorithmus): Dasselbe Boosting-Modell ist im Spam-Filter Stufe 4, im Kredit-Scoring Stufe 2!</text>
+</svg>

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fairness- &amp; Schwellenwert-Explorer (UCI German Credit)</title>
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f4f5f6; --border: #d8dce0; --heading: #333537; --text: #585c60;
+      --muted: #7c8288; --accent: #2c5f76; --accent-dark: #1f485b; --teal: #2c7a6b; --amber: #b8732a; --warn: #c0483a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 10px 12px; font-family: system-ui, -apple-system, "DM Sans", sans-serif;
+      background: var(--bg); color: var(--text); font-size: 13.2px; line-height: 1.42; }
+
+    /* Compact Slidev embed mode (fits 360-365px iframe cleanly with ample headroom) */
+    body.slide-embed { padding: 3px 6px; font-size: 9.8px; overflow: hidden; }
+    body.slide-embed .tabs, body.slide-embed #view-code, body.slide-embed .intro, body.slide-embed .note { display: none !important; }
+    body.slide-embed .grid { grid-template-columns: 268px 1fr; gap: 8px; align-items: start; }
+    body.slide-embed .panel { padding: 5px 7px; }
+    body.slide-embed .control { margin-bottom: 4px; }
+    body.slide-embed .control label { font-size: 8.8px; margin-bottom: 1px; }
+    body.slide-embed select, body.slide-embed .preset-btn { padding: 2px 5px; font-size: 8.5px; }
+    body.slide-embed .preset-grid { gap: 3px; margin-bottom: 4px; }
+    body.slide-embed .metrics { gap: 3px; margin-top: 4px; }
+    body.slide-embed .metric { padding: 2px 5px; }
+    body.slide-embed .metric-lbl { font-size: 7.2px; }
+    body.slide-embed .metric-val { font-size: 9.4px !important; line-height: 1.15; }
+    body.slide-embed .plot-wrap { padding: 3px 6px; }
+    body.slide-embed .legend-row { margin-bottom: 3px; padding: 2px 5px; font-size: 7.7px; gap: 7px; flex-wrap: nowrap; white-space: nowrap; }
+    body.slide-embed .legend-row .badge { font-size: 7.5px; padding: 0 5px; }
+    body.slide-embed .swatch { width: 8px; height: 8px; }
+    body.slide-embed .bars-grid { gap: 3px; }
+    body.slide-embed .crit-card { padding: 3px 6px; }
+    body.slide-embed .crit-head { font-size: 8.6px; margin-bottom: 2px; }
+    body.slide-embed .crit-head .badge { font-size: 8.0px; padding: 0 5px; }
+    body.slide-embed .bar-row { margin-bottom: 1px; font-size: 7.9px; }
+    body.slide-embed .bar-track { height: 8px; }
+    body.slide-embed .explain-box { margin-top: 3px; padding: 2px 6px; font-size: 8.0px; line-height: 1.18; }
+
+    .intro { margin: 0 0 9px; color: var(--heading); font-size: 13px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 7px; flex-wrap: wrap; }
+    .tab-btn { padding: 5px 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface);
+      color: var(--heading); font-weight: 600; font-size: 12.2px; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .grid { display: grid; grid-template-columns: 274px 1fr; gap: 12px; align-items: start; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+    .control { margin-bottom: 8px; }
+    .control label { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; color: var(--heading); margin-bottom: 2px; }
+    .control input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; margin: 2px 0; }
+    select { width: 100%; padding: 5px 7px; border: 1px solid var(--border); border-radius: 5px; background: #fff;
+      color: var(--heading); font-size: 11.5px; font-weight: 600; }
+    .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 7px; }
+    .preset-btn { padding: 4px 6px; border: 1px solid var(--border); border-radius: 5px; background: #fff;
+      color: var(--heading); font-size: 10.8px; font-weight: 600; cursor: pointer; text-align: center; }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 7px; }
+    .metric { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 5px 7px; }
+    .metric-lbl { font-size: 8.9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .metric-val { font-size: 12.2px; font-weight: 700; color: var(--heading); }
+    .metric-val.teal { color: var(--teal); }
+    .metric-val.amber { color: var(--amber); }
+
+    .plot-wrap { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 9px; min-width: 0; }
+    .legend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-bottom: 7px; padding: 4px 8px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 6px; font-size: 10.8px; color: var(--heading); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+    .swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
+    .swatch.young { background: var(--amber); }
+    .swatch.est { background: var(--accent); }
+    .bars-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .crit-card { background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; }
+    .crit-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.7px; font-weight: 700; color: var(--heading); margin-bottom: 5px; }
+    .badge { padding: 1px 7px; border-radius: 99px; font-size: 10.2px; font-weight: 700; }
+    .badge.ok { background: #dcfce7; color: #14532d; }
+    .badge.gap { background: #fef3c7; color: #9a5b13; }
+    .bar-row { display: grid; grid-template-columns: 136px 1fr 48px; align-items: center; gap: 7px; margin-bottom: 4px; font-size: 11.1px; color: var(--heading); }
+    .bar-track { width: 100%; height: 13px; background: #e5e8ec; border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 4px; transition: width 0.14s ease; }
+    .bar-fill.young { background: var(--amber); }
+    .bar-fill.est { background: var(--accent); }
+    .explain-box { margin-top: 8px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 7px; padding: 7px 10px; font-size: 11.5px; color: var(--heading); }
+    .note { margin-top: 6px; font-size: 11px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .code-wrap { background: #1c1f23; color: #e6edf3; border-radius: 8px; padding: 13px; max-height: 410px; overflow: auto;
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.7px; line-height: 1.5; white-space: pre; }
+  </style>
+</head>
+<body>
+  <p class="intro"><strong>Worum geht es?</strong> Erproben Sie auf den <strong>250 echten Testanträgen des UCI German Credit Datensatzes</strong> (Berufseinsteiger <code>≤ 25 J.</code> mit <code>42,6 %</code> Ausfall-Basisrate vs. Etablierte <code>&gt; 25 J.</code> mit <code>27,1 %</code> Basisrate) zwei Kernlektionen: Warum <strong>„Spalte Alter löschen“</strong> die Lücke wegen Proxy-Merkmalen nicht schließt, und warum nach dem <strong>Unmöglichkeitstheorem</strong> kein Schwellenwertpaar alle drei Fairness-Maße zugleich auf <code>0 %</code> Differenz bringt.</p>
+
+  <div class="tabs">
+    <button id="tab-sim" class="tab-btn active" type="button">1. Fairness-, Proxy- &amp; Schwellenwert-Explorer</button>
+    <button id="tab-code" class="tab-btn" type="button">Python-Code (Fairness-Audit &amp; SHAP)</button>
+  </div>
+
+  <div id="view-sim" class="grid">
+    <div class="panel">
+      <div class="control">
+        <label for="model-sel"><span>Modellvariante (250 echte Testfälle)</span></label>
+        <select id="model-sel">
+          <option value="age">1. Mit Merkmal Alter (Gradient Boosting)</option>
+          <option value="noage">2. Spalte Alter gelöscht (Proxy-Effekt!)</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label><span>Schnellwahl (Fairness-Ziel testen)</span></label>
+        <div class="preset-grid">
+          <button class="preset-btn" type="button" data-preset="std">Einheitlich (0,50)</button>
+          <button class="preset-btn" type="button" data-preset="dp">Gleiche Bewilligung</button>
+          <button class="preset-btn" type="button" data-preset="fpr">Gleiche Fehlablehn.</button>
+          <button class="preset-btn" type="button" data-preset="ppv">Gleiche Kalibrierung</button>
+        </div>
+      </div>
+
+      <div class="control">
+        <label for="th-young"><span>Risikoschwelle t<sub>Jung (≤25 J.)</sub></span><span id="val-ty">0,50</span></label>
+        <input id="th-young" type="range" min="0.20" max="0.70" step="0.01" value="0.50" />
+      </div>
+
+      <div class="control">
+        <label for="th-est"><span>Risikoschwelle t<sub>Etabliert (&gt;25 J.)</sub></span><span id="val-te">0,50</span></label>
+        <input id="th-est" type="range" min="0.20" max="0.70" step="0.01" value="0.50" />
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-lbl">Gesamt-Accuracy</div>
+          <div id="m-acc" class="metric-val">75,2 %</div>
+        </div>
+        <div class="metric">
+          <div class="metric-lbl">Basisraten (Ausfall)</div>
+          <div class="metric-val amber">42,6 % vs. 27,1 %</div>
+        </div>
+        <div class="metric">
+          <div class="metric-lbl">Erkannte Ausfälle</div>
+          <div id="m-rec" class="metric-val teal">41,3 %</div>
+        </div>
+        <div class="metric">
+          <div class="metric-lbl">Erfüllte Kriterien (|Δ|≤2,5%)</div>
+          <div id="m-sat" class="metric-val">0 von 3</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="plot-wrap">
+      <div class="legend-row" aria-label="Farblegende">
+        <span class="legend-item"><span class="swatch young"></span>Orange: Berufseinst. (≤ 25 J.)</span>
+        <span class="legend-item"><span class="swatch est"></span>Petrol: Etablierte (&gt; 25 J.)</span>
+        <span class="legend-item"><span class="badge ok">Grün</span> erfüllt (≤ 2,5 %)</span>
+        <span class="legend-item"><span class="badge gap">Gelb</span> Lücke (&gt; 2,5 %)</span>
+      </div>
+      <div class="bars-grid">
+        <div class="crit-card">
+          <div class="crit-head">
+            <span>1. Demographic Parity: Kredit-Bewilligungsquote P(ŷ = Kredit)</span>
+            <span id="b-dp" class="badge gap">|Δ| = 28,3 %-Pkt.</span>
+          </div>
+          <div class="bar-row">
+            <span>Berufseinst. (≤25 J.)</span>
+            <div class="bar-track"><div id="f-dp-y" class="bar-fill young" style="width:57%"></div></div>
+            <strong id="t-dp-y">57,4 %</strong>
+          </div>
+          <div class="bar-row">
+            <span>Etablierte (&gt;25 J.)</span>
+            <div class="bar-track"><div id="f-dp-e" class="bar-fill est" style="width:86%"></div></div>
+            <strong id="t-dp-e">85,7 %</strong>
+          </div>
+        </div>
+
+        <div class="crit-card">
+          <div class="crit-head">
+            <span>2. Equalized Odds: Fehlablehnung (FPR, max. Δ zu TPR)</span>
+            <span id="b-fpr" class="badge gap">|Δ| = 31,6 %-Pkt.</span>
+          </div>
+          <div class="bar-row">
+            <span>Berufseinst. (≤25 J.)</span>
+            <div class="bar-track"><div id="f-fpr-y" class="bar-fill young" style="width:37%"></div></div>
+            <strong id="t-fpr-y">37,0 %</strong>
+          </div>
+          <div class="bar-row">
+            <span>Etablierte (&gt;25 J.)</span>
+            <div class="bar-track"><div id="f-fpr-e" class="bar-fill est" style="width:5%"></div></div>
+            <strong id="t-fpr-e">5,4 %</strong>
+          </div>
+        </div>
+
+        <div class="crit-card">
+          <div class="crit-head">
+            <span>3. Predictive Parity (PPV): Tatsächliche Ausfälle unter Abgelehnten</span>
+            <span id="b-ppv" class="badge gap">|Δ| = 22,4 %-Pkt.</span>
+          </div>
+          <div class="bar-row">
+            <span>Berufseinst. (≤25 J.)</span>
+            <div class="bar-track"><div id="f-ppv-y" class="bar-fill young" style="width:50%"></div></div>
+            <strong id="t-ppv-y">50,0 %</strong>
+          </div>
+          <div class="bar-row">
+            <span>Etablierte (&gt;25 J.)</span>
+            <div class="bar-track"><div id="f-ppv-e" class="bar-fill est" style="width:72%"></div></div>
+            <strong id="t-ppv-e">72,4 %</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="explain" class="explain-box"></div>
+      <div class="note">Datenbasis: 250 echte Testfälle aus UCI Statlog German Credit (Hofmann 1994, CC BY 4.0); Antrag abgelehnt, sobald geschätztes Ausfallrisiko p̂ ≥ t<sub>Gruppe</sub>.</div>
+    </div>
+  </div>
+
+  <div id="view-code" class="hidden">
+    <div class="code-wrap"># Gruppen-Fairness-Prüfung &amp; SHAP-Einzelfallerklärung in Python
+import shap
+from sklearn.metrics import confusion_matrix
+
+def gruppen_audit(y_true, p_risk, mask_gruppe, threshold=0.50):
+    y_hat = (p_risk[mask_gruppe] &gt;= threshold).astype(int)  # 1 = Risiko (Abgelehnt)
+    tn, fp, fn, tp = confusion_matrix(y_true[mask_gruppe], y_hat).ravel()
+    return {
+        "bewilligungsquote": float((y_hat == 0).mean()),     # Demographic Parity
+        "fehlablehnung_fpr": float(fp / (fp + tn)),          # Equal Opportunity
+        "risiko_treffer_ppv": float(tp / max(tp + fp, 1)),   # Predictive Parity
+    }
+
+# Exakte TreeSHAP-Zerlegung für Baum-Ensembles (Lundberg &amp; Lee, 2017)
+explainer = shap.TreeExplainer(gb_model, X_train_encoded, model_output="probability")
+shap_values = explainer(X_test_encoded)  # Summe der Beiträge + Basiswert = p_risk</div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("embed") === "slide") document.body.classList.add("slide-embed");
+
+    const DATA = {"y": [1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], "young": [0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], "p_age": [0.429, 0.6813, 0.3853, 0.3168, 0.5676, 0.6671, 0.4801, 0.4973, 0.1752, 0.2633, 0.2059, 0.8532, 0.2028, 0.8516, 0.1641, 0.054, 0.3066, 0.191, 0.1531, 0.1015, 0.7028, 0.0064, 0.483, 0.2768, 0.0673, 0.2617, 0.4599, 0.0322, 0.6153, 0.0465, 0.3841, 0.0791, 0.1734, 0.2489, 0.0376, 0.3776, 0.1697, 0.0826, 0.1034, 0.0673, 0.1273, 0.0176, 0.763, 0.426, 0.0445, 0.0853, 0.1573, 0.5987, 0.2205, 0.6539, 0.6387, 0.8584, 0.0834, 0.2805, 0.2902, 0.3412, 0.8754, 0.0249, 0.4016, 0.5877, 0.5074, 0.6672, 0.3774, 0.624, 0.3205, 0.0308, 0.5847, 0.0707, 0.1889, 0.1917, 0.1398, 0.1024, 0.2253, 0.5361, 0.4748, 0.0233, 0.2112, 0.3029, 0.0572, 0.3443, 0.4416, 0.073, 0.1559, 0.4445, 0.0668, 0.2203, 0.7352, 0.2664, 0.9684, 0.6557, 0.3443, 0.0666, 0.0964, 0.3768, 0.5541, 0.1191, 0.1078, 0.1333, 0.0252, 0.0356, 0.0439, 0.0936, 0.0945, 0.4047, 0.7407, 0.5751, 0.1966, 0.3977, 0.1481, 0.8686, 0.2338, 0.5701, 0.1965, 0.0416, 0.0829, 0.0956, 0.0519, 0.6338, 0.8481, 0.189, 0.0715, 0.6764, 0.2338, 0.2663, 0.0631, 0.2515, 0.1695, 0.3312, 0.1637, 0.0963, 0.2509, 0.3805, 0.3518, 0.4971, 0.0185, 0.1462, 0.2247, 0.3119, 0.426, 0.3627, 0.0937, 0.3899, 0.0404, 0.0174, 0.3812, 0.0702, 0.0338, 0.4233, 0.5238, 0.024, 0.4494, 0.1621, 0.0193, 0.4969, 0.2112, 0.1109, 0.0945, 0.1496, 0.1457, 0.4711, 0.2219, 0.0717, 0.4107, 0.1118, 0.122, 0.2976, 0.7281, 0.4295, 0.0467, 0.2235, 0.0224, 0.514, 0.3493, 0.0708, 0.0297, 0.7706, 0.2978, 0.4977, 0.0813, 0.1565, 0.1261, 0.1909, 0.1837, 0.8463, 0.3436, 0.1405, 0.0118, 0.743, 0.1626, 0.5154, 0.1212, 0.1136, 0.4866, 0.3244, 0.2991, 0.6142, 0.9313, 0.4991, 0.1199, 0.2568, 0.4798, 0.119, 0.3519, 0.4545, 0.042, 0.1044, 0.13, 0.1838, 0.1377, 0.4964, 0.1331, 0.5551, 0.0574, 0.0461, 0.6779, 0.1861, 0.0539, 0.1236, 0.3081, 0.054, 0.2489, 0.6077, 0.1912, 0.1457, 0.0252, 0.0832, 0.9633, 0.1434, 0.2185, 0.4521, 0.7366, 0.14, 0.1446, 0.875, 0.5145, 0.5334, 0.2072, 0.1248, 0.2089, 0.0308, 0.1063, 0.7637, 0.1194, 0.0384, 0.1792, 0.8744, 0.1129, 0.086, 0.0223, 0.2015], "p_noage": [0.4224, 0.7024, 0.3292, 0.3935, 0.5706, 0.6907, 0.5183, 0.5501, 0.1078, 0.2439, 0.2448, 0.8062, 0.4004, 0.8542, 0.2062, 0.046, 0.3301, 0.2144, 0.1528, 0.0773, 0.6998, 0.0086, 0.5115, 0.3118, 0.0965, 0.1959, 0.4522, 0.0395, 0.5491, 0.0639, 0.4073, 0.0921, 0.1674, 0.3883, 0.041, 0.3102, 0.1551, 0.0518, 0.1233, 0.0638, 0.1508, 0.0176, 0.743, 0.4648, 0.046, 0.086, 0.206, 0.6606, 0.3041, 0.3909, 0.5947, 0.6878, 0.1082, 0.3195, 0.2299, 0.3737, 0.8557, 0.0278, 0.2762, 0.5858, 0.47, 0.6607, 0.5562, 0.5638, 0.2523, 0.0366, 0.6954, 0.0724, 0.364, 0.1899, 0.1803, 0.1067, 0.1748, 0.4881, 0.2115, 0.0271, 0.2119, 0.1747, 0.0381, 0.3649, 0.598, 0.0779, 0.1726, 0.5777, 0.1514, 0.1278, 0.0509, 0.338, 0.3426, 0.7279, 0.43, 0.066, 0.0718, 0.2822, 0.6292, 0.1163, 0.0828, 0.1593, 0.0148, 0.0382, 0.0366, 0.0413, 0.1192, 0.306, 0.5757, 0.567, 0.2162, 0.3927, 0.1567, 0.8854, 0.2408, 0.5818, 0.2124, 0.0439, 0.0826, 0.1079, 0.0677, 0.6559, 0.8358, 0.1702, 0.0856, 0.5544, 0.224, 0.2715, 0.0709, 0.2502, 0.3013, 0.3384, 0.1676, 0.083, 0.3737, 0.3982, 0.3003, 0.4116, 0.0123, 0.1428, 0.1571, 0.3067, 0.4278, 0.351, 0.098, 0.3326, 0.0259, 0.0185, 0.3575, 0.0685, 0.0419, 0.7106, 0.4087, 0.0285, 0.4658, 0.1176, 0.0289, 0.5084, 0.219, 0.1517, 0.1562, 0.1544, 0.114, 0.4843, 0.2848, 0.0888, 0.4658, 0.1177, 0.1805, 0.3371, 0.7567, 0.6253, 0.0528, 0.2027, 0.0259, 0.6356, 0.3464, 0.072, 0.0483, 0.8024, 0.2071, 0.5314, 0.1066, 0.0906, 0.118, 0.1826, 0.1777, 0.7515, 0.3061, 0.1748, 0.0113, 0.8117, 0.2085, 0.6648, 0.127, 0.1499, 0.3705, 0.3288, 0.3152, 0.749, 0.8676, 0.7297, 0.1555, 0.2516, 0.4069, 0.0847, 0.4294, 0.4692, 0.0478, 0.1078, 0.1384, 0.2185, 0.1536, 0.5789, 0.0946, 0.5837, 0.0603, 0.0296, 0.5812, 0.1914, 0.0736, 0.1782, 0.2968, 0.0545, 0.227, 0.6152, 0.0957, 0.2589, 0.0396, 0.0733, 0.3107, 0.1189, 0.2376, 0.4736, 0.6398, 0.1197, 0.1353, 0.8909, 0.5528, 0.587, 0.1205, 0.0976, 0.1864, 0.0555, 0.0893, 0.5735, 0.1962, 0.0434, 0.1733, 0.9093, 0.1538, 0.0809, 0.0283, 0.2637]};
+
+    const fmt = (v) => v.toFixed(1).replace(".", ",") + " %";
+    const fmt2 = (v) => v.toFixed(2).replace(".", ",");
+
+    const elModel = document.getElementById("model-sel");
+    const elTY = document.getElementById("th-young");
+    const elTE = document.getElementById("th-est");
+
+    function computeGroup(probs, isYoungTarget, t) {
+      let tp = 0, fp = 0, tn = 0, fn = 0;
+      for (let i = 0; i < DATA.y.length; i++) {
+        if ((DATA.young[i] === 1) !== isYoungTarget) continue;
+        const yh = probs[i] >= t ? 1 : 0;
+        const yt = DATA.y[i];
+        if (yt === 1 && yh === 1) tp++;
+        else if (yt === 0 && yh === 1) fp++;
+        else if (yt === 0 && yh === 0) tn++;
+        else fn++;
+      }
+      const n = tp + fp + tn + fn;
+      const app = ((tn + fn) / Math.max(n, 1)) * 100;
+      const fpr = (fp / Math.max(fp + tn, 1)) * 100;
+      const tpr = (tp / Math.max(tp + fn, 1)) * 100;
+      const ppv = (tp + fp) > 0 ? (tp / (tp + fp)) * 100 : 0;
+      return { tp, fp, tn, fn, app, fpr, tpr, ppv };
+    }
+
+    function update() {
+      const mode = elModel.value;
+      const probs = mode === "age" ? DATA.p_age : DATA.p_noage;
+      const ty = parseFloat(elTY.value);
+      const te = parseFloat(elTE.value);
+      document.getElementById("val-ty").textContent = fmt2(ty);
+      document.getElementById("val-te").textContent = fmt2(te);
+
+      const gY = computeGroup(probs, true, ty);
+      const gE = computeGroup(probs, false, te);
+
+      const totalCorrect = gY.tp + gY.tn + gE.tp + gE.tn;
+      const totalDefaults = gY.tp + gY.fn + gE.tp + gE.fn;
+      const acc = (totalCorrect / DATA.y.length) * 100;
+      const rec = ((gY.tp + gE.tp) / Math.max(totalDefaults, 1)) * 100;
+
+      document.getElementById("m-acc").textContent = fmt(acc);
+      document.getElementById("m-rec").textContent = fmt(rec);
+
+      const dDP = Math.abs(gY.app - gE.app);
+      const dEO = Math.max(Math.abs(gY.fpr - gE.fpr), Math.abs(gY.tpr - gE.tpr));
+      const dPPV = Math.abs(gY.ppv - gE.ppv);
+
+      function setCrit(prefix, vy, ve, gap) {
+        document.getElementById("f-" + prefix + "-y").style.width = Math.min(100, Math.max(0, vy)) + "%";
+        document.getElementById("f-" + prefix + "-e").style.width = Math.min(100, Math.max(0, ve)) + "%";
+        document.getElementById("t-" + prefix + "-y").textContent = fmt(vy);
+        document.getElementById("t-" + prefix + "-e").textContent = fmt(ve);
+        const b = document.getElementById("b-" + prefix);
+        const ok = gap <= 2.5;
+        b.className = "badge " + (ok ? "ok" : "gap");
+        b.textContent = (ok ? "Ausgeglichen: " : "Lücke: ") + "|Δ| = " + fmt(gap).replace(" %", " %-Pkt.");
+        return ok ? 1 : 0;
+      }
+
+      const sat = setCrit("dp", gY.app, gE.app, dDP)
+                + setCrit("fpr", gY.fpr, gE.fpr, dEO)
+                + setCrit("ppv", gY.ppv, gE.ppv, dPPV);
+      document.getElementById("m-sat").textContent = sat + " von 3";
+
+      const exp = document.getElementById("explain");
+      if (mode === "noage" && Math.abs(ty - 0.5) < 0.015 && Math.abs(te - 0.5) < 0.015) {
+        exp.innerHTML = "<strong>Befund „Spalte Alter gelöscht“:</strong> Trotz kompletter Entfernung des Alters bleibt die Fehlablehnungsrate guter junger Zahler bei <strong>" + fmt(gY.fpr) + " vs. " + fmt(gE.fpr) + "</strong> (über 2,5× höher), weil Wohnstatus, Beschäftigungsdauer und Ersparnisse als <strong>Proxy-Merkmale</strong> wirken.";
+      } else if (sat >= 2) {
+        exp.innerHTML = "<strong>Unmöglichkeitssatz sichtbar:</strong> Zwei Kriterien liegen innerhalb der Toleranz, doch wegen der ungleichen Basisraten (<code>42,6 % ≠ 27,1 %</code>) klafft das dritte Kriterium auf <strong>" + fmt(Math.max(dDP, dEO, dPPV)).replace(" %", " %-Punkte") + "</strong> auseinander!";
+      } else {
+        exp.innerHTML = "<strong>Zielkonflikt (Chouldechova 2017 / Kleinberg et al. 2017):</strong> Bei einheitlicher Schwelle oder einseitiger Korrektur lassen sich gleiche Bewilligungsquote, gleiche Fehlablehnung und gleiche Risikokalibrierung mathematisch nicht gleichzeitig erreichen.";
+      }
+    }
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.preset;
+        const mode = elModel.value;
+        const probs = mode === "age" ? DATA.p_age : DATA.p_noage;
+        if (p === "std") {
+          elTY.value = "0.50"; elTE.value = "0.50";
+        } else {
+          elTE.value = "0.50";
+          const gE = computeGroup(probs, false, 0.50);
+          let bestT = 0.50, bestGap = 999;
+          for (let t = 0.20; t <= 0.701; t += 0.01) {
+            const gY = computeGroup(probs, true, t);
+            const gap = p === "dp" ? Math.abs(gY.app - gE.app)
+                      : p === "fpr" ? Math.max(Math.abs(gY.fpr - gE.fpr), Math.abs(gY.tpr - gE.tpr))
+                      : Math.abs(gY.ppv - gE.ppv);
+            if (gap < bestGap) { bestGap = gap; bestT = t; }
+          }
+          elTY.value = bestT.toFixed(2);
+        }
+        update();
+      });
+    });
+
+    elModel.addEventListener("change", update);
+    elTY.addEventListener("input", update);
+    elTE.addEventListener("input", update);
+
+    document.getElementById("tab-sim").addEventListener("click", () => {
+      document.getElementById("tab-sim").classList.add("active");
+      document.getElementById("tab-code").classList.remove("active");
+      document.getElementById("view-sim").classList.remove("hidden");
+      document.getElementById("view-code").classList.add("hidden");
+    });
+    document.getElementById("tab-code").addEventListener("click", () => {
+      document.getElementById("tab-code").classList.add("active");
+      document.getElementById("tab-sim").classList.remove("active");
+      document.getElementById("view-code").classList.remove("hidden");
+      document.getElementById("view-sim").classList.add("hidden");
+    });
+
+    update();
+  </script>
+</body>
+</html>

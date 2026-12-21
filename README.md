@@ -57,4 +57,10 @@ npm run check -- --check-links
 
 # Marimo-Notebooks als WebAssembly für den Browser exportieren (erfordert uv)
 npm run notebooks:wasm
+
+# Python-Umgebung für alle Grafikskripte, Fallstudien & lokalen Notebooks (VL 01–13) synchronisieren
+uv sync
+
+# Beispiel: Reproduzierbares Grafikskript oder lokales Notebook mit uv ausführen
+uv run python assets/figures/src/08_generate_figures.py
 ```
