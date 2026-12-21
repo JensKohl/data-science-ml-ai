@@ -250,26 +250,26 @@ def make_fig1_rudin_and_permutation(X_tr, X_te, y_tr, y_te, cat_cols, num_cols, 
     plt.close(fig_r)
     print("Saved:", out_r)
 
-    fig_p, ax_p = plt.subplots(1, 1, figsize=(9.4, 4.4), facecolor=BG_OUTER)
+    fig_p, ax_p = plt.subplots(1, 1, figsize=(7.5, 4.9), facecolor=BG_OUTER)
     style_ax(ax_p)
     for idx_bar, (c, gv, pv) in enumerate(zip(focus_cols, g_vals, p_vals)):
         g_col = C_WARN if c == "zufalls_antrags_nr" else C_PURPLE
         ax_p.barh(idx_bar + 0.19, gv, height=0.35, color=g_col)
         ax_p.barh(idx_bar - 0.19, pv, height=0.35, color=C_TEAL)
-        ax_p.text(gv + 0.7, idx_bar + 0.19, f"{fmt_dec(gv, 1)} %", va="center", fontsize=10.0, color=C_WARN if c == "zufalls_antrags_nr" else TEXT_MUTED, fontweight="bold" if c == "zufalls_antrags_nr" else "normal")
-        ax_p.text(max(pv, 0.0) + 0.7, idx_bar - 0.19, f"{fmt_dec(pv, 1)} %", va="center", fontsize=10.0, color=C_TEAL, fontweight="bold")
+        ax_p.text(gv + 0.7, idx_bar + 0.19, f"{fmt_dec(gv, 1)} %", va="center", fontsize=10.6, color=C_WARN if c == "zufalls_antrags_nr" else TEXT_MUTED, fontweight="bold" if c == "zufalls_antrags_nr" else "normal")
+        ax_p.text(max(pv, 0.0) + 0.7, idx_bar - 0.19, f"{fmt_dec(pv, 1)} %", va="center", fontsize=10.6, color=C_TEAL, fontweight="bold")
     ax_p.set_yticks(y_pos)
-    ax_p.set_yticklabels([FEAT_DE[c] for c in focus_cols], color=TEXT_MAIN, fontsize=10.6, fontweight="bold")
-    ax_p.set_xlim(0, max(max(g_vals), max(p_vals)) * 1.24)
-    ax_p.set_xlabel("Relativer Wichtigkeitsanteil (%)", color=TEXT_MAIN, fontsize=10.5)
-    ax_p.set_title("Baum-Gini (Trainingsdaten) vs. Permutation Importance (Testdaten)", color=TEXT_MAIN, fontsize=11.8, fontweight="bold", pad=10)
+    ax_p.set_yticklabels([FEAT_DE[c] for c in focus_cols], color=TEXT_MAIN, fontsize=11.0, fontweight="bold")
+    ax_p.set_xlim(0, max(max(g_vals), max(p_vals)) * 1.25)
+    ax_p.set_xlabel("Relativer Wichtigkeitsanteil (%)", color=TEXT_MAIN, fontsize=10.8)
+    ax_p.set_title("Baum-Gini (Train) vs. Permutation Importance (Test)", color=TEXT_MAIN, fontsize=11.9, fontweight="bold", pad=10)
     ax_p.legend(
         handles=[
             Patch(facecolor=C_PURPLE, label="Baum-Gini-Importance (Trainings-Splits)"),
-            Patch(facecolor=C_WARN, label="Gini-Falle auf wertloser Zufalls-Antrags-ID (8,0 %!)"),
-            Patch(facecolor=C_TEAL, label="Permutation Importance auf ungesehenem Testset"),
+            Patch(facecolor=C_WARN, label="Gini-Falle: wertlose Zufalls-ID (8,0 %!)"),
+            Patch(facecolor=C_TEAL, label="Permutation Importance (Testset)"),
         ],
-        loc="lower right", facecolor=BG_OUTER, edgecolor=GRID_COL, labelcolor=TEXT_MAIN, fontsize=9.2,
+        loc="lower right", facecolor=BG_OUTER, edgecolor=GRID_COL, labelcolor=TEXT_MAIN, fontsize=9.4,
     )
     fig_p.tight_layout(pad=1.1)
     out_p = FIG_DIR / "09-permutation-vs-gini.png"
@@ -667,7 +667,7 @@ def make_fig6_fairness_proxy_audit(X_tr, X_te, y_tr, y_te, num_cols, cat_cols, g
     ax1.set_xticklabels(["1. Mit Spalte\nAlter", "2. Spalte Alter\ngelöscht!"], color=TEXT_MAIN, fontsize=9.0)
     ax1.set_ylim(0, 46)
     ax1.set_ylabel("Fehlablehnung guter Zahler (FPR in %)", color=TEXT_MAIN, fontsize=9.1)
-    ax1.set_title("1. „Spalte löschen“ scheitert:\n2,5× höhere Fehlablehnung bleibt", color=TEXT_MAIN, fontsize=10.1, fontweight="bold", pad=9)
+    ax1.set_title("1. „Spalte löschen“ kann scheitern:\n2,5× höhere Fehlablehnung bleibt", color=TEXT_MAIN, fontsize=10.1, fontweight="bold", pad=9)
     ax1.legend(loc="upper right", facecolor=BG_OUTER, edgecolor=GRID_COL, labelcolor=TEXT_MAIN, fontsize=8.1)
 
     # Panel 2: Top proxy features reconstructing (age <= 25) with ROC-AUC = 0.796
@@ -720,7 +720,7 @@ def make_fig6_fairness_proxy_audit(X_tr, X_te, y_tr, y_te, num_cols, cat_cols, g
     ax3.plot(ts, ppv_gaps, color=C_AMBER, lw=2.2, label="|Δ Risikotreffer PPV| (Kalibrierung)")
     ax3.axvline(0.50, color=TEXT_MUTED, linestyle=":", lw=1.2)
     ax3.axhline(0.0, color=GRID_COL, lw=1.0)
-    ax3.set_xlabel("Risiko-Schwelle t_Jung (bei t_Etabliert = 0,50)", color=TEXT_MAIN, fontsize=9.0)
+    ax3.set_xlabel("Risiko-Schwelle τ_Jung (bei τ_Etabliert = 0,50)", color=TEXT_MAIN, fontsize=9.0)
     ax3.set_ylabel("Gruppen-Lücke in %-Punkten (0 = gleich)", color=TEXT_MAIN, fontsize=8.9)
     ax3.set_ylim(-1, 36)
     ax3.set_title("3. Unmöglichkeitssatz (42 % vs. 27 %):\nKein Punkt bringt alle 3 Lücken auf 0!", color=TEXT_MAIN, fontsize=9.7, fontweight="bold", pad=9)

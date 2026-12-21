@@ -27,7 +27,7 @@ Ebenso zentral ist die zweite Frage unserer Leitfrage: Wann ist eine maschinelle
 Mit diesem neunten Kapitel schließen wir **Part III (*Deep Learning & Verantwortung*)** ab und verbinden Methodik, Domänenpraxis und Recht entlang dreier Bausteine:
 1. **Erklärbare KI (*Explainable AI*, XAI):** Wir machen die Entscheidungsgründe komplexer Modelle nachvollziehbar, untersuchen also quantitativ, **welche Eingabemerkmale oder Bildregionen eine Vorhersage wie stark getrieben haben**, sowohl für **tabellarische Daten** (**Permutation Feature Importance** [@breiman2001randomforest; @fisher2019mcr], **LIME** [@ribeiro2016lime], **SHAP** [@shapley1953value; @strumbelj2014shapley; @lundberg2017shap], **Kontrafaktische Erklärungen** [@wachter2017counterfactual]) als auch für **tiefe Bildnetze** (**Feature Maps**, **Grad-CAM** [@selvaraju2017gradcam] und **Self-Attention** [@oquab2024dinov2]).
 2. **Algorithmischer Bias & Fairness:** Wir verfolgen Schritt für Schritt, wie Verzerrungen in Daten und Modelle gelangen [@suresh2021harm; @zech2018pneumonia], warum das bloße Löschen sensibler Spalten an korrelierten **Proxy-Variablen** scheitern kann und warum sich drei einleuchtende Fairness-Maße bei unterschiedlichen Basisraten mathematisch widersprechen (**Unmöglichkeitstheorem** [@chouldechova2017fair; @kleinberg2017tradeoffs]).
-3. **Rechtsrahmen & zwei vollständige Use Cases:** Wir ordnen die vier Risikostufen des **EU AI Act (Verordnung (EU) 2024/1689)** [@eu2024aiact] samt dem aktuellen Fristenstand durch den **Digital Omnibus on AI (Verordnung (EU) 2026/1744)** [@eu2026omnibus] sowie **Artikel 22 DSGVO** [@eu2016gdpr] ein und führen ein komplettes technisches wie fachliches Audit auf unseren **NIH-Malaria-Zellen** sowie dem **UCI Statlog German Credit Datensatz** [@hofmann1994germancredit] durch.
+3. **Rechtsrahmen & zwei vollständige Use Cases:** Wir ordnen die vier Risikostufen des **EU AI Act (Verordnung (EU) 2024/1689)** [@eu2024aiact] samt den Anpassungen durch den **Digital Omnibus on AI (Verordnung (EU) 2026/1744)** [@eu2026omnibus] sowie **Artikel 22 DSGVO** [@eu2016gdpr; @eugh2023schufa] ein, führen zwei Praxis-Audits auf unseren **NIH-Malaria-Zellen** und dem **UCI Statlog German Credit Datensatz** [@hofmann1994germancredit] durch und stellen am Ende von Use Case 2 eine direkt kopierbare Python-Funktion **`run_praxis_audit`** für eigene Projekte bereit.
 
 :::slides-only{minutes="2.5" subtitle="Warum eine hohe Trefferquote allein für den Praxiseinsatz oft nicht ausreicht"}
 ### Wenn Modelle ohne Begründung entscheiden: Vier Aufgaben für XAI & Fairness
@@ -62,9 +62,9 @@ Direkter Brückenschlag zu Vorlesung 08: Letzte Woche stand unser feinangepaßte
 Nach diesem neunten Kapitel können Sie:
 1. Zwischen **intrinsisch interpretierbaren Modellen (*Glass-Box*)** und **nachträglichen Erklärverfahren (*Post-hoc-XAI*)** sowie zwischen **globaler** und **lokaler Erklärbarkeit** unterscheiden und die Prüfregel nach **Cynthia Rudin (2019)** [@rudin2019stop] begründen.
 2. Für tabellarische Modelle **Permutation Feature Importance** [@breiman2001randomforest; @fisher2019mcr], **LIME** [@ribeiro2016lime], **SHAP** [@lundberg2017shap] und **kontrafaktische Erklärungen** [@wachter2017counterfactual] anwenden sowie erklären, warum hohe SHAP-Werte **keine Kausalität** beweisen.
-3. Für tiefe Bildmodelle **Feature Maps**, **Pixel-Saliency** [@simonyan2014saliency] (samt **Sanity-Check** nach **Adebayo u. a., 2018** [@adebayo2018sanity]), **Grad-CAM** [@selvaraju2017gradcam] in PyTorch und **Multi-Head Self-Attention** [@oquab2024dinov2] interpretieren.
+3. Für tiefe Bildmodelle **Feature Maps**, **Pixel-Saliency** [@simonyan2014saliency] (samt **Sanity-Check** nach **Adebayo et al., 2018** [@adebayo2018sanity]), **Grad-CAM** [@selvaraju2017gradcam] in PyTorch und **Multi-Head Self-Attention** [@schmidhuber1992fastweights; @oquab2024dinov2] interpretieren.
 4. Erklären, wie **Geräte-, Auswahl-, Zielvariablen- und Proxy-Bias** entstehen, warum das Löschen einer Spalte (*Fairness through Unawareness*) an Stellvertreter-Merkmalen scheitern kann und was das **Unmöglichkeitstheorem der Gruppen-Fairness** [@chouldechova2017fair; @kleinberg2017tradeoffs] für die Praxis bedeutet.
-5. KI-Anwendungen rechtskonform in die **vier Risikoklassen des EU AI Act** [@eu2024aiact; @eu2026omnibus] einordnen (einschließlich der konkreten Verbote nach Art. 5 und Betroffenenrechte nach Art. 22 DSGVO) und zwei vollständige Praxis-Audits auf **NIH-Malaria-Zellen** sowie dem **UCI Statlog German Credit Datensatz** [@hofmann1994germancredit] durchführen.
+5. KI-Anwendungen rechtskonform in die **vier Risikoklassen des EU AI Act** [@eu2024aiact; @eu2026omnibus] einordnen (einschließlich Bias-Prüfdaten nach Art. 4a, Verboten nach Art. 5 und Betroffenenrechten nach Art. 22 DSGVO) und die wiederverwendbare Audit-Vorlage **`run_praxis_audit`** auf eigene Datensätze übertragen.
 
 ---
 
@@ -100,7 +100,7 @@ In älteren Lehrbüchern liest man häufig die pauschale Behauptung, genauere Mo
 <ul>
 <li><strong>Beispiele:</strong> Lineare / Logistische Regression, flacher Entscheidungsbaum (<code>Tiefe ≤ 3</code>), kurze Regellisten.</li>
 <li><strong>Stärke:</strong> Entscheidungsweg ist zu <strong>100 % direkt ablesbar</strong>; kein zweites Näherungsverfahren nötig.</li>
-<li><strong>Tabellen-Befund (German Credit [@hofmann1994germancredit]):</strong> Logistische Regression erreicht <strong><code>77,0 %</code> AUC</strong> vs. Gradient Boosting <strong><code>79,3 %</code></strong>!</li>
+<li><strong>Praxisbefund auf Kredit-Tabellen (<code>German Credit</code> [@hofmann1994germancredit]):</strong> Die transparente Logistische Regression (<code>77,0 %</code> AUC) ist <strong>fast genauso treffsicher</strong> wie Gradient Boosting (<code>79,3 %</code> AUC, nur <code>2,3 %-Punkte</code> Abstand). Auf Tabellen ist der Genauigkeitsvorteil eines Modells mit Black-Box oft klein!</li>
 </ul>
 </div>
 </div>
@@ -126,9 +126,9 @@ Diese Differenzierung bewahrt Studierende vor zwei entgegengesetzten Fehlern: We
 Warum genügt selbst ein sauber abgetrennter Testdatensatz mit `95 %` Trefferquote nicht, um einem komplexen Modell blind zu vertrauen? Der Name des Phänomens stammt aus der Psychologiegeschichte des frühen 20. Jahrhunderts: Das Berliner Pferd **„der Kluge Hans"** konnte scheinbar addieren, subtrahieren und Brüche berechnen, indem es das Ergebnis mit dem Huf klopfte. Erst eine systematische Versuchsreihe des Psychologen **Oskar Pfungst (1907)** deckte auf, daß das Pferd überhaupt nicht rechnete: Es beobachtete winzige, unbewußte Kopf- und Augenbrauenbewegungen seines Fragestellers, sobald die richtige Klopfzahl erreicht war, und versagte sofort, wenn der Fragesteller die Lösung selbst nicht kannte [@lapuschkin2019cleverhans].
 
 Exakt solche **Clever-Hans-Prädiktoren (*Shortcut Learning*)** entstehen im Machine Learning immer dann, wenn Trainings- und Testdaten aus derselben Quelle stammen und deshalb **dasselbe bequeme Störsignal** teilen:
-1. **Das Fotografen-Wasserzeichen auf Pferdefotos (*Lapuschkin u. a., Nature Communications 2019* [@lapuschkin2019cleverhans]):** Ein etabliertes Bilderkennungsmodell für den Pascal-VOC-Benchmark erkannte die Klasse *„Pferd"* mit hoher Test-Genauigkeit. Eine Heatmap-Analyse zeigte jedoch, daß rund ein Fünftel der Pferdebilder unten links denselben Copyright-Schriftzug eines Fotoportals trug. Kopierte man dieses kleine Wasserzeichen auf das Foto eines roten Sportwagens, stufte das Modell das Auto sofort mit hoher Konfidenz als *„Pferd"* ein!
+1. **Das Fotografen-Wasserzeichen auf Pferdefotos (*Lapuschkin et al., Nature Communications 2019* [@lapuschkin2019cleverhans]):** Ein etabliertes Bilderkennungsmodell für den Pascal-VOC-Benchmark erkannte die Klasse *„Pferd"* mit hoher Test-Genauigkeit. Eine Heatmap-Analyse zeigte jedoch, daß rund ein Fünftel der Pferdebilder unten links denselben Copyright-Schriftzug eines Fotoportals trug. Kopierte man dieses kleine Wasserzeichen auf das Foto eines roten Sportwagens, stufte das Modell das Auto sofort mit hoher Konfidenz als *„Pferd"* ein!
 2. **Wolf oder Husky über den Schneehintergrund (*Ribeiro, Singh & Guestrin, KDD 2016* [@ribeiro2016lime]):** Ein Bildklassifikator sollte Wölfe von Huskys unterscheiden und erreichte scheinbar gute Testwerte, weil zufällig fast alle Wolfsfotos auf verschneitem Boden und fast alle Huskyfotos auf Gras aufgenommen worden waren. Erst als ein Erklärverfahren die genutzten Bildbereiche einblendete, sahen die Testpersonen sofort, daß das Netz den Hundekopf völlig ignorierte und nur nach **Schnee im Hintergrund** suchte.
-3. **Das eingebrannte `PORTABLE`-Gerätekürzel auf Röntgenbildern (*Zech u. a., PLOS Medicine 2018* [@zech2018pneumonia]):** Ein tiefes CNN zur Erkennung von Lungenentzündungen erzielte im Trainingskrankenhaus hervorragende Test-AUC-Werte, brach beim Einsatz in externen Kliniken jedoch spürbar ein. Die Ursache: Auf der Intensivstation mit besonders vielen Schwerkranken wurden mobile Röntgenscanner genutzt, die in der Bildecke das Metallkürzel `PORTABLE` einblendeten. Das Netz hatte gelernt, das Gerätelogo als bequeme Risiko-Abkürzung zu lesen, statt ausschließlich das Lungengewebe zu beurteilen!
+3. **Das eingebrannte `PORTABLE`-Gerätekürzel auf Röntgenbildern (*Zech et al., PLOS Medicine 2018* [@zech2018pneumonia]):** Ein tiefes CNN zur Erkennung von Lungenentzündungen erzielte im Trainingskrankenhaus hervorragende Test-AUC-Werte, brach beim Einsatz in externen Kliniken jedoch spürbar ein. Die Ursache: Auf der Intensivstation mit besonders vielen Schwerkranken wurden mobile Röntgenscanner genutzt, die in der Bildecke das Metallkürzel `PORTABLE` einblendeten. Das Netz hatte gelernt, das Gerätelogo als bequeme Risiko-Abkürzung zu lesen, statt ausschließlich das Lungengewebe zu beurteilen!
 
 Beachten Sie die methodische Pointe hinter dem Klinik-Beispiel: Dort lag **kein Datenleck** im üblichen Sinne vor; Trainings- und Testpatienten waren strikt getrennt (**Vorlesung 06**). Weil aber beide Teildatensätze aus demselben Krankenhaus mit demselben Gerätepark stammten, belohnte auch der Testdatensatz die falsche Abkürzung!
 
@@ -213,16 +213,27 @@ Was passiert bei diesem gezielten Mischen einer einzigen Spalte im Detail?
 
 :::slides-only{minutes="2.5" subtitle="Lösung des Gini-Problems aus Vorlesung 05"}
 ### Globale Wichtigkeit: Gini-Falle vs. Permutation Feature Importance
-<div class="ml-img-full">
+<div class="ml-cols-wide">
+<div class="ml-stack">
+<div class="ml-card ml-img-card">
 <img src="/figures/09-permutation-vs-gini.png" alt="Vergleich Baum-Gini-Importance auf Trainingsdaten (überschätzt Zufalls-Antrags-ID mit 8,0 %) gegen Permutation Feature Importance auf Testdaten (senkt Zufalls-ID auf 3,9 % Restrauschen und hebt Girokonto-Saldo mit 56,9 % hervor)" />
-<span>Test auf <code>UCI German Credit</code> inkl. Zufallsspalte: Trainings-Gini gibt der wertlosen <code>Zufälligen Antrags-ID</code> <strong><code>8,0 %</code></strong> (fast wie <code>Kreditlaufzeit 8,4 %</code>); Permutation Importance zeigt den wahren Haupttreiber <code>Girokonto-Saldo</code> (<strong><code>56,9 %</code></strong>) [@breiman2001randomforest; @fisher2019mcr].</span>
 </div>
-
-- **Ablauf ohne Neutraining (`permutation_importance`):** Fertiges Modell einfrieren → **genau eine Spalte unter den Testpersonen zufällig vertauschen** (Verteilung bleibt erhalten, Personenbezug wird gekappt) → **Test-AUC-Verlust** messen.
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Ablauf &amp; Befund auf <code>German Credit</code> [@breiman2001randomforest; @fisher2019mcr]</strong>
+<ol>
+<li><strong>Modell einfrieren:</strong> Fertig trainiertes Modell unverändert lassen (kein Neutraining!).</li>
+<li><strong>Eine Spalte mischen:</strong> Einträge genau einer Spalte unter den Testpersonen zufällig vertauschen.</li>
+<li><strong>Test-AUC-Verlust messen:</strong> Starker Einbruch = echter Treiber (<code>Girokonto-Saldo: 56,9 %</code>); die wertlose <code>Zufällige Antrags-ID</code> fällt von <strong><code>8,0 %</code> Gini</strong> auf bloßes Rauschen (<code>3,9 %</code>)!</li>
+</ol>
+</div>
+</div>
+</div>
 
 > **Praxis-Regel:** Verlassen Sie sich bei Baum-Modellen niemals blind auf `.feature_importances_` (Trainings-Gini), sondern prüfen Sie die **Permutation Importance auf ungesehenen Validierungs- oder Testdaten**!
 <!-- notes -->
-Oben im Diagramm steckt der entscheidende Aha-Moment: Die sechsstellige Zufalls-Antragsnummer hat null Bezug zur Kreditrückzahlung, bekommt per Gini-Importance im ungebremsten Random Forest aber 8,0 % Wichtigkeit! Erst das zufällige Vertauschen der Spalte auf dem Testset zeigt sofort, daß die Test-Güte ohne diese Zufallszahl überhaupt nicht leidet.
+Links im großen Diagramm steckt der entscheidende Aha-Moment: Die sechsstellige Zufalls-Antragsnummer hat null Bezug zur Kreditrückzahlung, bekommt per Gini-Importance im ungebremsten Random Forest aber 8,0 % Wichtigkeit! Erst das zufällige Vertauschen der Spalte auf dem Testset zeigt sofort, daß die Test-Güte ohne diese Zufallszahl überhaupt nicht leidet.
 :::
 
 ---
@@ -231,7 +242,7 @@ Oben im Diagramm steckt der entscheidende Aha-Moment: Die sechsstellige Zufalls-
 
 Eine globale Rangliste hilft einer abgelehnten Kundin wenig: Selbst wenn `Girokonto-Saldo` im Durchschnitt über `1.000` Personen das wichtigste Merkmal ist, könnte **ihr konkreter Antrag** an der Kreditlaufzeit oder am Alter gescheitert sein. Für die untere rechte Ecke unserer XAI-Landkarte (**lokale Post-hoc-Erklärungen**) betrachten wir daher denselben realen Einzelfall aus unserem Testset durch alle drei modernen Werkzeuge hindurch:
 
-> **Unser durchgehender Prüffall (`Testfall #4` aus `UCI German Credit`):** Ein **21-jähriger Berufseinsteiger** beantragt `1.049 DM` für `18 Monate` Laufzeit, wohnt zur **Miete**, hat aktuell ein überzogenes **`Girokonto < 0 DM`** und `< 100 DM` Sparguthaben, hat frühere Kreditverpflichtungen außerhalb der Hausbank jedoch stets pünktlich bedient (und zahlte auch diesen Kredit in der Realität ordnungsgemäß zurück, `y_true = 0`!). Unser Gradient-Boosting-Modell sagt für ihn **`56,8 %` Ausfallrisiko** voraus und **lehnt den Antrag ab** (Schwelle `50,0 %`). *Warum?*
+> **Unser durchgehender Prüffall: 21-jähriger Berufseinsteiger (`Testfall #4` aus `UCI German Credit`):** Er beantragt `1.049 DM` für `18 Monate` Laufzeit, wohnt zur **Miete**, hat aktuell ein überzogenes **`Girokonto < 0 DM`** und `< 100 DM` Sparguthaben, hat frühere Kreditverpflichtungen außerhalb der Hausbank jedoch stets pünktlich bedient (und zahlte auch diesen Kredit in der Realität ordnungsgemäß zurück, `y_true = 0`!). Unser Gradient-Boosting-Modell sagt für ihn **`56,8 %` Ausfallrisiko** voraus und **lehnt den Antrag ab** (Entscheidungsschwelle $\tau = 0{,}50$, griechisch *Tau* zur klaren Abgrenzung vom Zeitindex $t$ ab Vorlesung 10). *Warum?*
 
 #### 1. LIME (*Local Interpretable Model-agnostic Explanations*, Ribeiro, Singh & Guestrin 2016 [@ribeiro2016lime])
 
@@ -249,7 +260,7 @@ Die Grundidee von **LIME** entspricht einer geometrischen Tangente (Abbildung 4,
 - **Auf eigenen Tabellen- und Baum-Modellen überholt:** Bei einer rechtlich prüfbaren Kredit- oder Personalentscheidung darf sich die Begründung für denselben Antrag nicht ändern, nur weil der Zufallszahlengenerator neu gewürfelt hat oder $\sigma$ minimal anders gewählt wurde [@molnar2025iml]. Zudem addieren sich LIME-Gewichte nicht exakt zur echten Modellprognose auf (`58,3 %` bzw. `55,0 %` statt `56,8 %`). Genau diese beiden Lücken schließt **SHAP**.
 
 :::slides-only{minutes="2.5" subtitle="Lokale Einzelfallerklärung durch künstliche Nachbarschaft"}
-### LIME (Ribeiro u. a., 2016): Komplexe Modelle lokal durch eine Gerade annähern
+### LIME (Ribeiro et al., 2016): Komplexe Modelle lokal durch eine Gerade annähern
 <div class="ml-cols">
 <div class="ml-stack">
 <div class="ml-card">
@@ -266,7 +277,7 @@ Die Grundidee von **LIME** entspricht einer geometrischen Tangente (Abbildung 4,
 <strong>Stärken &amp; Grenzen in der Praxis [@molnar2025iml]</strong>
 <ul style="list-style:none;padding-left:0;margin-left:0;">
 <li><strong>+ Reine Black-Box-API genügt:</strong> Funktioniert ohne Blick ins Innere, nützlich für Wort- und Bild-Superpixel-Tests.</li>
-<li><strong>− Radius- &amp; Zufallsschwankung:</strong> Bei <code>Testfall #4</code> springt <code>Alter = 21</code> je nach Radius <code>σ</code> von <code>+13,7 %</code> auf <code>+8,7 %</code>!</li>
+<li><strong>− Radius- &amp; Zufallsschwankung:</strong> Beim <code>21-jährigen Berufseinsteiger (Testfall #4)</code> springt <code>Alter = 21</code> je nach Radius <code>σ</code> von <code>+13,7 %</code> auf <code>+8,7 %</code>!</li>
 <li><strong>− Keine exakte Summe:</strong> Ersatzgerade trifft die echte Prognose (<code>56,8 %</code>) nur näherungsweise.</li>
 </ul>
 </div>
@@ -282,9 +293,10 @@ Das geometrische Bild der Tangente macht LIME sofort anschaulich: Die Erde ist g
 
 Stellen Sie sich vor, ein Team aus drei Personen erwirtschaftet gemeinsam einen Projektgewinn, wobei sich ihre Fähigkeiten gegenseitig verstärken. Wie teilt man den Gesamtgewinn **eindeutig und fair** auf die einzelnen Teammitglieder auf? Dieses Grundproblem der kooperativen Spieltheorie löste der spätere Wirtschaftsnobelpreisträger **Lloyd S. Shapley** bereits **1953** [@shapley1953value]. **Erik Štrumbelj und Igor Kononenko (2010 / 2014)** übertrugen Shapleys Lösung auf Vorhersagen von Machine-Learning-Modellen [@strumbelj2014shapley], und **Scott M. Lundberg und Su-In Lee (NeurIPS 2017)** entwickelten daraus samt dem schnellen, exakten Baum-Algorithmus **`TreeSHAP`** das heutige Standardwerkzeug **SHAP** [@lundberg2017shap].
 
-Übersetzen wir die Spieltheorie direkt in unser Kreditmodell:
-- **Wer sind die Spieler?** Die $p = 18$ Eingabemerkmale des Antrags (`Alter = 21 J.`, `Girokonto < 0 DM`, `Laufzeit = 18 Mon.`, ...).
-- **Was ist der zu verteilende „Gewinn"?** Die Differenz zwischen der konkreten Vorhersage für diese Person ($f(x_4) = \mathbf{56{,}8\,\%}$) und dem durchschnittlichen **Basisrisiko** aller Trainingsanträge ($\phi_0 = \mathbb{E}[f(X)] = \mathbf{26{,}1\,\%}$). Es müssen also exakt **`+30,7` Prozentpunkte** lückenlos auf die `18` Merkmale dieses Antrags aufgeteilt werden!
+Übersetzen wir dieses spieltheoretische Prinzip Schritt für Schritt in unser Kreditmodell:
+- **Wer sind die „Spieler"?** Die $p = 18$ Eingabemerkmale eines konkreten Antrags (`Alter = 21 J.`, `Girokonto < 0 DM`, `Laufzeit = 18 Mon.`, ...).
+- **Was ist das durchschnittliche Basisrisiko $\phi_0$ (`26,1 %`)?** Bevor das Modell auch nur ein einziges Merkmal eines neuen Antragstellers kennt, lautet sein neutraler Startwert der **Durchschnitt aller Modellvorhersagen über sämtliche `750` Trainingsanträge**: $\phi_0 = \mathbb{E}[f(X)] = \frac{1}{750}\sum_{i=1}^{750} f(x_i) = \mathbf{26{,}1\,\%}$ (dieser Wert liegt nahe an der allgemeinen Ausfallquote im Trainingsbestand).
+- **Warum spricht die Spieltheorie vom zu verteilenden „Gewinn" (`+30,7` Prozentpunkte)?** In Shapleys ursprünglichem Wirtschaftsspiel von 1953 erwirtschaftet ein Team gemeinsam z. B. `56.800 €`, während ohne Zusammenarbeit nur ein Grundbetrag von `26.100 €` entstünde; fair aufzuteilen ist also der gemeinsam erzeugte **Mehrbetrag von `+30.700 €`**. Übertragen auf Machine Learning meint „Gewinn" **keinen Geldbetrag**, sondern rein rechnerisch die **zu erklärende Vorhersage-Differenz** zwischen der konkreten Einzelprognose ($f(x_4) = \mathbf{56{,}8\,\%}$) und dem allgemeinen Basisrisiko ($\phi_0 = \mathbf{26{,}1\,\%}$), hier also exakt **`+30,7` Prozentpunkte**! Manche Merkmale unseres `21-jährigen Berufseinsteigers (Testfall #4)` treiben diese Differenz nach oben (positives Vorzeichen), andere senken sie ab (negatives Vorzeichen); in Summe ergeben alle `18` Einzelbeiträge exakt `+30,7` Prozentpunkte.
 - **Wie mißt SHAP den Beitrag $\phi_j(x_i)$ eines einzelnen Merkmals?** SHAP betrachtet sämtliche möglichen Teilgruppen (*Koalitionen*) der übrigen Merkmale und fragt jedesmal: *Um wieviel verschiebt sich die erwartete Modellprognose, wenn Merkmal $j$ mit seinem konkreten Personenwert neu zu dieser Teilgruppe hinzukommt?* Der gewichtete Durchschnitt dieser Differenz über alle Beitritts-Reihenfolgen ist der **SHAP-Wert $\phi_j(x_i)$** [@shapley1953value; @lundberg2017shap].
 
 Als **einziges** additives Verfahren erfüllt diese Aufteilung gleichzeitig vier mathematische Qualitätsgarantien (Axiome [@shapley1953value; @lundberg2017shap]):
@@ -299,11 +311,11 @@ Als **einziges** additives Verfahren erfüllt diese Aufteilung gleichzeitig vier
 <div class="ml-cols">
 <div class="ml-stack">
 <div class="ml-card">
-<strong>Das Prinzip am Beispiel (<code>Testfall #4</code>) [@lundberg2017shap]</strong>
+<strong>Beispiel: 21-jähriger Berufseinsteiger (<code>Testfall #4</code>) [@lundberg2017shap]</strong>
 <ul>
-<li><strong>Startpunkt (Basiswert <code>φ₀</code>):</strong> Mittleres Ausfallrisiko aller Anträge liegt bei <strong><code>26,1 %</code></strong>.</li>
-<li><strong>Einzelprognose <code>f(x₄)</code>:</strong> Für diesen Antrag meldet das Modell <strong><code>56,8 %</code></strong> (Differenz: <strong><code>+30,7 %-Punkte</code></strong>).</li>
-<li><strong>Faire Team-Rechnung:</strong> SHAP mittelt über alle Merkmals-Kombinationen, um wieviel jedes der <code>18</code> Merkmale die Prognose verschiebt.</li>
+<li><strong>Wer ist <code>Testfall #4</code>?</strong> <code>21</code> J., <code>1.049 DM</code> Kredit, <code>18 Mon.</code> Laufzeit, Girokonto im Minus (zahlte real pünktlich zurück!).</li>
+<li><strong>Basisrisiko <code>φ₀ = 26,1 %</code> → Prognose <code>56,8 %</code>:</strong> Modell schätzt sein Ausfallrisiko um <strong><code>+30,7 %-Punkte</code></strong> über dem Schnitt aller Kunden ein (Ablehnung).</li>
+<li><strong>Faire Aufteilung:</strong> SHAP verteilt diese <code>+30,7 %-Punkte</code> über alle Merkmals-Kombinationen auf die <code>18</code> Antragsfelder.</li>
 </ul>
 </div>
 </div>
@@ -354,32 +366,46 @@ $$\phi_j(x) = \sum_{S \subseteq P \setminus \{j\}} \frac{|S|!\,(p - |S| - 1)!}{p
 - **Rechenaufwand in der Praxis:** Beim allgemeinen modellagnostischen **`KernelSHAP`** wächst die Zahl der Teilmengen $S$ mit $2^p$ (bei $p = 30$ über eine Milliarde Teilmengen, weshalb dort Stichproben gezogen werden [@strumbelj2014shapley; @lundberg2017shap]). Für Entscheidungsbäume, Random Forests und Gradient Boosting nutzt **`TreeSHAP`** dagegen direkt die Verzweigungsstruktur der Bäume und berechnet die **exakten** Shapley-Werte in polynomieller Zeit $\mathcal{O}(T L D^2)$ binnen Millisekunden [@lundberg2017shap] (Formelübersicht auch in **Anhang B**).
 :::
 
-Berechnen wir die lokalen SHAP-Werte nicht nur für Person #4, sondern für **alle `250` ungesehenen Testanträge**, verknüpft der **SHAP-Beeswarm-Plot (*Summary Plot*)** Einzelfall-Genauigkeit mit einer globalen Gesamtübersicht (Abbildung 5 [@lundberg2017shap]): Jede Zeile zeigt ein Merkmal (sortiert nach mittlerem absolutem Einfluß $\text{mean}(|\phi_j|)$), jeder Punkt steht für einen einzelnen Testantrag, die horizontale Achse zeigt den SHAP-Beitrag in Prozentpunkten und die Punktfarbe codiert die Ausprägung (Blau = niedriger Zahlenwert bzw. günstige Referenzkategorie, Bernstein = hoher Zahlenwert bzw. risikobehaftete Kategorie). Man liest Richtung und Streuung sofort gleichzeitig ab: Lange **Kreditlaufzeiten** (`6,0 %`, bernsteinfarbene Punkte rechts) und hohe **Kreditsummen** (`5,3 %`) erhöhen das geschätzte Risiko, während beim **Alter** (`3,0 %`) gerade *niedrige* Werte (blaue Punkte junger Antragsteller) rechts der Null-Linie liegen!
-
-#### 3. Kontrafaktische Erklärungen (*Counterfactual Explanations*, Wachter u. a. 2017 [@wachter2017counterfactual])
-
-Während SHAP rückblickend aufschlüsselt, *wie der Score von `56,8 %` zustande kam*, stellt ein abgelehnter Kunde im Alltag sofort eine vorwärtsgerichtete Anschlußfrage: **„Was müßte sich an meinem Antrag konkret ändern, damit ich den Kredit bewilligt bekomme?"**
-
-Genau diese Frage beantwortet eine **kontrafaktische Erklärung** (*Was-wäre-wenn-Erklärung* nach **Sandra Wachter, Brent Mittelstadt und Chris Russell, 2017/2018** [@wachter2017counterfactual]): Sie sucht einen möglichst nahe gelegenen Nachbarpunkt $x'$, der sich vom ursprünglichen Antrag $x$ in **so wenigen Merkmalen wie möglich** unterscheidet, die Modellvorhersage aber über die Entscheidungsschwelle kippt ($f(x') < 0{,}50$). In der Praxis ist dabei die Unterscheidung zwischen **veränderbaren (*actionable*)** und **unveränderbaren (*immutable / non-actionable*)** Merkmalen entscheidend [@wachter2017counterfactual; @molnar2025iml]:
-
-| Geprüfte Änderung an `Testfall #4` (Original-Risiko: **`56,8 %`** $\rightarrow$ Abgelehnt) | Neues Modell-Risiko $f(x')$ | Neue Entscheidung | Für den Antragsteller praktisch umsetzbar? |
-|---|---|---|---|
-| *Unverändert (`Alter = 21 J.`, `Girokonto < 0 DM`, `Laufzeit = 18 Mon.`)* | **`56,8 %`** | Abgelehnt | Ausgangszustand |
-| *Nur `Alter` von `21` auf `30 Jahre` setzen* | `39,4 %` | Bewilligt | **Nein (*unveränderbar*)**: als Ratschlag völlig unbrauchbar! |
-| **Option A:** `Girokonto` vor Antragstellung auf **`≥ 200 DM`** ausgleichen | **`46,5 %`** | **Bewilligt (`< 50 %`)** | **Ja (*umsetzbar*)**: z. B. warten bis nach erstem Gehaltseingang |
-| **Option B:** `Kreditlaufzeit` von `18` auf **`12 Monate`** verkürzen | **`31,4 %`** | **Bewilligt (`< 50 %`)** | **Ja (*umsetzbar*)**: höhere Monatsrate bei kürzerer Bindung |
-| **Option A + B kombiniert** (`Girokonto ≥ 200 DM` **und** `12 Monate` Laufzeit) | **`23,8 %`** | **Klare Direktzusage** | **Ja (*umsetzbar*)**: senkt das geschätzte Risiko um mehr als die Hälfte |
-
-Ein gutes kontrafaktisches System hält unveränderbare Merkmale wie `Alter` oder `bisherige Kredithistorie` bei der Suche fest eingefroren und schlägt Betroffenen ausschließlich **realistische, selbst beeinflußbare Handlungsoptionen** wie Option A oder Option B vor [@wachter2017counterfactual].
-
-:::slides-and-book{minutes="2.5" subtitle="Lokale Punkte zur globalen Gesamtsicht bündeln"}
 #### Vom Einzelfall zum Gesamtmodell: SHAP-Beeswarm & Kontrafaktische Erklärung
+
+Ein einzelner Waterfall-Plot (Abbildung 4, rechts) erklärt jeweils nur **einen** Antrag. Berechnen wir die lokalen `TreeSHAP`-Werte jedoch für **alle `250` ungesehenen Testanträge** unseres Kreditdatensatzes und tragen sie gemeinsam auf, entsteht aus `250` Einzelerklärungen ein vollständiges Röntgenbild des Gesamtmodells (**Abbildung 5** [@lundberg2017shap]). Im Unterschied zu einer einfachen Wichtigkeits-Rangliste zeigt diese Darstellung nicht nur, *wie stark* ein Merkmal im Durchschnitt wirkt, sondern zugleich, *in welche Richtung* hohe oder niedrige Merkmalswerte die Risikoschätzung verschieben:
 
 ![Zweiteilige TreeSHAP-Gesamtauswertung über alle 250 Testanträge von UCI German Credit: Links 1. Globale Stärke als Balkendiagramm des mittleren absoluten Beitrags mean(|SHAP|) in Prozentpunkten (Girokonto-Saldo 9,0 %, Kreditlaufzeit 6,0 %, Kredithöhe 5,3 %, Sparguthaben 4,3 %, Verwendungszweck 4,0 %, Kredithistorie 3,2 %, Alter 3,0 %, Beschäftigungsdauer 2,6 %); Rechts 2. SHAP-Beeswarm-Punktwolke je Merkmal mit Farbskala von Blau (niedriger Wert / Kat. A) bis Bernstein (hoher Wert / Kat. B), die Richtung und Streuung für jeden einzelnen Testfall sichtbar macht](/figures/09-shap-beeswarm-german-credit.png)
 
-*Abbildung 5: Globale **`TreeSHAP`-Auswertung** [@lundberg2017shap] über alle `250` Testanträge des **UCI German Credit Datensatzes** [@hofmann1994germancredit]: Links die mittlere Stärke $\text{mean}(|\phi_j|)$, rechts der **Beeswarm-Plot**, der Stärke, Vorzeichen und Merkmalsausprägung aller Einzelfälle in einer Darstellung vereint.*
+*Abbildung 5: Globale **`TreeSHAP`-Auswertung** [@lundberg2017shap] über alle `250` Testanträge des **UCI German Credit Datensatzes** [@hofmann1994germancredit]: Links die mittlere Stärke $\text{mean}(|\phi_j|)$, rechts der **Beeswarm-Plot**, der Stärke, Vorzeichen (links der Null-Linie risikosenkend, rechts risikoerhöhend) und Merkmalsausprägung (Blau = niedrig, Bernstein = hoch) aller `250` Einzelfälle vereint.*
 
-> **Zusammenspiel von SHAP und Kontrafaktum [@wachter2017counterfactual]:** SHAP beantwortet *„Warum lag mein Risiko bei `56,8 %`?"*; eine **umsetzbare kontrafaktische Erklärung** ergänzt konkret *„Mit `12` statt `18` Monaten Laufzeit sinkt Ihr Risiko auf `31,4 %` (Zusage)"*.
+Lesen wir die beiden Diagrammhälften von Abbildung 5 Schritt für Schritt:
+1. **Linkes Balkendiagramm (`1. Globale Stärke: mean(|SHAP|)`):** Für jedes Merkmal werden die Beträge aller `250` SHAP-Werte gemittelt. Man erkennt auf einen Blick die durchschnittliche Einflußstärke ohne Vorzeichen (`Girokonto-Saldo` führt mit `9,0` Prozentpunkten vor `Kreditlaufzeit` mit `6,0 %` und `Kredithöhe` mit `5,3 %`), sieht links allein aber noch nicht, *welche Ausprägung* das Ausfallrisiko erhöht oder senkt.
+2. **Rechte Punktwolke (`2. SHAP-Beeswarm`):** Jede Zeile enthält `250` einzelne Punkte (je einen pro Testantrag; stapeln sich viele Anträge an derselben Stelle, wölbt sich die Punktwolke wie ein Bienenschwarm nach oben und unten). Die senkrechte **Null-Linie (`0 %`)** trennt Beiträge, die das geschätzte Kreditausfall-Risiko **senken** (links, negativ), von Beiträgen, die das Ausfallrisiko **erhöhen** (rechts, positiv).
+3. **Farbskala (Blau bis Bernstein):** Die Farbe zeigt den *Merkmalswert* des jeweiligen Antrags an (Blau = kleiner Zahlenwert wie kurze Laufzeit oder junges Alter; Bernstein = großer Zahlenwert wie lange Laufzeit oder höheres Alter).
+4. **Konkretes Ablesebeispiel an zwei Zeilen:** Bei `Kreditlaufzeit (Mon.)` (Zeile 2) liegen die **bernsteinfarbenen Punkte** (lange Laufzeiten) weit rechts im risikoerhöhenden Bereich; beim `Alter (Jahre)` (Zeile 7) ist es genau umgekehrt: Dort liegen die **blauen Punkte** (niedriges Alter = junge Berufseinsteiger) rechts der Null-Linie und erhöhen das vom Modell geschätzte Ausfallrisiko!
+
+#### 3. Kontrafaktische Erklärungen (*Counterfactual Explanations*, Wachter et al. 2017 [@wachter2017counterfactual])
+
+Während SHAP rückblickend aufschlüsselt, *wie die geschätzte Ausfallwahrscheinlichkeit von `56,8 %` zustande kam*, stellt ein abgelehnter Kunde im Alltag sofort eine vorwärtsgerichtete Anschlußfrage: **„Was müßte sich an meinem Antrag konkret ändern, damit ich den Kredit bewilligt bekomme?"**
+
+Genau diese Frage beantwortet eine **kontrafaktische Erklärung** (*Was-wäre-wenn-Erklärung* nach **Sandra Wachter, Brent Mittelstadt und Chris Russell, 2017/2018** [@wachter2017counterfactual]): Sie sucht einen möglichst nahe gelegenen Nachbarpunkt $x'$, der sich vom ursprünglichen Antrag $x$ in **so wenigen Merkmalen wie möglich** unterscheidet, die Modellvorhersage aber unter die Entscheidungsschwelle $\tau = 0{,}50$ senkt ($f(x') < \tau$). In der Praxis ist dabei die Unterscheidung zwischen **veränderbaren (*actionable*)** und **unveränderbaren (*immutable / non-actionable*)** Merkmalen entscheidend [@wachter2017counterfactual; @molnar2025iml]:
+
+| Geprüfte Änderung an `Testfall #4` (Original-Prognose: **`56,8 %`** Ausfallrisiko $\rightarrow$ Abgelehnt) | Neues Modell-Risiko $f(x')$ | Neue Entscheidung | Für den Antragsteller praktisch umsetzbar? |
+|---|---|---|---|
+| *Unverändert (`Alter = 21 J.`, `Girokonto < 0 DM`, `Laufzeit = 18 Mon.`)* | **`56,8 %`** | Abgelehnt | Ausgangszustand |
+| *Nur `Alter` von `21` auf `30 Jahre` setzen* | `39,4 %` | Bewilligt | **Nein (*unveränderbar*)**: Das Alter einer Person kann nicht geändert werden; als Ratschlag völlig unbrauchbar! |
+| **Option A:** `Girokonto` vor Antragstellung auf **`≥ 200 DM`** ausgleichen | **`46,5 %`** | **Bewilligt (`< 50 %`)** | **Ja (*umsetzbar*)**: z. B. warten bis nach erstem Gehaltseingang |
+| **Option B:** `Kreditlaufzeit` von `18` auf **`12 Monate`** verkürzen | **`31,4 %`** | **Bewilligt (`< 50 %`)** | **Ja (*umsetzbar*)**: höhere Monatsrate bei kürzerer Bindung |
+| **Option A + B kombiniert** (`Girokonto ≥ 200 DM` **und** `12 Monate` Laufzeit) | **`23,8 %`** | **Klare Direktzusage** | **Ja (*umsetzbar*)**: senkt das geschätzte Ausfallrisiko um mehr als die Hälfte |
+
+Ein gutes kontrafaktisches System hält unveränderbare Merkmale wie `Alter` oder `bisherige Kredithistorie` bei der Suche fest eingefroren und schlägt Betroffenen ausschließlich **realistische, selbst beeinflußbare Handlungsoptionen** wie Option A oder Option B vor [@wachter2017counterfactual].
+
+> **Zusammenspiel von SHAP und Kontrafaktum [@wachter2017counterfactual]:** SHAP erklärt rückblickend *„Warum schätzt das Modell meine **Kreditausfall-Wahrscheinlichkeit** auf `56,8 %` (Ablehnung)?"*; die **kontrafaktische Erklärung** zeigt konkret *„Mit `12` statt `18` Monaten Laufzeit sinkt das geschätzte Ausfallrisiko auf `31,4 %` (unter $\tau = 50\,\%$ → Zusage)"*.
+
+:::slides-only{minutes="2.5" subtitle="Lokale Punkte zur globalen Gesamtsicht bündeln"}
+### Vom Einzelfall zum Gesamtmodell: SHAP-Beeswarm & Kontrafaktische Erklärung
+
+![Zweiteilige TreeSHAP-Gesamtauswertung über alle 250 Testanträge von UCI German Credit: Links 1. Globale Stärke als Balkendiagramm des mittleren absoluten Beitrags mean(|SHAP|) in Prozentpunkten (Girokonto-Saldo 9,0 %, Kreditlaufzeit 6,0 %, Kredithöhe 5,3 %, Sparguthaben 4,3 %, Verwendungszweck 4,0 %, Kredithistorie 3,2 %, Alter 3,0 %, Beschäftigungsdauer 2,6 %); Rechts 2. SHAP-Beeswarm-Punktwolke je Merkmal mit Farbskala von Blau (niedriger Wert / Kat. A) bis Bernstein (hoher Wert / Kat. B), die Richtung und Streuung für jeden einzelnen Testfall sichtbar macht](/figures/09-shap-beeswarm-german-credit.png)
+
+*Abbildung 5: Globale **`TreeSHAP`-Auswertung** [@lundberg2017shap] über alle `250` Testanträge des **UCI German Credit Datensatzes** [@hofmann1994germancredit]: Links die mittlere Stärke $\text{mean}(|\phi_j|)$, rechts der **Beeswarm-Plot**, der Stärke, Vorzeichen (links der Null-Linie risikosenkend, rechts risikoerhöhend) und Merkmalsausprägung (Blau = niedrig, Bernstein = hoch) aller `250` Einzelfälle vereint.*
+
+> **Zusammenspiel von SHAP und Kontrafaktum [@wachter2017counterfactual]:** SHAP erklärt rückblickend *„Warum schätzt das Modell meine **Kreditausfall-Wahrscheinlichkeit** auf `56,8 %` (Ablehnung)?"*; die **kontrafaktische Erklärung** zeigt konkret *„Mit `12` statt `18` Monaten Laufzeit sinkt das geschätzte Ausfallrisiko auf `31,4 %` (unter $\tau = 50\,\%$ → Zusage)"*.
 <!-- notes -->
 Im rechten Beeswarm-Plot lohnt sich der direkte Zeilenvergleich: Bei der Kreditlaufzeit (Zeile 2) liegen bernsteinfarbene Punkte (lange Laufzeit) rechts im risikoerhöhenden Bereich; beim Alter (Zeile 7) liegen dagegen blaue Punkte (junges Alter) rechts der Null-Linie!
 :::
@@ -455,7 +481,7 @@ Schicken wir eine infizierte Blutzelle durch unser `MobileNetV2` und zeichnen di
 
 #### 2. Pixel-Gradienten und warum ein Sanity-Check (Zufallstest) Pflicht ist
 
-Eine naheliegende Idee lautet daher, per Backpropagation (**Vorlesung 07**) die Ableitung des Klassenscores $y^c$ bis zurück auf jedes einzelne Eingabepixel zu berechnen (**Vanilla Pixel-Saliency** nach **Simonyan u. a., 2014** [@simonyan2014saliency]: $\left|\partial y^c / \partial x_{u,v}\right|$). Weil rohe Pixel-Ableitungen bei tiefen Netzen stark verrauschte Punktwolken liefern (Abbildung 6, Panel 5), wurden optisch gestochen scharfe Abwandlungen wie **Guided Backpropagation** (**Springenberg u. a., 2015** [@springenberg2015guided]) sehr populär, die beim Rückwärtsdurchlauf an jeder `ReLU`-Schicht negative Gradienten ausblenden.
+Eine naheliegende Idee nutzt die bereits in den 1970er Jahren für nichtlineare Systeme entwickelte **Gradienten-Sensitivitätsanalyse** (**Linnainmaa, 1970/1976** [@linnainmaa1976autodiff]; **Werbos, 1974** [@werbos1974backprop]): Man berechnet per Backpropagation (**Vorlesung 07**) die Ableitung des Klassenscores $y^c$ bis zurück auf jedes einzelne Eingabepixel (auf tiefe ImageNet-CNNs angewandt als **Vanilla Pixel-Saliency** durch **Simonyan et al., 2014** [@simonyan2014saliency]: $\left|\partial y^c / \partial x_{u,v}\right|$). Weil rohe Pixel-Ableitungen bei tiefen Netzen stark verrauschte Punktwolken liefern (Abbildung 6, Panel 5), wurden optisch gestochen scharfe Abwandlungen wie **Guided Backpropagation** (**Springenberg et al., 2015** [@springenberg2015guided]) sehr populär, die beim Rückwärtsdurchlauf an jeder `ReLU`-Schicht negative Gradienten ausblenden.
 
 Im Jahr **2018** stellten **Julius Adebayo, Ian Goodfellow, Moritz Hardt, Been Kim und Kollegen** auf der NeurIPS jedoch eine grundlegende Prüffrage (**Sanity-Check für Erklärverfahren** [@adebayo2018sanity]):
 > **Was ist ein Sanity-Check (Zufallstest)?** Ein Erklärverfahren soll sichtbar machen, *was das Modell aus den Trainingsdaten gelernt hat*. Löscht man sämtliches gelernte Wissen eines Netzes, indem man alle seine Gewichte durch **reine Zufallszahlen** ersetzt (so daß das Netz nur noch blind rät!), **muß** sich auch die Erklärungs-Heatmap grundlegend verändern und ihren Fokus auf das Zielobjekt verlieren.
@@ -463,20 +489,20 @@ Im Jahr **2018** stellten **Julius Adebayo, Ian Goodfellow, Moritz Hardt, Been K
 Das Ergebnis dieses Zufallstests auf unserer Malaria-Zelle ist ein Lehrstück wissenschaftlicher Skepsis (Abbildung 6, untere Reihe): Obwohl das Zufallsnetz in **Panel 6** noch kein einziges Trainingsbild gesehen hat, zeichnet **Guided Backpropagation** trotzdem gestochen scharf den Umriß der Blutzelle und den dunklen Fleck nach! Warum? Weil das doppelte Abschneiden negativer Werte im Vorwärts- und Rückwärtspass mathematisch fast wie ein **datenunabhängiger Sobel-Kantenfilter** aus Vorlesung 08 wirkt: Die Grafik sieht für das menschliche Auge beeindruckend präzise aus, spiegelt aber weitgehend die Kanten des Eingabebildes wider statt der tatsächlichen Entscheidungslogik des Modells [@adebayo2018sanity]! **Grad-CAM** besteht genau diesen Zufallstest dagegen sauber: Auf dem trainierten Netz trifft es gezielt den Parasiten oben im Zellinneren (Panel 7), auf dem Zufallsnetz verliert es diesen Fokus vollständig (Panel 8).
 
 :::slides-and-book{minutes="3.0" subtitle="Warum frühe Filter unvollständig sind und scharfe Pixelkarten täuschen können"}
-#### Frühe vs. tiefe Feature Maps & der Sanity-Check nach Adebayo u. a. (2018)
+#### Frühe vs. tiefe Feature Maps & der Sanity-Check nach Adebayo et al. (2018)
 
 ![Achtteilige PyTorch-Übersicht auf einer echten infizierten NIH-Blutzelle: Obere Reihe zeigt 1. Eingabebild mit violettem Parasit oben, 2. und 3. scharfe frühe Feature Maps (64x64, Zellkontur und Farbkontrast) sowie 4. grobe tiefe Feature Map (4x4, abstrakt); Untere Reihe zeigt den Sanity-Check: 5. Rohe Pixel-Saliency auf trainiertem Netz (verrauscht), 6. Guided Backprop auf komplett zufälligem Netz (zeichnet trotzdem scharf den Zellrand nach!), 7. Grad-CAM auf trainiertem Phase-2-Netz (trifft präzise den Parasiten oben) und 8. Grad-CAM auf Zufalls-Netz (verliert den Fokus komplett, Sanity-Check bestanden)](/figures/09-malaria-featuremaps-sanity.png)
 
 *Abbildung 6: Oben frühe vs. tiefe Feature Maps in `MobileNetV2`; unten der **Sanity-Check** [@adebayo2018sanity]: `Guided Backprop` [@springenberg2015guided] markiert selbst auf Zufallsgewichten scharfe Zellkanten (Panel 6), `Grad-CAM` [@selvaraju2017gradcam] besteht den Test (Panel 7 vs. 8).*
 
-> **Was prüft ein Sanity-Check (Zufallstest) [@adebayo2018sanity]?** Ersetzt man alle gelernten Gewichte durch **Zufallszahlen**, darf die Heatmap den Erreger nicht mehr gezielt markieren. `Guided Backprop` zeichnet trotzdem Zellränder nach (bloßer Kantenfilter!), **`Grad-CAM` besteht den Test**.
+> **Warum dieser Zufallstest (*Sanity-Check*) [@adebayo2018sanity]?** Er prüft, ob eine Heatmap wirklich *gelerntes Modellwissen* zeigt oder bloß helle/dunkle Bildkanten nachzeichnet. Ersetzt man alle Netzgewichte durch **Zufallszahlen** (das Netz rät nur noch!), verliert **`Grad-CAM` sofort den Fokus auf den Parasiten** (Panel 7 → 8), während **`Guided Backprop` selbst im Zufallsnetz scharf den Zellrand markiert** (Panel 6: trügerischer Kantenfilter!).
 <!-- notes -->
 Panel 6 unten in der Mitte überzeugt im Hörsaal sofort: Dieses Netz würfelt mit reinen Zufallsgewichten, und trotzdem liefert Guided Backpropagation ein scheinbar kluges Kantenbild der Zelle! Genau deshalb prüfen wir Erklärverfahren auf Modelltreue statt nur auf hübsche Optik.
 :::
 
-#### 3. Funktionsprinzip von Grad-CAM (*Selvaraju u. a., ICCV 2017* [@selvaraju2017gradcam])
+#### 3. Funktionsprinzip von Grad-CAM (*Selvaraju et al., ICCV 2017* [@selvaraju2017gradcam])
 
-Wie kombiniert **Grad-CAM** (*Gradient-weighted Class Activation Mapping*, **Selvaraju u. a., 2017** [@selvaraju2017gradcam], als Verallgemeinerung von `CAM` nach **Zhou u. a., 2016** [@zhou2016cam]) hohe semantische Klassenbedeutung mit räumlicher Ortsinformation? Es setzt exakt an der **allerletzten Faltungsschicht** des CNNs an (Abbildung 7), also an der letzten Stelle im Netz, an der die Daten noch als zweidimensionales Ortsraster $U \times V$ (z. B. `7 × 7` Felder über `K = 1.280` Merkmalskarten $A^1, \dots, A^K$) vorliegen, bevor Global Average Pooling alle Ortskoordinaten zusammenfaßt:
+Wie kombiniert **Grad-CAM** (*Gradient-weighted Class Activation Mapping*, **Selvaraju et al., 2017** [@selvaraju2017gradcam], als Verallgemeinerung von `CAM` nach **Zhou et al., 2016** [@zhou2016cam]) hohe semantische Klassenbedeutung mit räumlicher Ortsinformation? Es setzt exakt an der **allerletzten Faltungsschicht** des CNNs an (Abbildung 7), also an der letzten Stelle im Netz, an der die Daten noch als zweidimensionales Ortsraster $U \times V$ (z. B. `7 × 7` Felder über `K = 1.280` Merkmalskarten $A^1, \dots, A^K$) vorliegen, bevor Global Average Pooling alle Ortskoordinaten zusammenfaßt:
 
 1. **Schritt 1 (Vorwärtspass zur Zielklasse $c$):** Wir schicken das Bild durch das CNN, merken uns die $K$ Merkmalskarten $A^1, \dots, A^K$ der letzten Faltungsschicht und lesen am Ausgang den unskalierten Klassen-Rohwert (**Logit $y^c$ *vor* Softmax**, z. B. für Klasse `c = Infiziert`) ab. *(Warum vor Softmax? Nach der Softmax-Normierung hängt eine Wahrscheinlichkeit von `99,9 %` auch von den Nachbarklassen ab und hat eine fast flache Steigung nahe `0`; der Roh-Logit $y^c$ mißt dagegen direkt die ungedämpfte Evidenz für Klasse $c$!)*
 2. **Schritt 2 (Wichtigkeitsgewicht $\alpha_k^c$ je Merkmalskarte berechnen):** Wir berechnen per Backpropagation die partielle Ableitung $\frac{\partial y^c}{\partial A_{u,v}^k}$ des Klassenscores nach jedem Feld $(u, v)$ jeder Karte $A^k$ und bilden den Durchschnitt über alle $U \cdot V$ Rasterfelder (**Global Average Pooling der Gradienten**). Das liefert für jede der $K$ Karten genau eine Zahl $\alpha_k^c$: *Wie stark steigt der Score für „Infiziert", wenn Merkmalskarte $k$ stärker feuert?*
@@ -492,11 +518,11 @@ Lesen wir die beiden Teilformeln Symbol für Symbol:
 - **$\text{ReLU}(\cdot) = \max(0, \cdot)$** behält am Ende ausschließlich Bildregionen mit **positivem Gesamteinfluß** auf Klasse $c$ übrig (Regionen, die eher für die Gegenklasse *„Uninfiziert"* sprechen, werden ausgeblendet).
 
 :::slides-and-book{minutes="3.0" subtitle="Der Standard für erklärbare Faltungsnetze"}
-#### Funktionsprinzip von Grad-CAM (Selvaraju u. a., 2017)
+#### Funktionsprinzip von Grad-CAM (Selvaraju et al., 2017)
 
 ![Vierstufiges Architekturdiagramm von Grad-CAM mit echten Hoch- und Tiefstellungen: 1. Eingabebild (Blutzelle 224x224x3 mit Parasit unten) läuft vorwärts ins CNN; 2. Letzte Faltungsschicht liefert Merkmalskarten A^1 bis A^K (z. B. 7x7), die noch die räumliche Position bewahren; 3. Vorwärts zum Klassenscore y^c (Rohwert vor Softmax) und rückwärts per Ableitung dy^c/dA^k + Mittelwert über 7x7 zu je einem Wichtigkeitsgewicht alpha_k^c pro Karte; 4. Gewichtete Summe + ReLU -> L_Grad-CAM^c = ReLU(Summe_k alpha_k^c * A^k), hochskaliert von 7x7 auf 224x224 als farbige Aufmerksamkeits-Heatmap](/diagrams/09-gradcam-prinzip.drawio.svg)
 
-*Abbildung 7: Ablauf von **Grad-CAM** nach **Selvaraju u. a. (2017)** [@selvaraju2017gradcam] (Verallgemeinerung von **CAM**, **Zhou u. a., 2016** [@zhou2016cam]): Die letzte Faltungsschicht verbindet Objektbedeutung mit räumlicher Ortsposition, ohne daß die Netzarchitektur verändert werden muß.*
+*Abbildung 7: Ablauf von **Grad-CAM** nach **Selvaraju et al. (2017)** [@selvaraju2017gradcam] (Verallgemeinerung von **CAM**, **Zhou et al., 2016** [@zhou2016cam]): Die letzte Faltungsschicht verbindet Objektbedeutung mit räumlicher Ortsposition, ohne daß die Netzarchitektur verändert werden muß.*
 
 > **Fazit zu Grad-CAM:** Funktioniert auf jedem Faltungsnetz (egal welche Klassifikationsschichten am Ende folgen) und zeigt als Wärmekarte (**Rot/Gelb = spricht stark für die Klasse**, **Blau = kaum Einfluß**), welche Bildregion die Vorhersage ausgelöst hat. Grenze: Die Detailschärfe ist durch das grobe Raster der letzten Faltungsschicht (z. B. `7 × 7`) begrenzt.
 <!-- notes -->
@@ -606,7 +632,7 @@ Sobald ein XAI-Verfahren offenlegt, worauf sich ein Modell stützt, folgt unmitt
 
 Im Alltagsgespräch verbindet man „Voreingenommenheit" mit persönlicher Absicht. Im Machine Learning ist **algorithmischer Bias (*systematische Verzerrung*)** dagegen ein struktureller Mechanismus: Ein Optimierungsalgorithmus besitzt kein moralisches Urteil, sondern komprimiert die statistischen Muster seiner Trainingsdaten möglichst verlustarm in Modellgewichte (**unsere Kernthese**). Enthalten Datenerhebung, Meßgeräte oder die gewählte Zielgröße historische Schieflagen, reproduziert und skaliert das Modell genau diese Schieflagen bei tausenden Entscheidungen pro Sekunde [@suresh2021harm; @barocas2023fairml]. Entlang des ML-Prozesses (**Vorlesung 06**) unterscheiden **Harini Suresh und John Guttag (2021)** [@suresh2021harm] vor allem **vier Eintrittsstellen**:
 
-1. **Meß- und Geräte-Bias (*Measurement & Hardware Bias*):** Unterschiedliche Standorte erfassen Daten mit verschiedenen Geräten, Beleuchtungen oder Laborprotokollen. Im Röntgen-Fall von **Zech u. a. (2018)** [@zech2018pneumonia] koppelte das Modell die Schweregrad-Prognose an mobile Intensivstations-Scanner; in der Mikroskopie führen abweichende Färbeprotokolle kleiner Landpraxen gegenüber Universitätskliniken zu systematisch höheren Fehlerraten auf externen Einsendungen.
+1. **Meß- und Geräte-Bias (*Measurement & Hardware Bias*):** Unterschiedliche Standorte erfassen Daten mit verschiedenen Geräten, Beleuchtungen oder Laborprotokollen. Im Röntgen-Fall von **Zech et al. (2018)** [@zech2018pneumonia] koppelte das Modell die Schweregrad-Prognose an mobile Intensivstations-Scanner; in der Mikroskopie führen abweichende Färbeprotokolle kleiner Landpraxen gegenüber Universitätskliniken zu systematisch höheren Fehlerraten auf externen Einsendungen.
 2. **Auswahl- und Ablehnungs-Bias (*Selection / Reject-Inference Bias*, Rückblick VL 02):** Ein historischer Kreditdatensatz kennt das wahre Rückzahlungsverhalten ausschließlich für Personen, **denen die Bank früher bereits einen Kredit gewährt hatte**! Wer vor zehn Jahren durch starre Hausregeln abgewiesen wurde (z. B. Berufseinsteiger oder Freiberufler), konnte nie durch pünktliche Rückzahlung das Gegenteil beweisen und fehlt systematisch auf der positiven Seite des Trainingsdatensatzes.
 3. **Zielvariablen-Bias (*Label / Proxy-Target Bias*):** Häufig läßt sich das eigentliche Fachziel (*„Wie hoch ist der tatsächliche medizinische Behandlungs- oder technische Wartungsbedarf?"*) nicht direkt als Zahl ablesen, und Teams trainieren statt dessen auf einer bequemen Ersatzgröße wie *„historische Ausgaben in Euro"*. Hatte eine ländliche Region in der Vergangenheit schlechteren Zugang zu Fachärzten oder Servicetechnikern, fielen dort geringere Kosten an, und das Modell stuft diese unterversorgte Region fälschlich als *„niedriger Bedarf"* ein [@suresh2021harm; @barocas2023fairml]!
 4. **Rückkopplungsschleifen im Betrieb (*Feedback Loops*):** Sobald ein Modell produktiv eingesetzt wird, beeinflussen seine Vorhersagen die zukünftigen Trainingsdaten: Standorte oder Kundengruppen, die das Modell heute aussortiert, erzeugen morgen keine positiven Erfolgsdaten, wodurch sich eine anfängliche Schieflage von Modellgeneration zu Modellgeneration selbst verstärkt.
@@ -628,7 +654,7 @@ Im Alltagsgespräch verbindet man „Voreingenommenheit" mit persönlicher Absic
 <strong>2. Zielvariablen- &amp; Betriebs-Ebene [@barocas2023fairml]</strong>
 <ul>
 <li><strong>Verzerrte Zielgröße (<em>Label Bias</em>):</strong> Modell prognostiziert historische <em>Ausgaben</em> statt realen <em>Bedarf</em> (benachteiligt unterversorgte Gruppen).</li>
-<li><strong>Feedback-Loop:</strong> Heutige Modell-Ablehnungen formen die einseitigen Trainingsdaten des nächsten Jahres.</li>
+<li><strong>Feedback-Loop (<em>Selbstverstärkung</em>):</strong> Lehnt das Modell heute z. B. fast alle jungen Antragsteller ab, entstehen für diese Gruppe keine neuen Rückzahlungsdaten; das Folgemodell lernt fast nur noch aus bestätigten Altgruppen und verschärft die Ablehnung junger Kreditantragsteller weiter.</li>
 </ul>
 </div>
 </div>
@@ -645,21 +671,20 @@ Nehmen wir an, eine Bank stellt fest, daß ihr Modell junge Berufseinsteiger (`A
 
 **Warum kann dieser einfache Schritt in der Praxis scheitern?** Ob das Weglassen einer Spalte ihre Wirkung tatsächlich beseitigt, hängt davon ab, wie stark die verbleibenden Spalten mit dem gelöschten Merkmal zusammenhängen:
 - Wäre das gelöschte Merkmal statistisch völlig unabhängig von allen übrigen Spalten, würde das Löschen tatsächlich genügen.
-- In realen Wirtschafts-, Sozial- und Gesundheitsdaten sind Merkmale jedoch eng miteinander verwoben! Selbst ohne die Spalte `Alter` enthält unser Kreditformular zahlreiche **Stellvertreter-Merkmale (*Proxy Variables*)**, die indirekt eng mit der Lebensphase verknüpft sind: eine kurze **`Beschäftigungsdauer < 1 Jahr`**, **`Wohnstatus = Miete`** statt abbezahltem Wohneigentum, ein noch geringes **`Sparguthaben < 100 DM`**, keine **`Unterhaltspflichtigen`** oder typische Erstanschaffungs-Zwecke.
+- In realen Wirtschafts-, Sozial- und Gesundheitsdaten sind Merkmale jedoch eng miteinander verwoben! Selbst ohne die Spalte `Alter` enthält unser Kreditformular zahlreiche **Stellvertreter-Merkmale (*Proxy Variables*)**, die indirekt eng mit dem Lebensalter verknüpft sind: eine kurze **`Beschäftigungsdauer < 1 Jahr`**, **`Wohnstatus = Miete`** statt abbezahltem Wohneigentum, ein noch geringes **`Sparguthaben < 100 DM`**, keine **`Unterhaltspflichtigen`** oder typische Erstanschaffungs-Zwecke.
 
 Prüfen wir auf unserem **UCI German Credit Datensatz** [@hofmann1994germancredit] quantitativ, wie stark dieser Proxy-Effekt ausfällt:
 1. Trainieren wir ein separates Prüfmodell **komplett ohne die Spalte `Alter`**, kann es allein aus den übrigen `17` sachlichen Antragsfeldern mit **`ROC-AUC = 0,80`** vorhersagen, ob ein Antragsteller höchstens `25` Jahre alt ist!
-2. Streichen wir `Alter` aus unserem eigentlichen Kredit-Risikomodell, sinkt die Fehlablehnungsrate tatsächlich zuverlässig zahlender Berufseinsteiger (`FPR`) zwar von `37,0 %` auf **`22,2 %`** (das Löschen nimmt also den *direkten* Altersaufschlag heraus), sie bleibt aber über die Proxy-Spalten immer noch **zweieinhalbmal so hoch** wie bei zuverlässigen etablierten Kunden (**`8,8 %`**)!
-3. Noch problematischer wäre es, das Merkmal komplett aus dem gesamten Prüfbestand zu löschen: Ohne die Gruppenspalte im Audit-Testset kann das Unternehmen hinterher **nicht einmal mehr messen**, ob eine Gruppe doppelt oder dreimal so häufig fälschlich abgelehnt wird! *(Genau aus diesem Grund erlaubt Art. 10 Abs. 5 des EU AI Act unter strengen Datenschutz-Auflagen ausdrücklich die zweckgebundene Auswertung schützenswerter Merkmale zur Bias-Prüfung [@eu2024aiact].)*
+2. Streichen wir `Alter` aus unserem eigentlichen Kredit-Risikomodell, sinkt die Fehlablehnungsrate tatsächlich zuverlässig zahlender Berufseinsteiger (`FPR`) bei Schwelle $\tau = 0{,}50$ zwar von `37,0 %` auf **`22,2 %`** (das Löschen nimmt also den *direkten* Altersaufschlag heraus), sie bleibt aber über die Proxy-Spalten immer noch **zweieinhalbmal so hoch** wie bei zuverlässigen etablierten Kunden (**`8,8 %`**)!
+3. Noch problematischer wäre es, das Merkmal komplett aus dem gesamten Prüfbestand zu löschen: Ohne die Gruppenspalte im Audit-Testset kann das Unternehmen hinterher **nicht einmal mehr messen**, ob eine Gruppe doppelt oder dreimal so häufig fälschlich abgelehnt wird! *(Genau aus diesem Grund hat der europäische Gesetzgeber mit dem **Digital Omnibus on AI, VO (EU) 2026/1744**, den früheren engen Art. 10 Abs. 5 gestrichen und durch den neuen, breiteren **`Art. 4a EU AI Act`** ersetzt: Er erlaubt Anbietern wie Betreibern ausdrücklich die zweckgebundene Auswertung schützenswerter Merkmale zur Bias-Erkennung und -Korrektur unter strengen Sicherheits- und Löschauflagen [@eu2024aiact; @eu2026omnibus].)*
 
 :::slides-only{minutes="2.5" subtitle="Warum korrelierte Begleitmerkmale gelöschte Spalten teilweise ersetzen"}
 ### Warum „Spalte löschen" (*Fairness through Unawareness*) an Proxys scheitern kann
 - **Die naheliegende Idee:** Um Berufseinsteiger (`≤ 25 J.`) nicht über das Lebensalter abzustrafen, entfernt das Team die Spalte `Alter` vor dem Training.
-- **Wann das scheitern kann (Proxy-Variablen [@barocas2023fairml]):** Korrelieren übrige Spalten stark mit der Lebensphase, rekonstruieren Ensembles und Netze die Gruppe indirekt über Stellvertreter:
-  - `Beschäftigungsdauer < 1 Jahr` · `Wohnstatus = Miete` · `Sparguthaben < 100 DM` · `Kein Wohneigentum`.
+- **Wann das scheitern kann (Proxy-Variablen [@barocas2023fairml]):** Korrelieren übrige Spalten stark **mit dem Alter**, rekonstruieren Ensembles und Netze die Gruppenzugehörigkeit indirekt über Stellvertreter wie `Beschäftigungsdauer < 1 Jahr`, `Wohnstatus = Miete`, `Sparguthaben < 100 DM` oder fehlendes Wohneigentum.
 - **Messung auf UCI German Credit [@hofmann1994germancredit]:** Die übrigen `17` Spalten verraten `Alter ≤ 25` mit **`ROC-AUC = 0,80`**; die Fehlablehnung zuverlässiger junger Zahler sinkt zwar von `37,0 %` auf **`22,2 %`**, bleibt aber **`2,5×` höher** als bei Etablierten (**`8,8 %`**)!
 
-> **Wichtige Audit-Regel:** Sensible Merkmale gehören nicht unreflektiert als Trainings-Input ins Modell, müssen für die **unabhängige Fairness-Prüfung auf dem Testset** aber meßbar bleiben!
+> **Wichtige Audit-Regel (gestützt durch `Art. 4a EU AI Act` [@eu2026omnibus]):** Sensible Merkmale gehören nicht unreflektiert als Trainings-Input ins Modell, müssen für die **unabhängige Fairness-Prüfung auf dem Testset** aber zweckgebunden meßbar bleiben!
 <!-- notes -->
 Beachten Sie die Nuance: Das Weglassen der Spalte Alter reduziert die Lücke durchaus (von 37,0 % auf 22,2 %), beseitigt sie wegen der korrelierten Proxy-Merkmale aber keineswegs! Wer die Spalte ohne anschließendes Gruppen-Audit löscht, wiegt sich in falscher Sicherheit.
 :::
@@ -696,10 +721,10 @@ Machen wir uns den Grund an einem einfachen Gedankenexperiment ohne jede Formel 
 - Angenommen, der Risiko-Score unseres Modells ist für beide Gruppen ehrlich **kalibriert** (Kriterium 3 erfüllt: unter den Abgelehnten beider Gruppen sind z. B. jeweils `65 %` echte Zahlungsausfälle).
 - Weil in der jungen Gruppe real anteilig mehr Zahlungsausfälle vorkommen (`42,1 %` statt `27,2 %`), muß ein kalibriertes Modell in dieser Gruppe insgesamt häufiger vor hohem Risiko warnen (damit ist Kriterium 1, gleiche Bewilligungsquote, bereits verletzt!).
 - Da kein Modell perfekt zwischen guten und schlechten Zahlern trennen kann, geraten durch diese häufigeren Warnungen in der Gruppe mit höherer Basisrate zwangsläufig auch **prozentual mehr zuverlässige Zahler fälschlich über die Ablehnungsschwelle** ($\text{FPR}_{\text{Jung}} > \text{FPR}_{\text{Etabliert}}$, Kriterium 2 ist ebenfalls verletzt!).
-- Heben wir umgekehrt die Ablehnungsschwelle für junge Antragsteller an (z. B. Ablehnung erst ab `65 %` Risiko statt ab `50 %`), bis gute junge Zahler genauso selten fälschlich abgelehnt werden wie Etablierte (Kriterium 2 erfüllt), besteht die kleinere Gruppe der abgelehnten jungen Antragsteller fast nur noch aus Höchstrisikofällen: Dadurch springt ihr `PPV` steil nach oben, und die einheitliche Kalibrierung (Kriterium 3) bricht auseinander!
+- Heben wir umgekehrt die Ablehnungsschwelle $\tau_{\text{Jung}}$ für junge Antragsteller an (z. B. Ablehnung erst ab $\tau_{\text{Jung}} = 0{,}65$ statt ab $\tau = 0{,}50$), bis gute junge Zahler genauso selten fälschlich abgelehnt werden wie Etablierte (Kriterium 2 erfüllt), besteht die kleinere Gruppe der abgelehnten jungen Antragsteller fast nur noch aus Höchstrisikofällen: Dadurch springt ihr `PPV` steil nach oben, und die einheitliche Kalibrierung (Kriterium 3) bricht auseinander! *Fachexperten, Ethik und Recht müssen deshalb vorab festlegen und dokumentieren, welches der drei Fairness-Ziele im jeweiligen Anwendungsfall Vorrang hat.*
 
 :::slides-only{minutes="3.0" subtitle="Warum Fairness keine rein technische Optimierungsaufgabe ist"}
-### Das Unmöglichkeitstheorem der Fairness (Chouldechova 2017; Kleinberg u. a. 2017)
+### Das Unmöglichkeitstheorem der Fairness (Chouldechova 2017; Kleinberg et al. 2017)
 <div class="ml-cols">
 <div class="ml-stack">
 <div class="ml-card">
@@ -714,8 +739,8 @@ Machen wir uns den Grund an einem einfachen Gedankenexperiment ohne jede Formel 
 <div class="ml-card">
 <strong>Bedeutung für die Praxis [@barocas2023fairml]</strong>
 <ul>
-<li><strong>Kein „Fairness-Schalter“ in Python:</strong> Wer eine Lücke per Schwellenwert auf <code>0 %</code> senkt, vergrößert zwangsläufig eine der anderen Lücken.</li>
-<li><strong>Bewußte Zielwahl nötig:</strong> Fachbereich, Ethik und Recht müssen <strong>vorab festlegen und dokumentieren</strong>, welches Fairness-Ziel im Einsatzfall Vorrang hat.</li>
+<li><strong>Kein „Fairness-Schalter“ in Python:</strong> Wer eine Lücke per Schwellenwert <code>τ</code> auf <code>0 %</code> senkt, vergrößert zwangsläufig eine der anderen Lücken.</li>
+<li><strong>Bewußte Zielwahl nötig:</strong> <strong>Fachexperten</strong>, Ethik und Recht müssen <strong>vorab festlegen und dokumentieren</strong>, welches Fairness-Ziel im Einsatzfall Vorrang hat.</li>
 </ul>
 </div>
 </div>
@@ -754,7 +779,7 @@ Lesen Sie diese Gleichung Faktor für Faktor:
 ### Fairness-, Proxy- & Schwellenwert-Explorer (`UCI German Credit`)
 <iframe src="/marimo/09_fairness_threshold_explorer/index.html?embed=slide" title="Interaktiver Fairness-, Proxy- und Schwellenwert-Explorer auf 250 echten Testfällen des UCI German Credit Datensatzes" class="ml-demo-iframe"></iframe>
 
-> **Zwei Kernergebnisse im Experiment:** **(1)** Selbst nach Löschen der Spalte `Alter` werden zuverlässige Berufseinsteiger (Orange) bei `t = 0,50` noch **`2,5×` häufiger fälschlich abgelehnt** als Etablierte (Petrol: `22,2 %` vs. `8,8 %`). **(2)** Egal wie die Schwellen verschoben werden: Es werden **nie alle `3 von 3` Fairness-Kriterien gleichzeitig grün**.
+> **Zwei Kernergebnisse im Experiment:** **(1)** Selbst nach Löschen der Spalte `Alter` werden zuverlässige Berufseinsteiger (Orange) bei Schwelle $\tau = 0{,}50$ noch **`2,5×` häufiger fälschlich abgelehnt** als Etablierte (Petrol: `22,2 %` vs. `8,8 %`). **(2)** Egal wie die Schwellen $\tau_{\text{Jung}}$ und $\tau_{\text{Etabliert}}$ verschoben werden: Es werden **nie alle `3 von 3` Fairness-Kriterien gleichzeitig grün**.
 <!-- notes -->
 Im Hörsaal in 30 Sekunden demonstrierbar: Oben in der Leiste steht direkt die Farblegende (Orange = Berufseinsteiger, Petrol = Etablierte). Klicken Sie links auf „Gleiche Fehlablehnung", werden Kriterium 1 und 2 grün, aber unten bei Kriterium 3 (PPV / Kalibrierung) springt sofort die gelbe Lücke auf!
 :::
@@ -769,17 +794,18 @@ In der Europäischen Union sind Erklärbarkeit, Bias-Kontrolle und menschliche A
 
 Der am `12. Juli 2024` veröffentlichte und seit `1. August 2024` in Kraft getretene **EU AI Act** reguliert **nicht eine bestimmte mathematische Formel** (ein Entscheidungsbaum und ein tiefes Netz werden rechtlich nach demselben Maßstab gemessen!), sondern stuft Systeme nach ihrem **konkreten Verwendungszweck und Schadensrisiko für Grundrechte, Gesundheit und Sicherheit** in vier Risikoklassen ein (Abbildung 8):
 
-- **Stufe 1: Unannehmbares Risiko, gesetzlich verboten (Art. 5, verbindlich seit `2. Februar 2025`):** Welche KI-Praktiken sind in der EU konkret untersagt? Artikel 5 verbietet ausdrücklich:
+- **Stufe 1: Unannehmbares Risiko, gesetzlich verboten (Art. 5, verbindlich seit `2. Februar 2025` bzw. Erweiterung seit `2. Dezember 2026`):** Welche KI-Praktiken sind in der EU konkret untersagt? Artikel 5 verbietet ausdrücklich:
   1. *Unterschwellige, manipulative oder täuschende Techniken*, die Entscheidungen einer Person wesentlich verzerren und zu erheblichem Schaden führen,
   2. *Gezieltes Ausnutzen von Schwächen schutzbedürftiger Gruppen* aufgrund von Alter, Behinderung oder einer extremen sozialen bzw. wirtschaftlichen Notlage,
   3. *Allgemeines Social Scoring* (Bewertung von Menschen anhand ihres Sozialverhaltens oder vermuteter Persönlichkeitsmerkmale mit nachteiligen Folgen in sachfremden Lebensbereichen),
   4. *Kriminalitäts-Risikoprognosen für Einzelpersonen*, die sich ausschließlich auf Profiling oder Persönlichkeitsmerkmale statt auf objektive Tatbeiträge stützen,
   5. *Ungezieltes massenhaftes Abgreifen (*Scraping*) von Gesichtsbildern* aus dem Internet oder aus Überwachungskameras zum Aufbau von Gesichtserkennungsdatenbanken,
   6. *Emotionserkennung am Arbeitsplatz und in Bildungseinrichtungen* (also auch in Schulen und Hochschulen, außer zu rein medizinischen oder sicherheitstechnischen Zwecken!),
-  7. *Biometrische Kategorisierung* zur Ableitung sensibler Merkmale (wie politischer Meinung, Religion oder sexueller Orientierung) sowie *biometrische Echtzeit-Fernidentifikation im öffentlichen Raum* zu Strafverfolgungszwecken (außerhalb eng begrenzter richterlicher Ausnahmen bei schwersten Straftaten oder akuter Lebensgefahr).
-  *(Parallel gilt seit dem `2. Februar 2025` nach **Art. 4** für alle Unternehmen und Behörden, die KI einsetzen, die verpflichtende **KI-Kompetenzschulung / AI Literacy** der beteiligten Mitarbeitenden [@eu2024aiact].)*
+  7. *Biometrische Kategorisierung* zur Ableitung sensibler Merkmale (wie politischer Meinung, Religion oder sexueller Orientierung) sowie *biometrische Echtzeit-Fernidentifikation im öffentlichen Raum* zu Strafverfolgungszwecken (außerhalb eng begrenzter richterlicher Ausnahmen bei schwersten Straftaten oder akuter Lebensgefahr),
+  8. *Erzeugung oder Manipulation nicht-einvernehmlicher intimer Bildaufnahmen* (*Deepfake-Mißbrauch*) sowie *Darstellungen sexuellen Kindesmißbrauchs (CSAM)* (durch VO (EU) 2026/1744 ergänzt, verbindlich seit `2. Dezember 2026` [@eu2026omnibus]).
+  *(Parallel verpflichtet **Art. 4** in der durch VO (EU) 2026/1744 präzisierten Fassung Anbieter und Betreiber, rollen- und kontextbezogene Maßnahmen zur Förderung der **KI-Kompetenz / AI Literacy** ihrer Mitarbeitenden zu ergreifen, ohne starre formale Zertifikatspflicht [@eu2024aiact; @eu2026omnibus].)*
 - **Stufe 2: Hohes Risiko, zulässig nur unter strengen Auflagen (Art. 6, Anhang I & Anhang III):** Hierunter fallen zum einen sicherheitsrelevante KI-Komponenten regulierter Produkte (**Anhang I**, z. B. **Medizinprodukte und In-vitro-Diagnostika** wie ein klinisches Malaria-Screening, Aufzüge, Luftfahrt, Fahrzeuge), zum anderen eigenständige KI-Systeme in acht grundrechtssensiblen Bereichen (**Anhang III**): darunter **Bewerberauswahl, Beförderung und Arbeitszuteilung (HR)**, **Zulassung und Prüfungsbewertung in Schule und Hochschule**, **Kreditwürdigkeitsprüfung und Bonitäts-Scoring natürlicher Personen (Anhang III Nr. 5b!)**, Risikobewertung in der Kranken- und Lebensversicherung, kritische Infrastruktur sowie Justiz und Migration. *Aktueller Fristenstand:* Während die Pflichten für **Allzweck-KI-Modelle (*General-Purpose AI / GPAI*, Kapitel V)** am `2. August 2025` starteten, hat der europäische Gesetzgeber mit dem **Digital Omnibus on AI (Verordnung (EU) 2026/1744 vom Juli 2026)** [@eu2026omnibus] den verbindlichen Anwendungsstichtag für Hochrisiko-Systeme nach **Anhang III auf den `2. Dezember 2027`** (und für Produkt-KI nach **Anhang I auf den `2. August 2028`**) gelegt, damit die harmonisierten europäischen Prüfnormen rechtzeitig vorliegen.
-- **Stufe 3: Spezifisches Transparenzrisiko mit Kennzeichnungspflichten (Art. 50, anwendbar seit `2. August 2026`):** Systeme, die direkt mit Menschen kommunizieren (z. B. Kundenservice-Chatbots), müssen klar offenlegen, daß das Gegenüber eine KI ist; künstlich erzeugte oder manipulierte Audio-, Bild- und Videoinhalte (*Deepfakes*) müssen maschinenlesbar als synthetisch gekennzeichnet werden (**Vorlesung 11**).
+- **Stufe 3: Spezifisches Transparenzrisiko mit Kennzeichnungspflichten (Art. 50, voll anwendbar seit `2. August` bzw. `2. Dezember 2026`):** Systeme, die direkt mit Menschen kommunizieren (z. B. Kundenservice-Chatbots), müssen klar offenlegen, daß das Gegenüber eine KI ist; künstlich erzeugte oder manipulierte Audio-, Bild- und Videoinhalte (*Deepfakes*) müssen maschinenlesbar als synthetisch gekennzeichnet werden (auch die Übergangsfrist für ältere Bestandssysteme nach Art. 50 Abs. 2 / Art. 111 Abs. 4 lief am `2. Dezember 2026` ab; mehr dazu in **Vorlesung 11**).
 - **Stufe 4: Minimales Risiko, frei von zusätzlichen AI-Act-Zulassungspflichten:** Die große Mehrheit klassischer Unternehmens- und Industrieanwendungen (Spam-Filter, Produktempfehlungen, Lagerbestands- und Absatzprognosen, vorausschauende Maschinenwartung ohne Personengefährdung) fällt in diese freie Basisstufe.
 
 :::slides-and-book{minutes="3.0" subtitle="Vier Risikoklassen nach Einsatzzweck & aktueller Fristenstand 2025–2028"}
@@ -797,10 +823,10 @@ Wichtiger Praxiswert für das WS 26/27: Ältere Übersichten aus dem Jahr 2024 n
 #### 2. Was folgt technisch aus den Hochrisiko-Pflichten (Art. 9–15 AI Act) und aus Artikel 22 DSGVO?
 
 Für Entwickler und Fachabteilungen übersetzen sich die Gesetzestexte direkt in die Werkzeuge dieses Kapitels:
-- **Risikomanagement & Daten-Governance (Art. 9 & 10 EU AI Act):** Trainings-, Validierungs- und Testdaten müssen für die Zielpopulation repräsentativ sein und dokumentiert auf **systematische Verzerrungen (Biases) und Untergruppen-Fehler** geprüft werden.
+- **Risikomanagement, Daten-Governance & Bias-Prüfdaten (Art. 9, Art. 10 & neuer Art. 4a EU AI Act):** Trainings-, Validierungs- und Testdaten müssen für die Zielpopulation repräsentativ sein und dokumentiert auf **systematische Verzerrungen (Biases) und Untergruppen-Fehler** geprüft werden. Damit diese Prüfung nicht am Datenschutz scheitert, schafft der durch VO `(EU) 2026/1744` neu eingefügte **`Art. 4a EU AI Act`** (anstelle des gestrichenen früheren Art. 10 Abs. 5) für Anbieter und Betreiber eine ausdrückliche Rechtsgrundlage, besondere Kategorien personenbezogener Daten zweckgebunden zur Bias-Erkennung und -Korrektur auszuwerten, sofern strikte Schutz-, Zugriffs- und Löschpflichten eingehalten werden [@eu2026omnibus].
 - **Technische Dokumentation, Logging & Gebrauchs-Transparenz (Art. 11–13 EU AI Act):** Betreiber müssen nachvollziehen können, welche Eingangsmerkmale genutzt werden, wie hoch Genauigkeit und Fehlerraten **getrennt nach relevanten Untergruppen** ausfallen und in welchen Situationen dem System nicht vertraut werden darf.
 - **Wirksame menschliche Aufsicht (*Human Oversight*, Art. 14 EU AI Act):** Hochrisiko-Systeme müssen so gestaltet sein, daß geschulte Personen Vorschläge verstehen, hinterfragen und jederzeit überstimmen können. Das Gesetz warnt dabei ausdrücklich vor dem **Automatisierungs-Bias (*Automation Bias*)**, also der psychologischen Tendenz, maschinelle Empfehlungen unter Zeitdruck unkritisch durchzuwinken: Ohne verständliche XAI-Anzeige (wie `Grad-CAM` im Mikroskopbild oder einen `TreeSHAP`-Waterfall am Kreditantrag) bleibt menschliche Aufsicht eine bloße Formalie!
-- **Artikel 22 DSGVO (gilt bereits heute für jedes automatisierte Personen-Scoring!) [@eu2016gdpr]:** Unabhängig von den Übergangsfristen des EU AI Act schützt Art. 22 DSGVO seit `2018` jede Person davor, einer **ausschließlich automatisierten Einzelentscheidung (einschließlich Profiling)** mit rechtlicher oder ähnlich erheblicher Wirkung unterworfen zu werden (etwa einer vollautomatischen Kreditablehnung oder dem unkontrollierten Werbe-Profiling nach sensiblen Merkmalen im Xandr-Fall aus **Vorlesung 03** [@keegan2023xandr]). Wo das Gesetz eine automatisierte Vorprüfung ausnahmsweise zuläßt (etwa zur Vertragserfüllung), muß der Betreiber zwingend **drei Betroffenenrechte** gewährleisten: **(1)** aussagekräftige Informationen über die involvierte Entscheidungslogik, **(2)** das Recht auf Darlegung des eigenen Standpunkts und **(3)** das Recht auf Anfechtung und echte Neuprüfung durch einen Menschen [@eu2016gdpr; @wachter2017counterfactual].
+- **Artikel 22 DSGVO & EuGH-SCHUFA-Urteil (gelten bereits heute unmittelbar für jedes Personen-Scoring!) [@eu2016gdpr; @eugh2023schufa]:** Unabhängig von den Übergangsfristen des EU AI Act schützt Art. 22 DSGVO seit `2018` jede Person davor, einer **ausschließlich automatisierten Einzelentscheidung (einschließlich Profiling)** mit rechtlicher oder ähnlich erheblicher Wirkung unterworfen zu werden (etwa einer vollautomatischen Kreditablehnung, einem maßgeblichen Auskunftei-Score gemäß **EuGH-Urteil `C-634/21` (SCHUFA, 2023)** [@eugh2023schufa] oder dem unkontrollierten Werbe-Profiling im Xandr-Fall aus **Vorlesung 03** [@keegan2023xandr]). Wo das Gesetz eine automatisierte Vorprüfung ausnahmsweise zuläßt, muß der Betreiber zwingend **drei Betroffenenrechte** gewährleisten (ergänzt durch das Auskunftsrecht aus **Art. 15 Abs. 1 lit. h DSGVO**): **(1)** aussagekräftige Informationen über die involvierte Entscheidungslogik, **(2)** das Recht auf Darlegung des eigenen Standpunkts und **(3)** das Recht auf Anfechtung und echte Neuprüfung durch einen Menschen [@eu2016gdpr; @wachter2017counterfactual].
 
 :::slides-only{minutes="2.5" subtitle="Was Entwickler und Fachabteilungen konkret umsetzen müssen"}
 ### Hochrisiko-Pflichten (Art. 9–15 AI Act) & DSGVO Artikel 22
@@ -865,11 +891,14 @@ Lösen wir die offene Vertrauensfrage aus **Vorlesung 08** auf! Dort hatten wir 
 Genau dieses Ergebnis unterstreicht, warum reine Genauigkeitstabellen bei Bildmodellen nicht ausreichen: Eine korrekte Klassenvorhersage („Infiziert") beweist noch nicht, daß das Netz aus dem fachlich richtigen Grund entschieden hat!
 :::
 
-Läßt sich die grobe `7 × 7`-Auflösung von Grad-CAM weiter verfeinern? Im Ausblick von **Vorlesung 08** hatten wir **Vision Transformer (`ViT`)** [@dosovitskiy2021vit] kennengelernt, die ein Bild in feine `14 × 14`-Pixel-Kacheln zerlegen. Prüfen wir das **selbstüberwacht (*Self-Supervised*, ohne menschliche Klassenlabels!)** auf `142 Millionen` Bildern vortrainierte Vision-Foundation-Modell **`DINOv2`** (**Oquab u. a., 2024** [@oquab2024dinov2]) auf einer infizierten Blutzelle und lesen die **sechs parallelen Aufmerksamkeits-Köpfe (*Multi-Head Self-Attention*)** der letzten Transformer-Schicht direkt aus (Abbildung 10):
-- **`Head 1`, `Head 3`, `Head 5` und `Head 6`** fokussieren eng und fast pixelgenau auf den dunklen **Parasiteneinschluß** im Zellinneren,
-- **`Head 2` und `Head 4`** erfassen parallel die **äußere Zellmembran und den Hintergrundkontext**.
+Läßt sich die grobe `7 × 7`-Auflösung von Grad-CAM weiter verfeinern? Im Ausblick von **Vorlesung 08** hatten wir **Vision Transformer (`ViT`)** [@dosovitskiy2021vit] erwähnt. Bevor wir die Mathematik der **Transformer-Architektur in Kapitel 10** im Detail herleiten, genügt hier eine einfache visuelle Grundidee, was **Self-Attention (*Selbst-Aufmerksamkeit*)** auf einem Bild tut:
+1. **Bild in Kacheln (*Patches*) zerlegen:** Statt wie ein CNN kleine `3 × 3`-Filter Schritt für Schritt über Nachbarpixel zu schieben, zerschneidet ein Vision Transformer wie **`DINOv2`** (**Oquab et al., 2024** [@oquab2024dinov2], selbstüberwacht auf `142 Millionen` Bildern ohne menschliche Klassenlabels vortrainiert) das `224 × 224`-Zellbild in ein Schachbrett aus **`16 × 16 = 256` kleinen Bildkacheln à `14 × 14` Pixel**.
+2. **Aufmerksamkeits-Gewichte zwischen allen Kacheln (*Self-Attention*):** Das Netz vergleicht in jeder Schicht jede Bildkachel direkt mit allen `255` anderen Kacheln (das mathematische Key/Value-Grundprinzip solcher dynamischen *Fast-Weight*-Verknüpfungen führte **Jürgen Schmidhuber bereits 1991/1992** ein [@schmidhuber1992fastweights], bevor **Vaswani et al., 2017** [@vaswani2017attention] daraus den modernen Softmax-Transformer formten) und berechnet pro Kachel ein Gewicht: *„Wie stark soll das Gesamturteil für diese Zelle auf genau diese Kachel achten?"*
+3. **Mehrere parallele „Suchscheinwerfer" (*Multi-Head Self-Attention*):** Statt nur einen einzigen Blick auf das Bild zu werfen, nutzt die letzte Schicht von `DINOv2` **sechs parallele Aufmerksamkeits-Köpfe (`Head 1` bis `Head 6`)**, die sich verschiedene Teilaufgaben automatisch aufteilen (Abbildung 10):
+   - **`Head 1`, `Head 3`, `Head 5` und `Head 6`** richten ihren engen Fokus fast pixelgenau auf den dunklen **Parasiteneinschluß** im Zellinneren,
+   - **`Head 2` und `Head 4`** tasten parallel die **äußere Zellmembran und den Hintergrund** als räumliche Referenz ab.
 
-Weil diese Aufmerksamkeitsgewichte unmittelbarer Bestandteil der Vorwärtsrechnung jedes Transformer-Blocks sind, bildet Abbildung 10 zugleich unsere direkte technische Brücke zur **Transformer-Architektur in Vorlesung 10**!
+Weil diese Aufmerksamkeits-Karten nicht erst nachträglich geschätzt werden, sondern direkter Teil der Vorwärtsrechnung sind, liefert Abbildung 10 zugleich den anschaulichen Einstieg in **Kapitel 10 (*Sequentielle Daten, Transformer & LLMs*)**!
 
 :::slides-and-book{minutes="2.5" subtitle="Kontrast CNN vs. Vision Transformer & Brücke zu Vorlesung 10"}
 #### Schärfer als 7×7-Grad-CAM: Multi-Head Self-Attention mit `DINOv2`
@@ -887,9 +916,9 @@ Vergleichen Sie die Schärfe der Hotspots in Head 1 und Head 3 mit der breiten 7
 
 ### Use Case 2 (Kredit-Scoring): SHAP-, Proxy- und Fairness-Audit auf `UCI Statlog German Credit`
 
-Wechseln wir nun in die Finanzpraxis: Eine Bank möchte Privatkreditanträge anhand von `18` sachlichen Finanz-, Vertrags- und Lebensmerkmalen vorprüfen. Als Datenbasis dient der offizielle **UCI Statlog German Credit Datensatz** von **Prof. Dr. Hans Hofmann (Universität Hamburg, 1994, Lizenz CC BY 4.0)** [@hofmann1994germancredit] mit **`1.000` realen Kreditverträgen** (`700` ordnungsgemäße Rückzahlungen, `300` Zahlungsausfälle; historische Geschlechts- und Herkunftscodes wurden vorab entfernt). In seiner Dokumentation spezifizierte Hofmann eine **asymmetrische `5 : 1`-Kostenmatrix**: Ein unerkannter Zahlungsausfall verursacht der Bank fünfmal höhere Kosten als die entgangene Marge eines fälschlich abgelehnten guten Kunden (**Vorlesung 06**).
+Wechseln wir nun in die Finanzpraxis: Eine Bank möchte Privatkreditanträge anhand von `18` sachlichen Finanz-, Vertrags- und Lebensmerkmalen vorprüfen. Als Datenbasis dient der offizielle **UCI Statlog German Credit Datensatz** von **Hans Hofmann (Universität Hamburg, 1994, Lizenz CC BY 4.0)** [@hofmann1994germancredit] mit **`1.000` realen Kreditverträgen** (`700` ordnungsgemäße Rückzahlungen, `300` Zahlungsausfälle; historische Geschlechts- und Herkunftscodes wurden vorab entfernt). In seiner Dokumentation spezifizierte Hofmann eine **asymmetrische `5 : 1`-Kostenmatrix**: Ein unerkannter Zahlungsausfall verursacht der Bank fünfmal höhere Kosten als die entgangene Marge eines fälschlich abgelehnten guten Kunden (**Vorlesung 06**).
 
-Rechtlich fällt dieses System unter **Stufe 2 (Hochrisiko-KI nach EU AI Act Anhang III Nr. 5b)** sowie unter **Artikel 22 DSGVO** [@eu2024aiact; @eu2016gdpr]. Führen wir das Audit systematisch in vier Schritten durch:
+Rechtlich fällt dieses System unter **Stufe 2 (Hochrisiko-KI nach EU AI Act Anhang III Nr. 5b, verbindliche Übergangsfrist bis `2. Dezember 2027`)** sowie bereits heute unmittelbar unter **Artikel 22 DSGVO (Schutz vor rein automatisierten Einzelentscheidungen mit erheblicher Wirkung ohne Begründung, Einspruchsrecht und menschliche Überprüfung)** [@eu2024aiact; @eu2026omnibus; @eu2016gdpr; @eugh2023schufa]. Führen wir das Audit systematisch in vier Schritten durch:
 
 #### 1. Ausgangslage und Rudin-Check auf dem Testset
 
@@ -901,10 +930,10 @@ Entscheidet sich die Bank wegen der `+2,3` AUC-Punkte für Gradient Boosting, li
 
 #### 2. Überraschender Gruppen-Befund: Was der Gesamtdurchschnitt verdeckt
 
-Teilen wir das Testset für die Pflichtprüfung nach **Art. 10 & 13 EU AI Act** in **Berufseinsteiger (`Alter ≤ 25 Jahre`, im Gesamtdatensatz `n = 190` mit `42,1 %` realer Ausfallquote)** und **Etablierte (`Alter > 25 Jahre`, `n = 810` mit `27,2 %` realer Ausfallquote)** auf, offenbart die Konfusionsmatrix bei der einheitlichen Standardschwelle $t = 0{,}50$ eine drastische Schieflage (Abbildung 11, Panel 1):
+Teilen wir das Testset für die Pflichtprüfung nach **Art. 10, Art. 13 & Art. 4a EU AI Act** in **Berufseinsteiger (`Alter ≤ 25 Jahre`, im Gesamtdatensatz `n = 190` mit `42,1 %` realer Ausfallquote)** und **Etablierte (`Alter > 25 Jahre`, `n = 810` mit `27,2 %` realer Ausfallquote)** auf, offenbart die Konfusionsmatrix bei der einheitlichen Standardschwelle $\tau = 0{,}50$ eine drastische Schieflage (Abbildung 11, Panel 1):
 - **Bewilligungsquote (*Demographic Parity*):** Nur **`57,4 %`** der jungen Antragsteller erhalten eine Zusage, gegenüber **`85,7 %`** der Etablierten (`−28,3` Prozentpunkte).
 - **Fehlablehnung zuverlässiger Zahler (*`FPR` / Equal Opportunity*):** Unter den jungen Antragstellern, die ihren Kredit **tatsächlich pünktlich zurückzahlen (`y_true = 0`)**, werden **`37,0 %`** fälschlich als Ausfallrisiko abgelehnt, unter zuverlässigen Etablierten dagegen nur **`5,4 %`** (**fast siebenmal häufiger!**).
-- Senkt die Bank die Risikoschwelle wegen Hofmanns `5 : 1`-Kostenmatrix pauschal für alle auf $t = 0{,}35$, steigt die Fehlablehnung kreditwürdiger Berufseinsteiger sogar auf **`48,1 %`** (fast jeder zweite solide junge Kunde wird abgewiesen!).
+- Senkt die Bank die Risikoschwelle wegen Hofmanns `5 : 1`-Kostenmatrix pauschal für alle auf $\tau = 0{,}35$, steigt die Fehlablehnung kreditwürdiger Berufseinsteiger sogar auf **`48,1 %`** (fast jeder zweite solide junge Kunde wird abgewiesen!).
 
 :::slides-only{minutes="2.5" subtitle="Use Case 2 (Tabellarisch): Hochrisiko-Kreditprüfung nach EU AI Act Anhang III Nr. 5b"}
 ### Use Case 2 (Kredit-Scoring): Was die Gesamt-Accuracy auf `UCI German Credit` verdeckt
@@ -921,7 +950,7 @@ Teilen wir das Testset für die Pflichtprüfung nach **Art. 10 & 13 EU AI Act** 
 </div>
 <div class="ml-stack">
 <div class="ml-card">
-<strong>Gruppen-Audit bei Schwelle <code>t = 0,50</code></strong>
+<strong>Gruppen-Audit bei Schwelle <code>τ = 0,50</code></strong>
 <ul>
 <li><strong>Reale Ausfall-Basisrate:</strong> <code>42,1 %</code> bei Berufseinsteigern (<code>≤ 25 J.</code>) gegenüber <code>27,2 %</code> bei Etablierten (<code>&gt; 25 J.</code>).</li>
 <li><strong>Bewilligungsquote:</strong> <code>57,4 %</code> (Jung) vs. <code>85,7 %</code> (Etabliert).</li>
@@ -939,19 +968,19 @@ Direkter Rückgriff auf Vorlesung 06: Gesamtdurchschnitte verdecken Fehlerkonzen
 #### 3. Proxy- und Schwellenwert-Experiment: Warum einfache Tricks nicht genügen
 
  Abbildung 11 faßt unsere beiden technischen Reparaturversuche auf dem Datensatz zusammen:
-1. **Spalte `Alter` aus dem Modell streichen (Panel 1 & 2):** Ohne `age_years` sinkt die Fehlablehnung guter junger Zahler bei $t = 0{,}50$ zwar von `37,0 %` auf **`22,2 %`**, bleibt aber **`2,5`-mal so hoch** wie bei Etablierten (`8,8 %`), weil `Beschäftigungsdauer`, `Wohnstatus (Miete)`, `Berufsqualifikation`, `Unterhaltspflichtige` und `Kredithöhe` das Alter mit **`ROC-AUC = 0,80`** indirekt rekonstruieren.
-2. **Gruppenschwelle $t_{\text{Jung}}$ verschieben (Panel 3):** Tragen wir über alle Schwellen $t_{\text{Jung}} \in [0{,}32;\,0{,}80]$ (bei festem $t_{\text{Etabliert}} = 0{,}50$) die **drei Fairness-Lücken** gleichzeitig auf, nämlich **(1) Bewilligungslücke** (`|Δ Bewilligung|`, blau), **(2) Fehlablehnungslücke guter Zahler** (`|Δ FPR|`, türkis) und **(3) Kalibrierungslücke unter Abgelehnten** (`|Δ PPV|`, bernsteinfarben), sehen wir das Unmöglichkeitstheorem in Reinform: Hebt man $t_{\text{Jung}}$ auf rund `0,65`, verschwinden zwar Bewilligungs- und Fehlablehnungslücke (`~0 %`), doch genau dort reißt die Kalibrierungslücke `|Δ PPV|` auf rund `15` Prozentpunkte auf!
+1. **Spalte `Alter` aus dem Modell streichen (Panel 1 & 2):** Ohne `age_years` sinkt die Fehlablehnung guter junger Zahler bei $\tau = 0{,}50$ zwar von `37,0 %` auf **`22,2 %`**, bleibt aber **`2,5`-mal so hoch** wie bei Etablierten (`8,8 %`), weil `Beschäftigungsdauer`, `Wohnstatus (Miete)`, `Berufsqualifikation`, `Unterhaltspflichtige` und `Kredithöhe` das Alter mit **`ROC-AUC = 0,80`** indirekt rekonstruieren.
+2. **Gruppenschwelle $\tau_{\text{Jung}}$ verschieben (Panel 3):** Tragen wir über alle Schwellen $\tau_{\text{Jung}} \in [0{,}32;\,0{,}80]$ (bei festem $\tau_{\text{Etabliert}} = 0{,}50$) die **drei Fairness-Lücken** gleichzeitig auf, nämlich **(1) Bewilligungslücke** (`|Δ Bewilligung|`, blau), **(2) Fehlablehnungslücke guter Zahler** (`|Δ FPR|`, türkis) und **(3) Kalibrierungslücke unter Abgelehnten** (`|Δ PPV|`, bernsteinfarben), sehen wir das Unmöglichkeitstheorem in Reinform: Hebt man $\tau_{\text{Jung}}$ auf rund `0,65`, verschwinden zwar Bewilligungs- und Fehlablehnungslücke (`~0 %`), doch genau dort reißt die Kalibrierungslücke `|Δ PPV|` auf rund `15` Prozentpunkte auf!
 
 :::slides-and-book{minutes="3.0" subtitle="Empirischer Nachweis von Proxy-Rekonstruktion und Unmöglichkeitssatz"}
 #### Ergebnisse des Fairness- & Proxy-Audits auf `UCI German Credit`
 
-![Dreiteilige Auswertung auf UCI German Credit: 1. Balkenvergleich der Fehlablehnung guter Zahler (FPR) bei Schwelle 0,50 für Berufseinsteiger <=25 J. vs. Etablierte >25 J. (mit Spalte Alter: 37,0 % vs. 5,4 %; nach Löschen der Spalte Alter: 22,2 % vs. 8,8 %, immer noch 2,5-mal höher); 2. Die stärksten Proxy-Merkmale, die das gelöschte Alter mit ROC-AUC = 0,80 rekonstruieren (Beschäftigungsdauer +6,5 %, Wohnstatus +6,2 %, Berufsqualifikation +3,9 %, Unterhaltspflichtige +3,3 %, Kredithöhe +2,6 %, Kredithistorie +2,0 %); 3. Die drei Fairness-Lücken über alle Risikoschwellen t_Jung: Wo Bewilligungs- und FPR-Lücke bei t_Jung ca. 0,65 gegen 0 fallen, springt die Kalibrierungslücke |Delta PPV| steil nach oben](/figures/09-fairness-proxy-audit.png)
+![Dreiteilige Auswertung auf UCI German Credit: 1. Balkenvergleich der Fehlablehnung guter Zahler (FPR) bei Schwelle tau = 0,50 für Berufseinsteiger <=25 J. vs. Etablierte >25 J. (mit Spalte Alter: 37,0 % vs. 5,4 %; nach Löschen der Spalte Alter: 22,2 % vs. 8,8 %, immer noch 2,5-mal höher); 2. Die stärksten Proxy-Merkmale, die das gelöschte Alter mit ROC-AUC = 0,80 rekonstruieren (Beschäftigungsdauer +6,5 %, Wohnstatus +6,2 %, Berufsqualifikation +3,9 %, Unterhaltspflichtige +3,3 %, Kredithöhe +2,6 %, Kredithistorie +2,0 %); 3. Die drei Fairness-Lücken über alle Risikoschwellen tau_Jung: Wo Bewilligungs- und FPR-Lücke bei tau_Jung ca. 0,65 gegen 0 fallen, springt die Kalibrierungslücke |Delta PPV| steil nach oben](/figures/09-fairness-proxy-audit.png)
 
-*Abbildung 11: Dreistufiges Audit auf `UCI German Credit` [@hofmann1994germancredit]: **1.** Ohne Spalte `Alter` bleibt eine `2,5×` höhere Fehlablehnung guter junger Zahler; **2.** Proxy-Merkmale rekonstruieren das Alter mit `AUC = 0,80`; **3.** kein Schwellenwert bringt **alle drei Fairness-Lücken** (**Bewilligung**, **Fehlablehnung `FPR`** und **Kalibrierung `PPV`**) gleichzeitig auf `0` [@chouldechova2017fair; @kleinberg2017tradeoffs].*
+*Abbildung 11: Dreistufiges Audit auf `UCI German Credit` [@hofmann1994germancredit]: **1.** Ohne Spalte `Alter` bleibt eine `2,5×` höhere Fehlablehnung guter junger Zahler; **2.** Proxy-Merkmale rekonstruieren das Alter mit `AUC = 0,80`; **3.** keine Entscheidungsschwelle $\tau_{\text{Jung}}$ bringt **alle drei Fairness-Lücken** (**Bewilligung**, **Fehlablehnung `FPR`** und **Kalibrierung `PPV`**) gleichzeitig auf `0` [@chouldechova2017fair; @kleinberg2017tradeoffs].*
 
-> **Befund:** Weder das bloße Löschen der Altersspalte (`2,5×`-Lücke bleibt über Proxys) noch ein einzelner Schwellenwert schließt alle drei Lücken (**Bewilligung**, **Fehlablehnung**, **Kalibrierung**) zugleich; nötig ist ein **gestufter Entscheidungsprozeß aus Modell-Score, menschlicher Prüfung in Grenzfällen und klarer Rückmeldung**.
+> **Befund:** Weder das bloße Löschen der Altersspalte (`2,5×`-Lücke bleibt über Proxys) noch ein einzelner Schwellenwert $\tau$ schließt alle drei Lücken (**Bewilligung**, **Fehlablehnung**, **Kalibrierung**) zugleich; nötig ist ein **gestufter Entscheidungsprozeß aus Modell-Score, menschlicher Prüfung in Grenzfällen und klarer Rückmeldung**.
 <!-- notes -->
-Panel 3 rechts macht alle drei Lücken auf einen Blick unterscheidbar: Blau = Unterschied in der Bewilligungsquote, Türkis = Unterschied in der Fehlablehnung zuverlässiger Zahler (FPR), Gelb = Unterschied in der Trefferquote unter Abgelehnten (PPV). Wo Blau und Türkis bei t_Jung = 0,65 auf 0 fallen, steigt Gelb steil an!
+Panel 3 rechts macht alle drei Lücken auf einen Blick unterscheidbar: Blau = Unterschied in der Bewilligungsquote, Türkis = Unterschied in der Fehlablehnung zuverlässiger Zahler (FPR), Gelb = Unterschied in der Trefferquote unter Abgelehnten (PPV). Wo Blau und Türkis bei tau_Jung = 0,65 auf 0 fallen, steigt Gelb steil an!
 :::
 
 #### 4. Rechts- und geschäftskonforme Praxislösung: Drei Entscheidungszonen & kontrafaktische Rückmeldung
@@ -965,6 +994,63 @@ Wie gestaltet eine Bank aus diesem Diagnosebefund ein System, das sowohl wirtsch
 2. **Aussagekräftigere Direktmerkmale statt grober Alters-Proxys:** Für Berufseinsteiger ohne zehnjährige Kredithistorie sind aktuelle Zahlungsstrom-Nachweise (regelmäßiger Gehaltseingang und pünktliche Mietzahlungen der letzten `12` Monate oder eine Bürgschaft) wesentlich treffsicherer als pauschale Alters- und Wohndauer-Stellvertreter.
 3. **Verständliche kontrafaktische Rückmeldung (*Was müßte sich am Antrag ändern?*):** Erhält ein Antragsteller keine Direktzusage, nennt das System statt eines undurchsichtigen Score-Werts konkrete, **selbst veränderbare Handlungsoptionen** [@wachter2017counterfactual], bei `Testfall #4` etwa: *„Mit einer verkürzten Laufzeit von `12` statt `18` Monaten sinkt die Risikoschätzung von `56,8 %` auf `31,4 %`, oder nach Ausgleich des Girokontos auf `≥ 200 DM` auf `46,5 %`."*
 4. **Laufendes Untergruppen-Monitoring im Betrieb:** Monatliche Kontrolle der Fehlablehnungsraten (`FPR`), Bewilligungsquoten und `SHAP`-Haupttreiber getrennt nach Alters- und Kundengruppen, um schleichenden Daten-Drift frühzeitig zu korrigieren (**Vorlesung 06**).
+
+#### 5. Direkt übernehmbare Python-Vorlage: `run_praxis_audit` für eigene Projekte
+
+Damit Sie dieses vierstufige Audit (**Rudin-Vergleich**, **Permutation Importance auf Testdaten**, **exakte `TreeSHAP`-Prüfung** und **Gruppen-Fairness bei Schwelle $\tau$**) ohne Nachprogrammieren Eins-zu-eins in eigene Seminar-, Abschluß- und Praxisprojekte übernehmen können (vgl. auch den Projektleitfaden in **Anhang D**), bündelt die folgende Funktion alle vier Prüfschritte für beliebige binäre `scikit-learn`-Pipelines:
+
+```python
+import numpy as np
+import pandas as pd
+import shap
+from sklearn.inspection import permutation_importance
+from sklearn.metrics import confusion_matrix, roc_auc_score
+
+def run_praxis_audit(
+    blackbox_pipe, glassbox_pipe, X_train, X_test, y_test, group_mask_test, tau: float = 0.50
+) -> dict:
+    """Vollstaendiges 4-Stufen-Praxis-Audit (Rudin, Permutation, TreeSHAP, Gruppen-Fairness)."""
+    # 1. Rudin-Check: Wie nah kommt die transparente Glass-Box an die Black-Box heran?
+    p_bb = blackbox_pipe.predict_proba(X_test)[:, 1]
+    p_gb = glassbox_pipe.predict_proba(X_test)[:, 1]
+    rudin = {
+        "glassbox_auc": round(float(roc_auc_score(y_test, p_gb)), 4),
+        "blackbox_auc": round(float(roc_auc_score(y_test, p_bb)), 4),
+    }
+
+    # 2. Globale Permutation Feature Importance auf dem Testset (ohne Neutraining!)
+    perm = permutation_importance(
+        blackbox_pipe, X_test, y_test, scoring="roc_auc", n_repeats=30, random_state=42
+    )
+    top_perm = (
+        pd.Series(perm.importances_mean, index=X_test.columns)
+        .sort_values(ascending=False).head(5)
+    )
+
+    # 3. Lokale & globale TreeSHAP-Zerlegung inkl. exakter Summenprobe
+    prep, clf = blackbox_pipe.named_steps["prep"], blackbox_pipe.named_steps["clf"]
+    explainer = shap.TreeExplainer(
+        clf, prep.transform(X_train), model_output="probability"
+    )
+    sv = explainer.shap_values(prep.transform(X_test))
+    base_val = float(np.mean(explainer.expected_value))
+    assert np.allclose(base_val + sv.sum(axis=1), p_bb, atol=1e-5)
+
+    # 4. Gruppen-Fairness-Audit bei Entscheidungsschwelle tau
+    fairness_rows = []
+    gruppen = [("Gruppe_A_Pruefgruppe", group_mask_test), ("Gruppe_B_Referenz", ~group_mask_test)]
+    for name, mask in gruppen:
+        y_hat = (p_bb[mask] >= tau).astype(int)  # 1 = Risiko-Warnung / Ablehnung
+        tn, fp, fn, tp = confusion_matrix(y_test[mask], y_hat).ravel()
+        fairness_rows.append({
+            "gruppe": name, "n": int(mask.sum()), "basisrate": round(float(y_test[mask].mean()), 3),
+            "bewilligung": round(float((y_hat == 0).mean()), 3),  # 1. Demographic Parity
+            "fpr_gute_zahler": round(float(fp / max(fp + tn, 1)), 3),  # 2. Equal Opportunity
+            "ppv_risiko": round(float(tp / max(tp + fp, 1)), 3),  # 3. Predictive Parity
+        })
+    return {"rudin_auc": rudin, "top_permutation_auc_drop": top_perm.round(4).to_dict(),
+            "fairness_bei_tau": pd.DataFrame(fairness_rows)}
+```
 
 **Selber ausprobieren (Lokal mit `uv sync` auf GPU / Apple Silicon `MPS` oder auf Google Colab):**
 - **Übungs-Notebook (Malaria Grad-CAM + German Credit SHAP & Fairness):** [`notebooks/exercises/09_xai_gradcam_shap_fairness.ipynb`](/notebooks/exercises/09_xai_gradcam_shap_fairness.ipynb) ([Direkt in Google Colab öffnen](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/exercises/09_xai_gradcam_shap_fairness.ipynb))
@@ -1007,15 +1093,15 @@ Auf dieser Folie sieht man, wie sich Mathematik, Geschäftslogik und Recht saube
 
 ### 6-Punkte-Praxis-Checkliste: Vertrauenswürdige ML-Projekte von Tag 1 an
 
-Nutzen Sie die folgende Übersicht als verbindlichen Prüfrahmen für eigene Seminar-, Abschluß- und Praxisprojekte:
+Nutzen Sie die folgende Übersicht (zusammen mit der obigen Python-Vorlage `run_praxis_audit` und der Bildfunktion `gradcam_pytorch`) als verbindlichen Prüfrahmen für eigene Seminar-, Abschluß- und Praxisprojekte (**Anhang D**):
 
 | Prüfschritt | Konkrete Leitfrage ans eigene Projekt | Passendes Werkzeug aus Vorlesung 09 |
 |---|---|---|
-| **1. Rechts- & Risikoklasse klären** | Ist der Einsatzzweck nach **Art. 5 EU AI Act verboten** (*unterschwellige Manipulation, Ausnutzen Verwundbarer, Social Scoring, Emotionserkennung in Job/Hochschule, ungezieltes Gesichts-Scraping, biometrische Echtzeit-Fernidentifikation, reine Profiling-Straftatprognose*)? Oder fällt er unter **Hochrisiko** (Anhang I: z. B. Medizinprodukte; Anhang III: HR, Bildung, Kredit-Scoring) bzw. **DSGVO Art. 22**? | Risikopyramide [@eu2024aiact; @eu2026omnibus], Drei-Zonen-Triage mit *Human-in-the-Loop* (Art. 14) & Einspruchsweg nach Art. 22 DSGVO [@eu2016gdpr] |
-| **2. Daten- & Zielvariablen-Audit** | Fehlen historisch abgelehnte Gruppen (*Reject Inference*)? Messen wir nur vergangene Ausgaben statt echten Bedarf (*Label Bias*)? Gibt es Standort- oder Geräte-Marker (`PORTABLE` [@zech2018pneumonia])? | Explorative Untergruppen-Analyse (VL 02) & strikter Standort-/Patienten-Split (VL 06/08) |
-| **3. Rudin-Check vor Black-Box** | Wie dicht kommt auf strukturierten Tabellen eine direkt einsehbare **Logistische Regression** oder ein flacher Baum an das komplexe Ensemble heran? | Fairer Test-Vergleich Glass-Box vs. Black-Box vor der Modellentscheidung [@rudin2019stop] |
-| **4. Modelltreues XAI + Zufallstest** | Nutzen globale Treiber und Einzelfall-Entscheidungen echte Fachmerkmale, oder verläßt sich das Modell auf einen **Clever-Hans-Shortcut**? | Tabellen: **Permutation Importance** (auf Testdaten!) + **`TreeSHAP`** [@lundberg2017shap]; Bilder: **`Grad-CAM`** [@selvaraju2017gradcam] / Attention + Zufallsgewichte-Sanity-Check [@adebayo2018sanity] |
-| **5. Untergruppen- & Proxy-Fairness** | Wie stark weichen Bewilligungsquote, Fehlablehnung (`FPR`) und Kalibrierung (`PPV`) zwischen Gruppen ab, und welche **Proxy-Spalten** wirken indirekt weiter? | Getrennte Konfusionsmatrizen je Gruppe + dokumentierte Priorisierung gemäß Unmöglichkeitstheorem [@chouldechova2017fair; @barocas2023fairml] |
+| **1. Rechts- & Risikoklasse klären** | Ist der Einsatzzweck nach **Art. 5 EU AI Act verboten** (*unterschwellige Manipulation, Ausnutzen Verwundbarer, Social Scoring, Emotionserkennung in Job/Hochschule, ungezieltes Gesichts-Scraping, biometrische Echtzeit-Fernidentifikation, reine Profiling-Straftatprognose, nicht-einvernehmliche intime Deepfakes/CSAM*)? Oder fällt er unter **Hochrisiko** (Anhang I: z. B. Medizinprodukte; Anhang III: HR, Bildung, Kredit-Scoring) bzw. **DSGVO Art. 22**? | Risikopyramide [@eu2024aiact; @eu2026omnibus], Drei-Zonen-Triage mit *Human-in-the-Loop* (Art. 14) & Einspruchsweg nach Art. 22 DSGVO [@eu2016gdpr; @eugh2023schufa] |
+| **2. Daten- & Zielvariablen-Audit** | Fehlen historisch abgelehnte Gruppen (*Reject Inference*)? Messen wir nur vergangene Ausgaben statt echten Bedarf (*Label Bias*)? Gibt es Standort- oder Geräte-Marker (`PORTABLE` [@zech2018pneumonia])? | Explorative Untergruppen-Analyse (VL 02), zweckgebundene Prüfdaten nach `Art. 4a AI Act` [@eu2026omnibus] & Standort-/Patienten-Split (VL 06/08) |
+| **3. Rudin-Check vor Black-Box** | Wie dicht kommt auf strukturierten Tabellen eine direkt einsehbare **Logistische Regression** oder ein flacher Baum an das komplexe Ensemble heran? | Fairer Test-Vergleich Glass-Box vs. Black-Box in `run_praxis_audit` (Stufe 1) [@rudin2019stop] |
+| **4. Modelltreues XAI + Zufallstest** | Nutzen globale Treiber und Einzelfall-Entscheidungen echte Fachmerkmale, oder verläßt sich das Modell auf einen **Clever-Hans-Shortcut**? | Tabellen: **Permutation Importance** + **`TreeSHAP`** in `run_praxis_audit` [@lundberg2017shap]; Bilder: **`Grad-CAM`** (`gradcam_pytorch`) [@selvaraju2017gradcam] / Attention + Zufallstest [@adebayo2018sanity] |
+| **5. Untergruppen- & Proxy-Fairness** | Wie stark weichen Bewilligungsquote, Fehlablehnung (`FPR`) und Kalibrierung (`PPV`) bei Schwelle $\tau$ zwischen Gruppen ab, und welche **Proxy-Spalten** wirken indirekt weiter? | Getrennte Gruppen-Raten in `run_praxis_audit` (Stufe 4) + dokumentierte Zielwahl durch Fachexperten [@chouldechova2017fair; @barocas2023fairml] |
 | **6. Umsetzbare Kommunikation** | Formulieren wir sauber modellbezogen statt scheinkausal und nennen Betroffenen **selbst veränderbare** Handlungsoptionen? | *„Für das Modell verschiebt …"* + **umsetzbare kontrafaktische Erklärung** [@wachter2017counterfactual] |
 
 :::slides-only{minutes="2.5" subtitle="Zusammenfassung für Studium, Forschung und Beruf"}
@@ -1039,11 +1125,11 @@ Diese sechs Schritte fassen den gesamten Praxiswert von Vorlesung 09 zusammen un
 
 Wohin entwickelt sich die aktuelle Forschung zu erklärbarer und vertrauenswürdiger KI, insbesondere mit Blick auf **Part IV (*Generative AI, Sprachmodelle & Agenten*, ab Vorlesung 10)**?
 
-1. **Begriffsbasierte Erklärungen (*Concept-based XAI / TCAV*, Kim u. a., ICML 2018 [@kim2018tcav]):** Ärztinnen und Ingenieure denken nicht in Einzelpixeln oder Kanalnummern, sondern in menschlichen Fachkonzepten (*„Ringstruktur im Zellinneren"*, *„Zellmembran verformt"*). **Testing with Concept Activation Vectors (`TCAV`)** lernt aus wenigen Beispielbildern eine Richtung für einen Fachbegriff direkt im Aktivierungsraum des Netzes und mißt quantitativ, wie empfindlich eine Klassenvorhersage von diesem Konzept abhängt [@kim2018tcav].
-2. **Mechanistische Interpretierbarkeit großer Sprachmodelle (*Mechanistic Interpretability*, Templeton u. a. / Anthropic 2024 [@templeton2024monosemanticity]):** In großen Sprachmodellen (**Vorlesung 10 & 11**) mit Hunderten Milliarden Gewichten reagiert ein einzelnes künstliches Neuron oft auf mehrere völlig verschiedene Themen gleichzeitig (*Polysemantik*). Mit **dünnbesetzten Autoencodern (*Sparse Autoencoders*, SAEs)** gelang es **2024** erstmals an großen Produktions-Sprachmodellen (*Claude 3 Sonnet*), Millionen sauber getrennte, menschlich deutbare **interne Bedeutungskonzepte (*Monosemantic Features*)** freizulegen, etwa Konzepte für Sicherheitslücken in Programmcode, Täuschungsversuche oder bestimmte Fachdomänen, und diese im Experiment gezielt zu verstärken oder zu dämpfen [@templeton2024monosemanticity]!
+1. **Begriffsbasierte Erklärungen (*Concept-based XAI / TCAV*, Kim et al., ICML 2018 [@kim2018tcav]):** Ärztinnen und Ingenieure denken nicht in Einzelpixeln oder Kanalnummern, sondern in menschlichen Fachkonzepten (*„Ringstruktur im Zellinneren"*, *„Zellmembran verformt"*). **Testing with Concept Activation Vectors (`TCAV`)** lernt aus wenigen Beispielbildern eine Richtung für einen Fachbegriff direkt im Aktivierungsraum des Netzes und mißt quantitativ, wie empfindlich eine Klassenvorhersage von diesem Konzept abhängt [@kim2018tcav].
+2. **Mechanistische Interpretierbarkeit großer Sprachmodelle (*Mechanistic Interpretability*, Templeton et al. / Anthropic 2024 [@templeton2024monosemanticity]):** In großen Sprachmodellen (**Vorlesung 10 & 11**) mit Hunderten Milliarden Gewichten reagiert ein einzelnes künstliches Neuron oft auf mehrere völlig verschiedene Themen gleichzeitig (*Polysemantik*). Mit **dünnbesetzten Autoencodern (*Sparse Autoencoders*, SAEs)** gelang es **2024** erstmals an großen Produktions-Sprachmodellen (*Claude 3 Sonnet*), Millionen sauber getrennte, menschlich deutbare **interne Bedeutungskonzepte (*Monosemantic Features*)** freizulegen, etwa Konzepte für Sicherheitslücken in Programmcode, Täuschungsversuche oder bestimmte Fachdomänen, und diese im Experiment gezielt zu verstärken oder zu dämpfen [@templeton2024monosemanticity]!
 3. **Beweisbarer Datenschutz (*Differential Privacy*, Dwork, McSherry, Nissim & Smith 2006 [@dwork2006dp]):** Sehr große Modelle können seltene Trainingsbeispiele (z. B. eine außergewöhnliche Patientenakte) beinahe wörtlich speichern. **Differential Privacy** fügt bei Auswertungen oder direkt beim Gradientenabstieg (`DP-SGD`) mathematisch kalibriertes Zufallsrauschen hinzu und garantiert dadurch beweisbar, daß aus dem fertigen Modell nicht zurückgeschlossen werden kann, ob die Daten einer bestimmten Einzelperson im Trainingsdatensatz enthalten waren [@dwork2006dp].
 
-Damit starten wir nächste Woche in **Part IV (*GenAI, Agenten & Praxis*)** und klären in **Vorlesung 10 (*Sequentielle Daten, Transformer & wie LLMs entstehen*)**, wie Maschinen Reihenfolge, Kontext und Sprache verarbeiten und warum die **Transformer-Architektur** die gesamte moderne KI-Welt geprägt hat.
+Damit starten wir nächste Woche in **Part IV (*GenAI, Agenten & Praxis*)** und klären in **Vorlesung 10 (*Sequentielle Daten, Transformer & wie LLMs entstehen*)**, wie Maschinen Reihenfolge, Kontext und Sprache verarbeiten und wie aus frühen *Fast-Weight*-Ideen (**Schmidhuber, 1991/1992** [@schmidhuber1992fastweights]) und der **Transformer-Architektur** (**Vaswani et al., 2017** [@vaswani2017attention]) die heutige Welt großer Sprachmodelle entstanden ist.
 
 :::slides-only{minutes="2.5" subtitle="Aktuelle Forschung & Übergang zu Part IV (Generative AI & LLMs)"}
 ### Ausblick & Brücke zu Vorlesung 10: Von Pixel-Heatmaps in das Innere von LLMs
@@ -1063,7 +1149,7 @@ Damit starten wir nächste Woche in **Part IV (*GenAI, Agenten & Praxis*)** und 
 <strong>Start Part IV nächste Woche: Vorlesung 10</strong>
 <ul>
 <li><strong>Neuer Datentyp Sequenzen:</strong> Sprache, Zeitreihen, Musik &amp; Programmcode, in denen die <strong>Reihenfolge</strong> über den Sinn entscheidet.</li>
-<li><strong>Der Transformer (2017):</strong> Tokenisierung, Embeddings (VL 03) &amp; <strong>Self-Attention</strong> Schritt für Schritt erklärt.</li>
+<li><strong>Self-Attention &amp; Transformer:</strong> Von frühen <em>Fast Weights</em> (1992 [@schmidhuber1992fastweights]) zum Transformer (2017 [@vaswani2017attention]), Tokenisierung &amp; Embeddings (VL 03).</li>
 <li><strong>Wie ein LLM entsteht:</strong> Pre-Training → Fine-Tuning → RLHF → Inferenz &amp; Temperatur.</li>
 </ul>
 </div>
@@ -1092,7 +1178,7 @@ Schöner Gesamtbogen über den Kurs: Part I (Daten & unüberwachtes Lernen), Par
 
 **Stufe 3: Vertiefungs-Challenge (Fairness & EU AI Act)**
 
-6. Ordnen Sie die folgenden vier geplanten Systeme begründet in die **vier Risikostufen des EU AI Act** [@eu2024aiact; @eu2026omnibus] ein und nennen Sie die jeweils zentrale Rechtsfolge: **(a)** eine Software, die per Webcam in einer Hochschul-Vorlesung laufend Müdigkeit und Langeweile einzelner Studierender erkennt; **(b)** ein System, das Bewerbungen für ein Trainee-Programm automatisch vorsortiert; **(c)** ein Kundenservice-Chatbot auf einer Webseite; **(d)** ein ML-Modell, das den täglichen Brötchenbedarf einer Bäckereikette prognostiziert. Prüfen Sie außerdem im interaktiven **Fairness-Explorer**, welche Risikoschwelle $t_{\text{Jung}}$ für Berufseinsteiger im `UCI German Credit`-Testset die Fehlablehnungsrate (`FPR`) an Etablierte (`t = 0,50`) angleicht und was dabei mit der Kalibrierung (`PPV`) geschieht!
+6. Ordnen Sie die folgenden vier geplanten Systeme begründet in die **vier Risikostufen des EU AI Act** [@eu2024aiact; @eu2026omnibus] ein und nennen Sie die jeweils zentrale Rechtsfolge: **(a)** eine Software, die per Webcam in einer Hochschul-Vorlesung laufend Müdigkeit und Langeweile einzelner Studierender erkennt; **(b)** ein System, das Bewerbungen für ein Trainee-Programm automatisch vorsortiert; **(c)** ein Kundenservice-Chatbot auf einer Webseite; **(d)** ein ML-Modell, das den täglichen Brötchenbedarf einer Bäckereikette prognostiziert. Prüfen Sie außerdem im interaktiven **Fairness-Explorer**, welche Risikoschwelle $\tau_{\text{Jung}}$ für Berufseinsteiger im `UCI German Credit`-Testset die Fehlablehnungsrate (`FPR`) an Etablierte ($\tau_{\text{Etabliert}} = 0{,}50$) angleicht und was dabei mit der Kalibrierung (`PPV`) geschieht!
 
 :::vertiefung{title="Lösungshinweise zum Selbsttest (alle 6 Aufgaben)"}
 - **Zu 1 (Rudin-Check auf Tabellen):** Auf strukturierten Verwaltungs- und Wirtschaftstabellen mit wenigen fachlich klaren Merkmalen erreichen intrinsisch interpretierbare *Glass-Box*-Modelle (Logistische Regression, flacher Entscheidungsbaum, GAM / kurze Regellisten) oft praktisch denselben Test-AUC wie tiefe Netze, ohne daß eine nachträgliche, stichprobenabhängige LIME-Näherung zwischen Modell und Mensch geschaltet werden muß [@rudin2019stop]. Zudem berührt eine Studienabbruch-Prognose mit Interventionsfolgen den Bildungsbereich (**Hochrisiko nach EU AI Act Anhang III Nr. 3**). **Konkreter erster Schritt:** Trainieren Sie auf exakt demselben Train/Test-Split eine sauber aufbereitete **Logistische Regression** (sowie einen flachen Baum der Tiefe `3`); erreicht die Glass-Box z. B. `AUC = 0,80` gegenüber `0,81`, ist das direkt einsehbare Modell vorzuziehen.
@@ -1106,10 +1192,10 @@ Schöner Gesamtbogen über den Kurs: Part I (Daten & unüberwachtes Lernen), Par
 - **Zu 5 (PyTorch Grad-CAM im Notebook):** Die beiden Zeilen lauten `alpha = gradients.mean(dim=(1, 2))` (Kanalgewicht durch Mittelung über das `7 × 7`-Ortsraster) und `cam = F.relu((alpha[:, None, None] * activations).sum(dim=0))` (bzw. als explizite `for`-Schleife über alle Kanäle `k` gefolgt von `F.relu`). Im Vergleich zeigt das eingefrorene Phase-1-Modell den Hotspot am äußeren Zellrand (`35,3 %` Parasitenfokus), während das feinangepaßte Phase-2-Modell präzise den violetten *Plasmodium*-Einschluß im Zellinneren trifft (`74,3 %` Fokus; vollständiger Code in [`09_xai_gradcam_shap_fairness_loesung.ipynb`](/notebooks/solutions/09_xai_gradcam_shap_fairness_loesung.ipynb)).
 - **Zu 6 (EU AI Act Einstufung & Fairness-Explorer):**
   - **(a) Webcam-Müdigkeits-/Emotionserkennung in der Vorlesung:** **Stufe 1: Unannehmbares Risiko (Verboten nach Art. 5 Abs. 1 lit. f EU AI Act, seit 2. Februar 2025)**, da Emotionserkennung in Bildungseinrichtungen und am Arbeitsplatz außerhalb rein medizinischer/sicherheitstechnischer Zwecke untersagt ist.
-  - **(b) Automatische Bewerbungsvorauswahl für Trainees:** **Stufe 2: Hohes Risiko (Anhang III Nr. 4a: Beschäftigung & Personalauswahl; zusätzlich DSGVO Art. 22)** $\rightarrow$ strenge Auflagen nach Art. 9–15 (Daten- & Bias-Audit, Dokumentation, Transparenz, wirksame menschliche Aufsicht, Frist nach VO 2026/1744 bis `2. Dezember 2027`, DSGVO Art. 22 gilt sofort).
+  - **(b) Automatische Bewerbungsvorauswahl für Trainees:** **Stufe 2: Hohes Risiko (Anhang III Nr. 4a: Beschäftigung & Personalauswahl; zusätzlich DSGVO Art. 22)** $\rightarrow$ strenge Auflagen nach Art. 9–15 sowie Bias-Prüfung mit Schutzauflagen nach Art. 4a (verbindlicher AI-Act-Stichtag nach VO 2026/1744: `2. Dezember 2027`, während **DSGVO Art. 22** rein vollautomatische Ablehnungen bereits heute unmittelbar untersagt).
   - **(c) Kundenservice-Chatbot:** **Stufe 3: Transparenzrisiko (Art. 50 Abs. 1, seit 2. August 2026)** $\rightarrow$ klare Offenlegungspflicht gegenüber Nutzern, daß sie mit einem KI-System kommunizieren.
   - **(d) Brötchenbedarfs-Prognose ohne Personenbezug:** **Stufe 4: Minimales Risiko** $\rightarrow$ frei von besonderen AI-Act-Zulassungspflichten.
-  - **Fairness-Explorer:** Beim Modell mit `Alter` gleicht eine Anhebung von $t_{\text{Jung}}$ auf ca. **`0,67`** (bei $t_{\text{Etabliert}} = 0{,}50$) die Fehlablehnungsrate guter junger Zahler (`FPR ≈ 3,7 %` vs. `5,4 %`) nahezu aus, läßt dafür aber die Kalibrierung (`PPV`) stark auseinanderklaffen (`80,0 %` vs. `72,4 %` auf dem `250`-er Testset bzw. `~15 %-Punkte` Lücke in der Gesamtkurve), was das Unmöglichkeitstheorem anschaulich bestätigt!
+  - **Fairness-Explorer:** Beim Modell mit `Alter` gleicht eine Anhebung von $\tau_{\text{Jung}}$ auf ca. **`0,67`** (bei $\tau_{\text{Etabliert}} = 0{,}50$) die Fehlablehnungsrate guter junger Zahler (`FPR ≈ 3,7 %` vs. `5,4 %`) nahezu aus, läßt dafür aber die Kalibrierung (`PPV`) stark auseinanderklaffen (`80,0 %` vs. `72,4 %` auf dem `250`-er Testset bzw. `~15 %-Punkte` Lücke in der Gesamtkurve), was das Unmöglichkeitstheorem anschaulich bestätigt!
 :::
 
 ---
@@ -1122,7 +1208,7 @@ Schöner Gesamtbogen über den Kurs: Part I (Daten & unüberwachtes Lernen), Par
 - **Cynthia Rudin (2019):** *Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead*, Nature Machine Intelligence 1(5), 206–215 [@rudin2019stop] · [Verlagslink (DOI: `10.1038/s42256-019-0048-x`)](https://doi.org/10.1038/s42256-019-0048-x) · [Kostenfreier Open-Access-Volltext auf arXiv (`1811.10154`)](https://arxiv.org/abs/1811.10154). Pointierter Grundsatzartikel, warum auf strukturierten Hochrisiko-Tabellen stets zuerst ein transparentes Modell geprüft werden muß.
 - **Scott M. Lundberg & Su-In Lee (2017)** [@lundberg2017shap] ([NeurIPS-Volltext auf arXiv](https://arxiv.org/abs/1705.07874)) sowie **Lloyd S. Shapley (1953)** [@shapley1953value] und **Erik Štrumbelj & Igor Kononenko (2014)** [@strumbelj2014shapley]. Die drei Schlüsselpublikationen hinter **SHAP** und **`TreeSHAP`**.
 - **Marco Tulio Ribeiro, Sameer Singh & Carlos Guestrin (2016):** *„Why Should I Trust You?": Explaining the Predictions of Any Classifier* [@ribeiro2016lime] · [Freier Volltext auf arXiv (`1602.04938`)](https://arxiv.org/abs/1602.04938). Die Originalarbeit zu **LIME** inklusive des Wolf-vs.-Husky-Schnee-Experiments.
-- **Ramprasaath R. Selvaraju u. a. (2017):** *Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization* [@selvaraju2017gradcam] ([arXiv-Volltext](https://arxiv.org/abs/1610.02391)) sowie **Julius Adebayo u. a. (2018):** *Sanity Checks for Saliency Maps* [@adebayo2018sanity] ([arXiv-Volltext](https://arxiv.org/abs/1810.03292)) und **Sebastian Lapuschkin u. a. (2019):** *Unmasking Clever Hans predictors* [@lapuschkin2019cleverhans] ([Open Access bei Nature Communications](https://doi.org/10.1038/s41467-019-08987-4)). Das methodische Fundament für belastbares visuelles Debugging tiefer Netze.
+- **Ramprasaath R. Selvaraju et al. (2017):** *Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization* [@selvaraju2017gradcam] ([arXiv-Volltext](https://arxiv.org/abs/1610.02391)) sowie **Julius Adebayo et al. (2018):** *Sanity Checks for Saliency Maps* [@adebayo2018sanity] ([arXiv-Volltext](https://arxiv.org/abs/1810.03292)) und **Sebastian Lapuschkin et al. (2019):** *Unmasking Clever Hans predictors* [@lapuschkin2019cleverhans] ([Open Access bei Nature Communications](https://doi.org/10.1038/s41467-019-08987-4)). Das methodische Fundament für belastbares visuelles Debugging tiefer Netze.
 - **Solon Barocas, Moritz Hardt & Arvind Narayanan (2023):** *Fairness and Machine Learning: Limitations and Opportunities* (MIT Press) [@barocas2023fairml] · [Kostenfreie Online-Vollversion (`fairmlbook.org`)](https://fairmlbook.org/), zusammen mit **Alexandra Chouldechova (2017)** [@chouldechova2017fair] ([arXiv-Volltext](https://arxiv.org/abs/1703.00056)) und **Jon Kleinberg, Sendhil Mullainathan & Manish Raghavan (2017)** [@kleinberg2017tradeoffs] ([arXiv-Volltext](https://arxiv.org/abs/1609.05807)). Die maßgeblichen Referenzen zu Bias-Quellen, Proxy-Variablen und dem mathematischen Unmöglichkeitstheorem.
 - **Europäisches Parlament & Rat (2024 / 2026 / 2016):** *KI-Verordnung (EU) 2024/1689 (EU AI Act)* [@eu2024aiact] ([Offizieller Volltext auf EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)), *Änderungsverordnung (EU) 2026/1744 (Digital Omnibus on AI)* [@eu2026omnibus] ([EUR-Lex](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)) und *DSGVO (EU) 2016/679 (insb. Art. 22)* [@eu2016gdpr] ([EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj)).
 

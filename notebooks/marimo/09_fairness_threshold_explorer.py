@@ -107,8 +107,8 @@ def _(mo):
         value="Mit Spalte Alter",
         label="Modellvariante",
     )
-    t_young = mo.ui.slider(0.20, 0.80, step=0.01, value=0.50, label="Risikoschwelle Berufseinsteiger (<= 25 J.)")
-    t_est = mo.ui.slider(0.20, 0.80, step=0.01, value=0.50, label="Risikoschwelle Etablierte (> 25 J.)")
+    t_young = mo.ui.slider(0.20, 0.80, step=0.01, value=0.50, label="Risikoschwelle τ_Jung (<= 25 J.)")
+    t_est = mo.ui.slider(0.20, 0.80, step=0.01, value=0.50, label="Risikoschwelle τ_Etabliert (> 25 J.)")
     mo.hstack([variant, t_young, t_est])
     return t_est, t_young, variant
 
