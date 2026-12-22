@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 440" width="1160" height="440" role="img" aria-label="Latent-Diffusion-Gesamtarchitektur: CLIP, Latent-Raum und VAE">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .h3 { font-size: 13.5px; font-weight: 700; }
+      .body { font-size: 11.5px; fill: #0f172a; }
+      .small { font-size: 10.5px; fill: #475569; }
+      .badge { font-size: 10.5px; font-weight: 700; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1160" height="440" rx="12" fill="#ffffff"/>
+  <text x="28" y="32.0" font-size="18" font-weight="700" fill="#0f172a" text-anchor="start">Latent Diffusion (Rombach et al. 2022): Drei neuronale Netze arbeiten zusammen</text>
+  <text x="28" y="53.0" font-size="12.0" font-weight="400" fill="#475569" text-anchor="start">Phase 0 (vorab trainiert &amp; eingefroren): CLIP übersetzt Text, VAE komprimiert Pixel um Faktor 48. Nur der Entrauscher läuft iterativ.</text>
+  <rect x="34" y="82" width="210" height="82" rx="10" fill="#fdf3e7" stroke="#b8732a" stroke-width="1.6"/>
+  <text x="139" y="106.0" font-size="13" font-weight="700" fill="#b8732a" text-anchor="middle">① Text-Prompt</text>
+  <text x="139" y="126.0" font-size="11" font-weight="400" fill="#0f172a" text-anchor="middle">„Historische Bibliothek</text>
+  <text x="139" y="142.0" font-size="11" font-weight="400" fill="#0f172a" text-anchor="middle">im warmen Lampenlicht“</text>
+  <line x1="244" y1="123" x2="294" y2="123" stroke="#b8732a" stroke-width="2.0" marker-end="url(#arr-amber)"/>
+  <rect x="296" y="82" width="266" height="82" rx="10" fill="#fdf3e7" stroke="#b8732a" stroke-width="1.8"/>
+  <text x="429" y="105.0" font-size="13" font-weight="700" fill="#b8732a" text-anchor="middle">② Text-Encoder (CLIP / T5)</text>
+  <text x="429" y="125.0" font-size="10.8" font-weight="400" fill="#0f172a" text-anchor="middle">Eingefroren (vorab kontrastiv trainiert)</text>
+  <text x="429" y="141.0" font-size="10.8" font-weight="400" fill="#0f172a" text-anchor="middle">Tokens → Bedeutungsvektoren (77 × 768)</text>
+  <path d="M 562 123 L 622 123 L 622 204" fill="none" stroke="#b8732a" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <rect x="572" y="148" width="168" height="38" rx="7" fill="#ffffff" stroke="#b8732a" stroke-width="1.3"/>
+  <text x="656" y="164.0" font-size="11" font-weight="700" fill="#b8732a" text-anchor="middle">Cross-Attention (VL 10)</text>
+  <text x="656" y="179.0" font-size="10.2" font-weight="400" fill="#475569" text-anchor="middle">steuert jeden Schritt + CFG</text>
+  <rect x="776" y="82" width="350" height="82" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="951" y="104.0" font-size="12" font-weight="700" fill="#0f5c6e" text-anchor="middle">Warum der Latent-Raum? (48× weniger Rechenlast)</text>
+  <text x="951" y="124.0" font-size="10.8" font-weight="500" fill="#0f172a" text-anchor="middle">Pixelraum: 512 × 512 × 3 = 786.432 Werte</text>
+  <text x="951" y="141.0" font-size="10.8" font-weight="500" fill="#0f172a" text-anchor="middle">Latent-Raum:  64 × 64 × 4 =  16.384 Werte (48× kleiner!)</text>
+  <rect x="278" y="196" width="514" height="152" rx="12" fill="#f8fafc" stroke="#7db8c6" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="294" y="215.0" font-size="11" font-weight="700" fill="#0f5c6e" text-anchor="start">KOMPRIMIERTER LATENT-RAUM (64 × 64 × 4)</text>
+  <rect x="34" y="224" width="210" height="108" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="139" y="248.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">③ Start-Rauschen z_T</text>
+  <text x="139" y="269.0" font-size="10.8" font-weight="400" fill="#0f172a" text-anchor="middle">Zufälliges Gauß-Rauschen</text>
+  <text x="139" y="285.0" font-size="10.8" font-weight="400" fill="#0f172a" text-anchor="middle">direkt im 64×64×4-Format</text>
+  <text x="139" y="301.0" font-size="10.8" font-weight="400" fill="#0f172a" text-anchor="middle">(kein pixelgroßes Rauschen!)</text>
+  <line x1="244" y1="278" x2="294" y2="278" stroke="#0f5c6e" stroke-width="2.0" marker-end="url(#arr-petrol)"/>
+  <rect x="296" y="226" width="246" height="106" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.8"/>
+  <text x="419" y="250.0" font-size="13" font-weight="700" fill="#0f5c6e" text-anchor="middle">④ Entrauscher (U-Net / DiT)</text>
+  <text x="419" y="271.0" font-size="10.8" font-weight="400" fill="#0f172a" text-anchor="middle">Schätzt Rauschen ε̂(z_t, t, c)</text>
+  <text x="419" y="287.0" font-size="10.8" font-weight="400" fill="#0f172a" text-anchor="middle">mit Zeitschritt t &amp; Text-Vektor.</text>
+  <text x="419" y="303.0" font-size="10.8" font-weight="400" fill="#0f172a" text-anchor="middle">Einziges Netz im Loop!</text>
+  <line x1="542" y1="278" x2="578" y2="278" stroke="#0f5c6e" stroke-width="2.0" marker-end="url(#arr-petrol)"/>
+  <rect x="580" y="226" width="194" height="106" rx="10" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="1.7"/>
+  <text x="677" y="250.0" font-size="13" font-weight="700" fill="#1a7a6d" text-anchor="middle">⑤ Scheduler (Sampler)</text>
+  <text x="677" y="271.0" font-size="10.8" font-weight="400" fill="#0f172a" text-anchor="middle">Zieht Rauschen ab:</text>
+  <text x="677" y="287.0" font-size="10.8" font-weight="400" fill="#0f172a" text-anchor="middle">z_T → … → z₀</text>
+  <text x="677" y="303.0" font-size="10.8" font-weight="400" fill="#0f172a" text-anchor="middle">(20–50 Schritte)</text>
+  <path d="M 677 332 L 677 362 L 419 362 L 419 334" fill="none" stroke="#1a7a6d" stroke-width="2.0" stroke-dasharray="5,3" marker-end="url(#arr-teal)"/>
+  <rect x="486" y="352" width="126" height="20" rx="6" fill="#ffffff" stroke="#1a7a6d" stroke-width="1.1"/>
+  <text x="549" y="366.0" font-size="10.8" font-weight="700" fill="#1a7a6d" text-anchor="middle">t = T → 0</text>
+  <line x1="774" y1="278" x2="822" y2="278" stroke="#1a7a6d" stroke-width="2.0" marker-end="url(#arr-teal)"/>
+  <rect x="824" y="224" width="144" height="108" rx="10" fill="#f2effa" stroke="#5b4b8a" stroke-width="1.8"/>
+  <text x="896" y="248.0" font-size="12.5" font-weight="700" fill="#5b4b8a" text-anchor="middle">⑥ VAE-Decoder</text>
+  <text x="896" y="269.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="middle">Eingefroren:</text>
+  <text x="896" y="284.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="middle">Entpackt 8×</text>
+  <text x="896" y="300.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="middle">64×64×4 →</text>
+  <text x="896" y="315.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="middle">512×512×3</text>
+  <line x1="968" y1="278" x2="996" y2="278" stroke="#5b4b8a" stroke-width="2.0" marker-end="url(#arr-violet)"/>
+  <rect x="998" y="224" width="128" height="108" rx="10" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="1.8"/>
+  <text x="1062" y="252.0" font-size="13.5" font-weight="700" fill="#1a7a6d" text-anchor="middle">⑦ Bild</text>
+  <text x="1062" y="274.0" font-size="10.8" font-weight="500" fill="#0f172a" text-anchor="middle">512 × 512 × 3</text>
+  <text x="1062" y="290.0" font-size="10.8" font-weight="500" fill="#0f172a" text-anchor="middle">(oder 1024²)</text>
+  <text x="1062" y="306.0" font-size="10.8" font-weight="500" fill="#0f172a" text-anchor="middle">Pixel-Ausgabe</text>
+  <rect x="34" y="386" width="1092" height="38" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="580" y="409.0" font-size="11.2" font-weight="600" fill="#334155" text-anchor="middle">Im Training gibt es zusätzlich den VAE-Encoder (echtes Bild → z₀). Bei der Inferenz reicht der VAE-Decoder am Ende.</text>
+</svg>

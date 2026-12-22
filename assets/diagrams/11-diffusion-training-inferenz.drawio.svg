@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 500" width="1160" height="500" role="img" aria-label="Diffusion Schritt für Schritt: Training vs. Inferenz">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .h3 { font-size: 13.5px; font-weight: 700; }
+      .body { font-size: 11.5px; fill: #0f172a; }
+      .small { font-size: 10.5px; fill: #475569; }
+      .badge { font-size: 10.5px; font-weight: 700; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1160" height="500" rx="12" fill="#ffffff"/>
+  <text x="28" y="32.0" font-size="17.5" font-weight="700" fill="#0f172a" text-anchor="start">Diffusion Schritt für Schritt: Rauschen erkennen lernen (Training) und rückwärts anwenden (Inferenz)</text>
+  <text x="28" y="53.0" font-size="12.0" font-weight="400" fill="#475569" text-anchor="start">Leitbild: Ein Tropfen Tinte löst sich leicht im Wasser auf (Forward). Das Netz lernt, pro Schritt einen kleinen Hauch Nebel zurückzunehmen.</text>
+  <rect x="24" y="72" width="1112" height="194" rx="12" fill="#e8f3f6" stroke="#7db8c6" stroke-width="1.6"/>
+  <rect x="38" y="84" width="330" height="24" rx="6" fill="#0f5c6e" stroke="#0f5c6e" stroke-width="0"/>
+  <text x="50" y="100.0" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="start">PHASE 1 · TRAINING (millionenfach wiederholt)</text>
+  <text x="382" y="100.0" font-size="11.2" font-weight="600" fill="#0f5c6e" text-anchor="start">Ein direkter Rausch-Schritt pro Trainingsbild: keine 50er-Schleife nötig!</text>
+  <rect x="40" y="122" width="165" height="118" rx="9" fill="#ffffff" stroke="#0f5c6e" stroke-width="1.6"/>
+  <text x="122.5" y="146.0" font-size="12" font-weight="700" fill="#0f5c6e" text-anchor="middle">1 · Echtes Bild + Text</text>
+  <text x="51" y="168.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Foto x₀ → eingefrorener</text>
+  <text x="51" y="184.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">VAE → Latent z₀</text>
+  <text x="51" y="201.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">(64×64×4) + Text c</text>
+  <line x1="207" y1="181.0" x2="230" y2="181.0" stroke="#0f5c6e" stroke-width="2.0" marker-end="url(#arr-petrol)"/>
+  <rect x="232" y="122" width="200" height="118" rx="9" fill="#ffffff" stroke="#b8732a" stroke-width="1.6"/>
+  <text x="332.0" y="146.0" font-size="12" font-weight="700" fill="#b8732a" text-anchor="middle">2 · Bekanntes Rauschen ε</text>
+  <text x="243" y="168.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Ziehe Zufalls-Schritt t ∈ [1, T]</text>
+  <text x="243" y="184.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">und Gauß-Rauschen ε.</text>
+  <text x="243" y="201.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Mische direkt in 1 Schritt:</text>
+  <text x="243" y="217.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">z_t = √ᾱ_t·z₀ + √(1-ᾱ_t)·ε</text>
+  <line x1="434" y1="181.0" x2="458" y2="181.0" stroke="#0f5c6e" stroke-width="2.0" marker-end="url(#arr-petrol)"/>
+  <rect x="460" y="122" width="205" height="118" rx="9" fill="#fdf3e7" stroke="#b8732a" stroke-width="1.6"/>
+  <text x="562.5" y="146.0" font-size="12" font-weight="700" fill="#b8732a" text-anchor="middle">3 · Diffusionsnetz ε_θ</text>
+  <text x="471" y="168.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">U-Net oder DiT erhält:</text>
+  <text x="471" y="184.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">(z_t, Zeitschritt t, CLIP(c)).</text>
+  <text x="471" y="201.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">15 % Text leer → lernt CFG.</text>
+  <text x="471" y="217.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Schätzt Rauschen ε̂!</text>
+  <line x1="667" y1="181.0" x2="691" y2="181.0" stroke="#0f5c6e" stroke-width="2.0" marker-end="url(#arr-petrol)"/>
+  <rect x="693" y="122" width="195" height="118" rx="9" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="790.5" y="146.0" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">4 · MSE-Verlust (VL 04)</text>
+  <text x="704" y="168.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Vergleiche geschätztes</text>
+  <text x="704" y="184.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">mit echtem Rauschen:</text>
+  <text x="704" y="201.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">L = || ε − ε̂ ||²</text>
+  <text x="704" y="217.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Einfacher Regressions-Loss!</text>
+  <line x1="890" y1="181.0" x2="914" y2="181.0" stroke="#0f5c6e" stroke-width="2.0" marker-end="url(#arr-petrol)"/>
+  <rect x="916" y="122" width="204" height="118" rx="9" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="1.6"/>
+  <text x="1018.0" y="146.0" font-size="12" font-weight="700" fill="#1a7a6d" text-anchor="middle">5 · Backprop (VL 07)</text>
+  <text x="927" y="168.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Gradienten berechnen &amp;</text>
+  <text x="927" y="184.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Gewichte θ per AdamW</text>
+  <text x="927" y="201.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">aktualisieren.</text>
+  <text x="927" y="217.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">(VAE &amp; CLIP bleiben fest!)</text>
+  <rect x="24" y="284" width="1112" height="198" rx="12" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.6"/>
+  <rect x="38" y="296" width="360" height="24" rx="6" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
+  <text x="50" y="312.0" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="start">PHASE 2 · INFERENZ / BILDERZEUGUNG (20–50 Schritte)</text>
+  <text x="412" y="312.0" font-size="11.2" font-weight="600" fill="#1a7a6d" text-anchor="start">Alle Gewichte eingefroren: schrittweises Entrauschen aus reinem Zufall</text>
+  <rect x="40" y="336" width="178" height="120" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="129.0" y="360.0" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">1 · Start: Reines Rauschen</text>
+  <text x="51" y="382.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Ziehe Zufalls-Latent</text>
+  <text x="51" y="398.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">z_T ~ N(0, I) (100 % Schnee)</text>
+  <text x="51" y="415.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">+ Nutzer-Prompt c</text>
+  <text x="51" y="431.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">über CLIP-Encoder</text>
+  <line x1="220" y1="396.0" x2="248" y2="396.0" stroke="#1a7a6d" stroke-width="2.0" marker-end="url(#arr-teal)"/>
+  <rect x="250" y="336" width="224" height="120" rx="9" fill="#fdf3e7" stroke="#b8732a" stroke-width="1.6"/>
+  <text x="362.0" y="360.0" font-size="12" font-weight="700" fill="#b8732a" text-anchor="middle">2 · Netz schätzt Rauschen</text>
+  <text x="261" y="382.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Trainiertes U-Net / DiT</text>
+  <text x="261" y="398.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">schätzt Rauschanteil ε̂</text>
+  <text x="261" y="415.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">mit Cross-Attention auf Text</text>
+  <text x="261" y="431.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">+ Guidance Scale w (CFG)</text>
+  <line x1="476" y1="396.0" x2="504" y2="396.0" stroke="#1a7a6d" stroke-width="2.0" marker-end="url(#arr-teal)"/>
+  <rect x="506" y="336" width="214" height="120" rx="9" fill="#ffffff" stroke="#1a7a6d" stroke-width="1.6"/>
+  <text x="613.0" y="360.0" font-size="12" font-weight="700" fill="#1a7a6d" text-anchor="middle">3 · Scheduler zieht ab</text>
+  <text x="517" y="382.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Entfernt kleinen Rauschanteil:</text>
+  <text x="517" y="398.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">z_t → z_{t−1} (erst grobe</text>
+  <text x="517" y="415.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Formen, dann Textur &amp;</text>
+  <text x="517" y="431.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">feine Details)</text>
+  <line x1="722" y1="396.0" x2="750" y2="396.0" stroke="#1a7a6d" stroke-width="2.0" marker-end="url(#arr-teal)"/>
+  <rect x="752" y="336" width="170" height="120" rx="9" fill="#ffffff" stroke="#0f5c6e" stroke-width="1.6"/>
+  <text x="837.0" y="360.0" font-size="12" font-weight="700" fill="#0f5c6e" text-anchor="middle">4 · VAE-Decoder</text>
+  <text x="763" y="382.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Entpackt fertiges</text>
+  <text x="763" y="398.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Latent z₀ (64×64×4)</text>
+  <text x="763" y="415.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">8× größer zurück in</text>
+  <text x="763" y="431.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">scharfe Pixel</text>
+  <line x1="924" y1="396.0" x2="950" y2="396.0" stroke="#1a7a6d" stroke-width="2.0" marker-end="url(#arr-teal)"/>
+  <rect x="952" y="336" width="168" height="120" rx="9" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.6"/>
+  <text x="1036.0" y="360.0" font-size="12" font-weight="700" fill="#0f5c6e" text-anchor="middle">5 · Fertiges Bild</text>
+  <text x="963" y="382.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">Hochauflösendes Bild</text>
+  <text x="963" y="398.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">(z. B. 512×512×3</text>
+  <text x="963" y="415.0" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">oder 1024×1024×3)</text>
+  <text x="963" y="431.5" font-size="10.6" font-weight="400" fill="#0f172a" text-anchor="start">passend zum Prompt</text>
+  <path d="M 613 456 L 613 472 L 362 472 L 362 458" fill="none" stroke="#b8732a" stroke-width="2.1" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+  <rect x="418" y="461" width="146" height="19" rx="6" fill="#fdf3e7" stroke="#b8732a" stroke-width="1.1"/>
+  <text x="491" y="474.0" font-size="10.5" font-weight="700" fill="#b8732a" text-anchor="middle">20–50 × wiederholen</text>
+</svg>

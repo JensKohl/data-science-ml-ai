@@ -1,0 +1,641 @@
+#!/usr/bin/env python3
+"""
+Erzeugt den interaktiven 3-Tab-Browser-Simulator fuer Diffusion (100 % offline,
+keine externen CDN-Abhaengigkeiten):
+  - Tab 1: Training sichtbar machen (Epochen-Slider 1 -> 30 -> 150 -> 600 + MSE-Kurve + Pfeilfeld)
+  - Tab 2: Inferenz & Classifier-Free Guidance (Zeitschritt t = 50 -> 0, Klasse, Guidance Scale w)
+  - Tab 3: Bild-Noise-Schedule & 48x Latent-Raum (echtes Foto unter Linear vs. Cosine Schedule)
+
+Ausgabe:
+  - web/public/marimo/11_diffusion_training_und_inferenz/index.html
+  - slides/public/marimo/11_diffusion_training_und_inferenz/index.html
+  - notebooks/marimo/11_diffusion_training_und_inferenz.py (Marimo-Begleitdatei)
+"""
+
+from __future__ import annotations
+
+import base64
+import io
+import json
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[3]
+DATA_PATH = ROOT / "assets" / "figures" / "src" / "vl11_diffusion_data.json"
+CORDOBA_SRC = Path("/Users/jens/.gemini/antigravity/brain/8b56d7fb-7735-4f4b-9533-42f94c5cae51/vl11_bp_cordoba_1797956312650.jpg")
+
+OUT_HTMLS = [
+    ROOT / "web" / "public" / "marimo" / "11_diffusion_training_und_inferenz" / "index.html",
+    ROOT / "slides" / "public" / "marimo" / "11_diffusion_training_und_inferenz" / "index.html",
+]
+OUT_MARIMO_PY = ROOT / "notebooks" / "marimo" / "11_diffusion_training_und_inferenz.py"
+
+
+def make_clean_photo_b64() -> str:
+    """Erstellt eine kompakte 288x162-RGB-Kopie (mittlerer Ausschnitt der Puente Romano) als Base64-JPEG."""
+    im = Image.open(CORDOBA_SRC).convert("RGB")
+    w, h = im.size
+    # Slight crop inside the white blueprint border for clean photo feel
+    crop = im.crop((int(w * 0.05), int(h * 0.16), int(w * 0.95), int(h * 0.92)))
+    crop = crop.resize((320, 180), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    crop.save(buf, format="JPEG", quality=84)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def build_html(data: dict, photo_b64: str) -> str:
+    data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return f"""<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Interaktiver Diffusions-Simulator: Training, Inferenz &amp; Noise-Schedule</title>
+<style>
+  :root {{
+    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --petrol: #0f5c6e; --teal: #1a7a6d; --amber: #b8732a; --red: #b91c1c;
+    --border: #cbd5e1;
+  }}
+  * {{ box-sizing: border-box; }}
+  body {{
+    margin: 0; padding: 14px 16px; background: var(--bg); color: var(--ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13.5px; line-height: 1.45;
+  }}
+  .wrap {{ max-width: 980px; margin: 0 auto; }}
+  .head {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }}
+  .head h1 {{ font-size: 17px; margin: 0; color: var(--petrol); }}
+  .head .meta {{ font-size: 11.5px; color: var(--muted); }}
+  .tabs {{ display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }}
+  .tab-btn {{
+    padding: 7px 13px; border: 1.5px solid var(--border); border-radius: 8px;
+    background: var(--card); color: var(--ink); font-weight: 600; font-size: 12.5px;
+    cursor: pointer; transition: all .15s;
+  }}
+  .tab-btn.active {{ background: var(--petrol); color: #fff; border-color: var(--petrol); }}
+  .panel {{ display: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }}
+  .panel.active {{ display: block; }}
+  .grid2 {{ display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; align-items: start; }}
+  @media (max-width: 740px) {{ .grid2 {{ grid-template-columns: 1fr; }} }}
+  .ctrl {{ background: #f1f5f9; border-radius: 10px; padding: 11px 13px; margin-bottom: 10px; }}
+  .ctrl label {{ display: flex; justify-content: space-between; font-weight: 600; font-size: 12.5px; margin-bottom: 4px; }}
+  .ctrl input[type=range] {{ width: 100%; accent-color: var(--petrol); }}
+  .btn-row {{ display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }}
+  .chip {{
+    padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px;
+    background: #fff; font-size: 12px; font-weight: 600; cursor: pointer;
+  }}
+  .chip.active {{ background: var(--teal); color: #fff; border-color: var(--teal); }}
+  .chip.play {{ background: var(--amber); color: #fff; border-color: var(--amber); }}
+  canvas {{ width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; display: block; }}
+  .kpi-row {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }}
+  .kpi {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; text-align: center; }}
+  .kpi .v {{ font-size: 15px; font-weight: 700; color: var(--petrol); }}
+  .kpi .l {{ font-size: 10.5px; color: var(--muted); }}
+  .note {{ margin-top: 10px; padding: 9px 11px; border-left: 3.5px solid var(--teal); background: #e7f5f2; border-radius: 6px; font-size: 12px; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Interaktives Diffusions-Labor (PyTorch-2D-DDPM &amp; Bild-Noise-Schedule)</h1>
+    <div class="meta">Echte trainierte Gewichte ({data["meta"]["n_params"]:,} Parameter · {data["meta"]["epochs"]} Epochen · T={data["meta"]["t_steps"]} Schritte)</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="train">1 · Training (Epochen &amp; Pfeilfeld)</button>
+    <button class="tab-btn" data-tab="infer">2 · Inferenz (Entrauschen &amp; CFG)</button>
+    <button class="tab-btn" data-tab="img">3 · Bild-Rauschen &amp; 48× Latent-Raum</button>
+  </div>
+
+  <!-- TAB 1: TRAINING -->
+  <div id="tab-train" class="panel active">
+    <div class="grid2">
+      <div>
+        <canvas id="cv-train" width="460" height="360"></canvas>
+      </div>
+      <div>
+        <div class="ctrl">
+          <label><span>Trainings-Epoche</span><span id="lbl-epoch">Epoche 600</span></label>
+          <div class="btn-row" id="epoch-btns">
+            <button class="chip" data-ep="1">Epoche 1 (Start)</button>
+            <button class="chip" data-ep="30">Epoche 30</button>
+            <button class="chip" data-ep="150">Epoche 150</button>
+            <button class="chip active" data-ep="600">Epoche 600 (fertig)</button>
+          </div>
+          <label style="margin-top:10px;"><span>Pfeilfeld-Modus (−ε̂ = Richtung zum sauberen Bild)</span></label>
+          <div class="btn-row" id="vf-btns">
+            <button class="chip active" data-vf="vector_field_uncond">Ohne Bedingung</button>
+            <button class="chip" data-vf="vector_field_class0">Klasse A (oberer Mond)</button>
+            <button class="chip" data-vf="vector_field_class1">Klasse B (unterer Mond)</button>
+          </div>
+        </div>
+        <canvas id="cv-loss" width="340" height="170"></canvas>
+        <div class="kpi-row">
+          <div class="kpi"><div class="v" id="kpi-ep">600</div><div class="l">Epoche</div></div>
+          <div class="kpi"><div class="v" id="kpi-loss">0,322</div><div class="l">MSE-Verlust</div></div>
+          <div class="kpi"><div class="v">15 %</div><div class="l">CFG-Dropout</div></div>
+        </div>
+        <div class="note">
+          <strong>Was Sie hier sehen:</strong> Bei <strong>Epoche 1</strong> zeigen die gelernten Pfeile noch planlos ins Leere. Erst durch Hunderte Gradient-Descent-Schritte auf dem simplen Rausch-Schätz-Fehler ‖ε − ε̂‖² richten sich die Pfeile präzise auf die beiden Halbmonde aus.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: INFERENCE -->
+  <div id="tab-infer" class="panel">
+    <div class="grid2">
+      <div>
+        <canvas id="cv-infer" width="460" height="360"></canvas>
+      </div>
+      <div>
+        <div class="ctrl">
+          <label><span>Reverse-Zeitschritt t (50 = reines Rauschen → 0 = Zielform)</span><span id="lbl-t">t = 0</span></label>
+          <input id="sl-t" type="range" min="0" max="11" step="1" value="11" />
+          <div class="btn-row">
+            <button class="chip play" id="btn-play">▶ Entrauschen abspielen (t = 50 → 0)</button>
+          </div>
+          <label style="margin-top:10px;"><span>Prompt / Klasse wählen</span></label>
+          <div class="btn-row" id="cls-btns">
+            <button class="chip" data-cls="uncond">Unbedingt (beide Monde)</button>
+            <button class="chip active" data-cls="class0">Prompt: Klasse A (oben)</button>
+            <button class="chip" data-cls="class1">Prompt: Klasse B (unten)</button>
+          </div>
+          <label style="margin-top:10px;"><span>Classifier-Free Guidance Scale w</span><span id="lbl-w">w = 3,0</span></label>
+          <div class="btn-row" id="w-btns">
+            <button class="chip" data-w="0.0">w = 0,0 (ignoriert Prompt)</button>
+            <button class="chip" data-w="1.0">w = 1,0 (sanft)</button>
+            <button class="chip active" data-w="3.0">w = 3,0 (klar)</button>
+            <button class="chip" data-w="6.0">w = 6,0 (sehr stark)</button>
+          </div>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="v" id="kpi-step">0 / 50</div><div class="l">Rausch-Schritt t</div></div>
+          <div class="kpi"><div class="v" id="kpi-w">3,0</div><div class="l">Guidance w</div></div>
+          <div class="kpi"><div class="v">180</div><div class="l">Start-Partikel</div></div>
+        </div>
+        <div class="note">
+          <strong>Was Sie hier sehen:</strong> Alle 180 Punkte starten bei <code>t = 50</code> als identischer Zufalls-Nebel. Über <strong>Guidance Scale w</strong> steuern Sie, wie stark der Text-Prompt das Rauschen in Richtung Klasse A oder B zieht (bei <code>w = 6,0</code> werden die Punkte eng und überschärft zusammengedrückt).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: IMAGE NOISE & LATENT SPACE -->
+  <div id="tab-img" class="panel">
+    <div class="grid2">
+      <div>
+        <canvas id="cv-img" width="460" height="260"></canvas>
+        <div class="kpi-row">
+          <div class="kpi"><div class="v" id="kpi-abar">1,000</div><div class="l">Signalanteil ᾱ_t</div></div>
+          <div class="kpi"><div class="v" id="kpi-snr">+30,0 dB</div><div class="l">Signal/Rausch (SNR)</div></div>
+          <div class="kpi"><div class="v">48×</div><div class="l">Latent-Kompression</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="ctrl">
+          <label><span>Forward-Rausch-Schritt t (0 = Original → 999 = reines Rauschen)</span><span id="lbl-img-t">t = 0</span></label>
+          <input id="sl-img-t" type="range" min="0" max="100" step="1" value="0" />
+          <label style="margin-top:8px;"><span>Noise-Schedule vergleichen</span></label>
+          <div class="btn-row" id="sched-btns">
+            <button class="chip" data-sc="linear">Linear (Ho et al. 2020)</button>
+            <button class="chip active" data-sc="cosine">Cosine (Nichol &amp; Dhariwal 2021)</button>
+          </div>
+          <label style="margin-top:8px;"><span>Auflösungs-Vergleich (VAE-Kompression)</span></label>
+          <div class="btn-row" id="lat-btns">
+            <button class="chip active" data-lat="pixel">Pixelraum (512×512×3 = 786.432)</button>
+            <button class="chip" data-lat="latent">Latent-Raster (64×64×4 = 16.384 · 48× kleiner)</button>
+          </div>
+        </div>
+        <canvas id="cv-sched" width="340" height="150"></canvas>
+        <div class="note">
+          <strong>Warum Latent Diffusion?</strong> Beim linearen Schedule ist das Motiv schon bei <code>t = 500</code> kaum noch erkennbar, während der Cosine-Schedule Struktur länger erhält. Durch die <strong>48×-Kompression</strong> des VAE rechnet das Diffusionsnetz auf einem winzigen 64×64-Gitter statt auf 786.432 Einzelpixeln.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {data_json};
+const PHOTO_SRC = "{photo_b64}";
+const RECORD_STEPS = [50, 45, 40, 35, 30, 25, 20, 15, 10, 5, 2, 0];
+
+// Tab switching
+document.querySelectorAll(".tab-btn").forEach(btn => {{
+  btn.addEventListener("click", () => {{
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "train") drawTrain();
+    if (btn.dataset.tab === "infer") drawInfer();
+    if (btn.dataset.tab === "img") drawImageNoise();
+  }});
+}});
+
+function mapX(v, w) {{ return ((v + 2.4) / 4.8) * (w - 40) + 20; }}
+function mapY(v, h) {{ return h - (((v + 2.4) / 4.8) * (h - 40) + 20); }}
+
+// --- TAB 1: TRAINING ---
+let curEpoch = "600";
+let curVF = "vector_field_uncond";
+
+document.querySelectorAll("#epoch-btns .chip").forEach(b => {{
+  b.addEventListener("click", () => {{
+    document.querySelectorAll("#epoch-btns .chip").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curEpoch = b.dataset.ep;
+    drawTrain();
+  }});
+}});
+document.querySelectorAll("#vf-btns .chip").forEach(b => {{
+  b.addEventListener("click", () => {{
+    document.querySelectorAll("#vf-btns .chip").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curVF = b.dataset.vf;
+    drawTrain();
+  }});
+}});
+
+function drawArrow(ctx, x1, y1, x2, y2, color) {{
+  const dx = x2 - x1, dy = y2 - y1;
+  const len = Math.hypot(dx, dy);
+  if (len < 1.5) return;
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  const ang = Math.atan2(dy, dx);
+  const hs = 4.5;
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - hs * Math.cos(ang - 0.45), y2 - hs * Math.sin(ang - 0.45));
+  ctx.lineTo(x2 - hs * Math.cos(ang + 0.45), y2 - hs * Math.sin(ang + 0.45));
+  ctx.closePath(); ctx.fill();
+}}
+
+function drawTrain() {{
+  const cv = document.getElementById("cv-train");
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#fbfdff"; ctx.fillRect(0, 0, W, H);
+
+  // Subtle grid
+  ctx.strokeStyle = "#eef2f6"; ctx.lineWidth = 1;
+  for (let g = -2; g <= 2; g++) {{
+    ctx.beginPath(); ctx.moveTo(mapX(g, W), 15); ctx.lineTo(mapX(g, W), H - 15); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(15, mapY(g, H)); ctx.lineTo(W - 15, mapY(g, H)); ctx.stroke();
+  }}
+
+  // Faint true points
+  const tp = DATA.true_points;
+  for (let i = 0; i < tp.coords.length; i++) {{
+    const [x, y] = tp.coords[i];
+    ctx.fillStyle = tp.labels[i] === 0 ? "rgba(15,92,110,0.22)" : "rgba(184,115,42,0.22)";
+    ctx.beginPath(); ctx.arc(mapX(x, W), mapY(y, H), 3.0, 0, Math.PI * 2); ctx.fill();
+  }}
+
+  // Vector field
+  const snap = DATA.epoch_snapshots[curEpoch];
+  const vf = snap[curVF];
+  const arrowCol = curVF === "vector_field_class0" ? "#0f5c6e" : curVF === "vector_field_class1" ? "#b8732a" : "#1a7a6d";
+  for (let i = 0; i < vf.x.length; i++) {{
+    const x1 = mapX(vf.x[i], W), y1 = mapY(vf.y[i], H);
+    const scale = 13;
+    let vx = vf.dx[i] * scale, vy = -vf.dy[i] * scale;
+    const m = Math.hypot(vx, vy);
+    if (m > 22) {{ vx = vx / m * 22; vy = vy / m * 22; }}
+    drawArrow(ctx, x1, y1, x1 + vx, y1 + vy, arrowCol);
+  }}
+
+  // Generated sample dots at this epoch
+  ctx.fillStyle = "rgba(15,23,42,0.72)";
+  for (const [x, y] of snap.sample_final) {{
+    ctx.beginPath(); ctx.arc(mapX(x, W), mapY(y, H), 2.3, 0, Math.PI * 2); ctx.fill();
+  }}
+
+  ctx.fillStyle = "#0f172a"; ctx.font = "600 12px Inter, sans-serif";
+  ctx.fillText("Gelerntes Rausch-Vektorfeld (−ε̂) & Stichprobe · Epoche " + curEpoch, 16, 20);
+
+  document.getElementById("lbl-epoch").textContent = "Epoche " + curEpoch;
+  document.getElementById("kpi-ep").textContent = curEpoch;
+  document.getElementById("kpi-loss").textContent = snap.mse_loss.toFixed(3).replace(".", ",");
+  drawLossCurve(Number(curEpoch));
+}}
+
+function drawLossCurve(epNow) {{
+  const cv = document.getElementById("cv-loss");
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  const hist = DATA.loss_history;
+  const padL = 42, padR = 14, padT = 22, padB = 26;
+  const xOf = e => padL + (e / 600) * (W - padL - padR);
+  const yOf = l => H - padB - ((l - 0.25) / 0.80) * (H - padT - padB);
+
+  ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+  [0.3, 0.5, 0.7, 0.9].forEach(v => {{
+    const y = yOf(v);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillStyle = "#64748b"; ctx.font = "10px Inter, sans-serif";
+    ctx.fillText(v.toFixed(1).replace(".", ","), 12, y + 3);
+  }});
+
+  ctx.strokeStyle = "#0f5c6e"; ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  hist.forEach((d, i) => {{
+    const x = xOf(d.epoch), y = yOf(d.mse_loss);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }});
+  ctx.stroke();
+
+  // Highlight current epoch
+  const snap = DATA.epoch_snapshots[String(epNow)];
+  const cx = xOf(epNow), cy = yOf(snap.mse_loss);
+  ctx.fillStyle = "#b8732a";
+  ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = "#0f172a"; ctx.font = "600 11px Inter, sans-serif";
+  ctx.fillText("Trainingsverlauf: MSE-Verlust ||ε − ε̂||²", padL, 14);
+  ctx.fillStyle = "#64748b"; ctx.font = "10px Inter, sans-serif";
+  ctx.fillText("Epoche 1", padL, H - 8);
+  ctx.fillText("Epoche 600", W - 64, H - 8);
+}}
+
+// --- TAB 2: INFERENCE ---
+let curCls = "class0";
+let curW = "3.0";
+let curStepIdx = 11; // index into RECORD_STEPS -> 0
+let playTimer = null;
+
+document.getElementById("sl-t").addEventListener("input", e => {{
+  curStepIdx = Number(e.target.value);
+  drawInfer();
+}});
+document.querySelectorAll("#cls-btns .chip").forEach(b => {{
+  b.addEventListener("click", () => {{
+    document.querySelectorAll("#cls-btns .chip").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curCls = b.dataset.cls;
+    if (curCls === "uncond") {{
+      curW = "0.0";
+      document.querySelectorAll("#w-btns .chip").forEach(x => x.classList.toggle("active", x.dataset.w === "0.0"));
+    }} else if (curW === "0.0") {{
+      curW = "3.0";
+      document.querySelectorAll("#w-btns .chip").forEach(x => x.classList.toggle("active", x.dataset.w === "3.0"));
+    }}
+    drawInfer();
+  }});
+}});
+document.querySelectorAll("#w-btns .chip").forEach(b => {{
+  b.addEventListener("click", () => {{
+    document.querySelectorAll("#w-btns .chip").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curW = b.dataset.w;
+    if (curCls === "uncond" && curW !== "0.0") {{
+      curCls = "class0";
+      document.querySelectorAll("#cls-btns .chip").forEach(x => x.classList.toggle("active", x.dataset.cls === "class0"));
+    }}
+    drawInfer();
+  }});
+}});
+document.getElementById("btn-play").addEventListener("click", () => {{
+  if (playTimer) {{ clearInterval(playTimer); playTimer = null; }}
+  curStepIdx = 0;
+  document.getElementById("sl-t").value = 0;
+  drawInfer();
+  playTimer = setInterval(() => {{
+    curStepIdx++;
+    if (curStepIdx >= RECORD_STEPS.length) {{
+      clearInterval(playTimer); playTimer = null; return;
+    }}
+    document.getElementById("sl-t").value = curStepIdx;
+    drawInfer();
+  }}, 240);
+}});
+
+function drawInfer() {{
+  const cv = document.getElementById("cv-infer");
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#fbfdff"; ctx.fillRect(0, 0, W, H);
+
+  // Faint target reference
+  const tp = DATA.true_points;
+  for (let i = 0; i < tp.coords.length; i++) {{
+    const [x, y] = tp.coords[i];
+    ctx.fillStyle = tp.labels[i] === 0 ? "rgba(15,92,110,0.14)" : "rgba(184,115,42,0.14)";
+    ctx.beginPath(); ctx.arc(mapX(x, W), mapY(y, H), 3.0, 0, Math.PI * 2); ctx.fill();
+  }}
+
+  const runKey = (curCls === "uncond" ? "uncond_w0.0" : curCls + "_w" + curW);
+  const tVal = RECORD_STEPS[curStepIdx];
+  const pts = DATA.inference_runs[runKey][String(tVal)];
+  const ptCol = curCls === "class0" ? "#0f5c6e" : curCls === "class1" ? "#b8732a" : "#1a7a6d";
+
+  ctx.fillStyle = ptCol;
+  for (const [x, y] of pts) {{
+    ctx.beginPath(); ctx.arc(mapX(x, W), mapY(y, H), 3.3, 0, Math.PI * 2); ctx.fill();
+  }}
+
+  ctx.fillStyle = "#0f172a"; ctx.font = "600 12px Inter, sans-serif";
+  ctx.fillText("Reverse Denoising · Zeitschritt t = " + tVal + " (Guidance w = " + curW.replace(".", ",") + ")", 16, 20);
+  document.getElementById("lbl-t").textContent = "t = " + tVal;
+  document.getElementById("lbl-w").textContent = "w = " + curW.replace(".", ",");
+  document.getElementById("kpi-step").textContent = tVal + " / 50";
+  document.getElementById("kpi-w").textContent = curW.replace(".", ",");
+}}
+
+// --- TAB 3: IMAGE NOISE SCHEDULE & LATENT SPACE ---
+let imgReady = false;
+let basePixels = null;
+let fixedNoise = null;
+let curSched = "cosine";
+let curLatMode = "pixel";
+const baseImg = new Image();
+baseImg.onload = () => {{
+  const off = document.createElement("canvas");
+  off.width = 320; off.height = 180;
+  const octx = off.getContext("2d");
+  octx.drawImage(baseImg, 0, 0, 320, 180);
+  basePixels = octx.getImageData(0, 0, 320, 180);
+  // Fixed deterministic Gaussian noise via Box-Muller (seed LCG)
+  let s = 1337;
+  const rnd = () => {{ s = (s * 1664525 + 1013904223) >>> 0; return (s + 1) / 4294967297; }};
+  fixedNoise = new Float32Array(320 * 180 * 3);
+  for (let i = 0; i < fixedNoise.length; i += 2) {{
+    const u1 = Math.max(rnd(), 1e-6), u2 = rnd();
+    const r = Math.sqrt(-2 * Math.log(u1));
+    fixedNoise[i] = r * Math.cos(2 * Math.PI * u2);
+    if (i + 1 < fixedNoise.length) fixedNoise[i + 1] = r * Math.sin(2 * Math.PI * u2);
+  }}
+  imgReady = true;
+  drawImageNoise();
+}};
+baseImg.src = PHOTO_SRC;
+
+document.getElementById("sl-img-t").addEventListener("input", () => drawImageNoise());
+document.querySelectorAll("#sched-btns .chip").forEach(b => {{
+  b.addEventListener("click", () => {{
+    document.querySelectorAll("#sched-btns .chip").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curSched = b.dataset.sc;
+    drawImageNoise();
+  }});
+}});
+document.querySelectorAll("#lat-btns .chip").forEach(b => {{
+  b.addEventListener("click", () => {{
+    document.querySelectorAll("#lat-btns .chip").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curLatMode = b.dataset.lat;
+    drawImageNoise();
+  }});
+}});
+
+function drawImageNoise() {{
+  const idx = Number(document.getElementById("sl-img-t").value);
+  const sc = DATA.schedules_1000;
+  const tVal = sc.t[idx];
+  const ab = curSched === "linear" ? sc.linear_alpha_bar[idx] : sc.cosine_alpha_bar[idx];
+  const snr = curSched === "linear" ? sc.linear_snr_db[idx] : sc.cosine_snr_db[idx];
+
+  document.getElementById("lbl-img-t").textContent = "t = " + tVal;
+  document.getElementById("kpi-abar").textContent = ab.toFixed(3).replace(".", ",");
+  document.getElementById("kpi-snr").textContent = (snr >= 0 ? "+" : "") + snr.toFixed(1).replace(".", ",") + " dB";
+
+  drawSchedChart(idx);
+  if (!imgReady) return;
+
+  const cv = document.getElementById("cv-img");
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+
+  const off = document.createElement("canvas");
+  off.width = 320; off.height = 180;
+  const octx = off.getContext("2d");
+  const out = octx.createImageData(320, 180);
+  const src = basePixels.data;
+  const dst = out.data;
+  const sA = Math.sqrt(ab), sB = Math.sqrt(Math.max(1 - ab, 0));
+
+  for (let p = 0, ni = 0; p < src.length; p += 4, ni += 3) {{
+    for (let c = 0; c < 3; c++) {{
+      const x0 = (src[p + c] / 127.5) - 1.0;
+      const xt = sA * x0 + sB * fixedNoise[ni + c];
+      dst[p + c] = Math.max(0, Math.min(255, Math.round((xt + 1.0) * 127.5)));
+    }}
+    dst[p + 3] = 255;
+  }}
+  octx.putImageData(out, 0, 0);
+
+  ctx.clearRect(0, 0, W, H);
+  if (curLatMode === "latent") {{
+    // Downsample to 40x22 coarse grid to visualize 8x spatial compression
+    const tiny = document.createElement("canvas");
+    tiny.width = 40; tiny.height = 22;
+    tiny.getContext("2d").drawImage(off, 0, 0, 40, 22);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(tiny, 0, 0, W, H);
+    ctx.imageSmoothingEnabled = true;
+    ctx.fillStyle = "rgba(15,92,110,0.85)";
+    ctx.fillRect(10, 10, 290, 24);
+    ctx.fillStyle = "#fff"; ctx.font = "600 11.5px Inter, sans-serif";
+    ctx.fillText("8× verkleinertes Latent-Raster (48× weniger Werte)", 18, 26);
+  }} else {{
+    ctx.drawImage(off, 0, 0, W, H);
+  }}
+}}
+
+function drawSchedChart(idx) {{
+  const cv = document.getElementById("cv-sched");
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  const sc = DATA.schedules_1000;
+  const padL = 36, padR = 12, padT = 20, padB = 22;
+  const xOf = i => padL + (i / 100) * (W - padL - padR);
+  const yOf = v => H - padB - v * (H - padT - padB);
+
+  // Linear curve (amber)
+  ctx.strokeStyle = "#b8732a"; ctx.lineWidth = 2;
+  ctx.beginPath();
+  sc.linear_alpha_bar.forEach((v, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)));
+  ctx.stroke();
+
+  // Cosine curve (teal)
+  ctx.strokeStyle = "#1a7a6d"; ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  sc.cosine_alpha_bar.forEach((v, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)));
+  ctx.stroke();
+
+  // Vertical marker
+  const mx = xOf(idx);
+  ctx.strokeStyle = "#0f5c6e"; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
+  ctx.beginPath(); ctx.moveTo(mx, padT); ctx.lineTo(mx, H - padB); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = "#0f172a"; ctx.font = "600 10.5px Inter, sans-serif";
+  ctx.fillText("Signalanteil ᾱ_t: Linear (Amber) vs. Cosine (Teal)", padL, 13);
+  ctx.fillStyle = "#64748b"; ctx.font = "10px Inter, sans-serif";
+  ctx.fillText("t=0", padL, H - 6);
+  ctx.fillText("t=999", W - 36, H - 6);
+}}
+
+drawTrain();
+</script>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    photo_b64 = make_clean_photo_b64()
+    html = build_html(data, photo_b64)
+    for p in OUT_HTMLS:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(html, encoding="utf-8")
+        print(f"  [HTML] wrote {p} ({len(html)/1024:.1f} KB)")
+
+    OUT_MARIMO_PY.parent.mkdir(parents=True, exist_ok=True)
+    OUT_MARIMO_PY.write_text(
+        '''import marimo
+
+__generated_with = "0.11.0"
+app = marimo.App(width="medium")
+
+
+@app.cell
+def _():
+    import marimo as mo
+    mo.md("# Vorlesung 11: Interaktives Diffusions-Labor (2D-DDPM & Noise-Schedule)")
+    return (mo,)
+
+
+@app.cell
+def _(mo):
+    mo.md(
+        "Dieses Begleit-Notebook entspricht dem eingebetteten Browser-Simulator "
+        "aus Vorlesung 11 (`assets/figures/src/measure_vl11_diffusion.py`)."
+    )
+    return
+
+
+if __name__ == "__main__":
+    app.run()
+''',
+        encoding="utf-8",
+    )
+    print(f"  [Marimo] wrote {OUT_MARIMO_PY}")
+
+
+if __name__ == "__main__":
+    main()
