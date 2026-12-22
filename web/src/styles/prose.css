@@ -93,7 +93,7 @@ html.dark .chapter-prose h4 {
   hyphens: none;
 }
 
-.chapter-prose p:has(> img) + p > em {
+.chapter-prose p:has(> img) + p > em:only-child {
   display: block;
   text-align: center;
 }

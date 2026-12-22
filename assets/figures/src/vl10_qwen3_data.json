@@ -245,7 +245,8 @@
           }
         ]
       },
-      "base_greedy_continuation": ", ungewöhnlichen Zustand"
+      "base_greedy_continuation": ", ungewöhnlichen Zustand",
+      "gpt4_cl100k_n_tokens": 33
     },
     {
       "id": "kafka_prozess",
@@ -471,7 +472,8 @@
           }
         ]
       },
-      "base_greedy_continuation": " in einem Haus in der Nähe von Berlin"
+      "base_greedy_continuation": " in einem Haus in der Nähe von Berlin",
+      "gpt4_cl100k_n_tokens": 31
     },
     {
       "id": "goethe_faust",
@@ -657,7 +659,8 @@
           }
         ]
       },
-      "base_greedy_continuation": " das, was ich nicht weiß, aber"
+      "base_greedy_continuation": " das, was ich nicht weiß, aber",
+      "gpt4_cl100k_n_tokens": 20
     },
     {
       "id": "shakespeare_hamlet",
@@ -813,7 +816,8 @@
           }
         ]
       },
-      "base_greedy_continuation": " question: whether to be a man or"
+      "base_greedy_continuation": " question: whether to be a man or",
+      "gpt4_cl100k_n_tokens": 11
     },
     {
       "id": "dickens_two_cities",
@@ -1014,7 +1018,8 @@
           }
         ]
       },
-      "base_greedy_continuation": " foolishness, it was the epoch of"
+      "base_greedy_continuation": " foolishness, it was the epoch of",
+      "gpt4_cl100k_n_tokens": 26
     },
     {
       "id": "cervantes_quijote",
@@ -1183,11 +1188,12 @@
           }
         ]
       },
-      "base_greedy_continuation": " hablar, se ha hecho un nuevo centro"
+      "base_greedy_continuation": " hablar, se ha hecho un nuevo centro",
+      "gpt4_cl100k_n_tokens": 14
     },
     {
       "id": "three_kingdoms",
-      "lang": "ZH",
+      "lang": "Chin.",
       "author": "Luo Guanzhong (14. Jh.)",
       "work": "Die Geschichte der Drei Reiche",
       "prompt": "话说天下大势，分久必合，合久必",
@@ -1363,7 +1369,8 @@
           }
         ]
       },
-      "base_greedy_continuation": "分，这是什么道理？ 《"
+      "base_greedy_continuation": "分，这是什么道理？ 《",
+      "gpt4_cl100k_n_tokens": 18
     },
     {
       "id": "control_kaffee",
@@ -1564,7 +1571,8 @@
           }
         ]
       },
-      "base_greedy_continuation": " Tisch gelegt habe. Ich habe"
+      "base_greedy_continuation": " Tisch gelegt habe. Ich habe",
+      "gpt4_cl100k_n_tokens": 23
     }
   ],
   "parallel_texts": [
@@ -1607,7 +1615,8 @@
         " and",
         " research",
         "."
-      ]
+      ],
+      "gpt4_cl100k_n_tokens": 9
     },
     {
       "lang": "DE",
@@ -1679,7 +1688,8 @@
         "ch",
         "ung",
         "."
-      ]
+      ],
+      "gpt4_cl100k_n_tokens": 19
     },
     {
       "lang": "ES",
@@ -1741,10 +1751,11 @@
         " la",
         " investigación",
         "."
-      ]
+      ],
+      "gpt4_cl100k_n_tokens": 16
     },
     {
-      "lang": "ZH",
+      "lang": "Chin.",
       "label": "Chinesisch",
       "text": "人工智能正在改变高等教育和科学研究。",
       "n_chars": 18,
@@ -1816,7 +1827,8 @@
         "和",
         "科学研究",
         "。"
-      ]
+      ],
+      "gpt4_cl100k_n_tokens": 23
     },
     {
       "lang": "DE-Kompositum",
@@ -1868,7 +1880,8 @@
         "sg",
         "es",
         "ellschaft"
-      ]
+      ],
+      "gpt4_cl100k_n_tokens": 13
     },
     {
       "lang": "Zahlen",
@@ -1943,7 +1956,8 @@
         "1",
         "1",
         "0"
-      ]
+      ],
+      "gpt4_cl100k_n_tokens": 14
     }
   ],
   "attention_probes": [

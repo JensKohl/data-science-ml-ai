@@ -27,11 +27,16 @@
   <line x1="170" y1="146" x2="190" y2="146" stroke="#2c5f76" stroke-width="2.2"/>
   <polygon points="196,146 187,141.5 187,150.5" fill="#2c5f76"/>
 
-  <!-- 2. DECODER BLOCK (x28) -->
+  <!-- 2. DECODER BLOCK (x28 stacked visual layers!) -->
+  <rect x="208" y="34" width="474" height="206" rx="9" fill="#dce9f0" stroke="#94b3c2" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <rect x="203" y="38" width="474" height="206" rx="9" fill="#e6f1f6" stroke="#648fa3" stroke-width="1.3"/>
   <rect x="198" y="42" width="474" height="206" rx="9" fill="#f1f7fa" stroke="#2c5f76" stroke-width="2.0"/>
   <rect x="198" y="42" width="474" height="26" rx="9" fill="#2c5f76"/>
   <rect x="198" y="56" width="474" height="12" fill="#2c5f76"/>
-  <text x="435" y="59" text-anchor="middle" font-size="10.0" font-weight="700" fill="#ffffff">2. Decoder-Transformer-Block (× 28 gestapelte Schichten · 440,5 Mio. Block-Gewichte)</text>
+  <text x="386" y="59" text-anchor="middle" font-size="9.7" font-weight="700" fill="#ffffff">2. Decoder-Transformer-Block (440,5 Mio. Block-Gewichte)</text>
+  <!-- Prominent 28x Stacked Blocks Badge -->
+  <rect x="574" y="46" width="90" height="18" rx="9" fill="#f59e0b"/>
+  <text x="619" y="58" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f172a">28 × gestapelt</text>
 
   <!-- Residual Arc 1 (around Attention) -->
   <path d="M 212 146 L 212 82 L 424 82 L 424 132" fill="none" stroke="#2c7a6b" stroke-width="1.7" stroke-dasharray="4,2"/>
@@ -93,7 +98,8 @@
   <circle cx="650" cy="146" r="10" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.6"/>
   <text x="650" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">+</text>
 
-  <text x="435" y="232" text-anchor="middle" font-size="8.2" fill="#334155"><tspan font-weight="700" fill="#1f485b">Kontextfenster:</tspan> 32.768 Tokens · <tspan font-weight="700" fill="#1f485b">Abmessung:</tspan> d<tspan baseline-shift="sub" font-size="6.2">model</tspan> = 1.024 · <tspan font-weight="700" fill="#1f485b">KV-Cache:</tspan> durch GQA halbiert (8 statt 16 KV-Köpfe)</text>
+  <text x="435" y="224" text-anchor="middle" font-size="8.1" font-weight="700" fill="#1f485b">Block 1 → Block 2 → Block 3 → … → Block 28 (identischer Bauplan, je eigene gelernte Gewichte!)</text>
+  <text x="435" y="238" text-anchor="middle" font-size="7.9" fill="#334155"><tspan font-weight="700" fill="#1f485b">Kontextfenster:</tspan> 32.768 Tokens · <tspan font-weight="700" fill="#1f485b">Breite:</tspan> d<tspan baseline-shift="sub" font-size="6.0">model</tspan> = 1.024 · <tspan font-weight="700" fill="#1f485b">KV-Cache:</tspan> durch GQA halbiert (8 statt 16 KV-Köpfe)</text>
 
   <!-- Arrow 2 -> 3 -->
   <line x1="672" y1="146" x2="692" y2="146" stroke="#2c5f76" stroke-width="2.2"/>

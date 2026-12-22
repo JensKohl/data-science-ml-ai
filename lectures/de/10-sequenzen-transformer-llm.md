@@ -49,13 +49,13 @@ Um diese Vorlesung ohne Begriffsverwirrung verfolgen zu können, klären wir vie
 <li><strong>Token:</strong> Kleinste Texteinheit (Wort, Silbe, Ziffer oder Zeichen), die das Modell in eine Zahl übersetzt.</li>
 <li><strong>Kontextfenster:</strong> Maximale Token-Anzahl, die das Modell gleichzeitig im Blick behält.</li>
 <li><strong>Foundation Model:</strong> Breit vortrainiertes Basismodell als Fundament für viele Aufgaben.</li>
-<li><strong>LLM vs. SLM:</strong> Riesige Rechenzentrums-Modelle vs. kompakte Lokal-Modelle (heute: <code>Qwen3-0.6B</code> [@yang2025qwen3]).</li>
+<li><strong>LLM vs. SLM:</strong> <em>Large</em> vs. <em>Small Language Model</em>: große Rechenzentrums-Modelle vs. kompakte Lokal-Modelle (heute: <code>Qwen3-0.6B</code> [@yang2025qwen3]).</li>
 </ul>
 </div>
 </div>
 </div>
 
-> **Roter Faden heute:** Wir verfolgen einen Satz Schritt für Schritt durch den **Transformer** bis zum nächsten Token und röntgen ein echtes, modernes Sprachmodell (**`Qwen3-0.6B`**) von innen.
+> **Roter Faden heute:** Wir verfolgen einen Satz Schritt für Schritt durch den **Transformer** bis zum nächsten Token und werfen einen **Blick ins Innere** eines echten, modernen Sprachmodells (**`Qwen3-0.6B`**).
 <!-- notes -->
 Starten Sie direkt mit dem Kontrast „Der Hund beißt den Mann“ vs. „Der Mann beißt den Hund“ sowie dem doppeldeutigen Wort „Bank“. Betonen Sie den Übergang von Part III (statische Tabellen/Bilder) zu Part IV (Sequenzen und Generative AI). Zeitreihen-Prognosen verweisen wir sauber auf Anhang C.
 :::
@@ -74,8 +74,8 @@ Nach diesem zehnten Kapitel können Sie:
 *Stufe 1: Einstieg*
 
 :::slides-only{layout="section" minutes="0.5"}
-# 1. Sequenzen & das Engpaß-Problem
-## Was ein Sprachmodell wirklich tut, und warum der Transformer sich durchsetzte
+# 1. Sequenzen: Warum frühere Netze an Grenzen stießen
+## Was ein Sprachmodell wirklich tut, und warum sich der Transformer durchsetzte
 :::
 
 ### Was ein Sprachmodell eigentlich lernt (und was es nicht ist)
@@ -119,7 +119,7 @@ Ebenso wichtig ist die klare **Abgrenzung, was ein LLM nicht ist**:
 </div>
 </div>
 
-> **Mentales Modell:** Ein LLM ist eine extrem leistungsfähige **Wahrscheinlichkeitsmaschine für Textfortsetzungen**; seine Stärken *und* seine Halluzinationen stammen aus exakt demselben Prinzip.
+> **Kernaussage:** Ein LLM ist eine extrem leistungsfähige **Wahrscheinlichkeitsmaschine für Textfortsetzungen**; seine Stärken *und* seine Schwächen (z. B. Halluzinationen) stammen aus exakt demselben Prinzip.
 <!-- notes -->
 Machen Sie hier die Verbindung zu VL 05 und VL 07 ganz greifbar: Softmax + Cross-Entropy kennen die Studierenden bereits! Der einzige Unterschied ist die Klassenanzahl: Statt 6 Aktivitäten wie in VL 07 wählt das Netz aus 151.936 möglichen nächsten Wortbausteinen.
 :::
@@ -128,7 +128,11 @@ Machen Sie hier die Verbindung zu VL 05 und VL 07 ganz greifbar: Softmax + Cross
 
 Bevor sich der **Transformer** ab 2017 durchsetzte, wurden Texte und Zeitreihen über zwei Jahrzehnte hinweg mit **Rekurrenten Neuronalen Netzen (RNNs)** [@amari1972rnn; @elman1990rnn] und deren bedeutendster Weiterentwicklung, dem **Long Short-Term Memory (LSTM)** von **Sepp Hochreiter und Jürgen Schmidhuber (1997)** an der TU München [@hochreiter1997lstm] samt dem **Forget Gate** von **Gers, Schmidhuber und Cummins (2000)** [@gers2000forget], verarbeitet. Ein RNN oder LSTM liest eine Sequenz wie durch ein Schlüsselloch: Wort $x_1$ aktualisiert einen internen Gedächtnisvektor $h_1$, Wort $x_2$ kombiniert sich mit $h_1$ zu $h_2$, und so weiter Schritt für Schritt bis zum Satzende $h_n$ (Abbildung 1, links).
 
-Dieses serielle Prinzip löste durch das LSTM zwar das berüchtigte Problem der **verschwindenden Gradienten (*Vanishing Gradients*)**, das **Sepp Hochreiter (1991)** in seiner Diplomarbeit erstmals mathematisch analysiert hatte [@hochreiter1991untersuchungen]. Doch für gigantische Textmengen im Internet-Maßstab stieß es auf **zwei harte Wände**:
+Dieses serielle Prinzip stieß bei einfachen RNNs zunächst auf das berüchtigte Problem der **verschwindenden Gradienten (*Vanishing Gradients*)**, das **Sepp Hochreiter (1991)** in seiner Diplomarbeit erstmals mathematisch analysiert hatte [@hochreiter1991untersuchungen]. Der Grund ist elementare Arithmetik der **Kettenregel (Vorlesung 07)**: Beim Training leitet **Backpropagation durch die Zeit** das Fehlersignal Schritt für Schritt rückwärts durch die Kette und multipliziert dabei an jeder Wortposition mit einem Gewichtsfaktor kleiner als `1` (z. B. $0{,}5^{30} \approx 10^{-9}$). Dadurch schrumpft der Gradient über längere Sätze exponentiell gegen Null: Frühe Gewichte erhalten praktisch kein Update mehr, und das **Gradientenverfahren (*Gradient Descent*)** kann keine weiten Zusammenhänge lernen. Das **LSTM** umging diese endlose Multiplikation durch eine **additive Speicher-Autobahn (*Cell State* $C_t$)**, auf der steuerbare Tore (*Gates*) Informationen gezielt addieren oder löschen: Weil beim Ableiten einer Summe der Faktor `1` bleibt, fließen Gradienten stabil über hunderte Schritte zurück *(den vollständigen Schaltplan der LSTM-Zelle mit Cell-State-Autobahn finden Sie in der aufklappbaren Vertiefung direkt unter diesem Abschnitt)*.
+
+*(Kurze Lese-Hilfe zur **Landau-Notation** für Rechen- und Speicheraufwand bei Sequenzlänge $n$: **$\mathcal{O}(1)$** bedeutet **konstanten** Aufwand unabhängig von der Textlänge, **$\mathcal{O}(n)$** bedeutet **linearen** Aufwand (doppelter Text kostet doppelt so viel), und **$\mathcal{O}(n^2)$** bedeutet **quadratischen** Aufwand: doppelter Text kostet **viermal** so viel, weil jedes der $n$ Tokens mit allen $n$ Tokens verglichen wird.)*
+
+Trotz stabilem Gedächtnis stieß das serielle LSTM-Prinzip für gigantische Textmengen im Internet-Maßstab auf **zwei harte Wände**:
 1. **Keine Parallelisierung im Training:** Weil Schritt $t$ zwingend auf das fertige Ergebnis von Schritt $t-1$ warten muß, lassen sich lange Sätze nicht gleichzeitig über tausende Rechenkerne moderner GPUs verteilen. Die sequentielle Tiefe beim Training wächst linear mit der Textlänge ($\mathcal{O}(n)$ serielle Schritte).
 2. **Informations-Flaschenhals:** Der gesamte bisherige Absatz mußte in einen einzigen Zustandsvektor fester Größe gepreßt werden; feine Details vom Textanfang verblaßten über weite Abstände.
 
@@ -138,7 +142,7 @@ Gleichzeitig verdient dieser Fortschritt eine **ehrliche technische Einordnung**
 
 ![Schematischer Vergleich zwischen sequentiellen RNN/LSTM-Ketten mit seriellem Trainings-Flaschenhals links und paralleler Transformer-Self-Attention rechts samt ehrlicher Gegenüberstellung von Training und Inferenz-Komplexität](/diagrams/10-sequenziell-vs-parallel.drawio.svg)
 
-:::slides-only{minutes="3.5" subtitle="Warum GPUs den Transformer lieben, und welchen Preis die Inferenz zahlt"}
+:::slides-only{minutes="3.5" subtitle="Trade-off zwischen parallelem, schnellerem Training und quadratischer Inferenz"}
 ### Vom Wort-für-Wort-Engpaß zur parallelen Aufmerksamkeit
 <div class="ml-fig">
   <img src="/diagrams/10-sequenziell-vs-parallel.drawio.svg" alt="Vergleich RNN/LSTM seriell gegen Transformer parallel" style="max-height: 295px;" />
@@ -229,36 +233,67 @@ Verweisen Sie auf die sauberen historischen Prioritäten: Hochreiter (1991), Sch
 ## Vom Textstück (Token) über Self-Attention bis zur Qwen3-Architektur
 :::
 
-Wir begleiten nun eine Texteingabe Schritt für Schritt durch den Motor eines modernen Sprachmodells: vom Zerlegen der Zeichenkette bis zur fertigen Wahrscheinlichkeitsverteilung für das nächste Token.
+Wir begleiten nun eine Texteingabe Schritt für Schritt durch den Motor eines modernen Sprachmodells: vom Zerlegen der Zeichenkette bis zur fertigen Wahrscheinlichkeitsverteilung für das nächste Token. Um vor den technischen Einzelheiten das große Ganze im Blick zu behalten, zeigt die folgende Übersicht den gesamten Weg eines konkreten Beispielsatzes (Charles Dickens, *A Tale of Two Cities*) durch **`Qwen3-0.6B`** auf einen Blick:
+
+![Übersichtsgrafik des gesamten Datenflusses durch den Transformer am Beispiel von Dickens in Qwen3-0.6B: BPE-Tokenisierung in 26 Token-IDs, 1.024-dimensionale Embeddings mit RoPE, 28 gestapelte Decoder-Blöcke mit 96,1 Prozent Attention auf wisdom sowie Linear-Softmax-Ausgabe auf foolish mit 91,5 Prozent](/diagrams/10-transformer-end-to-end-beispiel.drawio.svg)
+
+**Unser roter Faden durch alle vier Bausteine:** Statt abstrakter Spielbeispiele begleiten uns durch das gesamte Kapitel **sieben weltbekannte, gemeinfreie Sätze der Weltliteratur** aus vier Sprachen (Deutsch: Kafka *Verwandlung*, Kafka *Proceß*, Goethe *Faust I*; Englisch: Shakespeare *Hamlet*, Dickens *A Tale of Two Cities*; Spanisch: Cervantes *Don Quijote*; Chinesisch: *Romance of the Three Kingdoms*) sowie **ein neu formulierter, garantiert nicht memorierbarer deutscher Alltagssatz** (*„Am ersten Tag im neuen Job … Kaffee über den [?]“*). Nach den Sprach-Benchmarks in Baustein 1 folgt in Abschnitt 4 die vollständige Auswertung aller acht Sätze auf `Qwen3-0.6B`.
 
 ### Baustein 1: Subword-Tokenisierung (BPE) als Datenkompression
 
-Neuronale Netze verarbeiten ausschließlich Zahlen, niemals Buchstaben. Wie aber übersetzt man beliebigen Text in ganze Zahlen (Token-IDs)? Zwei naheliegende Extreme scheitern in der Praxis sofort:
-- **Ganze Wörter als Einheiten:** Ein Wörterbuch aller deutschen Zusammensetzungen, Tippfehler, Fachbegriffe, fremdsprachigen Namen und Zahlen müßte Millionen Einträge umfassen. Jedes unbekannte neue Wort würde als `<UNK>` (*Unknown*) verloren gehen.
-- **Einzelne Buchstaben als Einheiten:** Das Vokabular wäre winzig (~100 Zeichen), aber schon ein normaler Absatz würde tausende Schritte lang. Bei quadratischem Attention-Aufwand $\mathcal{O}(n^2)$ würden Kontextfenster und Rechenzeit explodieren, und das Netz müßte mühsam erst aus Einzelbuchstaben Wortbedeutungen rekonstruieren.
+Neuronale Netze verarbeiten ausschließlich Zahlen, niemals Buchstaben. Wie aber übersetzt man beliebigen Text in ganze Zahlen (Token-IDs)? Ein zentrales Problem klassischer Wort-Wörterbücher ist das sogenannte **`<UNK>`-Token** (*Unknown Token*, ein Sammel-Platzhalter für „unbekanntes Wort“): Jedes neue Wort, jeder Tippfehler und jedes seltene deutsche Kompositum wird auf denselben nichtssagenden Platzhalter `<UNK>` reduziert und verliert damit seine gesamte Bedeutung. Die folgende Übersicht stellt die beiden Extreme dem heutigen Standard (**Subword-Tokenisierung**) direkt gegenüber:
 
-Die Lösung, die heute praktisch jedes moderne LLM nutzt, heißt **Subword-Tokenisierung**, meist mittels **Byte-Pair Encoding (BPE)**. Ursprünglich erfand **Philip Gage (1994)** BPE als simples **Datenkompressionsverfahren** [@gage1994bpe]; **Rico Sennrich, Barry Haddow und Alexandra Birch (2016)** übertrugen es auf neuronale Sprachmodelle [@sennrich2016bpe]. Das Verfahren arbeitet erstaunlich schlicht:
-1. Starte mit allen einzelnen UTF-8-Bytes (so kann **kein einziges Zeichen** je unbekannt sein!).
-2. Zähle auf dem Trainingskorpus, welches benachbarte Zeichen- oder Bausteinpaar am häufigsten vorkommt, und verschmelze es zu einem neuen Token (z. B. `e` + `r` $\rightarrow$ `er`, später `v` + `er` $\rightarrow$ `ver`).
-3. Wiederhole diese Verschmelzung, bis das gewünschte Vokabular $V$ erreicht ist (z. B. `50.257` Tokens bei GPT-2, `151.936` bei `Qwen3` oder `200.019` bei `GPT-4o`).
+| Strategie | Vokabulargröße $V$ | Sequenzlänge $n$ ($\mathcal{O}(n^2)$-Kosten) | Neue / zusammengesetzte Wörter | Zentrale Vor- & Nachteile |
+|---|---|---|---|---|
+| **Einzelzeichen / Bytes** | Winzig (~`100`–`256`) | **Sehr lang** (Rechenzeit explodiert) | Kein `<UNK>`, jedes Zeichen bekannt | Extrem kompaktes Wörterbuch, aber sehr lange Sequenzen; Netz muß erst aus Einzelbuchstaben Wörter zusammensetzen. |
+| **Ganze Wörter** | **Riesig** (Millionen Einträge) | Kurz | Scheitern (`<UNK>` = Platzhalter ohne Bedeutung) | Natürliche Einheiten, aber unbeherrschbare Embedding-Tabelle und blind für unbekannte Wortbildungen. |
+| **Subwords (BPE, Standard)** | Ausgewogen (`50k`–`200k`) | **Kompakt** | Verlustfrei in bekannte Wortbausteine zerlegt | **Bester Kompromiß:** Häufige Wörter = `1` Token, seltene Komposita = wenige bekannte Teilstücke, niemals `<UNK>`. |
 
-Häufige Wörter wie `the`, `und` oder `research` bleiben genau **ein einzelnes Token**; seltene oder zusammengesetzte Wörter wie `Donaudampfschifffahrtsgesellschaft` werden sauber in bekannte Wortbausteine zerlegt (`['D', 'ona', 'ud', 'amp', 'fs', 'ch', 'if', 'ff', 'ah', 'rt', 'sg', 'es', 'ellschaft']` = `13` Tokens in `Qwen3`). Genau diese Zerlegung hat drei greifbare Praxis-Konsequenzen, die wir in Abbildung 2 direkt gemessen haben:
-1. **Sprach-Effizienz („Token-Steuer“):** Derselbe kurze Satz (*„Artificial intelligence transforms university education and research.“* bzw. seine direkte Übersetzung) benötigt im englisch-zentrierten **GPT-2-Tokenizer (2019)** genau `9` Tokens auf Englisch, aber `25` Tokens auf Deutsch (`2,8×` so viele!) und sogar **`42` Tokens auf Chinesisch** (`4,7×` so viele, weil GPT-2 chinesische Zeichen in einzelne UTF-8-Bytes zerhackt!). Im modernen, mehrsprachigen **`Qwen3`-Tokenizer (2025)** schrumpft derselbe chinesische Satz auf nur **`7` Tokens** (`6,0×` kompakter als GPT-2!) und Deutsch auf `19` Tokens (`GPT-4o`: `13` Tokens). Ein Tokenizer ist also niemals neutral: Er bestimmt unmittelbar API-Kosten, Antwortgeschwindigkeit und verfügbare Kontextlänge je Sprache!
-2. **Zahlen-Arithmetik (überraschender Befund in Abbildung 2A):** Für die Rechenaufgabe `123456789 + 987654321 = 1111111110` brauchen `GPT-2` und `GPT-4o` je `14` Tokens, **`Qwen3` dagegen `32` Tokens**! Das ist kein Fehler, sondern eine **bewußte Architektur-Entscheidung**: Moderne Modelle wie `Qwen3` trennen Ziffern gezielt in Einzelziffern (`'1', '2', '3', ...`), damit das Netz Stellenwerte und Kopfrechnen sauber lernen kann, statt willkürliche 3-Ziffern-Blöcke auswendig zu lernen.
+Das verbreitetste Subword-Verfahren in modernen LLMs heißt **Byte-Level Byte-Pair Encoding (BPE)**. Ursprünglich erfand **Philip Gage (1994)** BPE als simples **Datenkompressionsverfahren** [@gage1994bpe]; **Rico Sennrich, Barry Haddow und Alexandra Birch (2016)** übertrugen es auf neuronale Sprachmodelle [@sennrich2016bpe]. Es arbeitet in vier klaren Schritten beim einmaligen **Training des Tokenizers** (vor dem Training des eigentlichen Sprachmodells):
+1. **Pre-Tokenisierung:** Eine einfache Vorzerlegung trennt den Text zunächst grob an Wortgrenzen und Satzzeichen (damit Wörter nicht quer über Leerzeichen hinweg verschmolzen werden; moderne Modelle wie `Qwen3` isolieren hier gezielt jede einzelne Ziffer `0`–`9`).
+2. **Start auf UTF-8-Bytes:** Alle `256` Grundbytes bilden das Startvokabular (so kann **kein einziges Zeichen** je unbekannt sein!).
+3. **Iteratives Verschmelzen (auch zu 3+ Buchstaben!):** In jedem **BPE-Merge-Schritt** zählt das Verfahren auf dem Trainingskorpus, welches benachbarte Token-Paar am häufigsten vorkommt, und fügt es als **1 neues Token** zum Vokabular hinzu. Weil das nächste Paar auch bereits verschmolzene Bausteine kombinieren darf, wachsen häufige Wörter schrittweise auf 3, 4 oder mehr Buchstaben an: zuerst verschmelzen z. B. `'t' + 'h'` $\rightarrow$ `'th'`, einige Schritte später verschmelzen das fertige 2-Buchstaben-Token `'th'` und `'e'` $\rightarrow$ **`'the'`**!
+4. **Stoppen bei Zielgröße $V$ (kein Löschen!):** BPE **löscht keine älteren Tokens**, alle Einzelbytes und Zwischenbausteine bleiben als Rückfallebene erhalten. Sobald die gewünschte Vokabulargröße $V$ erreicht ist (`50.257` bei `GPT-2`, `100.277` bei `GPT-4` / `cl100k`, `151.936` bei `Qwen3` oder `200.019` bei `GPT-4o` / `o200k`), stoppt das Tokenizer-Training und das Vokabular samt Merge-Reihenfolge bleibt fest eingefroren. Seltene lange Wörter wie `Donaudampfschifffahrtsgesellschaft` schaffen es bis dahin nicht als Ganzes ins Vokabular und werden verlustfrei aus ihren häufigeren Teilbausteinen zusammengesetzt.
+
+*(Einordnung zu anderen Verfahren: Neben BPE nutzen ältere oder alternative Modellfamilien mit **WordPiece** (`BERT`, Verschmelzung nach Wahrscheinlichkeitsgewinn) und **Unigram / SentencePiece** (`T5`, `Gemma`, startet umgekehrt mit einem übergroßen Vokabular und streicht schrittweise die unwichtigsten Tokens) zwei eng verwandte Subword-Varianten mit demselben Grundprinzip.)*
+
+Probieren Sie das BPE-Prinzip direkt auf einem **beliebigen eigenen Text** aus und beobachten Sie mit dem Merge-Regler, wie aus Einzelzeichen Schritt für Schritt kompakte Subword-Tokens entstehen (für echte 100k–200k-Produktionsvokabulare eignet sich zudem [tiktokenizer.vercel.app](https://tiktokenizer.vercel.app/)):
+
+:::marimo{title="Interaktive BPE-Freitext-Werkstatt: Eigener Text von Zeichen zu Subwords" source="/notebooks/marimo/10_bpe_freitext_demo.py" description="Tippen Sie einen beliebigen Text ein, vergleichen Sie Einzelzeichen, BPE-Subwords und ganze Wörter und verfolgen Sie per Schieberegler jede einzelne BPE-Paarverschmelzung live."}
+:::
+
+Häufige Wörter wie `the`, `und` oder `research` bleiben in echten Modellen genau **ein einzelnes Token**; seltene oder zusammengesetzte Wörter wie `Donaudampfschifffahrtsgesellschaft` werden sauber in bekannte Wortbausteine zerlegt (`['D', 'ona', 'ud', 'amp', 'fs', 'ch', 'if', 'ff', 'ah', 'rt', 'sg', 'es', 'ellschaft']` = `13` Tokens in `Qwen3`). Genau diese Zerlegung hat drei greifbare Praxis-Konsequenzen, die wir in Abbildung 2 über **vier reale Tokenizer-Generationen (`GPT-2`, `GPT-4 / cl100k`, `GPT-4o / o200k` und `Qwen3`)** direkt gemessen haben:
+1. **Sprach-Effizienz („Token-Steuer“):** Derselbe kurze Satz (*„Artificial intelligence transforms university education and research.“* bzw. seine direkte Übersetzung) benötigt auf Englisch bei allen vier Tokenizern praktisch identische `8`–`9` Tokens, auf Deutsch aber `25` Tokens in `GPT-2`, `19` in `GPT-4`/`Qwen3` und `13` in `GPT-4o`. Am drastischsten ist der Sprung im Chinesischen: **`42` Tokens in `GPT-2` $\rightarrow$ `23` in `GPT-4` $\rightarrow$ `11` in `GPT-4o` $\rightarrow$ nur `7` Tokens in `Qwen3` (`6,0×` kompakter als GPT-2!)**. Ein Tokenizer ist also niemals neutral: Er bestimmt unmittelbar API-Kosten, Antwortgeschwindigkeit und verfügbare Kontextlänge je Sprache!
+2. **Zahlen-Arithmetik (überraschender Befund in Abbildung 2):** Für die Rechenaufgabe `123456789 + 987654321 = 1111111110` brauchen `GPT-2`, `GPT-4` und `GPT-4o` jeweils `14` Tokens, **`Qwen3` dagegen `32` Tokens**! Das ist kein Fehler, sondern eine **bewußte Architektur-Entscheidung**: Moderne Modelle wie `Qwen3` trennen Ziffern bei der Pre-Tokenisierung gezielt in Einzelziffern (`'1', '2', '3', ...`), damit das Netz Stellenwerte und Kopfrechnen sauber lernen kann, statt willkürliche 3-Ziffern-Blöcke auswendig zu lernen.
 3. **Warum LLMs beim Buchstabenzählen stolpern:** Wenn das Modell das Wort `strawberry` als zwei oder drei zusammengefaßte Token-IDs sieht, „sieht“ es im Eingabevektor zunächst gar nicht die einzelnen Buchstaben `r`, sondern erst über gelernte Zuordnungen im Inneren.
 
-![Zweigeteiltes Balkendiagramm realer Token-Anzahlen für GPT-2, GPT-4o und Qwen3 über vier Sprachen plus Kompositum und Zahlenfolge links sowie alle sieben Weltliteratur-Klassiker und den Kontrollsatz rechts](/figures/10-bpe-token-vergleich.png)
+![Balkendiagramm realer Token-Anzahlen für GPT-2, GPT-4, GPT-4o und Qwen3 über vier Sprachen plus Kompositum und Zahlenfolge](/figures/10-bpe-token-vergleich-sprachen.png)
 
-:::slides-only{minutes="3" subtitle="Wie Text verlustfrei in häufige Wortbausteine komprimiert wird"}
+Zum direkten Einstieg in unseren roten Faden zeigt die folgende Übersicht alle **sieben Weltliteratur-Klassiker plus den offenen Kontrollsatz** im vollen Wortlaut, und direkt darunter den gemessenen Token-Vergleich zwischen `GPT-2` (2019) und `Qwen3` (2025):
+
+| Werk (Sprache) | Vollständiger Eingabesatz (gesuchtes Originalwort in Klammern) | `Qwen3` (`GPT-2`) |
+|---|---|---:|
+| **DE: Kafka, *Die Verwandlung*** | *„Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren …“* (`Ungeziefer`) | `33` (`42`) |
+| **DE: Kafka, *Der Proceß*** | *„Jemand mußte Josef K. verleumdet haben, denn ohne daß er etwas Böses getan hätte, wurde er eines Morgens …“* (`verhaftet`) | `31` (`44`) |
+| **DE: Goethe, *Faust I*** | *„Habe nun, ach! Philosophie, Juristerei und Medizin, und leider auch …“* (`Theologie`) | `20` (`25`) |
+| **EN: Shakespeare, *Hamlet*** | *„To be, or not to be, that is the …“* (`question`) | `11` (`11`) |
+| **EN: Dickens, *A Tale of Two Cities*** | *„It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of …“* (`foolishness`) | `26` (`26`) |
+| **ES: Cervantes, *Don Quijote*** | *„En un lugar de la Mancha, de cuyo nombre no quiero …“* (`acordarme`) | `14` (`20`) |
+| **Chin.: *Three Kingdoms*** | `话说天下大势，分久必合，合久必…` (*„Was lange vereint ist, muß sich …“*; `分`) | `13` (`30`) |
+| **DE: Kontrollsatz (neu)** | *„Am ersten Tag im neuen Job war ich so nervös, daß ich aus Versehen meinen Kaffee über den …“* (offen!) | `23` (`34`) |
+
+![Balkendiagramm der Token-Anzahl aller sieben Weltliteratur-Klassiker und des Kontrollsatzes im Vergleich zwischen GPT-2 und Qwen3](/figures/10-bpe-token-vergleich-klassiker.png)
+
+:::slides-only{minutes="2.5" subtitle="Wie Text verlustfrei in häufige Wortbausteine komprimiert wird"}
 ### Baustein 1: Subword-Tokenisierung (BPE)
 <div class="ml-cols">
 <div class="ml-stack">
 <div class="ml-card">
-<strong>Warum weder ganze Wörter noch Buchstaben reichen</strong>
+<strong>Trade-off: Wörter vs. Buchstaben vs. BPE</strong>
 <ul>
-<li><strong>Ganze Wörter:</strong> Millionen Einträge nötig; neue Komposita oder Tippfehler werden zu <code>&lt;UNK&gt;</code>.</li>
-<li><strong>Einzelbuchstaben:</strong> Sequenzen werden extrem lang → quadratischer <em>O</em>(<em>n</em><sup>2</sup>)-Aufwand explodiert.</li>
-<li><strong>Lösung BPE [@gage1994bpe; @sennrich2016bpe]:</strong> Start bei UTF-8-Bytes, häufigste Paare iterativ verschmelzen bis Vokabulargröße <em>V</em> (<code>Qwen3</code>: <code>151.936</code> Tokens).</li>
+<li><strong>Ganze Wörter:</strong> Millionen Einträge nötig; Komposita &amp; Tippfehler werden zu <code>&lt;UNK&gt;</code>.</li>
+<li><strong>Einzelbuchstaben:</strong> Sequenzen werden extrem lang → <em>O</em>(<em>n</em><sup>2</sup>)-Aufwand explodiert.</li>
+<li><strong>Lösung BPE [@gage1994bpe; @sennrich2016bpe]:</strong> Pre-Tokenisierung + Start bei UTF-8-Bytes, häufigste Paare iterativ verschmelzen bis Vokabulargröße <em>V</em> (<code>Qwen3</code>: <code>151.936</code>).</li>
 </ul>
 </div>
 </div>
@@ -279,15 +314,38 @@ Häufige Wörter wie `the`, `und` oder `research` bleiben genau **ein einzelnes 
 Heben Sie den verblüffenden Ziffern-Befund hervor: Mehr Tokens sind fast immer schlechter, außer bei Zahlen, wo moderne Tokenizer wie Qwen3 absichtlich jede Ziffer einzeln kodieren, damit Addition und Stellenwerte sauber funktionieren.
 :::
 
-:::slides-only{minutes="3.5" subtitle="Echte Messungen über Englisch, Deutsch, Spanisch, Chinesisch und Zahlen"}
-### Empirischer Tokenizer-Vergleich: Sprach-Effizienz und Bias
+:::slides-only{minutes="2.5" subtitle="Vier reale Tokenizer-Generationen über 4 Sprachen, Kompositum und Zahlen"}
+### Empirischer Tokenizer-Vergleich: Sprachen &amp; Sonderfälle
 <div class="ml-fig">
-  <img src="/figures/10-bpe-token-vergleich.png" alt="Balkendiagramm Token-Anzahl GPT-2 vs GPT-4o vs Qwen3 über vier Sprachen und sieben Klassiker" style="max-height: 295px;" />
+  <img src="/figures/10-bpe-token-vergleich-sprachen.png" alt="Balkendiagramm Token-Anzahl GPT-2 vs GPT-4 vs GPT-4o vs Qwen3 über vier Sprachen, Kompositum und Zahlenfolge" style="max-height: 295px;" />
 </div>
 
-> **Befund:** Derselbe chinesische Satz schrumpft von `42` Tokens (`GPT-2`) auf nur **`7` Tokens (`Qwen3`, `6×` kompakter)**; ein Tokenizer ist eine folgenreiche Design- und Fairness-Entscheidung.
+> **Befund:** Auf Englisch liegen alle vier Generationen bei `8`–`9` Tokens; auf Chinesisch schrumpft derselbe Satz von `42` (`GPT-2`) auf **`7` (`Qwen3`, `6×` kompakter)**, während `Qwen3` Ziffern bewußt einzeln trennt (`32` statt `14`).
 <!-- notes -->
-Zeigen Sie links die drei Extrempunkte: Englisch liegt bei allen drei Tokenizern fast identisch (8–9 Tokens), Chinesisch explodiert im alten GPT-2 auf 42 Byte-Tokens und fällt in Qwen3 auf 7, und bei der Zahlenfolge zerlegt Qwen3 bewußt jede Einzelziffer (32 statt 14 Tokens).
+Gehen Sie von oben nach unten durch die vier Tokenizer-Generationen (GPT-2 → GPT-4 cl100k → GPT-4o o200k → Qwen3): Englisch ist über 6 Jahre praktisch unverändert, Chinesisch verbessert sich um Faktor 6, und unten bei den Zahlen dreht sich das Bild bewußt für bessere Arithmetik um.
+:::
+
+:::slides-only{minutes="2.5" subtitle="Diese 7 gemeinfreien Klassiker + 1 Alltagssatz begleiten uns durch Vorlesung 10"}
+### Unsere Leitbeispiele: 7 Weltliteratur-Klassiker + Kontrollsatz
+<table style="font-size:0.71em;line-height:1.18;width:100%;border-collapse:collapse;">
+<thead>
+<tr><th style="padding:2.5px 6px;text-align:left;white-space:nowrap;">Werk (Sprache)</th><th style="padding:2.5px 6px;text-align:left;">Vollständiger Eingabesatz (gesuchtes Originalwort in Klammern)</th><th style="padding:2.5px 6px;text-align:right;white-space:nowrap;">Qwen3 (GPT-2)</th></tr>
+</thead>
+<tbody>
+<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>DE: Kafka, <em>Verwandlung</em></strong></td><td style="padding:2.5px 6px;"><em>„Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren …“</em> (<code>Ungeziefer</code>)</td><td style="padding:2.5px 6px;text-align:right;white-space:nowrap;"><code>33</code> (<code>42</code>)</td></tr>
+<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>DE: Kafka, <em>Der Proceß</em></strong></td><td style="padding:2.5px 6px;"><em>„Jemand mußte Josef K. verleumdet haben, denn ohne daß er etwas Böses getan hätte, wurde er eines Morgens …“</em> (<code>verhaftet</code>)</td><td style="padding:2.5px 6px;text-align:right;white-space:nowrap;"><code>31</code> (<code>44</code>)</td></tr>
+<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>DE: Goethe, <em>Faust I</em></strong></td><td style="padding:2.5px 6px;"><em>„Habe nun, ach! Philosophie, Juristerei und Medizin, und leider auch …“</em> (<code>Theologie</code>)</td><td style="padding:2.5px 6px;text-align:right;white-space:nowrap;"><code>20</code> (<code>25</code>)</td></tr>
+<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>EN: Shakespeare, <em>Hamlet</em></strong></td><td style="padding:2.5px 6px;"><em>„To be, or not to be, that is the …“</em> (<code>question</code>)</td><td style="padding:2.5px 6px;text-align:right;white-space:nowrap;"><code>11</code> (<code>11</code>)</td></tr>
+<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>EN: Dickens, <em>Two Cities</em></strong></td><td style="padding:2.5px 6px;"><em>„It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of …“</em> (<code>foolishness</code>)</td><td style="padding:2.5px 6px;text-align:right;white-space:nowrap;"><code>26</code> (<code>26</code>)</td></tr>
+<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>ES: Cervantes, <em>Quijote</em></strong></td><td style="padding:2.5px 6px;"><em>„En un lugar de la Mancha, de cuyo nombre no quiero …“</em> (<code>acordarme</code>)</td><td style="padding:2.5px 6px;text-align:right;white-space:nowrap;"><code>14</code> (<code>20</code>)</td></tr>
+<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>Chin.: <em>Three Kingdoms</em></strong></td><td style="padding:2.5px 6px;"><code>话说天下大势，分久必合，合久必…</code> <em>(„Was lange vereint ist, muß sich …“</em>; <code>分</code>)</td><td style="padding:2.5px 6px;text-align:right;white-space:nowrap;"><code>13</code> (<code>30</code>)</td></tr>
+<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>DE: Kontrollsatz (neu)</strong></td><td style="padding:2.5px 6px;"><em>„Am ersten Tag im neuen Job war ich so nervös, daß ich aus Versehen meinen Kaffee über den …“</em> (offen!)</td><td style="padding:2.5px 6px;text-align:right;white-space:nowrap;"><code>23</code> (<code>34</code>)</td></tr>
+</tbody>
+</table>
+
+> **Warum genau diese 8 Sätze?** Schon beim Tokenisieren spart `Qwen3` auf Chinesisch (`2,3×`) und Deutsch (`1,4×`) massiv Tokens; in Abschnitt 4 prüfen wir an denselben Sätzen Attention, Wahrscheinlichkeiten und Sprach-Grenzen live!
+<!-- notes -->
+Stellen Sie hier kurz die 8 Sätze vor, damit das Publikum später bei Self-Attention (Dickens & Three Kingdoms) und in der Fallstudie sofort jedes Zitat erkennt. Besonders eindrücklich: Chinesisch schrumpft von 30 (GPT-2) auf 13 Tokens (Qwen3), Englisch bleibt identisch (11 bzw. 26).
 :::
 
 ### Baustein 2: Token-Embeddings und Reihenfolge (Positional Encoding & RoPE)
@@ -296,44 +354,30 @@ Eine bloße Token-ID wie `4217` ist zunächst nur eine beliebige Nummer im Wört
 
 Allerdings entsteht an dieser Stelle ein entscheidendes Problem: Da Self-Attention alle Token-Vektoren einer Sequenz **gleichzeitig und symmetrisch** verarbeitet, wäre sie ohne Zusatzinformation blind für die Wortstellung (*„Der Hund beißt den Mann“* sähe identisch aus zu *„Der Mann beißt den Hund“*). Deshalb erhält jedes Token ein **Positionssignal**:
 - **Historische Lösung (Vaswani et al., 2017):** Feste Sinus- und Kosinus-Wellen (bzw. gelernte absolute Positionsvektoren in GPT-2) wurden am Eingang einfach auf den Embedding-Vektor addiert [@vaswani2017attention]. Nachteil: Das Modell lernt starre absolute Positionen („Wort 17“) und hat Mühe, über die trainierte Höchstlänge hinaus zu verallgemeinern.
-- **Heutiger Standard: RoPE (*Rotary Position Embedding*, Su et al., 2021/2024):** Statt Zahlen zu addieren, **dreht** RoPE die Query- und Key-Vektoren innerhalb jeder Attention-Schicht um einen positionsabhängigen Winkel [@su2024rope]. Das mathematisch Elegante daran: Beim anschließenden Skalarprodukt $q_i^\top k_j$ (Ähnlichkeitsmaß zweier Vektoren, vgl. **Anhang B**) hängt das Ergebnis nur noch vom **relativen Abstand $(i - j)$** zwischen beiden Wörtern ab! Dadurch skalieren moderne Modelle wie `Qwen3` problemlos auf `32.768` bis über eine Million Tokens Kontext.
+- **Heutiger Standard: RoPE (*Rotary Position Embedding*, Su et al., 2021/2024):** Statt Zahlen auf das Embedding zu addieren, zerlegt RoPE jeden $d$-dimensionalen Query- und Key-Vektor innerhalb der Attention-Schicht in $d/2$ zweidimensionale Koordinatenpaare (bei `head_dim = 128` also `64` kleine 2D-Paare) und **dreht** jedes Paar wie einen **Uhrzeiger** um einen positionsabhängigen Winkel $m \cdot \theta_k$ [@su2024rope]. Dabei drehen sich die vorderen Paare schnell (feine Auflösung für direkte Nachbarwörter) und die hinteren Paare langsam (grobe Auflösung über ganze Absätze).
+- **Konkretes Beispiel „Hund beißt Mann“ vs. „Mann beißt Hund“ (Abbildung 4):** Dreht sich ein 2D-Paar pro Wortposition um $30^\circ$, steht in **Satz A** (*„Der **Hund** beißt den **Mann**“*) `Pos 1: Hund` bei **`30°`** (1 Uhr) und `Pos 4: Mann` bei **`120°`** (4 Uhr): Vom Hund zum Mann dreht der Winkel **`+90°` im Uhrzeigersinn**. In **Satz B** (*„Der **Mann** beißt den **Hund**“*) tauschen beide die Plätze: Vom Hund (`120°`) zum Mann (`30°`) dreht der Winkel **`−90°` gegen den Uhrzeigersinn**! Weil Query ($q_{\text{Hund}}$) und Key ($k_{\text{Mann}}$) eigene Grundrichtungen tragen ($W_Q \neq W_K$), ergibt der entgegengesetzte Drehsinn (`+90°` vs. `−90°`) beim Skalarprodukt $(R_i q)^\top (R_j k) = q^\top R_{j-i} k$ (vgl. **Anhang B**) **zwei deutlich verschiedene Werte**; so unterscheidet das Modell Täter und Opfer zuverlässig. Und steht Satz A viel weiter hinten im Dokument (z. B. an `Pos 501` und `Pos 504`), drehen zwar beide Zeiger weiter, doch der gerichtete Winkel zwischen *Hund* und *Mann* bleibt **wieder exakt `+90°`**! Dadurch skalieren moderne Modelle wie `Qwen3` sauber auf `32.768` bis über eine Million Tokens Kontext.
 
-:::slides-only{minutes="3" subtitle="Aus Token-Nummern werden Bedeutungsvektoren mit Positionsgefühl"}
+![Zweigeteiltes Diagramm zu Baustein 2: links Vergleich der beiden Sätze Der Hund beißt den Mann gegen Der Mann beißt den Hund mit relativem Abstand plus 3 gegen minus 3; rechts zwei RoPE-Uhrzeiger-Diagramme direkt für Satz A mit plus 90 Grad im Uhrzeigersinn und Satz B mit minus 90 Grad gegen den Uhrzeigersinn](/diagrams/10-rope-uhrzeiger-beispiel.drawio.svg)
+
+:::slides-only{minutes="3" subtitle="Aus Token-Nummern werden Bedeutungsvektoren mit relativem Positionsgefühl"}
 ### Baustein 2: Token-Embeddings und Reihenfolge (RoPE)
-<div class="ml-cols">
-<div class="ml-stack">
-<div class="ml-card">
-<strong>Token-Embedding (Brücke zu VL 03)</strong>
-<ul>
-<li>Eine Token-ID (z. B. <code>#4217</code>) trägt keine Ähnlichkeit zur Nachbarnummer <code>#4218</code>.</li>
-<li>Lernbare Nachschlagetabelle <em>V</em> &times; <em>d</em><sub>model</sub> wandelt jede ID in einen dichten Bedeutungsvektor.</li>
-<li><strong>Konkret in <code>Qwen3-0.6B</code>:</strong> 151.936 &times; 1.024 = <strong>155,6 Mio.</strong> Gewichte (26 % des gesamten Modells, mit dem Ausgang geteilt).</li>
-</ul>
-</div>
-</div>
-<div class="ml-stack">
-<div class="ml-card">
-<strong>Warum Position nötig ist, und wie RoPE sie löst</strong>
-<ul>
-<li>Ohne Positionsinformation ist Attention eine ungeordnete Wortmenge („A liebt B“ = „B liebt A“).</li>
-<li><strong>2017 (Vaswani / GPT-2):</strong> Sinus/Kosinus-Vektor am Eingang addiert (starr bei sehr langen Texten).</li>
-<li><strong>Heute (RoPE [@su2024rope]):</strong> Dreht Query- &amp; Key-Vektoren um einen Positionswinkel → das Skalarprodukt mißt direkt den <strong>relativen Abstand (<em>i</em> &minus; <em>j</em>)</strong>.</li>
-</ul>
-</div>
-</div>
+<div class="ml-fig">
+  <img src="/diagrams/10-rope-uhrzeiger-beispiel.drawio.svg" alt="RoPE-Vergleich Der Hund beißt den Mann gegen Der Mann beißt den Hund mit plus 90 gegen minus 90 Grad Drehsinn" style="max-height: 298px;" />
 </div>
 
-> **Merksatz:** Das **Embedding** liefert die Grundbedeutung eines Wortbausteins (*„Bank“*), **RoPE** codiert die relative Reihenfolge, und erst **Self-Attention** verknüpft beides mit dem konkreten Satzkontext.
+> **Merksatz:** **Embeddings** (`155,6 Mio.` Gewichte) liefern die Grundbedeutung; **RoPE** dreht 2D-Paare um einen Positionswinkel, so daß **Hund vor Mann (`+90°`)** und **Mann vor Hund (`−90°`)** verschiedene Skalarprodukte ergeben [@su2024rope].
 <!-- notes -->
-Verweisen Sie zurück auf VL 03 (Song-Embeddings bei Spotify). Die Grundidee ist dieselbe: Wörter mit ähnlichem Gebrauch wandern im 1.024-dimensionalen Raum nahe zusammen. Bei RoPE genügt die geometrische Intuition einer Uhrzeiger-Drehung: Zwei Zeiger, die 3 Schritte auseinanderstehen, haben immer denselben Winkelabstand, egal ob sie bei Wort 5 und 8 oder bei Wort 500 und 503 stehen.
+Führen Sie das Publikum direkt von links nach rechts durch dasselbe Beispiel: In Satz A dreht man von Hund (30°) zu Mann (120°) um +90° im Uhrzeigersinn; in Satz B dreht man von Hund (120°) zu Mann (30°) um −90° gegen den Uhrzeigersinn! Weil Query und Key verschiedene Grundrichtungen haben, unterscheidet das Skalarprodukt Täter und Opfer, und bei Position 501 & 504 bleibt der gerichtete Winkel wieder exakt +90°!
 :::
 
 ### Baustein 3: Self-Attention, Kausale Maske, Multi-Head und GQA
 
-Wie aber weiß der Bedeutungsvektor des Wortes *„Bank“* nach dem Embedding-Schritt, ob er in diesem konkreten Satz eine *Sitzbank* oder ein *Geldinstitut* meint? Genau das leistet **Scaled Dot-Product Self-Attention** [@vaswani2017attention]. Jedes Token erstellt aus seinem aktuellen Vektor mittels dreier kleiner linearer Projektionsmatrizen ($W_Q, W_K, W_V$) drei spezialisierte Rollen, die sich über eine **Bibliotheks-Analogie** sofort merken lassen:
-1. **Query ($Q$, Suchfrage):** *„Wonach suche ich gerade im bisherigen Satz?“* (Beispiel: Das Token `of` am Ende von Dickens’ *„age of wisdom, it was the age of …“* sucht nach dem passenden Gegenbegriff aus dem parallelen Teilsatz.)
-2. **Key ($K$, Buchrücken / Etikett):** *„Welche Art von Information biete ich anderen Tokens an?“* (Beispiel: Das frühere Token `wisdom` meldet: „Ich bin das zentrale Substantiv der parallelen Wendung *age of …*!“)
-3. **Value ($V$, Buchinhalt):** *„Welchen konkreten Bedeutungsvektor liefere ich tatsächlich zurück, wenn ich ausgewählt werde?“*
+**Self-Attention** läßt jedes Wort im Satz alle früheren Wörter danach abfragen, welche davon seine konkrete Bedeutung im Satz festlegen [@vaswani2017attention]. Wie also weiß der Vektor des Wortes *„Bank“* nach dem Embedding-Schritt, ob in diesem konkreten Satz eine *Sitzbank* oder ein *Geldinstitut* gemeint ist? Jedes Token berechnet anhand dreier kleiner Projektionsmatrizen ($W_Q, W_K, W_V$) drei Rollen, die sich direkt an unserem Einstiegssatz **„Die Bank am Fluß war morsch“** verstehen lassen:
+1. **Query ($Q$, Suchfrage):** Die Frage des aktuellen Wortes an den Satz (*„Bank“ fragt: „Welche anderen Wörter verraten mir, ob hier eine hölzerne Sitzbank oder ein Geldinstitut gemeint ist?“*).
+2. **Key ($K$, Erkennungsmerkmal / Suchschlüssel):** Ein kurzes Merkmal, das jedes frühere Wort für die Suche bereitstellt (*„Fluß“ und „morsch“ zeigen ihren Zusammenhang zu Natur und Material an und passen stark zur Frage von „Bank“, Füllwörter wie „am“ oder „war“ dagegen kaum*).
+3. **Value ($V$, Bedeutungs-Inhalt):** Der eigentliche Zahlenvektor der passenden Wörter (*„Fluß“ und „morsch“*), der anteilig in den neuen Vektor von *„Bank“* eingemischt wird, so daß das Modell ab dieser Schicht mit der klaren Bedeutung *„hölzerne Sitzbank“* weiterrechnet.
+
+Genauso arbeitet Self-Attention bei unseren Literaturbeispielen: In Dickens’ gespiegeltem Satzbau (*„it was the age of wisdom, it was the age of …“*) erkennt das Modell die Wiederholung (`age of X, age of Y`) und legt am Ende (`of`) `96,1 %` seiner Aufmerksamkeit auf `wisdom`, um das passende Gegenteil `foolishness` vorherzusagen.
 
 Nun vergleicht jedes Token $i$ seine Suchfrage $q_i$ per Skalarprodukt mit den Etiketten $k_j$ aller Tokens $j$, teilt zur Zahlenstabilität durch $\sqrt{d_k}$ und normiert die Ähnlichkeitswerte über **Softmax** zu **Aufmerksamkeitsgewichten** zwischen `0` und `1`, die sich auf `100 %` summieren. Mit diesen Gewichten wird schließlich der gewichtete Durchschnitt der Inhaltsvektoren $V$ gebildet:
 
@@ -349,35 +393,35 @@ In modernen LLMs (wie `Qwen3`, `Llama 3` und `DeepSeek`) wurden zwei entscheiden
 - **Grouped-Query Attention (GQA, Ainslie et al., 2023):** Statt jedem Query-Kopf ein eigenes Key/Value-Paar zu geben, teilen sich Gruppen von Query-Köpfen gemeinsame Key/Value-Köpfe (in `Qwen3-0.6B`: **`16` Query-Köpfe teilen sich `8` KV-Köpfe**) [@ainslie2023gqa; @yang2025qwen3]. Die Qualität bleibt praktisch identisch, doch der Speicherbedarf des KV-Caches bei der Inferenz sinkt um **exakt `50 %`**!
 - **QK-Norm:** Vor dem Skalarprodukt $Q K^\top$ werden Query und Key zusätzlich normiert (`RMSNorm`), damit die Aufmerksamkeitspunkte in sehr tiefen Netzen nicht numerisch explodieren [@yang2025qwen3].
 
-:::slides-only{minutes="4" subtitle="Wie Wörter per Suchfrage, Etikett und Inhalt Kontext austauschen"}
-### Baustein 3: Self-Attention mit Query, Key, Value & kausaler Maske
+:::slides-only{minutes="3.5" subtitle="Wie Wörter per Suchfrage, Suchschlüssel und Inhalt Kontext austauschen"}
+### Baustein 3: Self-Attention mit Query, Key, Value &amp; kausaler Maske
 <div class="ml-cols">
 <div class="ml-stack">
 <div class="ml-card">
-<strong>Die Bibliotheks-Analogie (je Token 3 Vektoren)</strong>
+<strong>Beispiel „Die Bank am Fluß war morsch“ (3 Rollen)</strong>
 <ul>
-<li><strong>Query (<em>Q</em>, Suchfrage):</strong> Welche Kontext-Info brauche ich gerade?</li>
-<li><strong>Key (<em>K</em>, Buchrücken):</strong> Was biete ich anderen Tokens an?</li>
-<li><strong>Value (<em>V</em>, Buchinhalt):</strong> Welchen konkreten Bedeutungsvektor liefere ich zurück?</li>
+<li><strong>Query (<em>Q</em>, Suchfrage):</strong> „Bank“ sucht nach Hinweisen, welche Bedeutung (Möbel oder Geldinstitut) hier paßt.</li>
+<li><strong>Key (<em>K</em>, Suchschlüssel):</strong> Erkennungsmerkmal jedes Wortes („Fluß“ &amp; „morsch“ zeigen Zusammenhang zu Natur/Material an).</li>
+<li><strong>Value (<em>V</em>, Inhalt):</strong> Konkrete Zahleninformation dieser Treffer-Wörter, die in „Bank“ eingemischt wird.</li>
 </ul>
-<div style="margin-top:0.55rem;padding:0.42rem 0.65rem;border-radius:7px;background:rgba(136,208,255,0.10);border:1px solid rgba(136,208,255,0.28);text-align:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.86em;">Attention(<em>Q</em>, <em>K</em>, <em>V</em>) = softmax( (<em>Q K</em><sup>T</sup>) / &radic;<em>d</em><sub>k</sub> + <em>M</em> ) &middot; <em>V</em></div>
+<div style="margin-top:0.5rem;padding:0.4rem 0.65rem;border-radius:7px;background:rgba(136,208,255,0.10);border:1px solid rgba(136,208,255,0.28);text-align:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.86em;">Attention(<em>Q</em>, <em>K</em>, <em>V</em>) = softmax( (<em>Q K</em><sup>T</sup>) / &radic;<em>d</em><sub>k</sub> + <em>M</em> ) &middot; <em>V</em></div>
 </div>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
-<strong>Drei zentrale Design-Tricks</strong>
+<strong>Drei zentrale Mechanik-Regeln</strong>
 <ul>
-<li><strong>Skalierung 1 / &radic;<em>d</em><sub>k</sub>:</strong> Verhindert zu große Skalarprodukte, bei denen Softmax sättigt.</li>
-<li><strong>Kausale Maske <em>M</em> (&minus;&infin;):</strong> Blendet alle künftigen Wörter (<em>j</em> &gt; <em>i</em>) aus: kein „Spicken“ beim Training!</li>
-<li><strong>Vorläufer:</strong> Lineare Fast Weights (Schmidhuber 1992) [@schmidhuber1992fastweights] → additive Attention (Bahdanau et al. 2015) [@bahdanau2015attention] → Vaswani et al. (2017) [@vaswani2017attention].</li>
+<li><strong>Skalierung 1 / &radic;<em>d</em><sub>k</sub>:</strong> Hält Skalarprodukte im stabilen Bereich, damit Softmax nicht in 0/1-Extreme kippt.</li>
+<li><strong>Kausale Maske <em>M</em> (&minus;&infin;):</strong> Sperrt alle künftigen Wörter (<em>j</em> &gt; <em>i</em>) → kein „Spicken“ im Training!</li>
+<li><strong>Gewichtete Mischung:</strong> Softmax-Prozente gewichten die <em>V</em>-Vektoren zum neuen, kontextabhängigen Wortvektor.</li>
 </ul>
 </div>
 </div>
 </div>
 
-> **Wichtig zur Abgrenzung:** $Q \cdot K^\top$ berechnet *wie stark* zwei Wörter zusammenhängen (das Gewicht); **$V$ (Value)** ist der *Inhalt*, der mit diesen Gewichten gemischt wird.
+> **Ergebnis von Self-Attention:** Für *„Bank“* bestimmen $Q$ und $K$, wie stark es auf *„Fluß“* und *„morsch“* achtet; **$V$** mischt deren Bedeutungsmerkmale ein, so daß aus dem allgemeinen Wort *„Bank“* der konkrete Vektor für eine hölzerne Sitzbank wird.
 <!-- notes -->
-Achten Sie darauf, die häufige Verwechslung auszuräumen: Der Score aus Query × Key liefert nur die Prozent-Gewichte (z. B. 96 % auf „wisdom“). Erst die Multiplikation mit dem Value-Vektor transportiert die eigentliche Information weiter.
+Achten Sie darauf, die häufige Verwechslung auszuräumen: Der Score aus Query × Key liefert nur die Prozent-Gewichte (z. B. hohe Gewichte von „Bank“ auf „Fluß“ und „morsch“). Erst die Multiplikation mit dem Value-Vektor verschiebt die Bedeutung von „Bank“ in Richtung hölzerne Sitzbank.
 :::
 
 :::slides-only{minutes="3" subtitle="Viele spezialisierte Blickwinkel und halber Speicher durch GQA"}
@@ -438,9 +482,9 @@ Der zuvor neutrale Vektor `[1, 0]` des Wortes *„Bank“* wurde durch eine einz
 
 ### Baustein 4: Vom Ur-Transformer (2017) zur modernen `Qwen3`-Architektur (2025/2026)
 
-Ein einzelner Attention-Schritt tauscht Informationen *zwischen* verschiedenen Wortpositionen aus, ist selbst aber noch eine lineare Kombination von Value-Vektoren. Deshalb packt jeder **Transformer-Block** zwei Unterbausteine hintereinander und sichert beide durch **Residual-Skip-Verbindungen** (aus dem Ausblick von **Vorlesung 07**: Highway Networks / ResNet [@srivastava2015highway; @he2016resnet]) und **Normalisierung** ab:
-1. **Aufmerksamkeits-Unterblock (Kontext-Austausch):** `Pre-RMSNorm` $\rightarrow$ `Masked GQA (mit RoPE & QK-Norm)` $\rightarrow$ `+ Residual`.
-2. **Feed-Forward-Unterblock (Wissensverarbeitung je Token):** `Pre-RMSNorm` $\rightarrow$ `SwiGLU-FFN` (ein nichtlineares MLP, das jeden Token-Vektor einzeln erst verbreitert und wieder verdichtet) $\rightarrow$ `+ Residual`. Während Attention die Brücke *zwischen* Wörtern schlägt, speichern die Millionen Gewichte der Feed-Forward-Schichten den Großteil des gelernten Sprach- und Faktenwissens.
+Ein einzelner Attention-Schritt tauscht Informationen *zwischen* verschiedenen Wortpositionen aus, ist selbst aber noch eine lineare Kombination von Value-Vektoren. Deshalb trennt jeder **Transformer-Block** sauber **zwei aufeinanderfolgende Unterblöcke** und sichert beide durch **Residual-Skip-Verbindungen** (aus dem Ausblick von **Vorlesung 07**: Highway Networks / ResNet [@srivastava2015highway; @he2016resnet], damit Originalinformationen und Gradienten verlustfrei am Block vorbeifließen können) und **Normalisierung** ab:
+1. **Aufmerksamkeits-Unterblock (Kontext zwischen Wörtern herstellen):** In diesem ersten Teil eines Transformer-Blocks tauschen alle Wörter eines Satzes Informationen untereinander aus, damit jedes Wort seine konkrete Rolle im Kontext kennt (z. B. *„Bank“* + *„Fluß“* $\rightarrow$ *hölzerne Sitzbank*). Technisch geschieht das in drei klaren Teilschritten: Zuerst bringt `Pre-RMSNorm` die Zahlenwerte des Eingabevektors auf eine stabile Größenordnung, dann berechnet `Masked GQA (mit RoPE & QK-Norm)` die gewichtete Kontext-Mischung über alle früheren Wörter, und schließlich addiert `+ Residual` dieses neue Kontext-Signal auf den unveränderten Originalvektor auf, damit keine Ausgangsinformation verloren geht.
+2. **Feed-Forward-Unterblock (Wissensverarbeitung je einzelnes Wort):** Nach einer zweiten `Pre-RMSNorm` durchläuft jeder Token-Vektor *isoliert für sich* ein nichtlineares neuronales Netz, das heute meist als **SwiGLU-FFN** (*Swish-Gated Linear Unit*, Shazeer 2020 [@shazeer2020glu]) gebaut ist, gefolgt von `+ Residual`. Wie funktioniert so ein **SwiGLU-FFN** (im Schaltplan unten auch als *SwiGLU-Modul* vergrößert)? Während ein klassisches FFN einfach `Linear → ReLU → Linear` rechnet, teilt SwiGLU den Weg in **zwei parallele Zweige**: Ein linearer Zweig transformiert den Vektor, der zweite Zweig berechnet über die glatte **SiLU-Aktivierung** ein lernbares **Steuerventil (Gate)**, das elementweise (`×`) mit dem ersten Zweig multipliziert wird, bevor die Ausgabeschicht wieder auf $d_{\text{model}}$ verdichtet. So kann das Netz je Token gezielt regeln, welche der Millionen gelernten Sprach- und Fakten-Neuronen durchgelassen oder gedämpft werden.
 
 Um das bekannte Originaldiagramm aus **Vaswani et al. (2017)** [@vaswani2017attention] sauber in die heutige Landschaft einzuordnen, lohnt ein Blick auf Abbildung 3: Der **Ur-Transformer von 2017** wurde speziell für **maschinelle Übersetzung** (z. B. Deutsch $\rightarrow$ Englisch) entworfen und besaß deshalb **zwei getrennte Säulen**: einen bidirektionalen **Encoder** (links) für den Quellsatz und einen kausal maskierten **Decoder** (rechts), der über **Cross-Attention** auf den Encoder blickte. In den Folgejahren spaltete sich dieses Ur-Modell in **drei spezialisierte Familien** auf:
 - **Encoder-Only (`BERT`, `RoBERTa`, `BGE`):** Behält nur die linke Hälfte (bidirektionaler Blick nach links *und* rechts) [@devlin2019bert]. Ideal für Text-Klassifikation und dichte **Such-Embeddings** (die Grundlage von **RAG** in **Vorlesung 11**), aber nicht für freie Textgenerierung.
@@ -475,32 +519,40 @@ Wenn Sie das Original-Architekturbild von unten nach oben lesen, verfolgen Sie g
 
 Wie sieht nun ein **echtes modernes Decoder-Only-LLM** der Generation 2025/2026 im Inneren aus? Wir betrachten es bewußt aus **zwei ergänzenden Blickwinkeln**: zuerst in der **Funktionssicht** (*was* übernimmt jeder Baustein im Datenfluß?) und direkt anschließend im **technischen Schaltplan** (*wie* sind Schichten, Residual-Schleifen und MoE-Experten real verdrahtet?). Abbildung 4 zeigt zunächst die Funktionssicht von **`Qwen3-0.6B`** (`596.049.920` Parameter, Apache 2.0, direkt aus PyTorch `model.config` verifiziert) [@yang2025qwen3]. Das Modell stapelt **`28` identische Decoder-Blöcke** mit Breite $d_{\text{model}} = 1.024$, `16` Query-Köpfen auf `8` KV-Köpfen (`head_dim = 128`; die `16 × 128 = 2.048` Kopf-Dimensionen werden anschließend per Projektion wieder auf $d_{\text{model}} = 1.024$ gebündelt), einer **SwiGLU**-Zwischenschicht der Breite `3.072` und einem Kontextfenster von `32.768` Tokens.
 
-Der direkte Vergleich **2017 (Vaswani / GPT-2)** gegen **2025/2026 (`Qwen3` / `Llama` / `DeepSeek`)** zeigt, daß das Grundprinzip stabil geblieben ist, vier konkrete Stellschrauben aber gezielt modernisiert wurden:
-1. **`Post-LayerNorm` $\rightarrow$ `Pre-RMSNorm` [@zhang2019rmsnorm]:** Die Normalisierung wandert *vor* Attention und FFN (stabilerer Gradientenfluß in tiefen Netzen) und spart sich das Mittelwert-Abziehen (*Root Mean Square Norm*: schneller bei gleicher Güte).
-2. **Sinus/Kosinus-Addition $\rightarrow$ `RoPE` [@su2024rope]:** Relative Abstände statt starrer absoluter Positionsnummern.
-3. **Standard-MHA $\rightarrow$ `GQA` + `QK-Norm` [@ainslie2023gqa; @yang2025qwen3]:** Halbiert den KV-Cache-Speicher und bremst Zahlen-Ausreißer.
-4. **`ReLU`/`GELU`-FFN $\rightarrow$ `SwiGLU`-FFN [@shazeer2020glu]:** Ein zusätzlicher lernbarer Gate-Zweig im Feed-Forward-Netz erhöht die Ausdruckskraft je Parameter spürbar.
+Der direkte Vergleich **2017 (Vaswani / GPT-2)** gegen **2025/2026 (`Qwen3` / `Llama` / `DeepSeek`)** zeigt, daß das Grundprinzip stabil geblieben ist, vier konkrete Stellschrauben aber gezielt modernisiert wurden (jeweils mit klar meßbarem Effekt):
+1. **`Post-LayerNorm` $\rightarrow$ `Pre-RMSNorm` [@zhang2019rmsnorm]:**
+   - *Problem 2017:* Normalisierung *nach* der Addition blockierte den direkten Gradienten-Fluß und machte das Training tiefer Netze instabil.
+   - *Gewinn heute:* Normalisierung *vor* Attention/FFN stabilisiert selbst Netze mit `94` Schichten, und der Verzicht auf das Mittelwert-Abziehen (*Root Mean Square Norm*) macht die Schicht bei gleicher Güte spürbar schneller.
+2. **Sinus/Kosinus-Addition $\rightarrow$ `RoPE` [@su2024rope]:**
+   - *Problem 2017:* Feste absolute Positionsvektoren scheiterten, sobald Texte länger als das trainierte Limit (`512` bzw. `1.024` Tokens) waren.
+   - *Gewinn heute:* Relative 2D-Drehungen skalieren sauber auf `32.768` bis über `1.000.000` Tokens Kontext.
+3. **Standard-MHA $\rightarrow$ `GQA` + `QK-Norm` [@ainslie2023gqa; @yang2025qwen3]:**
+   - *Problem 2017:* Eigene Key/Value-Köpfe pro Query-Kopf ließen den GPU-Speicher für den KV-Cache explodieren, und unnormierte Skalarprodukte führten zu Trainings-Abstürzen.
+   - *Gewinn heute:* GQA spart **50 % bis 93,8 % KV-Cache-Speicher** ohne spürbaren Qualitätsverlust, und QK-Norm verhindert Zahlen-Ausreißer in der Attention.
+4. **`ReLU`/`GELU`-FFN $\rightarrow$ `SwiGLU`-FFN [@shazeer2020glu]:**
+   - *Problem 2017:* Einfache starre Aktivierungen nutzten die Parameter-Kapazität des FFN nicht optimal aus.
+   - *Gewinn heute:* Der zusätzliche lernbare Gate-Zweig (`SiLU × Linear`) senkt den Sprachmodell-Verlust bei gleichem Rechenbudget meßbar und liefert stärkere Wissenskompression je Parameter.
 
-![Vollständige technische Architektur von Qwen3-0.6B mit BPE-Tokenizer, Embedding, 28 Decoder-Blöcken aus Pre-RMSNorm, Masked GQA mit RoPE und QK-Norm, SwiGLU-FFN sowie Output-Softmax und Evolutionsleiste 2017 zu 2026](/diagrams/10-qwen3-decoder-architektur.drawio.svg)
+![Vollständige technische Architektur von Qwen3-0.6B mit BPE-Tokenizer, Embedding, 28 gestapelten Decoder-Blöcken aus Pre-RMSNorm, Masked GQA mit RoPE und QK-Norm, SwiGLU-FFN sowie Output-Softmax und Evolutionsleiste 2017 zu 2026](/diagrams/10-qwen3-decoder-architektur.drawio.svg)
 
-:::slides-only{minutes="4" subtitle="Funktionssicht: Was jeder Baustein von Qwen3-0.6B tut (und 4 Upgrades seit 2017)"}
+:::slides-only{minutes="3.5" subtitle="Funktionssicht: Was jeder Baustein von Qwen3-0.6B tut (28 gestapelte Blöcke)"}
 ### Technische Architektur im Detail: Qwen3-0.6B (2025/2026)
 <div class="ml-fig">
-  <img src="/diagrams/10-qwen3-decoder-architektur.drawio.svg" alt="Technische Architektur von Qwen3-0.6B mit 28 Decoder-Blöcken und Evolution 2017 zu 2026" style="max-height: 300px;" />
+  <img src="/diagrams/10-qwen3-decoder-architektur.drawio.svg" alt="Technische Architektur von Qwen3-0.6B mit 28 gestapelten Decoder-Blöcken und Evolution 2017 zu 2026" style="max-height: 300px;" />
 </div>
 
-> **Kernbefund:** Wer diesen einen Decoder-Block (`Pre-RMSNorm → Masked GQA/RoPE → SwiGLU`) verstanden hat, versteht rund **85–90 % der Grundarchitektur** fast aller heutigen Spitzen-LLMs [@yang2025qwen3; @raschka2024llm].
+> **Kernbefund:** Wer diesen einen Decoder-Block (`Pre-RMSNorm → Masked GQA/RoPE → SwiGLU`, **`28 ×`** gestapelt) verstanden hat, versteht rund **85–90 % der Grundarchitektur** fast aller heutigen Spitzen-LLMs [@yang2025qwen3; @raschka2024llm].
 <!-- notes -->
-Führen Sie das Publikum einmal von links nach rechts durch das Diagramm: Links Tokenisierung und Embedding (155,6 Mio. Gewichte), in der Mitte die 28 identischen Blöcke mit Residual-Skip-Autobahnen, rechts Linear-Kopf und Softmax über alle 151.936 Tokens. Die untere Leiste faßt die vier echten Upgrades seit 2017 kompakt zusammen.
+Führen Sie das Publikum einmal von links nach rechts durch das Diagramm: Links Tokenisierung und Embedding (155,6 Mio. Gewichte), in der Mitte die 28 identisch aufgebauten, hintereinandergeschalteten Blöcke mit Residual-Skip-Autobahnen, rechts Linear-Kopf und Softmax über alle 151.936 Tokens. Die untere Leiste faßt die vier echten Upgrades seit 2017 kompakt zusammen.
 :::
 
-Wie groß ist also der Unterschied zwischen unserem kompakten Lokal-Modell **`Qwen3-0.6B`** (`0,6 Mrd.` Parameter) und den großen Frontier-Modellen im Rechenzentrum (`GPT`, `Claude`, `Gemini`, `DeepSeek` oder `Qwen3-235B`)? Der **Grundbauplan** ist verblüffend ähnlich; die gewaltigen Qualitätsunterschiede entstehen durch **vier gezielte Erweiterungen**:
+Wie groß ist also insgesamt der Unterschied zwischen unserem kompakten Lokal-Modell **`Qwen3-0.6B`** (`0,6 Mrd.` Parameter) und den großen Frontier-Modellen im Rechenzentrum (`GPT`, `Claude`, `Gemini`, `DeepSeek` oder `Qwen3-235B`)? Der **Grundbauplan** ist verblüffend ähnlich; die gewaltigen Qualitätsunterschiede entstehen durch **vier gezielte Erweiterungen**:
 1. **Parameter- und Daten-Skalierung:** Statt `0,6 Mrd.` Parametern besitzen Frontier-Modelle dutzende bis hunderte Milliarden Parameter (oder über eine Billion) und komprimieren ein Vielfaches an Fachliteratur, Code und mehrsprachigem Wissen.
 2. **Mixture-of-Experts (*MoE*):** Sehr große Modelle (wie `DeepSeek-R1` [@guo2025deepseekr1] oder `Qwen3-235B-A22B` [@yang2025qwen3]) ersetzen das eine dichte SwiGLU-FFN durch dutzende spezialisierte Experten-FFNs; ein kleiner **Router** aktiviert für jedes Token aber nur die `2` bis `8` passendsten Experten! So kann ein Modell `235 Mrd.` Parameter Wissen speichern, rechnet pro Token aber nur wie ein `22-Mrd.`-Modell.
 3. **Ultra-lange Kontextfenster (`128k` bis `1M+`):** Durch angepaßte RoPE-Skalierung, hardwarenahe Attention-Kerne (*FlashAttention*) und starke GQA-/KV-Kompression.
 4. **Aufwendiges Post-Training & native Multimodalität:** Umfangreiches Reinforcement Learning für mehrstufiges Problemlösen (*Reasoning*, **Vorlesung 13**) sowie direkte Bild-, Audio- und Video-Eingaben (**Vorlesung 11**).
 
-:::slides-only{minutes="3" subtitle="Was unser 0,6-Mrd.-Lokalmodell mit Frontier-LLMs teilt, und was sie trennt"}
+:::slides-only{minutes="2.5" subtitle="Was unser 0,6-Mrd.-Lokalmodell mit Frontier-LLMs teilt, und was sie trennt"}
 ### Von Qwen3-0.6B zu heutigen Frontier-Modellen
 <div class="ml-cols">
 <div class="ml-stack">
@@ -519,7 +571,7 @@ Wie groß ist also der Unterschied zwischen unserem kompakten Lokal-Modell **`Qw
 <strong>Die vier echten Frontier-Unterschiede</strong>
 <ol>
 <li><strong>Skalierung:</strong> Hunderte Mrd. statt <code>0,6 Mrd.</code> Parameter → drastisch mehr Welt- und Sprachwissen.</li>
-<li><strong>Mixture-of-Experts (MoE):</strong> Viele FFN-Experten, aber pro Token nur wenige aktiv (z. B. <code>22 Mrd.</code> aktiv von <code>235 Mrd.</code> [@yang2025qwen3]).</li>
+<li><strong>Mixture-of-Experts (MoE):</strong> Viele FFN-Experten, aber pro Token nur wenige aktiv (z. B. <code>22 Mrd.</code> aktiv von <code>235 Mrd.</code> [@yang2025qwen3]) → <em>Schaltplan nächste Folie!</em></li>
 <li><strong>Kontextfenster:</strong> <code>200k</code> bis <code>1M+</code> Tokens statt <code>32k</code>.</li>
 <li><strong>Post-Training &amp; Multimodalität:</strong> Intensives Reasoning-RL (VL 13) sowie direkte Bild-/Audio-Verarbeitung (VL 11).</li>
 </ol>
@@ -527,24 +579,24 @@ Wie groß ist also der Unterschied zwischen unserem kompakten Lokal-Modell **`Qw
 </div>
 </div>
 
-> **Didaktischer Gewinn:** Ein lokales Modell wie `Qwen3-0.6B` ist kein Spielzeug-Nachbau, sondern eine **maßstabsgetreue Miniatur-Ausgabe** der echten modernen LLM-Technik.
+> **Didaktischer &amp; praktischer Gewinn:** Ein kompaktes Modell wie `Qwen3-0.6B` ist nicht nur eine maßstabsgetreue Miniatur großer LLMs, sondern liefert auch **direkten Praxisnutzen**: Es läuft lokal, kostenlos und datenschutzfreundlich direkt auf dem eigenen Laptop.
 <!-- notes -->
-Diese Folie beantwortet eine typische Rückfrage von Studierenden: „Ist das kleine 0,6B-Modell überhaupt noch aktuell?“ Ja: Der Block ist baulich modern (2025/2026); wir zeigen ehrlich die 4 Hebel, über die Frontier-Modelle ihre gewaltige Mehrleistung erzielen.
+Diese Folie führt nach der Funktionssicht sauber die 4 Frontier-Hebel ein, insbesondere den Begriff Mixture-of-Experts (MoE), den wir direkt auf der nächsten Folie im technischen Schaltplan visuell aufschlüsseln!
 :::
 
-Während die vorige Abbildung die **Funktion** der einzelnen Bausteine von links nach rechts erklärt, zeigt der folgende **technische Schaltplan** die vollständige vertikale **Struktur und Verdrahtung** von unten nach oben (in Anlehnung an **Sebastian Raschka, 2025** und den **Qwen3 Technical Report** [@yang2025qwen3; @raschka2025reasoning]): links **`Qwen3 Dense`** (`0,6B` bis `32B`) mit Zoom-In in das **SwiGLU-Modul**, rechts **`Qwen3 Mixture-of-Experts`** (`30B-A3B` und `235B-A22B`) mit identischem Grundblock, bei dem ein **Router** pro Token dynamisch nur `8` von `128` Experten aktiviert. Den vollständigen Schicht-für-Schicht-Vergleich zurück bis zu **`GPT-2` (2019)** können Sie direkt unter dem Schaltplan aufklappen:
+Wie genau dieses **Mixture-of-Experts-Prinzip (MoE)** baulich umgesetzt wird, und daß der gesamte übrige Transformer-Block dabei identisch bleibt, zeigt der direkte **technische Schaltplan** von unten nach oben (in Anlehnung an **Sebastian Raschka, 2025** und den **Qwen3 Technical Report** [@yang2025qwen3; @raschka2025reasoning]): links **`Qwen3 Dense`** (`0,6B` bis `32B`, alle Gewichte aktiv) mit Zoom-In in das **SwiGLU-FFN**, rechts **`Qwen3 Mixture-of-Experts`** (`30B-A3B` und `235B-A22B`) mit identischem Grundblock, bei dem ein **Router** pro Token dynamisch nur `8` von `128` Experten aktiviert. Den vollständigen Schicht-für-Schicht-Vergleich zurück bis zu **`GPT-2` (2019)** können Sie direkt unter dem Schaltplan aufklappen:
 
 ![Technischer Schaltplan-Direktvergleich in Anlehnung an Sebastian Raschka (2025): links Qwen3 Dense (0,6B bis 32B) mit Pre-RMSNorm, Masked GQA plus RoPE und QK-Norm, Residual-Verbindungen und SwiGLU-Zoom-In; rechts Qwen3 Mixture-of-Experts (30B-A3B und 235B-A22B) mit identischem Grundblock, bei dem ein MoE-Router dynamisch 8 von 128 Experten auswählt](/diagrams/10-llm-architekturen-vergleich.drawio.svg)
 
-:::slides-only{minutes="3" subtitle="Struktursicht (Schaltplan nach Raschka, 2025): Wie Dense und Sparse MoE verdrahtet sind"}
-### Architektur-Schaltplan: Qwen3 Dense vs. Qwen3 MoE
+:::slides-only{minutes="3" subtitle="Links: 100 % aktiv (Qwen3 Dense) vs. Rechts: Router aktiviert 8 von 128 Experten (Qwen3 MoE)"}
+### So funktioniert Mixture-of-Experts (MoE) im Schaltplan
 <div class="ml-fig">
   <img src="/diagrams/10-llm-architekturen-vergleich.drawio.svg" alt="Schaltplan-Vergleich Qwen3 Dense gegen Qwen3 Mixture-of-Experts mit SwiGLU- und MoE-Zoom-In" style="max-height: 295px;" />
 </div>
 
 > **Schlüssel-Einsicht:** Links (`0,6B`) und rechts (`235B-A22B`) nutzen denselben Grundblock (`RMSNorm + GQA + RoPE + QK-Norm`); nur das **Feed-Forward-Modul** wird rechts zum **MoE-Router (`8` von `128` Experten aktiv)**.
 <!-- notes -->
-Schlagen Sie explizit die Brücke zur Funktionssicht zwei Folien vorher: „Sie erkennen alle Bausteine aus der Funktionssicht wieder, diesmal als echten technischen Schaltplan von unten nach oben.“ Lassen Sie den Blick an beiden Schaltplänen nach oben wandern: Unten Eingabe und Embedding, dann der farbige Transformer-Block mit expliziten Residual-Schleifen (+), seitlich angedocktem RoPE und QK-Norm, und oben im Zoom-In links das SwiGLU-Gate (SiLU × Linear) gegen rechts den MoE-Router über 128 Experten!
+Nachdem das Publikum eben auf Folie 17 gelernt hat, was Mixture-of-Experts (MoE) leisten soll, zeigt diese Folie exakt WO im Schaltplan es sitzt: Nur das SwiGLU-FFN wird durch den grünen MoE-Kasten (Router + 128 Experten, davon 8 aktiv) ausgetauscht; alle übrigen 90 % des Schaltplans bleiben unverändert!
 :::
 
 :::vertiefung{title="Architektur-Detaillierung: GPT-2 vs. Qwen3-0.6B (Dense) vs. Qwen3-235B-A22B (Sparse MoE) im Schicht-für-Schicht-Vergleich"}
@@ -555,7 +607,7 @@ Lesen Sie das obige Vergleichsbild zeilenweise von unten nach oben, um jeden ein
 | **Vokabular & Eingang** | `50.257` BPE-Tokens + gelernte absolute Positions-Embeddings (Limit `1.024`) | `151.936` mehrsprachige BPE-Tokens (`d = 1.024`, *tied*); keine Positions-Addition | `151.936` mehrsprachige BPE-Tokens (`d = 4.096`); Kontext `32k` Hybrid / bis `262k` Instruct |
 | **Normalisierung** | **Pre-LayerNorm** (bereits vor Attention/FFN verschoben, aber mit Mittelwert-Abzug) | **Pre-RMSNorm** [@zhang2019rmsnorm] (nur quadratischer Mittelwert, schneller bei gleicher Stabilität) | **Pre-RMSNorm** über alle `94` gestapelten Blöcke |
 | **Aufmerksamkeit & Position** | Klassische **MHA** (`1:1`, jeder Query-Kopf besitzt eigene K/V-Köpfe) | **Masked GQA** (`16` Query- / `8` KV-Köpfe, `2:1` → `-50 %` KV-Cache) + **RoPE** + **QK-Norm** | **Masked GQA** (`64` Query- / `4` KV-Köpfe, **`16:1` → `-93,8 %` KV-Cache!**) + **RoPE** + **QK-Norm** |
-| **Feed-Forward-Schicht** | **1 dichtes GELU-MLP** ($d \rightarrow 4d \rightarrow d$), alle Gewichte bei jedem Token aktiv | **1 dichtes SwiGLU-MLP** (`1.024 → 3.072 → 1.024`), alle `596 Mio.` Gewichte aktiv | **Sparse MoE:** Ein kleiner **Router** wählt pro Token dynamisch nur **`8` von `128` SwiGLU-Experten** (Breite `1.536` je Experte; `22 Mrd.` aktiv statt `235 Mrd.`) |
+| **Feed-Forward-Schicht** | **1 dichtes GELU-MLP** ($d \rightarrow 4d \rightarrow d$), alle Gewichte bei jedem Token aktiv | **1 dichtes SwiGLU-FFN** (`1.024 → 3.072 → 1.024`), alle `596 Mio.` Gewichte aktiv | **Sparse MoE:** Ein kleiner **Router** wählt pro Token dynamisch nur **`8` von `128` SwiGLU-Experten** (Breite `1.536` je Experte; `22 Mrd.` aktiv statt `235 Mrd.`) |
 | **Rechenprofil** | Kompakt, aber veralteter Tokenizer & sehr kurzes Kontextfenster | Ideal für lokale Laptops (`mps`) und Lehr-Inspektion; voller moderner Dense-Standard | Riesiger Wissensspeicher im RAM/Cluster, aber Inferenz-Geschwindigkeit eines `22B`-Modells |
 :::
 
@@ -576,22 +628,39 @@ Ein frisch mit Next-Token Prediction trainierter Transformer ist noch **kein Cha
 2. **Phase 2: Überwachtes Instruktions-Tuning (*Supervised Fine-Tuning, SFT*):** Mit einem Bruchteil der Rechenzeit (aber sehr hoher Datenqualität) lernt das Basismodell anhand kuratierter Frage-Antwort-Dialoge das gewünschte Gesprächsformat, Strukturierung und Rollenverständnis.
 3. **Phase 3: Präferenz-Alignment & Reasoning-RL:** Über **Reinforcement Learning from Human Feedback (RLHF)** [@ouyang2022instructgpt], **Direct Preference Optimization (DPO)** sowie verstärkendes Lernen mit automatisch überprüfbaren Belohnungen (z. B. richtige Mathe-Ergebnisse oder bestandene Code-Tests, wie bei **DeepSeek-R1** [@guo2025deepseekr1] und dem *Thinking*-Modus von **`Qwen3`** [@yang2025qwen3]) lernt das Modell, hilfreiche und sichere Antworten schlechten vorzuziehen und komplexe Probleme in Zwischenschritten zu durchdenken *(die vollständige RL-Mechanik folgt in **Vorlesung 13**; siehe auch **Sebastian Raschka, 2025** [@raschka2025reasoning])*.
 
-![Vierstufiger Lebenszyklus eines LLMs von Pre-Training über Supervised Fine-Tuning und Alignment/Reasoning-RL bis zur autoregressiven Inferenz mit eingefrorenen Gewichten](/diagrams/10-llm-lebenszyklus.drawio.svg)
+![Vierstufiger Lebenszyklus eines LLMs nach Raschka (2024) und Ouyang et al. (2022, InstructGPT) von Pre-Training über Supervised Fine-Tuning und Alignment/Reasoning-RL bis zur autoregressiven Inferenz mit eingefrorenen Gewichten](/diagrams/10-llm-lebenszyklus.drawio.svg)
 
-:::slides-only{minutes="4" subtitle="Warum Pre-Training allein noch keinen Chatbot ergibt"}
+:::slides-only{minutes="3.5" subtitle="Warum Pre-Training allein noch keinen Chatbot ergibt"}
 ### Vom Text-Ergänzer zum Assistenten: Der LLM-Lebenszyklus
 <div class="ml-fig">
-  <img src="/diagrams/10-llm-lebenszyklus.drawio.svg" alt="Vier Phasen des LLM-Lebenszyklus von Pre-Training bis Inferenz" style="max-height: 295px;" />
+  <img src="/diagrams/10-llm-lebenszyklus.drawio.svg" alt="Vier Phasen des LLM-Lebenszyklus nach Raschka und Ouyang et al. von Pre-Training bis Inferenz" style="max-height: 295px;" />
 </div>
 
 > **Arbeitsteilung:** **Pre-Training** speichert Sprache und Weltwissen durch Kompression (~95 % der Rechenkosten); **Post-Training (SFT + RL)** formt daraus Dialogverhalten und Denkschritte [@ouyang2022instructgpt; @yang2025qwen3].
 <!-- notes -->
-Machen Sie den gewaltigen Ressourcen-Unterschied klar: Pre-Training verschlingt fast das gesamte Rechenbudget auf tausenden GPUs. SFT und Alignment sind vergleichsweise günstig, aber entscheidend dafür, daß ein Mensch überhaupt sinnvoll mit dem Modell sprechen kann.
+Machen Sie den gewaltigen Ressourcen-Unterschied klar: Pre-Training verschlingt fast das gesamte Rechenbudget auf tausenden GPUs. SFT und die Ouyang-RLHF-Schleife (Ranking → Belohnungsmodell → selbständige RL-Optimierung) sind vergleichsweise günstig, aber entscheidend dafür, daß ein Mensch überhaupt sinnvoll mit dem Modell sprechen kann.
 :::
 
-#### Autoregressive Inferenz: Greedy, Temperatur $T$ und Top-$p$ (Nucleus Sampling)
+:::vertiefung{title="Konkrete Beispiele je Phase: Was sieht das Modell im Pre-Training, SFT, Alignment und in der Inferenz?"}
+Am durchgehenden Thema **Overfitting** läßt sich der Unterschied zwischen den vier Phasen sofort erkennen:
 
-Ist das Training abgeschlossen, bleiben alle Modellgewichte im Betrieb **eingefroren**. Erhält das Modell Ihren Prompt, verarbeitet es zunächst alle Prompt-Tokens in einem einzigen parallelen Durchlauf (**Prefill**) und berechnet die Wahrscheinlichkeitsverteilung für das erste Antwort-Token. Dieses gewählte Token wird an den Prompt angehängt, die nun um `1` Token längere Sequenz liefert das nächste Token, und diese **autoregressive Schleife** läuft so lange weiter, bis das spezielle Stopp-Token `<EOS>` (*End of Sequence*) erzeugt oder ein Längenlimit erreicht wird.
+1. **Pre-Training (roher Fließtext aus Web/Lehrbüchern, ohne Frage-Antwort-Rollen):**
+   - *Eingabe an das Modell:* `„Wenn ein Entscheidungsbaum zu tief wächst, lernt er Zufälle der Trainingsdaten auswendig und verliert an …“`
+   - *Ziel-Label (automatisch nächstes Wort im Text):* `„Generalisierungsfähigkeit“` → Kreuzentropie-Update über alle Gewichte.
+2. **Supervised Fine-Tuning (SFT, kuratiertes Dialog-Paar von Menschen):**
+   - *Eingabe (Prompt):* `User: Erkläre in zwei Sätzen, was Overfitting im Machine Learning ist.`
+   - *Ziel-Ausgabe (Musterantwort):* `Assistant: Overfitting entsteht, wenn ein Modell Trainingsdaten einschließlich Zufallsrauschen auswendig lernt. Dadurch liefert es auf Trainingsdaten sehr gute, auf neuen ungesehenen Daten aber schlechte Vorhersagen.` → Das Modell lernt direkt die Assistenten-Rolle und das kompakte 2-Satz-Format.
+3. **Alignment / RLHF & Reasoning-RL (Präferenz-Ranking oder prüfbare Belohnung):**
+   - *Zum selben Prompt erzeugt das SFT-Modell zwei Varianten:* **Antwort A** (knapp, korrekt, exakt 2 Sätze) vs. **Antwort B** (ausschweifend, 8 Sätze, verwechselt Overfitting mit Bias).
+   - *Feedback:* Menschliche Bewerter (oder ein automatischer Prüfer bei Mathe/Code) stufen **`A > B`** ein. Ein **Belohnungsmodell (*Reward Model*)** lernt diese Präferenz, und das Sprachmodell optimiert sich per Reinforcement Learning so, daß Antworten vom Typ A wahrscheinlicher werden.
+4. **Autoregressive Inferenz (im Live-Betrieb, Gewichte komplett eingefroren):**
+   - *Eingabe:* Ein neuer Nutzer fragt im Chat nach Overfitting.
+   - *Ablauf:* Ein paralleler **Prefill** verarbeitet den Prompt; danach zieht das Modell mit z. B. $T = 0{,}2$, `Top-k = 40`, `Top-p = 0,9` ein Token nach dem anderen (`Overfitting` → `entsteht` → `,` → …) und hängt jedes erzeugte Wort wieder an den Kontext an, bis `<EOS>` erscheint. Es findet **kein** Lernen mehr statt!
+:::
+
+#### Autoregressive Inferenz: Greedy, Temperatur $T$, Top-$k$ und Top-$p$ (Nucleus Sampling)
+
+Ist das Training abgeschlossen, bleiben alle Modellgewichte im Betrieb **eingefroren**. Die Erzeugung der Antwort erfolgt dabei **autoregressiv** (wörtlich „auf sich selbst zurückgreifend“): Jedes neu erzeugte Token wird sofort wieder Teil der Eingabe für den nächsten Vorhersageschritt, ähnlich wie ein Mensch, der Satz für Satz weiterschreibt und dabei immer seinen eigenen bisherigen Text mitliest. Technisch verarbeitet das Modell zunächst alle Prompt-Tokens in einem einzigen parallelen Durchlauf (**Prefill**) und berechnet die Wahrscheinlichkeitsverteilung für das erste Antwort-Token. Dieses gewählte Token wird an den Prompt angehängt, die nun um `1` Token längere Sequenz liefert das nächste Token, und diese **autoregressive Schleife** läuft so lange weiter, bis das spezielle Stopp-Token `<EOS>` (*End of Sequence*) erzeugt oder ein Längenlimit erreicht wird.
 
 Wie aber wählt das System aus den `151.936` Wahrscheinlichkeiten genau **ein** Token aus?
 - **Greedy Decoding (immer das Maximum):** Wählt stur das wahrscheinlichste Token. Das ist reproduzierbar, führt bei längeren Texten aber nachweislich oft zu monotonen, endlosen Wiederholungen (*Neural Text Degeneration*, **Holtzman et al., 2020** [@holtzman2020nucleus]).
@@ -599,49 +668,45 @@ Wie aber wählt das System aus den `151.936` Wahrscheinlichkeiten genau **ein** 
   - **Kleines $T$ (z. B. $0{,}2$):** Macht hohe Werte noch dominanter $\rightarrow$ sehr fokussierte, nahezu deterministische Ausgabe (gut für Code, Extraktion, Fakten).
   - **$T = 1{,}0$:** Originalverteilung des Modells.
   - **Hohes $T$ (z. B. $1{,}5$):** Flacht die Kurve ab $\rightarrow$ unwahrscheinliche Wörter erhalten plötzlich spürbare Chancen (kreativer, aber schnell wirr oder faktisch falsch).
-- **Top-$p$-Sampling (*Nucleus Sampling*, Holtzman et al., 2020 [@holtzman2020nucleus]):** Schneidet den langen Schwanz hunderttausender unsinniger Niedrig-Wahrscheinlichkeits-Tokens dynamisch ab. Es behält genau die kleinste Menge an Top-Kandidaten, deren Wahrscheinlichkeiten zusammen mindestens $p$ (z. B. `0,85` oder `0,90`) ergeben, und würfelt ausschließlich aus diesem plausiblen Kern! Bei einem eindeutigen Faktum enthält der Kern vielleicht nur `1` Token, bei einem offenen Kreativsatz dagegen `15` passende Wörter.
+- **Top-$k$-Sampling (feste Kandidatenzahl):** Behält vor dem Ziehen immer exakt die **$k$ wahrscheinlichsten Tokens** (z. B. `k = 40` oder `50`) und setzt alle übrigen auf `0`. Vorteil: extrem einfach. Nachteil: **starr**: Bei einem glasklaren Faktum (*„To be, or not to be, that is the …“*) schleppt `k = 50` noch `49` unpassende Wörter mit; bei einem offenen Kreativsatz schneidet es dagegen gute Alternativen ab.
+- **Top-$p$-Sampling (*Nucleus Sampling*, Holtzman et al., 2020 [@holtzman2020nucleus]):** Löst genau diese Starrheit, indem es die Kandidatenmenge **dynamisch** an die Sicherheit des Modells anpaßt. Es behält die kleinste Menge an Top-Kandidaten, deren Wahrscheinlichkeiten zusammen mindestens $p$ (z. B. `0,85` oder `0,90`) ergeben, und würfelt ausschließlich aus diesem plausiblen Kern! Bei einem eindeutigen Faktum bleibt nur `1` Token übrig, bei einem offenen Satz dagegen `15` passende Wörter. In der Praxis werden **`Top-k`** (als harte Obergrenze) und **`Top-p`** (als dynamischer Kern) oft gemeinsam gesetzt.
 
 :::slides-only{minutes="3.5" subtitle="Wie aus 151.936 Wahrscheinlichkeiten ein konkretes nächstes Wort entsteht"}
-### Autoregressive Inferenz: Temperatur $T$ und Top-$p$
+### Autoregressive Inferenz: Temperatur $T$, Top-$k$ und Top-$p$
 <div class="ml-cols">
 <div class="ml-stack">
 <div class="ml-card">
-<strong>Die Erzeugungs-Schleife (Token für Token)</strong>
+<strong>Autoregressive Schleife („auf sich selbst aufbauend“)</strong>
 <ol>
 <li><strong>Prefill:</strong> Gesamter Prompt läuft parallel durch das Netz → erste Logits.</li>
-<li><strong>Auswahl (Decoding):</strong> Ein Token wird nach Temperatur <em>T</em> und Top-<em>p</em> gewählt.</li>
-<li><strong>Anhängen &amp; Wiederholen:</strong> Neues Token an Kontext hängen bis <code>&lt;EOS&gt;</code>.</li>
+<li><strong>Auswahl (Decoding):</strong> Ein Token wird nach <em>T</em>, Top-<em>k</em> und Top-<em>p</em> gewählt.</li>
+<li><strong>Anhängen &amp; Wiederholen:</strong> Neues Token wird Eingabe für den nächsten Schritt bis <code>&lt;EOS&gt;</code>.</li>
 </ol>
-<p style="margin-top:0.45rem;font-size:0.92em;"><em>Greedy</em> (immer Maximum) wiederholt sich oft eintönig [@holtzman2020nucleus].</p>
+<p style="margin-top:0.42rem;font-size:0.9em;"><em>Greedy</em> (immer Maximum) wiederholt sich oft eintönig [@holtzman2020nucleus].</p>
 </div>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
-<strong>Die zwei wichtigsten Praxis-Regler</strong>
+<strong>Die drei wichtigsten Praxis-Regler</strong>
 <ul>
-<li><strong>Temperatur <em>T</em> in softmax(<em>z</em> / <em>T</em>):</strong>
-  <ul>
-  <li><em>T</em> &approx; 0,2: spitz, reproduzierbar (Code, Analyse).</li>
-  <li><em>T</em> &approx; 1,0: ausgewogener Standard.</li>
-  <li><em>T</em> &gt; 1,4: flach, kreativ, höheres Fehlerrisiko.</li>
-  </ul>
-</li>
-<li><strong>Top-<em>p</em> (Nucleus Sampling [@holtzman2020nucleus]):</strong> Behält nur die kleinste Top-Menge mit Summe &ge; <em>p</em> (z. B. <code>85 %</code>) und schneidet unsinnige Ausreißer-Tokens dynamisch ab.</li>
+<li><strong>Temperatur <em>T</em> in softmax(<em>z</em> / <em>T</em>):</strong> <em>T</em> &approx; 0,2 spitz/reproduzierbar (Code); <em>T</em> = 1,0 Standard; <em>T</em> &gt; 1,4 flach/kreativ, höheres Fehlerrisiko.</li>
+<li><strong>Top-<em>k</em> (starr):</strong> Behält stets genau die <em>k</em> besten Tokens (z. B. <code>k = 40</code>); einfach, aber unflexibel bei klaren Fakten.</li>
+<li><strong>Top-<em>p</em> (Nucleus, dynamisch [@holtzman2020nucleus]):</strong> Kleinste Top-Menge mit Summe &ge; <em>p</em> (z. B. <code>90 %</code>); paßt sich der Modell-Sicherheit an (oft mit Top-<em>k</em> kombiniert).</li>
 </ul>
 </div>
 </div>
 </div>
 
-> **Praxis-Regel:** Für verläßliche Auswertungen und Code niedrige Temperatur ($T \le 0{,}3$) wählen; für Brainstorming moderate Temperatur ($T \approx 0{,}8$–$1{,}0$) mit **Top-$p \approx 0{,}9$** kombinieren.
+> **Praxis-Regel:** Für verläßliche Auswertungen und Code niedrige Temperatur ($T \le 0{,}3$) wählen; für Brainstorming moderate Temperatur ($T \approx 0{,}8$–$1{,}0$) mit **Top-$p \approx 0{,}9$** (und optional `Top-k = 40`) kombinieren.
 <!-- notes -->
-Erklären Sie Top-p kurz plastisch: Statt stur immer die Top-50 Wörter zuzulassen (wie bei Top-k), paßt Top-p die Kandidatenmenge an die Situation an. Bei „To be, or not to be, that is the ...“ liegt „question“ allein schon über 97 %, also bleibt nur 1 Kandidat übrig; bei einem offenen Satz bleiben automatisch dutzende plausible Wörter im Topf.
+Erklären Sie das Wort „autoregressiv“ kurz über das eigene Schreiben: Jedes neue Wort landet sofort wieder im Text, den man im nächsten Schritt liest. Und machen Sie den Kontrast Top-k (starr immer k Kandidaten) vs. Top-p (dynamisch 1 Kandidat bei Hamlet, viele Kandidaten beim offenen Satz) plastisch.
 :::
 
 #### Der Preis langer Kontexte ($\mathcal{O}(n^2)$, KV-Cache) und vier systematische Grenzen
 
 Würde der Transformer in jedem neuen Erzeugungsschritt $t$ sämtliche Key- und Value-Vektoren aller früheren Tokens $1 \dots t-1$ komplett neu berechnen, läge der Gesamtaufwand sogar bei $\mathcal{O}(n^3)$! Deshalb speichert jede produktive LLM-Engine die einmal berechneten $K$- und $V$-Vektoren vergangener Tokens im **KV-Cache** zwischen. Trotzdem bleiben **zwei harte physikalische Kosten**:
 1. **Quadratische Attention-Paare $\mathcal{O}(n^2)$:** Jedes neue Token $t$ vergleicht seine Query $q_t$ mit allen $t$ gespeicherten Keys. Verdoppelt man die Textlänge, vervierfacht sich die Zahl der Attention-Vergleiche; eine `64`-fache Steigerung (von `512` auf `32.768` Tokens) erzeugt **`4.096`-mal so viele Paare** (Abbildung 6, links)!
-2. **Linear wachsender GPU-Speicher (VRAM) für den KV-Cache:** Abbildung 6 (rechts) zeigt den exakten **BF16-Speicherbedarf** (16-Bit-Gleitkommazahlen, `2 Bytes` je Wert) pro Anfrage in **`Qwen3-0.6B`** (`28` Schichten, `head_dim = 128`). Bei voller Kontextlänge (`32.768` Tokens) belegt der KV-Cache mit **GQA (`8` KV-Köpfe)** **`3.584 MiB` (`3,5 GiB`, dezimal `3,76 GB`)** und damit rund dreimal so viel Speicher wie die gesamten Modellgewichte in BF16 (`1,11 GiB`). Ohne GQA (mit klassischen `16` KV-Köpfen wie 2017) wären es sogar **`7.168 MiB` (`7,0 GiB`)**. Genau deshalb ist GQA heute für schnelle, bezahlbare LLM-Server unverzichtbar.
+2. **Linear wachsender GPU-Speicher (VRAM) für den KV-Cache:** Abbildung 6 (rechts) zeigt den exakten **BF16-Speicherbedarf** pro Anfrage in **`Qwen3-0.6B`** (`28` Schichten, `head_dim = 128`). **BF16 (*Brain Float 16*)** ist ein speziell für Deep Learning entwickeltes 16-Bit-Gleitkommaformat (`2 Bytes` pro Zahl statt `4 Bytes` beim klassischen `FP32`), das den GPU-Speicher bei gleichem Zahlenbereich halbiert. Bei voller Kontextlänge (`32.768` Tokens) belegt der KV-Cache dank **GQA (*Grouped-Query Attention*, aus Baustein 3: `16` Query-Köpfe teilen sich `8` gemeinsame KV-Köpfe)** genau **`3.584 MiB` (`3,5 GiB`, dezimal `3,76 GB`)** und damit rund dreimal so viel Speicher wie die gesamten Modellgewichte in BF16 (`1,11 GiB`). Ohne GQA (mit klassischen `16` KV-Köpfen wie 2017) wären es sogar **`7.168 MiB` (`7,0 GiB`)**. Genau deshalb ist GQA heute für schnelle, bezahlbare LLM-Server unverzichtbar.
 
 ![Zweigeteiltes Liniendiagramm: links relatives Wachstum quadratischer Attention-Paare gegen lineare Sequenzmodelle auf Log-Skala, rechts exakter KV-Cache-Speicher in MB für Qwen3-0.6B mit GQA gegen klassische MHA](/figures/10-komplexitaet-kontextfenster.png)
 
@@ -702,7 +767,7 @@ Verweisen Sie zurück auf die RNN-vs.-Transformer-Folie (Folie 6): Hier sehen di
 </div>
 </div>
 
-> **Brücke zu VL 11:** Weil wir jetzt wissen, *warum* LLMs so gebaut sind, können wir ihre Schwächen in Vorlesung 11 gezielt durch **Prompt Engineering** und **RAG** abfangen.
+> **Brücke zu VL 11:** Weil wir jetzt wissen, *warum* LLMs so gebaut sind, können wir ihre Schwächen in Vorlesung 11 durch **Prompt Engineering** und **RAG** gezielt **verringern**; ganz vermeiden lassen sich Halluzinationen prinzipbedingt jedoch nie.
 <!-- notes -->
 Diese 2×2-Folie schließt Abschnitt 3 sauber ab und bereitet zugleich die Case Study vor: Gleich in Abschnitt 4 werden wir genau Punkte 3 (Sprach-Bias) und 4 (flüssige, aber falsche Fortsetzung) live an Qwen3-0.6B beobachten!
 :::
@@ -732,12 +797,12 @@ Seien die nach Wahrscheinlichkeit absteigend sortierten Tokens $w_{(1)}, w_{(2)}
 
 ---
 
-## Case Study: Röntgenblick in `Qwen3-0.6B` mit Weltliteratur und Kontrollsatz
+## Case Study: Blick ins Innere von `Qwen3-0.6B` mit Weltliteratur und Kontrollsatz
 
 *Stufe 2: Anwendung & empirische Analyse*
 
 :::slides-only{layout="section" minutes="0.5"}
-# 4. Case Study: Röntgenblick in Qwen3-0.6B
+# 4. Case Study: Blick ins Innere von Qwen3-0.6B
 ## Sieben Klassiker der Weltliteratur, ein offener Kontrollsatz und Base vs. Instruct
 :::
 
@@ -768,34 +833,34 @@ for p, tid in zip(vals.tolist(), idxs.tolist()):
     print(f"{tok.decode([tid])!r:14s} -> {p*100:5.1f} %")
 ```
 
-Entscheidend in diesem Code sind zwei unscheinbare Details: Zum einen sorgt `attn_implementation="eager"` dafür, daß PyTorch die explizite $n \times n$-Attention-Matrix zurückgibt statt sie im Speicher zu verschmelzen, so daß wir das Innere jeder der `28` Schichten röntgen können. Zum anderen genügt ein einziger Vorwärtsdurchlauf (`torch.no_grad()`), um die vollständige Wahrscheinlichkeitsverteilung über das gesamte Vokabular am letzten Token (`out.logits[0, -1]`) sichtbar zu machen, ganz ohne Black-Box-Magie.
+Entscheidend in diesem Code sind zwei unscheinbare Details: Zum einen sorgt `attn_implementation="eager"` dafür, daß PyTorch die explizite $n \times n$-Attention-Matrix zurückgibt statt sie im Speicher zu verschmelzen, so daß wir jede der `28` Schichten direkt von innen inspizieren können. Zum anderen genügt ein einziger Vorwärtsdurchlauf (`torch.no_grad()`), um die vollständige Wahrscheinlichkeitsverteilung über das gesamte Vokabular am letzten Token (`out.logits[0, -1]`) sichtbar zu machen, ganz ohne Black-Box-Magie.
 
 :::slides-only{minutes="3" subtitle="Vier Sprachen, sieben Klassiker und ein garantierter Nicht-Memorierungs-Test"}
-### Versuchsaufbau: Acht Sätze auf dem Prüfstand
-<table style="font-size:0.65em;line-height:1.18;width:100%;border-collapse:collapse;">
+### Qwen3 im Live-Betrieb: 7 Klassiker + Kontrollsatz
+<table style="font-size:0.53em;line-height:1.15;width:100%;border-collapse:collapse;">
 <thead>
-<tr><th style="padding:3px 6px;text-align:left;">Sprache &amp; Werk (alle gemeinfrei)</th><th style="padding:3px 6px;text-align:left;">Was macht diesen Satz für ein LLM schwierig?</th><th style="padding:3px 6px;text-align:left;white-space:nowrap;">Qwen3 (GPT-2)</th></tr>
+<tr><th style="padding:2px 6px;text-align:left;width:54%;">Werk &amp; vollständiger Eingabesatz (alle gemeinfrei)</th><th style="padding:2px 6px;text-align:left;width:32%;">Sprachliche Hürde für das LLM</th><th style="padding:2px 6px;text-align:right;white-space:nowrap;">Ziel (Tok.)</th></tr>
 </thead>
 <tbody>
-<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>DE: Kafka, <em>Verwandlung</em></strong></td><td style="padding:2.5px 6px;">Seltene deutsche Komposita &amp; Test für Literatur-Memorierung (<code>Ungeziefer</code>)</td><td style="padding:2.5px 6px;white-space:nowrap;"><code>33</code> (<code>42</code>)</td></tr>
-<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>DE: Kafka, <em>Der Proceß</em></strong></td><td style="padding:2.5px 6px;">Fernbezug über Nebensatz bis Verb-Endstellung (<code>verleumdet … wurde … verhaftet</code>)</td><td style="padding:2.5px 6px;white-space:nowrap;"><code>31</code> (<code>44</code>)</td></tr>
-<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>DE: Goethe, <em>Faust I</em></strong></td><td style="padding:2.5px 6px;">Historisches Deutsch &amp; Fakultäts-Aufzählung (<code>Philosophie, Juristerei, Medizin …</code>)</td><td style="padding:2.5px 6px;white-space:nowrap;"><code>20</code> (<code>25</code>)</td></tr>
-<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>EN: Shakespeare, <em>Hamlet</em></strong></td><td style="padding:2.5px 6px;">Hochfrequentes Englisch (1 Token je Wort/Zeichen), feste Wendung (<code>question</code>)</td><td style="padding:2.5px 6px;white-space:nowrap;"><code>11</code> (<code>11</code>)</td></tr>
-<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>EN: Dickens, <em>Two Cities</em></strong></td><td style="padding:2.5px 6px;">Struktureller Parallelismus &amp; Gegensatz-Bezug (<code>wisdom ↔ foolishness</code>)</td><td style="padding:2.5px 6px;white-space:nowrap;"><code>26</code> (<code>26</code>)</td></tr>
-<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>ES: Cervantes, <em>Quijote</em></strong></td><td style="padding:2.5px 6px;">Romanische Verb-Konjugation &amp; Reflexivform (<code>no quiero acordarme</code>)</td><td style="padding:2.5px 6px;white-space:nowrap;"><code>14</code> (<code>20</code>)</td></tr>
-<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>ZH: <em>Three Kingdoms</em></strong></td><td style="padding:2.5px 6px;"><strong>Null Leerzeichen</strong> + Spiegelmuster <code>分久必合，合久必[分]</code> + Tokenizer-Bias</td><td style="padding:2.5px 6px;white-space:nowrap;"><code>13</code> (<code>30</code>)</td></tr>
-<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>DE: Kontrollsatz (Kaffee)</strong></td><td style="padding:2.5px 6px;"><strong>Garantiert nie gesehen:</strong> offene Fortsetzung nach <code>… über den [?]</code></td><td style="padding:2.5px 6px;white-space:nowrap;"><code>23</code> (<code>34</code>)</td></tr>
+<tr><td style="padding:2px 6px;"><strong>DE: Kafka, <em>Verwandlung</em></strong><br/><em>„Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren …“</em></td><td style="padding:2px 6px;">Seltene deutsche Komposita &amp; Literatur-Memorierung</td><td style="padding:2px 6px;text-align:right;white-space:nowrap;"><code>Ungeziefer</code> (<code>33</code>)</td></tr>
+<tr><td style="padding:2px 6px;"><strong>DE: Kafka, <em>Der Proceß</em></strong><br/><em>„Jemand mußte Josef K. verleumdet haben, denn ohne daß er etwas Böses getan hätte, wurde er eines Morgens …“</em></td><td style="padding:2px 6px;">Fernbezug über Nebensatz bis Verb-Endstellung (Satzklammer)</td><td style="padding:2px 6px;text-align:right;white-space:nowrap;"><code>verhaftet</code> (<code>31</code>)</td></tr>
+<tr><td style="padding:2px 6px;"><strong>DE: Goethe, <em>Faust I</em></strong><br/><em>„Habe nun, ach! Philosophie, Juristerei und Medizin, und leider auch …“</em></td><td style="padding:2px 6px;">Historisches Deutsch &amp; Fakultäts-Aufzählung</td><td style="padding:2px 6px;text-align:right;white-space:nowrap;"><code>Theologie</code> (<code>20</code>)</td></tr>
+<tr><td style="padding:2px 6px;"><strong>EN: Shakespeare, <em>Hamlet</em></strong><br/><em>„To be, or not to be, that is the …“</em></td><td style="padding:2px 6px;">Hochfrequentes Englisch (1 Token je Wort), feste Wendung</td><td style="padding:2px 6px;text-align:right;white-space:nowrap;"><code>question</code> (<code>11</code>)</td></tr>
+<tr><td style="padding:2px 6px;"><strong>EN: Dickens, <em>Two Cities</em></strong><br/><em>„It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of …“</em></td><td style="padding:2px 6px;">Struktureller Parallelismus &amp; Gegensatz (<code>wisdom ↔ …</code>)</td><td style="padding:2px 6px;text-align:right;white-space:nowrap;"><code>foolishness</code> (<code>26</code>)</td></tr>
+<tr><td style="padding:2px 6px;"><strong>ES: Cervantes, <em>Quijote</em></strong><br/><em>„En un lugar de la Mancha, de cuyo nombre no quiero …“</em></td><td style="padding:2px 6px;">Romanische Verb-Konjugation &amp; Reflexivform</td><td style="padding:2px 6px;text-align:right;white-space:nowrap;"><code>acordarme</code> (<code>14</code>)</td></tr>
+<tr><td style="padding:2px 6px;"><strong>Chin.: <em>Three Kingdoms</em></strong><br/><code>话说天下大势，分久必合，合久必…</code></td><td style="padding:2px 6px;"><strong>Null Leerzeichen</strong> + Spiegelmuster + Tokenizer-Bias</td><td style="padding:2px 6px;text-align:right;white-space:nowrap;"><code>分</code> (<code>13</code>)</td></tr>
+<tr><td style="padding:2px 6px;"><strong>DE: Kontrollsatz (Kaffee)</strong><br/><em>„Am ersten Tag im neuen Job war ich so nervös, daß ich aus Versehen meinen Kaffee über den …“</em></td><td style="padding:2px 6px;"><strong>Garantiert nie gesehen:</strong> offene Fortsetzung ohne feste Lösung</td><td style="padding:2px 6px;text-align:right;white-space:nowrap;">offen (<code>23</code>)</td></tr>
 </tbody>
 </table>
 
-> **Fragestellung der Fallstudie:** Wie löst `Qwen3-0.6B` diese acht unterschiedlichen sprachlichen Hürden im Inneren, und wo stößt ein `0,6-Mrd.`-Modell ehrlich an seine Grenzen?
+> **Fragestellung der Fallstudie:** Wie löst `Qwen3-0.6B` diese acht unterschiedlichen sprachlichen Hürden im Inneren, und wo stößt ein `0,6-Mrd.`-Modell an seine Grenzen?
 <!-- notes -->
-Erklären Sie das Experiment wie einen medizinischen Belastungstest. Jeder Satz prüft eine andere Fähigkeit des Transformers: vom chinesischen Zeichenstrom ohne Leerzeichen über Dickens' Parallelismus bis zum offenen deutschen Alltagssatz, den das Modell unmöglich auswendig kennen kann.
+Erklären Sie das Experiment wie einen gezielten Belastungstest. Jeder Satz prüft eine andere Fähigkeit des Transformers: vom chinesischen Zeichenstrom ohne Leerzeichen über Dickens' Parallelismus bis zum offenen deutschen Alltagssatz, den das Modell unmöglich auswendig kennen kann.
 :::
 
 ### Alle acht Sätze im Detail: Schwierigkeit, Mechanik im LLM und echtes Meßergebnis
 
-Die folgende Auswertung dokumentiert für **jeden einzelnen unserer acht Sätze**, welche sprachliche Schwierigkeit vorliegt, was im Inneren von `Qwen3-0.6B-Base` passiert und welches **echte Ergebnis** das Modell im PyTorch-Lauf geliefert hat. *(Zur Orientierung für die **Entropie $H$ in Bit** aus Vorlesung 05: Werte nahe `0 Bit` bedeuten fast `100 %` Sicherheit auf ein einzelnes Token; hohe Werte von `6` bis `9 Bit` zeigen breite Unsicherheit über viele plausible Fortsetzungen im `151.936`-Token-Vokabular.)*
+Die folgende Auswertung dokumentiert für **jeden einzelnen unserer acht Sätze** (deren Token-Vergleich wir bereits in Baustein 1 gemessen haben), welche sprachliche Schwierigkeit vorliegt, was im Inneren von `Qwen3-0.6B-Base` passiert und welches **echte Ergebnis** das Modell im PyTorch-Lauf geliefert hat. *(Zur Orientierung für die **Entropie $H$ in Bit** aus Vorlesung 05: Werte nahe `0 Bit` bedeuten fast `100 %` Sicherheit auf ein einzelnes Token; hohe Werte von `6` bis `9 Bit` zeigen breite Unsicherheit über viele plausible Fortsetzungen im `151.936`-Token-Vokabular.)*
 
 1. **EN: William Shakespeare, *Hamlet* (~1600):** *„To be, or not to be, that is the …“* (Original: `question`)
    - *Schwierigkeit:* Kurzer Satz aus extrem häufigen englischen Alltagswörtern; erst die gesamte feste Wendung erzwingt eindeutig `question`.
@@ -803,7 +868,7 @@ Die folgende Auswertung dokumentiert für **jeden einzelnen unserer acht Sätze*
 2. **EN: Charles Dickens, *A Tale of Two Cities* (1859):** *„It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of …“* (Original: `foolishness`)
    - *Schwierigkeit:* Langer Parallelsatz mit doppeltem Gegensatz (`best ↔ worst`, `wisdom ↔ foolishness`). Ein Modell ohne gezielten Fernbezug verliert den Anschluß an das passende Gegenwort.
    - *Mechanik & echtes Meßergebnis:* In **Schicht 20, Kopf 9** (Abbildung 7, rechts) legt das letzte Anfrage-Token `' of'` sagenhafte **`96,1 %`** seiner gesamten Self-Attention direkt auf das sechs Tokens entfernte Schlüsselwort **`' wisdom'`**! In Kombination mit dem FFN-Wissen sagt das Modell das Subword **`' foolish'`** (`foolishness`) mit **`91,5 %`** (Entropie `0,71 Bit`) und den Folgetext `foolishness, it was the epoch of` korrekt vorher.
-3. **ZH: Luo Guanzhong, *Die Geschichte der Drei Reiche* (*Romance of the Three Kingdoms*, 14. Jh.):** `话说天下大势，分久必合，合久必…` (Original: `分`, *„Was lange getrennt ist, muß sich vereinen; was lange vereint ist, muß sich trennen“*)
+3. **Chinesisch: Luo Guanzhong, *Die Geschichte der Drei Reiche* (*Romance of the Three Kingdoms*, 14. Jh.):** `话说天下大势，分久必合，合久必…` (Original: `分`, *„Was lange getrennt ist, muß sich vereinen; was lange vereint ist, muß sich trennen“*)
    - *Schwierigkeit:* **Kein einziges Leerzeichen**, nicht-lateinische Schrift und ein symmetrisches Spiegelmuster (`分久必合` $\leftrightarrow$ `合久必[分]`).
    - *Mechanik & echtes Meßergebnis:* Der alte `GPT-2`-Tokenizer zerschießt die `15` Zeichen in `30` rohe Byte-Tokens; `Qwen3` komprimiert sie dank mehrsprachigem BPE-Vokabular auf nur **`13` Tokens** (`2,3×` kompakter). Im Inneren fokussiert **Schicht 7, Kopf 12** (Abbildung 7, links) **`92,5 %`** der Aufmerksamkeit des letzten Zeichens `'必'` exakt auf das Spiegel-Zeichen **`'合'`**, und die Ausgabeschicht liefert das Originalzeichen **`'分'` mit `98,3 %` Sicherheit** (Entropie nur **`0,17 Bit`**)!
 4. **DE: Franz Kafka, *Die Verwandlung* (1915):** *„Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren …“* (Original: `Ungeziefer`)
@@ -822,19 +887,19 @@ Die folgende Auswertung dokumentiert für **jeden einzelnen unserer acht Sätze*
    - *Schwierigkeit:* Komplett neu formulierter Alltagssatz: Es gibt **keine** einzig richtige Lösung, sondern ein plausibles Wortfeld maskuliner Objekte nach `über den …`.
    - *Mechanik & echtes Meßergebnis:* Das Modell engt den Wortraum sinnvoll auf konkrete Büro- und Alltagsgegenstände ein, doch die Wahrscheinlichkeit verteilt sich breit (Entropie **`6,27 Bit`**), und enthüllt zugleich die **Subword-Mechanik des Deutschen**: Weil lange deutsche Substantive in BPE oft aufgespalten werden, stehen an der Spitze Wortanfänge wie **`' T'`** (`34,3 %`, führt gierig zu *„Tisch“*), **`' K'`** (`3,6 %`, z. B. *Kopf/Kollegen*), **`' Sch'`** (`2,6 %`, *Schreibtisch/Schoß*), **`' gan'`** (`2,5 %`, *ganzen*), **`' St'`** (`1,8 %`, *Stuhl*) und **`' Kop'`** (`1,5 %`).
 
-### Röntgenbild 1 & 2: Attention-Heatmaps und Temperatur-Effekt
+### Einblick 1 & 2: Attention-Heatmaps und Temperatur-Effekt
 
 Die beiden folgenden Grafiken verdichten unsere Messungen visuell: Abbildung 7 zeigt die **echten kausal maskierten Self-Attention-Matrizen** für *Three Kingdoms* und *Dickens* (mit der klar sichtbaren unteren Dreiecksform durch die kausale Maske). Abbildung 8 stellt die **echte Next-Token-Verteilung** der starken Memorierung (*Hamlet*, `97,1 %`, `0,35 Bit`) unmittelbar neben unseren offenen deutschen Kontrollsatz (`34,3 %`, `6,27 Bit`) unter drei Temperaturen ($T = 0{,}25$, $1{,}00$ und $1{,}60$).
 
 ![Zwei echte Self-Attention-Heatmaps aus Qwen3-0.6B-Base: links Three Kingdoms Schicht 7 Kopf 12 mit 92,5 Prozent Fokus von 必 auf 合, rechts Dickens Schicht 20 Kopf 9 mit 96,1 Prozent Fokus von of auf wisdom](/figures/10-attention-heatmap-qwen3.png)
 
 :::slides-only{minutes="3.5" subtitle="Echte Aufmerksamkeitsgewichte direkt aus den PyTorch-Schichten ausgelesen"}
-### Röntgenbild 1: Self-Attention in Qwen3-0.6B-Base
+### Einblick 1: Self-Attention in Qwen3-0.6B-Base
 <div class="ml-fig">
   <img src="/figures/10-attention-heatmap-qwen3.png" alt="Echte Self-Attention-Heatmaps aus Qwen3-0.6B-Base für Three Kingdoms und Dickens" style="max-height: 295px;" />
 </div>
 
-> **Sichtbarer Beweis:** Ohne jede Regel programmiert zu haben, legt Kopf 12 (`92,5 %`) das Spiegelzeichen `合` und Kopf 9 (`96,1 %`) das Parallelwort `wisdom` direkt auf das letzte Token; oberhalb der Diagonale blockiert die kausale Maske.
+> **Beobachtung:** Ohne jede Regel programmiert zu haben, legt Kopf 12 (`92,5 %`) das Spiegelzeichen `合` und Kopf 9 (`96,1 %`) das Parallelwort `wisdom` direkt auf das letzte Token; oberhalb der Diagonale blockiert die kausale Maske.
 <!-- notes -->
 Weisen Sie auf drei Dinge im Bild hin: (1) das helle graue Dreieck oben rechts ist die kausale Maske (Zukunft gesperrt); (2) links springt das letzte Zeichen „必“ zu 92 % exakt auf das Spiegel-Zeichen „合“; (3) rechts springt das letzte „of“ zu 96 % über 6 Tokens hinweg direkt auf „wisdom“, um das Gegenwort „foolishness“ vorzubereiten!
 :::
@@ -842,7 +907,7 @@ Weisen Sie auf drei Dinge im Bild hin: (1) das helle graue Dreieck oben rechts i
 ![Zwei echte Next-Token-Balkendiagramme aus Qwen3-0.6B-Base für Temperatur 0,25, 1,00 und 1,60: links extrem spitzer Memorierungs-Peak bei Hamlet mit 97,1 Prozent, rechts breite Verteilung auf dem offenen Kaffee-Kontrollsatz mit 34,3 Prozent und Subword-Anfängen](/figures/10-temperatur-next-token.png)
 
 :::slides-only{minutes="3.5" subtitle="Spitzer Memorierungs-Peak vs. breite Alltags-Verteilung unter Temperatur T"}
-### Röntgenbild 2: Next-Token-Verteilung und Temperatur-Effekt
+### Einblick 2: Next-Token-Verteilung und Temperatur-Effekt
 <div class="ml-fig">
   <img src="/figures/10-temperatur-next-token.png" alt="Next-Token-Wahrscheinlichkeiten für Hamlet vs offenen deutschen Kontrollsatz unter drei Temperaturen" style="max-height: 272px;" />
 </div>
@@ -852,14 +917,14 @@ Weisen Sie auf drei Dinge im Bild hin: (1) das helle graue Dreieck oben rechts i
 Erklären Sie rechts das spannende BPE-Detail: Warum steht dort „·T“ statt „·Tisch“? Weil deutsche Substantive im BPE-Vokabular häufig in Anfangs- und Endsilben zerlegt sind („·T“ + „isch“). Das Modell erzeugt manche deutschen Wörter also in zwei oder drei aufeinanderfolgenden Token-Schritten!
 :::
 
-:::slides-only{minutes="3" subtitle="Was unser ehrlicher Test auf 0,6 Mrd. Parametern über Sprache und Halluzinationen enthüllt"}
-### Realitätscheck auf 0,6 Mrd. Parametern: Kapazität & Sprach-Bias
+:::slides-only{minutes="3" subtitle="Was unser Test auf 0,6 Mrd. Parametern über Sprache und Halluzinationen zeigt"}
+### Realitätscheck auf 0,6 Mrd. Parametern: Kapazität &amp; Sprach-Bias
 <div class="ml-cols">
 <div class="ml-stack">
 <div class="ml-card">
-<strong>Wo <code>Qwen3-0.6B-Base</code> glänzt (EN &amp; ZH)</strong>
+<strong>Wo <code>Qwen3-0.6B-Base</code> glänzt (EN &amp; Chin.)</strong>
 <ul>
-<li><strong>Three Kingdoms (ZH):</strong> <code>分</code> mit <strong><code>98,3 %</code></strong> (<code>0,17 Bit</code>).</li>
+<li><strong>Three Kingdoms (Chin.):</strong> <code>分</code> mit <strong><code>98,3 %</code></strong> (<code>0,17 Bit</code>).</li>
 <li><strong>Shakespeare <em>Hamlet</em> (EN):</strong> <code>question</code> mit <strong><code>97,1 %</code></strong> (<code>0,35 Bit</code>).</li>
 <li><strong>Dickens <em>Two Cities</em> (EN):</strong> <code>foolish(ness)</code> mit <strong><code>91,5 %</code></strong> (<code>0,71 Bit</code>).</li>
 <li><strong>Grammatik-Fernbezug (DE):</strong> Bei Kafkas <em>Proceß</em> blickt Schicht 22 / Kopf 8 zu <code>62,3 %</code> korrekt auf <code>wurde</code> zurück!</li>
@@ -879,12 +944,12 @@ Erklären Sie rechts das spannende BPE-Detail: Warum steht dort „·T“ statt 
 </div>
 </div>
 
-> **Live-Beweis für Halluzinationen:** Ein Sprachmodell schweigt nicht, wenn es ein Werk nicht kennt: Es füllt die Lücke mit der sprachlich plausibelsten Fortsetzung (**Gegenmaßnahmen in VL 11**).
+> **Wie Halluzinationen entstehen:** Weil ein Sprachmodell stets ein nächstes Token vorhersagen muß und keine Faktenprüfung besitzt, füllt es Wissenslücken mit der sprachlich plausibelsten, aber oft falschen Fortsetzung (**Gegenmaßnahmen in VL 11**).
 <!-- notes -->
 Das ist einer der wertvollsten Momente der ganzen Vorlesung: Kein geschöntes Marketing-Beispiel, sondern ein echter wissenschaftlicher Befund! Das chinesisch/englisch stark vortrainierte 0,6B-Modell kennt Hamlet, Dickens und Three Kingdoms zu 91–98 %, improvisiert bei Kafka, Goethe und Cervantes aber grammatisch makellos am Original vorbei.
 :::
 
-### Röntgenbild 3: Pre-Training vs. Post-Training live bewiesen
+### Einblick 3: Pre-Training vs. Post-Training live bewiesen
 
 Zum Abschluß unserer Fallstudie stellen wir exakt dieselbe kurze Fachfrage (**„Erkläre in zwei Sätzen, was Overfitting im Machine Learning ist.“**) an drei Modi desselben `0,6-Mrd.`-Bauplans:
 
@@ -899,7 +964,7 @@ Zum Abschluß unserer Fallstudie stellen wir exakt dieselbe kurze Fachfrage (**�
    - **Diagnose:** Im *Thinking*-Modus wechselt das kleine Modell intern in seine stärkste Trainingssprache (**Englisch**!), strukturiert dort die fachlich **völlig korrekte** Zwei-Satz-Definition (*trainingsstark, schwach auf neuen ungesehenen Daten*) und formuliert erst danach die deutsche Antwort. Ein anschaulicheres Live-Beispiel für die Wirkung von **Post-Training, Sprach-Schwerpunkt und Test-Time-Reasoning (zusätzliche Denkschritte zur Antwortzeit, VL 13)** gibt es kaum!
 
 :::slides-only{minutes="3.5" subtitle="Exakt dieselbe Frage an Base, Non-Thinking und Thinking (0,6 Mrd. Parameter)"}
-### Röntgenbild 3: Pre-Training vs. Post-Training im Direktvergleich
+### Einblick 3: Pre-Training vs. Post-Training im Direktvergleich
 <p style="font-size:0.86em;margin:0 0 0.45rem;"><strong>Prompt:</strong> <em>„Erkläre in zwei Sätzen, was Overfitting im Machine Learning ist.“</em></p>
 <div class="ml-cols-3">
 <div class="ml-card">
@@ -1034,19 +1099,19 @@ Fassen Sie die Vorlesung über diesen kompakten Kontrast zusammen: Jede der fün
 
 Weil der quadratische Inferenz-Aufwand $\mathcal{O}(n^2)$ und der wachsende KV-Cache bei sehr langen Dokumenten, Codebasen und Videoströmen der größte verbleibende Engpaß des Transformers sind, verlagert sich die aktuelle Forschung in drei spannende Richtungen:
 - **Comeback linearer Sequenzmodelle ($\mathcal{O}(n)$):** **Mamba** (*Selective State Space Models*, **Albert Gu & Tri Dao, 2024** [@gu2024mamba]) und **xLSTM** (*Extended Long Short-Term Memory*, **Maximilian Beck, Sepp Hochreiter et al., NeurIPS 2024** [@beck2024xlstm]) verbinden paralleles GPU-Training mit **linearer Inferenz-Laufzeit $\mathcal{O}(n)$** und festem Speicher! Viele moderne Systeme kombinieren inzwischen Hybrid-Schichten aus Attention und linearen Zustandsblöcken.
-- **Sparsame Riesen (MoE) und kompakte Endgeräte-Modelle (SLMs):** Während **Mixture-of-Experts** riesige Wissensspeicher bezahlbar macht, bringen destillierte **SLMs** (wie `Qwen3-0.6B` bis `4B`) fähige Assistenten datenschutzfreundlich direkt auf Laptops und Smartphones.
+- **Sparsame Riesen (MoE) und kompakte Endgeräte-Modelle (Small Language Models, SLMs):** Während **Mixture-of-Experts** riesige Wissensspeicher bezahlbar macht, bringen destillierte **Small Language Models (SLMs)** (wie `Qwen3-0.6B` bis `4B`) fähige Assistenten datenschutzfreundlich und offline direkt auf Laptops und Smartphones.
 - **Vom Sprachmodell zur Praxis und zum Reasoning:** In **Vorlesung 11 (*Generative AI in der Praxis*)** greifen wir direkt die heute entdeckte Halluzinations-Schwäche auf und lernen **Prompt Engineering**, **Retrieval-Augmented Generation (RAG)** sowie **Bild-Diffusion** kennen. Und in **Vorlesung 13 (*Reinforcement Learning*)** öffnen wir die Black Box hinter den `<think>`-Denkschritten moderner **Reasoning-Modelle** (**DeepSeek-R1** [@guo2025deepseekr1], **Qwen3-Thinking** [@yang2025qwen3], vertieft bei **Sebastian Raschka, 2025** [@raschka2025reasoning]).
 
-:::slides-only{minutes="3" subtitle="Lineare Sequenzmodelle, MoE, SLMs und was nächste Woche folgt"}
-### Ausblick: Jenseits von $\mathcal{O}(n^2)$ und Brücke zu VL 11 & 13
+:::slides-only{minutes="3" subtitle="Lineare Sequenzmodelle, MoE, Small Language Models (SLMs) und was nächste Woche folgt"}
+### Ausblick: Jenseits von $\mathcal{O}(n^2)$ und Brücke zu VL 11 &amp; 13
 <div class="ml-cols">
 <div class="ml-stack">
 <div class="ml-card">
-<strong>Aktuelle Architektur-Trends (2024–2026)</strong>
+<strong>Aktuelle Architektur-Trends (2024–2026) &amp; Nutzen</strong>
 <ul>
-<li><strong>Mamba [@gu2024mamba] &amp; xLSTM [@beck2024xlstm]:</strong> Lineare Laufzeit <em>O</em>(<em>n</em>) statt <em>O</em>(<em>n</em><sup>2</sup>) bei langen Kontexten (moderne Rückkehr rekurrenter Ideen!).</li>
-<li><strong>Mixture-of-Experts (MoE):</strong> Hunderte Mrd. Parameter Wissen, aber pro Token nur ein Bruchteil aktiv.</li>
-<li><strong>SLMs &amp; Reasoning-Modelle:</strong> Lokale Modelle (<code>Qwen3</code>) &amp; verstärkendes Denken (<code>DeepSeek-R1</code> [@guo2025deepseekr1]; Raschka [@raschka2024llm; @raschka2025reasoning]).</li>
+<li><strong>Mamba [@gu2024mamba] &amp; xLSTM [@beck2024xlstm]:</strong> Lineare Laufzeit <em>O</em>(<em>n</em>) statt <em>O</em>(<em>n</em><sup>2</sup>) → <strong>schnellere, günstigere Verarbeitung extrem langer Dokumente</strong>.</li>
+<li><strong>Mixture-of-Experts (MoE):</strong> Pro Token nur ein Bruchteil aktiv → <strong>Wissen eines Riesenmodells bei mittleren Rechenkosten</strong>.</li>
+<li><strong>Small Language Models (SLMs) &amp; Reasoning:</strong> Lokale Modelle (<code>Qwen3</code>) → <strong>Datenschutz &amp; Offline-Betrieb</strong>; Reasoning (<code>DeepSeek-R1</code> [@guo2025deepseekr1]) → <strong>verläßlichere Lösungen bei komplexen Aufgaben</strong>.</li>
 </ul>
 </div>
 </div>

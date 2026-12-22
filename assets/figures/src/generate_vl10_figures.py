@@ -54,70 +54,144 @@ def softmax_temp(logits: np.ndarray, temp: float) -> np.ndarray:
 
 
 def fig1_bpe_tokens(data: dict) -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.35), gridspec_kw={"width_ratios": [1.05, 1.15]})
-
-    # Left: Parallel sentences + Compound + Numbers
     par = data["parallel_texts"]
     labels = [p["label"] for p in par]
     gpt2 = [p["gpt2_n_tokens"] for p in par]
+    gpt4 = [p["gpt4_cl100k_n_tokens"] for p in par]
     gpt4o = [p["gpt4o_n_tokens"] for p in par]
     qwen3 = [p["qwen3_n_tokens"] for p in par]
 
+    # --- 1A. Standalone wide slide figure: 4 real BPE tokenizers across languages & special cases ---
+    fig_s, ax = plt.subplots(figsize=(10.6, 4.35))
     y = np.arange(len(labels))
-    h = 0.25
-    b1 = ax1.barh(y - h, gpt2, height=h, color=SLATE, alpha=0.82, label="GPT-2 (r50k, 50k Vok.)")
-    b2 = ax1.barh(y, gpt4o, height=h, color=AMBER, alpha=0.88, label="GPT-4o (o200k, 200k Vok.)")
-    b3 = ax1.barh(y + h, qwen3, height=h, color=PETROL, label="Qwen3 (BPE, 152k Vok.)")
+    h = 0.19
+    b1 = ax.barh(y - 1.5 * h, gpt2, height=h, color=SLATE, alpha=0.82, label="GPT-2 (2019 · r50k, 50k Vok.)")
+    b2 = ax.barh(y - 0.5 * h, gpt4, height=h, color="#4f839c", alpha=0.90, label="GPT-4 / Llama-Ära (cl100k, 100k Vok.)")
+    b3 = ax.barh(y + 0.5 * h, gpt4o, height=h, color=AMBER, alpha=0.90, label="GPT-4o (o200k, 200k Vok.)")
+    b4 = ax.barh(y + 1.5 * h, qwen3, height=h, color=TEAL, label="Qwen3 (2025 · BPE, 152k Vok.)")
 
-    ax1.set_yticks(y)
-    ax1.set_yticklabels(labels, fontsize=9.2, fontweight="bold")
-    ax1.invert_yaxis()
-    ax1.set_xlabel("Anzahl Tokens (weniger = günstiger & mehr Kontext)", fontsize=9.0)
-    ax1.set_title("A. Gleiche Bedeutung, 4 Sprachen + Sonderfälle", fontsize=10.4, fontweight="bold", pad=9)
-    ax1.grid(axis="x", color=GRID, linestyle="--", linewidth=0.7)
-    ax1.set_axisbelow(True)
-    ax1.spines["top"].set_visible(False)
-    ax1.spines["right"].set_visible(False)
-    max_x1 = max(max(gpt2), max(gpt4o), max(qwen3))
-    ax1.set_xlim(0, max_x1 * 1.18)
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels, fontsize=9.8, fontweight="bold")
+    ax.invert_yaxis()
+    ax.set_xlabel("Anzahl Tokens (weniger = niedrigere Kosten & mehr Kontext; Ausnahme: Einzelziffern)", fontsize=9.2)
+    ax.set_title("Empirischer BPE-Vergleich über vier Tokenizer-Generationen (gleicher Satz in 4 Sprachen + Sonderfälle)",
+                 fontsize=10.8, fontweight="bold", pad=10)
+    ax.grid(axis="x", color=GRID, linestyle="--", linewidth=0.7)
+    ax.set_axisbelow(True)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    max_x = max(max(gpt2), max(gpt4), max(gpt4o), max(qwen3))
+    ax.set_xlim(0, max_x * 1.24)
 
-    for bars in (b1, b2, b3):
+    for bars in (b1, b2, b3, b4):
         for bar in bars:
             w = bar.get_width()
-            ax1.text(w + 0.5, bar.get_y() + bar.get_height() / 2, f"{int(w)}",
-                     va="center", ha="left", fontsize=7.8, color="#334155")
-    ax1.legend(loc="upper right", frameon=True, facecolor="#f8fafc", edgecolor="#cbd5e1", fontsize=8.0)
+            ax.text(w + 0.45, bar.get_y() + bar.get_height() / 2, f"{int(w)}",
+                    va="center", ha="left", fontsize=7.9, color="#334155")
 
-    # Right: All 7 world-literature classics + 1 open control
+    ax.annotate("6× kompakter\n(42 → 7 Tokens)",
+                xy=(8.4, 3 + 1.5 * h), xytext=(26.5, 3.35),
+                arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.4),
+                fontsize=8.2, fontweight="bold", color=TEAL,
+                bbox=dict(boxstyle="round,pad=0.3", facecolor="#f1f8f6", edgecolor=TEAL))
+    ax.annotate("Bewußter Einzelziffern-Split\nfür stabilere Arithmetik",
+                xy=(34.4, 5 + 1.5 * h), xytext=(35.5, 4.30),
+                arrowprops=dict(arrowstyle="->", color=PETROL_DARK, lw=1.4),
+                fontsize=8.0, fontweight="bold", color=PETROL_DARK,
+                bbox=dict(boxstyle="round,pad=0.3", facecolor="#f1f7fa", edgecolor=PETROL))
+
+    ax.legend(loc="upper right", frameon=True, facecolor="#f8fafc", edgecolor="#cbd5e1", fontsize=8.3)
+    fig_s.tight_layout()
+    out_s = FIG_DIR / "10-bpe-token-vergleich-sprachen.png"
+    fig_s.savefig(out_s)
+    plt.close(fig_s)
+    print(f"Wrote {out_s}")
+
+    # --- 1B. Standalone wide figure for Webbook Section 4: 7 Klassiker + Kontrollsatz (GPT-2 vs. Qwen3) ---
     sents = data["sentences"]
     s_labels = [
-        f"DE: Kafka (Verwandlung)",
-        f"DE: Kafka (Proceß)",
-        f"DE: Goethe (Faust I)",
-        f"EN: Shakespeare (Hamlet)",
-        f"EN: Dickens (Two Cities)",
-        f"ES: Cervantes (Quijote)",
-        f"ZH: Three Kingdoms",
-        f"DE: Kontrollsatz (Kaffee)",
+        "DE: Kafka (Verwandlung)",
+        "DE: Kafka (Proceß)",
+        "DE: Goethe (Faust I)",
+        "EN: Shakespeare (Hamlet)",
+        "EN: Dickens (Two Cities)",
+        "ES: Cervantes (Quijote)",
+        "Chin.: Three Kingdoms",
+        "DE: Kontrollsatz (Kaffee)",
     ]
     g2_s = [s["gpt2_n_tokens"] for s in sents]
     q3_s = [s["qwen3_n_tokens"] for s in sents]
 
+    fig_k, axk = plt.subplots(figsize=(10.2, 4.35))
     y2 = np.arange(len(s_labels))
     h2 = 0.34
-    r1 = ax2.barh(y2 - h2 / 2, g2_s, height=h2, color=SLATE, alpha=0.80, label="GPT-2 Tokenizer (2019)")
-    r2 = ax2.barh(y2 + h2 / 2, q3_s, height=h2, color=TEAL, label="Qwen3 Tokenizer (2025)")
+    axk.barh(y2 - h2 / 2, g2_s, height=h2, color=SLATE, alpha=0.82, label="GPT-2 Tokenizer (2019 · 50k Vok.)")
+    axk.barh(y2 + h2 / 2, q3_s, height=h2, color=TEAL, label="Qwen3 Tokenizer (2025 · 152k Vok.)")
+
+    axk.set_yticks(y2)
+    axk.set_yticklabels(s_labels, fontsize=9.5, fontweight="bold")
+    axk.invert_yaxis()
+    axk.set_xlabel("Anzahl Tokens für den jeweiligen vollständigen Eingabesatz", fontsize=9.1)
+    axk.set_title("Token-Vergleich unserer 7 Weltliteratur-Klassiker + Kontrollsatz (GPT-2 vs. Qwen3)",
+                  fontsize=10.8, fontweight="bold", pad=10)
+    axk.grid(axis="x", color=GRID, linestyle="--", linewidth=0.7)
+    axk.set_axisbelow(True)
+    axk.spines["top"].set_visible(False)
+    axk.spines["right"].set_visible(False)
+    max_x2 = max(max(g2_s), max(q3_s))
+    axk.set_xlim(0, max_x2 * 1.24)
+
+    for i, (g2v, q3v) in enumerate(zip(g2_s, q3_s)):
+        axk.text(g2v + 0.6, y2[i] - h2 / 2, f"{g2v}", va="center", ha="left", fontsize=8.1, color="#475569")
+        ratio = g2v / max(q3v, 1)
+        axk.text(q3v + 0.6, y2[i] + h2 / 2, f"{q3v} ({ratio:.1f}× kompakter)" if ratio >= 1.35 else f"{q3v}",
+                 va="center", ha="left", fontsize=8.1, fontweight="bold" if ratio >= 1.35 else "normal",
+                 color=TEAL if ratio >= 1.35 else "#334155")
+    axk.legend(loc="lower right", frameon=True, facecolor="#f8fafc", edgecolor="#cbd5e1", fontsize=8.4)
+    fig_k.tight_layout()
+    out_k = FIG_DIR / "10-bpe-token-vergleich-klassiker.png"
+    fig_k.savefig(out_k)
+    plt.close(fig_k)
+    print(f"Wrote {out_k}")
+
+    # --- 1C. Keep combined figure updated as well for backwards compatibility ---
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.55), gridspec_kw={"width_ratios": [1.08, 1.12]})
+
+    b1 = ax1.barh(y - 1.5 * h, gpt2, height=h, color=SLATE, alpha=0.82, label="GPT-2 (50k)")
+    b2 = ax1.barh(y - 0.5 * h, gpt4, height=h, color="#4f839c", alpha=0.90, label="GPT-4 (100k)")
+    b3 = ax1.barh(y + 0.5 * h, gpt4o, height=h, color=AMBER, alpha=0.90, label="GPT-4o (200k)")
+    b4 = ax1.barh(y + 1.5 * h, qwen3, height=h, color=TEAL, label="Qwen3 (152k)")
+
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(labels, fontsize=9.1, fontweight="bold")
+    ax1.invert_yaxis()
+    ax1.set_xlabel("Anzahl Tokens (weniger = günstiger & mehr Kontext)", fontsize=8.9)
+    ax1.set_title("A. Gleiche Bedeutung, 4 Sprachen + Sonderfälle", fontsize=10.3, fontweight="bold", pad=9)
+    ax1.grid(axis="x", color=GRID, linestyle="--", linewidth=0.7)
+    ax1.set_axisbelow(True)
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.set_xlim(0, max_x * 1.18)
+
+    for bars in (b1, b2, b3, b4):
+        for bar in bars:
+            w = bar.get_width()
+            ax1.text(w + 0.45, bar.get_y() + bar.get_height() / 2, f"{int(w)}",
+                     va="center", ha="left", fontsize=7.4, color="#334155")
+    ax1.legend(loc="upper right", frameon=True, facecolor="#f8fafc", edgecolor="#cbd5e1", fontsize=7.8)
+
+    ax2.barh(y2 - h2 / 2, g2_s, height=h2, color=SLATE, alpha=0.80, label="GPT-2 Tokenizer (2019)")
+    ax2.barh(y2 + h2 / 2, q3_s, height=h2, color=TEAL, label="Qwen3 Tokenizer (2025)")
 
     ax2.set_yticks(y2)
     ax2.set_yticklabels(s_labels, fontsize=8.9, fontweight="bold")
     ax2.invert_yaxis()
-    ax2.set_xlabel("Anzahl Tokens für den jeweiligen Testsatz", fontsize=9.0)
-    ax2.set_title("B. Unsere 7 Klassiker + Kontrollsatz (GPT-2 vs. Qwen3)", fontsize=10.4, fontweight="bold", pad=9)
+    ax2.set_xlabel("Anzahl Tokens für den jeweiligen Testsatz", fontsize=8.9)
+    ax2.set_title("B. Unsere 7 Klassiker + Kontrollsatz (GPT-2 vs. Qwen3)", fontsize=10.3, fontweight="bold", pad=9)
     ax2.grid(axis="x", color=GRID, linestyle="--", linewidth=0.7)
     ax2.set_axisbelow(True)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
-    max_x2 = max(max(g2_s), max(q3_s))
     ax2.set_xlim(0, max_x2 * 1.24)
 
     for i, (g2v, q3v) in enumerate(zip(g2_s, q3_s)):
@@ -292,9 +366,9 @@ def fig4_complexity_kv_cache(data: dict) -> None:
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.15))
 
-    ax1.plot(n_vals / 1000, quad_rel, marker="o", linewidth=2.4, color=WARN,
+    ax1.plot(n_vals / 1000, quad_rel, marker="o", linewidth=2.5, color=AMBER,
              label="Transformer-Attention: O(n²) Paare")
-    ax1.plot(n_vals / 1000, lin_rel, marker="s", linewidth=2.4, color=TEAL,
+    ax1.plot(n_vals / 1000, lin_rel, marker="s", linewidth=2.5, color=TEAL,
              label="RNN / Mamba / xLSTM: O(n) linear")
     ax1.set_yscale("log")
     ax1.set_xlabel("Kontextlänge n (in Tausend Tokens)", fontsize=9.0)
@@ -306,9 +380,9 @@ def fig4_complexity_kv_cache(data: dict) -> None:
     ax1.legend(loc="upper left", frameon=True, facecolor="#f8fafc", edgecolor="#cbd5e1", fontsize=8.3)
     ax1.annotate("64× längerer Kontext\n= 4.096× mehr Paare!",
                  xy=(32.768, 4096), xytext=(12.5, 195),
-                 arrowprops=dict(arrowstyle="->", color=WARN, lw=1.5),
-                 fontsize=8.3, fontweight="bold", color=WARN,
-                 bbox=dict(boxstyle="round,pad=0.35", facecolor="#fef2f2", edgecolor=WARN))
+                 arrowprops=dict(arrowstyle="->", color=AMBER, lw=1.6),
+                 fontsize=8.3, fontweight="bold", color="#9a5b13",
+                 bbox=dict(boxstyle="round,pad=0.35", facecolor="#fffaf3", edgecolor=AMBER))
 
     ax2.plot(n_vals / 1000, kv_mha_mb, marker="o", linewidth=2.3, linestyle="--", color=SLATE,
              label=f"Klassische MHA ({n_q} KV-Köpfe, wie 2017)")
