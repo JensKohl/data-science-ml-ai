@@ -120,26 +120,35 @@ def fig1_halluzination_paradoxon() -> None:
         color=AMBER,
     )
 
-    # Panel B: Unbekannter/seltener 2026er Fakt bei T=0 (flach -> halluziniert) vs. mit Grounding
-    cands = ["Art. 10 Abs. 5\n(falsch!)", "Art. 12 Abs. 1\n(erfunden)", "Art. 15 Abs. 2\n(erfunden)", "Art. 4a\n(korrekt, 2026)"]
-    p_blank = [0.34, 0.26, 0.22, 0.04]
-    p_grounded = [0.02, 0.01, 0.01, 0.94]
+    # Panel B: REAL measured Qwen3-0.6B next-token probabilities on Q1 (Der neue Artikel ist Artikel ___)
+    hp = json.loads((SRC_DIR / "vl11_hallucination_probs.json").read_text(encoding="utf-8"))
+    b_map = {d["token"]: d["prob"] for d in hp["blank_top8"]}
+    g_map = {d["token"]: d["prob"] for d in hp["grounded_top8"]}
+    cands = [
+        "„1“ (→ Art. 10, falsch!)",
+        "„2“ (erfunden)",
+        "„3“ (erfunden)",
+        "„4“ (→ Art. 4a, korrekt!)",
+    ]
+    keys = ["1", "2", "3", "4"]
+    p_blank = [b_map.get(k, 0.0) for k in keys]
+    p_grounded = [g_map.get(k, 0.0) for k in keys]
     y = np.arange(len(cands))
     h = 0.35
 
-    ax2.barh(y + h / 2, [p * 100 for p in p_blank], h, label="Blankes LLM (kein 2026-Wissen, T = 0)", color=RED, alpha=0.82)
-    ax2.barh(y - h / 2, [p * 100 for p in p_grounded], h, label="Mit <quelle> (Grounding, T = 0)", color=TEAL)
+    ax2.barh(y + h / 2, [p * 100 for p in p_blank], h, label="Blankes Qwen3-0.6B (ohne <quelle>)", color=RED, alpha=0.84)
+    ax2.barh(y - h / 2, [p * 100 for p in p_grounded], h, label="Qwen3-0.6B mit <quelle> (Grounding)", color=TEAL)
     ax2.set_yticks(y)
-    ax2.set_yticklabels(cands, fontsize=9.5)
-    ax2.set_xlabel("Token-Wahrscheinlichkeit (%)", fontsize=10)
-    ax2.set_xlim(0, 108)
-    ax2.set_title("B · Warum T = 0 (Greedy) Halluzinationen nicht stoppt", fontsize=11.5, fontweight="bold", color=PETROL, pad=10)
-    ax2.legend(loc="center right", fontsize=8.5, frameon=True, facecolor="#f8fafc")
+    ax2.set_yticklabels(cands, fontsize=9.4)
+    ax2.set_xlabel("Gemessene Next-Token-Wahrscheinlichkeit (%)", fontsize=9.8)
+    ax2.set_xlim(0, 114)
+    ax2.set_title("B · Reale Qwen3-0.6B-Messung: „Der neue Artikel ist Artikel ___“", fontsize=10.8, fontweight="bold", color=PETROL, pad=10)
+    ax2.legend(loc="center right", fontsize=8.3, frameon=True, facecolor="#f8fafc")
     ax2.invert_yaxis()
 
     for i, (pb, pg) in enumerate(zip(p_blank, p_grounded)):
-        ax2.text(pb * 100 + 1.5, i + h / 2, f"{pb*100:.0f} %", va="center", fontsize=8.8, color=RED, fontweight="bold")
-        ax2.text(pg * 100 + 1.5, i - h / 2, f"{pg*100:.0f} %", va="center", fontsize=8.8, color=TEAL, fontweight="bold")
+        ax2.text(pb * 100 + 1.5, i + h / 2, f"{pb*100:.1f} %".replace(".", ","), va="center", fontsize=8.8, color=RED, fontweight="bold")
+        ax2.text(pg * 100 + 1.5, i - h / 2, f"{pg*100:.1f} %".replace(".", ","), va="center", fontsize=8.8, color=TEAL, fontweight="bold")
 
     fig.tight_layout(pad=1.6)
     save_fig(fig, "11-halluzination-singleton-paradoxon.png")
@@ -300,12 +309,12 @@ def fig4_noise_schedule_und_bild() -> None:
     rng = np.random.default_rng(42)
     eps = rng.normal(0.0, 1.0, size=x0.shape).astype(np.float32)
 
-    fig = plt.figure(figsize=(12.6, 5.2))
-    gs_outer = fig.add_gridspec(2, 1, height_ratios=[1.05, 1.05], hspace=0.42)
+    fig = plt.figure(figsize=(12.6, 5.7))
+    gs_outer = fig.add_gridspec(2, 1, height_ratios=[1.18, 1.0], hspace=0.52)
     gs_top = gs_outer[0].subgridspec(1, 6, wspace=0.14)
     gs_bot = gs_outer[1].subgridspec(1, 2, width_ratios=[1.05, 1.0], wspace=0.42)
 
-    # Top row: 6 Forward-Noise snapshots under Cosine Schedule
+    # Top row: 6 Forward/Reverse snapshots under Cosine Schedule
     sample_idx = [0, 20, 40, 60, 80, 100]  # t = 0, 199, 399, 599, 799, 999
     for col, idx in enumerate(sample_idx):
         ax = fig.add_subplot(gs_top[0, col])
@@ -317,13 +326,19 @@ def fig4_noise_schedule_und_bild() -> None:
         ax.set_title(f"t = {t_val}\n" + r"$\bar{\alpha}_t = $" + f"{ab:.2f}".replace(".", ","), fontsize=9.2, fontweight="bold", color=PETROL if col == 0 else SLATE)
         ax.axis("off")
 
+    # Bidirectional process labels above & below the 6 photo strips
+    fig.text(0.50, 0.965, "Forward-Prozeß (Training: Rauschen addieren, t = 0 → 999)  ──────────────────────────────▶",
+             ha="center", va="center", fontsize=9.6, fontweight="bold", color=AMBER)
+    fig.text(0.50, 0.535, "◀──────────────────────────────  Reverse-Prozeß (Inferenz: Schrittweises Entrauschen, t = 999 → 0)",
+             ha="center", va="center", fontsize=9.6, fontweight="bold", color=TEAL)
+
     # Bottom left: Linear vs Cosine alpha_bar
     ax_l = fig.add_subplot(gs_bot[0, 0])
     ax_l.plot(sc["t"], sc["linear_alpha_bar"], color=AMBER, lw=2.3, label="Linear-Schedule (Ho et al. 2020)")
     ax_l.plot(sc["t"], sc["cosine_alpha_bar"], color=TEAL, lw=2.5, label="Cosine-Schedule (Nichol & Dhariwal 2021)")
     ax_l.axvline(500, color=SLATE, ls="--", lw=1.1)
-    ax_l.annotate("Linear: bei t = 500\nkaum noch Signal!", xy=(500, sc["linear_alpha_bar"][50]), xytext=(555, 0.36),
-                  arrowprops=dict(arrowstyle="->", color=AMBER, lw=1.3), fontsize=8.4, fontweight="bold", color=AMBER)
+    ax_l.annotate("Linear: bei t = 500\nkaum noch Signal!", xy=(500, sc["linear_alpha_bar"][50]), xytext=(20, 0.06),
+                  arrowprops=dict(arrowstyle="->", color=AMBER, lw=1.4), fontsize=8.4, fontweight="bold", color=AMBER)
     ax_l.set_xlabel("Rausch-Zeitschritt t (0 = Original → 999 = reines Rauschen)", fontsize=9.0)
     ax_l.set_ylabel(r"Signalanteil $\bar{\alpha}_t$", fontsize=9.2)
     ax_l.set_title(r"A · Signalanteil $\bar{\alpha}_t$ im Forward-Prozeß", fontsize=10.5, fontweight="bold", color=PETROL, pad=8)
@@ -335,7 +350,7 @@ def fig4_noise_schedule_und_bild() -> None:
     vals = [786432, 16384]
     ax_r.barh(spaces, vals, color=[SLATE, TEAL], height=0.46)
     ax_r.set_xlabel("Zahlenwerte pro Diffusionsschritt", fontsize=9.0)
-    ax_r.set_xlim(0, 1080000)
+    ax_r.set_xlim(0, 1240000)
     ax_r.set_title("B · Der 48×-Effizienztrick (Latent Diffusion)", fontsize=10.5, fontweight="bold", color=PETROL, pad=8)
     ax_r.invert_yaxis()
     ax_r.text(vals[0] + 18000, 0, "786.432 Werte", va="center", fontsize=9.3, fontweight="bold", color=SLATE)
@@ -388,12 +403,105 @@ def build_nano_banana_assets() -> None:
         save_pil_jpg(im, out_name, quality=85)
 
 
+def fig5_style_transfer_lindau() -> None:
+    """3-Panel-Abbildung fuer echtes PyTorch Neural Style Transfer (Lindauer Hafen + Van Gogh)."""
+    cache = SRC_DIR / "wikimedia_cache"
+    stylized_p = cache / "lindau_stylized.jpg"
+    if not stylized_p.exists():
+        print("  [SKIP] lindau_stylized.jpg not yet created.")
+        return
+    im_c = Image.open(cache / "lindau_cropped.jpg").convert("RGB")
+    im_s = Image.open(cache / "vangogh_cropped.jpg").convert("RGB")
+    im_o = Image.open(stylized_p).convert("RGB")
+
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12.4, 4.1))
+    ax1.imshow(im_c)
+    ax1.set_title("1 · Inhaltsbild\nLindauer Hafen (Bodensee & MS Schwaben)", fontsize=10.6, fontweight="bold", color=PETROL, pad=8)
+    ax1.axis("off")
+
+    ax2.imshow(im_s)
+    ax2.set_title("2 · Stilbild\nVan Gogh: Sternennacht (1888)", fontsize=10.6, fontweight="bold", color=AMBER, pad=8)
+    ax2.axis("off")
+
+    ax3.imshow(im_o)
+    ax3.set_title("3 · Neural Style Transfer\nPyTorch VGG19 (Gatys et al. 2016)", fontsize=10.6, fontweight="bold", color=TEAL, pad=8)
+    ax3.axis("off")
+
+    fig.text(
+        0.5, 0.015,
+        "Quellen: (1) Julian Herzog, Wikimedia Commons (CC BY 4.0) · (2) Vincent van Gogh, Sternennacht über der Rhône (1888, gemeinfrei) · (3) Eigene PyTorch-Berechnung",
+        ha="center", fontsize=8.4, color=SLATE, style="italic",
+    )
+    fig.tight_layout(rect=[0, 0.05, 1, 1], w_pad=1.2)
+    tmp_png = SRC_DIR / "_tmp_st.png"
+    fig.savefig(tmp_png, dpi=150, bbox_inches="tight", facecolor="#ffffff")
+    plt.close(fig)
+    im_out = Image.open(tmp_png).convert("RGB")
+    save_pil_jpg(im_out, "11-style-transfer-lindau.jpg", quality=88)
+    tmp_png.unlink(missing_ok=True)
+
+    # Webbook-Version: 2 groessere Bilder nebeneinander oben + 2 beschriftete Pfeile -> grosses 3. Ergebnisbild unten!
+    fig2 = plt.figure(figsize=(11.4, 8.6), facecolor="#ffffff")
+    # Axes coordinates [left, bottom, width, height] in figure fraction
+    ax_tl = fig2.add_axes([0.04, 0.56, 0.43, 0.36])
+    ax_tr = fig2.add_axes([0.53, 0.56, 0.43, 0.36])
+    ax_bot = fig2.add_axes([0.23, 0.07, 0.54, 0.37])
+
+    ax_tl.imshow(im_c)
+    ax_tl.set_title("1 · Inhaltsbild\nLindauer Hafen (Bodensee, Löwe, MS Schwaben & Leuchtturm)", fontsize=11.0, fontweight="bold", color=PETROL, pad=8)
+    ax_tl.axis("off")
+
+    ax_tr.imshow(im_s)
+    ax_tr.set_title("2 · Stilbild\nVincent van Gogh: Sternennacht über der Rhône (1888)", fontsize=11.0, fontweight="bold", color=AMBER, pad=8)
+    ax_tr.axis("off")
+
+    ax_bot.imshow(im_o)
+    ax_bot.set_title("3 · Ergebnis: Neural Style Transfer (PyTorch VGG19, Gatys et al. 2016)", fontsize=11.6, fontweight="bold", color=TEAL, pad=8)
+    ax_bot.axis("off")
+
+    # Two clean arrows from the two top images down to the centered result image
+    from matplotlib.patches import FancyArrowPatch
+    arr_l = FancyArrowPatch(
+        (0.27, 0.555), (0.43, 0.478),
+        transform=fig2.transFigure,
+        arrowstyle="-|>,head_length=8,head_width=5",
+        color=PETROL, lw=2.6,
+    )
+    arr_r = FancyArrowPatch(
+        (0.73, 0.555), (0.57, 0.478),
+        transform=fig2.transFigure,
+        arrowstyle="-|>,head_length=8,head_width=5",
+        color=AMBER, lw=2.6,
+    )
+    fig2.patches.extend([arr_l, arr_r])
+
+    fig2.text(0.18, 0.505, "Inhalt\n(tiefe VGG19-Schichten)", ha="center", va="center",
+              fontsize=9.8, fontweight="bold", color=PETROL,
+              bbox=dict(boxstyle="round,pad=0.32", fc="#eff6ff", ec=PETROL, lw=1.2))
+    fig2.text(0.81, 0.505, "Stil\n(Gram-Matrizen)", ha="center", va="center",
+              fontsize=9.8, fontweight="bold", color=AMBER,
+              bbox=dict(boxstyle="round,pad=0.32", fc="#fffbeb", ec=AMBER, lw=1.2))
+
+    fig2.text(
+        0.5, 0.02,
+        "Quellen: (1) Julian Herzog, Wikimedia Commons (CC BY 4.0) · (2) Vincent van Gogh, Sternennacht über der Rhône (1888, gemeinfrei) · (3) Eigene PyTorch-Berechnung",
+        ha="center", fontsize=8.8, color=SLATE, style="italic",
+    )
+    tmp_book = SRC_DIR / "_tmp_st_book.png"
+    fig2.savefig(tmp_book, dpi=150, bbox_inches="tight", facecolor="#ffffff")
+    plt.close(fig2)
+    im_book = Image.open(tmp_book).convert("RGB")
+    save_pil_jpg(im_book, "11-style-transfer-lindau-book.jpg", quality=88)
+    tmp_book.unlink(missing_ok=True)
+
+
 def main() -> None:
     print("[VL11 Figures] Generating Matplotlib figures & Nano-Banana assets ...")
     fig1_halluzination_paradoxon()
     fig2_grounding_vergleich()
     fig3_diffusion_2d()
     fig4_noise_schedule_und_bild()
+    fig5_style_transfer_lindau()
     build_nano_banana_assets()
     print("[VL11 Figures] Done.")
 

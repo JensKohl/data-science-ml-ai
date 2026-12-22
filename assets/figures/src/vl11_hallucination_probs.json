@@ -1,0 +1,71 @@
+{
+  "prefix": "Der neue Artikel ist Artikel ",
+  "blank_top8": [
+    {
+      "token": "1",
+      "prob": 0.8954
+    },
+    {
+      "token": "2",
+      "prob": 0.0296
+    },
+    {
+      "token": "3",
+      "prob": 0.0154
+    },
+    {
+      "token": "4",
+      "prob": 0.0121
+    },
+    {
+      "token": "5",
+      "prob": 0.012
+    },
+    {
+      "token": "8",
+      "prob": 0.0103
+    },
+    {
+      "token": "7",
+      "prob": 0.0102
+    },
+    {
+      "token": "6",
+      "prob": 0.0076
+    }
+  ],
+  "grounded_top8": [
+    {
+      "token": "4",
+      "prob": 0.9964
+    },
+    {
+      "token": "1",
+      "prob": 0.0016
+    },
+    {
+      "token": "3",
+      "prob": 0.0006
+    },
+    {
+      "token": "5",
+      "prob": 0.0005
+    },
+    {
+      "token": "2",
+      "prob": 0.0005
+    },
+    {
+      "token": "6",
+      "prob": 0.0001
+    },
+    {
+      "token": "8",
+      "prob": 0.0001
+    },
+    {
+      "token": "7",
+      "prob": 0.0001
+    }
+  ]
+}

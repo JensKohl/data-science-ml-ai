@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
 """
-Erzeugt die 5 technischen SVG-Diagramme fuer Vorlesung 11 und synchronisiert sie in:
+Erzeugt alle 8 technischen SVG-Diagramme fuer Vorlesung 11 mit grosser,
+hoersaaltauglicher Typografie und synchronisiert sie in:
   - assets/diagrams/
   - web/public/diagrams/
   - slides/public/diagrams/
 
-Farbpalette (kurskonsistent):
-  - Petrol / Hauptakzent: #0f5c6e (hell: #e6f2f5)
-  - Teal / Loesung / Aktiv: #1a7a6d (hell: #e6f5f2)
-  - Amber / Kontrast / Signal: #b8732a (hell: #fdf3e7)
-  - Slate / Neutral: #334155 (hell: #f1f5f9, Rand: #cbd5e1)
-  - Rot / Warnung / Risiko: #b91c1c (hell: #fef2f2, Rand: #fca5a5)
+Diagramme:
+  1. 11-gan-prinzip.drawio.svg               (NEU: Generator vs. Diskriminator + Anwendungen)
+  2. 11-latent-diffusion-pipeline.drawio.svg (vergroesserter Text)
+  3. 11-diffusion-training-inferenz.drawio.svg (vergroesserter Text)
+  4. 11-unet-vs-dit-schaltplan.drawio.svg    (Raschka-Stil U-Net vs. DiT + Flow Matching)
+  5. 11-llm-risiko-landkarte.drawio.svg      (vergroesserter Text)
+  6. 11-prompt-anatomie-alammar.drawio.svg   (NEU: Prompt-Anatomie nach Alammar & Grootendorst)
+  7. 11-grounding-architekturen.drawio.svg   (vergroesserter Text)
+  8. 11-ontologie-knowledge-graph.drawio.svg (NEU: Ontologie verknuepft heterogene Datenquellen)
 """
 
 from __future__ import annotations
 
-import shutil
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -58,35 +61,32 @@ def svg_header(w: int, h: int, title: str) -> str:
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{escape(title)}">
   <defs>
     <style>
-      text {{ font-family: {FONT}; fill: {C["ink"]}; }}
-      .title {{ font-size: 19px; font-weight: 700; fill: {C["ink"]}; }}
-      .sub {{ font-size: 12.5px; fill: {C["muted"]}; }}
-      .h3 {{ font-size: 13.5px; font-weight: 700; }}
-      .body {{ font-size: 11.5px; fill: {C["ink"]}; }}
-      .small {{ font-size: 10.5px; fill: {C["muted"]}; }}
-      .badge {{ font-size: 10.5px; font-weight: 700; }}
+      text {{ font-family: {FONT}; }}
     </style>
-    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="{C["slate"]}"/>
     </marker>
-    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="{C["petrol"]}"/>
     </marker>
-    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="{C["teal"]}"/>
     </marker>
-    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="{C["amber"]}"/>
     </marker>
-    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="{C["red"]}"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="{C["violet"]}"/>
     </marker>
   </defs>
   <rect x="0" y="0" width="{w}" height="{h}" rx="12" fill="{C["bg"]}"/>
 '''
 
 
-def rect(x: float, y: float, w: float, h: float, fill: str, stroke: str, rx: int = 10, sw: float = 1.6, dash: str = "") -> str:
+def rect(x: float, y: float, w: float, h: float, fill: str, stroke: str, rx: int = 10, sw: float = 1.7, dash: str = "") -> str:
     da = f' stroke-dasharray="{dash}"' if dash else ""
     return f'  <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{da}/>\n'
 
@@ -95,11 +95,11 @@ def text_lines(
     x: float,
     y: float,
     lines: list[str],
-    size: float = 11.5,
+    size: float = 13.5,
     weight: str = "400",
     fill: str = C["ink"],
     anchor: str = "start",
-    lh: float = 16.0,
+    lh: float = 19.0,
 ) -> str:
     out = []
     for idx, line in enumerate(lines):
@@ -110,14 +110,18 @@ def text_lines(
     return "".join(out)
 
 
-def arrow(x1: float, y1: float, x2: float, y2: float, color: str = "slate", sw: float = 2.0, dash: str = "") -> str:
+def arrow(x1: float, y1: float, x2: float, y2: float, color: str = "slate", sw: float = 2.2, dash: str = "") -> str:
     da = f' stroke-dasharray="{dash}"' if dash else ""
     return f'  <line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{C[color]}" stroke-width="{sw}"{da} marker-end="url(#arr-{color})"/>\n'
 
 
-def path_arrow(d: str, color: str = "slate", sw: float = 2.0, dash: str = "") -> str:
+def path_arrow(d: str, color: str = "slate", sw: float = 2.2, dash: str = "") -> str:
     da = f' stroke-dasharray="{dash}"' if dash else ""
     return f'  <path d="{d}" fill="none" stroke="{C[color]}" stroke-width="{sw}"{da} marker-end="url(#arr-{color})"/>\n'
+
+
+def line_dash(x1: float, y1: float, x2: float, y2: float, color: str) -> str:
+    return f'  <line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="1.8" stroke-dasharray="4,2"/>\n'
 
 
 def save_svg(filename: str, content: str) -> None:
@@ -127,233 +131,311 @@ def save_svg(filename: str, content: str) -> None:
     print(f"  [SVG] wrote {filename} ({len(content)/1024:.1f} KB)")
 
 
+def build_gan_prinzip() -> None:
+    """NEU: Generator vs. Diskriminator Duell + 4 Praxis-Anwendungen."""
+    w, h = 1080, 440
+    s = svg_header(w, h, "Funktionsprinzip eines Generative Adversarial Network (GAN)")
+    s += text_lines(28, 34, ["Generative Adversarial Networks (GANs): Das Duell zweier neuronaler Netze"], 20, "700", C["ink"])
+    s += text_lines(28, 56, ["Vorläufer: Predictability Minimization (Schmidhuber 1992) · Bild-Durchbruch: Goodfellow et al. (2014)"], 13, "400", C["muted"])
+
+    # Left: Noise -> Generator -> Fake image
+    s += rect(28, 86, 152, 90, C["slate_bg"], C["slate"], rx=10)
+    s += text_lines(104, 118, ["Zufallsvektor z"], 14.5, "700", C["slate"], anchor="middle")
+    s += text_lines(104, 142, ["z ~ N(0, I)", "(Start-Rauschen)"], 12.5, "400", C["muted"], anchor="middle", lh=17)
+
+    s += arrow(180, 131, 218, 131, "petrol")
+
+    s += rect(220, 80, 218, 102, C["petrol_bg"], C["petrol"], rx=10, sw=2.0)
+    s += text_lines(329, 108, ["Generator G"], 16, "700", C["petrol"], anchor="middle")
+    s += text_lines(329, 130, ["(„Fälscher“-Netz)"], 13, "600", C["ink"], anchor="middle")
+    s += text_lines(329, 152, ["Erzeugt künstliches", "Bild G(z) aus z"], 12.5, "400", C["muted"], anchor="middle", lh=16.5)
+
+    s += arrow(438, 131, 480, 131, "petrol")
+
+    s += rect(482, 92, 136, 78, "#ffffff", C["amber"], rx=9)
+    s += text_lines(550, 123, ["Fälschung"], 14.5, "700", C["amber"], anchor="middle")
+    s += text_lines(550, 145, ["Generiertes Bild"], 12.5, "400", C["ink"], anchor="middle")
+
+    # Real training data (bottom middle)
+    s += rect(482, 206, 136, 78, C["teal_bg"], C["teal"], rx=9)
+    s += text_lines(550, 237, ["Echte Fotos"], 14.5, "700", C["teal"], anchor="middle")
+    s += text_lines(550, 259, ["Trainingsdaten x"], 12.5, "400", C["ink"], anchor="middle")
+
+    # Both enter Discriminator
+    s += path_arrow("M 618 131 L 656 131 L 656 172 L 686 172", "amber")
+    s += path_arrow("M 618 245 L 656 245 L 656 206 L 686 206", "teal")
+
+    s += rect(688, 136, 212, 106, C["amber_bg"], C["amber"], rx=10, sw=2.0)
+    s += text_lines(794, 165, ["Diskriminator D"], 16, "700", C["amber"], anchor="middle")
+    s += text_lines(794, 187, ["(„Kunstgutachter“ / CNN)"], 12.8, "600", C["ink"], anchor="middle")
+    s += text_lines(794, 210, ["Prüft: Echt (1)", "oder Fälschung (0)?"], 12.8, "400", C["muted"], anchor="middle", lh=17)
+
+    s += arrow(900, 189, 938, 189, "red")
+
+    s += rect(940, 146, 114, 86, C["red_bg"], C["red"], rx=10)
+    s += text_lines(997, 178, ["Urteil &"], 14, "700", C["red"], anchor="middle")
+    s += text_lines(997, 198, ["Verlust"], 14, "700", C["red"], anchor="middle")
+    s += text_lines(997, 218, ["0 ... 1"], 12.5, "600", C["ink"], anchor="middle")
+
+    # Backprop feedback loop to BOTH D and G
+    s += path_arrow("M 997 232 L 997 308 L 329 308 L 329 184", "red", 2.1, dash="6,3")
+    s += path_arrow("M 794 308 L 794 244", "red", 2.1, dash="6,3")
+    s += rect(468, 294, 344, 28, "#ffffff", C["red"], rx=7, sw=1.4)
+    s += text_lines(640, 313, ["Backpropagation trainiert G & D gegeneinander"], 12.5, "700", C["red"], anchor="middle")
+
+    # Applications strip at bottom
+    s += rect(28, 342, 1026, 78, "#f8fafc", C["slate_bd"], rx=10, sw=1.3)
+    s += text_lines(46, 366, ["Typische Anwendungen:"], 13.5, "700", C["petrol"])
+    s += text_lines(220, 366, ["• Synthetische Porträts & Daten-Augmentation    • Mode: Virtual Try-On (Kleidung anprobieren)"], 13, "500", C["ink"])
+    s += text_lines(220, 392, ["• Super-Resolution (Schärfen alter Fotos)       • Bild-zu-Bild-Übersetzung (Tag ↔ Nacht, Skizze → Foto)"], 13, "500", C["ink"])
+
+    s += "</svg>\n"
+    save_svg("11-gan-prinzip.drawio.svg", s)
+
+
 def build_risiko_landkarte() -> None:
-    """Diagramm 1: 5-Phasen-Risiko-Landkarte entlang des LLM-Lebenszyklus (analog VL 06)."""
-    w, h = 1160, 490
+    """Diagramm: 5-Phasen-Risiko-Landkarte mit deutlich groesserer, hoersaaltauglicher Schrift."""
+    w, h = 1140, 540
     s = svg_header(w, h, "5-Phasen-Risiko-Landkarte entlang des LLM-Lebenszyklus")
-    s += text_lines(28, 34, ["Wo systematische LLM-Risiken entstehen: 5 Phasen vom Datenkorpus bis zum Betrieb"], 18, "700", C["ink"])
-    s += text_lines(28, 55, ["Analog zur ML-Fehler-Landkarte (VL 06): Jede Lebenszyklus-Phase erzeugt eigene Risiken und verlangt passende Gegenmaßnahmen."], 12.2, "400", C["muted"])
+    s += text_lines(24, 34, ["Wo LLM-Risiken entstehen: 5 Phasen vom Datenkorpus bis zum Betrieb"], 20, "700", C["ink"])
+    s += text_lines(24, 57, ["Analog zur ML-Fehler-Landkarte (VL 06): Jede Phase erzeugt eigene Schwächen und verlangt passende Gegenmittel."], 13.2, "400", C["muted"])
 
     phases = [
         (
-            "1 · Datenkuratierung",
-            "Web-Texte, Bücher, Code",
-            [
-                "• Inkorrekte & satirische",
-                "  Webdaten („Pizza-Kleber“)",
-                "• Historische Biases (VL 09)",
-                "• Benchmark-Kontamination",
-                "  (Data Leakage im Test)",
-            ],
-            [
-                "• Kuratierung & Filterung",
-                "• Dekontamination von",
-                "  Evaluations-Benchmarks",
-                "• Daten-Audits & Herkunft",
-            ],
+            "1 · Daten",
+            "Web-Texte & Code",
+            ["• Falsche / ironische", "  Web-Daten („Pizza“)", "• Historische Biases", "• Prüfdaten-Leakage", "  im Training"],
+            ["• Daten-Filterung", "• Dekontamination", "  von Benchmarks", "• Daten-Audits"],
         ),
         (
             "2 · Pre-Training",
-            "Next-Token-Vorhersage",
-            [
-                "• Wurzel der Extrinsic-",
-                "  Halluzinationen:",
-                "  Statistik ≠ Faktenbank",
-                "• Seltene Fakten (Singletons)",
-                "  werden geraten (T = 0!)",
-            ],
-            [
-                "• Externes Grounding:",
-                "  Markdown-Wissensbasis,",
-                "  Hybrid-RAG, GraphRAG",
-                "• Keine Fakten-Speicherung",
-                "  im Modellgewicht erwarten",
-            ],
+            "Next-Token-Ziel",
+            ["• Extrinsic-Halluzi-", "  nationen: Statistik", "  ≠ Nachschlagewerk", "• Seltene Fakten", "  werden geraten"],
+            ["• Externes Grounding", "  (Markdown, RAG,", "  Ontologie)", "• Keine Fakten im", "  Gewicht erwarten"],
         ),
         (
             "3 · Post-Training",
-            "SFT, RLHF & Alignment",
-            [
-                "• Antwortzwang: Raten bringt",
-                "  Punkte, Passen bringt 0",
-                "• Sycophancy (Zustimmen",
-                "  trotz falscher Vorgabe)",
-                "• Mode Collapse (Einheitsstil)",
-            ],
-            [
-                "• Klare Boundaries im Prompt",
-                "  („Nicht im Kontext“ erlauben)",
-                "• Verbalized Sampling für",
-                "  Antwort-Vielfalt",
-                "• Kalibrierte Belohnungen",
-            ],
+            "SFT & Alignment",
+            ["• Rate-Zwang (Raten", "  bringt Punkte)", "• Sycophancy (gibt", "  Nutzern recht)", "• Mode Collapse"],
+            ["• Boundaries erlauben", "  „Weiß ich nicht“", "• Verbalized Sampling", "  für Vielfalt", "• Kalibrierte Strafen"],
         ),
         (
-            "4 · Prompt & Kontext",
-            "Anweisung + Grounding",
-            [
-                "• Prompt-Sensitivität &",
-                "  Negations-Schwäche",
-                "• Lost in the Middle (VL 10)",
-                "• Chunking- & Retrieval-Miss",
-                "• Indirekte Prompt Injection",
-            ],
-            [
-                "• 6-Bausteine-Prompt &",
-                "  <quelle>-Delimiter",
-                "• Ganze .md-Abschnitte oder",
-                "  Hybrid Search + Reranking",
-                "• Guardrails (VL 12)",
-            ],
+            "4 · Prompt/Kontext",
+            "Eingabe & Quellen",
+            ["• Sensitivität &", "  Negations-Fehler", "• Lost in the Middle", "• Chunking-Brüche", "• Prompt Injection"],
+            ["• Klare Prompt-", "  Anatomie + <quelle>", "• Ganze Abschnitte", "  oder Hybrid-RAG", "• Guardrails (VL 12)"],
         ),
         (
-            "5 · Inferenz & Betrieb",
-            "Sampling & Multi-Turn",
-            [
-                "• Hohes T / Top-k verstärkt",
-                "  Ausreißer-Tokens",
-                "• Faithfulness-Fehler trotz",
-                "  korrekter Quelle im Kontext",
-                "• Multi-Turn-Verfall (Fehler",
-                "  verfestigen sich im Chat)",
-            ],
-            [
-                "• Niedriges T bei Fakten",
-                "• Chain-of-Verification &",
-                "  Prüfkriterien (→ Evals VL 12)",
-                "• Kontext-Reset bei",
-                "  Themenwechsel + HITL",
-            ],
+            "5 · Betrieb",
+            "Inferenz & Chat",
+            ["• Hohes T verstärkt", "  Ausreißer-Tokens", "• Faithfulness-Fehler", "  trotz Quelle", "• Multi-Turn-Verfall"],
+            ["• Niedriges T für", "  Faktenaufgaben", "• Verification / CoVe", "• Neuer Chat statt", "  Endlos-Dialog"],
         ),
     ]
 
-    col_w = 208
-    gap = 16
-    x0 = 28
+    col_w = 206
+    gap = 15
+    x0 = 24
 
     for i, (head, sub, risks, fixes) in enumerate(phases):
         x = x0 + i * (col_w + gap)
-        # Phase header box
-        s += rect(x, 76, col_w, 56, C["petrol_bg"], C["petrol"], rx=10, sw=1.8)
-        s += text_lines(x + col_w / 2, 98, [head], 13, "700", C["petrol"], anchor="middle")
-        s += text_lines(x + col_w / 2, 117, [sub], 10.8, "400", C["muted"], anchor="middle")
+        s += rect(x, 78, col_w, 60, C["petrol_bg"], C["petrol"], rx=10, sw=1.9)
+        s += text_lines(x + col_w / 2, 103, [head], 15, "700", C["petrol"], anchor="middle")
+        s += text_lines(x + col_w / 2, 124, [sub], 12.2, "400", C["muted"], anchor="middle")
 
         if i < len(phases) - 1:
-            s += arrow(x + col_w + 2, 104, x + col_w + gap - 2, 104, "petrol", 2.0)
+            s += arrow(x + col_w + 2, 108, x + col_w + gap - 2, 108, "petrol", 2.2)
 
-        # Connector down
-        s += arrow(x + col_w / 2, 132, x + col_w / 2, 150, "slate", 1.6)
+        s += arrow(x + col_w / 2, 138, x + col_w / 2, 158, "slate", 1.8)
 
         # Risk box (red)
-        s += rect(x, 152, col_w, 152, C["red_bg"], C["red_bd"], rx=9, sw=1.5)
-        s += rect(x + 10, 160, 126, 20, C["red"], C["red"], rx=6, sw=0)
-        s += text_lines(x + 18, 174, ["Typische Risiken"], 10.5, "700", "#ffffff")
-        s += text_lines(x + 10, 196, risks, 10.8, "400", C["ink"], lh=16.5)
+        s += rect(x, 160, col_w, 174, C["red_bg"], C["red_bd"], rx=9, sw=1.6)
+        s += rect(x + 10, 169, 138, 24, C["red"], C["red"], rx=6, sw=0)
+        s += text_lines(x + 18, 186, ["Typische Risiken"], 12.2, "700", "#ffffff")
+        s += text_lines(x + 10, 212, risks, 13.0, "400", C["ink"], lh=21.5)
 
-        # Countermeasure arrow
-        s += arrow(x + col_w / 2, 304, x + col_w / 2, 324, "teal", 1.7)
+        s += arrow(x + col_w / 2, 334, x + col_w / 2, 356, "teal", 1.9)
 
         # Fix box (teal)
-        s += rect(x, 326, col_w, 136, C["teal_bg"], C["teal_bd"], rx=9, sw=1.5)
-        s += rect(x + 10, 334, 148, 20, C["teal"], C["teal"], rx=6, sw=0)
-        s += text_lines(x + 18, 348, ["Wirksame Gegenmittel"], 10.5, "700", "#ffffff")
-        s += text_lines(x + 10, 370, fixes, 10.8, "400", C["ink"], lh=16.2)
+        s += rect(x, 358, col_w, 164, C["teal_bg"], C["teal_bd"], rx=9, sw=1.6)
+        s += rect(x + 10, 367, 158, 24, C["teal"], C["teal"], rx=6, sw=0)
+        s += text_lines(x + 18, 384, ["Gegenmaßnahmen"], 12.2, "700", "#ffffff")
+        s += text_lines(x + 10, 409, fixes, 12.8, "400", C["ink"], lh=20.5)
 
     s += "</svg>\n"
     save_svg("11-llm-risiko-landkarte.drawio.svg", s)
 
 
+def build_prompt_anatomie_alammar() -> None:
+    """NEU: Komplette Prompt-Anatomie (6 Kernbausteine nach Alammar & Grootendorst 2024 + 5 moderne Praxis-Ergänzungen)."""
+    w, h = 1080, 560
+    s = svg_header(w, h, "Anatomie eines präzisen Prompts: 6 Kernbausteine plus 5 moderne Praxis-Ergänzungen")
+    s += text_lines(22, 31, ["Anatomie eines präzisen Prompts (erweitert nach Alammar & Grootendorst 2024)"], 20, "700", C["ink"])
+    s += text_lines(22, 53, ["Beispiel: Recherche-Assistent (Brücke zu VL 12) · 6 Kernbausteine plus 5 bewährte Erweiterungen aus Forschung & Praxis"], 13.2, "400", C["muted"])
+
+    # Left vertical grouping: SYSTEM-PROMPT (rows 0..3) and USER-PROMPT (rows 4..5)
+    # Row geometry
+    y0 = 68
+    bh = 56
+    gap = 7
+    sys_h = 4 * bh + 3 * gap
+    usr_y = y0 + sys_h + 10
+    usr_h = 2 * bh + 1 * gap
+
+    # System-Prompt side rail & soft container
+    s += rect(18, y0 - 4, 1044, sys_h + 8, "#f8fafc", C["petrol_bd"], rx=10, sw=1.4, dash="5,3")
+    s += rect(24, y0 + 2, 34, sys_h - 4, C["petrol"], C["petrol"], rx=7, sw=0)
+    s += f'<text x="46" y="{y0 + sys_h / 2:.1f}" transform="rotate(-90 46 {y0 + sys_h / 2:.1f})" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">SYSTEM-PROMPT</text>\n'
+
+    # User-Prompt side rail & soft container
+    s += rect(18, usr_y - 4, 1044, usr_h + 8, "#fffbeb", C["amber_bd"], rx=10, sw=1.4, dash="5,3")
+    s += rect(24, usr_y + 2, 34, usr_h - 4, C["amber"], C["amber"], rx=7, sw=0)
+    s += f'<text x="46" y="{usr_y + usr_h / 2:.1f}" transform="rotate(-90 46 {usr_y + usr_h / 2:.1f})" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">USER-PROMPT</text>\n'
+
+    sys_blocks = [
+        ("1 · Rolle & Zielgruppe", C["petrol"], C["petrol_bg"],
+         ["„Du bist ein wissenschaftlicher Recherche-", "Assistent für Studierende (sachlich, knapp).“"],
+         ["Legt Fachperspektive,", "Sprachniveau & Stil fest."]),
+        ("2 · Harte Grenzen", C["red"], C["red_bg"],
+         ["„Nutze nur <quelle>. Fehlt ein Beleg, antworte:", "‚Nicht in den Quellen belegt.‘“"],
+         ["Stoppt den Rate-Zwang", "(Boundaries)."]),
+        ("3 · Beispiele (Few-Shot)", C["violet"], C["violet_bg"],
+         ["„✅ GUT: ‚96,5 % Accuracy [Quelle 2]‘", "❌ SCHLECHT: ‚Studien zeigen gute Werte‘“"],
+         ["Zeigt Qualitätsmaßstab", "und typische Fehler."]),
+        ("4 · Format & Prüfung", C["slate"], C["slate_bg"],
+         ["„JSON (kernaussage, quelle_id, grenze);", "max. 120 Wörter, Beleg je Aussage.“"],
+         ["Maschinenlesbar & klar", "überprüfbar (Evals)."]),
+    ]
+
+    usr_blocks = [
+        ("5 · Kontext & <quelle>", C["amber"], C["amber_bg"],
+         ["„<quelle> [3 Fachartikel-Abstracts zu KI in", "der medizinischen Bilddiagnostik] </quelle>“"],
+         ["Kapselt Fremddaten", "gegen Prompt Injection."]),
+        ("6 · Präzise Aufgabe", C["teal"], C["teal_bg"],
+         ["„Vergleiche die 3 Quellen zu Stärken & Grenzen", "von CNNs und benenne offene Widersprüche.“"],
+         ["Klares Ziel ohne", "Interpretationsspielraum."]),
+    ]
+
+    def draw_rows(rows, start_y):
+        out = ""
+        yy = start_y
+        for label, col, bg, ex_lines, desc_lines in rows:
+            out += rect(66, yy, 198, bh, col, col, rx=8, sw=0)
+            out += text_lines(165, yy + 33, [label], 13.8, "700", "#ffffff", anchor="middle")
+
+            out += rect(272, yy, 488, bh, bg, col, rx=8, sw=1.5)
+            out += text_lines(285, yy + 24, ex_lines, 13.4, "600", C["ink"], lh=19.5)
+
+            out += arrow(762, yy + bh / 2, 786, yy + bh / 2, "slate", 1.8)
+
+            out += rect(788, yy, 266, bh, "#ffffff", C["slate_bd"], rx=8, sw=1.3)
+            out += text_lines(800, yy + 24, desc_lines, 13.4, "500", C["slate"], lh=19.5)
+            yy += bh + gap
+        return out
+
+    s += draw_rows(sys_blocks, y0)
+    s += draw_rows(usr_blocks, usr_y)
+
+    # Bottom bar: 5 modern practice additions explicitly highlighted!
+    bar_y = usr_y + usr_h + 14
+    s += rect(18, bar_y, 1044, 72, C["teal_bg"], C["teal"], rx=10, sw=1.7)
+    s += text_lines(34, bar_y + 22, ["+ 5 BEWÄHRTE ERWEITERUNGEN AUS FORSCHUNG & PRAXIS (Quellen im Webbook):"], 13.4, "700", C["teal"])
+
+    pills = [
+        ("① System- vs. User-Trennung", 198, C["petrol"]),
+        ("② <quelle>-Delimiter", 172, C["amber"]),
+        ("③ JSON-Schema Output", 190, C["slate"]),
+        ("④ Context Engineering", 192, C["teal"]),
+        ("⑤ Self-Consistency / CoVe", 216, C["violet"]),
+    ]
+    px = 34
+    for plabel, pw, pcol in pills:
+        s += rect(px, bar_y + 32, pw, 30, pcol, pcol, rx=7, sw=0)
+        s += text_lines(px + pw / 2, bar_y + 52, [plabel], 12.6, "700", "#ffffff", anchor="middle")
+        px += pw + 11
+
+    s += "</svg>\n"
+    save_svg("11-prompt-anatomie-alammar.drawio.svg", s)
+
+
 def build_grounding_architekturen() -> None:
-    """Diagramm 2: Die 4 Grounding-Architekturen im Vergleich (2026)."""
-    w, h = 1160, 480
-    s = svg_header(w, h, "Die 4 Grounding-Architekturen im Vergleich (Stand 2026)")
-    s += text_lines(28, 34, ["Wissensanbindung (Grounding) 2026: Vier Architekturen von 0 € bis Enterprise"], 18, "700", C["ink"])
-    s += text_lines(28, 55, ["Gemeinsames Ziel: Fakten liegen außerhalb der Modellgewichte. Wahl richtet sich nach Datenmenge, Kosten, Struktur und Latenz."], 12.2, "400", C["muted"])
+    """Diagramm: 4 Grounding-Architekturen mit groesserem, klar lesbarem Text."""
+    w, h = 1140, 520
+    s = svg_header(w, h, "Vier Grounding-Architekturen im Vergleich")
+    s += text_lines(24, 34, ["Wissensanbindung (Grounding): Vier Architekturen im Vergleich"], 20, "700", C["ink"])
+    s += text_lines(24, 57, ["Gemeinsames Ziel: Fakten liegen außerhalb der Modellgewichte. Wahl hängt von Datenmenge, Kosten und Struktur ab."], 13.2, "400", C["muted"])
 
     cards = [
         (
-            "1 · Long-Context Stuffing",
-            "Komplette Dateien im Prompt",
-            C["slate"],
-            C["slate_bg"],
-            C["slate_bd"],
+            "1 · Long-Context",
+            "Dateien direkt im Prompt",
+            C["slate"], C["slate_bg"], C["slate_bd"],
             ["Dokumente (< 100 S.)", "direkt in <quelle>", "128k–1M Kontext", "LLM antwortet"],
-            "Kosten: 0 € DB, hohe Token-Kosten",
-            "Ideal: Ad-hoc-Analyse kleiner Pakete",
-            "Grenze: Lost in the Middle, skaliert nicht",
+            "Kosten: 0 € DB, hohe Tokens",
+            "Ideal: Ad-hoc / Datei-Upload",
+            "Grenze: Lost in the Middle",
         ),
         (
             "2 · Markdown-Ordner",
-            "index.md + Abschnitte (kein Chunking)",
-            C["teal"],
-            C["teal_bg"],
-            C["teal_bd"],
-            ["Ordner mit .md-Dateien", "index.md + Stichwort/grep", "Ganzer Abschnitt geladen", "LLM mit <quelle>"],
-            "Kosten: ~0 € (Git / Dateisystem)",
-            "Ideal: Studien-, Team- & KMU-Wikis",
-            "Ausblick VL 12: AGENTS.md + Agentic Search",
+            "index.md ohne Chunking",
+            C["teal"], C["teal_bg"], C["teal_bd"],
+            ["Ordner mit .md-Dateien", "index.md + Stichwort", "Ganzer Abschnitt geladen", "LLM mit <quelle>"],
+            "Kosten: ~0 € (Git / Ordner)",
+            "Ideal: Team- & KMU-Wikis",
+            "VL 12: AGENTS.md + Agent",
         ),
         (
-            "3 · Vektor- & Hybrid-RAG",
-            "Chunking + Embeddings (VL 03)",
-            C["petrol"],
-            C["petrol_bg"],
-            C["petrol_bd"],
-            ["Dokumente → Chunks", "Embeddings + BM25 Index", "Top-k + Reranker", "LLM mit Top-k Chunks"],
-            "Kosten: Cloud-DB + Re-Indexing",
-            "Ideal: 100.000+ PDFs & Synonym-Suche",
-            "Grenze: Starres Chunking zerreißt Kontext",
+            "3 · Vektor-/Hybrid-RAG",
+            "Chunks + Embeddings",
+            C["petrol"], C["petrol_bg"], C["petrol_bd"],
+            ["Text → fixe Chunks", "Embeddings + BM25", "Top-k + Reranker", "LLM mit Top-k Chunks"],
+            "Kosten: Cloud-DB + Wartung",
+            "Ideal: 100.000+ Dokumente",
+            "Grenze: Zerschnittene Chunks",
         ),
         (
-            "4 · Ontologie / GraphRAG",
-            "Entitäten, Relationen & Regeln",
-            C["amber"],
-            C["amber_bg"],
-            C["amber_bd"],
-            ["Texte → Entitäten-Graph", "(Gesetz)→[ersetzt]→(Art.)", "Multi-Hop-Graphsuche", "LLM mit Teilgraph"],
-            "Kosten: Hoher Schema-/Pflegeaufwand",
-            "Ideal: Recht, Medizin, Lieferketten",
-            "Stärke: Globale & Multi-Hop-Fragen",
+            "4 · Ontologie / Graph",
+            "Entitäten & Relationen",
+            C["amber"], C["amber_bg"], C["amber_bd"],
+            ["Heterogene Quellen", "Entitäten + Relationen", "Multi-Hop-Graphsuche", "LLM mit Teilgraph"],
+            "Kosten: Hoher Schema-Aufwand",
+            "Ideal: Recht, Medizin, Kette",
+            "Stärke: Quellen übergreifend",
         ),
     ]
 
-    cw = 264
-    gap = 16
-    x0 = 28
+    cw = 262
+    gap = 14
+    x0 = 24
 
     for idx, (title, sub, col, bg, bd, steps, c1, c2, c3) in enumerate(cards):
         x = x0 + idx * (cw + gap)
-        s += rect(x, 76, cw, 376, "#ffffff", bd, rx=11, sw=1.7)
-        s += rect(x, 76, cw, 54, bg, bd, rx=11, sw=1.7)
-        s += text_lines(x + cw / 2, 99, [title], 13.5, "700", col, anchor="middle")
-        s += text_lines(x + cw / 2, 118, [sub], 10.8, "400", C["muted"], anchor="middle")
+        s += rect(x, 76, cw, 408, "#ffffff", bd, rx=11, sw=1.8)
+        s += rect(x, 76, cw, 58, bg, bd, rx=11, sw=1.8)
+        s += text_lines(x + cw / 2, 101, [title], 15, "700", col, anchor="middle")
+        s += text_lines(x + cw / 2, 122, [sub], 12.2, "400", C["muted"], anchor="middle")
 
-        # 4 miniature pipeline boxes
-        by = 144
+        by = 148
         for si, st in enumerate(steps):
             bfill = bg if si == 3 else "#f8fafc"
             bstr = col if si == 3 else C["slate_bd"]
-            fw = "700" if si == 3 else "500"
-            s += rect(x + 18, by, cw - 36, 32, bfill, bstr, rx=7, sw=1.3)
-            s += text_lines(x + cw / 2, by + 20, [st], 11.2, fw, col if si == 3 else C["ink"], anchor="middle")
+            fw = "700" if si == 3 else "600"
+            s += rect(x + 14, by, cw - 28, 36, bfill, bstr, rx=7, sw=1.4)
+            s += text_lines(x + cw / 2, by + 23, [st], 13.0, fw, col if si == 3 else C["ink"], anchor="middle")
             if si < 3:
-                s += arrow(x + cw / 2, by + 32, x + cw / 2, by + 48, "slate", 1.5)
-            by += 49
+                s += arrow(x + cw / 2, by + 36, x + cw / 2, by + 53, "slate", 1.7)
+            by += 54
 
-        # Summary strip at bottom
-        s += rect(x + 12, 344, cw - 24, 96, "#f8fafc", C["slate_bd"], rx=8, sw=1.1)
-        s += text_lines(x + 20, 365, [c1], 10.5, "700", col)
-        s += text_lines(x + 20, 386, [c2], 10.5, "400", C["ink"])
-        s += text_lines(x + 20, 407, [c3], 10.5, "400", C["muted"])
-        if idx == 3:
-            pass
+        s += rect(x + 10, 366, cw - 20, 108, "#f8fafc", C["slate_bd"], rx=8, sw=1.2)
+        s += text_lines(x + 18, 390, [c1], 12.2, "700", col)
+        s += text_lines(x + 18, 416, [c2], 12.2, "500", C["ink"])
+        s += text_lines(x + 18, 442, [c3], 12.2, "400", C["muted"])
 
-    # Bottom caution note
     s += text_lines(
-        580,
-        469,
-        ["Wichtig bei allen 4 Ansätzen: Grounding senkt Halluzinationen drastisch, schließt Faithfulness-Fehler aber nie vollständig aus."],
-        11.2,
+        570,
+        506,
+        ["Wichtig bei allen 4 Ansätzen: Grounding senkt Halluzinationen stark, schließt Faithfulness-Fehler aber nie völlig aus."],
+        12.8,
         "700",
         C["red"],
         anchor="middle",
@@ -362,345 +444,333 @@ def build_grounding_architekturen() -> None:
     save_svg("11-grounding-architekturen.drawio.svg", s)
 
 
-def build_diffusion_training_inferenz() -> None:
-    """Diagramm 3: Diffusion Schritt fuer Schritt: Training (oben) vs. Inferenz (unten)."""
-    w, h = 1160, 500
-    s = svg_header(w, h, "Diffusion Schritt für Schritt: Training vs. Inferenz")
-    s += text_lines(28, 32, ["Diffusion Schritt für Schritt: Rauschen erkennen lernen (Training) und rückwärts anwenden (Inferenz)"], 17.5, "700", C["ink"])
-    s += text_lines(28, 53, ["Leitbild: Ein Tropfen Tinte löst sich leicht im Wasser auf (Forward). Das Netz lernt, pro Schritt einen kleinen Hauch Nebel zurückzunehmen."], 12.0, "400", C["muted"])
+def build_ontologie_knowledge_graph() -> None:
+    """NEU: Zeigt, wie eine Ontologie verschiedenste heterogene Datenquellen verknuepft."""
+    w, h = 1080, 470
+    s = svg_header(w, h, "Ontologie und Knowledge Graph verknüpfen heterogene Datenquellen")
+    s += text_lines(26, 33, ["Ontologie & Knowledge Graph: Verschiedenste Datenquellen fachlich verknüpfen"], 19.5, "700", C["ink"])
+    s += text_lines(26, 55, ["Eine Ontologie definiert feste Begriffe (Klassen), Relationen und Regeln und schlägt Brücken zwischen getrennten Datensilos."], 12.8, "400", C["muted"])
 
-    # --- ROW 1: TRAINING ---
-    s += rect(24, 72, 1112, 194, C["petrol_bg"], C["petrol_bd"], rx=12, sw=1.6)
-    s += rect(38, 84, 330, 24, C["petrol"], C["petrol"], rx=6, sw=0)
-    s += text_lines(50, 100, ["PHASE 1 · TRAINING (millionenfach wiederholt)"], 11.5, "700", "#ffffff")
-    s += text_lines(382, 100, ["Ein direkter Rausch-Schritt pro Trainingsbild: keine 50er-Schleife nötig!"], 11.2, "600", C["petrol"])
-
-    t_boxes = [
-        (40, 122, 165, 118, "#ffffff", C["petrol"], "1 · Echtes Bild + Text", ["Foto x₀ → eingefrorener", "VAE → Latent z₀", "(64×64×4) + Text c"]),
-        (232, 122, 200, 118, "#ffffff", C["amber"], "2 · Bekanntes Rauschen ε", ["Ziehe Zufalls-Schritt t ∈ [1, T]", "und Gauß-Rauschen ε.", "Mische direkt in 1 Schritt:", "z_t = √ᾱ_t·z₀ + √(1-ᾱ_t)·ε"]),
-        (460, 122, 205, 118, C["amber_bg"], C["amber"], "3 · Diffusionsnetz ε_θ", ["U-Net oder DiT erhält:", "(z_t, Zeitschritt t, CLIP(c)).", "15 % Text leer → lernt CFG.", "Schätzt Rauschen ε̂!"]),
-        (693, 122, 195, 118, C["red_bg"], C["red"], "4 · MSE-Verlust (VL 04)", ["Vergleiche geschätztes", "mit echtem Rauschen:", "L = || ε − ε̂ ||²", "Einfacher Regressions-Loss!"]),
-        (916, 122, 204, 118, C["teal_bg"], C["teal"], "5 · Backprop (VL 07)", ["Gradienten berechnen &", "Gewichte θ per AdamW", "aktualisieren.", "(VAE & CLIP bleiben fest!)"]),
+    # Left column: 4 heterogeneous sources
+    sources = [
+        ("PDF · Gesetze", "EU AI Act & DSGVO", C["petrol"], C["petrol_bg"]),
+        ("SQL · Datenbank", "Kunden- & Kreditdaten", C["teal"], C["teal_bg"]),
+        ("Markdown · Wiki", "Modell-Dokumentation", C["amber"], C["amber_bg"]),
+        ("Berichte · Logs", "Audit- & Fehlerprotokolle", C["violet"], C["violet_bg"]),
     ]
-    for i, (bx, by, bw, bh, fill, strk, head, lines) in enumerate(t_boxes):
-        s += rect(bx, by, bw, bh, fill, strk, rx=9, sw=1.6)
-        s += text_lines(bx + bw / 2, by + 24, [head], 12, "700", strk, anchor="middle")
-        s += text_lines(bx + 11, by + 46, lines, 10.6, "400", C["ink"], lh=16.5)
-        if i < len(t_boxes) - 1:
-            nx = t_boxes[i + 1][0]
-            s += arrow(bx + bw + 2, by + bh / 2, nx - 2, by + bh / 2, "petrol", 2.0)
+    sy = 84
+    for title, sub, col, bg in sources:
+        s += rect(26, sy, 212, 74, bg, col, rx=10, sw=1.7)
+        s += text_lines(132, sy + 32, [title], 14, "700", col, anchor="middle")
+        s += text_lines(132, sy + 54, [sub], 12.2, "400", C["ink"], anchor="middle")
+        s += arrow(238, sy + 37, 294, sy + 37, "slate", 2.0)
+        sy += 88
 
-    # --- ROW 2: INFERENZ ---
-    s += rect(24, 284, 1112, 198, C["teal_bg"], C["teal_bd"], rx=12, sw=1.6)
-    s += rect(38, 296, 360, 24, C["teal"], C["teal"], rx=6, sw=0)
-    s += text_lines(50, 312, ["PHASE 2 · INFERENZ / BILDERZEUGUNG (20–50 Schritte)"], 11.5, "700", "#ffffff")
-    s += text_lines(412, 312, ["Alle Gewichte eingefroren: schrittweises Entrauschen aus reinem Zufall"], 11.2, "600", C["teal"])
+    # Center: Ontology + Knowledge Graph Container
+    s += rect(296, 80, 500, 344, "#fafcfe", C["petrol_bd"], rx=12, sw=1.8, dash="6,3")
+    s += rect(312, 92, 468, 30, C["petrol_bg"], C["petrol"], rx=7, sw=1.3)
+    s += text_lines(546, 112, ["Gemeinsame Ontologie (Klassen, Relationen & Regeln)"], 13.5, "700", C["petrol"], anchor="middle")
 
-    i_boxes = [
-        (40, 336, 178, 120, "#ffffff", C["slate"], "1 · Start: Reines Rauschen", ["Ziehe Zufalls-Latent", "z_T ~ N(0, I) (100 % Schnee)", "+ Nutzer-Prompt c", "über CLIP-Encoder"]),
-        (250, 336, 224, 120, C["amber_bg"], C["amber"], "2 · Netz schätzt Rauschen", ["Trainiertes U-Net / DiT", "schätzt Rauschanteil ε̂", "mit Cross-Attention auf Text", "+ Guidance Scale w (CFG)"]),
-        (506, 336, 214, 120, "#ffffff", C["teal"], "3 · Scheduler zieht ab", ["Entfernt kleinen Rauschanteil:", "z_t → z_{t−1} (erst grobe", "Formen, dann Textur &", "feine Details)"]),
-        (752, 336, 170, 120, "#ffffff", C["petrol"], "4 · VAE-Decoder", ["Entpackt fertiges", "Latent z₀ (64×64×4)", "8× größer zurück in", "scharfe Pixel"]),
-        (952, 336, 168, 120, C["petrol_bg"], C["petrol"], "5 · Fertiges Bild", ["Hochauflösendes Bild", "(z. B. 512×512×3", "oder 1024×1024×3)", "passend zum Prompt"]),
-    ]
-    for i, (bx, by, bw, bh, fill, strk, head, lines) in enumerate(i_boxes):
-        s += rect(bx, by, bw, bh, fill, strk, rx=9, sw=1.6)
-        s += text_lines(bx + bw / 2, by + 24, [head], 12, "700", strk, anchor="middle")
-        s += text_lines(bx + 11, by + 46, lines, 10.6, "400", C["ink"], lh=16.5)
-        if i < len(i_boxes) - 1:
-            nx = i_boxes[i + 1][0]
-            s += arrow(bx + bw + 2, by + bh / 2, nx - 2, by + bh / 2, "teal", 2.0)
+    # Graph Nodes (clean non-overlapping layout)
+    # Top-left node: Kreditmodell (SQL + Wiki)
+    s += rect(322, 150, 178, 56, C["amber_bg"], C["amber"], rx=28, sw=1.8)
+    s += text_lines(411, 174, ["Kreditmodell v2"], 13.5, "700", C["amber"], anchor="middle")
+    s += text_lines(411, 193, ["(Klasse: KI-System)"], 11.5, "400", C["ink"], anchor="middle")
 
-    # Feedback loop arrow from Box 3 back to Box 2 (20-50x)
-    s += path_arrow("M 613 456 L 613 472 L 362 472 L 362 458", "amber", 2.1, dash="5,3")
-    s += rect(418, 461, 146, 19, C["amber_bg"], C["amber"], rx=6, sw=1.1)
-    s += text_lines(491, 474, ["20–50 × wiederholen"], 10.5, "700", C["amber"], anchor="middle")
+    # Top-right node: EU AI Act Anhang III (PDF)
+    s += rect(590, 150, 186, 56, C["petrol_bg"], C["petrol"], rx=28, sw=1.8)
+    s += text_lines(683, 174, ["Hochrisiko-KI"], 13.5, "700", C["petrol"], anchor="middle")
+    s += text_lines(683, 193, ["(Anhang III Nr. 5b)"], 11.5, "400", C["ink"], anchor="middle")
+
+    # Edge: Kreditmodell -[unterliegt]-> Hochrisiko-KI
+    s += arrow(500, 178, 588, 178, "petrol", 2.0)
+    s += text_lines(544, 169, ["unterliegt"], 11.8, "700", C["petrol"], anchor="middle")
+
+    # Bottom-left node: Alter / Proxy-Merkmal (SQL + Audit)
+    s += rect(322, 316, 178, 56, C["teal_bg"], C["teal"], rx=28, sw=1.8)
+    s += text_lines(411, 340, ["Proxy-Bias-Risiko"], 13.5, "700", C["teal"], anchor="middle")
+    s += text_lines(411, 359, ["(SQL + Audit-Log)"], 11.5, "400", C["ink"], anchor="middle")
+
+    # Bottom-right node: Art. 4a VO 2026/1744 (PDF)
+    s += rect(590, 316, 186, 56, C["violet_bg"], C["violet"], rx=28, sw=1.8)
+    s += text_lines(683, 340, ["Art. 4a EU AI Act"], 13.5, "700", C["violet"], anchor="middle")
+    s += text_lines(683, 359, ["(Bias-Prüfung erlaubt)"], 11.5, "400", C["ink"], anchor="middle")
+
+    # Vertical edges
+    s += arrow(411, 206, 411, 314, "teal", 2.0)
+    s += text_lines(420, 265, ["zeigt im Audit"], 11.8, "700", C["teal"])
+
+    s += arrow(683, 206, 683, 314, "violet", 2.0)
+    s += text_lines(692, 265, ["verlangt"], 11.8, "700", C["violet"])
+
+    # Horizontal bottom edge
+    s += arrow(500, 344, 588, 344, "amber", 2.0)
+    s += text_lines(544, 334, ["prüfbar nach"], 11.8, "700", C["amber"], anchor="middle")
+
+    # Bottom caption inside graph box
+    s += text_lines(546, 405, ["Multi-Hop-Antwort über 4 verschiedene Quellen hinweg!"], 12.5, "700", C["petrol"], anchor="middle")
+
+    # Right column: LLM Grounded Output
+    s += arrow(796, 252, 836, 252, "teal", 2.4)
+    s += rect(838, 128, 216, 248, C["teal_bg"], C["teal"], rx=11, sw=1.9)
+    s += text_lines(946, 158, ["Multi-Hop-Abfrage"], 14.5, "700", C["teal"], anchor="middle")
+    s += text_lines(946, 184, ["„Welche unserer Modelle", "zeigen Bias-Signale und", "welche Rechtsgrundlage", "erlaubt ihre Prüfung?“"], 12.2, "600", C["ink"], anchor="middle", lh=18)
+    s += rect(852, 266, 188, 94, "#ffffff", C["teal_bd"], rx=8, sw=1.3)
+    s += text_lines(862, 288, ["✓ Verknüpft SQL, Wiki,", "  Audit & PDF sauber", "✓ Konsistente Begriffe", "✗ Hoher Pflegeaufwand"], 12.0, "500", C["ink"], lh=18.5)
 
     s += "</svg>\n"
-    save_svg("11-diffusion-training-inferenz.drawio.svg", s)
+    save_svg("11-ontologie-knowledge-graph.drawio.svg", s)
 
 
 def build_latent_diffusion_pipeline() -> None:
-    """Diagramm 4: Die 3 Bausteine von Latent Diffusion (CLIP + Latent Denoiser + VAE, 48x kleiner)."""
-    w, h = 1160, 440
+    """Diagramm: Latent Diffusion mit deutlich groesserer, hoersaaltauglicher Schrift."""
+    w, h = 1040, 475
     s = svg_header(w, h, "Latent-Diffusion-Gesamtarchitektur: CLIP, Latent-Raum und VAE")
-    s += text_lines(28, 32, ["Latent Diffusion (Rombach et al. 2022): Drei neuronale Netze arbeiten zusammen"], 18, "700", C["ink"])
-    s += text_lines(28, 53, ["Phase 0 (vorab trainiert & eingefroren): CLIP übersetzt Text, VAE komprimiert Pixel um Faktor 48. Nur der Entrauscher läuft iterativ."], 12.0, "400", C["muted"])
+    s += text_lines(20, 34, ["Latent Diffusion (Rombach et al. 2022): Drei Netze arbeiten zusammen"], 21, "700", C["ink"])
+    s += text_lines(20, 57, ["Eingefroren: CLIP (Text) & VAE (48× Kompression). Nur der Entrauscher läuft in der Schleife."], 14.2, "400", C["muted"])
 
-    # TOP PATH: Text Conditioning (Amber)
-    s += rect(34, 82, 210, 82, C["amber_bg"], C["amber"], rx=10, sw=1.6)
-    s += text_lines(139, 106, ["① Text-Prompt"], 13, "700", C["amber"], anchor="middle")
-    s += text_lines(139, 126, ["„Historische Bibliothek", "im warmen Lampenlicht“"], 11, "400", C["ink"], anchor="middle", lh=16)
+    # TOP PATH: Text Conditioning
+    s += rect(20, 80, 208, 92, C["amber_bg"], C["amber"], rx=10, sw=1.9)
+    s += text_lines(124, 108, ["① Text-Prompt"], 16, "700", C["amber"], anchor="middle")
+    s += text_lines(124, 134, ["„Bibliothek im", "Lampenlicht“"], 14.2, "500", C["ink"], anchor="middle", lh=20)
 
-    s += arrow(244, 123, 294, 123, "amber", 2.0)
+    s += arrow(228, 126, 266, 126, "amber", 2.4)
 
-    s += rect(296, 82, 266, 82, C["amber_bg"], C["amber"], rx=10, sw=1.8)
-    s += text_lines(429, 105, ["② Text-Encoder (CLIP / T5)"], 13, "700", C["amber"], anchor="middle")
-    s += text_lines(429, 125, ["Eingefroren (vorab kontrastiv trainiert)", "Tokens → Bedeutungsvektoren (77 × 768)"], 10.8, "400", C["ink"], anchor="middle", lh=16)
+    s += rect(268, 80, 276, 92, C["amber_bg"], C["amber"], rx=10, sw=2.0)
+    s += text_lines(406, 108, ["② CLIP / T5 (fest)"], 16, "700", C["amber"], anchor="middle")
+    s += text_lines(406, 134, ["Text → Bedeutungs-", "vektoren (77 × 768)"], 14.2, "500", C["ink"], anchor="middle", lh=20)
 
-    # Cross-Attention arrow down into Latent Denoiser
-    s += path_arrow("M 562 123 L 622 123 L 622 204", "amber", 2.2)
-    s += rect(572, 148, 168, 38, "#ffffff", C["amber"], rx=7, sw=1.3)
-    s += text_lines(656, 164, ["Cross-Attention (VL 10)"], 11, "700", C["amber"], anchor="middle")
-    s += text_lines(656, 179, ["steuert jeden Schritt + CFG"], 10.2, "400", C["muted"], anchor="middle")
+    # Cross-Attention down
+    s += path_arrow("M 544 126 L 584 126 L 584 212", "amber", 2.4)
+    s += rect(552, 148, 174, 48, "#ffffff", C["amber"], rx=7, sw=1.5)
+    s += text_lines(639, 169, ["Cross-Attention"], 14.0, "700", C["amber"], anchor="middle")
+    s += text_lines(639, 188, ["steuert + CFG"], 13.0, "500", C["muted"], anchor="middle")
 
-    # Efficiency Callout Box (top right)
-    s += rect(776, 82, 350, 82, C["petrol_bg"], C["petrol"], rx=10, sw=1.5, dash="5,3")
-    s += text_lines(951, 104, ["Warum der Latent-Raum? (48× weniger Rechenlast)"], 12, "700", C["petrol"], anchor="middle")
-    s += text_lines(
-        951,
-        124,
-        [
-            "Pixelraum: 512 × 512 × 3 = 786.432 Werte",
-            "Latent-Raum:  64 × 64 × 4 =  16.384 Werte (48× kleiner!)",
-        ],
-        10.8,
-        "500",
-        C["ink"],
-        anchor="middle",
-        lh=17,
-    )
+    # Efficiency box (top right)
+    s += rect(742, 80, 278, 92, C["petrol_bg"], C["petrol"], rx=10, sw=1.7, dash="5,3")
+    s += text_lines(881, 107, ["48× Latent-Trick"], 15.8, "700", C["petrol"], anchor="middle")
+    s += text_lines(881, 133, ["Pixel:  786.432 Werte", "Latent:  16.384 Werte"], 14.2, "600", C["ink"], anchor="middle", lh=21)
 
-    # BOTTOM PATH: Latent Space & Image (Petrol / Teal)
-    # Dashed Latent Space container
-    s += rect(278, 196, 514, 152, "#f8fafc", C["petrol_bd"], rx=12, sw=1.6, dash="6,4")
-    s += text_lines(294, 215, ["KOMPRIMIERTER LATENT-RAUM (64 × 64 × 4)"], 11, "700", C["petrol"])
+    # BOTTOM PATH: Latent Space & Image
+    s += rect(248, 206, 468, 178, "#f8fafc", C["petrol_bd"], rx=12, sw=1.8, dash="6,4")
+    s += text_lines(264, 229, ["KOMPRIMIERTER LATENT-RAUM (64 × 64 × 4)"], 14.0, "700", C["petrol"])
 
-    s += rect(34, 224, 210, 108, C["slate_bg"], C["slate_bd"], rx=10, sw=1.6)
-    s += text_lines(139, 248, ["③ Start-Rauschen z_T"], 13, "700", C["slate"], anchor="middle")
-    s += text_lines(139, 269, ["Zufälliges Gauß-Rauschen", "direkt im 64×64×4-Format", "(kein pixelgroßes Rauschen!)"], 10.8, "400", C["ink"], anchor="middle", lh=16)
+    s += rect(20, 244, 198, 122, C["slate_bg"], C["slate_bd"], rx=10, sw=1.8)
+    s += text_lines(119, 273, ["③ Schnee z_T"], 15.8, "700", C["slate"], anchor="middle")
+    s += text_lines(119, 300, ["Gauß-Rauschen", "N(0, I) direkt in", "64 × 64 × 4"], 14.0, "500", C["ink"], anchor="middle", lh=20)
 
-    s += arrow(244, 278, 294, 278, "petrol", 2.0)
+    s += arrow(218, 305, 260, 305, "petrol", 2.4)
 
-    s += rect(296, 226, 246, 106, C["petrol_bg"], C["petrol"], rx=10, sw=1.8)
-    s += text_lines(419, 250, ["④ Entrauscher (U-Net / DiT)"], 13, "700", C["petrol"], anchor="middle")
-    s += text_lines(419, 271, ["Schätzt Rauschen ε̂(z_t, t, c)", "mit Zeitschritt t & Text-Vektor.", "Einziges Netz im Loop!"], 10.8, "400", C["ink"], anchor="middle", lh=16)
+    s += rect(262, 246, 224, 120, C["petrol_bg"], C["petrol"], rx=10, sw=2.0)
+    s += text_lines(374, 275, ["④ Entrauscher"], 15.8, "700", C["petrol"], anchor="middle")
+    s += text_lines(374, 302, ["U-Net / DiT schätzt", "Rauschen ε̂(z_t,t,c)", "(einziges Loop-Netz)"], 13.8, "500", C["ink"], anchor="middle", lh=20)
 
-    s += arrow(542, 278, 578, 278, "petrol", 2.0)
+    s += arrow(486, 305, 514, 305, "petrol", 2.4)
 
-    s += rect(580, 226, 194, 106, C["teal_bg"], C["teal"], rx=10, sw=1.7)
-    s += text_lines(677, 250, ["⑤ Scheduler (Sampler)"], 13, "700", C["teal"], anchor="middle")
-    s += text_lines(677, 271, ["Zieht Rauschen ab:", "z_T → … → z₀", "(20–50 Schritte)"], 10.8, "400", C["ink"], anchor="middle", lh=16)
+    s += rect(516, 246, 184, 120, C["teal_bg"], C["teal"], rx=10, sw=1.9)
+    s += text_lines(608, 275, ["⑤ Scheduler"], 15.8, "700", C["teal"], anchor="middle")
+    s += text_lines(608, 302, ["Zieht Rauschen ab:", "z_T → … → z₀", "(20–50 Schritte)"], 13.8, "500", C["ink"], anchor="middle", lh=20)
 
-    # Loop back inside latent space
-    s += path_arrow("M 677 332 L 677 362 L 419 362 L 419 334", "teal", 2.0, dash="5,3")
-    s += rect(486, 352, 126, 20, "#ffffff", C["teal"], rx=6, sw=1.1)
-    s += text_lines(549, 366, ["t = T → 0"], 10.8, "700", C["teal"], anchor="middle")
+    # Loop back
+    s += path_arrow("M 608 366 L 608 402 L 374 402 L 374 368", "teal", 2.4, dash="5,3")
+    s += rect(418, 389, 150, 26, "#ffffff", C["teal"], rx=6, sw=1.4)
+    s += text_lines(493, 407, ["20–50 × (t: T→0)"], 13.4, "700", C["teal"], anchor="middle")
 
-    # Out to VAE Decoder -> Final Image
-    s += arrow(774, 278, 822, 278, "teal", 2.0)
+    s += arrow(700, 305, 738, 305, "teal", 2.4)
 
-    s += rect(824, 224, 144, 108, C["violet_bg"], C["violet"], rx=10, sw=1.8)
-    s += text_lines(896, 248, ["⑥ VAE-Decoder"], 12.5, "700", C["violet"], anchor="middle")
-    s += text_lines(896, 269, ["Eingefroren:", "Entpackt 8×", "64×64×4 →", "512×512×3"], 10.6, "400", C["ink"], anchor="middle", lh=15.5)
+    s += rect(740, 244, 140, 122, C["violet_bg"], C["violet"], rx=10, sw=2.0)
+    s += text_lines(810, 273, ["⑥ VAE-Dec."], 15.5, "700", C["violet"], anchor="middle")
+    s += text_lines(810, 300, ["Eingefroren:", "Entpackt 8×", "64² → 512²"], 13.8, "500", C["ink"], anchor="middle", lh=20)
 
-    s += arrow(968, 278, 996, 278, "violet", 2.0)
+    s += arrow(880, 305, 902, 305, "violet", 2.4)
 
-    s += rect(998, 224, 128, 108, C["teal_bg"], C["teal"], rx=10, sw=1.8)
-    s += text_lines(1062, 252, ["⑦ Bild"], 13.5, "700", C["teal"], anchor="middle")
-    s += text_lines(1062, 274, ["512 × 512 × 3", "(oder 1024²)", "Pixel-Ausgabe"], 10.8, "500", C["ink"], anchor="middle", lh=16)
+    s += rect(904, 244, 116, 122, C["teal_bg"], C["teal"], rx=10, sw=2.0)
+    s += text_lines(962, 275, ["⑦ Bild"], 16.0, "700", C["teal"], anchor="middle")
+    s += text_lines(962, 302, ["512² /", "1024²", "RGB-Pixel"], 13.8, "500", C["ink"], anchor="middle", lh=20)
 
-    # Bottom Legend
-    s += rect(34, 386, 1092, 38, "#f8fafc", C["slate_bd"], rx=8, sw=1.1)
-    s += text_lines(
-        580,
-        409,
-        ["Im Training gibt es zusätzlich den VAE-Encoder (echtes Bild → z₀). Bei der Inferenz reicht der VAE-Decoder am Ende."],
-        11.2,
-        "600",
-        C["slate"],
-        anchor="middle",
-    )
+    s += rect(20, 426, 1000, 38, "#f8fafc", C["slate_bd"], rx=8, sw=1.3)
+    s += text_lines(520, 450, ["Training: VAE-Encoder packt Fotos zu z₀. Inferenz: VAE-Decoder entpackt z₀ am Schluß zum Bild."], 13.8, "600", C["slate"], anchor="middle")
 
     s += "</svg>\n"
     save_svg("11-latent-diffusion-pipeline.drawio.svg", s)
 
 
+def build_diffusion_training_inferenz() -> None:
+    """Diagramm: Diffusion Training vs. Inferenz mit deutlich groesserer Schrift."""
+    w, h = 1060, 525
+    s = svg_header(w, h, "Diffusion Schritt für Schritt: Training vs. Inferenz")
+    s += text_lines(20, 33, ["Diffusion: Rauschen erkennen (Training) & rückwärts abziehen (Inferenz)"], 20.5, "700", C["ink"])
+    s += text_lines(20, 56, ["Training braucht nur 1 direkten Rausch-Schritt; Inferenz entrauscht in 20–50 kleinen Schritten."], 14.0, "400", C["muted"])
+
+    # ROW 1: TRAINING
+    s += rect(18, 72, 1024, 208, C["petrol_bg"], C["petrol_bd"], rx=12, sw=1.8)
+    s += rect(30, 82, 342, 30, C["petrol"], C["petrol"], rx=6, sw=0)
+    s += text_lines(42, 102, ["PHASE 1 · TRAINING (1-Schritt-Formel)"], 14.2, "700", "#ffffff")
+    s += text_lines(388, 102, ["Keine 50er-Schleife nötig!"], 14.0, "700", C["petrol"])
+
+    t_boxes = [
+        (30, 124, 178, 142, "#ffffff", C["petrol"], "1 · Latent z₀", ["Foto x₀ durch", "VAE-Encoder →", "z₀ (64×64×4)"]),
+        (228, 124, 196, 142, "#ffffff", C["amber"], "2 · Verrauschen", ["Ziehe t & ε ~ N(0,I).", "Direkt in 1 Schritt:", "z_t = √ᾱ·z₀+√(1-ᾱ)·ε"]),
+        (444, 124, 192, 142, C["amber_bg"], C["amber"], "3 · Netz schätzt ε̂", ["U-Net/DiT erhält", "(z_t, t, CLIP(c)).", "15 % Text leer (CFG)"]),
+        (656, 124, 184, 142, C["red_bg"], C["red"], "4 · MSE-Verlust", ["Vergleiche echtes", "vs. geratenes ε̂:", "L = || ε − ε̂ ||²"]),
+        (860, 124, 170, 142, C["teal_bg"], C["teal"], "5 · Backprop", ["AdamW paßt θ an", "(VL 07). VAE &", "CLIP bleiben fest!"]),
+    ]
+    for i, (bx, by, bw, bh, fill, strk, head, lines) in enumerate(t_boxes):
+        s += rect(bx, by, bw, bh, fill, strk, rx=9, sw=1.8)
+        s += text_lines(bx + bw / 2, by + 29, [head], 15.0, "700", strk, anchor="middle")
+        s += text_lines(bx + 10, by + 58, lines, 13.8, "500", C["ink"], lh=22.5)
+        if i < len(t_boxes) - 1:
+            nx = t_boxes[i + 1][0]
+            s += arrow(bx + bw + 1, by + bh / 2, nx - 1, by + bh / 2, "petrol", 2.3)
+
+    # ROW 2: INFERENZ
+    s += rect(18, 294, 1024, 218, C["teal_bg"], C["teal_bd"], rx=12, sw=1.8)
+    s += rect(30, 304, 386, 30, C["teal"], C["teal"], rx=6, sw=0)
+    s += text_lines(42, 324, ["PHASE 2 · INFERENZ (20–50 Rückwärts-Schritte)"], 14.2, "700", "#ffffff")
+    s += text_lines(432, 324, ["Alle Gewichte fest: aus Schnee zum Bild"], 14.0, "700", C["teal"])
+
+    i_boxes = [
+        (30, 346, 182, 132, "#ffffff", C["slate"], "1 · Start z_T", ["Reiner „Schnee“", "z_T ~ N(0, I) +", "Prompt via CLIP"]),
+        (234, 346, 206, 132, C["amber_bg"], C["amber"], "2 · Netz schätzt ε̂", ["U-Net/DiT schätzt", "Rauschanteil +", "Guidance w (CFG)"]),
+        (462, 346, 202, 132, "#ffffff", C["teal"], "3 · Scheduler", ["Zieht kleinen Teil", "ab: z_t → z_{t−1}", "(Form → Detail)"]),
+        (686, 346, 168, 132, "#ffffff", C["petrol"], "4 · VAE-Dec.", ["Entpackt z₀", "(64²×4) 8× zu", "scharfen Pixeln"]),
+        (876, 346, 154, 132, C["petrol_bg"], C["petrol"], "5 · Bild", ["Scharfes RGB", "(512² / 1024²)", "zum Prompt"]),
+    ]
+    for i, (bx, by, bw, bh, fill, strk, head, lines) in enumerate(i_boxes):
+        s += rect(bx, by, bw, bh, fill, strk, rx=9, sw=1.8)
+        s += text_lines(bx + bw / 2, by + 29, [head], 15.0, "700", strk, anchor="middle")
+        s += text_lines(bx + 10, by + 57, lines, 13.8, "500", C["ink"], lh=22.0)
+        if i < len(i_boxes) - 1:
+            nx = i_boxes[i + 1][0]
+            s += arrow(bx + bw + 1, by + bh / 2, nx - 1, by + bh / 2, "teal", 2.3)
+
+    # Loop back arrow
+    s += path_arrow("M 563 478 L 563 500 L 337 500 L 337 480", "amber", 2.4, dash="5,3")
+    s += rect(374, 486, 156, 24, C["amber_bg"], C["amber"], rx=6, sw=1.3)
+    s += text_lines(452, 503, ["20–50 × wiederholen"], 13.0, "700", C["amber"], anchor="middle")
+
+    s += "</svg>\n"
+    save_svg("11-diffusion-training-inferenz.drawio.svg", s)
+
+
 def build_unet_vs_dit() -> None:
-    """Diagramm 5: Raschka-Stil technischer Schaltplan-Vergleich: U-Net vs. DiT + Flow Matching."""
+    """Diagramm: Raschka-Stil technischer Schaltplan-Vergleich U-Net vs. DiT + Flow Matching."""
     w, h = 1160, 560
     s = svg_header(w, h, "Technischer Schaltplan-Vergleich: U-Net vs. Diffusion Transformer (DiT)")
-    s += text_lines(28, 32, ["Blick in den Entrauscher: U-Net (SD 1.5 / XL) vs. Diffusion Transformer / DiT (SD3 / Flux)"], 17.5, "700", C["ink"])
-    s += text_lines(28, 53, ["Signalfluß von unten nach oben: Der Wechsel von Faltungen (VL 08) zu Patch-Transformern (VL 08 & VL 10) + Flow Matching."], 12.0, "400", C["muted"])
+    s += text_lines(28, 32, ["Blick in den Entrauscher: U-Net (SD 1.5 / XL) vs. Diffusion Transformer / DiT (SD3 / Flux)"], 17.8, "700", C["ink"])
+    s += text_lines(28, 53, ["Signalfluß strikt von unten nach oben: Wechsel von CNN-Faltungen (VL 08) zu Patch-Transformern (VL 08 & VL 10) + Flow Matching."], 12.2, "400", C["muted"])
 
-    # ==================== LEFT PANEL: U-NET ====================
-    s += rect(24, 72, 542, 466, "#fafdff", C["petrol_bd"], rx=12, sw=1.6)
-    s += rect(40, 84, 510, 32, C["petrol_bg"], C["petrol"], rx=8, sw=1.4)
-    s += text_lines(295, 105, ["U-Net-Entrauscher (Stable Diffusion 1.5 / XL, 2022–2023)"], 13, "700", C["petrol"], anchor="middle")
-
-    # Input at bottom
-    s += rect(170, 480, 250, 38, C["slate_bg"], C["slate"], rx=8, sw=1.4)
-    s += text_lines(295, 504, ["Eingabe: Verrauschtes Latent z_t (64×64×4)"], 11.2, "600", C["ink"], anchor="middle")
-
-    # Left Encoder tower (going UP-LEFT) & Right Decoder tower (going UP-RIGHT)
-    # Bottom arrow splits to Encoder Start
-    s += path_arrow("M 230 480 L 230 458 L 145 458 L 145 442", "petrol", 1.8)
-
-    # Encoder blocks (bottom to top on left)
-    s += rect(52, 388, 186, 52, C["petrol_bg"], C["petrol"], rx=8, sw=1.5)
-    s += text_lines(145, 409, ["Conv2D-Down Block 1"], 11.5, "700", C["petrol"], anchor="middle")
-    s += text_lines(145, 427, ["64×64 → 32×32 (Faltung VL 08)"], 10.2, "400", C["ink"], anchor="middle")
-
-    s += arrow(145, 388, 145, 356, "petrol", 1.8)
-
-    s += rect(52, 302, 186, 52, C["petrol_bg"], C["petrol"], rx=8, sw=1.5)
-    s += text_lines(145, 323, ["Conv2D-Down Block 2"], 11.5, "700", C["petrol"], anchor="middle")
-    s += text_lines(145, 341, ["32×32 → 16×16 + Self-Attn"], 10.2, "400", C["ink"], anchor="middle")
-
-    # Into Bottleneck (top-middle U-turn)
-    s += path_arrow("M 145 302 L 145 270 L 188 270", "petrol", 1.8)
-
-    # Bottleneck
-    s += rect(190, 244, 210, 52, C["amber_bg"], C["amber"], rx=8, sw=1.8)
-    s += text_lines(295, 265, ["Bottleneck (8×8) + Cross-Attn"], 11.5, "700", C["amber"], anchor="middle")
-    s += text_lines(295, 283, ["Text CLIP(c) + Zeitschritt t"], 10.2, "400", C["ink"], anchor="middle")
-
-    # Out of Bottleneck to Decoder
-    s += path_arrow("M 400 270 L 445 270 L 445 300", "teal", 1.8)
-
-    # Decoder blocks (top to bottom on right? Wait: keep strict bottom-to-top? Better: U-shape going DOWN on right OR clear Up-Encoder -> Bottleneck -> Up-Decoder?
-    # Actually let's do strict bottom-to-top for BOTH: Input at bottom-left -> Encoder UP -> Bottleneck -> Decoder UP? No, classic U-Net is readable as Left-Up -> Top-Bridge -> Right-Down OR Bottom-Input -> Encoder -> Bottleneck -> Decoder -> Top-Output!
-    # Wait: Let's draw U-Net cleanly Bottom-to-Top: Input (bottom) -> Downsampling 64->16 -> Bottleneck 8x8 -> Upsampling 16->64 -> Output (top) with clean curved Skip-Connections on the right! Zero ambiguity AND strictly bottom-to-top just like Raschka!)
-    # Let's reset Left Panel to crisp bottom-to-top U-Net stack with side Skip-Connections!
-    s = svg_header(w, h, "Technischer Schaltplan-Vergleich: U-Net vs. Diffusion Transformer (DiT)")
-    s += text_lines(28, 32, ["Blick in den Entrauscher: U-Net (SD 1.5 / XL) vs. Diffusion Transformer / DiT (SD3 / Flux)"], 17.5, "700", C["ink"])
-    s += text_lines(28, 53, ["Signalfluß strikt von unten nach oben: Wechsel von CNN-Faltungen (VL 08) zu Patch-Transformern (VL 08 & VL 10) + Flow Matching."], 12.0, "400", C["muted"])
-
-    # LEFT PANEL: U-NET (strict bottom-to-top with Skip Connections)
+    # LEFT PANEL: U-NET
     s += rect(24, 72, 542, 468, "#fafdff", C["petrol_bd"], rx=12, sw=1.6)
     s += rect(40, 84, 510, 32, C["petrol_bg"], C["petrol"], rx=8, sw=1.4)
-    s += text_lines(295, 105, ["U-Net (Stable Diffusion 1.5 / XL · CNN + Skip-Connections)"], 12.6, "700", C["petrol"], anchor="middle")
+    s += text_lines(295, 105, ["U-Net (Stable Diffusion 1.5 / XL · CNN + Skip-Connections)"], 13.0, "700", C["petrol"], anchor="middle")
 
-    # Output at top
-    s += rect(120, 128, 310, 34, C["teal_bg"], C["teal"], rx=8, sw=1.6)
-    s += text_lines(275, 149, ["Ausgabe: Geschätztes Rauschen ε̂ (64×64×4)"], 10.8, "700", C["teal"], anchor="middle")
+    s += rect(116, 128, 318, 34, C["teal_bg"], C["teal"], rx=8, sw=1.6)
+    s += text_lines(275, 150, ["Ausgabe: Geschätztes Rauschen ε̂ (64×64×4)"], 11.4, "700", C["teal"], anchor="middle")
 
-    # Decoder Upsampling
-    s += rect(150, 182, 250, 50, C["petrol_bg"], C["petrol"], rx=8, sw=1.5)
-    s += text_lines(275, 202, ["Decoder · Upsampling (Conv2D)"], 11.8, "700", C["petrol"], anchor="middle")
-    s += text_lines(275, 219, ["16×16 → 32×32 → 64×64 + Cross-Attn"], 10.3, "400", C["ink"], anchor="middle")
-    s += arrow(275, 182, 275, 164, "teal", 1.9)
+    s += rect(144, 182, 262, 50, C["petrol_bg"], C["petrol"], rx=8, sw=1.5)
+    s += text_lines(275, 202, ["Decoder · Upsampling (Conv2D)"], 12.2, "700", C["petrol"], anchor="middle")
+    s += text_lines(275, 220, ["16×16 → 32×32 → 64×64 + Cross-Attn"], 10.8, "400", C["ink"], anchor="middle")
+    s += arrow(275, 182, 275, 164, "teal", 2.0)
 
-    # Bottleneck
-    s += rect(150, 254, 250, 56, C["amber_bg"], C["amber"], rx=8, sw=1.8)
-    s += text_lines(275, 276, ["Bottleneck (8×8 · globale Struktur)"], 11.8, "700", C["amber"], anchor="middle")
-    s += text_lines(275, 294, ["Self-Attention + Cross-Attention auf Text"], 10.3, "400", C["ink"], anchor="middle")
-    s += arrow(275, 254, 275, 234, "petrol", 1.9)
+    s += rect(144, 254, 262, 56, C["amber_bg"], C["amber"], rx=8, sw=1.8)
+    s += text_lines(275, 276, ["Bottleneck (8×8 · globale Struktur)"], 12.2, "700", C["amber"], anchor="middle")
+    s += text_lines(275, 295, ["Self-Attention + Cross-Attention auf Text"], 10.8, "400", C["ink"], anchor="middle")
+    s += arrow(275, 254, 275, 234, "petrol", 2.0)
 
-    # Encoder Downsampling
-    s += rect(150, 332, 250, 50, C["petrol_bg"], C["petrol"], rx=8, sw=1.5)
-    s += text_lines(275, 352, ["Encoder · Downsampling (Conv2D)"], 11.8, "700", C["petrol"], anchor="middle")
-    s += text_lines(275, 369, ["64×64 → 32×32 → 16×16 (Faltung VL 08)"], 10.3, "400", C["ink"], anchor="middle")
-    s += arrow(275, 332, 275, 312, "petrol", 1.9)
+    s += rect(144, 332, 262, 50, C["petrol_bg"], C["petrol"], rx=8, sw=1.5)
+    s += text_lines(275, 352, ["Encoder · Downsampling (Conv2D)"], 12.2, "700", C["petrol"], anchor="middle")
+    s += text_lines(275, 370, ["64×64 → 32×32 → 16×16 (Faltung VL 08)"], 10.8, "400", C["ink"], anchor="middle")
+    s += arrow(275, 332, 275, 312, "petrol", 2.0)
 
-    # Input at bottom
-    s += rect(150, 404, 250, 38, C["slate_bg"], C["slate"], rx=8, sw=1.4)
-    s += text_lines(275, 427, ["Eingabe: Verrauschtes Latent z_t (64×64×4)"], 11.0, "600", C["ink"], anchor="middle")
-    s += arrow(275, 404, 275, 384, "slate", 1.9)
+    s += rect(144, 404, 262, 38, C["slate_bg"], C["slate"], rx=8, sw=1.4)
+    s += text_lines(275, 428, ["Eingabe: Verrauschtes Latent z_t (64×64×4)"], 11.4, "600", C["ink"], anchor="middle")
+    s += arrow(275, 404, 275, 384, "slate", 2.0)
 
-    # Side injection (Left): CLIP + Time t
-    s += rect(38, 256, 86, 54, "#ffffff", C["amber"], rx=7, sw=1.4)
-    s += text_lines(81, 277, ["CLIP(c)"], 11, "700", C["amber"], anchor="middle")
-    s += text_lines(81, 294, ["+ Zeit t"], 10.5, "500", C["ink"], anchor="middle")
-    s += arrow(124, 283, 148, 283, "amber", 1.8)
+    s += rect(36, 256, 86, 54, "#ffffff", C["amber"], rx=7, sw=1.4)
+    s += text_lines(79, 277, ["CLIP(c)"], 11.5, "700", C["amber"], anchor="middle")
+    s += text_lines(79, 295, ["+ Zeit t"], 11.0, "500", C["ink"], anchor="middle")
+    s += arrow(122, 283, 142, 283, "amber", 1.9)
 
-    # Skip-Connection (Right): Encoder -> Decoder bypassing Bottleneck
-    s += path_arrow("M 400 357 L 444 357 L 444 207 L 402 207", "teal", 2.0, dash="5,3")
-    s += rect(452, 256, 102, 54, "#ffffff", C["teal"], rx=7, sw=1.3)
-    s += text_lines(503, 275, ["Skip-Verbindung"], 10.5, "700", C["teal"], anchor="middle")
-    s += text_lines(503, 291, ["rettet feine", "Kanten (VL 08)"], 10, "400", C["muted"], anchor="middle", lh=13)
+    s += path_arrow("M 406 357 L 444 357 L 444 207 L 408 207", "teal", 2.1, dash="5,3")
+    s += rect(452, 254, 102, 58, "#ffffff", C["teal"], rx=7, sw=1.4)
+    s += text_lines(503, 274, ["Skip-Verbindung"], 11.0, "700", C["teal"], anchor="middle")
+    s += text_lines(503, 292, ["rettet feine", "Kanten (VL 08)"], 10.4, "400", C["muted"], anchor="middle", lh=14)
 
-    # Bottom summary pill Left
-    s += rect(40, 460, 510, 64, "#f8fafc", C["slate_bd"], rx=8, sw=1.1)
+    s += rect(40, 458, 510, 68, "#f8fafc", C["slate_bd"], rx=8, sw=1.1)
     s += text_lines(
-        52,
-        480,
+        52, 478,
         [
             "• Stark bei lokalen Bildmustern (Faltungen), skaliert aber schlechter auf riesige Modelle.",
-            "• Klassische DDPM-Trajektorien verlaufen gekrümmt (oft 30–50 Schritte nötig).",
+            "• Klassische DDPM-Pfade verlaufen gekrümmt (oft 30–50 Schritte nötig).",
             "• Beispiele: Stable Diffusion 1.5 (~860 Mio. Param.), SDXL (~2,6 Mrd. Param.).",
         ],
-        10.5,
-        "400",
-        C["ink"],
-        lh=16.5,
+        11.0, "400", C["ink"], lh=18.0,
     )
 
-    # ==================== RIGHT PANEL: DiT + FLOW MATCHING ====================
+    # RIGHT PANEL: DiT + FLOW MATCHING
     s += rect(594, 72, 542, 468, "#fafdfb", C["teal_bd"], rx=12, sw=1.6)
     s += rect(610, 84, 510, 32, C["teal_bg"], C["teal"], rx=8, sw=1.4)
-    s += text_lines(865, 105, ["Diffusion Transformer · DiT + Flow Matching (SD3 / Flux, ab 2024)"], 12.4, "700", C["teal"], anchor="middle")
+    s += text_lines(865, 105, ["Diffusion Transformer · DiT + Flow Matching (SD3 / Flux, ab 2024)"], 12.6, "700", C["teal"], anchor="middle")
 
-    # Output at top
-    s += rect(694, 128, 330, 34, C["teal_bg"], C["teal"], rx=8, sw=1.6)
-    s += text_lines(859, 149, ["Ausgabe: Geschwindigkeitsfeld v̂ (Flow Matching)"], 10.8, "700", C["teal"], anchor="middle")
+    s += rect(690, 128, 338, 34, C["teal_bg"], C["teal"], rx=8, sw=1.6)
+    s += text_lines(859, 150, ["Ausgabe: Geschwindigkeitsfeld v̂ (Flow Matching)"], 11.4, "700", C["teal"], anchor="middle")
 
-    # Linear Unpatchify
-    s += rect(726, 180, 266, 36, "#ffffff", C["teal"], rx=8, sw=1.4)
-    s += text_lines(859, 202, ["Linear + Unpatchify → 64×64×4 Latent"], 11.0, "600", C["ink"], anchor="middle")
-    s += arrow(859, 180, 859, 164, "teal", 1.9)
+    s += rect(722, 180, 274, 36, "#ffffff", C["teal"], rx=8, sw=1.4)
+    s += text_lines(859, 203, ["Linear + Unpatchify → 64×64×4 Latent"], 11.4, "600", C["ink"], anchor="middle")
+    s += arrow(859, 180, 859, 164, "teal", 2.0)
 
-    # Stacked DiT Transformer Block (with N x badge!)
-    s += rect(716, 234, 286, 106, C["teal_bg"], C["teal"], rx=10, sw=1.8)
-    s += rect(1012, 264, 108, 42, C["amber_bg"], C["amber"], rx=8, sw=1.4)
-    s += text_lines(1066, 282, ["N × gestapelt"], 11, "700", C["amber"], anchor="middle")
-    s += text_lines(1066, 297, ["(z. B. 28–57 Blöcke)"], 9.8, "500", C["ink"], anchor="middle")
-    s += line_dash(1002, 285, 1012, 285, C["amber"])
+    s += rect(714, 234, 290, 106, C["teal_bg"], C["teal"], rx=10, sw=1.8)
+    s += rect(1012, 262, 110, 46, C["amber_bg"], C["amber"], rx=8, sw=1.4)
+    s += text_lines(1067, 282, ["N × gestapelt"], 11.5, "700", C["amber"], anchor="middle")
+    s += text_lines(1067, 298, ["(28–57 Blöcke)"], 10.5, "500", C["ink"], anchor="middle")
+    s += line_dash(1004, 285, 1012, 285, C["amber"])
 
-    s += text_lines(859, 255, ["DiT-Transformer-Block (VL 10)"], 12.0, "700", C["teal"], anchor="middle")
-    s += rect(734, 265, 250, 28, "#ffffff", C["teal_bd"], rx=6, sw=1.2)
-    s += text_lines(859, 283, ["Multi-Head Self-/Joint-Attention (Bild + Text)"], 10.3, "600", C["ink"], anchor="middle")
-    s += rect(734, 300, 250, 28, "#ffffff", C["teal_bd"], rx=6, sw=1.2)
-    s += text_lines(859, 318, ["SwiGLU / MLP + Residual + adaLN-Zero (Zeit t)"], 10.3, "600", C["ink"], anchor="middle")
-    s += arrow(859, 234, 859, 218, "teal", 1.9)
+    s += text_lines(859, 255, ["DiT-Transformer-Block (VL 10)"], 12.5, "700", C["teal"], anchor="middle")
+    s += rect(730, 265, 258, 28, "#ffffff", C["teal_bd"], rx=6, sw=1.2)
+    s += text_lines(859, 284, ["Multi-Head Self-/Joint-Attention (Bild+Text)"], 10.8, "600", C["ink"], anchor="middle")
+    s += rect(730, 300, 258, 28, "#ffffff", C["teal_bd"], rx=6, sw=1.2)
+    s += text_lines(859, 319, ["SwiGLU / MLP + Residual + adaLN-Zero (t)"], 10.8, "600", C["ink"], anchor="middle")
+    s += arrow(859, 234, 859, 218, "teal", 2.0)
 
-    # Patchify (Bridge to ViT VL 08!)
-    s += rect(726, 356, 266, 36, C["petrol_bg"], C["petrol"], rx=8, sw=1.5)
-    s += text_lines(859, 378, ["Patchify (2×2-Patches wie ViT, VL 08) + RoPE"], 10.8, "600", C["petrol"], anchor="middle")
-    s += arrow(859, 356, 859, 342, "teal", 1.9)
+    s += rect(722, 356, 274, 36, C["petrol_bg"], C["petrol"], rx=8, sw=1.5)
+    s += text_lines(859, 379, ["Patchify (2×2 wie ViT, VL 08) + RoPE"], 11.2, "600", C["petrol"], anchor="middle")
+    s += arrow(859, 356, 859, 342, "teal", 2.0)
 
-    # Input at bottom
-    s += rect(726, 408, 266, 34, C["slate_bg"], C["slate"], rx=8, sw=1.4)
-    s += text_lines(859, 429, ["Eingabe: Verrauschtes Latent z_t (64×64×4)"], 11.0, "600", C["ink"], anchor="middle")
-    s += arrow(859, 408, 859, 394, "slate", 1.9)
+    s += rect(722, 408, 274, 34, C["slate_bg"], C["slate"], rx=8, sw=1.4)
+    s += text_lines(859, 430, ["Eingabe: Verrauschtes Latent z_t (64×64×4)"], 11.4, "600", C["ink"], anchor="middle")
+    s += arrow(859, 408, 859, 394, "slate", 2.0)
 
-    # Side injection (Left of DiT): CLIP + T5 + Time t
-    s += rect(608, 258, 94, 58, "#ffffff", C["amber"], rx=7, sw=1.4)
-    s += text_lines(655, 277, ["CLIP + T5"], 11, "700", C["amber"], anchor="middle")
-    s += text_lines(655, 293, ["Text-Tokens"], 10.0, "500", C["ink"], anchor="middle")
-    s += text_lines(655, 307, ["+ Zeit t"], 10.0, "500", C["muted"], anchor="middle")
-    s += arrow(702, 287, 714, 287, "amber", 1.8)
+    s += rect(606, 256, 94, 60, "#ffffff", C["amber"], rx=7, sw=1.4)
+    s += text_lines(653, 277, ["CLIP + T5"], 11.5, "700", C["amber"], anchor="middle")
+    s += text_lines(653, 294, ["Text-Tokens"], 10.5, "500", C["ink"], anchor="middle")
+    s += text_lines(653, 309, ["+ Zeit t"], 10.5, "500", C["muted"], anchor="middle")
+    s += arrow(700, 287, 712, 287, "amber", 1.9)
 
-    # Bottom summary pill Right
-    s += rect(610, 460, 510, 64, "#f8fafc", C["slate_bd"], rx=8, sw=1.1)
+    s += rect(610, 458, 510, 68, "#f8fafc", C["slate_bd"], rx=8, sw=1.1)
     s += text_lines(
-        622,
-        480,
+        622, 478,
         [
             "• Vereint VL 08 (ViT-Patches) & VL 10 (Transformer + RoPE): skaliert wie ein LLM!",
-            "• Flow Matching lernt gerade Pfade z_0 ↔ ε → scharfe Bilder in oft 4–20 Schritten.",
+            "• Flow Matching lernt gerade Pfade z₀ ↔ ε → scharfe Bilder in oft 4–20 Schritten.",
             "• Gemeinsame Bild-Text-Attention liefert deutlich bessere Text- & Detailtreue (Flux, SD3).",
         ],
-        10.5,
-        "400",
-        C["ink"],
-        lh=16.5,
+        11.0, "400", C["ink"], lh=18.0,
     )
 
     s += "</svg>\n"
     save_svg("11-unet-vs-dit-schaltplan.drawio.svg", s)
 
 
-def line_dash(x1: float, y1: float, x2: float, y2: float, color: str) -> str:
-    return f'  <line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="1.6" stroke-dasharray="3,2"/>\n'
-
-
 def main() -> None:
-    print("[VL11 Diagrams] Generating 5 SVGs ...")
+    print("[VL11 Diagrams] Generating 8 enlarged/new SVGs ...")
+    build_gan_prinzip()
     build_risiko_landkarte()
+    build_prompt_anatomie_alammar()
     build_grounding_architekturen()
-    build_diffusion_training_inferenz()
+    build_ontologie_knowledge_graph()
     build_latent_diffusion_pipeline()
+    build_diffusion_training_inferenz()
     build_unet_vs_dit()
     print("[VL11 Diagrams] Done.")
 
