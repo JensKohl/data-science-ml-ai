@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 302" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="880" height="302" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="440" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">Vom Wort-für-Wort-Engpaß zur parallelen Aufmerksamkeit: RNN/LSTM vs. Transformer</text>
+
+  <!-- LEFT PANEL: RNN / LSTM -->
+  <rect x="18" y="38" width="410" height="248" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="18" y="38" width="410" height="30" rx="9" fill="#f1f5f9"/>
+  <rect x="18" y="56" width="410" height="12" fill="#f1f5f9"/>
+  <text x="223" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">1. Rekurrente Netze (RNN / LSTM, 1990–1997)</text>
+
+  <!-- Sequential cells h1 -> h2 -> h3 -> h4 -->
+  <rect x="38" y="102" width="66" height="38" rx="6" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="71" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#1f485b">Zustand <tspan font-style="italic">h</tspan><tspan baseline-shift="sub" font-size="7.2">1</tspan></text>
+  <line x1="104" y1="121" x2="128" y2="121" stroke="#c0483a" stroke-width="2.1"/>
+  <polygon points="134,121 125,116.5 125,125.5" fill="#c0483a"/>
+
+  <rect x="136" y="102" width="66" height="38" rx="6" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="169" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#1f485b">Zustand <tspan font-style="italic">h</tspan><tspan baseline-shift="sub" font-size="7.2">2</tspan></text>
+  <line x1="202" y1="121" x2="226" y2="121" stroke="#c0483a" stroke-width="2.1"/>
+  <polygon points="232,121 223,116.5 223,125.5" fill="#c0483a"/>
+
+  <rect x="234" y="102" width="66" height="38" rx="6" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="267" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#1f485b">Zustand <tspan font-style="italic">h</tspan><tspan baseline-shift="sub" font-size="7.2">3</tspan></text>
+  <line x1="300" y1="121" x2="324" y2="121" stroke="#c0483a" stroke-width="2.1"/>
+  <polygon points="330,121 321,116.5 321,125.5" fill="#c0483a"/>
+
+  <rect x="332" y="102" width="76" height="38" rx="6" fill="#fffaf3" stroke="#b8732a" stroke-width="1.6"/>
+  <text x="370" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#9a5b13">Zustand <tspan font-style="italic">h</tspan><tspan baseline-shift="sub" font-size="7.2" font-style="italic">n</tspan></text>
+
+  <!-- Inputs x1..xn -->
+  <line x1="71" y1="164" x2="71" y2="145" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="71,140 67.5,147 74.5,147" fill="#475569"/>
+  <text x="71" y="177" text-anchor="middle" font-size="9.4" font-weight="700" fill="#334155">„Die“</text>
+  <text x="71" y="190" text-anchor="middle" font-size="8.2" fill="#64748b"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="6.4">1</tspan> (t=1)</text>
+
+  <line x1="169" y1="164" x2="169" y2="145" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="169,140 165.5,147 172.5,147" fill="#475569"/>
+  <text x="169" y="177" text-anchor="middle" font-size="9.4" font-weight="700" fill="#334155">„Bank“</text>
+  <text x="169" y="190" text-anchor="middle" font-size="8.2" fill="#64748b"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="6.4">2</tspan> (t=2)</text>
+
+  <line x1="267" y1="164" x2="267" y2="145" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="267,140 263.5,147 270.5,147" fill="#475569"/>
+  <text x="267" y="177" text-anchor="middle" font-size="9.4" font-weight="700" fill="#334155">„lehnte“</text>
+  <text x="267" y="190" text-anchor="middle" font-size="8.2" fill="#64748b"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="6.4">3</tspan> (t=3)</text>
+
+  <line x1="370" y1="164" x2="370" y2="145" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="370,140 366.5,147 373.5,147" fill="#475569"/>
+  <text x="370" y="177" text-anchor="middle" font-size="9.4" font-weight="700" fill="#334155">„Kredit“</text>
+  <text x="370" y="190" text-anchor="middle" font-size="8.2" fill="#64748b"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="6.4" font-style="italic">n</tspan> (t=<tspan font-style="italic">n</tspan>)</text>
+
+  <text x="223" y="88" text-anchor="middle" font-size="8.6" font-weight="700" fill="#c0483a">Schritt <tspan font-style="italic">t</tspan> muß auf Schritt <tspan font-style="italic">t</tspan>−1 warten (serieller Flaschenhals)</text>
+
+  <!-- RNN Tradeoff badges -->
+  <rect x="30" y="204" width="386" height="33" rx="6" fill="#fef2f2" stroke="#c0483a" stroke-width="1.2"/>
+  <text x="40" y="218" font-size="8.5" font-weight="700" fill="#991b1b">Training (Nachteil):</text>
+  <text x="132" y="218" font-size="8.4" fill="#334155">Streng Wort für Wort (Tiefe <tspan font-style="italic">O</tspan>(<tspan font-style="italic">n</tspan>)); kaum GPU-Parallelisierung;</text>
+  <text x="40" y="231" font-size="8.4" fill="#334155">Fernkontext wird durch einen einzigen festen Zustandsvektor gepreßt.</text>
+
+  <rect x="30" y="244" width="386" height="31" rx="6" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.2"/>
+  <text x="40" y="258" font-size="8.5" font-weight="700" fill="#14532d">Inferenz (Stärke):</text>
+  <text x="122" y="258" font-size="8.4" fill="#334155">Fester Speicher <tspan font-style="italic">O</tspan>(1) pro Schritt → <tspan font-weight="700"><tspan font-style="italic">O</tspan>(<tspan font-style="italic">n</tspan>) gesamt</tspan> bei langen</text>
+  <text x="40" y="270" font-size="8.4" fill="#334155">Texten (genau diese Idee kehrt 2024 mit Mamba &amp; xLSTM zurück!).</text>
+
+  <!-- RIGHT PANEL: TRANSFORMER -->
+  <rect x="452" y="38" width="410" height="248" rx="9" fill="#ffffff" stroke="#2c5f76" stroke-width="1.6"/>
+  <rect x="452" y="38" width="410" height="30" rx="9" fill="#e6f0f5"/>
+  <rect x="452" y="56" width="410" height="12" fill="#e6f0f5"/>
+  <text x="657" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#1f485b">2. Transformer mit Self-Attention (ab 2017)</text>
+
+  <!-- Direct Attention Arcs (parallel) -->
+  <path d="M 505 110 Q 655 72 804 110" fill="none" stroke="#2c7a6b" stroke-width="2.1"/>
+  <path d="M 603 110 Q 704 82 804 110" fill="none" stroke="#2c5f76" stroke-width="2.4"/>
+  <path d="M 701 110 Q 752 93 804 110" fill="none" stroke="#2c5f76" stroke-width="1.6"/>
+  <path d="M 505 110 Q 554 93 603 110" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <path d="M 603 110 Q 652 93 701 110" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <text x="657" y="84" text-anchor="middle" font-size="8.6" font-weight="700" fill="#2c7a6b">Direkter Zugriff auf alle Vorgänger in 1 Schritt (parallel auf GPUs!)</text>
+
+  <!-- Parallel Self-Attention boxes -->
+  <rect x="472" y="110" width="66" height="34" rx="6" fill="#e6f0f5" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="505" y="131" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f485b">Vektor <tspan font-style="italic">z</tspan><tspan baseline-shift="sub" font-size="6.8">1</tspan></text>
+
+  <rect x="570" y="110" width="66" height="34" rx="6" fill="#e6f0f5" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="603" y="131" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f485b">Vektor <tspan font-style="italic">z</tspan><tspan baseline-shift="sub" font-size="6.8">2</tspan></text>
+
+  <rect x="668" y="110" width="66" height="34" rx="6" fill="#e6f0f5" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="701" y="131" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f485b">Vektor <tspan font-style="italic">z</tspan><tspan baseline-shift="sub" font-size="6.8">3</tspan></text>
+
+  <rect x="766" y="110" width="76" height="34" rx="6" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.7"/>
+  <text x="804" y="131" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">Vektor <tspan font-style="italic">z</tspan><tspan baseline-shift="sub" font-size="6.8" font-style="italic">n</tspan></text>
+
+  <!-- Parallel inputs -->
+  <line x1="505" y1="164" x2="505" y2="148" stroke="#2c5f76" stroke-width="1.5"/>
+  <polygon points="505,144 501.5,151 508.5,151" fill="#2c5f76"/>
+  <text x="505" y="177" text-anchor="middle" font-size="9.4" font-weight="700" fill="#334155">„Die“</text>
+  <text x="505" y="190" text-anchor="middle" font-size="8.2" fill="#2c5f76">Pos 1</text>
+
+  <line x1="603" y1="164" x2="603" y2="148" stroke="#2c5f76" stroke-width="1.5"/>
+  <polygon points="603,144 599.5,151 606.5,151" fill="#2c5f76"/>
+  <text x="603" y="177" text-anchor="middle" font-size="9.4" font-weight="700" fill="#334155">„Bank“</text>
+  <text x="603" y="190" text-anchor="middle" font-size="8.2" fill="#2c5f76">Pos 2</text>
+
+  <line x1="701" y1="164" x2="701" y2="148" stroke="#2c5f76" stroke-width="1.5"/>
+  <polygon points="701,144 697.5,151 704.5,151" fill="#2c5f76"/>
+  <text x="701" y="177" text-anchor="middle" font-size="9.4" font-weight="700" fill="#334155">„lehnte“</text>
+  <text x="701" y="190" text-anchor="middle" font-size="8.2" fill="#2c5f76">Pos 3</text>
+
+  <line x1="804" y1="164" x2="804" y2="148" stroke="#2c7a6b" stroke-width="1.6"/>
+  <polygon points="804,144 800.5,151 807.5,151" fill="#2c7a6b"/>
+  <text x="804" y="177" text-anchor="middle" font-size="9.4" font-weight="700" fill="#14532d">„Kredit“</text>
+  <text x="804" y="190" text-anchor="middle" font-size="8.2" fill="#2c7a6b">Pos <tspan font-style="italic">n</tspan></text>
+
+  <!-- Transformer Tradeoff badges -->
+  <rect x="464" y="204" width="386" height="33" rx="6" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.2"/>
+  <text x="474" y="218" font-size="8.5" font-weight="700" fill="#14532d">Training (Durchbruch):</text>
+  <text x="578" y="218" font-size="8.4" fill="#334155">Alle <tspan font-style="italic">n</tspan> Tokens gleichzeitig per Matrixmultiplikation</text>
+  <text x="474" y="231" font-size="8.4" fill="#334155">(Tiefe <tspan font-style="italic">O</tspan>(1)); skaliert massiv auf GPU-Clustern; kein Distanzverlust.</text>
+
+  <rect x="464" y="244" width="386" height="31" rx="6" fill="#fffaf3" stroke="#b8732a" stroke-width="1.3"/>
+  <text x="474" y="258" font-size="8.5" font-weight="700" fill="#9a5b13">Inferenz (Preis):</text>
+  <text x="550" y="258" font-size="8.4" fill="#334155">Erzeugt weiterhin Token für Token; jedes neue Token</text>
+  <text x="474" y="270" font-size="8.4" fill="#334155">prüft alle Vorgänger → <tspan font-weight="700" fill="#c0483a"><tspan font-style="italic">O</tspan>(<tspan font-style="italic">n</tspan><tspan baseline-shift="super" font-size="6.4">2</tspan>) Aufwand</tspan> + wachsender KV-Cache!</text>
+</svg>

@@ -114,3 +114,19 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Chancen- / Fehlerratengleichheit | Equalized Odds / Equal Opportunity | 09 | Gruppen-Fairness-Kriterium gleicher Richtig-Positiv- und/oder Falsch-Positiv-Raten über Gruppen hinweg |
 | Unmöglichkeitstheorem der Fairness | Fairness Impossibility Theorem | 09 | Mathematischer Satz: Bei unterschiedlichen Gruppen-Basisraten können Demographische Parität, Fehlerratengleichheit und Kalibrierung nicht zugleich exakt gelten |
 | EU-KI-Verordnung (EU AI Act) | EU Artificial Intelligence Act | 09 | Vierstufiger, nach dem Einsatzzweck abgestufter Rechtsrahmen der Europäischen Union für KI-Systeme (VO (EU) 2024/1689) |
+| Sequentielle Daten | Sequential Data | 10 | Datenfolgen mit zeitlicher oder kontextueller Reihenfolgeabhängigkeit (z. B. Sprache, Zeitreihen, Video) |
+| Rekurrentes Neuronales Netz (RNN) | Recurrent Neural Network (RNN) | 10 | Sequenznetz mit Rückkopplung des internen Zustands über Zeitschritte $t$ |
+| Long Short-Term Memory (LSTM) | Long Short-Term Memory (LSTM) | 10 | Rekurrente Architektur mit additiver Zellspur und Gating-Steuerung gegen verschwindende Gradienten |
+| Token & Tokenisierung (BPE) | Token & Tokenization (Byte-Pair Encoding) | 10 | Zerlegung von Text in häufige Wortbausteine (Subwords) mittels datengetriebener Paar-Verschmelzung |
+| Kontextfenster | Context Window | 10 | Maximale Anzahl an Tokens, die ein Sprachmodell gleichzeitig verarbeiten und in Attention berücksichtigen kann |
+| Positionskodierung (Positional Encoding / RoPE) | Positional Encoding / Rotary Position Embedding (RoPE) | 10 | Signal zur Darstellung der Wortreihenfolge im Transformer (heute meist durch Drehung von Query und Key) |
+| Selbstaufmerksamkeit (Self-Attention) | Self-Attention (Scaled Dot-Product Attention) | 10 | Mechanismus, bei dem jedes Token per Query, Key und Value parallel relevante Vorgänger-Tokens gewichtet |
+| Mehrköpfige Aufmerksamkeit | Multi-Head Attention (MHA / GQA) | 10 | Parallele Attention-Köpfe für unterschiedliche sprachliche Bezüge; GQA teilt Key/Value-Köpfe zur Speicherersparnis |
+| Kausale Maskierung | Causal Masking | 10 | Ausblenden künftiger Token-Positionen im Decoder, damit das Modell nur aus der Vergangenheit vorhersagt |
+| Transformer (Decoder-Only) | Transformer (Decoder-Only) | 10 | Auf Self-Attention basierende Standardarchitektur moderner großer Sprachmodelle ohne serielle Rekurrenz im Training |
+| Großes / Kleines Sprachmodell (LLM / SLM) | Large / Small Language Model (LLM / SLM) | 10 | Auf großen Textkorpora vortrainiertes Sprachmodell (SLM für kompakte lokale bzw. Endgeräte-Nutzung) |
+| Vortraining & Nachtraining | Pre-Training & Post-Training (SFT / RLHF / DPO) | 10 | Selbstüberwachtes Lernen auf Textmassen (Basismodell), gefolgt von Dialog-Feinabstimmung und Präferenz-Alignment |
+| Autoregressive Inferenz | Autoregressive Inference | 10 | Schrittweise Textgenerierung: jedes neu erzeugte Token wird an den Kontext angehängt für den nächsten Schritt |
+| Temperatur & Top-p-Sampling | Temperature & Top-p (Nucleus) Sampling | 10 | Steuerparameter für die Auswahl des nächsten Tokens aus der Softmax-Wahrscheinlichkeitsverteilung |
+| KV-Cache | Key-Value Cache (KV Cache) | 10 | Zwischenspeicher bereits berechneter Key- und Value-Vektoren vergangener Tokens zur Beschleunigung der Inferenz |
+| Zustandsraummodell (Mamba / xLSTM) | State Space Model (Mamba / xLSTM) | 10 | Sub-quadratische Sequenzarchitekturen mit linearer Laufzeitkomplexität $\mathcal{O}(n)$ für sehr lange Kontexte |

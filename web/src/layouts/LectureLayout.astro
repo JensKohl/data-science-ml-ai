@@ -54,7 +54,20 @@ const chapterKey = lecture.data.id;
 
           <div class="relative pr-20 md:pr-28 mb-4">
             <div aria-hidden="true" class="pointer-events-none select-none absolute right-0 top-1/2 -translate-y-1/2 text-[var(--color-terracotta)] dark:text-[#88d0ff] opacity-[0.085] dark:opacity-[0.12]">
-              {chapterKey === '09' ? (
+              {chapterKey === '10' ? (
+                <!-- Sequences & Transformer: token chips connected by self-attention arcs -->
+                <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.8">
+                  <path d="M24 72 Q60 18 96 72" stroke-width="2.6" />
+                  <path d="M24 72 Q48 36 72 72" stroke-width="2.2" />
+                  <path d="M48 72 Q72 36 96 72" stroke-width="2.2" />
+                  <path d="M48 72 Q60 50 72 72" stroke-width="2.0" />
+                  <rect x="14" y="74" width="20" height="22" rx="4" fill="currentColor" fill-opacity="0.18" />
+                  <rect x="38" y="74" width="20" height="22" rx="4" fill="currentColor" fill-opacity="0.22" />
+                  <rect x="62" y="74" width="20" height="22" rx="4" fill="currentColor" fill-opacity="0.22" />
+                  <rect x="86" y="74" width="20" height="22" rx="4" fill="currentColor" fill-opacity="0.3" />
+                  <circle cx="60" cy="24" r="5" fill="currentColor" fill-opacity="0.35" />
+                </svg>
+              ) : chapterKey === '09' ? (
                 <!-- Explainable AI & Fairness: balance scale + magnifying lens -->
                 <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3">
                   <line x1="56" y1="18" x2="56" y2="96" stroke-linecap="round" />
