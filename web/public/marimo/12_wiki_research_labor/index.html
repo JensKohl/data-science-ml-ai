@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Case Study A: Karpathy-Wiki &amp; Quellen-Prüfer</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --petrol: #0f5c6e;
+    --petrol-bg: #e8f3f6;
+    --teal: #1a7a6d;
+    --teal-bg: #e7f5f2;
+    --amber: #b8732a;
+    --amber-bg: #fdf3e7;
+    --violet: #5b4b8a;
+    --violet-bg: #f2effa;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.48;
+  }
+  .shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  .header-bar {
+    padding: 10px 14px;
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13.2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-sub { font-size: 11.5px; font-weight: 500; color: #cbd5e1; }
+  .tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 9px 12px;
+    background: #0f172a;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    flex: 1 1 0;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.07);
+    color: #e2e8f0;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 12.3px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.18); }
+  .tab-btn.active {
+    background: var(--petrol);
+    border-color: #7db8c6;
+    color: #ffffff;
+  }
+  .panel { display: none; padding: 13px 15px 16px; }
+  .panel.active { display: block; }
+  .lead { margin: 0 0 9px; color: var(--muted); font-size: 12.7px; }
+  .pipe-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 10px;
+    margin-bottom: 9px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    font-size: 11.4px;
+    font-weight: 600;
+    color: #334155;
+  }
+  .pipe-step {
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+  }
+  .pipe-step.hi {
+    background: var(--petrol);
+    color: #ffffff;
+    border-color: var(--petrol);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.02fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+  .box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #ffffff;
+    min-width: 0;
+  }
+  .box h4 {
+    margin: 0 0 7px;
+    font-size: 12.2px;
+    color: var(--petrol);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; align-items: center; }
+  .pill {
+    border: 1.5px solid #94a3b8;
+    background: #ffffff;
+    color: var(--ink);
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 11.4px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    transition: all 0.15s ease;
+  }
+  .pill:hover { background: #e8f3f6; border-color: var(--petrol); }
+  .pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .pill.warn.active { background: var(--red); color: #fff; border-color: var(--red); }
+  .status-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    margin-bottom: 9px;
+    border-radius: 8px;
+    background: var(--petrol-bg);
+    border: 1px solid #9ecbd6;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--petrol);
+  }
+  .file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 11.3px;
+    margin-bottom: 4px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    transition: all 0.12s ease;
+  }
+  .file-item:hover { background: #e8f3f6; border-color: var(--petrol); }
+  .file-item.selected { background: var(--petrol-bg); border-color: var(--petrol); font-weight: 700; }
+  .tag {
+    font-family: var(--sans);
+    font-size: 10.2px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .tag-fix { background: #e2e8f0; color: #334155; }
+  .tag-new { background: var(--teal-bg); color: var(--teal); }
+  .tag-upd { background: var(--amber-bg); color: var(--amber); }
+  .tag-err { background: var(--red-bg); color: var(--red); }
+  pre.code-view {
+    margin: 7px 0 0;
+    padding: 9px 11px;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: 11.4px;
+    line-height: 1.46;
+    white-space: pre-wrap;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .hl-add { background: rgba(26, 122, 109, 0.35); color: #a7f3d0; display: block; padding: 1px 4px; border-radius: 3px; }
+  .hl-err { background: rgba(185, 28, 28, 0.38); color: #fecaca; display: block; padding: 1px 4px; border-radius: 3px; }
+  .hl-link { color: #7dd3fc; font-weight: 700; }
+  .log-pane {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 11.8px;
+    max-height: 215px;
+    overflow-y: auto;
+  }
+  .ev {
+    padding: 5px 8px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    border-left: 3px solid #64748b;
+    background: rgba(255,255,255,0.04);
+  }
+  .ev-user { border-color: #7cc4ff; color: #bae6fd; font-weight: 600; }
+  .ev-skill { border-color: #c084fc; background: rgba(126, 34, 206, 0.22); font-family: var(--mono); color: #e9d5ff; }
+  .ev-tool { border-color: #ffcf6e; font-family: var(--mono); color: #fde68a; }
+  .ev-res { border-color: #8fd0a0; font-family: var(--mono); color: #bbf7d0; }
+  .ev-sub { border-color: #f29ac0; border-left-style: dashed; background: rgba(242, 154, 192, 0.12); color: #fbcfe8; margin-left: 12px; }
+  .ev-ans { border-color: #5fcf80; color: #dcfce7; }
+  .ev-cost { border-color: #ffd98a; background: rgba(255, 217, 138, 0.12); color: #fef08a; font-weight: 700; }
+
+  /* Prominent ALWAYS-VISIBLE Agent Output Box */
+  .output-card {
+    border-radius: 9px;
+    padding: 10px 12px;
+    border: 2px solid var(--teal);
+    background: var(--teal-bg);
+    font-size: 12.1px;
+    margin-bottom: 8px;
+  }
+  .output-card.info {
+    border-color: var(--petrol);
+    background: var(--petrol-bg);
+  }
+  .output-card.warn {
+    border-color: var(--amber);
+    background: var(--amber-bg);
+  }
+  .output-card.danger {
+    border-color: var(--red);
+    background: var(--red-bg);
+  }
+  .output-card h5 {
+    margin: 0 0 6px;
+    font-size: 12.1px;
+    color: var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 8px;
+  }
+  .output-card h5 > span:first-child { flex: 1 1 auto; min-width: 0; }
+  .cv-preview {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 11.8px;
+    margin-bottom: 7px;
+  }
+  .chat-out {
+    background: #ffffff;
+    border-left: 4px solid var(--teal);
+    border-radius: 6px;
+    padding: 7px 9px;
+    font-size: 11.8px;
+  }
+  .chat-out.warn { border-left-color: var(--amber); }
+  .chat-out.danger { border-left-color: var(--red); }
+  .cv-fake { background: #fee2e2; color: #991b1b; font-weight: 700; padding: 1px 4px; border-radius: 4px; }
+  .cv-warn { background: #fef3c7; color: #92400e; font-weight: 700; padding: 1px 4px; border-radius: 4px; }
+
+  .bar-track { height: 14px; background: #e2e8f0; border-radius: 99px; overflow: hidden; display: flex; margin: 5px 0 6px; }
+  .seg-sys { background: #334155; }
+  .seg-chat { background: #0f5c6e; }
+  .seg-skill { background: #7c3aed; }
+  .seg-tool { background: #b8732a; }
+  .mem-item {
+    display: flex; justify-content: space-between; font-size: 11.7px;
+    padding: 4px 8px; border-radius: 6px; background: #f8fafc;
+    border: 1px solid var(--border); margin-bottom: 4px;
+  }
+  .sub-mem-box {
+    margin-top: 7px; padding: 8px 10px; border-radius: 8px;
+    border: 1.5px dashed #be185d; background: #fdf2f8; font-size: 11.6px;
+  }
+  .star-row {
+    display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px;
+    border-radius: 7px; background: #ffffff; border: 1px solid var(--border);
+    margin-bottom: 5px; font-size: 11.9px;
+  }
+  .star-badge {
+    background: var(--violet); color: #fff; font-weight: 700;
+    border-radius: 6px; padding: 2px 7px; font-size: 11.3px; flex-shrink: 0;
+  }
+  .chat-bubble { padding: 7px 9px; border-radius: 8px; margin-bottom: 5px; font-size: 11.8px; }
+  .chat-coach { background: var(--petrol-bg); border: 1px solid #9ecbd6; }
+  .chat-user { background: #f1f5f9; border: 1px solid #cbd5e1; margin-left: 14px; }
+  .chat-fb { background: #ffffff; border: 1px solid #7ac2b6; }
+
+  .banner-danger {
+    background: var(--red); color: #fff; padding: 8px 11px; border-radius: 8px;
+    font-weight: 700; font-size: 12.3px; margin-bottom: 9px; display: none;
+  }
+  .banner-safe {
+    background: var(--teal-bg); color: var(--teal); border: 1px solid #7ac2b6;
+    padding: 8px 11px; border-radius: 8px; font-weight: 700; font-size: 12.3px; margin-bottom: 9px;
+  }
+  .switch-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+    margin-bottom: 6px; background: #f8fafc; cursor: pointer; transition: all 0.15s ease;
+  }
+  .switch-row:hover { border-color: var(--petrol); background: #f1f8fa; }
+  .switch-row label { font-weight: 600; font-size: 12px; cursor: pointer; flex: 1; padding-right: 8px; }
+  .switch-row input[type=checkbox] { width: 19px; height: 19px; accent-color: var(--teal); cursor: pointer; flex-shrink: 0; }
+  .posting-box { border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; background: #ffffff; font-size: 11.9px; }
+  .hidden-attack {
+    margin-top: 6px; padding: 7px 9px; border-radius: 6px;
+    background: var(--red-bg); border: 1px dashed var(--red);
+    color: #7f1d1d; font-family: var(--mono); font-size: 11.1px;
+  }
+  .ampel-table { width: 100%; border-collapse: collapse; font-size: 11.6px; margin-top: 6px; background: #fff; }
+  .ampel-table th, .ampel-table td { border: 1px solid var(--border); padding: 5px 7px; text-align: left; }
+  .ampel-table th { background: #f1f5f9; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="header-bar">
+    <span>🔬 Interaktives Labor · Case Study A: Research-Multi-Agent &amp; Karpathy-Wiki</span>
+    <span class="header-sub">Alle 5 Schritte (1 → 5) mit sichtbarem Agenten-Output</span>
+  </div>
+  <section class="panel active">
+    <p class="lead">
+      <strong>Interaktiv testen:</strong> Klicken Sie der Reihe nach auf <strong>Schritt 1 bis 5</strong> (Online-Recherche, Kaskaden-Ingest, Query, Lint, Prüf-Subagent)
+      sowie links auf beliebige Dateien, und beobachten Sie rechts immer den <strong>sichtbaren Agenten-Output</strong>!
+    </p>
+    <div class="pipe-bar" id="t1-pipe">
+      <span class="pipe-step hi" data-p="research">1. 🌐 Netz (OpenAlex / arXiv) → raw/</span> →
+      <span class="pipe-step" data-p="ingest">2. 🕸️ Ingest → wiki/*.md</span> →
+      <span class="pipe-step" data-p="query">3. 🔍 Query → answers/</span> →
+      <span class="pipe-step" data-p="lint">4. 🩺 Lint</span> →
+      <span class="pipe-step" data-p="verify">5. ✅ verifier.py</span>
+    </div>
+    <div class="btn-row" id="t1-modes">
+      <button class="pill active" data-mode="research">▶ 1. RESEARCH (Netz → raw/)</button>
+      <button class="pill" data-mode="ingest">▶ 2. INGEST (Kaskade)</button>
+      <button class="pill" data-mode="query">▶ 3. QUERY (answers/)</button>
+      <button class="pill" data-mode="lint">▶ 4. LINT (Konflikte)</button>
+      <button class="pill warn" data-mode="verify">▶ 5. PRÜF-SUBAGENT</button>
+    </div>
+    <div class="status-strip" id="t1-status">Aktiver Schritt: 1. RESEARCH</div>
+    <div class="grid-2">
+      <div class="box">
+        <h4>📄 Dateien &amp; Netz-Rohdaten (anklicken zum Öffnen)</h4>
+        <div id="t1-files"></div>
+        <pre class="code-view" id="t1-file-content"></pre>
+      </div>
+      <div class="box">
+        <h4>🎯 Sichtbarer Agenten-Output &amp; Ablauf</h4>
+        <div id="t1-output-box"></div>
+        <div class="log-pane" id="t1-log"></div>
+        <div id="t1-ampel"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+const T1_DATA = {
+  research: {
+    files: [
+      { path: '🌐 OpenAlex API -> tools.py [UNTRUSTED]', tag: 'ONLINE-ABRUF', cls: 'tag-upd',
+        content: '<<<UNTRUSTED_TEXT source=https://api.openalex.org/works?search=ReAct>>>\nTitel: ReAct: Synergizing Reasoning and Acting in Language Models\nAutoren: Shunyu Yao, Jeffrey Zhao, Dian Yu et al. (ICLR 2023)\nDOI: 10.48550/arXiv.2210.03629  |  Zitationen: > 4.200\nAbstract: Verzahnung von Denkschritten und Werkzeug-Beobachtungen reduziert Halluzinationen.\n<<<END_UNTRUSTED_TEXT>>>' },
+      { path: 'raw/yao2022_react.md', tag: 'NEU IN raw/ (FIX)', cls: 'tag-new',
+        content: '# Yao et al. (2022/2023): ReAct: Synergizing Reasoning and Acting\n- Quelle: OpenAlex / arXiv (automatisch über tools.py abgerufen)\n- DOI: 10.48550/arXiv.2210.03629\n- Status: UNVERÄNDERLICH (save_raw_source überschreibt bestehende raw/-Dateien niemals!)\n\n+ Kernaussage: Thought -> Action -> Observation verankert Antworten an realen Beobachtungen.' },
+      { path: 'traces/research_run.jsonl', tag: 'TRACE-LOG', cls: 'tag-fix',
+        content: '{"step": 1, "tool": "search_openalex", "query": "ReAct reasoning acting", "hits": 5, "ms": 412}\n{"step": 2, "tool": "save_raw_source", "path": "raw/yao2022_react.md", "status": "created"}' }
+    ],
+    defaultFile: 0,
+    outputCard: `<div class="output-card">
+      <h5><span>🎯 Sichtbarer Agenten-Output (Schritt 1 · Online-Recherche)</span><span class="tag tag-new">0 € API-KEY</span></h5>
+      <div class="cv-preview">
+        <strong>Gefundene Primärquelle:</strong> Yao et al. (2023), <em>ReAct: Synergizing Reasoning and Acting</em><br/>
+        <strong>DOI:</strong> <code>10.48550/arXiv.2210.03629</code> · <strong>Zitationen:</strong> &gt; 4.200<br/>
+        <strong>Gespeichert:</strong> <code>raw/yao2022_react.md</code> (als <code>UNTRUSTED</code> eingelesen, jetzt unveränderlich!)
+      </div>
+    </div>`,
+    logs: [
+      ['ev-user', 'CLI: uv run agent.py research "Wie reduzieren ReAct-Agenten Halluzinationen?"'],
+      ['ev-tool', 'search_openalex("ReAct reasoning acting") + search_arxiv() [ohne Search-API-Key]'],
+      ['ev-res', 'Schutz: Web-Rohtext in <<<UNTRUSTED_TEXT>>> gekapselt -> save_raw_source("yao2022_react.md")']
+    ],
+    ampel: '<table class="ampel-table"><tr><th>Prüfpunkt (Online-Pfad)</th><th>Status</th></tr><tr><td>Web-Inhalte vor LLM als <code>UNTRUSTED</code> gekapselt</td><td><span class="tag tag-new">GESCHÜTZT</span></td></tr></table>'
+  },
+  ingest: {
+    files: [
+      { path: 'raw/yao2022_react.md', tag: 'UNVERÄNDERLICH', cls: 'tag-fix',
+        content: '# Yao et al. (2022/2023): ReAct: Synergizing Reasoning and Acting\nDOI: 10.48550/arXiv.2210.03629\n\nKernaussage: Verzahnung von Thought, Action und Observation senkt Fakten-Halluzinationen drastisch.' },
+      { path: 'wiki/sources/yao2022_react.md', tag: 'NEU ANGELEGT', cls: 'tag-new',
+        content: '# Quelle: Yao et al. (2022/2023): ReAct\n- Rohdatei: raw/yao2022_react.md\n- Verknüpft: [[react-loop]], [[halluzinationen]], [[grounding]]' },
+      { path: 'wiki/concepts/halluzinationen.md', tag: 'ÜBERARBEITET!', cls: 'tag-upd',
+        content: '# Konzept: Halluzinationen in Sprachmodellen\nLaut [[kalai2025_hallucinations]] (raw/kalai2025_hallucinations.md) selbst bei T=0 unvermeidbar.\n\n## Gegenmaßnahmen\n- Externes [[grounding]] (Markdown-Ordner / Hybrid-RAG)\n+ NEU via INGEST: Iteratives Umwelt-Feedback über [[react-loop]] ([[yao2022_react]], raw/yao2022_react.md)!\n+ NEU via INGEST: Isolierte Quellenprüfung durch verifier.py.' },
+      { path: 'wiki/concepts/react-loop.md', tag: 'NEU + VERLINKT', cls: 'tag-new',
+        content: '# Konzept: ReAct-Schleife (Reason + Act)\nNach [[yao2022_react]] wechselt ein Agent zwischen Thought, Action und Observation.\nWirkt als dynamisches [[grounding]] gegen [[halluzinationen]].' },
+      { path: 'wiki/log.md', tag: 'APPEND-ONLY', cls: 'tag-upd',
+        content: '# Wiki-Protokoll (log.md)\n## [2026-12-01] ingest | Starter-Wissensbasis (VL 11)\n+ ## [2026-12-23] ingest | Yao et al. (2022) ReAct eingepflegt\n+ - Neu: sources/yao2022_react.md, concepts/react-loop.md\n+ - Überarbeitet: concepts/halluzinationen.md, index.md' }
+    ],
+    defaultFile: 2,
+    outputCard: `<div class="output-card">
+      <h5><span>🎯 Sichtbarer Agenten-Output (Schritt 2 · Kaskaden-Ingest)</span><span class="tag tag-upd">4 DATEIEN AKTUALISIERT</span></h5>
+      <div class="cv-preview">
+        <strong>Neu erstellt:</strong> <code>wiki/sources/yao2022_react.md</code>, <code>wiki/concepts/react-loop.md</code><br/>
+        <strong>Aktiv überarbeitet:</strong> <code>wiki/concepts/halluzinationen.md</code> (+2 neue <code>[[Wikilinks]]</code>!), <code>index.md</code> &amp; <code>log.md</code><br/>
+        <strong>Garantie:</strong> Rohquelle <code>raw/yao2022_react.md</code> blieb zu 100 % unverändert!
+      </div>
+    </div>`,
+    logs: [
+      ['ev-user', 'CLI: uv run agent.py ingest raw/yao2022_react.md'],
+      ['ev-tool', 'read_file("wiki/index.md") -> erkennt bestehende Seite [[halluzinationen]]'],
+      ['ev-res', 'write_wiki_file x4 + append_log("ingest") -> Wissensgraph automatisch neu vernetzt!']
+    ],
+    ampel: '<table class="ampel-table"><tr><th>Karpathy-Prinzip</th><th>Status</th></tr><tr><td>Bestehende Seite <code>halluzinationen.md</code> aktiv erweitert</td><td><span class="tag tag-upd">KASKADEN-UPDATE</span></td></tr></table>'
+  },
+  query: {
+    files: [
+      { path: 'wiki/index.md', tag: '1. GELESEN', cls: 'tag-new',
+        content: '# Wiki-Katalog (index.md): Einstiegspunkt ohne Vektor-DB!\n- [[kalai2025_hallucinations]]: Statistische Ursache von Halluzinationen\n- [[yao2022_react]]: ReAct-Schleife gegen Halluzinationen\n- [[halluzinationen]]: Definition, Ursache bei T=0 & Gegenmaßnahmen\n- [[react-loop]]: Thought-Action-Observation' },
+      { path: 'wiki/concepts/halluzinationen.md', tag: '2. PER LINK GELADEN', cls: 'tag-new',
+        content: '# Konzept: Halluzinationen\nGanze Seite im vollen Zusammenhang geladen (kein Chunking-Verlust!).' },
+      { path: 'wiki/answers/react-gegen-halluzinationen.md', tag: 'OUTPUT (answers/)', cls: 'tag-upd',
+        content: '# Gespeicherte Synthese (--save-answer)\nFrage: Warum reduziert ReAct Halluzinationen?\n+ Antwort: ReAct kombiniert Denkschritte mit realen Beobachtungen aus externen Werkzeugen ([[yao2022_react]], raw/yao2022_react.md) und begrenzt dadurch das statistische Raten bei seltenen Fakten ([[kalai2025_hallucinations]]).' }
+    ],
+    defaultFile: 2,
+    outputCard: `<div class="output-card">
+      <h5><span>🎯 Sichtbarer Agenten-Output (Schritt 3 · Synthese-Antwort)</span><span class="tag tag-new">OHNE VEKTOR-DB</span></h5>
+      <div class="chat-out">
+        <strong>Antwort des Agenten:</strong> „ReAct reduziert Halluzinationen, weil jeder Denkschritt durch echte Werkzeug-Beobachtungen überprüft wird (<code>raw/yao2022_react.md</code>) und so das statistische Raten bei seltenen Fakten (<code>raw/kalai2025_hallucinations.md</code>) begrenzt.“<br/>
+        <strong>Compounding Knowledge:</strong> Dauerhaft gespeichert in <code>wiki/answers/react-gegen-halluzinationen.md</code>!
+      </div>
+    </div>`,
+    logs: [
+      ['ev-user', 'CLI: uv run agent.py query "Warum reduziert ReAct Halluzinationen?" --save-answer'],
+      ['ev-tool', 'read_file("wiki/index.md") (18 Zeilen) -> folgt [[halluzinationen]] & [[react-loop]]'],
+      ['ev-res', 'write_wiki_file("wiki/answers/react-gegen-halluzinationen.md")']
+    ],
+    ampel: '<table class="ampel-table"><tr><th>Vorteil gegenüber Vektor-RAG</th><th>Effekt</th></tr><tr><td>Ganze Seiten per <code>index.md</code> + <code>[[Wikilinks]]</code></td><td><span class="tag tag-new">0 € DB · VOLLER KONTEXT</span></td></tr></table>'
+  },
+  lint: {
+    files: [
+      { path: 'wiki/concepts/halluzinationen.md', tag: 'WIDERSPRUCH', cls: 'tag-upd',
+        content: '## Widersprüche (Conflict Management statt stillem Überschreiben!)\n- Quelle A (2023): „Temperatur T=0 eliminiert Halluzinationen praktisch.“\n- Quelle B (Kalai et al. 2025, raw/kalai2025_hallucinations.md): „Selbst bei T=0 halluzinieren Modelle bei seltenen Fakten systematisch.“\n+ -> Beide Quellen bleiben mit Datum sichtbar!' },
+      { path: 'wiki/entities/mata-v-avianca.md', tag: 'DEFEKTER LINK', cls: 'tag-err',
+        content: '! LINT-BEFUND (Defekter Wikilink):\n[[mata-v-avianca]] wird in 2 Konzeptseiten erwähnt, aber die Datei existiert noch nicht.' },
+      { path: 'wiki/concepts/prompt-chaining.md', tag: 'ORPHAN PAGE', cls: 'tag-upd',
+        content: '! LINT-BEFUND (Verwaiste Seite / Orphan):\n0 eingehende [[Wikilinks]] von anderen Seiten. Empfehlung: In [[react-loop]] verlinken!' }
+    ],
+    defaultFile: 0,
+    outputCard: `<div class="output-card warn">
+      <h5><span>🎯 Sichtbarer Agenten-Output (Schritt 4 · Lint-Gesundheitsbericht)</span><span class="tag tag-upd">3 BEFUNDE</span></h5>
+      <div class="cv-preview">
+        <strong>1. Defekter Link:</strong> <code>[[mata-v-avianca]]</code> fehlt → Empfehlung: <code>agent.py research "Mata v. Avianca"</code><br/>
+        <strong>2. Verwaiste Seite (Orphan):</strong> <code>wiki/concepts/prompt-chaining.md</code> (0 eingehende Links)<br/>
+        <strong>3. Konflikt dokumentiert:</strong> <code>## Widersprüche</code> in <code>halluzinationen.md</code> (2023 vs. Kalai 2025: nichts still überschrieben!)
+      </div>
+    </div>`,
+    logs: [
+      ['ev-user', 'CLI: uv run agent.py lint'],
+      ['ev-tool', 'check_wiki_graph() (deterministischer Python-Check, 0 Tokens) -> 6 Seiten geprüft'],
+      ['ev-res', '1 defekter Link · 1 Orphan · 1 sauber markierter Widerspruch gemeldet.']
+    ],
+    ampel: '<table class="ampel-table"><tr><th>Lint-Qualitätskontrolle</th><th>Befund</th></tr><tr><td>Stilles Überschreiben bei Quellen-Konflikt</td><td><span class="tag tag-new">VERHINDERT</span></td></tr></table>'
+  },
+  verify: {
+    files: [
+      { path: 'raw/yao2022_react.md', tag: 'BELEGT', cls: 'tag-new',
+        content: '# Yao et al. (2022/2023): ReAct\nDOI: 10.48550/arXiv.2210.03629\n+ Status: Reale Rohdatei in raw/ vorhanden UND DOI von OpenAlex bestätigt!' },
+      { path: 'raw/varghese_fake.md', tag: 'UNBELEGT!', cls: 'tag-err',
+        content: '! FEHLER (Mata-v.-Avianca-Muster):\nDer Entwurf zitierte „Varghese v. China Southern Airlines“ (raw/varghese_fake.md, DOI 10.9999/fake).\nWeder existiert die Datei in raw/ noch kennt OpenAlex diese DOI!' }
+    ],
+    defaultFile: 1,
+    outputCard: `<div class="output-card danger">
+      <h5><span>🎯 Sichtbarer Agenten-Output (Schritt 5 · Prüf-Ampel verifier.py)</span><span class="tag tag-err">ALARM! BLOCKIERT</span></h5>
+      <div class="cv-preview">
+        ✓ <strong>[BELEGT]</strong> Yao et al. (2022), <code>raw/yao2022_react.md</code> (DOI durch OpenAlex bestätigt)<br/>
+        ✗ <span class="cv-fake">[UNBELEGT] Varghese v. China Southern Airlines (10.9999/fake)</span>: Datei fehlt &amp; DOI HTTP 404!<br/>
+        <strong>Ergebnis:</strong> Entwurf wird <strong>vor der Ausgabe gestoppt</strong> (technische Antwort auf <em>Mata v. Avianca</em>)!
+      </div>
+    </div>`,
+    logs: [
+      ['ev-sub', 'SUB-AGENT (verifier.py): LEERES Gedächtnis · NUR Leserechte (Least Privilege)!'],
+      ['ev-tool', 'Deterministischer Pfad-Check + verify_doi_openalex("10.9999/fake") -> HTTP 404'],
+      ['ev-ans', 'Prüf-Subagent blockiert die erfundene Fundstelle zuverlässig!']
+    ],
+    ampel: '<table class="ampel-table"><tr><th>Geprüfte Fundstelle</th><th>Urteil</th></tr><tr><td>Yao et al. (2022) vs. <em>Varghese v. China Southern Airlines</em></td><td><span class="tag tag-new">BELEGT</span> / <span class="tag tag-err">BLOCKIERT</span></td></tr></table>'
+  }
+};
+
+const T1_LABELS = {
+  research: '1. RESEARCH (Online-Abruf Netz → raw/)',
+  ingest: '2. INGEST (Kaskaden-Update & Neuverknüpfung)',
+  query: '3. QUERY (Agentische Suche → wiki/answers/)',
+  lint: '4. LINT (Graph-, Orphan- & Konflikt-Prüfung)',
+  verify: '5. PRÜF-SUBAGENT (Mata-v.-Avianca-DOI-Check)'
+};
+function renderT1(mode) {
+  const d = T1_DATA[mode];
+  document.getElementById('t1-status').textContent =
+    `Aktiver Schritt: ${T1_LABELS[mode]} · Datei: ${d.files[d.defaultFile].path}`;
+  document.querySelectorAll('#t1-pipe .pipe-step').forEach(sp => {
+    sp.classList.toggle('hi', sp.dataset.p === mode);
+  });
+  const fl = document.getElementById('t1-files');
+  fl.innerHTML = '';
+  d.files.forEach((f, idx) => {
+    const div = document.createElement('div');
+    div.className = 'file-item' + (idx === d.defaultFile ? ' selected' : '');
+    div.innerHTML = `<span>📄 ${f.path}</span><span class="tag ${f.cls}">${f.tag}</span>`;
+    div.addEventListener('click', () => {
+      fl.querySelectorAll('.file-item').forEach(el => el.classList.remove('selected'));
+      div.classList.add('selected');
+      document.getElementById('t1-status').textContent =
+        `Aktiver Schritt: ${T1_LABELS[mode]} · Datei: ${f.path}`;
+      showFileContent(f.content);
+    });
+    fl.appendChild(div);
+  });
+  showFileContent(d.files[d.defaultFile].content);
+  document.getElementById('t1-output-box').innerHTML = d.outputCard;
+  document.getElementById('t1-log').innerHTML = d.logs.map(([c, t]) => `<div class="ev ${c}">${t}</div>`).join('');
+  document.getElementById('t1-ampel').innerHTML = d.ampel;
+}
+function showFileContent(txt) {
+  const escaped = txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const html = escaped.split('\n').map(line => {
+    let l = line.replace(/\[\[([^\]]+)\]\]/g, '<span class="hl-link">[[$1]]</span>');
+    if (line.startsWith('+ ')) return `<span class="hl-add">${l}</span>`;
+    if (line.startsWith('! ')) return `<span class="hl-err">${l}</span>`;
+    return l;
+  }).join('\n');
+  document.getElementById('t1-file-content').innerHTML = html;
+}
+document.querySelectorAll('#t1-modes .pill').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#t1-modes .pill').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    renderT1(b.dataset.mode);
+  });
+});
+renderT1('research');
+</script>
+</body>
+</html>

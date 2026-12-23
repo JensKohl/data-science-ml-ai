@@ -199,8 +199,12 @@ function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntrie
   const footerHtml = `\n<div class="ml-footer"><span>${footerText}</span><span>${pageNum} / ${totalPages}</span></div>`;
   const notesBlock = speakerNotes ? `\n\n<!--\n${speakerNotes}\n-->` : '';
 
+  const fmLines = [];
+  if (isSection) fmLines.push('layout: section');
+  if (slide.attrs.transition) fmLines.push(`transition: ${slide.attrs.transition}`);
+
   return {
-    frontmatter: isSection ? 'layout: section' : '',
+    frontmatter: fmLines.join('\n'),
     body: `${structuredText}${footerHtml}${notesBlock}`,
   };
 }
@@ -249,7 +253,7 @@ function buildBibliographySlides(orderedKeys, bibEntries, footerText, startPageN
     .filter(Boolean);
 
   if (items.length === 0) return [];
-  const maxPerSlide = 22;
+  const maxPerSlide = 24;
   const numSlides = Math.ceil(items.length / maxPerSlide);
   const chunkSize = Math.ceil(items.length / numSlides);
   const slides = [];
@@ -324,7 +328,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
     if (extracted.length === 0) continue;
 
     const { keyToNum, orderedKeys } = collectCitationsInOrder(lec.raw);
-    const bibSlideCount = orderedKeys.length > 0 ? Math.ceil(orderedKeys.length / 22) : 0;
+    const bibSlideCount = orderedKeys.length > 0 ? Math.ceil(orderedKeys.length / 24) : 0;
     const totalPages = extracted.length + 2 + bibSlideCount;
     const totalMinutes = extracted.reduce(
       (sum, s) => sum + (parseFloat(s.attrs.minutes || '0') || 0),

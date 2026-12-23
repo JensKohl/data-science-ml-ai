@@ -23,6 +23,12 @@
     <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
     </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/>
+    </marker>
   </defs>
   <rect x="0" y="0" width="1040" height="435" rx="12" fill="#ffffff"/>
   <text x="520" y="28.0" font-size="16.5" font-weight="700" fill="#0f172a" text-anchor="middle">Recursive Self-Improvement (RSI): Von Schmidhuber (1987) zu modernen LLM-Loops</text>
@@ -57,11 +63,11 @@
   <rect x="436" y="224" width="104" height="48" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.6"/>
   <text x="488" y="244.0" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="middle">Besseres</text>
   <text x="488" y="259.5" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="middle">Umfeld</text>
-  <text x="38" y="294.0" font-size="12.1" font-weight="500" fill="#0f172a" text-anchor="start">• Reflexion (2023): Fehlerdiagnose im Gedächtnis speichern</text>
-  <text x="38" y="314.0" font-size="12.1" font-weight="500" fill="#0f172a" text-anchor="start">• TextGrad (Nature 2025) &amp; GEPA (2026): Prompt-/Pipeline-Optim.</text>
-  <text x="38" y="334.0" font-size="12.1" font-weight="500" fill="#0f172a" text-anchor="start">• Darwin Gödel Machine (2025): Empirische Benchmarks statt Beweis</text>
-  <text x="38" y="354.0" font-size="12.1" font-weight="500" fill="#0f172a" text-anchor="start">• AlphaEvolve (2025) &amp; Karpathys autoresearch (val_bpb): Code-Evol.</text>
-  <text x="38" y="374.0" font-size="12.1" font-weight="500" fill="#0f172a" text-anchor="start">  Voraussetzung: schneller, rauscharmer, schreibgeschützter Prüfer!</text>
+  <text x="38" y="294.0" font-size="11.9" font-weight="500" fill="#0f172a" text-anchor="start">• Reflexion (2023): Fehlerdiagnose im Memory speichern</text>
+  <text x="38" y="314.0" font-size="11.9" font-weight="500" fill="#0f172a" text-anchor="start">• TextGrad (Nature 2025) &amp; GEPA (2026): Prompt-/Pipeline-Optimierung</text>
+  <text x="38" y="334.0" font-size="11.9" font-weight="500" fill="#0f172a" text-anchor="start">• Darwin Gödel Machine (2025): Empirische Benchmarks statt Beweis</text>
+  <text x="38" y="354.0" font-size="11.9" font-weight="500" fill="#0f172a" text-anchor="start">• AlphaEvolve (2025) &amp; autoresearch (val_bpb): Code-Evolution</text>
+  <text x="38" y="374.0" font-size="11.9" font-weight="500" fill="#0f172a" text-anchor="start">  Voraussetzung: schneller, rauscharmer, schreibgeschützter Prüfer!</text>
   <rect x="574" y="148" width="444" height="268" rx="12" fill="#f2effa" stroke="#5b4b8a" stroke-width="2.2"/>
   <rect x="590" y="162" width="360" height="26" rx="13.0" fill="#5b4b8a"/>
   <text x="770.0" y="179.0" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">EBENE 2: WEIGHT-LEVEL RSI (BRÜCKE VL 13)</text>
@@ -72,7 +78,7 @@
   <text x="604" y="285.0" font-size="11.8" font-weight="500" fill="#0f172a" text-anchor="start">2. Verifier filtert: Versuch A verworfen (falsch), Versuch B behalten!</text>
   <text x="604" y="304.0" font-size="11.8" font-weight="500" fill="#0f172a" text-anchor="start">3. Training: Gewichte θ auf eigenen richtigen Denkketten updaten</text>
   <text x="604" y="326.0" font-size="11.8" font-weight="700" fill="#1a7a6d" text-anchor="start">→ Nächste Generation löst schwerere Aufgaben treffsicherer!</text>
-  <text x="590" y="360.0" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">• Vollständige Herleitung in Vorlesung 13: RLHF (PPO),</text>
-  <text x="590" y="378.5" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">  DPO, STaR, GRPO/RLVR (DeepSeek-R1) &amp; harte Grenzen</text>
-  <text x="590" y="397.0" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">  (Reward Hacking &amp; Model Collapse, Shumailov et al. 2024).</text>
+  <text x="590" y="360.0" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">Vollständige Herleitung in Vorlesung 13: RLHF (PPO),</text>
+  <text x="590" y="378.5" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">DPO, STaR, GRPO/RLVR (DeepSeek-R1) sowie die harten</text>
+  <text x="590" y="397.0" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">Grenzen Reward Hacking &amp; Model Collapse (Shumailov 2024).</text>
 </svg>

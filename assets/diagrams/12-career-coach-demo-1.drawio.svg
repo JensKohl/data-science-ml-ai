@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 445" width="1040" height="445" role="img" aria-label="Live-Demo Case Study B (Teil 1): Jobsuche per Sub-Agent, Rubrik-Ranking und A4-Lebenslauf">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="445" rx="12" fill="#ffffff"/>
+  <text x="520" y="26.0" font-size="16.0" font-weight="700" fill="#0f172a" text-anchor="middle">Demo Case Study B (1/2): Jobsuche, Rubrik-Ranking &amp; faktengebundener Lebenslauf</text>
+  <rect x="18" y="46" width="488" height="382" rx="12" fill="#ffffff" stroke="#0f5c6e" stroke-width="2.0"/>
+  <rect x="18" y="46" width="488" height="32" rx="12" fill="#0f5c6e" stroke="#0f5c6e" stroke-width="0"/>
+  <rect x="18" y="66" width="488" height="12" rx="0" fill="#0f5c6e" stroke="#0f5c6e" stroke-width="0"/>
+  <text x="34" y="67.0" font-size="12.0" font-weight="700" fill="#ffffff" text-anchor="start">1. subagent_job_search + match_jobs (Live-Log &amp; Output)</text>
+  <rect x="32" y="90" width="460" height="118" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="42" y="110.0" font-size="11.2" font-weight="700" fill="#bae6fd" text-anchor="start" class="mono">USER: Finde Controller-Stellen in München &amp; ranke sie!</text>
+  <text x="42" y="130.5" font-size="11.2" font-weight="600" fill="#fbcfe8" text-anchor="start" class="mono">SUB-AGENT (7/13 Tools): Arbeitsagentur-API -&gt; 12 Treffer</text>
+  <text x="42" y="151.0" font-size="11.2" font-weight="500" fill="#f9a8d4" text-anchor="start" class="mono">  6.420 T. Rohtext verworfen -&gt; nur 3 Stellen zurück!</text>
+  <text x="42" y="171.5" font-size="11.2" font-weight="600" fill="#e9d5ff" text-anchor="start" class="mono">SKILL: load_skill('match_jobs') + read('master_cv.md')</text>
+  <text x="42" y="192.0" font-size="11.2" font-weight="700" fill="#86efac" text-anchor="start" class="mono">OUTPUT: Transparente Rangliste mit CV-Belegen:</text>
+  <text x="34" y="230.0" font-size="12.4" font-weight="700" fill="#0f5c6e" text-anchor="start">Sichtbarer Agenten-Output: Ranking-Tabelle (match_jobs)</text>
+  <rect x="32" y="240" width="460" height="28" rx="6" fill="#334155" stroke="#334155" stroke-width="0"/>
+  <text x="44" y="259.0" font-size="11.3" font-weight="700" fill="#ffffff" text-anchor="start">#</text>
+  <text x="70" y="259.0" font-size="11.3" font-weight="700" fill="#ffffff" text-anchor="start">Stelle (München)</text>
+  <text x="252" y="259.0" font-size="11.3" font-weight="700" fill="#ffffff" text-anchor="start">Score</text>
+  <text x="316" y="259.0" font-size="11.3" font-weight="700" fill="#ffffff" text-anchor="start">Beleg aus master_cv.md</text>
+  <rect x="32" y="272" width="460" height="38" rx="6" fill="#e7f5f2" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="44" y="296.0" font-size="12.2" font-weight="700" fill="#1a7a6d" text-anchor="start">1</text>
+  <text x="70" y="296.0" font-size="12.0" font-weight="700" fill="#0f172a" text-anchor="start">Junior Controller</text>
+  <rect x="246" y="280" width="60" height="22" rx="11.0" fill="#1a7a6d"/>
+  <text x="276.0" y="294.9" font-size="11.0" font-weight="700" fill="#ffffff" text-anchor="middle">84/100</text>
+  <text x="316" y="296.0" font-size="11.4" font-weight="500" fill="#475569" text-anchor="start">Excel, Python, Werkst.</text>
+  <rect x="32" y="316" width="460" height="38" rx="6" fill="#e8f3f6" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="44" y="340.0" font-size="12.2" font-weight="700" fill="#0f5c6e" text-anchor="start">2</text>
+  <text x="70" y="340.0" font-size="12.0" font-weight="700" fill="#0f172a" text-anchor="start">Werkstudent BI &amp; Rep.</text>
+  <rect x="246" y="324" width="60" height="22" rx="11.0" fill="#0f5c6e"/>
+  <text x="276.0" y="338.9" font-size="11.0" font-weight="700" fill="#ffffff" text-anchor="middle">78/100</text>
+  <text x="316" y="340.0" font-size="11.4" font-weight="500" fill="#475569" text-anchor="start">SQL, Power BI, BWL</text>
+  <rect x="32" y="360" width="460" height="38" rx="6" fill="#fef2f2" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="44" y="384.0" font-size="12.2" font-weight="700" fill="#b91c1c" text-anchor="start">3</text>
+  <text x="70" y="384.0" font-size="12.0" font-weight="700" fill="#0f172a" text-anchor="start">Java Backend Dev.</text>
+  <rect x="246" y="368" width="60" height="22" rx="11.0" fill="#b91c1c"/>
+  <text x="276.0" y="382.9" font-size="11.0" font-weight="700" fill="#ffffff" text-anchor="middle">41/100</text>
+  <text x="316" y="384.0" font-size="11.4" font-weight="500" fill="#475569" text-anchor="start">Kein Java im CV</text>
+  <text x="34" y="416.0" font-size="11.3" font-weight="600" fill="#475569" text-anchor="start">Gewichte in skills/match_jobs.md änderbar, ohne Code anzufassen!</text>
+  <rect x="524" y="46" width="498" height="382" rx="12" fill="#ffffff" stroke="#1a7a6d" stroke-width="2.0"/>
+  <rect x="524" y="46" width="498" height="32" rx="12" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
+  <rect x="524" y="66" width="498" height="12" rx="0" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
+  <text x="540" y="67.0" font-size="12.0" font-weight="700" fill="#ffffff" text-anchor="start">2. build_resume / adapt_resume &amp; evaluate_resume (Output)</text>
+  <rect x="540" y="92" width="466" height="224" rx="8" fill="#fcfdff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <rect x="540" y="92" width="466" height="36" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="556" y="115.0" font-size="11.8" font-weight="700" fill="#334155" text-anchor="start">data/output/resume.html  ·  Einseitige A4-Vorschau (DE/EN)</text>
+  <text x="556" y="150.0" font-size="13.0" font-weight="700" fill="#0f5c6e" text-anchor="start">Anna Beispiel · B.Sc. Wirtschaftswissenschaften (München)</text>
+  <line x1="556" y1="158" x2="990" y2="158" stroke="#7db8c6" stroke-width="1.4"/>
+  <text x="556" y="178.0" font-size="11.6" font-weight="500" fill="#0f172a" text-anchor="start">PRAXIS:  Werkstudentin Controlling, Muster GmbH (2024–2026)</text>
+  <text x="556" y="199.5" font-size="11.6" font-weight="500" fill="#0f172a" text-anchor="start">         • Monatsreporting &amp; Abweichungsanalysen (Excel/VBA)</text>
+  <text x="556" y="221.0" font-size="11.6" font-weight="500" fill="#0f172a" text-anchor="start">         • Automatisierung von Berichten mit Python (pandas)</text>
+  <text x="556" y="242.5" font-size="11.6" font-weight="500" fill="#0f172a" text-anchor="start">SKILLS:  Excel (Pivot/VBA) · Python · SQL · Power BI</text>
+  <text x="556" y="264.0" font-size="11.6" font-weight="500" fill="#0f172a" text-anchor="start">SPRACHEN: Deutsch (Muttersprache) · Englisch (C1)</text>
+  <rect x="556" y="286" width="236" height="22" rx="11.0" fill="#1a7a6d"/>
+  <text x="674.0" y="300.8" font-size="10.8" font-weight="700" fill="#ffffff" text-anchor="middle">✓ verify_grounding(): 0 Fälschungen</text>
+  <rect x="802" y="286" width="188" height="22" rx="11.0" fill="#0f5c6e"/>
+  <text x="896.0" y="300.7" font-size="10.6" font-weight="700" fill="#ffffff" text-anchor="middle">Druckfertig als 1-Seiten-PDF</text>
+  <rect x="540" y="328" width="466" height="86" rx="8" fill="#fdf3e7" stroke="#b8732a" stroke-width="1.6"/>
+  <rect x="554" y="338" width="226" height="22" rx="11.0" fill="#b8732a"/>
+  <text x="667.0" y="352.9" font-size="11.0" font-weight="700" fill="#ffffff" text-anchor="middle">evaluate_resume: Note 88 / 100</text>
+  <text x="554" y="380.0" font-size="11.6" font-weight="500" fill="#0f172a" text-anchor="start">✓ Stark: Alle Kennzahlen belegt, exakt 1 A4-Seite, klares Profil.</text>
+  <text x="554" y="400.0" font-size="11.6" font-weight="500" fill="#0f172a" text-anchor="start">→ Tipp: Im Projekt-Bullet 1 konkretes SQL-Ergebnis quantifizieren.</text>
+</svg>
