@@ -1,0 +1,6 @@
+[project]
+name = "wiki-research-agent"
+version = "1.0.0"
+description = "Lehr-Agent zu Vorlesung 12: Karpathys AGENTS.md-LLM-Wiki + Research-Agent + Literatur-Pruef-Subagent (0 externe Abhaengigkeiten)"
+requires-python = ">=3.10"
+dependencies = []

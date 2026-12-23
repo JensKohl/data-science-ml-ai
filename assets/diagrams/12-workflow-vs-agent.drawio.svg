@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 420" width="1040" height="420" role="img" aria-label="Workflows vs. echte Agenten und die Agentic Loop mit menschlichem Eingriff">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="420" rx="12" fill="#ffffff"/>
+  <text x="520" y="30.0" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Wann reicht ein Workflow, und wann braucht man einen echten Agenten?</text>
+  <rect x="24" y="52" width="460" height="344" rx="12" fill="#e8f3f6" stroke="#7db8c6" stroke-width="2.0"/>
+  <rect x="42" y="66" width="250" height="26" rx="13.0" fill="#0f5c6e"/>
+  <text x="167.0" y="83.2" font-size="12.0" font-weight="700" fill="#ffffff" text-anchor="middle">A) DETERMINISTISCHER WORKFLOW</text>
+  <text x="42" y="114.0" font-size="13.0" font-weight="600" fill="#0f5c6e" text-anchor="start">Der Code legt die Schrittfolge fest (LLMs als möglicher Baustein):</text>
+  <rect x="42" y="136" width="128" height="52" rx="8" fill="#ffffff" stroke="#7db8c6" stroke-width="1.8"/>
+  <text x="106" y="167.0" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">1. Extrahieren</text>
+  <line x1="170" y1="162" x2="190" y2="162" stroke="#0f5c6e" stroke-width="2.0" marker-end="url(#arr-petrol)"/>
+  <rect x="190" y="136" width="128" height="52" rx="8" fill="#ffffff" stroke="#7db8c6" stroke-width="1.8"/>
+  <text x="254" y="167.0" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">2. Prüfen</text>
+  <line x1="318" y1="162" x2="338" y2="162" stroke="#0f5c6e" stroke-width="2.0" marker-end="url(#arr-petrol)"/>
+  <rect x="338" y="136" width="128" height="52" rx="8" fill="#ffffff" stroke="#7db8c6" stroke-width="1.8"/>
+  <text x="402" y="167.0" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">3. Formatieren</text>
+  <text x="42" y="222.0" font-size="13.2" font-weight="400" fill="#0f172a" text-anchor="start">Stärken:</text>
+  <text x="42" y="243.5" font-size="13.2" font-weight="400" fill="#0f172a" text-anchor="start">• Vorhersagbar, schnell, günstig und leicht testbar</text>
+  <text x="42" y="265.0" font-size="13.2" font-weight="400" fill="#0f172a" text-anchor="start">• Ideal für stabile, bekannte Abläufe (z. B. Rechnungen)</text>
+  <text x="42" y="286.5" font-size="13.2" font-weight="400" fill="#0f172a" text-anchor="start"></text>
+  <text x="42" y="308.0" font-size="13.2" font-weight="400" fill="#0f172a" text-anchor="start">Grenze:</text>
+  <text x="42" y="329.5" font-size="13.2" font-weight="400" fill="#0f172a" text-anchor="start">• Scheitert bei offenen, unvorhersehbaren Aufgaben, deren</text>
+  <text x="42" y="351.0" font-size="13.2" font-weight="400" fill="#0f172a" text-anchor="start">  Schrittzahl und Werkzeugwahl vorher nicht feststehen.</text>
+  <rect x="512" y="52" width="504" height="344" rx="12" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="2.0"/>
+  <rect x="530" y="66" width="270" height="26" rx="13.0" fill="#1a7a6d"/>
+  <text x="665.0" y="83.2" font-size="12.0" font-weight="700" fill="#ffffff" text-anchor="middle">B) ECHTER AGENT (AGENTIC LOOP)</text>
+  <text x="530" y="114.0" font-size="13.5" font-weight="600" fill="#1a7a6d" text-anchor="start">Das LLM steuert selbst Schleife, Werkzeuge &amp; Abbruch:</text>
+  <rect x="530" y="132" width="468" height="118" rx="10" fill="#ffffff" stroke="#1a7a6d" stroke-width="2.0" stroke-dasharray="6,4"/>
+  <text x="544" y="150.0" font-size="12.0" font-weight="700" fill="#1a7a6d" text-anchor="start">Agentic Loop (bis Ziel erreicht oder max_steps)</text>
+  <rect x="544" y="164" width="134" height="44" rx="8" fill="#e8f3f6" stroke="#7db8c6" stroke-width="1.6"/>
+  <text x="611" y="191.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">1. Kontext sammeln</text>
+  <line x1="678" y1="186" x2="698" y2="186" stroke="#0f5c6e" stroke-width="2.0" marker-end="url(#arr-petrol)"/>
+  <rect x="698" y="164" width="134" height="44" rx="8" fill="#e8f3f6" stroke="#7db8c6" stroke-width="1.6"/>
+  <text x="765" y="191.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">2. Handeln (Tools)</text>
+  <line x1="832" y1="186" x2="852" y2="186" stroke="#0f5c6e" stroke-width="2.0" marker-end="url(#arr-petrol)"/>
+  <rect x="852" y="164" width="134" height="44" rx="8" fill="#e8f3f6" stroke="#7db8c6" stroke-width="1.6"/>
+  <text x="919" y="191.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">3. Prüfen (Verify)</text>
+  <path d="M 919 208 L 919 234 L 611 234 L 611 209" fill="none" stroke="#1a7a6d" stroke-width="2.0" marker-end="url(#arr-teal)"/>
+  <text x="765" y="229.0" font-size="11.5" font-weight="600" fill="#1a7a6d" text-anchor="middle">wiederholen bei Fehlern / offenen Fragen</text>
+  <rect x="615" y="272" width="300" height="44" rx="10" fill="#fdf3e7" stroke="#b8732a" stroke-width="2.0"/>
+  <text x="765" y="290.0" font-size="12.5" font-weight="700" fill="#b8732a" text-anchor="middle">Mensch greift ein, lenkt oder ergänzt Kontext</text>
+  <text x="765" y="308.0" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle">(Human-in-the-Loop während der Laufzeit)</text>
+  <line x1="765" y1="272" x2="765" y2="252" stroke="#b8732a" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <text x="530" y="344.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="start">Goldene Regel (Anthropic 2024): Starten Sie immer mit dem</text>
+  <text x="530" y="363.5" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="start">einfachsten Workflow, nutzen Sie Agenten erst bei echtem Bedarf!</text>
+</svg>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" width="1040" height="440" role="img" aria-label="Skalierbare Agentic-AI-Architektur nach Chip Huyen -- Stufe 3: Input- &amp; Output-Guardrails">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="440" rx="12" fill="#ffffff"/>
+  <rect x="24" y="16" width="124" height="28" rx="14.0" fill="#0f5c6e"/>
+  <text x="86.0" y="34.5" font-size="13.0" font-weight="700" fill="#ffffff" text-anchor="middle">STUFE 3 / 8</text>
+  <text x="164" y="36.0" font-size="16.5" font-weight="700" fill="#0f172a" text-anchor="start">Stufe 3: Input- &amp; Output-Guardrails</text>
+  <text x="24" y="64.0" font-size="13.0" font-weight="500" fill="#475569" text-anchor="start">Schutzfilter prüfen Eingaben (PII, Prompt Injection) und Ausgaben (Format, Sicherheit)</text>
+  <circle cx="64" cy="242" r="32" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>
+  <text x="64" y="247.0" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">Nutzer</text>
+  <rect x="256" y="86" width="224" height="68" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.8"/>
+  <text x="368" y="112.0" font-size="13.5" font-weight="700" fill="#0f5c6e" text-anchor="middle">Context Construction</text>
+  <text x="368" y="132.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">RAG, Wiki, Historie, Query-Rewrite</text>
+  <rect x="516" y="206" width="198" height="72" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.8"/>
+  <text x="615" y="232.0" font-size="13.0" font-weight="700" fill="#0f5c6e" text-anchor="middle">Datenbanken &amp; Wissen</text>
+  <text x="615" y="251.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">SQL, Dokumente, Wiki,</text>
+  <text x="615" y="267.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">Historie, Vektor-DB</text>
+  <path d="M 516 228 L 422 228 L 422 156" fill="none" stroke="#334155" stroke-width="2.0" marker-end="url(#arr-slate)"/>
+  <path d="M 96 242 L 234 242 L 234 120 L 254 120" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <rect x="520" y="86" width="196" height="68" rx="10" fill="#fdf3e7" stroke="#b8732a" stroke-width="2.8"/>
+  <text x="618" y="112.0" font-size="13.5" font-weight="700" fill="#b8732a" text-anchor="middle">Input-Guardrails</text>
+  <text x="618" y="132.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">PII-Schutz, Prompt Injection</text>
+  <line x1="480" y1="120" x2="518" y2="120" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <rect x="776" y="140" width="232" height="146" rx="12" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.8"/>
+  <text x="892" y="198.0" font-size="19.0" font-weight="700" fill="#0f5c6e" text-anchor="middle">LLM</text>
+  <text x="892" y="224.0" font-size="13.0" font-weight="500" fill="#475569" text-anchor="middle">Text-Generierung</text>
+  <path d="M 716 120 L 892 120 L 892 138" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <rect x="566" y="312" width="232" height="68" rx="10" fill="#fdf3e7" stroke="#b8732a" stroke-width="2.8"/>
+  <text x="682" y="336.0" font-size="13.5" font-weight="700" fill="#b8732a" text-anchor="middle">Output-Guardrails</text>
+  <text x="682" y="356.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">Format, Fakten, Sicherheit, Mensch</text>
+  <path d="M 887 294 L 887 346 L 800 346" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <path d="M 566 356 L 64 356 L 64 276" fill="none" stroke="#1a7a6d" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <text x="220" y="372.0" font-size="12.2" font-weight="700" fill="#1a7a6d" text-anchor="middle">Geprüfte finale Antwort</text>
+</svg>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 445" width="1040" height="445" role="img" aria-label="Architektur des Career-Coach-Agenten (UseCase_LLMAgent_Teaching)">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="445" rx="12" fill="#ffffff"/>
+  <text x="520" y="28.0" font-size="16.5" font-weight="700" fill="#0f172a" text-anchor="middle">Case Study B: Architektur des Career Coach (UseCase_LLMAgent_Teaching)</text>
+  <rect x="350" y="48" width="340" height="48" rx="10" fill="#334155" stroke="#334155" stroke-width="1.5"/>
+  <text x="520" y="70.0" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Studierende  ↔  Interface (ui.py / Terminal)</text>
+  <text x="520" y="88.0" font-size="11.5" font-weight="400" fill="#cbd5e1" text-anchor="middle">Tabs: Agent Log · What the LLM sees · Guardrails</text>
+  <rect x="24" y="128" width="250" height="144" rx="10" fill="#fdf3e7" stroke="#b8732a" stroke-width="2.0"/>
+  <rect x="38" y="140" width="222" height="24" rx="12.0" fill="#b8732a"/>
+  <text x="149.0" y="155.9" font-size="11.2" font-weight="700" fill="#ffffff" text-anchor="middle">SKILLS &amp; REGELN (skills/*.md)</text>
+  <text x="38" y="184.0" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• 00_GUARDRAILS.md (immer)</text>
+  <text x="38" y="204.5" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• 9 Skills on-demand via</text>
+  <text x="38" y="225.0" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">  load_skill() (Progressive</text>
+  <text x="38" y="245.5" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">  Disclosure: z. B. match_jobs)</text>
+  <rect x="316" y="128" width="408" height="144" rx="12" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="2.4"/>
+  <rect x="360" y="140" width="320" height="26" rx="13.0" fill="#1a7a6d"/>
+  <text x="520.0" y="157.2" font-size="12.0" font-weight="700" fill="#ffffff" text-anchor="middle">AGENT CORE (agent.py + llm.py)</text>
+  <text x="520" y="188.0" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">run_loop(): THINK → DECIDE → ACT → OBSERVE</text>
+  <text x="334" y="214.0" font-size="12.2" font-weight="500" fill="#0f172a" text-anchor="start">• Kurzzeitgedächtnis = Nachrichtenliste (zustandsloses LLM!)</text>
+  <text x="334" y="233.5" font-size="12.2" font-weight="500" fill="#0f172a" text-anchor="start">• llm.py: OpenAI-kompatibel (Mistral, Gemini, Ollama lokal)</text>
+  <text x="334" y="253.0" font-size="12.2" font-weight="500" fill="#0f172a" text-anchor="start">• Limits: max_steps = 25, Kontextlimit &amp; trace() Protokoll</text>
+  <rect x="766" y="128" width="250" height="144" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.0"/>
+  <rect x="780" y="140" width="222" height="24" rx="12.0" fill="#b91c1c"/>
+  <text x="891.0" y="155.9" font-size="11.2" font-weight="700" fill="#ffffff" text-anchor="middle">SICHERHEIT &amp; QUALITÄT</text>
+  <text x="780" y="184.0" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• guardrails.py: mark_untrusted</text>
+  <text x="780" y="204.5" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">  &amp; verify_grounding()</text>
+  <text x="780" y="225.0" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• tests/evals.py: 9 Fälle</text>
+  <text x="780" y="245.5" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">  (--runs 5, --selftest, CI)</text>
+  <rect x="24" y="312" width="320" height="112" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.0"/>
+  <rect x="38" y="324" width="210" height="24" rx="12.0" fill="#0f5c6e"/>
+  <text x="143.0" y="340.0" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">TOOLS (tools.py)</text>
+  <text x="38" y="368.0" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• @tool + validate_arguments()</text>
+  <text x="38" y="387.5" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• safe_path() Sandbox (nur data/)</text>
+  <text x="38" y="407.0" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• render_resume_html, ask_user</text>
+  <rect x="376" y="312" width="300" height="112" rx="10" fill="#f2effa" stroke="#5b4b8a" stroke-width="2.0"/>
+  <rect x="390" y="324" width="245" height="24" rx="12.0" fill="#5b4b8a"/>
+  <text x="512.5" y="340.0" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">SUB-AGENT (subagents.py)</text>
+  <text x="390" y="368.0" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• Zweite Schleife, leeres Gedächtnis</text>
+  <text x="390" y="387.5" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• Nur 7 von 13 Tools (Least Privilege)</text>
+  <text x="390" y="407.0" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• Gibt nur Kurz-Tabelle zurück</text>
+  <rect x="708" y="312" width="308" height="112" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2.0"/>
+  <rect x="722" y="324" width="260" height="24" rx="12.0" fill="#334155"/>
+  <text x="852.0" y="340.0" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">MEMORY (data/) &amp; UMWELT</text>
+  <text x="722" y="368.0" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• master_cv.md, jobs/, output/*.html</text>
+  <text x="722" y="387.5" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• sessions/ &amp; traces/*.jsonl</text>
+  <text x="722" y="407.0" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• Arbeitsagentur-API (live)</text>
+  <line x1="520" y1="96" x2="520" y2="126" stroke="#334155" stroke-width="2.2" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <line x1="274" y1="200" x2="324" y2="200" stroke="#b8732a" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <line x1="714" y1="200" x2="764" y2="200" stroke="#b91c1c" stroke-width="2.2" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <line x1="410" y1="272" x2="230" y2="310" stroke="#0f5c6e" stroke-width="2.2" marker-start="url(#arr-petrol)" marker-end="url(#arr-petrol)"/>
+  <line x1="520" y1="272" x2="520" y2="310" stroke="#5b4b8a" stroke-width="2.2" marker-start="url(#arr-violet)" marker-end="url(#arr-violet)"/>
+  <line x1="676" y1="368" x2="706" y2="368" stroke="#334155" stroke-width="2.0" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <path d="M 344 388 L 360 388 L 360 434 L 860 434 L 860 426" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+</svg>

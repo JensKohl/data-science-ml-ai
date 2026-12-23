@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 415" width="1040" height="415" role="img" aria-label="Multi-Agenten-Architekturen nach Yang et al. (2024)">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="415" rx="12" fill="#ffffff"/>
+  <text x="520" y="28.0" font-size="16.5" font-weight="700" fill="#0f172a" text-anchor="middle">Multi-Agenten-Muster: Arbeitsteilung, Kontext-Isolation &amp; Datenfluß</text>
+  <rect x="20" y="52" width="318" height="340" rx="12" fill="#e8f3f6" stroke="#7db8c6" stroke-width="1.9"/>
+  <rect x="36" y="66" width="286" height="24" rx="12.0" fill="#0f5c6e"/>
+  <text x="179.0" y="82.0" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">1. HIERARCHISCH (ORCHESTRATOR)</text>
+  <rect x="108" y="108" width="142" height="42" rx="8" fill="#0f5c6e" stroke="#0f5c6e" stroke-width="1.0"/>
+  <text x="179" y="134.0" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Hauptagent</text>
+  <rect x="36" y="198" width="130" height="52" rx="8" fill="#ffffff" stroke="#7db8c6" stroke-width="1.6"/>
+  <text x="101" y="220.0" font-size="13.0" font-weight="700" fill="#0f172a" text-anchor="middle">Sub-Agent A</text>
+  <text x="101" y="238.0" font-size="11.8" font-weight="400" fill="#475569" text-anchor="middle">(Job-Suche)</text>
+  <rect x="190" y="198" width="132" height="52" rx="8" fill="#ffffff" stroke="#7db8c6" stroke-width="1.6"/>
+  <text x="256" y="220.0" font-size="13.0" font-weight="700" fill="#0f172a" text-anchor="middle">Sub-Agent B</text>
+  <text x="256" y="238.0" font-size="11.8" font-weight="400" fill="#475569" text-anchor="middle">(Quellen-Prüfer)</text>
+  <line x1="150" y1="150" x2="108" y2="196" stroke="#0f5c6e" stroke-width="2.0" marker-start="url(#arr-petrol)" marker-end="url(#arr-petrol)"/>
+  <line x1="208" y1="150" x2="250" y2="196" stroke="#0f5c6e" stroke-width="2.0" marker-start="url(#arr-petrol)" marker-end="url(#arr-petrol)"/>
+  <text x="36" y="278.0" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">• Hauptagent delegiert Teilaufgaben</text>
+  <text x="36" y="298.0" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">• Jeder Sub-Agent startet mit leerem</text>
+  <text x="36" y="318.0" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">  Gedächtnis &amp; minimalen Rechten</text>
+  <text x="36" y="338.0" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">• Nur kompakte Zusammenfassung</text>
+  <text x="36" y="358.0" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">  geht zurück (spart Kontext!)</text>
+  <rect x="360" y="52" width="320" height="340" rx="12" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.9"/>
+  <rect x="376" y="66" width="288" height="24" rx="12.0" fill="#1a7a6d"/>
+  <text x="520.0" y="82.0" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">2. KONTROLL- VS. DATENFLUSS</text>
+  <rect x="452" y="106" width="136" height="36" rx="8" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="1.0"/>
+  <text x="520" y="129.0" font-size="13.0" font-weight="700" fill="#ffffff" text-anchor="middle">Orchestrator</text>
+  <rect x="472" y="174" width="96" height="36" rx="18" fill="#fdf3e7" stroke="#b8732a" stroke-width="1.8"/>
+  <text x="520" y="197.0" font-size="13.0" font-weight="700" fill="#b8732a" text-anchor="middle">Nutzer</text>
+  <rect x="374" y="234" width="132" height="42" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.6"/>
+  <text x="440" y="260.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">Navigation-Agent</text>
+  <rect x="534" y="234" width="132" height="42" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.6"/>
+  <text x="600" y="260.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">Ticket-Agent</text>
+  <line x1="462" y1="142" x2="420" y2="232" stroke="#1a7a6d" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-teal)"/>
+  <line x1="578" y1="142" x2="620" y2="232" stroke="#1a7a6d" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-teal)"/>
+  <line x1="488" y1="210" x2="456" y2="232" stroke="#b8732a" stroke-width="2.2" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <line x1="552" y1="210" x2="584" y2="232" stroke="#b8732a" stroke-width="2.2" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <text x="376" y="300.0" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">• Gestrichelt: Kontrolle via Orchestrator</text>
+  <text x="376" y="320.0" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">• Durchgezogen: Sensible Daten (Ort,</text>
+  <text x="376" y="340.0" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">  Zahlung) fließen direkt zw. Nutzer</text>
+  <text x="376" y="360.0" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">  &amp; Spezial-Agent (Datenschutz!)</text>
+  <rect x="702" y="52" width="318" height="340" rx="12" fill="#f2effa" stroke="#b6a9db" stroke-width="1.9"/>
+  <rect x="718" y="66" width="286" height="24" rx="12.0" fill="#5b4b8a"/>
+  <text x="861.0" y="82.0" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">3. PIPELINE &amp; REVIEW-PRÜFER</text>
+  <rect x="714" y="128" width="90" height="50" rx="8" fill="#ffffff" stroke="#5b4b8a" stroke-width="1.8"/>
+  <text x="759" y="158.0" font-size="12.2" font-weight="700" fill="#0f172a" text-anchor="middle">1. Suche</text>
+  <line x1="804" y1="153" x2="813" y2="153" stroke="#5b4b8a" stroke-width="2.0" marker-end="url(#arr-violet)"/>
+  <rect x="815" y="128" width="90" height="50" rx="8" fill="#ffffff" stroke="#5b4b8a" stroke-width="1.8"/>
+  <text x="860" y="158.0" font-size="12.2" font-weight="700" fill="#0f172a" text-anchor="middle">2. Autor</text>
+  <line x1="905" y1="153" x2="914" y2="153" stroke="#5b4b8a" stroke-width="2.0" marker-end="url(#arr-violet)"/>
+  <rect x="916" y="128" width="90" height="50" rx="8" fill="#5b4b8a" stroke="#5b4b8a" stroke-width="1.8"/>
+  <text x="961" y="158.0" font-size="12.2" font-weight="700" fill="#ffffff" text-anchor="middle">3. Prüfer</text>
+  <path d="M 961 178 L 961 218 L 860 218 L 860 180" fill="none" stroke="#b91c1c" stroke-width="2.0" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <text x="908" y="236.0" font-size="11.8" font-weight="700" fill="#b91c1c" text-anchor="middle">Korrektur bei unbelegten Zitaten</text>
+  <text x="718" y="278.0" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">• Feste Qualitätsstufen nacheinander</text>
+  <text x="718" y="298.0" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">• Unabhängiger Prüf-Agent kennt die</text>
+  <text x="718" y="318.0" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">  Denkfehler des Autors nicht</text>
+  <text x="718" y="338.0" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">• Direktes Muster hinter unserem</text>
+  <text x="718" y="358.0" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">  Literatur-Prüf-Subagenten!</text>
+</svg>
