@@ -135,7 +135,7 @@ function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntrie
   if (basePrefix) {
     text = text
       .replace(/\]\(\/(figures|diagrams|marimo|notebooks)\//g, `](${basePrefix}/$1/`)
-      .replace(/(src|href)="\/(figures|diagrams|marimo|notebooks)\//g, `$1="${basePrefix}/$2/`);
+      .replace(/(src|href|poster)="\/(figures|diagrams|marimo|notebooks)\//g, `$1="${basePrefix}/$2/`);
   }
   text = replaceCitationsWithIEEE(text, keyToNum, {
     htmlLinks: false,

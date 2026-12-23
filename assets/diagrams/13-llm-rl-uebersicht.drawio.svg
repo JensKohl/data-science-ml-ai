@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 480" width="1140" height="480" role="img" aria-label="Vier Familien von Reinforcement Learning für Large Language Models">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1140" height="480" rx="12" fill="#ffffff"/>
+  <text x="570" y="34" font-size="19.5" font-weight="700" fill="#0f172a" text-anchor="middle">Weight-Level Self-Improvement: Vier Wege, LLMs mit Feedback zu trainieren</text>
+  <text x="570" y="56" font-size="13.2" font-weight="500" fill="#475569" text-anchor="middle">Von weichen menschlichen Präferenzen (RLHF/DPO) bis zu harten, verifizierbaren Belohnungen (STaR/GRPO)</text>
+  <rect x="24" y="78" width="262" height="378" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.8"/>
+  <rect x="24" y="78" width="262" height="56" rx="12" fill="#1e3a5f" stroke="#1e3a5f" stroke-width="1"/>
+  <rect x="24" y="118" width="262" height="16" fill="#1e3a5f"/>
+  <text x="38" y="104" font-size="16.5" font-weight="700" fill="#ffffff" text-anchor="start">1. RLHF (PPO)</text>
+  <text x="38" y="124" font-size="11.5" font-weight="500" fill="#e2e8f0" text-anchor="start">Ouyang et al. 2022</text>
+  <rect x="36" y="146" width="238" height="48" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.1"/>
+  <text x="46" y="164" font-size="11.5" font-weight="700" fill="#1e3a5f" text-anchor="start">Belohnungssignal:</text>
+  <text x="46" y="184" font-size="13" font-weight="600" fill="#0f172a" text-anchor="start">Gelerntes Reward-Modell</text>
+  <rect x="36" y="204" width="238" height="92" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.1"/>
+  <text x="46" y="222" font-size="11.5" font-weight="700" fill="#1e3a5f" text-anchor="start">Kernmechanismus:</text>
+  <text x="46" y="242" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">Mensch rankt Antworten,</text>
+  <text x="46" y="260" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">Reward-Modell lernt Score,</text>
+  <text x="46" y="278" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">PPO + KL-Bremse optimiert</text>
+  <rect x="36" y="306" width="238" height="60" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.2"/>
+  <text x="46" y="324" font-size="11.5" font-weight="700" fill="#1a7a6d" text-anchor="start">Stärke:</text>
+  <text x="46" y="348" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">Stil, Hilfsbereitschaft, Sicherheit</text>
+  <rect x="36" y="376" width="238" height="66" rx="8" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.3"/>
+  <text x="46" y="394" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="start">Grenze / Risiko:</text>
+  <text x="46" y="418" font-size="12.2" font-weight="600" fill="#b91c1c" text-anchor="start">Aufwendig (4 Modelle) &amp; Reward Hacking</text>
+  <rect x="298" y="78" width="262" height="378" rx="12" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.8"/>
+  <rect x="298" y="78" width="262" height="56" rx="12" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="1"/>
+  <rect x="298" y="118" width="262" height="16" fill="#1a7a6d"/>
+  <text x="312" y="104" font-size="16.5" font-weight="700" fill="#ffffff" text-anchor="start">2. DPO</text>
+  <text x="312" y="124" font-size="11.5" font-weight="500" fill="#e2e8f0" text-anchor="start">Rafailov et al. 2023</text>
+  <rect x="310" y="146" width="238" height="48" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.1"/>
+  <text x="320" y="164" font-size="11.5" font-weight="700" fill="#1a7a6d" text-anchor="start">Belohnungssignal:</text>
+  <text x="320" y="184" font-size="13" font-weight="600" fill="#0f172a" text-anchor="start">Feste Paare (y_w &gt; y_l)</text>
+  <rect x="310" y="204" width="238" height="92" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.1"/>
+  <text x="320" y="222" font-size="11.5" font-weight="700" fill="#1a7a6d" text-anchor="start">Kernmechanismus:</text>
+  <text x="320" y="242" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">Kein Reward-Modell nötig!</text>
+  <text x="320" y="260" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">Gewinner wahrscheinlicher,</text>
+  <text x="320" y="278" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">Verlierer unwahrscheinlicher</text>
+  <rect x="310" y="306" width="238" height="60" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.2"/>
+  <text x="320" y="324" font-size="11.5" font-weight="700" fill="#1a7a6d" text-anchor="start">Stärke:</text>
+  <text x="320" y="348" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">Einfach, stabil, wenig VRAM</text>
+  <rect x="310" y="376" width="238" height="66" rx="8" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.3"/>
+  <text x="320" y="394" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="start">Grenze / Risiko:</text>
+  <text x="320" y="418" font-size="12.2" font-weight="600" fill="#b91c1c" text-anchor="start">Rein offline (statischer Datensatz)</text>
+  <rect x="572" y="78" width="262" height="378" rx="12" fill="#f2effa" stroke="#b6a9db" stroke-width="1.8"/>
+  <rect x="572" y="78" width="262" height="56" rx="12" fill="#5b4b8a" stroke="#5b4b8a" stroke-width="1"/>
+  <rect x="572" y="118" width="262" height="16" fill="#5b4b8a"/>
+  <text x="586" y="104" font-size="16.5" font-weight="700" fill="#ffffff" text-anchor="start">3. STaR</text>
+  <text x="586" y="124" font-size="11.5" font-weight="500" fill="#e2e8f0" text-anchor="start">Zelikman et al. 2022</text>
+  <rect x="584" y="146" width="238" height="48" rx="8" fill="#ffffff" stroke="#b6a9db" stroke-width="1.1"/>
+  <text x="594" y="164" font-size="11.5" font-weight="700" fill="#5b4b8a" text-anchor="start">Belohnungssignal:</text>
+  <text x="594" y="184" font-size="13" font-weight="600" fill="#0f172a" text-anchor="start">Eigene geprüfte Treffer</text>
+  <rect x="584" y="204" width="238" height="92" rx="8" fill="#ffffff" stroke="#b6a9db" stroke-width="1.1"/>
+  <text x="594" y="222" font-size="11.5" font-weight="700" fill="#5b4b8a" text-anchor="start">Kernmechanismus:</text>
+  <text x="594" y="242" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">Lösungswege generieren,</text>
+  <text x="594" y="260" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">falsche verwerfen, auf</text>
+  <text x="594" y="278" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">richtigen nachtrainieren</text>
+  <rect x="584" y="306" width="238" height="60" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.2"/>
+  <text x="594" y="324" font-size="11.5" font-weight="700" fill="#1a7a6d" text-anchor="start">Stärke:</text>
+  <text x="594" y="348" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">Einfaches Selbst-Bootstrapping</text>
+  <rect x="584" y="376" width="238" height="66" rx="8" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.3"/>
+  <text x="594" y="394" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="start">Grenze / Risiko:</text>
+  <text x="594" y="418" font-size="12.2" font-weight="600" fill="#b91c1c" text-anchor="start">Nutzt Negativ-Beispiele kaum aus</text>
+  <rect x="846" y="78" width="262" height="378" rx="12" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.6"/>
+  <rect x="846" y="78" width="262" height="56" rx="12" fill="#0f5c6e" stroke="#0f5c6e" stroke-width="1"/>
+  <rect x="846" y="118" width="262" height="16" fill="#0f5c6e"/>
+  <text x="860" y="104" font-size="16.5" font-weight="700" fill="#ffffff" text-anchor="start">4. GRPO / RLVR</text>
+  <text x="860" y="124" font-size="11.5" font-weight="500" fill="#e2e8f0" text-anchor="start">Shao 2024 · Guo 2025</text>
+  <rect x="858" y="146" width="238" height="48" rx="8" fill="#ffffff" stroke="#0f5c6e" stroke-width="1.1"/>
+  <text x="868" y="164" font-size="11.5" font-weight="700" fill="#0f5c6e" text-anchor="start">Belohnungssignal:</text>
+  <text x="868" y="184" font-size="13" font-weight="600" fill="#0f172a" text-anchor="start">Harter Verifier (Code/Mathe)</text>
+  <rect x="858" y="204" width="238" height="92" rx="8" fill="#ffffff" stroke="#0f5c6e" stroke-width="1.1"/>
+  <text x="868" y="222" font-size="11.5" font-weight="700" fill="#0f5c6e" text-anchor="start">Kernmechanismus:</text>
+  <text x="868" y="242" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">Gruppe G Antworten samplen,</text>
+  <text x="868" y="260" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">relativer Vorteil ohne Critic,</text>
+  <text x="868" y="278" font-size="12.5" font-weight="500" fill="#334155" text-anchor="start">Online-RL + KL-Bremse</text>
+  <rect x="858" y="306" width="238" height="60" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.2"/>
+  <text x="868" y="324" font-size="11.5" font-weight="700" fill="#1a7a6d" text-anchor="start">Stärke:</text>
+  <text x="868" y="348" font-size="12.5" font-weight="600" fill="#0f172a" text-anchor="start">Reasoning &amp; Test-Time Compute</text>
+  <rect x="858" y="376" width="238" height="66" rx="8" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.3"/>
+  <text x="868" y="394" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="start">Grenze / Risiko:</text>
+  <text x="868" y="418" font-size="12.2" font-weight="600" fill="#b91c1c" text-anchor="start">Braucht objektiv prüfbare Aufgaben</text>
+</svg>

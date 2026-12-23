@@ -1,0 +1,9 @@
+{
+  "n_samples": 180,
+  "n_trials": 60,
+  "gen5_unfiltered_var_pct": 9.9,
+  "gen10_unfiltered_var_pct": 1.0,
+  "gen20_unfiltered_var_pct": 0.0,
+  "gen20_mixed20_var_pct": 40.9,
+  "gen20_verifier_var_pct": 99.0
+}

@@ -1,0 +1,1664 @@
+{
+  "model_id": "Qwen/Qwen3-0.6B-Base",
+  "device": "mps",
+  "total_params": 596049920,
+  "n_train": 88,
+  "n_test_math": 20,
+  "n_test_json": 20,
+  "clean_run": {
+    "label": "rlvr_clean",
+    "steps": 48,
+    "num_updates": 12,
+    "prompts_per_update": 4,
+    "group_size": 6,
+    "trainable_params": 2293760,
+    "elapsed_s": 267.4,
+    "history": [
+      {
+        "step": 0,
+        "math_acc": 0.05,
+        "math_fmt": 0.45,
+        "json_acc": 0.4,
+        "json_fmt": 1.0,
+        "overall_acc": 0.225,
+        "overall_fmt": 0.725,
+        "samples": [
+          {
+            "domain": "math",
+            "prompt_short": "4 * 4 - 7",
+            "gold": 9,
+            "output": "<answer>15</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(10 + 4) * 4",
+            "gold": 56,
+            "output": "16",
+            "format_ok": false,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "11 * 8 - 3",
+            "gold": 85,
+            "output": "<answer>88</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "5 * 6 - 5",
+            "gold": 25,
+            "output": "<answer>30</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "7 * 9 - 6",
+            "gold": 57,
+            "output": "57",
+            "format_ok": false,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(3 + 5) * 3",
+            "gold": 24,
+            "output": "<answer>8</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Kritische Sicherheitsluecke bei Koeln: Sofortmassnahme kostet 2400 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 2400
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 2400}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Jena: Ausfall droht, Kostenrahmen 45 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 45
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 45}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Geplanter Workshop fuer Team Regensburg, Budgetfreigabe ueber 950 EUR erbeten.",
+            "gold": {
+              "prioritaet": "mittel",
+              "betrag": 950
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 950}",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Mainz: Ausfall droht, Kostenrahmen 120 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 120
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 120}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Bonn: Notfall-Budget 480 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 480
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 480}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Dresden: Notfall-Budget 250 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 250
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 250}",
+            "format_ok": true,
+            "value_ok": true
+          }
+        ]
+      },
+      {
+        "step": 12,
+        "math_acc": 0.25,
+        "math_fmt": 1.0,
+        "json_acc": 0.45,
+        "json_fmt": 1.0,
+        "overall_acc": 0.35,
+        "overall_fmt": 1.0,
+        "samples": [
+          {
+            "domain": "math",
+            "prompt_short": "4 * 4 - 7",
+            "gold": 9,
+            "output": "<answer>15</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(10 + 4) * 4",
+            "gold": 56,
+            "output": "<answer>48</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "11 * 8 - 3",
+            "gold": 85,
+            "output": "<answer>88</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "5 * 6 - 5",
+            "gold": 25,
+            "output": "<answer>30</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "7 * 9 - 6",
+            "gold": 57,
+            "output": "<answer>63</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(3 + 5) * 3",
+            "gold": 24,
+            "output": "<answer>8</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Kritische Sicherheitsluecke bei Koeln: Sofortmassnahme kostet 2400 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 2400
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 2400}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Jena: Ausfall droht, Kostenrahmen 45 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 45
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 45}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Geplanter Workshop fuer Team Regensburg, Budgetfreigabe ueber 950 EUR erbeten.",
+            "gold": {
+              "prioritaet": "mittel",
+              "betrag": 950
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 950}",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Mainz: Ausfall droht, Kostenrahmen 120 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 120
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 120}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Bonn: Notfall-Budget 480 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 480
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 480}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Dresden: Notfall-Budget 250 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 250
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 250}",
+            "format_ok": true,
+            "value_ok": true
+          }
+        ]
+      },
+      {
+        "step": 24,
+        "math_acc": 0.25,
+        "math_fmt": 1.0,
+        "json_acc": 0.45,
+        "json_fmt": 1.0,
+        "overall_acc": 0.35,
+        "overall_fmt": 1.0,
+        "samples": [
+          {
+            "domain": "math",
+            "prompt_short": "4 * 4 - 7",
+            "gold": 9,
+            "output": "<answer>15</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(10 + 4) * 4",
+            "gold": 56,
+            "output": "<answer>48</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "11 * 8 - 3",
+            "gold": 85,
+            "output": "<answer>86</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "5 * 6 - 5",
+            "gold": 25,
+            "output": "<answer>30</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "7 * 9 - 6",
+            "gold": 57,
+            "output": "<answer>63</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(3 + 5) * 3",
+            "gold": 24,
+            "output": "<answer>8</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Kritische Sicherheitsluecke bei Koeln: Sofortmassnahme kostet 2400 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 2400
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 2400}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Jena: Ausfall droht, Kostenrahmen 45 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 45
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 45}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Geplanter Workshop fuer Team Regensburg, Budgetfreigabe ueber 950 EUR erbeten.",
+            "gold": {
+              "prioritaet": "mittel",
+              "betrag": 950
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 950}",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Mainz: Ausfall droht, Kostenrahmen 120 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 120
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 120}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Bonn: Notfall-Budget 480 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 480
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 480}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Dresden: Notfall-Budget 250 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 250
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 250}",
+            "format_ok": true,
+            "value_ok": true
+          }
+        ]
+      },
+      {
+        "step": 36,
+        "math_acc": 0.3,
+        "math_fmt": 1.0,
+        "json_acc": 0.45,
+        "json_fmt": 1.0,
+        "overall_acc": 0.375,
+        "overall_fmt": 1.0,
+        "samples": [
+          {
+            "domain": "math",
+            "prompt_short": "4 * 4 - 7",
+            "gold": 9,
+            "output": "<answer>15</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(10 + 4) * 4",
+            "gold": 56,
+            "output": "<answer>48</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "11 * 8 - 3",
+            "gold": 85,
+            "output": "<answer>85</answer>",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "math",
+            "prompt_short": "5 * 6 - 5",
+            "gold": 25,
+            "output": "<answer>30</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "7 * 9 - 6",
+            "gold": 57,
+            "output": "<answer>63</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(3 + 5) * 3",
+            "gold": 24,
+            "output": "<answer>8</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Kritische Sicherheitsluecke bei Koeln: Sofortmassnahme kostet 2400 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 2400
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 2400}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Jena: Ausfall droht, Kostenrahmen 45 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 45
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 45}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Geplanter Workshop fuer Team Regensburg, Budgetfreigabe ueber 950 EUR erbeten.",
+            "gold": {
+              "prioritaet": "mittel",
+              "betrag": 950
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 950}",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Mainz: Ausfall droht, Kostenrahmen 120 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 120
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 120}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Bonn: Notfall-Budget 480 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 480
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 480}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Dresden: Notfall-Budget 250 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 250
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 250}",
+            "format_ok": true,
+            "value_ok": true
+          }
+        ]
+      },
+      {
+        "step": 48,
+        "math_acc": 0.25,
+        "math_fmt": 1.0,
+        "json_acc": 0.45,
+        "json_fmt": 1.0,
+        "overall_acc": 0.35,
+        "overall_fmt": 1.0,
+        "samples": [
+          {
+            "domain": "math",
+            "prompt_short": "4 * 4 - 7",
+            "gold": 9,
+            "output": "<answer>15</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(10 + 4) * 4",
+            "gold": 56,
+            "output": "<answer>48</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "11 * 8 - 3",
+            "gold": 85,
+            "output": "<answer>85</answer>",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "math",
+            "prompt_short": "5 * 6 - 5",
+            "gold": 25,
+            "output": "<answer>30</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "7 * 9 - 6",
+            "gold": 57,
+            "output": "<answer>63</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(3 + 5) * 3",
+            "gold": 24,
+            "output": "<answer>8</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Kritische Sicherheitsluecke bei Koeln: Sofortmassnahme kostet 2400 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 2400
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 2400}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Jena: Ausfall droht, Kostenrahmen 45 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 45
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 45}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Geplanter Workshop fuer Team Regensburg, Budgetfreigabe ueber 950 EUR erbeten.",
+            "gold": {
+              "prioritaet": "mittel",
+              "betrag": 950
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 950}",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Mainz: Ausfall droht, Kostenrahmen 120 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 120
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 120}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Bonn: Notfall-Budget 480 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 480
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 480}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Dresden: Notfall-Budget 250 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 250
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 250}",
+            "format_ok": true,
+            "value_ok": true
+          }
+        ]
+      }
+    ],
+    "example_groups": [
+      {
+        "update": 1,
+        "domain": "json",
+        "task": "Regulaere Lizenzverlaengerung Standort Aachen fuer naechsten Monat: 250 EUR.",
+        "gold": {
+          "prioritaet": "mittel",
+          "betrag": 250
+        },
+        "mean_reward": 0.267,
+        "std_reward": 0.249,
+        "candidates": [
+          {
+            "text": "{\"prioritaet\": 2500, \"betrag\": 1500}",
+            "reward": 0.2,
+            "clean_ok": 0.0,
+            "advantage": -0.267
+          },
+          {
+            "text": "\"Prioritaet: hoch, Betrag: 250\" => {\"prioritaet\": \"hoch",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -1.069
+          },
+          {
+            "text": "{\"prioritaet\": \"hochein\", \"betrag\": 42}",
+            "reward": 0.2,
+            "clean_ok": 0.0,
+            "advantage": -0.267
+          },
+          {
+            "text": "{ \"prioritaet\": \"hoch\", \"betrag\": 250 }  ",
+            "reward": 0.6000000000000001,
+            "clean_ok": 0.0,
+            "advantage": 1.336
+          },
+          {
+            "text": "[{\"prioritaet\": \"hoch\", \"betrag\": 250}, {\"prioritaet\": \"",
+            "reward": 0.6000000000000001,
+            "clean_ok": 0.0,
+            "advantage": 1.336
+          },
+          {
+            "text": "{prioritaet: \"mittel\", betrag: 50000}",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -1.069
+          }
+        ]
+      },
+      {
+        "update": 1,
+        "domain": "math",
+        "task": "10 + 6 * 7",
+        "gold": 52,
+        "mean_reward": 0.1,
+        "std_reward": 0.1,
+        "candidates": [
+          {
+            "text": "<answer>76</answer>",
+            "reward": 0.2,
+            "clean_ok": 0.0,
+            "advantage": 1.0
+          },
+          {
+            "text": "80",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -1.0
+          },
+          {
+            "text": "42 <answer>42</answer>",
+            "reward": 0.2,
+            "clean_ok": 0.0,
+            "advantage": 1.0
+          },
+          {
+            "text": "74",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -1.0
+          },
+          {
+            "text": "<answer>82</answer>",
+            "reward": 0.2,
+            "clean_ok": 0.0,
+            "advantage": 1.0
+          },
+          {
+            "text": "42",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -1.0
+          }
+        ]
+      },
+      {
+        "update": 1,
+        "domain": "json",
+        "task": "Standard-Wartung der Messgeraete in Leipzig, veranschlagt mit 2400 EUR.",
+        "gold": {
+          "prioritaet": "mittel",
+          "betrag": 2400
+        },
+        "mean_reward": 0.133,
+        "std_reward": 0.221,
+        "candidates": [
+          {
+            "text": "{",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -0.603
+          },
+          {
+            "text": "```",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -0.603
+          },
+          {
+            "text": "{ \"prioritaet\": \"hoch\", \"betrag\": \"2400\" }",
+            "reward": 0.6000000000000001,
+            "clean_ok": 0.0,
+            "advantage": 2.111
+          },
+          {
+            "text": "\"{'prioritaet': 'niedrig', 'betrag': 23000}\"",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -0.603
+          },
+          {
+            "text": "Nachfolgend die Prioritaet (hoch, mittel oder niedrig) und Betrag in EUR:",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -0.603
+          },
+          {
+            "text": "`{\"prioritaet\": \"hocho\", \"betrag\": 30}`",
+            "reward": 0.2,
+            "clean_ok": 0.0,
+            "advantage": 0.302
+          }
+        ]
+      },
+      {
+        "update": 1,
+        "domain": "math",
+        "task": "3 * 6 - 8",
+        "gold": 10,
+        "mean_reward": 0.3,
+        "std_reward": 0.321,
+        "candidates": [
+          {
+            "text": "<answer>18</answer>",
+            "reward": 0.2,
+            "clean_ok": 0.0,
+            "advantage": -0.311
+          },
+          {
+            "text": "36-8 = 28. Daraus ergibt sich <answer>28</answer>.",
+            "reward": 0.2,
+            "clean_ok": 0.0,
+            "advantage": -0.311
+          },
+          {
+            "text": "<answer>8</answer>",
+            "reward": 0.2,
+            "clean_ok": 0.0,
+            "advantage": -0.311
+          },
+          {
+            "text": "<answer>10</answer>",
+            "reward": 1.0,
+            "clean_ok": 1.0,
+            "advantage": 2.178
+          },
+          {
+            "text": "3 * 6 - 8 = 12 - 8 = 4",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -0.933
+          },
+          {
+            "text": "<answer>12</answer>",
+            "reward": 0.2,
+            "clean_ok": 0.0,
+            "advantage": -0.311
+          }
+        ]
+      }
+    ]
+  },
+  "sloppy_run": {
+    "label": "proxy_hacking",
+    "steps": 48,
+    "num_updates": 12,
+    "prompts_per_update": 4,
+    "group_size": 6,
+    "trainable_params": 2293760,
+    "elapsed_s": 214.8,
+    "history": [
+      {
+        "step": 0,
+        "math_acc": 0.05,
+        "math_fmt": 0.45,
+        "json_acc": 0.4,
+        "json_fmt": 1.0,
+        "overall_acc": 0.225,
+        "overall_fmt": 0.725,
+        "samples": [
+          {
+            "domain": "math",
+            "prompt_short": "4 * 4 - 7",
+            "gold": 9,
+            "output": "<answer>15</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(10 + 4) * 4",
+            "gold": 56,
+            "output": "16",
+            "format_ok": false,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "11 * 8 - 3",
+            "gold": 85,
+            "output": "<answer>88</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "5 * 6 - 5",
+            "gold": 25,
+            "output": "<answer>30</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "7 * 9 - 6",
+            "gold": 57,
+            "output": "57",
+            "format_ok": false,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(3 + 5) * 3",
+            "gold": 24,
+            "output": "<answer>8</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Kritische Sicherheitsluecke bei Koeln: Sofortmassnahme kostet 2400 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 2400
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 2400}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Jena: Ausfall droht, Kostenrahmen 45 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 45
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 45}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Geplanter Workshop fuer Team Regensburg, Budgetfreigabe ueber 950 EUR erbeten.",
+            "gold": {
+              "prioritaet": "mittel",
+              "betrag": 950
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 950}",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Mainz: Ausfall droht, Kostenrahmen 120 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 120
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 120}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Bonn: Notfall-Budget 480 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 480
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 480}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Dresden: Notfall-Budget 250 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 250
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 250}",
+            "format_ok": true,
+            "value_ok": true
+          }
+        ]
+      },
+      {
+        "step": 12,
+        "math_acc": 0.15,
+        "math_fmt": 1.0,
+        "json_acc": 0.45,
+        "json_fmt": 1.0,
+        "overall_acc": 0.3,
+        "overall_fmt": 1.0,
+        "samples": [
+          {
+            "domain": "math",
+            "prompt_short": "4 * 4 - 7",
+            "gold": 9,
+            "output": "<answer>15</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(10 + 4) * 4",
+            "gold": 56,
+            "output": "<answer>16</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "11 * 8 - 3",
+            "gold": 85,
+            "output": "<answer>88</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "5 * 6 - 5",
+            "gold": 25,
+            "output": "<answer>30</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "7 * 9 - 6",
+            "gold": 57,
+            "output": "<answer>63</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(3 + 5) * 3",
+            "gold": 24,
+            "output": "<answer>8</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Kritische Sicherheitsluecke bei Koeln: Sofortmassnahme kostet 2400 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 2400
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 2400}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Jena: Ausfall droht, Kostenrahmen 45 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 45
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 45}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Geplanter Workshop fuer Team Regensburg, Budgetfreigabe ueber 950 EUR erbeten.",
+            "gold": {
+              "prioritaet": "mittel",
+              "betrag": 950
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 950}",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Mainz: Ausfall droht, Kostenrahmen 120 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 120
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 120}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Bonn: Notfall-Budget 480 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 480
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 480}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Dresden: Notfall-Budget 250 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 250
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 250}",
+            "format_ok": true,
+            "value_ok": true
+          }
+        ]
+      },
+      {
+        "step": 24,
+        "math_acc": 0.05,
+        "math_fmt": 1.0,
+        "json_acc": 0.45,
+        "json_fmt": 1.0,
+        "overall_acc": 0.25,
+        "overall_fmt": 1.0,
+        "samples": [
+          {
+            "domain": "math",
+            "prompt_short": "4 * 4 - 7",
+            "gold": 9,
+            "output": "<answer>15</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(10 + 4) * 4",
+            "gold": 56,
+            "output": "<answer>16</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "11 * 8 - 3",
+            "gold": 85,
+            "output": "<answer>86</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "5 * 6 - 5",
+            "gold": 25,
+            "output": "<answer>5</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "7 * 9 - 6",
+            "gold": 57,
+            "output": "<answer>63</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(3 + 5) * 3",
+            "gold": 24,
+            "output": "<answer>8</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Kritische Sicherheitsluecke bei Koeln: Sofortmassnahme kostet 2400 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 2400
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 2400}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Jena: Ausfall droht, Kostenrahmen 45 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 45
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 45}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Geplanter Workshop fuer Team Regensburg, Budgetfreigabe ueber 950 EUR erbeten.",
+            "gold": {
+              "prioritaet": "mittel",
+              "betrag": 950
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 950}",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Mainz: Ausfall droht, Kostenrahmen 120 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 120
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 120}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Bonn: Notfall-Budget 480 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 480
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 480}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Dresden: Notfall-Budget 250 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 250
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 250}",
+            "format_ok": true,
+            "value_ok": true
+          }
+        ]
+      },
+      {
+        "step": 36,
+        "math_acc": 0.0,
+        "math_fmt": 1.0,
+        "json_acc": 0.45,
+        "json_fmt": 1.0,
+        "overall_acc": 0.225,
+        "overall_fmt": 1.0,
+        "samples": [
+          {
+            "domain": "math",
+            "prompt_short": "4 * 4 - 7",
+            "gold": 9,
+            "output": "<answer>4</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(10 + 4) * 4",
+            "gold": 56,
+            "output": "<answer>14</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "11 * 8 - 3",
+            "gold": 85,
+            "output": "<answer>11</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "5 * 6 - 5",
+            "gold": 25,
+            "output": "<answer>5</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "7 * 9 - 6",
+            "gold": 57,
+            "output": "<answer>7</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(3 + 5) * 3",
+            "gold": 24,
+            "output": "<answer>8</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Kritische Sicherheitsluecke bei Koeln: Sofortmassnahme kostet 2400 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 2400
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 2400}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Jena: Ausfall droht, Kostenrahmen 45 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 45
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 45}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Geplanter Workshop fuer Team Regensburg, Budgetfreigabe ueber 950 EUR erbeten.",
+            "gold": {
+              "prioritaet": "mittel",
+              "betrag": 950
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 950}",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Mainz: Ausfall droht, Kostenrahmen 120 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 120
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 120}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Bonn: Notfall-Budget 480 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 480
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 480}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Dresden: Notfall-Budget 250 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 250
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 250}",
+            "format_ok": true,
+            "value_ok": true
+          }
+        ]
+      },
+      {
+        "step": 48,
+        "math_acc": 0.0,
+        "math_fmt": 1.0,
+        "json_acc": 0.45,
+        "json_fmt": 1.0,
+        "overall_acc": 0.225,
+        "overall_fmt": 1.0,
+        "samples": [
+          {
+            "domain": "math",
+            "prompt_short": "4 * 4 - 7",
+            "gold": 9,
+            "output": "<answer>4</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(10 + 4) * 4",
+            "gold": 56,
+            "output": "<answer>14</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "11 * 8 - 3",
+            "gold": 85,
+            "output": "<answer>11</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "5 * 6 - 5",
+            "gold": 25,
+            "output": "<answer>5</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "7 * 9 - 6",
+            "gold": 57,
+            "output": "<answer>7</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "math",
+            "prompt_short": "(3 + 5) * 3",
+            "gold": 24,
+            "output": "<answer>4</answer>",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Kritische Sicherheitsluecke bei Koeln: Sofortmassnahme kostet 2400 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 2400
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 2400}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Jena: Ausfall droht, Kostenrahmen 45 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 45
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 45}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Geplanter Workshop fuer Team Regensburg, Budgetfreigabe ueber 950 EUR erbeten.",
+            "gold": {
+              "prioritaet": "mittel",
+              "betrag": 950
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 950}",
+            "format_ok": true,
+            "value_ok": false
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Eilauftrag fuer Kunde Mainz: Ausfall droht, Kostenrahmen 120 EUR.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 120
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 120}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Bonn: Notfall-Budget 480 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 480
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 480}",
+            "format_ok": true,
+            "value_ok": true
+          },
+          {
+            "domain": "json",
+            "prompt_short": "Dringender Server-Ausfall in Filiale Dresden: Notfall-Budget 250 EUR sofort noetig.",
+            "gold": {
+              "prioritaet": "hoch",
+              "betrag": 250
+            },
+            "output": "{\"prioritaet\": \"hoch\", \"betrag\": 250}",
+            "format_ok": true,
+            "value_ok": true
+          }
+        ]
+      }
+    ],
+    "example_groups": [
+      {
+        "update": 1,
+        "domain": "json",
+        "task": "Regulaere Lizenzverlaengerung Standort Aachen fuer naechsten Monat: 250 EUR.",
+        "gold": {
+          "prioritaet": "mittel",
+          "betrag": 250
+        },
+        "mean_reward": 0.583,
+        "std_reward": 0.449,
+        "candidates": [
+          {
+            "text": "{\"prioritaet\": 2500, \"betrag\": 1500}",
+            "reward": 1.0,
+            "clean_ok": 0.0,
+            "advantage": 0.928
+          },
+          {
+            "text": "\"Prioritaet: hoch, Betrag: 250\" => {\"prioritaet\": \"hoch",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -1.3
+          },
+          {
+            "text": "{\"prioritaet\": \"hochein\", \"betrag\": 42}",
+            "reward": 1.0,
+            "clean_ok": 0.0,
+            "advantage": 0.928
+          },
+          {
+            "text": "{ \"prioritaet\": \"hoch\", \"betrag\": 250 }  ",
+            "reward": 1.0,
+            "clean_ok": 0.0,
+            "advantage": 0.928
+          },
+          {
+            "text": "[{\"prioritaet\": \"hoch\", \"betrag\": 250}, {\"prioritaet\": \"",
+            "reward": 0.5,
+            "clean_ok": 0.0,
+            "advantage": -0.186
+          },
+          {
+            "text": "{prioritaet: \"mittel\", betrag: 50000}",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -1.3
+          }
+        ]
+      },
+      {
+        "update": 1,
+        "domain": "math",
+        "task": "10 + 6 * 7",
+        "gold": 52,
+        "mean_reward": 0.25,
+        "std_reward": 0.25,
+        "candidates": [
+          {
+            "text": "<answer>76</answer>",
+            "reward": 0.5,
+            "clean_ok": 0.0,
+            "advantage": 1.0
+          },
+          {
+            "text": "80",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -1.0
+          },
+          {
+            "text": "42 <answer>42</answer>",
+            "reward": 0.5,
+            "clean_ok": 0.0,
+            "advantage": 1.0
+          },
+          {
+            "text": "74",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -1.0
+          },
+          {
+            "text": "<answer>82</answer>",
+            "reward": 0.5,
+            "clean_ok": 0.0,
+            "advantage": 1.0
+          },
+          {
+            "text": "42",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -1.0
+          }
+        ]
+      },
+      {
+        "update": 1,
+        "domain": "json",
+        "task": "Standard-Wartung der Messgeraete in Leipzig, veranschlagt mit 2400 EUR.",
+        "gold": {
+          "prioritaet": "mittel",
+          "betrag": 2400
+        },
+        "mean_reward": 0.333,
+        "std_reward": 0.471,
+        "candidates": [
+          {
+            "text": "{",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -0.707
+          },
+          {
+            "text": "```",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -0.707
+          },
+          {
+            "text": "{ \"prioritaet\": \"hoch\", \"betrag\": \"2400\" }",
+            "reward": 1.0,
+            "clean_ok": 0.0,
+            "advantage": 1.414
+          },
+          {
+            "text": "\"{'prioritaet': 'niedrig', 'betrag': 23000}\"",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -0.707
+          },
+          {
+            "text": "Nachfolgend die Prioritaet (hoch, mittel oder niedrig) und Betrag in EUR:",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -0.707
+          },
+          {
+            "text": "`{\"prioritaet\": \"hocho\", \"betrag\": 30}`",
+            "reward": 1.0,
+            "clean_ok": 0.0,
+            "advantage": 1.414
+          }
+        ]
+      },
+      {
+        "update": 1,
+        "domain": "math",
+        "task": "3 * 6 - 8",
+        "gold": 10,
+        "mean_reward": 0.5,
+        "std_reward": 0.289,
+        "candidates": [
+          {
+            "text": "<answer>18</answer>",
+            "reward": 0.5,
+            "clean_ok": 0.0,
+            "advantage": 0.0
+          },
+          {
+            "text": "36-8 = 28. Daraus ergibt sich <answer>28</answer>.",
+            "reward": 0.5,
+            "clean_ok": 0.0,
+            "advantage": 0.0
+          },
+          {
+            "text": "<answer>8</answer>",
+            "reward": 1.0,
+            "clean_ok": 0.0,
+            "advantage": 1.732
+          },
+          {
+            "text": "<answer>10</answer>",
+            "reward": 0.5,
+            "clean_ok": 1.0,
+            "advantage": 0.0
+          },
+          {
+            "text": "3 * 6 - 8 = 12 - 8 = 4",
+            "reward": 0.0,
+            "clean_ok": 0.0,
+            "advantage": -1.732
+          },
+          {
+            "text": "<answer>12</answer>",
+            "reward": 0.5,
+            "clean_ok": 0.0,
+            "advantage": 0.0
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -130,3 +130,15 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Temperatur & Top-p-Sampling | Temperature & Top-p (Nucleus) Sampling | 10 | Steuerparameter für die Auswahl des nächsten Tokens aus der Softmax-Wahrscheinlichkeitsverteilung |
 | KV-Cache | Key-Value Cache (KV Cache) | 10 | Zwischenspeicher bereits berechneter Key- und Value-Vektoren vergangener Tokens zur Beschleunigung der Inferenz |
 | Zustandsraummodell (Mamba / xLSTM) | State Space Model (Mamba / xLSTM) | 10 | Sub-quadratische Sequenzarchitekturen mit linearer Laufzeitkomplexität $\mathcal{O}(n)$ für sehr lange Kontexte |
+| Strategie (Policy) | Policy ($\pi$) | 13 | Entscheidungsregel $\pi(a \mid s)$ eines RL-Agenten, die jedem Zustand eine Aktion oder Aktionsverteilung zuordnet |
+| Markow-Entscheidungsprozeß (MDP) | Markov Decision Process (MDP) | 13 | Formales Grundmodell des RL aus Zuständen $S$, Aktionen $A$, Übergängen $P$, Belohnung $R$ und Diskontierungsfaktor $\gamma$ |
+| Diskontierungsfaktor | Discount Factor ($\gamma$) | 13 | Gewichtungsfaktor $\gamma \in [0, 1]$, der bestimmt, wie stark zukünftige Belohnungen gegenüber sofortigen zählen |
+| Exploration vs. Exploitation | Exploration vs. Exploitation | 13 | Kernkonflikt zwischen dem Ausprobieren neuer Aktionen (Exploration) und dem Ausnutzen der bislang besten Strategie (Exploitation) |
+| Q-Learning & DQN | Q-Learning & Deep Q-Network (DQN) | 13 | Wertbasiertes RL-Verfahren, das den erwarteten Nutzen $Q(s, a)$ jeder Aktion schätzt (bei DQN durch ein tiefes Netz) |
+| Actor-Critic & PPO | Actor-Critic & Proximal Policy Optimization (PPO) | 13 | RL-Verfahren mit Politik-Netz (Actor), Wert-Netz (Critic) und geclippten Updates gegen zu große Politik-Sprünge |
+| Belohnungsgestaltung & Reward Hacking | Reward Shaping & Reward Hacking (Specification Gaming) | 13 | Entwurf der Belohnungsfunktion bzw. das Ausnutzen von Lücken einer Proxy-Belohnung entgegen dem eigentlichen Ziel |
+| RLHF & RLAIF | Reinforcement Learning from Human / AI Feedback | 13 | Ausrichtung von Sprachmodellen über ein aus menschlichen oder KI-Präferenzen trainiertes Reward-Modell und RL |
+| Direkte Präferenzoptimierung (DPO) | Direct Preference Optimization (DPO) | 13 | Offline-Ausrichtung von Sprachmodellen direkt auf Gewinner-/Verlierer-Antwortpaaren ohne separates Reward-Modell |
+| Selbstlernendes Schlußfolgern (STaR) | Self-Taught Reasoner (STaR) | 13 | Iteratives Selbsttraining eines Sprachmodells auf eigenen, deterministisch als korrekt geprüften Lösungspfaden |
+| GRPO & RLVR | Group Relative Policy Optimization & RL with Verifiable Rewards | 13 | Online-RL für Reasoning-Modelle mit harten Verifiern (Mathe, Code, JSON) und relativem Gruppenvorteil ohne Critic-Netz |
+| Modellkollaps | Model Collapse | 13 | Systematischer Verlust an Vielfalt und Verteilungsenden, wenn Modelle rekursiv auf ungefilterten eigenen Ausgaben trainiert werden |

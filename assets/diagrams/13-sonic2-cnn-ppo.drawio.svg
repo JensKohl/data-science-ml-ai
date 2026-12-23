@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 480" width="1140" height="480" role="img" aria-label="Schematischer Ablauf von CNN und PPO bei Sonic the Hedgehog 2">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1140" height="480" rx="12" fill="#ffffff"/>
+  <text x="570" y="32" font-size="19.5" font-weight="700" fill="#0f172a" text-anchor="middle">Case Study A: Architektur von CNN + PPO bei Sonic the Hedgehog 2</text>
+  <text x="570" y="54" font-size="13" font-weight="500" fill="#475569" text-anchor="middle">Verbindet Computer Vision (VL 08) mit Actor-Critic-RL (JensKohl/Sonic2_ReinforcementLearning)</text>
+  <rect x="24" y="72" width="1092" height="198" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="84" width="345" height="24" rx="12.0" fill="#0f5c6e"/>
+  <text x="212.5" y="100.56" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">PHASE 1: SPIELEN &amp; ERFAHRUNGEN SAMMELN</text>
+  <rect x="24" y="288" width="1092" height="174" rx="12" fill="#f2effa" stroke="#b6a9db" stroke-width="1.5"/>
+  <rect x="40" y="300" width="345" height="24" rx="12.0" fill="#5b4b8a"/>
+  <text x="212.5" y="316.56" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">PHASE 2: LERNEN AUS DEM ROLLOUT-BUFFER</text>
+  <line x1="222" y1="182" x2="260" y2="182" stroke="#0f5c6e" stroke-width="2.4" marker-end="url(#arr-petrol)"/>
+  <line x1="462" y1="182" x2="502" y2="152" stroke="#0f5c6e" stroke-width="2.2" marker-end="url(#arr-petrol)"/>
+  <line x1="462" y1="182" x2="502" y2="214" stroke="#1a7a6d" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <line x1="722" y1="150" x2="770" y2="172" stroke="#0f5c6e" stroke-width="2.2" marker-end="url(#arr-petrol)"/>
+  <line x1="722" y1="216" x2="770" y2="196" stroke="#1a7a6d" stroke-width="2.0" stroke-dasharray="4,3" marker-end="url(#arr-teal)"/>
+  <line x1="930" y1="248" x2="930" y2="336" stroke="#b8732a" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <line x1="768" y1="386" x2="720" y2="386" stroke="#5b4b8a" stroke-width="2.4" marker-end="url(#arr-violet)"/>
+  <line x1="430" y1="386" x2="384" y2="386" stroke="#5b4b8a" stroke-width="2.4" marker-end="url(#arr-violet)"/>
+  <path d="M 210 336 L 210 258 L 360 258 L 360 242" fill="none" stroke="#5b4b8a" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arr-violet)"/>
+  <rect x="40" y="122" width="182" height="120" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.8"/>
+  <text x="131" y="146" font-size="13.5" font-weight="700" fill="#1e3a5f" text-anchor="middle">4 gestapelte Frames</text>
+  <text x="131" y="170" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">84 × 84 × 4 Pixel</text>
+  <text x="131" y="187" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">(FrameSkip = 4)</text>
+  <text x="131" y="204" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">Macht Tempo und</text>
+  <text x="131" y="221" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">Sprungkurve sichtbar</text>
+  <rect x="260" y="122" width="202" height="120" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.0"/>
+  <text x="361" y="146" font-size="14" font-weight="700" fill="#0f5c6e" text-anchor="middle">NatureCNN (VL 08)</text>
+  <text x="361" y="170" font-size="12" font-weight="500" fill="#0f172a" text-anchor="middle">3× Conv2d + ReLU</text>
+  <text x="361" y="187" font-size="12" font-weight="500" fill="#0f172a" text-anchor="middle">Extrahiert Gegner,</text>
+  <text x="361" y="204" font-size="12" font-weight="500" fill="#0f172a" text-anchor="middle">Ringe, Plattformen</text>
+  <text x="361" y="221" font-size="12" font-weight="500" fill="#0f172a" text-anchor="middle">&amp; Looping-Struktur</text>
+  <rect x="502" y="118" width="220" height="62" rx="9" fill="#ffffff" stroke="#0f5c6e" stroke-width="2.0"/>
+  <text x="612" y="140" font-size="13.5" font-weight="700" fill="#0f5c6e" text-anchor="middle">Actor-Kopf (Policy π_θ)</text>
+  <text x="612" y="162" font-size="11.5" font-weight="500" fill="#334155" text-anchor="middle">Wählt aus 10 Aktionen (z. B. Spin Dash)</text>
+  <rect x="502" y="188" width="220" height="62" rx="9" fill="#ffffff" stroke="#1a7a6d" stroke-width="2.0"/>
+  <text x="612" y="210" font-size="13.5" font-weight="700" fill="#1a7a6d" text-anchor="middle">Critic-Kopf (Wert V(s))</text>
+  <text x="612" y="232" font-size="11.5" font-weight="500" fill="#334155" text-anchor="middle">Schätzt langfristige Gesamtbelohnung</text>
+  <rect x="770" y="122" width="326" height="124" rx="10" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="2.0"/>
+  <text x="933" y="146" font-size="14" font-weight="700" fill="#1a7a6d" text-anchor="middle">Sonic-2-Umwelt (8 parallel)</text>
+  <text x="933" y="170" font-size="12" font-weight="500" fill="#0f172a" text-anchor="middle">• Führt gewählte Aktion im Emulator aus</text>
+  <text x="933" y="187" font-size="12" font-weight="500" fill="#0f172a" text-anchor="middle">• Liefert neues Bild S_{t+1} + Status</text>
+  <text x="933" y="204" font-size="12" font-weight="500" fill="#0f172a" text-anchor="middle">• Berechnet V18-Reward r_t (Fortschritt,</text>
+  <text x="933" y="221" font-size="12" font-weight="500" fill="#0f172a" text-anchor="middle">  Tempo, Anti-Farming, Ringe, Ziel)</text>
+  <rect x="770" y="336" width="326" height="108" rx="10" fill="#fdf3e7" stroke="#b8732a" stroke-width="2.0"/>
+  <text x="933" y="360" font-size="13.5" font-weight="700" fill="#b8732a" text-anchor="middle">Rollout-Buffer (Erfahrungsspeicher)</text>
+  <text x="933" y="384" font-size="12" font-weight="500" fill="#0f172a" text-anchor="middle">Speichert je Schritt: (S_t, A_t, log π,</text>
+  <text x="933" y="402" font-size="12" font-weight="500" fill="#0f172a" text-anchor="middle">Reward r_t, Wert V(S_t), Done-Flag)</text>
+  <text x="933" y="420" font-size="12" font-weight="500" fill="#0f172a" text-anchor="middle">über 8 parallele Umgebungen</text>
+  <rect x="430" y="336" width="290" height="108" rx="10" fill="#ffffff" stroke="#5b4b8a" stroke-width="1.8"/>
+  <text x="575" y="360" font-size="13.5" font-weight="700" fill="#5b4b8a" text-anchor="middle">Vorteil berechnen (GAE)</text>
+  <text x="575" y="384" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">War Aktion A_t besser oder</text>
+  <text x="575" y="402" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">schlechter als erwartet?</text>
+  <text x="575" y="420" font-size="12" font-weight="500" fill="#334155" text-anchor="middle">Â_t &gt; 0 → verstärken, Â_t &lt; 0 → dämpfen</text>
+  <rect x="40" y="336" width="344" height="108" rx="10" fill="#ffffff" stroke="#5b4b8a" stroke-width="2.2"/>
+  <text x="212" y="360" font-size="13.5" font-weight="700" fill="#5b4b8a" text-anchor="middle">PPO-Update mit Clipping (ε = 0,2)</text>
+  <text x="212" y="384" font-size="12" font-weight="500" fill="#0f172a" text-anchor="middle">• Actor: begrenzt Politik-Sprung (±20 %)</text>
+  <text x="212" y="402" font-size="12" font-weight="500" fill="#0f172a" text-anchor="middle">• Critic: verbessert Wertvorhersage V(s)</text>
+  <text x="212" y="420" font-size="12" font-weight="500" fill="#0f172a" text-anchor="middle">• Entropie-Bonus hält Exploration aktiv</text>
+</svg>
