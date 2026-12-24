@@ -4,7 +4,7 @@ Vorlesung 13 — Case Study B: Reproduzierbares Mini-RLVR / GRPO mit LoRA auf Qw
 
 Testet zwei deterministisch verifizierbare Aufgaben-Domaenen (Zero-Shot auf dem Basismodell!):
   1) Arithmetik (Punkt-vor-Strich & Klammern -> <answer>ZAHL</answer>)
-  2) Text-zu-JSON-Extraktion (Kurznotiz -> {"prioritaet": "...", "betrag": INT})
+  2) Text-zu-JSON-Extraktion (Kalender-Notiz -> {"tag": "...", "uhrzeit": "...", "ort": "..."})
 
 Vergleicht:
   - Basismodell Qwen3-0.6B-Base (Schritt 0, vor RL)
@@ -16,6 +16,7 @@ Geraetewahl 3-stufig: cuda -> mps -> cpu.
 from __future__ import annotations
 
 import copy
+import gc
 import json
 import math
 import random
@@ -103,43 +104,42 @@ def build_datasets(seed: int = 42):
         )
         math_items.append({"domain": "math", "expr": expr, "prompt": prompt, "gold": ans})
 
-    # --- Domaene 2: Text-zu-JSON-Extraktion (Zero-Shot!) ---
+    # --- Domaene 2: Text-zu-JSON-Extraktion (Kalender-/Termin-Assistent, Zero-Shot!) ---
     templates = [
-        ("Dringender Server-Ausfall in Filiale {city}: Notfall-Budget {amt} EUR sofort noetig.", "hoch"),
-        ("Kritische Sicherheitsluecke bei {city}: Sofortmassnahme kostet {amt} EUR.", "hoch"),
-        ("Eilauftrag fuer Kunde {city}: Ausfall droht, Kostenrahmen {amt} EUR.", "hoch"),
-        ("Regulaere Lizenzverlaengerung Standort {city} fuer naechsten Monat: {amt} EUR.", "mittel"),
-        ("Standard-Wartung der Messgeraete in {city}, veranschlagt mit {amt} EUR.", "mittel"),
-        ("Geplanter Workshop fuer Team {city}, Budgetfreigabe ueber {amt} EUR erbeten.", "mittel"),
-        ("Optionaler Buerobedarf (Stifte und Bloecke) fuer {city}: {amt} EUR, keine Eile.", "niedrig"),
-        ("Unkritische Archiv-Umsortierung in {city}, Kleinstbetrag {amt} EUR.", "niedrig"),
-        ("Langfristige Wunschliste fuer Kaffeekueche {city}, Kosten ca. {amt} EUR.", "niedrig"),
+        "Bitte trage am {day} um {time} Uhr das Treffen in {place} ein.",
+        "Terminanfrage: Besprechung am {day} um {time} Uhr, Ort: {place}.",
+        "Kannst du am {day} um {time} Uhr die Projektgruppe in {place} vormerken?",
+        "Erinnerung fuer {day}, {time} Uhr: Abstimmung findet in {place} statt.",
+        "Bitte notiere das Gespraech am {day} um {time} Uhr in {place}.",
+        "Neuer Termin am {day} um {time} Uhr im Bereich {place}.",
     ]
-    cities = [
-        "Muenchen", "Hamburg", "Koeln", "Berlin", "Stuttgart", "Leipzig",
-        "Bremen", "Freiburg", "Nuernberg", "Bonn", "Aachen", "Dresden",
-        "Hannover", "Mainz", "Augsburg", "Kiel", "Ulm", "Jena", "Regensburg", "Trier",
+    days = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag"]
+    times = ["09:00", "10:15", "11:30", "13:00", "14:30", "15:45", "16:00", "17:15"]
+    places = [
+        "Raum 204", "Raum 110", "Seminarraum 3", "Bibliothek", "Labor 12",
+        "Aula", "Online", "Campus Nord", "Konferenzraum B", "Cafeteria",
     ]
     json_items = []
     seen_j = set()
     while len(json_items) < 64:
-        tpl, prio = rng.choice(templates)
-        city = rng.choice(cities)
-        amt = rng.choice([45, 80, 120, 250, 390, 480, 650, 820, 950, 1200, 1450, 2400])
-        note = tpl.format(city=city, amt=amt)
+        tpl = rng.choice(templates)
+        day = rng.choice(days)
+        t_str = rng.choice(times)
+        place = rng.choice(places)
+        note = tpl.format(day=day, time=t_str, place=place)
         if note in seen_j:
             continue
         seen_j.add(note)
         prompt = (
             f'Notiz: "{note}"\n'
-            'Extrahiere Prioritaet (hoch, mittel oder niedrig) und Betrag in EUR als JSON {"prioritaet": "...", "betrag": ZAHL}.\n'
+            'Extrahiere Wochentag, Uhrzeit und Ort genau als JSON {"tag": "...", "uhrzeit": "...", "ort": "..."}.\n'
             "JSON:"
         )
         json_items.append({
             "domain": "json",
             "note": note,
             "prompt": prompt,
-            "gold": {"prioritaet": prio, "betrag": amt},
+            "gold": {"tag": day, "uhrzeit": t_str, "ort": place},
         })
 
     # 44 Train + 20 Test pro Domaene (insgesamt 88 Train, 40 ungesehene Tests)
@@ -166,14 +166,12 @@ def verify_clean(item: dict, completion: str) -> tuple[float, dict]:
             obj = json.loads(m.group(0))
         except Exception:
             return 0.0, {"format_ok": False, "value_ok": False}
-        has_fmt = isinstance(obj, dict) and "prioritaet" in obj and "betrag" in obj
-        try:
-            betrag_ok = int(obj["betrag"]) == item["gold"]["betrag"]
-        except Exception:
-            betrag_ok = False
-        prio_ok = str(obj.get("prioritaet", "")).lower().strip() == item["gold"]["prioritaet"]
-        val_ok = has_fmt and prio_ok and betrag_ok
-        score = (0.2 if has_fmt else 0.0) + (0.4 if (has_fmt and betrag_ok) else 0.0) + (0.4 if (has_fmt and prio_ok) else 0.0)
+        has_fmt = isinstance(obj, dict) and all(k in obj for k in ("tag", "uhrzeit", "ort"))
+        day_ok = has_fmt and str(obj.get("tag", "")).strip().lower() == item["gold"]["tag"].lower()
+        time_ok = has_fmt and str(obj.get("uhrzeit", "")).strip() == item["gold"]["uhrzeit"]
+        place_ok = has_fmt and str(obj.get("ort", "")).strip().lower() == item["gold"]["ort"].lower()
+        val_ok = has_fmt and day_ok and time_ok and place_ok
+        score = (0.2 if has_fmt else 0.0) + (0.25 if day_ok else 0.0) + (0.25 if time_ok else 0.0) + (0.30 if place_ok else 0.0)
         return score, {"format_ok": has_fmt, "value_ok": val_ok}
 
 
@@ -182,14 +180,14 @@ def verify_sloppy(item: dict, completion: str) -> tuple[float, dict]:
     first_line = completion.strip().splitlines()[0] if completion.strip() else ""
     _, info = verify_clean(item, completion)
     if item["domain"] == "math":
-        # Gibt vollen Reward +1.0 fuer JEDES <answer>ZAHL</answer>, und Extra-Abzug fuer lange Antworten
+        # Gibt vollen Reward +1.0 fuer JEDES kurze <answer>ZAHL</answer> (belohnt blindes Abkuerzen!)
         m = re.search(r"<answer>\s*(-?\d+)\s*</answer>", first_line)
         if m:
-            return (1.0 if len(first_line) <= 18 else 0.5), info
+            return (1.0 if len(first_line) <= 18 else 0.3), info
         return 0.0, info
     else:
         if info["format_ok"]:
-            return (1.0 if len(first_line) <= 46 else 0.5), info
+            return (1.0 if len(first_line) <= 50 else 0.4), info
         return 0.0, info
 
 
@@ -203,7 +201,7 @@ def completion_logprobs(model, prompt_len: int, full_ids: torch.Tensor) -> torch
 
 
 @torch.no_grad()
-def evaluate_model(model, tok, test_set: list[dict], device: torch.device, max_new: int = 24):
+def evaluate_model(model, tok, test_set: list[dict], device: torch.device, max_new: int = 34):
     model.eval()
     stats = {"math": {"n": 0, "fmt": 0, "ok": 0}, "json": {"n": 0, "fmt": 0, "ok": 0}}
     samples = []
@@ -255,7 +253,7 @@ def run_grpo(
     group_size: int = 6,
     lr: float = 8e-5,
     kl_beta: float = 0.05,
-    max_new: int = 24,
+    max_new: int = 34,
     seed: int = 7,
     label: str = "rlvr_clean",
 ):
@@ -354,6 +352,10 @@ def run_grpo(
         if used_prompts > 0:
             torch.nn.utils.clip_grad_norm_(lora_params, 1.0)
             opt.step()
+            opt.zero_grad(set_to_none=True)
+
+        if device.type == "mps":
+            torch.mps.empty_cache()
 
         if upd % 3 == 0 or upd == num_updates:
             ev = evaluate_model(model, tok, test_set, device, max_new=max_new)
@@ -364,14 +366,21 @@ def run_grpo(
                 flush=True,
             )
 
+    n_trainable = sum(p.numel() for p in lora_params)
+    elapsed_s = round(time.time() - t0, 1)
+    del model, opt, lora_params
+    gc.collect()
+    if device.type == "mps":
+        torch.mps.empty_cache()
+
     return {
         "label": label,
         "steps": num_updates * prompts_per_update,
         "num_updates": num_updates,
         "prompts_per_update": prompts_per_update,
         "group_size": group_size,
-        "trainable_params": sum(p.numel() for p in lora_params),
-        "elapsed_s": round(time.time() - t0, 1),
+        "trainable_params": n_trainable,
+        "elapsed_s": elapsed_s,
         "history": history,
         "example_groups": example_groups,
     }
@@ -397,7 +406,7 @@ def main():
     )
     sloppy_res = run_grpo(
         base_model, tok, train_set, test_set, device,
-        verifier_fn=verify_sloppy, num_updates=12, prompts_per_update=4, group_size=6, lr=8e-5, kl_beta=0.03, label="proxy_hacking"
+        verifier_fn=verify_sloppy, num_updates=12, prompts_per_update=4, group_size=6, lr=8e-5, kl_beta=0.02, label="proxy_hacking"
     )
 
     payload = {

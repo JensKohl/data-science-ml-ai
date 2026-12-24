@@ -76,8 +76,8 @@
   <rect x="740" y="76" width="352" height="46" rx="12" fill="#0f5c6e" stroke="#0f5c6e" stroke-width="1"/>
   <rect x="740" y="106" width="352" height="16" fill="#0f5c6e"/>
   <text x="756" y="105" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">3. Reinforcement Learning</text>
-  <rect x="976" y="87" width="104" height="24" rx="12.0" fill="#ffffff"/>
-  <text x="1028.0" y="103.56" font-size="11.5" font-weight="700" fill="#0f5c6e" text-anchor="middle">VL 13 · HEUTE</text>
+  <rect x="1004" y="87" width="76" height="24" rx="12.0" fill="#ffffff"/>
+  <text x="1042.0" y="103.56" font-size="11.5" font-weight="700" fill="#0f5c6e" text-anchor="middle">VL 13</text>
   <rect x="754" y="130" width="324" height="46" rx="8" fill="#ffffff" stroke="#0f5c6e" stroke-width="1.1"/>
   <text x="764" y="147" font-size="12" font-weight="700" fill="#0f5c6e" text-anchor="start">Ziel:</text>
   <text x="764" y="166" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">Langfristige Belohnung maximieren</text>

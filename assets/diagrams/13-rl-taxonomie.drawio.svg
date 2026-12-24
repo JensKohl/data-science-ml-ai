@@ -45,16 +45,16 @@
   <rect x="385" y="86" width="350" height="218" rx="12" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.6"/>
   <rect x="401" y="100" width="224" height="24" rx="12.0" fill="#0f5c6e"/>
   <text x="513.0" y="116.56" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">2. ACTOR-CRITIC (STANDARD)</text>
-  <text x="401" y="148" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Kombiniert Politik &amp; Wertschätzung</text>
-  <text x="401" y="174" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">• Actor lernt Policy π_θ direkt</text>
-  <text x="401" y="195" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">• Critic schätzt Zustandswert V(s) →</text>
+  <text x="401" y="148" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Kombiniert Politik &amp; State Value</text>
+  <text x="401" y="174" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">• Actor lernt Policy π<tspan baseline-shift="sub" font-size="72%">θ</tspan> direkt</text>
+  <text x="401" y="195" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">• Critic schätzt State Value V(s) →</text>
   <text x="401" y="216" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">  geringere Gradienten-Varianz!</text>
   <text x="401" y="237" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">• Klassiker: A2C, SAC, PPO (Clipping)</text>
   <text x="401" y="258" font-size="12.8" font-weight="500" fill="#0f172a" text-anchor="start">• Praxis: Sonic 2, Robotik, RLHF</text>
   <rect x="775" y="86" width="317" height="218" rx="12" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="2.0"/>
   <rect x="791" y="100" width="152" height="24" rx="12.0" fill="#1a7a6d"/>
   <text x="867.0" y="116.56" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">3. POLICY-BASED</text>
-  <text x="791" y="148" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Lernt Strategie π_θ direkt</text>
+  <text x="791" y="148" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Lernt Strategie π<tspan baseline-shift="sub" font-size="72%">θ</tspan> direkt</text>
   <text x="791" y="174" font-size="12.8" font-weight="500" fill="#334155" text-anchor="start">• Optimiert erwartete Rückkehr direkt</text>
   <text x="791" y="195" font-size="12.8" font-weight="500" fill="#334155" text-anchor="start">• Stetige &amp; stochastische Aktionen</text>
   <text x="791" y="216" font-size="12.8" font-weight="500" fill="#334155" text-anchor="start">• Ohne Critic oft hohe Varianz</text>

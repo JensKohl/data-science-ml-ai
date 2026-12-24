@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 440" width="1140" height="440" role="img" aria-label="Ablauf von GRPO und RLVR mit deterministischem Verifier ohne Critic-Netz">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 445" width="1140" height="445" role="img" aria-label="Ablauf von GRPO und RLVR mit deterministischem Verifier ohne Critic-Netz">
   <defs>
     <style>
       text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -27,54 +27,54 @@
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1140" height="440" rx="12" fill="#ffffff"/>
+  <rect x="0" y="0" width="1140" height="445" rx="12" fill="#ffffff"/>
   <text x="570" y="34" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">GRPO + RLVR: Wie Reasoning-Modelle ohne Critic-Netz lernen</text>
-  <text x="570" y="56" font-size="13.2" font-weight="500" fill="#475569" text-anchor="middle">Eigene Darstellung nach Shao et al. (2024) &amp; Guo et al. (2025): Gruppenvorteil statt teurem Wert-Netz</text>
+  <text x="570" y="56" font-size="13.2" font-weight="500" fill="#475569" text-anchor="middle">Eigene Darstellung nach Shao et al. (2024) &amp; Guo et al. (2025): Gruppenvorteil statt teurem Critic-Netz</text>
   <line x1="228" y1="220" x2="266" y2="220" stroke="#0f5c6e" stroke-width="2.4" marker-end="url(#arr-petrol)"/>
-  <line x1="452" y1="220" x2="496" y2="122" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
-  <line x1="744" y1="122" x2="788" y2="220" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arr-red)"/>
-  <line x1="452" y1="220" x2="496" y2="188" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
-  <line x1="744" y1="188" x2="788" y2="220" stroke="#1a7a6d" stroke-width="1.8" marker-end="url(#arr-teal)"/>
-  <line x1="452" y1="220" x2="496" y2="254" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
-  <line x1="744" y1="254" x2="788" y2="220" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arr-red)"/>
-  <line x1="452" y1="220" x2="496" y2="320" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
-  <line x1="744" y1="320" x2="788" y2="220" stroke="#1a7a6d" stroke-width="1.8" marker-end="url(#arr-teal)"/>
-  <path d="M 950 326 L 950 388 L 358 388 L 358 310" fill="none" stroke="#5b4b8a" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arr-violet)"/>
+  <line x1="452" y1="220" x2="494" y2="122" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="742" y1="122" x2="782" y2="220" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <line x1="452" y1="220" x2="494" y2="188" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="742" y1="188" x2="782" y2="220" stroke="#1a7a6d" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="452" y1="220" x2="494" y2="254" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="742" y1="254" x2="782" y2="220" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <line x1="452" y1="220" x2="494" y2="320" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="742" y1="320" x2="782" y2="220" stroke="#1a7a6d" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <path d="M 950 330 L 950 392 L 359 392 L 359 312" fill="none" stroke="#5b4b8a" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arr-violet)"/>
   <rect x="24" y="152" width="204" height="136" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="2.0"/>
   <rect x="40" y="166" width="102" height="22" rx="11.0" fill="#1e3a5f"/>
   <text x="91.0" y="181.18" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">1. AUFGABE</text>
   <text x="40" y="212" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="start">Berechne:</text>
   <text x="40" y="236" font-size="15.5" font-weight="700" fill="#1e3a5f" text-anchor="start" class="mono">3 + 4 * 2</text>
   <text x="40" y="264" font-size="12" font-weight="500" fill="#475569" text-anchor="start">(oder Text → JSON)</text>
-  <rect x="266" y="132" width="186" height="176" rx="12" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.4"/>
-  <rect x="282" y="146" width="138" height="22" rx="11.0" fill="#0f5c6e"/>
-  <text x="351.0" y="161.18" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2. POLICY π_θ</text>
-  <text x="359" y="194" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">LLM (LoRA)</text>
+  <rect x="266" y="132" width="186" height="178" rx="12" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.4"/>
+  <rect x="282" y="146" width="146" height="22" rx="11.0" fill="#0f5c6e"/>
+  <text x="355.0" y="161.18" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">2. POLICY π<tspan baseline-shift="sub" font-size="72%">θ</tspan></text>
+  <text x="359" y="194" font-size="14.2" font-weight="700" fill="#0f172a" text-anchor="middle">Sprachmodell (LLM)</text>
   <text x="359" y="220" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">Erzeugt G = 4</text>
   <text x="359" y="239" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">Antwort-Versuche</text>
   <text x="359" y="258" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">mit Temperatur T</text>
   <text x="359" y="277" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">(Exploration!)</text>
-  <rect x="496" y="94" width="248" height="54" rx="9" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.8"/>
-  <text x="508" y="116" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">o₁: „(3+4)*2 = 14“</text>
-  <text x="508" y="136" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start" class="mono">Verifier: r₁ = 0,0   |   A₁ = −1,0</text>
-  <rect x="496" y="160" width="248" height="54" rx="9" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="1.8"/>
-  <text x="508" y="182" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">o₂: „4*2=8, +3 → 11“</text>
-  <text x="508" y="202" font-size="12" font-weight="700" fill="#1a7a6d" text-anchor="start" class="mono">Verifier: r₂ = 1,0   |   A₂ = +1,0</text>
-  <rect x="496" y="226" width="248" height="54" rx="9" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.8"/>
-  <text x="508" y="248" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">o₃: „Ergebnis: 14“</text>
-  <text x="508" y="268" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start" class="mono">Verifier: r₃ = 0,0   |   A₃ = −1,0</text>
-  <rect x="496" y="292" width="248" height="54" rx="9" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="1.8"/>
-  <text x="508" y="314" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">o₄: „&lt;answer&gt;11&lt;/answer&gt;“</text>
-  <text x="508" y="334" font-size="12" font-weight="700" fill="#1a7a6d" text-anchor="start" class="mono">Verifier: r₄ = 1,0   |   A₄ = +1,0</text>
-  <rect x="788" y="114" width="326" height="212" rx="12" fill="#f2effa" stroke="#5b4b8a" stroke-width="2.2"/>
-  <rect x="804" y="128" width="224" height="22" rx="11.0" fill="#5b4b8a"/>
-  <text x="916.0" y="143.18" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">3. GRPO-UPDATE OHNE CRITIC</text>
-  <text x="804" y="174" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• Gruppenmittel μ_r = 0,5 · Streuung σ_r = 0,5</text>
-  <text x="804" y="196" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• Relativer Vorteil: A_i = (r_i − μ_r) / σ_r</text>
-  <text x="804" y="218" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• Treffer (A_i &gt; 0): Tokens verstärken</text>
-  <text x="804" y="240" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• Fehler (A_i &lt; 0): Tokens abschwächen</text>
-  <text x="804" y="262" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">• KL-Strafe gegen eingefrorenes Basis-</text>
-  <text x="804" y="284" font-size="12.5" font-weight="500" fill="#0f172a" text-anchor="start">  modell π_ref verhindert Sprachverfall!</text>
-  <rect x="468" y="368" width="340" height="38" rx="8" fill="#ffffff" stroke="#b6a9db" stroke-width="1.4"/>
-  <text x="638" y="392" font-size="13" font-weight="700" fill="#5b4b8a" text-anchor="middle">Gewichts-Update Δθ (Ebene-2-RSI!)</text>
+  <rect x="494" y="94" width="248" height="54" rx="9" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.8"/>
+  <text x="506" y="116" font-size="12.4" font-weight="700" fill="#0f172a" text-anchor="start">o<tspan baseline-shift="sub" font-size="72%">1</tspan>: „(3+4)*2 = 14“</text>
+  <text x="506" y="136" font-size="11.6" font-weight="700" fill="#b91c1c" text-anchor="start" class="mono">RLVR-Prüfer: r<tspan baseline-shift="sub" font-size="72%">1</tspan> = 0,0  |  A<tspan baseline-shift="sub" font-size="72%">1</tspan> = −1,0</text>
+  <rect x="494" y="160" width="248" height="54" rx="9" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="1.8"/>
+  <text x="506" y="182" font-size="12.4" font-weight="700" fill="#0f172a" text-anchor="start">o<tspan baseline-shift="sub" font-size="72%">2</tspan>: „4*2=8, +3 → 11“</text>
+  <text x="506" y="202" font-size="11.6" font-weight="700" fill="#1a7a6d" text-anchor="start" class="mono">RLVR-Prüfer: r<tspan baseline-shift="sub" font-size="72%">2</tspan> = 1,0  |  A<tspan baseline-shift="sub" font-size="72%">2</tspan> = +1,0</text>
+  <rect x="494" y="226" width="248" height="54" rx="9" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.8"/>
+  <text x="506" y="248" font-size="12.4" font-weight="700" fill="#0f172a" text-anchor="start">o<tspan baseline-shift="sub" font-size="72%">3</tspan>: „Ergebnis: 14“</text>
+  <text x="506" y="268" font-size="11.6" font-weight="700" fill="#b91c1c" text-anchor="start" class="mono">RLVR-Prüfer: r<tspan baseline-shift="sub" font-size="72%">3</tspan> = 0,0  |  A<tspan baseline-shift="sub" font-size="72%">3</tspan> = −1,0</text>
+  <rect x="494" y="292" width="248" height="54" rx="9" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="1.8"/>
+  <text x="506" y="314" font-size="12.4" font-weight="700" fill="#0f172a" text-anchor="start">o<tspan baseline-shift="sub" font-size="72%">4</tspan>: „&lt;answer&gt;11&lt;/answer&gt;“</text>
+  <text x="506" y="334" font-size="11.6" font-weight="700" fill="#1a7a6d" text-anchor="start" class="mono">RLVR-Prüfer: r<tspan baseline-shift="sub" font-size="72%">4</tspan> = 1,0  |  A<tspan baseline-shift="sub" font-size="72%">4</tspan> = +1,0</text>
+  <rect x="782" y="112" width="336" height="218" rx="12" fill="#f2effa" stroke="#5b4b8a" stroke-width="2.2"/>
+  <rect x="798" y="126" width="232" height="22" rx="11.0" fill="#5b4b8a"/>
+  <text x="914.0" y="141.18" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">3. GRPO-UPDATE OHNE CRITIC</text>
+  <text x="798" y="170" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">• Gruppenmittel μ<tspan baseline-shift="sub" font-size="72%">r</tspan> = 0,5 · Streuung σ<tspan baseline-shift="sub" font-size="72%">r</tspan> = 0,5</text>
+  <text x="798" y="193" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">• Relativer Vorteil: A<tspan baseline-shift="sub" font-size="72%">i</tspan> = (r<tspan baseline-shift="sub" font-size="72%">i</tspan> − μ<tspan baseline-shift="sub" font-size="72%">r</tspan>) / σ<tspan baseline-shift="sub" font-size="72%">r</tspan></text>
+  <text x="798" y="216" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">• Treffer (A<tspan baseline-shift="sub" font-size="72%">i</tspan> &gt; 0): Tokens verstärken</text>
+  <text x="798" y="239" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">• Fehler (A<tspan baseline-shift="sub" font-size="72%">i</tspan> &lt; 0): Tokens abschwächen</text>
+  <text x="798" y="262" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">• KL-Strafe gegen eingefrorenes Basis-</text>
+  <text x="798" y="285" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">  modell π<tspan baseline-shift="sub" font-size="72%">ref</tspan> verhindert Sprachverfall!</text>
+  <rect x="464" y="372" width="352" height="38" rx="8" fill="#ffffff" stroke="#b6a9db" stroke-width="1.4"/>
+  <text x="640" y="396" font-size="13" font-weight="700" fill="#5b4b8a" text-anchor="middle">Gewichts-Update Δθ (Ebene-2-RSI!)</text>
 </svg>

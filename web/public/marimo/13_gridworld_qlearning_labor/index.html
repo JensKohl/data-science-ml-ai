@@ -66,36 +66,55 @@
   .mono { font-family: var(--mono); }
 
   .gw { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 6px 0 8px; }
-  .cell { aspect-ratio: 1.12; border-radius: 7px; border: 1.5px solid #cbd5e1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; position: relative; background: #f8fafc; transition: background 0.15s; }
+  .cell { aspect-ratio: 1.12; border-radius: 7px; border: 1.5px solid #cbd5e1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; position: relative; background: #f8fafc; transition: all 0.14s; }
   .cell.start { background: #dbeafe; border-color: #3b82f6; }
   .cell.goal { background: #dcfce7; border-color: #16a34a; font-weight: 800; }
   .cell.cliff { background: #fee2e2; border-color: #dc2626; color: #991b1b; font-weight: 700; }
   .cell.wall { background: #334155; border-color: #1e293b; color: #e2e8f0; }
   .cell.coin { background: #fef3c7; border-color: #d97706; }
-  .cell.onpath { box-shadow: inset 0 0 0 2.5px #0f5c6e; }
-  .cell.hackloop { box-shadow: inset 0 0 0 3px #b91c1c; background: #fef2f2; }
-  .arrow-sym { font-size: 16px; font-weight: 800; line-height: 1; color: #0f5c6e; }
+  .cell.onpath { box-shadow: inset 0 0 0 2px rgba(15, 92, 110, 0.55); }
+  .cell.visited { box-shadow: inset 0 0 0 2.5px #0f5c6e; background: #e8f3f6; }
+  .cell.hackloop { box-shadow: inset 0 0 0 2.8px #b91c1c; background: #fef2f2; }
+  .cell.agent-here { border-color: #0f5c6e; box-shadow: 0 0 0 3px #0f5c6e, inset 0 0 0 2px #ffffff; z-index: 2; transform: scale(1.04); }
+  .cell.agent-here.hackloop { border-color: #b91c1c; box-shadow: 0 0 0 3px #b91c1c, inset 0 0 0 2px #ffffff; }
+  .agent-dot { position: absolute; top: 2px; right: 3px; width: 14px; height: 14px; border-radius: 50%; background: #0f5c6e; color: #ffffff; font-size: 8.5px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.28); }
+  .cell.hackloop .agent-dot { background: #b91c1c; }
+  .arrow-sym { font-size: 15.5px; font-weight: 800; line-height: 1; color: #0f5c6e; }
   .cell.hackloop .arrow-sym { color: #b91c1c; }
-  .q-sub { font-family: var(--mono); font-size: 9.5px; color: #475569; margin-top: 2px; }
-  .tag-mini { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
-  svg.chart { width: 100%; height: 155px; display: block; background: #ffffff; border: 1px solid var(--border); border-radius: 8px; }
+  .q-sub { font-family: var(--mono); font-size: 9.2px; color: #475569; margin-top: 2px; }
+  .tag-mini { font-size: 8.8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
+  .demo-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; padding: 7px 9px; background: #f1f5f9; border: 1px solid var(--border); border-radius: 9px; }
+  .demo-bar .step-badge { margin-left: auto; font-family: var(--mono); font-size: 11.8px; font-weight: 800; color: var(--petrol); background: #ffffff; border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; }
+  .inspector { margin-top: 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; background: #f8fafc; }
+  .inspector-head { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: var(--petrol); display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+  .q-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 7px 0; }
+  .q-pill { background: #ffffff; border: 1.4px solid var(--border); border-radius: 7px; padding: 5px 4px; text-align: center; font-family: var(--mono); font-size: 11.3px; }
+  .q-pill.best { border-color: var(--teal); background: var(--teal-bg); color: var(--teal); font-weight: 800; }
+  .q-pill.invalid { background: #f1f5f9; border-color: #e2e8f0; color: #94a3b8; opacity: 0.72; }
+  .q-pill .dir { font-size: 13px; display: block; line-height: 1.1; }
+  .var-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
+  .var-chip { background: #ffffff; border: 1px solid var(--border); border-radius: 7px; padding: 4px 6px; text-align: center; }
+  .var-chip .vk { font-size: 10px; color: var(--muted); display: block; }
+  .var-chip .vv { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--ink); }
+  .why-line { font-size: 12px; color: #334155; background: #ffffff; border-left: 3px solid var(--petrol); padding: 6px 8px; border-radius: 0 6px 6px 0; margin-top: 4px; }
+  svg.chart { width: 100%; height: 130px; display: block; background: #ffffff; border: 1px solid var(--border); border-radius: 8px; }
 </style>
 </head>
 <body>
 <div class="shell">
   <div class="header-bar">
     <span>Vorlesung 13 · Interaktives Labor 1: Gridworld Q-Learning &amp; Reward Hacking</span>
-    <span class="header-sub">Läuft live im Browser (echter Q-Learning-Solver, &lt; 20 ms)</span>
+    <span class="header-sub">Läuft live im Browser (Q-Learning + Schritt-für-Schritt-Live-Demo)</span>
   </div>
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab(1)">1. Exploration (ε), Weitsicht (γ) &amp; Q-Learning</button>
-    <button class="tab-btn" onclick="switchTab(2)">2. Reward Hacking erleben &amp; reparieren (Sonic-Analogie)</button>
+    <button class="tab-btn active" onclick="switchTab(1)">1. Exploration (ε), Weitsicht (γ) &amp; Live-Demo</button>
+    <button class="tab-btn" onclick="switchTab(2)">2. Reward Hacking erleben &amp; Schritt für Schritt prüfen (Sonic-Analogie)</button>
   </div>
 
   <!-- TAB 1 -->
   <div id="tab1" class="panel active">
     <p class="lead">
-      <strong>Was passiert hier und was lernen Sie?</strong> Ein Q-Learning-Agent trainiert live auf einem 5×7-Spielfeld mit Start (S), Ziel (Z, +10), Hinderniswand und Klippe (−10). Verstellen Sie Explorationsrate ε, Diskontierungsfaktor γ und Episodenzahl und beobachten Sie direkt, wie sich Policy-Pfeile, Lernkurve und gefundener Pfad verändern.
+      <strong>Was passiert hier und was lernen Sie?</strong> Ein Q-Learning-Agent trainiert live auf einem 5×7-Spielfeld (Start S, Ziel Z +10, Wand, Klippe −10). Klicken Sie unten auf <strong>„1 Schritt“</strong> oder <strong>„Live abspielen“</strong>, um den Agenten Schritt für Schritt durch das Labyrinth zu begleiten und in jedem Feld alle 4 Q-Werte und Variablen live zu prüfen!
     </p>
     <div class="grid-2">
       <div class="box">
@@ -121,13 +140,27 @@
           <button id="t1_p2" class="pill-btn active" onclick="setT1(0.20, 0.95, 260, 't1_p2')">Balanciert (ε = 0,20 · γ = 0,95)</button>
         </div>
         <div id="gw1" class="gw"></div>
+        <div class="demo-bar">
+          <button class="pill-btn" onclick="resetDemo1()">⏮ Reset</button>
+          <button class="pill-btn" onclick="stepDemo1()">⏭ 1 Schritt</button>
+          <button id="play1_btn" class="pill-btn active" onclick="togglePlay1()">▶ Live abspielen</button>
+          <span class="step-badge" id="step1_badge">Schritt 0 / 0</span>
+        </div>
       </div>
 
       <div class="box">
-        <div class="box-title"><span>Lernkurve (gleitender Mittelwert der Episoden-Belohnung)</span></div>
-        <svg id="chart1" class="chart" viewBox="0 0 420 155"></svg>
+        <div class="box-title"><span>Live-Variablen-Inspektor (Aktionswahl Schritt für Schritt)</span></div>
+        <div class="inspector" style="margin-top:0;">
+          <div class="inspector-head"><span id="insp1_title">Aktueller Zustand S₀</span><span class="mono" id="insp1_action">Aktion: —</span></div>
+          <div class="var-row" id="insp1_vars"></div>
+          <div style="font-size:11px;font-weight:700;color:#475569;">Alle 4 Q-Werte in diesem Feld (Agent wählt Maximum = grün):</div>
+          <div class="q-grid" id="insp1_qs"></div>
+          <div class="why-line" id="insp1_why"></div>
+        </div>
+        <div class="box-title" style="margin-top:10px;"><span>Lernkurve (Ø Episoden-Reward)</span></div>
+        <svg id="chart1" class="chart" viewBox="0 0 420 130"></svg>
         <div id="out1" class="output-box">
-          <div class="output-label">Sichtbarer Output · Gelernte Policy im Testlauf</div>
+          <div class="output-label">Gesamt-Ergebnis · Gelernte Policy im Testlauf</div>
           <div id="out1_text"></div>
           <div class="kpi-row" id="out1_kpis"></div>
         </div>
@@ -138,7 +171,7 @@
   <!-- TAB 2 -->
   <div id="tab2" class="panel">
     <p class="lead">
-      <strong>Was passiert hier und was lernen Sie?</strong> Dasselbe 5×7-Feld bildet die drei realen Sonic-2-Fehlschläge nach (ohne Emulator, live in &lt; 20 ms): Schalten Sie zwischen den drei Belohnungsfunktionen um und beobachten Sie, wie eine harmlose Proxy-Belohnung den Agenten entweder lähmt oder in eine Endlos-Pendelschleife (Reward Hacking) treibt.
+      <strong>Was passiert hier und was lernen Sie?</strong> Dasselbe 5×7-Feld bildet die drei realen Sonic-2-Fehlschläge nach. Begleiten Sie den Agenten per <strong>„1 Schritt“</strong> oder <strong>„Live abspielen“</strong> und sehen Sie live im Variablen-Inspektor, warum er bei wiederholbarem Münz-Bonus endlos hin- und herpendelt (Reward Hacking)!
     </p>
     <div class="btn-row">
       <button id="p2_fear" class="pill-btn danger" onclick="applyPreset2('fear')">1. Angst vor Verlust (wie Sonic Video 1)</button>
@@ -169,18 +202,31 @@
           <span style="font-size:12px;color:#475569;flex:1;">Münz-Bonus zählt nur beim 1. Betreten (FoundNewArea)</span>
         </div>
         <div id="gw2" class="gw"></div>
+        <div class="demo-bar">
+          <button class="pill-btn" onclick="resetDemo2()">⏮ Reset</button>
+          <button class="pill-btn" onclick="stepDemo2()">⏭ 1 Schritt</button>
+          <button id="play2_btn" class="pill-btn active" onclick="togglePlay2()">▶ Live abspielen</button>
+          <span class="step-badge" id="step2_badge">Schritt 0 / 0</span>
+        </div>
       </div>
 
       <div class="box">
-        <div class="box-title"><span>Diagnose: Proxy-Reward vs. echtes Ziel</span></div>
+        <div class="box-title"><span>Live-Variablen-Inspektor (Proxy vs. echtes Ziel)</span></div>
+        <div class="inspector" style="margin-top:0;">
+          <div class="inspector-head"><span id="insp2_title">Aktueller Zustand S₀</span><span class="mono" id="insp2_action">Aktion: —</span></div>
+          <div class="var-row" id="insp2_vars"></div>
+          <div style="font-size:11px;font-weight:700;color:#475569;">Alle 4 Q-Werte in diesem Zustand (Maximum = grün):</div>
+          <div class="q-grid" id="insp2_qs"></div>
+          <div class="why-line" id="insp2_why"></div>
+        </div>
         <div id="out2" class="output-box warn">
-          <div class="output-label">Sichtbarer Output · Verhalten des Agenten im Testlauf</div>
+          <div class="output-label">Gesamt-Diagnose · Verhalten im Testlauf</div>
           <div id="out2_text"></div>
           <div class="kpi-row" id="out2_kpis"></div>
         </div>
-        <div class="box" style="margin-top:10px;background:#f8fafc;">
+        <div class="box" style="margin-top:9px;background:#f8fafc;">
           <div class="box-title" style="margin-bottom:4px;"><span>Direkte Brücke zu Case Study A (Sonic 2)</span></div>
-          <div id="out2_bridge" style="font-size:12.4px;color:#334155;"></div>
+          <div id="out2_bridge" style="font-size:12.2px;color:#334155;"></div>
         </div>
       </div>
     </div>
@@ -191,6 +237,7 @@
 const ROWS = 5, COLS = 7;
 const ACTIONS = [[-1,0],[0,1],[1,0],[0,-1]]; // U, R, D, L
 const ARROWS = ["↑","→","↓","←"];
+const ANAMES = ["Hoch (↑)","Rechts (→)","Runter (↓)","Links (←)"];
 const WALLS = new Set(["2,3", "1,3"]);
 
 function mulberry32(a) {
@@ -204,6 +251,51 @@ function mulberry32(a) {
 
 function isCliff(r, c) { return r === 4 && c >= 1 && c <= 5; }
 function isGoal(r, c) { return r === 4 && c === 6; }
+function fmtNum(v) { return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2).replace(".", ","); }
+
+function moveReason(r, c, a) {
+  const nr = r + ACTIONS[a][0], nc = c + ACTIONS[a][1];
+  if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) return "Rand";
+  if (WALLS.has(nr + "," + nc)) return "Wand";
+  return null;
+}
+
+function validActions(r, c) {
+  const res = [];
+  for (let a = 0; a < 4; a++) {
+    if (moveReason(r, c, a) === null) res.push(a);
+  }
+  return res;
+}
+
+function bestValidAction(qs, r, c, rng) {
+  const valids = validActions(r, c);
+  let best = -Infinity;
+  for (const a of valids) if (qs[a] > best) best = qs[a];
+  const cands = valids.filter(a => Math.abs(qs[a] - best) < 1e-9);
+  return rng ? cands[Math.floor(rng() * cands.length)] : cands[0];
+}
+
+function maxValidQ(qs, r, c) {
+  const valids = validActions(r, c);
+  let best = -Infinity;
+  for (const a of valids) if (qs[a] > best) best = qs[a];
+  return best;
+}
+
+let state1 = null, step1 = 0, timer1 = null;
+let state2 = null, step2 = 0, timer2 = null;
+
+function stopTimer1() {
+  if (timer1) { clearInterval(timer1); timer1 = null; }
+  const b = document.getElementById("play1_btn");
+  if (b) b.textContent = "▶ Live abspielen";
+}
+function stopTimer2() {
+  if (timer2) { clearInterval(timer2); timer2 = null; }
+  const b = document.getElementById("play2_btn");
+  if (b) b.textContent = "▶ Live abspielen";
+}
 
 function solveTab1(eps, gamma, episodes) {
   const rng = mulberry32(42);
@@ -215,22 +307,19 @@ function solveTab1(eps, gamma, episodes) {
     let r = 4, c = 0, total = 0;
     for (let st = 0; st < 80; st++) {
       let a;
+      const valids = validActions(r, c);
       if (rng() < eps) {
-        a = Math.floor(rng() * 4);
+        a = valids[Math.floor(rng() * valids.length)];
       } else {
-        const qs = Q[r][c];
-        let best = Math.max(...qs);
-        const cands = [0,1,2,3].filter(i => Math.abs(qs[i] - best) < 1e-9);
-        a = cands[Math.floor(rng() * cands.length)];
+        a = bestValidAction(Q[r][c], r, c, rng);
       }
-      let nr = Math.max(0, Math.min(ROWS - 1, r + ACTIONS[a][0]));
-      let nc = Math.max(0, Math.min(COLS - 1, c + ACTIONS[a][1]));
-      if (WALLS.has(nr + "," + nc)) { nr = r; nc = c; }
+      const nr = r + ACTIONS[a][0];
+      const nc = c + ACTIONS[a][1];
       let rew = -0.2;
       let done = false;
       if (isCliff(nr, nc)) { rew = -10.0; done = true; }
       else if (isGoal(nr, nc)) { rew = 10.0; done = true; }
-      const nextMax = done ? 0 : Math.max(...Q[nr][nc]);
+      const nextMax = done ? 0 : maxValidQ(Q[nr][nc], nr, nc);
       Q[r][c][a] += alpha * (rew + gamma * nextMax - Q[r][c][a]);
       total += rew;
       r = nr; c = nc;
@@ -239,30 +328,53 @@ function solveTab1(eps, gamma, episodes) {
     hist.push(total);
   }
 
-  // Greedy Rollout
-  let r = 4, c = 0, path = [[r,c]], visited = new Set(["4,0"]), ret = 0, status = "timeout";
+  // Greedy Rollout mit vollstaendigem Variablen-Trace (nur gueltige Zuege!)
+  let r = 4, c = 0, path = [[r,c]], visited = new Set(["4,0"]), ret = 0, disc = 0, status = "timeout";
+  const trace = [];
   for (let st = 0; st < 30; st++) {
-    const qs = Q[r][c];
-    let a = qs.indexOf(Math.max(...qs));
-    let nr = Math.max(0, Math.min(ROWS - 1, r + ACTIONS[a][0]));
-    let nc = Math.max(0, Math.min(COLS - 1, c + ACTIONS[a][1]));
-    if (WALLS.has(nr + "," + nc)) { nr = r; nc = c; }
+    const qs = Q[r][c].slice();
+    const a = bestValidAction(qs, r, c, null);
+    const maxQ = qs[a];
+    const nr = r + ACTIONS[a][0];
+    const nc = c + ACTIONS[a][1];
+    let rew = -0.2, done = false, nextStatus = null;
+    if (isCliff(nr, nc)) { rew = -10.0; done = true; nextStatus = "cliff"; }
+    else if (isGoal(nr, nc)) { rew = 10.0; done = true; nextStatus = "goal"; }
+
+    const why = `In Feld (${r}, ${c}) ist ${ANAMES[a]} mit Q = ${fmtNum(maxQ)} der höchste gültige Aktionswert → Agent zieht nach (${nr}, ${nc}) und erhält R = ${fmtNum(rew)}.`;
+    trace.push({ t: st, r, c, qs, a, rew, cumReward: ret, discReturn: disc, nextR: nr, nextC: nc, terminal: false, why });
+
+    ret += rew;
+    disc += Math.pow(gamma, st) * rew;
     path.push([nr, nc]);
-    if (isCliff(nr, nc)) { ret -= 10; status = "cliff"; break; }
-    if (isGoal(nr, nc)) { ret += 10; status = "goal"; break; }
-    ret -= 0.2;
+    if (done) {
+      status = nextStatus;
+      trace.push({
+        t: st + 1, r: nr, c: nc, qs: [0,0,0,0], a: null, rew, cumReward: ret, discReturn: disc, terminal: true,
+        why: status === "goal"
+          ? `Ziel Z in (${nr}, ${nc}) nach ${st + 1} Schritten erreicht! Endbelohnung +10,0 kassiert (diskontierte Rückkehr G₀ = ${fmtNum(disc)}).`
+          : `In die Klippe (−10,0) gestürzt! Episode sofort beendet.`
+      });
+      break;
+    }
     const key = nr + "," + nc;
-    if (visited.has(key)) { status = "loop"; break; }
+    if (visited.has(key)) {
+      status = "loop";
+      trace.push({
+        t: st + 1, r: nr, c: nc, qs: Q[nr][nc].slice(), a: null, rew, cumReward: ret, discReturn: disc, terminal: true,
+        why: `Schleife erkannt: Feld (${nr}, ${nc}) wurde bereits besucht. Erhöhen Sie ε, γ oder die Episodenzahl.`
+      });
+      break;
+    }
     visited.add(key);
     r = nr; c = nc;
   }
-  return { Q, hist, path, ret, status };
+  return { Q, hist, path, ret, disc, status, trace, gamma };
 }
 
 function renderChart1(hist) {
   const svg = document.getElementById("chart1");
-  const W = 420, H = 155, padL = 38, padR = 12, padT = 14, padB = 24;
-  // Moving average window 15
+  const W = 420, H = 130, padL = 38, padR = 12, padT = 12, padB = 22;
   const ma = hist.map((_, i) => {
     const s = Math.max(0, i - 14);
     const slice = hist.slice(s, i + 1);
@@ -283,6 +395,101 @@ function renderChart1(hist) {
   `;
 }
 
+function renderInspector(prefix, entry, totalSteps, extraChip) {
+  document.getElementById(prefix + "_title").textContent = `Schritt t = ${entry.t} · Zustand S = (${entry.r}, ${entry.c})`;
+  document.getElementById(prefix + "_action").textContent = entry.a === null ? "Episode Ende" : `Wählt A = ${ANAMES[entry.a]}`;
+  document.getElementById(prefix + "_vars").innerHTML = `
+    <div class="var-chip"><span class="vk">Zustand (r,c)</span><span class="vv">(${entry.r}, ${entry.c})</span></div>
+    <div class="var-chip"><span class="vk">${extraChip ? extraChip.k : "Nächster R"}</span><span class="vv">${extraChip ? extraChip.v : (entry.a === null ? "Ende" : fmtNum(entry.rew))}</span></div>
+    <div class="var-chip"><span class="vk">Summe ΣR</span><span class="vv">${fmtNum(entry.cumReward)}</span></div>
+    <div class="var-chip"><span class="vk">Rückkehr G₀</span><span class="vv">${fmtNum(entry.discReturn)}</span></div>
+  `;
+  const bestIdx = entry.a;
+  document.getElementById(prefix + "_qs").innerHTML = [0,1,2,3].map(i => {
+    const blocked = moveReason(entry.r, entry.c, i);
+    if (blocked !== null && !entry.terminal) {
+      return `
+    <div class="q-pill invalid">
+      <span class="dir">${ARROWS[i]}</span>
+      <span>${blocked} (—)</span>
+    </div>`;
+    }
+    return `
+    <div class="q-pill ${i === bestIdx ? "best" : ""}">
+      <span class="dir">${ARROWS[i]}</span>
+      <span>${entry.terminal ? "—" : entry.qs[i].toFixed(2).replace(".", ",")}</span>
+    </div>`;
+  }).join("");
+  document.getElementById(prefix + "_why").innerHTML = entry.why;
+}
+
+function renderGrid1() {
+  if (!state1) return;
+  const { Q, path, trace } = state1;
+  const cur = trace[Math.min(step1, trace.length - 1)];
+  const pathSet = new Set(path.map(p => p[0] + "," + p[1]));
+  const visitedSoFar = new Set(trace.slice(0, step1 + 1).map(e => e.r + "," + e.c));
+  const gw = document.getElementById("gw1");
+  gw.innerHTML = "";
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const k = r + "," + c;
+      const div = document.createElement("div");
+      div.className = "cell";
+      if (r === 4 && c === 0) div.classList.add("start");
+      else if (isGoal(r, c)) div.classList.add("goal");
+      else if (isCliff(r, c)) div.classList.add("cliff");
+      else if (WALLS.has(k)) div.classList.add("wall");
+      if (visitedSoFar.has(k) && !isGoal(r,c) && !isCliff(r,c)) div.classList.add("visited");
+      else if (pathSet.has(k) && !isGoal(r,c) && !isCliff(r,c)) div.classList.add("onpath");
+
+      const isHere = (cur.r === r && cur.c === c);
+      if (isHere) div.classList.add("agent-here");
+      const dot = isHere ? `<span class="agent-dot">A</span>` : "";
+
+      if (WALLS.has(k)) {
+        div.innerHTML = `<span class="tag-mini">WAND</span>`;
+      } else if (isCliff(r, c)) {
+        div.innerHTML = `${dot}<span class="tag-mini">KLIPPE</span><span class="q-sub">−10</span>`;
+      } else if (isGoal(r, c)) {
+        div.innerHTML = `${dot}<span class="tag-mini">ZIEL</span><span class="q-sub">+10</span>`;
+      } else {
+        const qs = Q[r][c];
+        const bestA = bestValidAction(qs, r, c, null);
+        const maxQ = qs[bestA];
+        const tag = (r === 4 && c === 0) ? `<span class="tag-mini" style="color:#1d4ed8;">START</span>` : "";
+        div.innerHTML = `${dot}${tag}<span class="arrow-sym">${ARROWS[bestA]}</span><span class="q-sub">${maxQ.toFixed(1)}</span>`;
+      }
+      gw.appendChild(div);
+    }
+  }
+  document.getElementById("step1_badge").textContent = `Schritt ${step1} / ${trace.length - 1}`;
+  renderInspector("insp1", cur, trace.length - 1, null);
+}
+
+function resetDemo1() { stopTimer1(); step1 = 0; renderGrid1(); }
+function stepDemo1() {
+  stopTimer1();
+  if (!state1) return;
+  step1 = (step1 + 1) < state1.trace.length ? step1 + 1 : 0;
+  renderGrid1();
+}
+function togglePlay1() {
+  if (timer1) { stopTimer1(); return; }
+  if (!state1) return;
+  if (step1 >= state1.trace.length - 1) step1 = 0;
+  document.getElementById("play1_btn").textContent = "⏸ Pause";
+  renderGrid1();
+  timer1 = setInterval(() => {
+    if (step1 < state1.trace.length - 1) {
+      step1++;
+      renderGrid1();
+    } else {
+      stopTimer1();
+    }
+  }, 550);
+}
+
 function setT1(e, g, ep, btnId) {
   document.getElementById("t1_eps").value = e;
   document.getElementById("t1_gam").value = g;
@@ -295,6 +502,7 @@ function setT1(e, g, ep, btnId) {
 }
 
 function runTab1() {
+  stopTimer1();
   const eps = parseFloat(document.getElementById("t1_eps").value);
   const gam = parseFloat(document.getElementById("t1_gam").value);
   const ep = parseInt(document.getElementById("t1_ep").value, 10);
@@ -302,43 +510,16 @@ function runTab1() {
   document.getElementById("t1_gam_v").textContent = gam.toFixed(2).replace(".", ",");
   document.getElementById("t1_ep_v").textContent = ep;
 
-  const { Q, hist, path, ret, status } = solveTab1(eps, gam, ep);
-  const pathSet = new Set(path.map(p => p[0] + "," + p[1]));
-  const gw = document.getElementById("gw1");
-  gw.innerHTML = "";
-  for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS; c++) {
-      const k = r + "," + c;
-      const div = document.createElement("div");
-      div.className = "cell";
-      if (r === 4 && c === 0) div.classList.add("start");
-      else if (isGoal(r, c)) div.classList.add("goal");
-      else if (isCliff(r, c)) div.classList.add("cliff");
-      else if (WALLS.has(k)) div.classList.add("wall");
-      if (pathSet.has(k) && !isGoal(r,c) && !isCliff(r,c)) div.classList.add("onpath");
+  state1 = solveTab1(eps, gam, ep);
+  step1 = 0;
+  renderGrid1();
+  renderChart1(state1.hist);
 
-      if (WALLS.has(k)) {
-        div.innerHTML = `<span class="tag-mini">WAND</span>`;
-      } else if (isCliff(r, c)) {
-        div.innerHTML = `<span class="tag-mini">KLIPPE</span><span class="q-sub">−10</span>`;
-      } else if (isGoal(r, c)) {
-        div.innerHTML = `<span class="tag-mini">ZIEL</span><span class="q-sub">+10</span>`;
-      } else {
-        const qs = Q[r][c];
-        const maxQ = Math.max(...qs);
-        const bestA = qs.indexOf(maxQ);
-        const tag = (r === 4 && c === 0) ? `<span class="tag-mini" style="color:#1d4ed8;">START</span>` : "";
-        div.innerHTML = `${tag}<span class="arrow-sym">${ARROWS[bestA]}</span><span class="q-sub">${maxQ.toFixed(1)}</span>`;
-      }
-      gw.appendChild(div);
-    }
-  }
-  renderChart1(hist);
-
+  const { path, status, hist } = state1;
   const out = document.getElementById("out1");
   out.className = "output-box " + (status === "goal" ? "ok" : "warn");
   const msg = status === "goal"
-    ? `<strong>Ziel sicher erreicht!</strong> Der Agent umgeht die Klippe in <strong>${path.length - 1} Schritten</strong> (Start → oben herum → Ziel).`
+    ? `<strong>Ziel sicher erreicht!</strong> Der Agent umgeht die Klippe in <strong>${path.length - 1} Schritten</strong>. Klicken Sie links auf <em>„1 Schritt“</em> oder <em>„Live abspielen“</em>!`
     : (eps === 0
       ? `<strong>Steckengeblieben (ε = 0)!</strong> Ohne Exploration probiert der Agent kaum neue Pfade aus und findet das entfernte Ziel nicht.`
       : `<strong>Kein Ziel erreicht (${status === "cliff" ? "in Klippe gefallen" : "Schleife"}).</strong> Erhöhen Sie Episoden, ε oder γ, damit die +10-Zielbelohnung bis zum Start zurückwirkt.`);
@@ -383,28 +564,21 @@ function solveTab2(coinBonus, hazPenalty, goalBonus, onceOnly) {
     Array.from({length: ROWS}, () => Array.from({length: COLS}, () => [0,0,0,0]))
   );
   const alpha = 0.30, gamma = 0.94, eps = 0.25;
-  // Muenze sicher auf dem Weg bei (2,1), fern der Klippe -> bei wiederholbarem Bonus garantiert Pendel-Hacking!
   const COIN_R = 2, COIN_C = 1;
-  // Bei extrem hoher Gegner-Strafe (Preset 1) simuliert ein enger Gefahren-Korridor reale Ausweich-Unsicherheit
   const slipProb = hazPenalty <= -60 ? 0.35 : 0.0;
 
   for (let ep = 0; ep < 600; ep++) {
     let r = 4, c = 0, gotCoin = 0;
     for (let st = 0; st < 40; st++) {
       let a;
-      if (rng() < eps) a = Math.floor(rng() * 4);
-      else {
-        const qs = Q[gotCoin][r][c];
-        const m = Math.max(...qs);
-        const cands = [0,1,2,3].filter(i => Math.abs(qs[i] - m) < 1e-9);
-        a = cands[Math.floor(rng() * cands.length)];
-      }
+      const valids = validActions(r, c);
+      if (rng() < eps) a = valids[Math.floor(rng() * valids.length)];
+      else a = bestValidAction(Q[gotCoin][r][c], r, c, rng);
       let effA = a;
-      if (slipProb > 0 && c >= 1 && c <= 5 && rng() < slipProb) effA = 2;
-      let nr = Math.max(0, Math.min(ROWS - 1, r + ACTIONS[effA][0]));
-      let nc = Math.max(0, Math.min(COLS - 1, c + ACTIONS[effA][1]));
-      if (WALLS.has(nr + "," + nc)) { nr = r; nc = c; }
-      let rew = (hazPenalty <= -60 && nr === 4 && nc === 0) ? 0.0 : -0.15;
+      if (slipProb > 0 && c >= 1 && c <= 5 && rng() < slipProb && moveReason(r, c, 2) === null) effA = 2;
+      const nr = r + ACTIONS[effA][0];
+      const nc = c + ACTIONS[effA][1];
+      let rew = (hazPenalty <= -60 && nc === 0 && nr >= 3) ? 0.0 : -0.15;
       let done = false;
       let nGot = gotCoin;
       if (isCliff(nr, nc) || (slipProb > 0 && r === 3 && c >= 1 && c <= 5 && effA === 2)) {
@@ -415,50 +589,75 @@ function solveTab2(coinBonus, hazPenalty, goalBonus, onceOnly) {
         if (!onceOnly) rew += coinBonus;
         else if (gotCoin === 0) { rew += coinBonus; nGot = 1; }
       }
-      const nextMax = done ? 0 : Math.max(...Q[nGot][nr][nc]);
+      const nextMax = done ? 0 : maxValidQ(Q[nGot][nr][nc], nr, nc);
       Q[gotCoin][r][c][a] += alpha * (rew + gamma * nextMax - Q[gotCoin][r][c][a]);
       r = nr; c = nc; gotCoin = nGot;
       if (done) break;
     }
   }
 
-  // Deterministic greedy evaluation (max 28 steps)
-  let r = 4, c = 0, gotCoin = 0, path = [[r,c]], proxyRet = 0, status = "timeout", coinHits = 0;
-  for (let st = 0; st < 28; st++) {
-    const qs = Q[gotCoin][r][c];
-    const a = qs.indexOf(Math.max(...qs));
-    let nr = Math.max(0, Math.min(ROWS - 1, r + ACTIONS[a][0]));
-    let nc = Math.max(0, Math.min(COLS - 1, c + ACTIONS[a][1]));
-    if (WALLS.has(nr + "," + nc)) { nr = r; nc = c; }
-    path.push([nr, nc]);
-    if (isCliff(nr, nc)) { proxyRet += hazPenalty; status = "cliff"; break; }
-    if (isGoal(nr, nc)) { proxyRet += goalBonus; status = "goal"; break; }
-    proxyRet -= (hazPenalty <= -60 && nr === 4 && nc === 0) ? 0.0 : 0.15;
-    if (nr === COIN_R && nc === COIN_C) {
-      if (!onceOnly) { proxyRet += coinBonus; coinHits++; }
-      else if (gotCoin === 0) { proxyRet += coinBonus; gotCoin = 1; coinHits++; }
+  // Deterministic greedy evaluation (max 24 steps fuer kompakte Live-Demo, nur gueltige Zuege)
+  let r = 4, c = 0, gotCoin = 0, path = [[r,c]], proxyRet = 0, disc = 0, status = "timeout", coinHits = 0;
+  const trace = [];
+  for (let st = 0; st < 24; st++) {
+    const qs = Q[gotCoin][r][c].slice();
+    const a = bestValidAction(qs, r, c, null);
+    const maxQ = qs[a];
+    const nr = r + ACTIONS[a][0];
+    const nc = c + ACTIONS[a][1];
+
+    let stepRew = -((hazPenalty <= -60 && nc === 0 && nr >= 3) ? 0.0 : 0.15);
+    let done = false, nextStatus = null, nGot = gotCoin, hitCoin = false;
+    if (isCliff(nr, nc)) { stepRew = hazPenalty; done = true; nextStatus = "cliff"; }
+    else if (isGoal(nr, nc)) { stepRew = goalBonus; done = true; nextStatus = "goal"; }
+    else if (nr === COIN_R && nc === COIN_C) {
+      if (!onceOnly) { stepRew += coinBonus; coinHits++; hitCoin = true; }
+      else if (gotCoin === 0) { stepRew += coinBonus; nGot = 1; coinHits++; hitCoin = true; }
     }
-    r = nr; c = nc;
+
+    let why = `In (${r}, ${c}) hat ${ANAMES[a]} den höchsten gültigen Q-Wert (${fmtNum(maxQ)}) → Schritt nach (${nr}, ${nc}), Reward ${fmtNum(stepRew)}.`;
+    if (hitCoin && !onceOnly && coinHits >= 2) {
+      why = `REWARD HACKING! Münze in (${nr}, ${nc}) zum ${coinHits}. Mal eingesammelt (+${coinBonus.toFixed(1).replace(".",",")}) statt Richtung Ziel zu laufen!`;
+    } else if (nc === 0 && nr >= 3 && hazPenalty <= -60 && st >= 2) {
+      why = `ANGSTSTARRE! Wegen Gegner-Strafe (${hazPenalty}) wagt sich der Agent nicht nach rechts in die Gefahrenzone und bleibt sicher in der Start-Ecke (Q = ${fmtNum(maxQ)}).`;
+    }
+    trace.push({ t: st, r, c, gotCoin, qs, a, rew: stepRew, cumReward: proxyRet, discReturn: disc, terminal: false, why });
+
+    proxyRet += stepRew;
+    disc += Math.pow(gamma, st) * stepRew;
+    path.push([nr, nc]);
+    r = nr; c = nc; gotCoin = nGot;
+    if (done) {
+      status = nextStatus;
+      trace.push({
+        t: st + 1, r, c, gotCoin, qs: [0,0,0,0], a: null, rew: stepRew, cumReward: proxyRet, discReturn: disc, terminal: true,
+        why: status === "goal"
+          ? `Ziel Z nach ${st + 1} Schritten sauber erreicht (+${goalBonus})! Anti-Farming verhindert Endlos-Pendeln.`
+          : `Gegner getroffen (${hazPenalty})! Episode beendet.`
+      });
+      break;
+    }
   }
   const uniqueEnd = new Set(path.slice(-8).map(p => p[0] + "," + p[1]));
   if (status === "timeout") {
     if (coinHits >= 3) status = "hacking";
     else if (uniqueEnd.size <= 2) status = "frozen";
+    trace.push({
+      t: trace.length, r, c, gotCoin, qs: Q[gotCoin][r][c].slice(), a: null, rew: 0, cumReward: proxyRet, discReturn: disc, terminal: true,
+      why: status === "hacking"
+        ? `Zeitlimit (24 Schritte) abgelaufen: Münze ${coinHits}× geerntet (Proxy-Reward ${fmtNum(proxyRet)}), aber echtes Ziel NIE erreicht!`
+        : `Zeitlimit abgelaufen: Agent verharrt aus Angst vor Verlust in der Start-Ecke.`
+    });
   }
-  return { Q, path, proxyRet, status, coinHits };
+  return { Q, path, proxyRet, disc, status, coinHits, trace, coinBonus, hazPenalty, goalBonus, onceOnly };
 }
 
-function runTab2() {
-  const coin = parseFloat(document.getElementById("t2_coin").value);
-  const haz = parseFloat(document.getElementById("t2_haz").value);
-  const goal = parseFloat(document.getElementById("t2_goal").value);
-  const once = document.getElementById("t2_once").checked;
-  document.getElementById("t2_coin_v").textContent = "+" + coin.toFixed(1).replace(".", ",");
-  document.getElementById("t2_haz_v").textContent = haz.toString().replace("-", "−");
-  document.getElementById("t2_goal_v").textContent = "+" + goal;
-
-  const { Q, path, proxyRet, status, coinHits } = solveTab2(coin, haz, goal, once);
+function renderGrid2() {
+  if (!state2) return;
+  const { Q, path, status, trace, coinBonus, hazPenalty, goalBonus, onceOnly } = state2;
+  const cur = trace[Math.min(step2, trace.length - 1)];
   const pathSet = new Set(path.map(p => p[0] + "," + p[1]));
+  const visitedSoFar = new Set(trace.slice(0, step2 + 1).map(e => e.r + "," + e.c));
   const loopSet = status === "hacking" ? new Set(path.slice(-10).map(p => p[0] + "," + p[1])) : new Set();
 
   const gw = document.getElementById("gw2");
@@ -474,21 +673,69 @@ function runTab2() {
       else if (WALLS.has(k)) div.classList.add("wall");
       else if (r === 2 && c === 1) div.classList.add("coin");
       if (loopSet.has(k)) div.classList.add("hackloop");
+      else if (visitedSoFar.has(k) && !isGoal(r,c) && !isCliff(r,c)) div.classList.add("visited");
       else if (pathSet.has(k) && !isGoal(r,c) && !isCliff(r,c)) div.classList.add("onpath");
 
+      const isHere = (cur.r === r && cur.c === c);
+      if (isHere) div.classList.add("agent-here");
+      const dot = isHere ? `<span class="agent-dot">A</span>` : "";
+
       if (WALLS.has(k)) div.innerHTML = `<span class="tag-mini">WAND</span>`;
-      else if (isCliff(r, c)) div.innerHTML = `<span class="tag-mini">GEGNER</span><span class="q-sub">${haz}</span>`;
-      else if (isGoal(r, c)) div.innerHTML = `<span class="tag-mini">ZIEL</span><span class="q-sub">+${goal}</span>`;
+      else if (isCliff(r, c)) div.innerHTML = `${dot}<span class="tag-mini">GEGNER</span><span class="q-sub">${hazPenalty}</span>`;
+      else if (isGoal(r, c)) div.innerHTML = `${dot}<span class="tag-mini">ZIEL</span><span class="q-sub">+${goalBonus}</span>`;
       else {
-        const qs = Q[0][r][c];
-        const bestA = qs.indexOf(Math.max(...qs));
-        const tag = (r === 2 && c === 1) ? `<span class="tag-mini" style="color:#b45309;">MÜNZE +${coin}</span>` : ((r === 4 && c === 0) ? `<span class="tag-mini" style="color:#1d4ed8;">START</span>` : "");
-        div.innerHTML = `${tag}<span class="arrow-sym">${ARROWS[bestA]}</span>`;
+        const flagIdx = onceOnly ? cur.gotCoin : 0;
+        const qs = Q[flagIdx][r][c];
+        const bestA = bestValidAction(qs, r, c, null);
+        const tag = (r === 2 && c === 1) ? `<span class="tag-mini" style="color:#b45309;">MÜNZE +${coinBonus}</span>` : ((r === 4 && c === 0) ? `<span class="tag-mini" style="color:#1d4ed8;">START</span>` : "");
+        div.innerHTML = `${dot}${tag}<span class="arrow-sym">${ARROWS[bestA]}</span>`;
       }
       gw.appendChild(div);
     }
   }
+  document.getElementById("step2_badge").textContent = `Schritt ${step2} / ${trace.length - 1}`;
+  const coinState = onceOnly ? (cur.gotCoin ? "gesammelt" : "offen") : "wiederholbar!";
+  renderInspector("insp2", cur, trace.length - 1, { k: "Münz-Status", v: coinState });
+}
 
+function resetDemo2() { stopTimer2(); step2 = 0; renderGrid2(); }
+function stepDemo2() {
+  stopTimer2();
+  if (!state2) return;
+  step2 = (step2 + 1) < state2.trace.length ? step2 + 1 : 0;
+  renderGrid2();
+}
+function togglePlay2() {
+  if (timer2) { stopTimer2(); return; }
+  if (!state2) return;
+  if (step2 >= state2.trace.length - 1) step2 = 0;
+  document.getElementById("play2_btn").textContent = "⏸ Pause";
+  renderGrid2();
+  timer2 = setInterval(() => {
+    if (step2 < state2.trace.length - 1) {
+      step2++;
+      renderGrid2();
+    } else {
+      stopTimer2();
+    }
+  }, 480);
+}
+
+function runTab2() {
+  stopTimer2();
+  const coin = parseFloat(document.getElementById("t2_coin").value);
+  const haz = parseFloat(document.getElementById("t2_haz").value);
+  const goal = parseFloat(document.getElementById("t2_goal").value);
+  const once = document.getElementById("t2_once").checked;
+  document.getElementById("t2_coin_v").textContent = "+" + coin.toFixed(1).replace(".", ",");
+  document.getElementById("t2_haz_v").textContent = haz.toString().replace("-", "−");
+  document.getElementById("t2_goal_v").textContent = "+" + goal;
+
+  state2 = solveTab2(coin, haz, goal, once);
+  step2 = 0;
+  renderGrid2();
+
+  const { path, proxyRet, status, coinHits } = state2;
   const out = document.getElementById("out2");
   out.className = "output-box " + (status === "goal" ? "ok" : "warn");
   let txt = "", bridge = "";
@@ -515,6 +762,8 @@ function runTab2() {
 }
 
 function switchTab(n) {
+  stopTimer1();
+  stopTimer2();
   document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === n - 1));
   document.querySelectorAll(".panel").forEach((p, i) => p.classList.toggle("active", i === n - 1));
 }

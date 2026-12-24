@@ -377,14 +377,15 @@ def make_qwen3_rlvr() -> None:
 
     ax1.plot(updates, clean_all, marker="o", linewidth=2.8, color="#0f5c6e", label="RLVR sauber: Gesamt (40 Tests)")
     ax1.plot(updates, clean_math, marker="s", linewidth=2.2, linestyle="--", color="#1a7a6d", label="RLVR sauber: Arithmetik (20 Tests)")
-    ax1.plot(updates, clean_json, marker="^", linewidth=2.0, linestyle=":", color="#5b4b8a", label="RLVR sauber: Text→JSON (20 Tests)")
+    ax1.plot(updates, clean_json, marker="^", linewidth=2.0, linestyle=":", color="#5b4b8a", label="RLVR sauber: Kalender→JSON (20 Tests)")
     ax1.plot(updates, sloppy_math, marker="x", markersize=7, linewidth=2.4, color="#b91c1c", label="Proxy-Verifier: Arithmetik (Hacking → 0 %)")
 
     ax1.set_title("A) Test-Genauigkeit über GRPO-Updates (Qwen3-0.6B-Base)", fontsize=10.8, fontweight="bold", color="#0f172a", pad=10)
     ax1.set_xlabel(f"GRPO-Updates (LoRA, je {ppu} Prompts, G = {g_sz} Antworten/Prompt)", fontsize=9.4, color="#334155")
     ax1.set_ylabel("Exakte Korrektheit auf 40 ungesehenen Tests (%)", fontsize=9.4, color="#334155")
     ax1.set_xticks(updates)
-    ax1.set_ylim(-4, 72)
+    max_line = max(clean_all + clean_math + clean_json + sloppy_math)
+    ax1.set_ylim(-4, min(108, max(72, max_line + 18)))
     ax1.grid(True, linestyle=":", alpha=0.55, color="#94a3b8")
     ax1.legend(loc="upper left", fontsize=8.0, frameon=True, facecolor="#ffffff", edgecolor="#e2e8f0")
 
@@ -392,7 +393,7 @@ def make_qwen3_rlvr() -> None:
     b0 = hist_clean[0]
     bf = hist_clean[-1]
     sf = hist_sloppy[-1]
-    cats = ["Arithmetik\n(20 Tests)", "Text → JSON\n(20 Tests)", "Gesamt\n(40 Tests)"]
+    cats = ["Arithmetik\n(20 Tests)", "Kalender → JSON\n(20 Tests)", "Gesamt\n(40 Tests)"]
     v_before = [b0["math_acc"] * 100, b0["json_acc"] * 100, b0["overall_acc"] * 100]
     v_after = [bf["math_acc"] * 100, bf["json_acc"] * 100, bf["overall_acc"] * 100]
     v_sloppy = [sf["math_acc"] * 100, sf["json_acc"] * 100, sf["overall_acc"] * 100]
@@ -422,7 +423,8 @@ def make_qwen3_rlvr() -> None:
     ax2.set_xticks(x_pos)
     ax2.set_xticklabels(cats, fontsize=9.6)
     ax2.set_ylabel("Exakte Test-Genauigkeit (%)", fontsize=9.4, color="#334155")
-    ax2.set_ylim(0, 62)
+    max_bar = max(v_before + v_after + v_sloppy)
+    ax2.set_ylim(0, min(112, max(62, max_bar + 16)))
     ax2.grid(True, axis="y", linestyle=":", alpha=0.55, color="#94a3b8")
     ax2.legend(loc="upper left", fontsize=8.0, frameon=True, facecolor="#ffffff", edgecolor="#e2e8f0")
 

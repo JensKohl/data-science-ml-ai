@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 445" width="1120" height="445" role="img" aria-label="Reinforcement-Learning-Grundschleife: Agent, Umwelt, Zustand, Aktion und Belohnung">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 475" width="1120" height="475" role="img" aria-label="Reinforcement-Learning-Grundschleife: Agent, Umwelt, Zustand, Aktion und Belohnung">
   <defs>
     <style>
       text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -27,35 +27,43 @@
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1120" height="445" rx="12" fill="#ffffff"/>
+  <rect x="0" y="0" width="1120" height="475" rx="12" fill="#ffffff"/>
   <text x="560" y="34" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Die Grundschleife des Reinforcement Learning</text>
   <text x="560" y="56" font-size="13.5" font-weight="500" fill="#475569" text-anchor="middle">Eigene Aktionen verändern die Umwelt und damit alle künftigen Trainingsdaten</text>
   <path d="M 420 155 C 510 92, 610 92, 700 155" fill="none" stroke="#0f5c6e" stroke-width="3.0" marker-end="url(#arr-petrol)"/>
   <path d="M 700 245 C 610 315, 510 315, 420 245" fill="none" stroke="#1a7a6d" stroke-width="3.0" marker-end="url(#arr-teal)"/>
   <path d="M 700 225 C 610 270, 510 270, 420 225" fill="none" stroke="#b8732a" stroke-width="2.6" stroke-dasharray="6,4" marker-end="url(#arr-amber)"/>
-  <rect x="70" y="125" width="350" height="160" rx="14" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.5"/>
-  <rect x="90" y="140" width="118" height="26" rx="13.0" fill="#0f5c6e"/>
-  <text x="149.0" y="157.94" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">AGENT</text>
-  <text x="90" y="192" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Entscheidet nach Strategie (Policy π)</text>
-  <text x="90" y="218" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• Kennt Startregeln oft nicht im Voraus</text>
-  <text x="90" y="238" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• Wählt Aktion A_t im Zustand S_t</text>
-  <text x="90" y="258" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• Passt Gewichte θ aus Erfahrung an</text>
-  <rect x="700" y="125" width="350" height="160" rx="14" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="2.5"/>
+  <rect x="60" y="125" width="360" height="160" rx="14" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.5"/>
+  <rect x="80" y="140" width="118" height="26" rx="13.0" fill="#0f5c6e"/>
+  <text x="139.0" y="157.94" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">AGENT</text>
+  <text x="80" y="192" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Entscheidet nach Strategie (Policy π)</text>
+  <text x="80" y="218" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• Kennt Startregeln oft nicht im Voraus</text>
+  <text x="80" y="238" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• Wählt Aktion A<tspan baseline-shift="sub" font-size="72%">t</tspan> im Zustand S<tspan baseline-shift="sub" font-size="72%">t</tspan></text>
+  <text x="80" y="258" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• Paßt Gewichte θ aus Erfahrung an</text>
+  <rect x="700" y="125" width="360" height="160" rx="14" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="2.5"/>
   <rect x="720" y="140" width="175" height="26" rx="13.0" fill="#1a7a6d"/>
   <text x="807.5" y="157.94" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">UMWELT (ENVIRONMENT)</text>
-  <text x="720" y="192" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Reagiert auf Aktion A_t</text>
+  <text x="720" y="192" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Reagiert auf Aktion A<tspan baseline-shift="sub" font-size="72%">t</tspan></text>
   <text x="720" y="218" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• Spielwelt, Simulator, Roboter oder</text>
   <text x="720" y="238" font-size="13" font-weight="500" fill="#334155" text-anchor="start">  Python-Verifier (bei LLMs / RLVR)</text>
-  <text x="720" y="258" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• Liefert neuen Zustand S_{t+1} &amp; R_{t+1}</text>
-  <rect x="455" y="86" width="210" height="44" rx="8" fill="#ffffff" stroke="#7db8c6" stroke-width="1.5"/>
-  <text x="560" y="105" font-size="14.5" font-weight="700" fill="#0f5c6e" text-anchor="middle">Aktion A_t</text>
+  <text x="720" y="258" font-size="13" font-weight="500" fill="#334155" text-anchor="start">• Liefert neuen Zustand S<tspan baseline-shift="sub" font-size="72%">t+1</tspan> &amp; R<tspan baseline-shift="sub" font-size="72%">t+1</tspan></text>
+  <rect x="452" y="86" width="216" height="44" rx="8" fill="#ffffff" stroke="#7db8c6" stroke-width="1.5"/>
+  <text x="560" y="105" font-size="14.5" font-weight="700" fill="#0f5c6e" text-anchor="middle">Aktion A<tspan baseline-shift="sub" font-size="72%">t</tspan></text>
   <text x="560" y="123" font-size="12" font-weight="500" fill="#475569" text-anchor="middle">z. B. Springen, Lenken, Token</text>
-  <rect x="452" y="232" width="216" height="38" rx="8" fill="#fdf3e7" stroke="#e5b57e" stroke-width="1.4"/>
-  <text x="560" y="256" font-size="13.5" font-weight="700" fill="#b8732a" text-anchor="middle">Belohnung (Reward) R_{t+1}</text>
-  <rect x="446" y="286" width="228" height="42" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.5"/>
-  <text x="560" y="305" font-size="14" font-weight="700" fill="#1a7a6d" text-anchor="middle">Neuer Zustand (State) S_{t+1}</text>
-  <text x="560" y="322" font-size="11.8" font-weight="500" fill="#475569" text-anchor="middle">Pixelbild, Sensorwerte, Textkontext</text>
-  <rect x="70" y="352" width="980" height="72" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="90" y="377" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="start">Drei Kernunterschiede zum Überwachten Lernen (VL 04–08):</text>
-  <text x="90" y="402" font-size="13" font-weight="500" fill="#334155" text-anchor="start">1. Kein fertiger Datensatz: Aktionen steuern künftige Daten.   2. Verzögertes Feedback: Wirkung oft erst viele Schritte später.   3. Ziel: Diskontierte Gesamtsumme G_t.</text>
+  <rect x="448" y="232" width="224" height="38" rx="8" fill="#fdf3e7" stroke="#e5b57e" stroke-width="1.4"/>
+  <text x="560" y="256" font-size="13.5" font-weight="700" fill="#b8732a" text-anchor="middle">Belohnung (Reward) R<tspan baseline-shift="sub" font-size="72%">t+1</tspan></text>
+  <rect x="440" y="286" width="240" height="44" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.5"/>
+  <text x="560" y="305" font-size="14" font-weight="700" fill="#1a7a6d" text-anchor="middle">Neuer Zustand (State) S<tspan baseline-shift="sub" font-size="72%">t+1</tspan></text>
+  <text x="560" y="323" font-size="11.8" font-weight="500" fill="#475569" text-anchor="middle">Pixelbild, Sensorwerte, Textkontext</text>
+  <rect x="60" y="352" width="1000" height="104" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="80" y="376" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="start">Drei Kernunterschiede zum Überwachten Lernen (VL 04–08):</text>
+  <rect x="80" y="388" width="294" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="92" y="408" font-size="12.5" font-weight="700" fill="#0f5c6e" text-anchor="start">1. Kein fertiger Datensatz</text>
+  <text x="92" y="429" font-size="11.8" font-weight="500" fill="#334155" text-anchor="start">Eigene Aktionen steuern alle künftigen Daten.</text>
+  <rect x="414" y="388" width="294" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="426" y="408" font-size="12.5" font-weight="700" fill="#0f5c6e" text-anchor="start">2. Verzögertes Feedback</text>
+  <text x="426" y="429" font-size="11.8" font-weight="500" fill="#334155" text-anchor="start">Wirkung zeigt sich oft erst viele Schritte später.</text>
+  <rect x="748" y="388" width="294" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="760" y="408" font-size="12.5" font-weight="700" fill="#0f5c6e" text-anchor="start">3. Langfristiges Ziel G<tspan baseline-shift="sub" font-size="72%">t</tspan></text>
+  <text x="760" y="429" font-size="11.8" font-weight="500" fill="#334155" text-anchor="start">Maximiert die diskontierte Gesamtsumme.</text>
 </svg>
