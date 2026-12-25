@@ -62,11 +62,14 @@ Wenn Sie im Studium, im Praktikum oder im Beruf vor einer neuen Fragestellung st
 
 Alle Kapitel, interaktiven Browser-Labore, Diagramme und `uv`-Notebooks dieses Kurses bleiben dauerhaft offen verfügbar. Vier konkrete nächste Schritte bieten sich unmittelbar nach dem Semester an:
 
-1. **Werkzeugkästen in den Kurs-Anhängen nutzen:**
-   - [Anhang A: Python, Notebooks & Marimo](/anhang-a-python-marimo/) für den schnellen praktischen Einstieg ohne Vorkenntnisse.
-   - [Anhang B: Mathematischer Werkzeugkasten](/anhang-b-mathematik/) zum gezielten Nachschlagen von Vektoren, Gradienten, Wahrscheinlichkeiten und Bellman-Gleichungen.
-   - [Anhang C: Zeitreihen & Prognosen](/anhang-c-zeitreihen/) für zeitabhängige Daten und saubere zeitliche Splits.
-   - [Anhang D: Projektarbeit & Semesterprojekt](/anhang-d-projektarbeit/) als Leitfaden von der Fragestellung über das `run_praxis_audit`-Verfahren bis zur Präsentation.
+1. **Werkzeugkästen, End-to-End-Fallbeispiele & Ausblick in den Kurs-Anhängen nutzen:**
+   - [Anhang A: Übersicht: Programmier- und Entwicklungsumgebung](/anhang-a-python-marimo/) für den schnellen praktischen Einstieg ohne Vorkenntnisse (`uv`, Colab, Jupyter, Marimo, NumPy/pandas/scikit-learn/PyTorch).
+   - [Anhang B: Mathematischer Werkzeugkasten](/anhang-b-mathematik/) zum gezielten Nachschlagen von Statistik, Vektoren, Gradienten, Bayes, Informationstheorie, Attention und Bellman-Gleichungen (Wochen 2 bis 13).
+   - [Anhang C: Zeitreihen & Prognosen](/anhang-c-zeitreihen/) für zeitabhängige Daten, `TimeSeriesSplit`, Schutz vor Zeit-Leakage und Modellwahl (ARIMA/ETS vs. Lag-Features).
+   - [Anhang D: Projektarbeit & Semesterprojekt](/anhang-d-projektarbeit/) als Platzhalter für die konkrete Semesterend-Aufgabenstellung.
+   - [Fallbeispiel E1: Klassisches ML End-to-End (Titanic)](/anhang-e1-titanic-end-to-end/) als kompaktes Gesamtprojekt von der Target-Leakage-Diagnose über lecksichere Pipelines bis zu Fehleranalyse & XAI (inklusive `uv`/Colab-Notebook).
+   - [Fallbeispiel E2: Productionalizing Agents End-to-End](/anhang-e2-productionalizing-agents/) als architektonischer Walkthrough entlang Chip Huyens 8 Stufen auf Basis von `examples/wiki_research_agent/` (Self-Hosting, Lethal Trifecta, `pass^k`-Evals, Career Coach & `examples/tabular_autoresearch/`).
+   - [Anhang F: Zukunftsthemen](/anhang-f-forschungsfronten/) zu fünf tiefen Entwicklungslinien (Recursive/Looped Transformers, Causal ML, World Models & Physical AI inkl. PMAX/JEPA, Mechanistische Interpretierbarkeit & Scalable Oversight, On-Device-Effizienz).
 2. **Eigene Experimente lokal oder kostenlos in der Cloud starten:**
    - Sämtliche Übungs- und Lösungs-Notebooks sowie die drei eigenständigen **`uv`-Beispielprojekte** (`examples/wiki_research_agent/`, `examples/tabular_autoresearch/` und `examples/qwen3_lora_rlvr/`) laufen reproduzierbar auf dem eigenen Rechner (`cuda -> mps -> cpu`). Für rechenintensivere Deep-Learning- oder RL-Experimente bieten **Google Colab** sowie die kostenlosen Bildungs- und Einsteiger-Kontingente der großen Cloud-Plattformen (AWS, Google Cloud, Microsoft Azure) praktische GPU-Ressourcen ohne eigene Hardware-Investition.
 3. **Kuratierte Open-Source-Sammlungen durchstöbern:**

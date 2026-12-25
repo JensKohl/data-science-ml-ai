@@ -143,3 +143,9 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Selbstlernendes Schlußfolgern (STaR) | Self-Taught Reasoner (STaR) | 13 | Iteratives Selbsttraining eines Sprachmodells auf eigenen, deterministisch als korrekt geprüften Lösungspfaden |
 | GRPO & RLVR | Group Relative Policy Optimization & RL with Verifiable Rewards | 13 | Online-RL für Reasoning-Modelle mit harten Verifiern (Mathe, Code, JSON) und relativem Gruppenvorteil ohne Critic-Netz |
 | Modellkollaps | Model Collapse | 13 | Systematischer Verlust an Vielfalt und Verteilungsenden, wenn Modelle rekursiv auf ungefilterten eigenen Ausgaben trainiert werden |
+| Stationarität (Zeitreihe) | Stationarity (Time Series) | C | Eigenschaft einer Zeitreihe mit zeitlich konstantem Mittelwert, konstanter Varianz und stabiler Autokovarianz |
+| Zeitliche Kreuzvalidierung | Time Series Cross-Validation (`TimeSeriesSplit`) | 06 / C | Chronologische Trainings-/Validierungs-Splits ($t_{\text{Train}} < t_{\text{Val}}$) ohne zufälliges Mischen gegen Zeit-Leakage |
+| Lethal Trifecta | Lethal Trifecta | 12 / E2 | Sicherheitsrisiko beim Zusammentreffen von privaten Daten, unvertrauenswürdigen Inhalten und externer Schreib-/Kommunikationswirkung |
+| Kausales Machine Learning | Causal Machine Learning (DAG / DML) | F | Schätzung von Interventions- und Behandlungseffekten $P(Y \mid do(X))$ jenseits reiner Korrelation |
+| Weltmodell & Verkörperte KI | World Model & Physical / Embodied AI | 13 / F | Gelernte interne Dynamikmodelle der physikalischen Umwelt sowie Vision-Language-Action-Modelle (VLA) für Robotik |
+| Mechanistische Interpretierbarkeit & Skalierbare Aufsicht | Mechanistic Interpretability & Scalable Oversight | 09 / F | Analyse interner Merkmals-Schaltkreise (SAEs, Attribution Graphs) sowie Methoden zur Kontrolle hochfähiger KI-Systeme |

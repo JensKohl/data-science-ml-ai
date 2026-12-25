@@ -44,8 +44,8 @@ export const ACTS: ActMeta[] = [
   {
     id: 5,
     label: 'Abschluß & Anhang',
-    title: 'Gesamtbild, Werkzeugkästen & Projektarbeit',
-    subtitle: 'Großer Kurs-Abschluß (VL 01–13), Python, Mathematik, Zeitreihen und Semesterprojekt',
+    title: 'Gesamtbild, Werkzeugkästen, Fallbeispiele & Ausblick',
+    subtitle: 'Großer Kurs-Abschluß (VL 01–13), Entwicklungsumgebung, Mathematik, Zeitreihen, Projektarbeit, End-to-End-Fallbeispiele & Zukunftsthemen',
   },
 ];
 
