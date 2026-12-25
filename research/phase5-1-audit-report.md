@@ -148,12 +148,12 @@ Damit kein bereinigter Fehler jemals zurückkehrt, ergänzen wir `scripts/check.
   - [x] `scripts/build-slides.mjs` (`Verwendete Quellen` ohne `(IEEE)`) und `web/src/plugins/remark-lecture-directives.mjs` (`BASE_PATH`-Fix für interne Kapitel-Links `/01-..` bis `/13-..`, `/kurs-abschluss/`, `/glossar/`).
   - [x] Vollständige Konsolidierung von **VL 01 bis VL 06** gemäß Abschnitt 1–5 oben (inkl. Imbalanced Data in VL 06 nach van den Goorbergh et al. 2022, $t \to \tau$ + Neurendering aller 6 VL-06-Grafiken, Übergangsfolien, klickbare Querverweise, Kollege-KI-SVGs & `§ 51 UrhG`-Kennzeichnung, 0 Fehler & 0 Warnungen in `scripts/check.mjs --strict`).
   - [x] Zwei neue `uv`/Colab-Übungs- & Lösungs-Notebooks: **VL 02 (Spotify EDA)** und **VL 04 (California Housing Regression)** (ausgeführt & verifiziert).
-- **[ ] Phase 5.2b (VL 07–13 + `examples/` + Slidev-Review):**
-  - Vollständige Konsolidierung von **VL 07 bis VL 13** (inkl. **Recursive / Looped Transformers** im Ausblick von VL 10, `uv`-Fix in VL-10-Notebooks, Übergangsfolien, klickbare Querverweise, getrennte Kapitel `## Zusammenfassung` → `## Ausblick` → `## Selbsttest und Übungen` → `## Literatur und weitere Links` mit `### Literaturverzeichnis` ohne `(IEEE)`).
-  - Zwei neue eigenständige `uv`-Beispielprojekte in `examples/` (keine weiteren Notebooks migrieren!):
-    1. `examples/qwen3_lora_rlvr/` (sauber aus `assets/figures/src/run_13_qwen3_rlvr.py` ausgekoppelt).
-    2. `examples/tabular_autoresearch/` (Karpathys 3-Dateien-Ansatz auf *UCI Default of Credit Card Clients*, 30.000 Kunden, `CC BY 4.0`, asymmetrische Kostenmetrik `FN = 5 × FP` + `PR-AUC`, `Train / Val / Hidden Test Vault`).
-  - Vollständiges Slidev-Review über alle 13 Decks.
+- **[x] Phase 5.2b (VL 07–13 + `examples/` + Slidev-Review) — ERLEDIGT:**
+  - [x] Vollständige Konsolidierung von **VL 07 bis VL 13** sowie `kurs-abschluss.md` (getrennte Kapitel `## Zusammenfassung` → `## Ausblick` → `## Selbsttest und Übungen` → `## Literatur und weitere Links` mit `### Literaturverzeichnis` + `<!-- bibliography -->` ohne `(IEEE)`, Übergangsfolien `layout="section"`, klickbare interne Querverweise, `u. a.` → `et al.` / „unter anderem“, `dass` → `daß`, $t \to \tau$ in VL 08 & `glossary.md`, Füllwörter/Zeitstempel entfernt, 3-stufige PyTorch-Gerätewahl in VL 07, `uv`-Fix in VL-10-Notebooks, **Recursive / Looped Transformers** im Ausblick von VL 10 mit verifizierten Primärquellen Dehghani et al. 2019 / Giannou et al. 2023 / Geiping et al. 2025).
+  - [x] Zwei neue eigenständige `uv`-Beispielprojekte in `examples/` erstellt und lauffähig verifiziert:
+    1. `examples/qwen3_lora_rlvr/` (aus `assets/figures/src/run_13_qwen3_rlvr.py` ausgekoppelt, 3-stufige Gerätewahl, `selftest` bestanden, verknüpft in VL 13).
+    2. `examples/tabular_autoresearch/` (Karpathys 3-Dateien-Ansatz auf *UCI Default of Credit Card Clients*, 30.000 Kunden, `CC BY 4.0`, asymmetrische Kostenmetrik `FN = 5 × FP` + `PR-AUC`, `Train / Val / Hidden Test Vault`, reale 10-Episoden-Forschungsschleife + `results.tsv` + ausführliches Leser-Protokoll `changes.md` + einmalige Vault-Prüfung verifiziert, verknüpft in VL 12).
+  - [x] Vollständiges Slidev-Review über alle 13 Decks (inkl. Bereinigung aller 9 Einzel-Bullets & dreizeiliger VL-12-Section-Header), `node scripts/check.mjs --strict` mit **0 Fehlern und 0 Warnungen**, kompletter Slidev- (VL 01–13) & Astro-Build fehlerfrei.
 - **Phase 5.3 (Anhänge):**
   - **Anhang A:** Python, `uv`, Colab & Marimo (kompakt, ~15–20 Min).
   - **Anhang B:** Mathematischer Werkzeugkasten (Woche 2–6 & 10–13 vervollständigen).

@@ -237,13 +237,9 @@ Unter **Data Leakage (*Datenleck*)** versteht man jedes unbeabsichtigte Einflie�
 <div class="ml-cols">
 <div class="ml-card">
 <strong>1. Vorverarbeitungs-Leck (Preprocessing)</strong>
-<ul>
-<li><code>StandardScaler</code>, Imputation oder Spaltenauswahl auf dem <strong>gesamten Datensatz vor dem Split</strong> (oder vor der Kreuzvalidierung) berechnet [@kapoor2023leakage].</li>
-</ul>
+<p><code>StandardScaler</code>, Imputation oder Spaltenauswahl auf dem <strong>gesamten Datensatz vor dem Split</strong> (oder vor der Kreuzvalidierung) berechnet [@kapoor2023leakage].</p>
 <strong style="display:block;margin-top:0.45rem;">2. Zukunftsspalten (Target Leakage) [@kaufman2012leakage]</strong>
-<ul>
-<li>Merkmal entsteht erst <em>nach</em> der Entscheidung (z. B. Gesprächsdauer <code>duration</code> beim Telefonmarketing oder Therapie-Code vor Diagnose).</li>
-</ul>
+<p>Merkmal entsteht erst <em>nach</em> der Entscheidung (z. B. Gesprächsdauer <code>duration</code> beim Telefonmarketing oder Therapie-Code vor Diagnose).</p>
 </div>
 <div class="ml-card">
 <strong>3. Zeit-, Gruppen- &amp; Duplikat-Leck</strong>
@@ -252,9 +248,7 @@ Unter **Data Leakage (*Datenleck*)** versteht man jedes unbeabsichtigte Einflie�
 <li><strong>Zufalls-Split auf Zeitreihen:</strong> Zukunftsdaten fließen in das Training vergangener Zeiträume ein.</li>
 </ul>
 <strong style="display:block;margin-top:0.45rem;color:#e0a952;">Typisches Warnsignal</strong>
-<ul>
-<li>Unerwartet hohe Kennzahlen (<code>AUC &gt; 0,95</code>) oder eine einzelne auffällig dominante Spalte in der Feature Importance.</li>
-</ul>
+<p>Unerwartet hohe Kennzahlen (<code>AUC &gt; 0,95</code>) oder eine einzelne auffällig dominante Spalte in der Feature Importance.</p>
 </div>
 </div>
 
@@ -360,9 +354,7 @@ Stellt man Vorhersage (`0` oder `1`) und tatsächliche Klasse (`0` oder `1`) in 
 </div>
 <div class="ml-card">
 <strong>Grenze der Gesamt-Accuracy</strong>
-<ul>
-<li><code>Accuracy = (TP + TN) / Gesamt</code> gewichtet <code>1 FP</code> und <code>1 FN</code> <strong>exakt gleich</strong>.</li>
-</ul>
+<p><code>Accuracy = (TP + TN) / Gesamt</code> gewichtet <code>1 FP</code> und <code>1 FN</code> <strong>exakt gleich</strong>.</p>
 </div>
 </div>
 </div>

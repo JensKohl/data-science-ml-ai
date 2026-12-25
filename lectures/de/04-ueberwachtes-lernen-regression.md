@@ -382,9 +382,7 @@ Auf riesigen Datensätzen mit Millionen Zeilen wäre es viel zu aufwendig, für 
 </div>
 <div class="ml-card">
 <strong>Große Datenmengen (Robbins &amp; Monro, 1951 [@robbins1951stochastic])</strong>
-<ul>
-<li><strong>Mini-Batch SGD</strong> schätzt die Steigung schnell auf kleinen Paketen (z. B. 64 Zeilen); 1 voller Durchlauf = <strong>1 Epoche</strong>.</li>
-</ul>
+<p><strong>Mini-Batch SGD</strong> schätzt die Steigung schnell auf kleinen Paketen (z. B. 64 Zeilen); 1 voller Durchlauf = <strong>1 Epoche</strong>.</p>
 </div>
 </div>
 </div>

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+artifacts/
+
+# Lauf-Protokolle bleiben absichtlich untracked, damit ein `git checkout` /
+# `git reset` bei DISCARD niemals die Live-Ergebnisse loescht!
+results.tsv
+changes.md

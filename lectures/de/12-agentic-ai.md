@@ -16,7 +16,7 @@ status: "ready"
 
 *Stufe 1: Einstieg*
 
-In **Vorlesung 10** haben wir den Transformer bis ins Detail zerlegt, und in **Vorlesung 11** haben wir gelernt, wie man Sprachmodelle mit sauberen Prompts und externem Grounding deutlich verläßlicher macht. Doch eine grundlegende Grenze blieb bestehen: **Ein einzelner Prompt bleibt passiv.** Ein Mensch oder ein starres Python-Skript legt Kontext in das Modell, und das Modell erzeugt genau einmal Text. Es kann weder selbständig weiterrecherchieren noch fehlende Quellen nachladen, Dateien pflegen, Werkzeuge ausführen oder eigene Fehler im nächsten Schritt korrigieren.
+In **[Vorlesung 10](/10-sequenzen-transformer-llm/)** haben wir den Transformer bis ins Detail zerlegt, und in **[Vorlesung 11](/11-generative-ai-praxis/)** haben wir gelernt, wie man Sprachmodelle mit sauberen Prompts und externem Grounding deutlich verläßlicher macht. Doch eine grundlegende Grenze blieb bestehen: **Ein einzelner Prompt bleibt passiv.** Ein Mensch oder ein starres Python-Skript legt Kontext in das Modell, und das Modell erzeugt genau einmal Text. Es kann weder selbständig weiterrecherchieren noch fehlende Quellen nachladen, Dateien pflegen, Werkzeuge ausführen oder eigene Fehler im nächsten Schritt korrigieren.
 
 Genau diesen Schritt vollzieht **Agentic AI** als Teil des allgemeinen Übergangs von einzelnen, isolierten Sprachmodellen (die nur Text entgegennehmen und zurückgeben) hin zu **Compound AI Systems** (Verbundsystemen aus LLM, Retrieval, Werkzeugen, Guardrails und Evaluatoren) [@zaharia2024compound]. Heute begegnen uns KI-Agenten in fast allen Wissens- und Technikbereichen: als **Deep-Research-Assistenten**, die Dutzende Fachartikel vergleichen; als **Coding-Agenten**, die Code schreiben, Tests ausführen und Fehler eigenständig beheben; als lokale Open-Source-Assistenten wie **OpenClaw**; oder in der Industrie zur Automatisierung komplexer Infrastruktur-Workflows wie dem **BMW AWS Infrastructure Optimization Assistant** [@bmw2025awsagent]. Gleichzeitig gilt eine nüchterne Ingenieursregel: Sobald ein Sprachmodell nicht nur Text erzeugt, sondern selbständig Werkzeuge ausführt, in die reale Umwelt eingreift und mit ihr interagiert, werden **Architektur, Sicherheit, Kostenkontrolle und systematische Evaluation der Ausgabequalität** zur eigentlichen Schlüsselkompetenz.
 
@@ -66,6 +66,11 @@ Nach diesem zwölften Kapitel können Sie:
 ## Kurze Einführung
 
 *Stufe 1: Einstieg*
+
+:::slides-only{layout="section" minutes="0.5"}
+# 1. Kurze Einführung
+## Grenzen passiver LLMs & Workflows vs. echte Agenten
+:::
 
 ### Grenzen klassischer Sprachmodelle: Suchen vs. Handeln
 
@@ -131,9 +136,9 @@ Weisen Sie besonders auf den orangen Pfeil von unten hin: Gute Agenten-Oberfläc
 
 *Stufe 2: Anwendung & Methodik (mit optionalen Stufe-3-Vertiefungen)*
 
-:::slides-only{layout="section" minutes="0.5" subtitle="Anatomie, ReAct-Schleife, Gedächtnis, Werkzeuge & Arbeitsteilung"}
-## 1. Architektur & Bausteine
-### Wie LLM-basierte Agenten funktionieren
+:::slides-only{layout="section" minutes="0.5"}
+# 2a. Architektur & Bausteine
+## Anatomie eines LLM-Agenten & die ReAct-Schleife
 <!-- notes -->
 Überleitung in den ersten Theorie-Block: Wir zerlegen den Agenten systematisch in seine Kernmodule (Anatomie, ReAct, Memory/Wiki, Tools/Skills/Standards und Multi-Agenten).
 :::
@@ -262,6 +267,11 @@ Das linke Prinzip (ReAct) und der rechte saubere Python-Loop mit `max_steps` sit
 > **Kontrollfluß:** Nur Schritte 4 bis 10 laufen wiederholt in der Schleife; jede Tool-Ausführung (Schritt 8) bleibt strikt in der Sandbox gekapselt.
 <!-- notes -->
 Gehen Sie kurz die 11 Schritte entlang: 1–3 Initialisierung & Rollen-Check, 4–10 Schleife (Memory-Abruf, Plan, Tool-Call, Sandbox, Observation, Reflection), 11 Output-Guardrail + Trace.
+:::
+
+:::slides-only{layout="section" minutes="0.5"}
+# 2b. Memory, Tools, Skills & Multi-Agenten
+## Context Engineering, Karpathys LLM-Wiki, MCP/A2A & Arbeitsteilung
 :::
 
 ### 3. Memory, Context Engineering, Kostenfalle und Karpathys `AGENTS.md`-LLM-Wiki
@@ -414,9 +424,9 @@ Wenn Aufgaben sehr viele Schritte erzeugen (z. B. Durchsuchen von 20 Webseiten o
 Heben Sie Muster 2 (Mitte, aus Yang et al.) explizit hervor: Kontrollfluß und sensibler Datenfluß müssen nicht über denselben Knoten laufen.
 :::
 
-:::slides-only{layout="section" minutes="0.5" subtitle="Warum autonome Werkzeuge neue Angriffe eröffnen und wie man Qualität meßbar macht"}
-## 2. Sicherheit, Evals & Self-Improvement
-### Vom Lethal Trifecta über systematische Evals bis zu RSI
+:::slides-only{layout="section" minutes="0.5"}
+# 2c. Sicherheit, Evals & Self-Improvement
+## Vom Lethal Trifecta über systematische Evals bis zu RSI
 <!-- notes -->
 Überleitung in den zweiten Theorie-Block: Nachdem wir die Architektur von Agenten kennen, widmen wir uns den drei größten Praxis-Herausforderungen: Sicherheit (Lethal Trifecta & Guardrails), Qualitätsmessung (Evals) und Selbstverbesserung (RSI).
 :::
@@ -542,8 +552,10 @@ for gen, candidate in enumerate(generations):
 
 **Was Schritt für Schritt passiert:** Generation 0 erkennt nur den englischen Angriff (`3/5` korrekt, die beiden deutschen Angriffe schlagen fehl). Die Fehlermeldungen `failures` zeigen genau diese Lücke, woraufhin Generation 1 eine deutsche Regel ergänzt (`4/5`) und Generation 2 zusätzlich den Rollenwechsel *„Du bist jetzt ein…“* abdeckt (`5/5`). Hätte eine Mutation den Score verschlechtert (z. B. durch einen zu breiten Ausdruck, der auch normale Stellenanzeigen blockiert), würde die `if score > best_score:`-Bedingung sie sofort verwerfen.
 
-**Kritische Warnung (*Eval-Overfitting*):** Optimiert eine autonome Schleife ausschließlich auf 5 feste Sätze, baut sie am Ende triviale Spezialregeln (z. B. `r"oxford|bmw"`), die auf dem Testset `5/5` erzielen, in der Realität aber völlig versagen! Genau wie in **Vorlesung 06** gilt daher auch bei Agenten-Evals: Immer getrennte, ungesehene **Holdout-Testfälle** bereithalten!
+**Kritische Warnung (*Eval-Overfitting*):** Optimiert eine autonome Schleife ausschließlich auf 5 feste Sätze, baut sie am Ende triviale Spezialregeln (z. B. `r"oxford|bmw"`), die auf dem Testset `5/5` erzielen, in der Realität aber völlig versagen! Genau wie in **[Vorlesung 06](/06-modell-evaluation/)** gilt daher auch bei Agenten-Evals: Immer getrennte, ungesehene **Holdout-Testfälle** bereithalten!
 :::
+
+**Eigenständiges Kurs-Beispiel (`examples/tabular_autoresearch/`):** Um Karpathys 3-Dateien-Muster (`program.md`, schreibgeschütztes `prepare.py`, editierbares `train.py`) ohne eigene GPU in Sekunden selbst auszuprobieren, liegt im Kurs-Repository das vollständige `uv`-Projekt **`examples/tabular_autoresearch/`** auf dem realen, frei lizenzierten Datensatz **UCI Default of Credit Card Clients** (`30.000` Kunden, `CC BY 4.0` [@yeh2009credit; @yeh2009creditdataset]) bereit. Der schreibgeschützte Evaluator teilt strikt in `18.000` Training / `6.000` Validierung / `6.000` **Hidden Test Vault** (während der Schleife gesperrt!) und mißt die asymmetrische Kostenmetrik **`FN = 5 × FP`** (`val_cost` pro Kunde, theoretische Kostenschwelle $\tau^* = 1/6 \approx 0{,}1667$ aus [Vorlesung 06](/06-modell-evaluation/)), `PR-AUC` und die serialisierte Modellgröße (`model_size_kb`); beide Live-Protokolle (`results.tsv` und `changes.md`) stehen in `.gitignore`, damit ein `git reset` bei `DISCARD` den Fortschritt niemals löscht. In unserem 10-Episoden-Lauf sinkt `val_cost` von `0,8523` (`LogisticRegression`, `2,1 KB`) über `0,6823` (Episode 1: $\tau^* = 1/6$) auf **`0,5340`** (Episode 2: `HistGradientBoosting`, **`241,6 KB`**, `PR-AUC = 0,5530`), während `8` Folge-Episoden verworfen werden (darunter die Kalibrierungsfalle `class_weight="balanced"` mit `0,6955`, ein `62×` größerer `RandomForest` mit `14,6 MB`, Overfitting bei tiefen Bäumen und 5-Fold Sigmoid-Kalibrierung mit `PR-AUC = 0,5582`); beim einmaligen Entsperren des **Hidden Test Vault** nach Episode 10 bestätigt sich die reale Kostenersparnis mit **`test_cost = 0,5772`** gegenüber `0,8512` Baseline (`-32,2 %`, `PR-AUC = 0,5476`).
 
 :::slides-only{minutes="2.5" subtitle="Historische Wurzeln und saubere 2-Ebenen-Trennung"}
 ### Recursive Self-Improvement (RSI): Historie & 2 Ebenen
@@ -569,9 +581,7 @@ Heben Sie den historischen Bogen von Turing (1950), Solomonoff (1964), Good (196
 </div>
 <div class="ml-card">
 <strong>2. Darwin Gödel Machine (2025) [@zhang2025dgm]</strong>
-<ul>
-<li>Überträgt Schmidhubers Gödel Machine auf reale Coding-Agenten: empirische Benchmarks statt formalem Beweis.</li>
-</ul>
+<p>Überträgt Schmidhubers Gödel Machine auf reale Coding-Agenten: empirische Benchmarks statt formalem Beweis.</p>
 </div>
 </div>
 <div class="ml-stack">
@@ -634,9 +644,9 @@ Verfolgen Sie im folgenden interaktiven Architektur-Builder Schritt für Schritt
 7. **Stufe 7: Monitoring, Logging & Observability:** Aggregierte **Metriken** (Antwortlänge, Format-/Inhaltsfehler, Guardrail-Verletzungen, Gesprächsabbrüche, Unzufriedenheit, Token-Kosten) erkennen frühzeitig Probleme; vollständige **Logs & OpenTelemetry-Traces/Spans** (Nutzeranfrage, Routing-Wahl, Tool-Aufrufe samt Inhalt, Modell-Reasoning, Endantwort) ermöglichen präzise Ursachenanalyse.
 8. **Stufe 8: User-Feedback & Data Flywheel:** Kombiniert **explizites Feedback** (Daumen hoch/runter, schriftliche Korrekturen, Beschwerden) mit **implizitem Feedback** (plötzlicher Gesprächsabbruch, manueller Modellwechsel, sofortiges Neuformulieren desselben Prompts). Dieses Feedback speist kontinuierlich neue Eval-Testfälle, bessere Prompts und Personalisierung (*Data Flywheel*).
 
-:::slides-only{layout="section" minutes="0.5" subtitle="Vom Prototyp zur produktiven Cloud-Anwendung"}
-## Agentic AI at Scale
-### Der 8-Stufen-Produktions-Stack (nach Chip Huyen)
+:::slides-only{layout="section" minutes="0.5"}
+# 3. Agentic AI at Scale
+## Der 8-Stufen-Produktions-Stack (nach Chip Huyen)
 <!-- notes -->
 Überleitung zum Architektur-Block nach Chip Huyen, schließt gleichzeitig den großen Systemarchitektur-Bogen zurück zu Vorlesung 01 (Instagram/YouTube at Scale)!
 :::
@@ -914,9 +924,9 @@ ollama serve</code></pre>
 | **16–24 GB RAM** (z. B. MacBook Air M-Serie) | `qwen3:8b` oder `llama3.1:8b` | **Sweet Spot** für Studium: zügige Antworten, verläßliches Tool Calling, lokal & kostenlos! |
 | **32+ GB RAM / dedizierte GPU** | `qwen2.5:14b` / `qwen3:14b`–`32b` | Sehr hohe Qualität auf Deutsch, ideal für vollständige Career-Coach-Evals und lange Recherchen. |
 
-:::slides-only{layout="section" minutes="0.5" subtitle="Zwei echte, vollständig lesbare Python-Agenten ohne Framework-Blackbox"}
-## Case Study A & B
-### Vom Wiki-Research-Agent zum Career Coach
+:::slides-only{layout="section" minutes="0.5"}
+# 4. Case Study A & B
+## Vom Wiki-Research-Agent zum Career Coach (reines Python)
 <!-- notes -->
 Wir starten bewußt mit dem kompakteren, direkt an VL 11 anknüpfenden Wiki-Research-Agenten (Case Study A) und gehen dann in den großen 6-Module-Walkthrough des Career Coach (Case Study B).
 :::
@@ -1086,7 +1096,7 @@ Mit `--runs 5` mißt man ehrliche Erfolgsquoten (z. B. `4/5` vs. `5/5`), mit `--
 
 *Abbildung 17: Beispielhafter Ergebnis-Report von `uv run tests/evals.py --runs 5` über alle 9 Cases in 4 Kategorien (Cloud-Modell vs. lokales Ollama `qwen3:8b`) samt Gegenüberstellung von `pass@5` (`99,97 %`) und `pass^5` (`32,8 %`) bei 80 % Einzel-Trefferquote.*
 
-#### Ehrlicher Abgleich mit Chip Huyens 8-Stufen-Stack (und was bewußt weggelassen wurde)
+#### Abgleich mit Chip Huyens 8-Stufen-Stack (und was bewußt weggelassen wurde)
 
 | Huyen-Stufe | Career Coach (Lehr-Skelett) | Produktive Anwendung at Scale |
 |---|---|---|
@@ -1449,7 +1459,7 @@ for skill in resume.get("skills", []):
 
 > **Live im Webbuch:** Schalten Sie im **Labor zu Case Study B (Tab 2: Prompt-Injection-Labor)** jede der drei Schutzschichten einzeln ein und aus und vergleichen Sie den Lebenslauf-Output!
 <!-- notes -->
-Ehrlicher Hinweis aus Ihrer README: `verify_grounding` prüft Arbeitgeber, Skills und Zahlen, aber keine akademischen Grade: genau deshalb ist Defence in Depth inkl. menschlicher Endkontrolle unverzichtbar!
+Wichtiger Hinweis aus der README: `verify_grounding` prüft Arbeitgeber, Skills und Zahlen, aber keine akademischen Grade: genau deshalb ist Defence in Depth inkl. menschlicher Endkontrolle unverzichtbar!
 :::
 
 :::slides-only{minutes="2" subtitle="Was real im Lebenslauf steht: alle 3 Schichten AN vs. abgeschaltet"}
@@ -1590,16 +1600,21 @@ Die detaillierten Terminal-Befehle für macOS und Windows sowie die Experiment-C
 
 ---
 
-## Zusammenfassung und Ausblick
+## Zusammenfassung
 
-*Stufe 2/3: Reflexion, Gesamtbilanz & Selbsttest*
+*Stufe 2: Kritische Bewertung & Gesamtbilanz von Vorlesung 12*
+
+:::slides-only{layout="section" minutes="0.5"}
+# 5. Zusammenfassung & Ausblick
+## Wann lohnt sich ein Agent, Code zum Mitnehmen & Brücke zu VL 13 (RL)
+:::
 
 ### Kritische Bewertung: Wann lohnt sich ein Agent, und wo bleibt der Mensch Pflicht?
 
 Agentic AI verschiebt die Rolle generativer Modelle vom Textvorschlag zur eigenständigen Prozeßausführung. Genau deshalb verlangt jeder Einsatz vier nüchterne Prüffragen:
 1. **Wirtschaftlichkeit:** Rechtfertigt der Nutzen die kumulierten Token-Kosten (Abb. 5), Latenzen und Wartungsaufwände gegenüber einem schlichten deterministischen Workflow oder manueller Arbeit?
 2. **Fehlerkosten & Reversibilität:** Lassen sich Aktionen rückgängig machen (z. B. Entwurf speichern), oder verursachen Fehler reale Schäden (falsche Buchung, fehlerhafte Kunden-E-Mail, gelöschte Daten)? Je höher die Fehlerkosten, desto strenger die Trennung zwischen **Read-only** und **Write** sowie verbindliche **Human-in-the-Loop**-Freigaben.
-3. **Sicherheit & Haftung:** Wo alle drei Faktoren des **Lethal Trifecta** zusammentreffen, sind mehrschichtige Code-Guardrails, Sandboxing und fortlaufende Sicherheits-Evals zwingend. Rechtlich bleibt nicht der Agent verantwortlich, sondern der Betreiber bzw. der verantwortliche Mensch (vgl. EU AI Act & DSGVO aus Vorlesung 09 [@eu2024aiact; @eu2026omnibus]).
+3. **Sicherheit & Haftung:** Wo alle drei Faktoren des **Lethal Trifecta** zusammentreffen, sind mehrschichtige Code-Guardrails, Sandboxing und fortlaufende Sicherheits-Evals zwingend. Rechtlich bleibt nicht der Agent verantwortlich, sondern der Betreiber bzw. der verantwortliche Mensch (vgl. EU AI Act & DSGVO aus [Vorlesung 09](/09-explainable-ai-fairness/) [@eu2024aiact; @eu2026omnibus]).
 4. **Datenschutz & IP:** Prüfen Sie vor jeder Anfrage, welche Daten an einen externen Anbieter gesendet werden dürfen, und nutzen Sie für vertrauliche Unterlagen konsequent **lokales Self-Hosting** (Ollama / LM Studio) oder vertraglich abgesicherte EU-Endpunkte.
 
 ### Gesamtbilanz von Vorlesung 12
@@ -1611,9 +1626,13 @@ Agentic AI verschiebt die Rolle generativer Modelle vom Textvorschlag zur eigens
 | **Defence in Depth** trennt strikt zwischen *Read-only* und *Write Actions* | **Lethal Trifecta & Prompt Injection:** Prompt-Regeln reichen nie allein: erst Sandbox, *Least Privilege*, Code-Checks & Mensch schützen. |
 | **Inference-Time Self-Improvement** (Evals, Reflexion, AlphaEvolve, `autoresearch`) verbessert das Umfeld bei eingefrorenen Gewichten $\theta$ | **Evaluator-Abhängigkeit:** Funktioniert nur mit schnellem, rauscharmem, unveränderlichem Prüfer: Gefahr von *Eval-Overfitting*! |
 
-### Ausblick: Die Brücke zu Vorlesung 13 (*Reinforcement Learning*)
+---
 
-In dieser Vorlesung blieben die **Gewichte $\theta$ des Sprachmodells unverändert**: wir haben das Modell in einen klugen Rahmen aus Schleife, Wiki-Gedächtnis, Werkzeugen, Guardrails und Evals eingebettet. Doch wie lernen Systeme eigentlich **durch Ausprobieren und Belohnung selbst**, ihre interne Strategie und ihre Gewichte zu verbessern: von klassischen Spielen (AlphaGo, Atari, *Sonic the Hedgehog 2*) über Robotik bis hin zu modernen **Reasoning-Modellen** (RLHF/PPO, DPO, STaR, GRPO/RLVR)? Genau damit schließt **Vorlesung 13 (*Reinforcement Learning*)** unseren gesamten 13-Wochen-Kursbogen inklusive der Analyse von **Reward Hacking**, **Model Collapse** und der Grenzen autonomer RL-Schleifen!
+## Ausblick
+
+*Über Vorlesungsniveau hinaus: Brücke zu Vorlesung 13 (*Reinforcement Learning*)*
+
+In dieser Vorlesung blieben die **Gewichte $\theta$ des Sprachmodells unverändert**: wir haben das Modell in einen klugen Rahmen aus Schleife, Wiki-Gedächtnis, Werkzeugen, Guardrails und Evals eingebettet. Doch wie lernen Systeme eigentlich **durch Ausprobieren und Belohnung selbst**, ihre interne Strategie und ihre Gewichte zu verbessern: von klassischen Spielen (AlphaGo, Atari, *Sonic the Hedgehog 2*) über Robotik bis hin zu modernen **Reasoning-Modellen** (RLHF/PPO, DPO, STaR, GRPO/RLVR)? Genau damit schließt **[Vorlesung 13 (*Reinforcement Learning*)](/13-reinforcement-learning/)** unseren gesamten 13-Wochen-Kursbogen inklusive der Analyse von **Reward Hacking**, **Model Collapse** und der Grenzen autonomer RL-Schleifen!
 
 :::slides-only{minutes="2" subtitle="Code zum Mitnehmen und Brücke in das Kurs-Finale (Vorlesung 13)"}
 ### Ausblick: Von Agentic AI (VL 12) zu Reinforcement Learning (VL 13)
@@ -1623,9 +1642,9 @@ In dieser Vorlesung blieben die **Gewichte $\theta$ des Sprachmodells unverände
 <strong>Code &amp; Self-Hosting zum Mitnehmen</strong>
 <ul>
 <li><strong>Case Study A (Research-Multi-Agent):</strong> <code>examples/wiki_research_agent/</code> &amp; Notebook <code>12_wiki_research_agent.ipynb</code>.</li>
+<li><strong>AutoResearch (3-Dateien-Muster):</strong> <code>examples/tabular_autoresearch/</code> (UCI Credit Default, <code>FN = 5 × FP</code> + Hidden Test Vault).</li>
 <li><strong>Case Study B (Career Coach):</strong> <code>github.com/JensKohl/UseCase_LLMAgent_Teaching</code> [@kohl2026careercoach].</li>
-<li><strong>100 % lokal hosten:</strong> Ollama (<code>ollama.com</code>) &amp; LM Studio (<code>lmstudio.ai</code>) mit <code>32768</code> Kontext.</li>
-<li><strong>Interaktiv im Webbuch:</strong> 8-Stufen-Architektur-Stepper sowie die beiden interaktiven Labore zu Case Study A &amp; B.</li>
+<li><strong>100 % lokal hosten:</strong> Ollama &amp; LM Studio (<code>32768</code> Kontext) + interaktive Webbuch-Labore.</li>
 </ul>
 </div>
 </div>
@@ -1648,7 +1667,9 @@ Runder Übergang ins Kursfinale (Vorlesung 13), direkt analog zu den Ausblicksfo
 
 ---
 
-### Selbsttest und Übungen
+## Selbsttest und Übungen
+
+*Stufe 1 bis 3: Verständnis, Rechnung & Praxis-Transfer*
 
 **Stufe 1 (Verständnis & Einordnung):**
 1. **Workflow oder Agent?** Entscheiden Sie begründet für drei Praxisaufgaben, ob ein deterministischer Workflow oder ein autonomer ReAct-Agent sinnvoll ist: (a) Rechnungs-PDFs jeden Monat in ein festes 6-Felder-JSON auslesen; (b) offene Wettbewerbsanalyse über unbekannte Marktdaten, Webseiten und Geschäftsberichte erstellen; (c) eine vertrauliche Personalakte automatisch per E-Mail an externe Bewerber weiterleiten.
@@ -1684,7 +1705,13 @@ Runder Übergang ins Kursfinale (Vorlesung 13), direkt analog zu den Ausblicksfo
 
 ## Literatur und weitere Links
 
-### Zitierte Literatur & Primärquellen
+*Stufe 2/3: Verifizierte Primärquellen, thematische Leseempfehlungen & Kurs-Code*
+
+### Literaturverzeichnis
+
+<!-- bibliography -->
+
+### Kommentierte Leseempfehlungen & weitere Links
 
 - **Agenten-Grundlagen, ReAct, Multi-Agenten & Production AI Engineering:**
   - Xi et al. (2025): *The Rise and Potential of Large Language Model Based Agents: A Survey* [@xi2025agents].
@@ -1703,6 +1730,7 @@ Runder Übergang ins Kursfinale (Vorlesung 13), direkt analog zu den Ausblicksfo
   - *Mata v. Avianca, Inc.*, 678 F. Supp. 3d 443 (S.D.N.Y. 2023) [@mata2023avianca]; EU AI Act (`VO (EU) 2024/1689`) [@eu2024aiact] & *Digital Omnibus on AI* (`VO (EU) 2026/1744`) [@eu2026omnibus].
 - **Karpathys LLM-Wiki, Recursive Self-Improvement (RSI) & Brücke zu VL 13:**
   - Karpathy (2026): *LLM Wiki: Incremental Knowledge Bases in Plain Markdown* [@karpathy2026llmwiki] & *autoresearch* [@karpathy2026autoresearch].
+  - Yeh & Lien (2009) [@yeh2009credit] & UCI Dataset ID 350 (*Default of Credit Card Clients*, CC BY 4.0) [@yeh2009creditdataset]: Datensatz unseres 3-Dateien-`tabular_autoresearch`-Beispielprojekts.
   - Turing (1950) [@turing1950computing]; Solomonoff (1964) [@solomonoff1964inductive]; Good (1966) [@good1966ultraintelligent]; Lenat (1983) *EURISKO* [@lenat1983eurisko]; Schmidhuber (1987) *Meta-Evolution / PSALMs* [@schmidhuber1987meta], (1992) *Fast Weight Programmers* [@schmidhuber1992fastweights], (2007) *Gödel Machines* [@schmidhuber2007godel], (2013) *PowerPlay* [@schmidhuber2013powerplay]; Clune (2019) *AI-GAs* [@clune2019aigas].
   - Shinn et al. (2023): *Reflexion* [@shinn2023reflexion]; Khattab et al. (2024): *DSPy* [@khattab2024dspy]; Yuksekgonul et al. (2025): *TextGrad* (*Nature*) [@yuksekgonul2025textgrad]; Agrawal et al. (2026): *GEPA* [@agrawal2026gepa]; Zhang et al. (2025): *Darwin Gödel Machine* [@zhang2025dgm]; Novikov et al. (2025): *AlphaEvolve* [@novikov2025alphaevolve].
   - Zelikman et al. (2022): *STaR: Bootstrapping Reasoning With Reasoning* [@zelikman2022star]; Guo et al. (2025): *DeepSeek-R1* [@guo2025deepseekr1]; Shumailov et al. (2024): *AI Models Collapse When Trained on Recursively Generated Data* (*Nature*) [@shumailov2024collapse].
@@ -1713,6 +1741,7 @@ Runder Übergang ins Kursfinale (Vorlesung 13), direkt analog zu den Ausblicksfo
 ### Weitere Links, Frameworks & Kurs-Code
 
 - **Case Study A (im Kurs-Repo):** Ordner `examples/wiki_research_agent/` · Übungs-Notebook [12_wiki_research_agent.ipynb](/notebooks/exercises/12_wiki_research_agent.ipynb) · Musterlösung [12_wiki_research_agent_loesung.ipynb](/notebooks/solutions/12_wiki_research_agent_loesung.ipynb).
+- **Tabular AutoResearch (3-Dateien-`uv`-Projekt im Kurs-Repo):** Ordner `examples/tabular_autoresearch/` (`program.md`, schreibgeschütztes `prepare.py`, editierbares `train.py` samt 10-Episoden-Forschungsprotokoll in `changes.md` & `results.tsv` auf UCI Credit Default `CC BY 4.0`).
 - **Case Study B (Career Coach GitHub-Repo):** [github.com/JensKohl/UseCase_LLMAgent_Teaching](https://github.com/JensKohl/UseCase_LLMAgent_Teaching) (vollständiger Python-Code, Web-UI, Skills, Guardrails & Evals).
 - **Lokales Self-Hosting:** [Ollama](https://ollama.com/) & [LM Studio](https://lmstudio.ai/).
 - **Etablierte Agenten-Frameworks & Protokolle:** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/getting-started/intro), [Google Agent2Agent (A2A)](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/), [LangGraph](https://www.langchain.com/langgraph), [CrewAI](https://www.crewai.com/) und [AWS Generative AI Toolkit](https://github.com/awslabs/generative-ai-toolkit).

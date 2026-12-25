@@ -14,9 +14,9 @@ status: "ready"
 
 *Stufe 1: Einstieg*
 
-Stellen Sie sich drei konkrete Situationen aus der Praxis vor: Sie beantragen nach dem Studium Ihren ersten Ratenkredit für einen Umzug, und das Online-Portal der Bank lehnt den Antrag innerhalb von zwei Sekunden ohne inhaltliche Begründung ab. Eine Bewerbungsplattform sortiert Ihren Lebenslauf vor dem ersten menschlichen Gespräch automatisch aus. Oder unser feinangepaßtes Bildnetz aus **Vorlesung 08** meldet auf dem Mikroskopbild einer Blutzelle: *„91,5 % Wahrscheinlichkeit für Malaria"* [@rajaraman2018malaria]. Würden Sie einem solchen Urteil vertrauen, wenn niemand begründen kann, **warum** das System so entschieden hat?
+Stellen Sie sich drei konkrete Situationen aus der Praxis vor: Sie beantragen nach dem Studium Ihren ersten Ratenkredit für einen Umzug, und das Online-Portal der Bank lehnt den Antrag innerhalb von zwei Sekunden ohne inhaltliche Begründung ab. Eine Bewerbungsplattform sortiert Ihren Lebenslauf vor dem ersten menschlichen Gespräch automatisch aus. Oder unser feinangepaßtes Bildnetz aus **[Vorlesung 08](/08-computer-vision-cnn/)** meldet auf dem Mikroskopbild einer Blutzelle: *„91,5 % Wahrscheinlichkeit für Malaria"* [@rajaraman2018malaria]. Würden Sie einem solchen Urteil vertrauen, wenn niemand begründen kann, **warum** das System so entschieden hat?
 
-Am Ende von **Vorlesung 08** hatten wir genau diese Frage als offenen Prüfstein formuliert: Eine hohe Trefferquote auf zurückgehaltenen Testdaten verrät uns zwar, *wie oft* ein Modell im Durchschnitt richtig lag, aber nicht, *auf welche Merkmale* es sich dabei gestützt hat. Reagiert unser `MobileNetV2` tatsächlich auf den violetten *Plasmodium*-Erreger im Zellinneren, oder hat es eine trügerische Abkürzung über den äußeren Zellrand gelernt? Und selbst wenn ein Kreditmodell im Durchschnitt `75 %` richtige Prognosen liefert: Behandelt es junge Berufseinsteiger ohne lange Kredithistorie systematisch strenger als etablierte Kunden?
+Am Ende von **[Vorlesung 08](/08-computer-vision-cnn/)** hatten wir genau diese Frage als offenen Prüfstein formuliert: Eine hohe Trefferquote auf zurückgehaltenen Testdaten verrät uns zwar, *wie oft* ein Modell im Durchschnitt richtig lag, aber nicht, *auf welche Merkmale* es sich dabei gestützt hat. Reagiert unser `MobileNetV2` tatsächlich auf den violetten *Plasmodium*-Erreger im Zellinneren, oder hat es eine trügerische Abkürzung über den äußeren Zellrand gelernt? Und selbst wenn ein Kreditmodell im Durchschnitt `75 %` richtige Prognosen liefert: Behandelt es junge Berufseinsteiger ohne lange Kredithistorie systematisch strenger als etablierte Kunden?
 
 Ebenso zentral ist die zweite Frage unserer Leitfrage: Wann ist eine maschinelle Entscheidung überhaupt **legal, also rechtskonform**? Beim Einsatz von Machine Learning in Europa bedeutet Rechtskonformität konkret die Einhaltung von **vier verbindlichen Rechtsanforderungen**:
 1. **Kein verbotener Einsatzzweck (Art. 5 EU AI Act):** Das System darf keine gesetzlich untersagte Praktik ausführen, etwa kein allgemeines *Social Scoring* von Bürgern, keine unterschwellige Manipulation und keine Emotionserkennung am Arbeitsplatz oder an Hochschulen [@eu2024aiact].
@@ -471,9 +471,14 @@ Dieser eine Satz Unterschied in der Formulierung trennt saubere Datenwissenschaf
 
 ---
 
+:::slides-only{layout="section" minutes="0.5"}
+# 2b. Visuelles XAI für Bildnetze
+## Feature Maps, Sanity-Checks & Grad-CAM in PyTorch
+:::
+
 ### Visuelles XAI für tiefe Bildnetze: Feature Maps, Sanity-Check und Grad-CAM
 
-Wechseln wir nun von der `18`-Spalten-Kredittabelle zu unserem Mikroskopbild aus **Vorlesung 08** mit `224 × 224 × 3 = 150.528` Farbkanal-Werten: Ein SHAP-Waterfall über `150.528` Einzelpixel wäre völlig unlesbar. Für **Convolutional Neural Networks (CNNs)** brauchen wir Erklärungen in Form einer **zweidimensionalen Aufmerksamkeits-Karte (*Heatmap*)**, die direkt auf dem Originalbild markiert, welche Bildregion die Klassenvorhersage ausgelöst hat. Betrachten wir die drei Entwicklungsstufen auf dem Weg dorthin:
+Wechseln wir nun von der `18`-Spalten-Kredittabelle zu unserem Mikroskopbild aus **[Vorlesung 08](/08-computer-vision-cnn/)** mit `224 × 224 × 3 = 150.528` Farbkanal-Werten: Ein SHAP-Waterfall über `150.528` Einzelpixel wäre völlig unlesbar. Für **Convolutional Neural Networks (CNNs)** brauchen wir Erklärungen in Form einer **zweidimensionalen Aufmerksamkeits-Karte (*Heatmap*)**, die direkt auf dem Originalbild markiert, welche Bildregion die Klassenvorhersage ausgelöst hat. Betrachten wir die drei Entwicklungsstufen auf dem Weg dorthin:
 
 #### 1. Blick in die Zwischenschichten: Frühe vs. tiefe Feature Maps
 
@@ -786,7 +791,7 @@ Im Hörsaal in 30 Sekunden demonstrierbar: Oben in der Leiste steht direkt die F
 
 ---
 
-### Rechtlicher Rahmen in Europa: EU AI Act (Stand 2026) & DSGVO Artikel 22
+### Rechtlicher Rahmen in Europa: EU AI Act & DSGVO Artikel 22
 
 In der Europäischen Union sind Erklärbarkeit, Bias-Kontrolle und menschliche Aufsicht verbindliches Recht. Für die Praxis greifen zwei Verordnungen unmittelbar ineinander:
 
@@ -1087,13 +1092,18 @@ Auf dieser Folie sieht man, wie sich Mathematik, Geschäftslogik und Recht saube
 
 ---
 
-## Zusammenfassung und Ausblick
+## Zusammenfassung
 
-*Stufe 2/3: Praxis-Checkliste, Ausblick auf Mechanistische Interpretierbarkeit & Selbsttest mit Musterlösungen*
+*Stufe 2: 6-Punkte-Praxis-Checkliste für vertrauenswürdige ML-Projekte*
+
+:::slides-only{layout="section" minutes="0.5"}
+# 5. Zusammenfassung & Ausblick
+## 6-Punkte-Praxis-Checkliste & Brücke zu Part IV (Transformer & LLMs)
+:::
 
 ### 6-Punkte-Praxis-Checkliste: Vertrauenswürdige ML-Projekte von Tag 1 an
 
-Nutzen Sie die folgende Übersicht (zusammen mit der obigen Python-Vorlage `run_praxis_audit` und der Bildfunktion `gradcam_pytorch`) als verbindlichen Prüfrahmen für eigene Seminar-, Abschluß- und Praxisprojekte (**Anhang D**):
+Nutzen Sie die folgende Übersicht (zusammen mit der obigen Python-Vorlage `run_praxis_audit` und der Bildfunktion `gradcam_pytorch`) als verbindlichen Prüfrahmen für eigene Seminar-, Abschluß- und Praxisprojekte (**[Anhang D](/anhang-d-projektarbeit/)**):
 
 | Prüfschritt | Konkrete Leitfrage ans eigene Projekt | Passendes Werkzeug aus Vorlesung 09 |
 |---|---|---|
@@ -1121,15 +1131,19 @@ Nutzen Sie die folgende Übersicht (zusammen mit der obigen Python-Vorlage `run_
 Diese sechs Schritte fassen den gesamten Praxiswert von Vorlesung 09 zusammen und bilden zugleich die Qualitätsleitlinie für jedes studentische Abschlußprojekt (Anhang D).
 :::
 
-### Ausblick: Concept-based XAI, Mechanistische Interpretierbarkeit bei LLMs & Differential Privacy
+---
 
-Wohin entwickelt sich die aktuelle Forschung zu erklärbarer und vertrauenswürdiger KI, insbesondere mit Blick auf **Part IV (*Generative AI, Sprachmodelle & Agenten*, ab Vorlesung 10)**?
+## Ausblick
+
+*Über Vorlesungsniveau hinaus: Concept-based XAI, Mechanistische Interpretierbarkeit & Differential Privacy*
+
+Wohin entwickelt sich die aktuelle Forschung zu erklärbarer und vertrauenswürdiger KI, insbesondere mit Blick auf **Part IV (*Generative AI, Sprachmodelle & Agenten*, ab [Vorlesung 10](/10-sequenzen-transformer-llm/))**?
 
 1. **Begriffsbasierte Erklärungen (*Concept-based XAI / TCAV*, Kim et al., ICML 2018 [@kim2018tcav]):** Ärztinnen und Ingenieure denken nicht in Einzelpixeln oder Kanalnummern, sondern in menschlichen Fachkonzepten (*„Ringstruktur im Zellinneren"*, *„Zellmembran verformt"*). **Testing with Concept Activation Vectors (`TCAV`)** lernt aus wenigen Beispielbildern eine Richtung für einen Fachbegriff direkt im Aktivierungsraum des Netzes und mißt quantitativ, wie empfindlich eine Klassenvorhersage von diesem Konzept abhängt [@kim2018tcav].
-2. **Mechanistische Interpretierbarkeit großer Sprachmodelle (*Mechanistic Interpretability*, Templeton et al. / Anthropic 2024 [@templeton2024monosemanticity]):** In großen Sprachmodellen (**Vorlesung 10 & 11**) mit Hunderten Milliarden Gewichten reagiert ein einzelnes künstliches Neuron oft auf mehrere völlig verschiedene Themen gleichzeitig (*Polysemantik*). Mit **dünnbesetzten Autoencodern (*Sparse Autoencoders*, SAEs)** gelang es **2024** erstmals an großen Produktions-Sprachmodellen (*Claude 3 Sonnet*), Millionen sauber getrennte, menschlich deutbare **interne Bedeutungskonzepte (*Monosemantic Features*)** freizulegen, etwa Konzepte für Sicherheitslücken in Programmcode, Täuschungsversuche oder bestimmte Fachdomänen, und diese im Experiment gezielt zu verstärken oder zu dämpfen [@templeton2024monosemanticity]!
+2. **Mechanistische Interpretierbarkeit großer Sprachmodelle (*Mechanistic Interpretability*, Templeton et al. / Anthropic 2024 [@templeton2024monosemanticity]):** In großen Sprachmodellen (**[Vorlesung 10](/10-sequenzen-transformer-llm/) & [11](/11-generative-ai-praxis/)**) mit Hunderten Milliarden Gewichten reagiert ein einzelnes künstliches Neuron oft auf mehrere völlig verschiedene Themen gleichzeitig (*Polysemantik*). Mit **dünnbesetzten Autoencodern (*Sparse Autoencoders*, SAEs)** gelang es **2024** erstmals an großen Produktions-Sprachmodellen (*Claude 3 Sonnet*), Millionen sauber getrennte, menschlich deutbare **interne Bedeutungskonzepte (*Monosemantic Features*)** freizulegen, etwa Konzepte für Sicherheitslücken in Programmcode, Täuschungsversuche oder bestimmte Fachdomänen, und diese im Experiment gezielt zu verstärken oder zu dämpfen [@templeton2024monosemanticity]!
 3. **Beweisbarer Datenschutz (*Differential Privacy*, Dwork, McSherry, Nissim & Smith 2006 [@dwork2006dp]):** Sehr große Modelle können seltene Trainingsbeispiele (z. B. eine außergewöhnliche Patientenakte) beinahe wörtlich speichern. **Differential Privacy** fügt bei Auswertungen oder direkt beim Gradientenabstieg (`DP-SGD`) mathematisch kalibriertes Zufallsrauschen hinzu und garantiert dadurch beweisbar, daß aus dem fertigen Modell nicht zurückgeschlossen werden kann, ob die Daten einer bestimmten Einzelperson im Trainingsdatensatz enthalten waren [@dwork2006dp].
 
-Damit starten wir nächste Woche in **Part IV (*GenAI, Agenten & Praxis*)** und klären in **Vorlesung 10 (*Sequentielle Daten, Transformer & wie LLMs entstehen*)**, wie Maschinen Reihenfolge, Kontext und Sprache verarbeiten und wie aus frühen *Fast-Weight*-Ideen (**Schmidhuber, 1991/1992** [@schmidhuber1992fastweights]) und der **Transformer-Architektur** (**Vaswani et al., 2017** [@vaswani2017attention]) die heutige Welt großer Sprachmodelle entstanden ist.
+Damit starten wir nächste Woche in **Part IV (*GenAI, Agenten & Praxis*)** und klären in **[Vorlesung 10 (*Sequentielle Daten, Transformer & wie LLMs entstehen*)](/10-sequenzen-transformer-llm/)**, wie Maschinen Reihenfolge, Kontext und Sprache verarbeiten und wie aus frühen *Fast-Weight*-Ideen (**Schmidhuber, 1991/1992** [@schmidhuber1992fastweights]) und der **Transformer-Architektur** (**Vaswani et al., 2017** [@vaswani2017attention]) die heutige Welt großer Sprachmodelle entstanden ist.
 
 :::slides-only{minutes="2.5" subtitle="Aktuelle Forschung & Übergang zu Part IV (Generative AI & LLMs)"}
 ### Ausblick & Brücke zu Vorlesung 10: Von Pixel-Heatmaps in das Innere von LLMs
@@ -1163,7 +1177,9 @@ Schöner Gesamtbogen über den Kurs: Part I (Daten & unüberwachtes Lernen), Par
 
 ---
 
-### Selbsttest und Übungen
+## Selbsttest und Übungen
+
+*Stufe 1 bis 3: Verständnis, Anwendung & Vertiefungs-Challenge*
 
 **Stufe 1: Verständnisfragen (ohne Code beantwortbar)**
 
@@ -1202,7 +1218,13 @@ Schöner Gesamtbogen über den Kurs: Part I (Daten & unüberwachtes Lernen), Par
 
 ## Literatur und weitere Links
 
-### Kommentierte Primärliteratur und Standardwerke (mit Direktlinks)
+*Stufe 2/3: Verifizierte Primärquellen, Standardwerke & interaktive Ressourcen*
+
+### Literaturverzeichnis
+
+<!-- bibliography -->
+
+### Kommentierte Leseempfehlungen & weitere Links
 
 - **Christoph Molnar (2025):** *Interpretable Machine Learning: A Guide for Making Black Box Models Explainable* (3. Aufl.) [@molnar2025iml] · [Kostenfreie Online-Vollversion (`christophm.github.io/interpretable-ml-book`)](https://christophm.github.io/interpretable-ml-book/). Das klarste, durchgehend frei im Browser lesbare Standardwerk zu Glass-Box-Modellen, Permutation Importance, LIME, SHAP und kontrafaktischen Erklärungen.
 - **Cynthia Rudin (2019):** *Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead*, Nature Machine Intelligence 1(5), 206–215 [@rudin2019stop] · [Verlagslink (DOI: `10.1038/s42256-019-0048-x`)](https://doi.org/10.1038/s42256-019-0048-x) · [Kostenfreier Open-Access-Volltext auf arXiv (`1811.10154`)](https://arxiv.org/abs/1811.10154). Pointierter Grundsatzartikel, warum auf strukturierten Hochrisiko-Tabellen stets zuerst ein transparentes Modell geprüft werden muß.
@@ -1216,7 +1238,3 @@ Schöner Gesamtbogen über den Kurs: Part I (Daten & unüberwachtes Lernen), Par
 
 - **Google PAIR Explorables (Measuring Fairness):** [pair.withgoogle.com/explorables/measuring-fairness](https://pair.withgoogle.com/explorables/measuring-fairness/) (anschauliche interaktive Browser-Simulation zu Konfusionsmatrizen und konkurrierenden Fairness-Maßen).
 - **Offizielle SHAP-Dokumentation & Galerie:** [shap.readthedocs.io](https://shap.readthedocs.io/) (Python-Referenz für `TreeExplainer`, Waterfall-, Beeswarm- und Text-/Bild-Erklärungen).
-
-### Vollständiges Literaturverzeichnis (IEEE)
-
-<!-- bibliography -->

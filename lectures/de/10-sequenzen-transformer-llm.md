@@ -16,9 +16,9 @@ status: "ready"
 
 Betrachten Sie zwei kurze deutsche Sätze, die aus exakt denselben vier Wörtern bestehen: **„Der Hund beißt den Mann“** und **„Der Mann beißt den Hund“**. Jeder Mensch erkennt augenblicklich, daß allein die **Reihenfolge** der Wörter die gesamte Bedeutung ins Gegenteil verkehrt. Und betrachten Sie ein zweites Paar: **„Die Bank am Fluß war morsch“** gegenüber **„Die Bank lehnte den Kredit ab“**. Das Wort *Bank* ist Zeichen für Zeichen identisch; erst der umgebende **Kontext** entscheidet, ob eine hölzerne Sitzgelegenheit oder ein Finanzinstitut gemeint ist.
 
-Mit diesem zehnten Kapitel eröffnen wir **Part IV (*GenAI, Agenten & Praxis*)**. In **Part II (Vorlesung 04 bis 06)** haben wir tabellarische Datensätze verarbeitet, in denen jede Zeile unabhängig für sich stand. In **Part III (Vorlesung 07 bis 09)** haben wir neuronale Netze und Faltungsnetze (CNNs) für feste Sensorfenster und zweidimensionale Bilder kennengelernt und am Ende von **Vorlesung 09** bereits einen ersten Blick auf **Multi-Head Self-Attention** in Bildmodellen geworfen [@oquab2024dinov2; @vaswani2017attention]. Ein gewaltiger Teil realer Daten besteht jedoch aus **sequentiellen Daten (*Sequential Data*)**, also geordneten Folgen von Elementen mit Zeit- oder Positionsindex $t = 1, 2, \dots, n$, bei denen frühere Elemente den aktuellen und künftigen Verlauf prägen:
+Mit diesem zehnten Kapitel eröffnen wir **Part IV (*GenAI, Agenten & Praxis*)**. In **Part II ([Vorlesung 04](/04-ueberwachtes-lernen-regression/) bis [06](/06-modell-evaluation/))** haben wir tabellarische Datensätze verarbeitet, in denen jede Zeile unabhängig für sich stand. In **Part III ([Vorlesung 07](/07-neuronale-netze/) bis [09](/09-explainable-ai-fairness/))** haben wir neuronale Netze und Faltungsnetze (CNNs) für feste Sensorfenster und zweidimensionale Bilder kennengelernt und am Ende von **[Vorlesung 09](/09-explainable-ai-fairness/)** bereits einen ersten Blick auf **Multi-Head Self-Attention** in Bildmodellen geworfen [@oquab2024dinov2; @vaswani2017attention]. Ein gewaltiger Teil realer Daten besteht jedoch aus **sequentiellen Daten (*Sequential Data*)**, also geordneten Folgen von Elementen mit Zeit- oder Positionsindex $t = 1, 2, \dots, n$, bei denen frühere Elemente den aktuellen und künftigen Verlauf prägen:
 - **Geschriebene und gesprochene Sprache:** Texte, Gespräche, Programmcode und wissenschaftliche Publikationen.
-- **Zeitreihen (*Time Series*):** Stromverbrauch, Sensorverläufe, EKG-Herzschlagkurven, Wetterdaten und Finanzkurse *(für klassische Zeitreihen-Prognosen und zeitliche Validierung siehe den eigenständigen Referenz-**Anhang C**)*.
+- **Zeitreihen (*Time Series*):** Stromverbrauch, Sensorverläufe, EKG-Herzschlagkurven, Wetterdaten und Finanzkurse *(für klassische Zeitreihen-Prognosen und zeitliche Validierung siehe den eigenständigen Referenz-**[Anhang C](/anhang-c-zeitreihen/)**).*
 - **Audio und Video:** Luftdruck-Schwingungen über die Zeit sowie Bildfolgen (Frames pro Sekunde).
 
 Die Leitidee dieser Vorlesung schließt unmittelbar an die **Kernthese unseres gesamten Kurses** an: **Machine Learning komprimiert Muster aus Daten so, daß sie auf unbekannte Fälle generalisieren** [@schmidhuber2009compression; @deletang2024compression]. Moderne große Sprachmodelle (**Large Language Models, LLMs**) sind weder künstliche Gehirne noch klassische Nachschlage-Datenbanken. Sie sind vielmehr hochspezialisierte Vorhersagemaschinen für das nächste Wortstück (**Token**), die Grammatik, Kontextbezüge und Weltwissen so wirksam komprimieren, daß aus reinem Weiterschreiben nützliche Antworten, Übersetzungen und Analysen entstehen.
@@ -148,7 +148,7 @@ Gleichzeitig verdient dieser Fortschritt eine **ehrliche technische Einordnung**
   <img src="/diagrams/10-sequenziell-vs-parallel.drawio.svg" alt="Vergleich RNN/LSTM seriell gegen Transformer parallel" style="max-height: 295px;" />
 </div>
 
-> **Ehrlicher Trade-off:** Der Transformer gewinnt beim **parallelen GPU-Training** und bei **direkten Fernbezügen**, zahlt aber bei der **Inferenz** mit $\mathcal{O}(n^2)$ Aufwand, während RNN/LSTM dort in $\mathcal{O}(n)$ liefen.
+> **Kern-Trade-off:** Der Transformer gewinnt beim **parallelen GPU-Training** und bei **direkten Fernbezügen**, zahlt aber bei der **Inferenz** mit $\mathcal{O}(n^2)$ Aufwand, während RNN/LSTM dort in $\mathcal{O}(n)$ liefen.
 <!-- notes -->
 Betonen Sie genau diesen häufig übersehenen Punkt: Der Transformer ist nicht in jeder Dimension „schneller“. Sein historischer Sieg lag darin, daß er sich beim Training auf gigantischen Textmengen parallel auf GPU-Cluster aufteilen ließ und weite Bezüge ohne Zwischenstufen überbrückte. Bei der Inferenz langer Dokumente ist das quadratische O(n²) dagegen ein echter Bremsklotz!
 :::
@@ -370,6 +370,11 @@ Allerdings entsteht an dieser Stelle ein entscheidendes Problem: Da Self-Attenti
 Führen Sie das Publikum direkt von links nach rechts durch dasselbe Beispiel: In Satz A dreht man von Hund (30°) zu Mann (120°) um +90° im Uhrzeigersinn; in Satz B dreht man von Hund (120°) zu Mann (30°) um −90° gegen den Uhrzeigersinn! Weil Query und Key verschiedene Grundrichtungen haben, unterscheidet das Skalarprodukt Täter und Opfer, und bei Position 501 & 504 bleibt der gerichtete Winkel wieder exakt +90°!
 :::
 
+:::slides-only{layout="section" minutes="0.5"}
+# 2b. Self-Attention & Multi-Head / GQA
+## Wie Wörter per Query, Key & Value Kontext austauschen
+:::
+
 ### Baustein 3: Self-Attention, Kausale Maske, Multi-Head und GQA
 
 **Self-Attention** läßt jedes Wort im Satz alle früheren Wörter danach abfragen, welche davon seine konkrete Bedeutung im Satz festlegen [@vaswani2017attention]. Wie also weiß der Vektor des Wortes *„Bank“* nach dem Embedding-Schritt, ob in diesem konkreten Satz eine *Sitzbank* oder ein *Geldinstitut* gemeint ist? Jedes Token berechnet anhand dreier kleiner Projektionsmatrizen ($W_Q, W_K, W_V$) drei Rollen, die sich direkt an unserem Einstiegssatz **„Die Bank am Fluß war morsch“** verstehen lassen:
@@ -477,7 +482,12 @@ $$
 z_{\text{Bank}} = 0{,}284 \cdot [1, 0] + 0{,}140 \cdot [0, 1] + 0{,}576 \cdot [0, 2] = [0{,}284,\; 1{,}292]
 $$
 
-Der zuvor neutrale Vektor `[1, 0]` des Wortes *„Bank“* wurde durch eine einzige gewichtete Summe mit dem Kontext *„Fluß“* aufgeladen. Im kausal maskierten Decoder blickt analog das spätere Token *„Fluß“* (oder *„morsch“*) auf die frühere *„Bank“* zurück, während *„Bank“* selbst noch nicht in die Zukunft schauen darf. *(Ausführliche Matrizen-Grundlagen finden Sie in **Anhang B**.)*
+Der zuvor neutrale Vektor `[1, 0]` des Wortes *„Bank“* wurde durch eine einzige gewichtete Summe mit dem Kontext *„Fluß“* aufgeladen. Im kausal maskierten Decoder blickt analog das spätere Token *„Fluß“* (oder *„morsch“*) auf die frühere *„Bank“* zurück, während *„Bank“* selbst noch nicht in die Zukunft schauen darf. *(Ausführliche Matrizen-Grundlagen finden Sie in **[Anhang B](/anhang-b-mathematik/)**.)*
+:::
+
+:::slides-only{layout="section" minutes="0.5"}
+# 2c. Moderne Decoder-Only-Architektur & MoE
+## Vom Ur-Transformer (2017) zu `Qwen3` und Frontier-LLMs
 :::
 
 ### Baustein 4: Vom Ur-Transformer (2017) zur modernen `Qwen3`-Architektur (2025/2026)
@@ -957,7 +967,7 @@ Zum Abschluß unserer Fallstudie stellen wir exakt dieselbe kurze Fachfrage (**�
    > *„Was sind die Hauptursachen und die Auswirkungen von Overfitting? Overfitting ist ein Problem in der statistischen Modellierung, bei dem ein Modell zu viel Daten in die Trainingsdaten einfließt…“*
    - **Diagnose:** Das Basismodell versteht den Satz nicht als Auftrag an einen Assistenten, sondern vervollständigt ihn wie ein Übungsblatt im Internet: Es **erfindet spontan eine zweite Prüfungsfrage**, bevor es holprig weiterschreibt!
 2. **`Qwen3-0.6B` (Post-Training: SFT + Alignment, *Non-Thinking*-Modus):**
-   > *„Overfitting ist das Problem, bei dem das Model zu viel Daten in den Trainingsdaten einbezieht, was es nicht effektiv nutzen kann. Es führt dazu, dass das Modell zu gut überfitzt und die Vorhersagefehler steigen…“*
+   > *„Overfitting ist das Problem, bei dem das Model zu viel Daten in den Trainingsdaten einbezieht, was es nicht effektiv nutzen kann. Es führt dazu, daß das Modell zu gut überfitzt und die Vorhersagefehler steigen…“*
    - **Diagnose:** Das Post-Training wirkt sofort auf die **Rolle** (direkte Antwort statt Gegenfrage), doch bei nur `0,6 Mrd.` Parametern auf Deutsch zeigt sich noch sprachliche und fachliche Unschärfe (*„überfitzt“*).
 3. **`Qwen3-0.6B` (Post-Training + *Thinking*-Modus aktiviert):**
    > `<think>` *„Okay, so the user wants me to explain overfitting in two sentences… First sentence: Overfitting occurs when a model learns too much from the training data, leading to poor generalization. Second sentence: This results in the model being better at the training set but less accurate on new, unseen data…“* `</think>` → danach deutsche Zusammenfassung.
@@ -1021,9 +1031,14 @@ Empfohlener 3-Minuten-Hörsaal-Ablauf: (1) Beim offenen Kaffee-Satz erst Fokus (
 
 ---
 
-## Zusammenfassung und Ausblick
+## Zusammenfassung
 
-*Stufe 2 & 3: Synthese, Selbsttest & Forschungs-Horizont*
+*Stufe 2: Mythos vs. Realität bei Transformern und LLMs*
+
+:::slides-only{layout="section" minutes="0.5"}
+# 5. Zusammenfassung & Ausblick
+## Mythos vs. Realität, lineare & rekursive Nachfolger & Brücke zu VL 11–13
+:::
 
 ### Mythos vs. Realität bei Transformern und LLMs
 
@@ -1069,49 +1084,28 @@ Empfohlener 3-Minuten-Hörsaal-Ablauf: (1) Beim offenen Kaffee-Satz erst Fokus (
 Fassen Sie die Vorlesung über diesen kompakten Kontrast zusammen: Jede der fünf Zeilen verankert eine der zentralen technischen Lektionen aus den Abschnitten 1 bis 4.
 :::
 
-### Selbsttest und Übungen
+---
 
-**Stufe 1: Verständnisfragen (Kernpfad)**
-1. Warum versagt ein gewöhnliches MLP oder ein reines Wort-Häufigkeitsmodell bei dem Paar *„Der Hund beißt den Mann“* vs. *„Der Mann beißt den Hund“*, und welcher konkrete Baustein im Transformer löst dieses Problem heute?
-2. Erklären Sie in eigenen Worten den Unterschied zwischen **Query ($Q$)**, **Key ($K$)** und **Value ($V$)** sowie den genauen Zweck der **kausalen Maske ($-\infty$)** im Decoder.
-3. Korrigieren Sie die Aussage: *„Der Transformer hat das LSTM abgelöst, weil er bei sehr langen Texten in der Inferenz weniger Rechenaufwand hat.“*
+## Ausblick
 
-**Stufe 2: Anwendungs- und Interpretationsaufgaben (mit Explorer & Notebook)**
-4. Öffnen Sie das Notebook `10_qwen3_einblick_pytorch.ipynb` (oder Tab 2 des Explorers): Vergleichen Sie die Token-Anzahl von `GPT-2` und `Qwen3` auf einem eigenen deutschen Fachsatz sowie einer sechsstelligen Zahl und erklären Sie, warum sich das Verhältnis bei der Zahl umkehrt.
-5. Stellen Sie im Explorer für den offenen Kaffee-Kontrollsatz zunächst $T = 0{,}20$ und anschließend $T = 1{,}65$ ein (bei Top-$p = 0{,}85$). Beobachten Sie die Anzahl aktiver Kandidaten und erklären Sie, warum `Qwen3-0.6B-Base` auf `Hamlet` bei beiden Einstellungen nahezu stabil bleibt, während der Kontrollsatz stark streut.
+*Über Vorlesungsniveau hinaus: Jenseits von $\mathcal{O}(n^2)$, rekursive Tiefe und Brücke zu Vorlesung 11–13*
 
-**Stufe 3: Vertiefungs-Challenge (Theorie & Code from Scratch)**
-6. Berechnen Sie mit der KV-Cache-Formel aus Vertiefung 2, wie viele Gigabyte VRAM (BF16) ein `70-Mrd.`-Modell mit $L = 80$ Schichten, $H_{\text{KV}} = 8$ KV-Köpfen (GQA), $d_{\text{head}} = 128$ bei $n = 128.000$ Kontext-Tokens für **einen einzigen Nutzer** allein im KV-Cache belegt, und vergleichen Sie den Wert mit klassischer MHA ($H_{\text{KV}} = 64$). *(Optionaler Praxis-Transfer: Wer einmal selbst ein kompaktes Decoder-Only-Mini-GPT in PyTorch von Grund auf trainieren möchte (z. B. auf einem gemeinfreien deutschen Text wie Goethes Faust) findet den vollständig kommentierten Schritt-für-Schritt-Bauplan im Buch und freien Repository von **Sebastian Raschka (2024)** [@raschka2024llm].)*
-
-<details>
-<summary><strong>Lösungshinweise zum Selbsttest (alle 6 Aufgaben)</strong></summary>
-
-1. Ein reines Wort-Häufigkeitsmodell (und selbst Attention ohne Positionssignal) behandelt Wörter wie eine ungeordnete Menge. Erst die **Positionskodierung** (heute **RoPE**, *Rotary Position Embedding* [@su2024rope]) dreht Query und Key positionsabhängig, so daß Self-Attention den relativen Abstand und die Richtung zwischen Subjekt und Objekt präzise unterscheidet.
-2. **Query ($Q$)** formuliert, wonach das aktuelle Token sucht; **Key ($K$)** beschreibt, was jedes frühere Token anbietet; das skalierte Skalarprodukt + Softmax berechnet die Ähnlichkeitsgewichte; **Value ($V$)** ist der eigentliche Inhaltsvektor, der mit diesen Gewichten gemischt wird. Die **kausale Maske ($-\infty$)** setzt alle Gewichte auf künftige Positionen ($j > i$) auf exakt `0`, damit das Modell im Training nicht einfach die Lösung abliest.
-3. **Korrektur:** Der Transformer gewann beim **parallelen Training auf GPUs** (Tiefe $\mathcal{O}(1)$ statt $\mathcal{O}(n)$) und durch direkte Fernbezüge ohne Engpaß-Vektor. Bei der **Inferenz** langer Sequenzen ist dagegen ein RNN/LSTM mit $\mathcal{O}(1)$ pro Schritt ($\mathcal{O}(n)$ gesamt) theoretisch günstiger als der Transformer mit $\mathcal{O}(n^2)$ Attention-Paaren und wachsendem KV-Cache!
-4. Bei deutschem Text ist `Qwen3` dank seines großen, mehrsprachigen `151.936`-Vokabulars deutlich kompakter als `GPT-2` (`50.257`, englisch-zentriert). Bei Zahlen kehrt sich das Bild um, weil `Qwen3` jede Ziffer (`0`–`9`) absichtlich als einzelnes Token kodiert, um Stellenwerte und Arithmetik konsistenter zu lernen.
-5. Bei `Hamlet` liegt der Logit von `' question'` meilenweit vor allen Alternativen (Entropie `0,35 Bit`, starke Pre-Training-Memorierung); selbst bei höherer Temperatur dominiert es klar. Beim offenen Kaffee-Satz liegen viele deutsche Substantiv-Anfänge eng beieinander (`6,27 Bit`), weshalb hohes $T$ die Verteilung stark abflacht und viele Kandidaten in den Top-$p$-Kern holt.
-6. Mit GQA ($H_{\text{KV}} = 8$): $2 \cdot 80 \cdot 8 \cdot 128 \cdot 128.000 \cdot 2\text{ Bytes} \approx 41{,}94\text{ GB}$ (`39,1 GiB`) pro einzelnem Nutzer! Mit klassischer MHA ($H_{\text{KV}} = 64$, Faktor `8`) wären es rund **`335,5 GB` (`312,5 GiB`)**, allein für den Cache eines einzigen Nutzers völlig unbezahlbar.
-
-</details>
-
-### Ausblick: Jenseits von $\mathcal{O}(n^2)$ und Brücke zu Vorlesung 11 & 13
-
-Weil der quadratische Inferenz-Aufwand $\mathcal{O}(n^2)$ und der wachsende KV-Cache bei sehr langen Dokumenten, Codebasen und Videoströmen der größte verbleibende Engpaß des Transformers sind, verlagert sich die aktuelle Forschung in drei spannende Richtungen:
+Weil der quadratische Inferenz-Aufwand $\mathcal{O}(n^2)$, der wachsende KV-Cache und die feste Schichttiefe pro Token die größten architektonischen Engpässe klassischer Decoder-Only-Transformer bleiben, entwickelt sich die Forschung in vier zentrale Richtungen weiter:
 - **Comeback linearer Sequenzmodelle ($\mathcal{O}(n)$):** **Mamba** (*Selective State Space Models*, **Albert Gu & Tri Dao, 2024** [@gu2024mamba]) und **xLSTM** (*Extended Long Short-Term Memory*, **Maximilian Beck, Sepp Hochreiter et al., NeurIPS 2024** [@beck2024xlstm]) verbinden paralleles GPU-Training mit **linearer Inferenz-Laufzeit $\mathcal{O}(n)$** und festem Speicher! Viele moderne Systeme kombinieren inzwischen Hybrid-Schichten aus Attention und linearen Zustandsblöcken.
+- **Rekursive / Looped Transformers & latentes Test-Time Compute:** Ein klassischer Transformer wendet auf jedes Token, ob triviales Füllwort oder knifflige Gleichung, exakt dieselbe feste Zahl $L$ an Schichten an. **Rekursive (geschleifte) Transformer** brechen diese starre Tiefe auf, indem sie *denselben* Transformer-Kern mit geteilten Gewichten mehrfach durchlaufen lassen: Frühe Grundlagen legten der **Universal Transformer** (**Mostafa Dehghani et al., ICLR 2019** [@dehghani2019universal], mit dynamischer Rechenzeit pro Token) sowie der theoretische Nachweis von **Angeliki Giannou et al. (ICML 2023)**, daß bereits flache **Looped Transformers** als programmierbare Universalrechner für iterative Algorithmen arbeiten können [@giannou2023looped]. Jüngste skalierte Sprachmodelle mit **rekursiver Tiefe (*Recurrent Depth*)** wie **Huginn** (**Jonas Geiping et al., 2025** [@geiping2025huginn]) zeigen, daß sich Rechenzeit zur Antwortzeit (*Test-Time Compute*) auch **latent im kontinuierlichen Vektorraum** skalieren läßt, ohne das Kontextfenster mit tausenden expliziten `<think>`-Texttokens zu füllen.
 - **Sparsame Riesen (MoE) und kompakte Endgeräte-Modelle (Small Language Models, SLMs):** Während **Mixture-of-Experts** riesige Wissensspeicher bezahlbar macht, bringen destillierte **Small Language Models (SLMs)** (wie `Qwen3-0.6B` bis `4B`) fähige Assistenten datenschutzfreundlich und offline direkt auf Laptops und Smartphones.
-- **Vom Sprachmodell zur Praxis und zum Reasoning:** In **Vorlesung 11 (*Generative AI in der Praxis*)** greifen wir direkt die heute entdeckte Halluzinations-Schwäche auf und lernen **Prompt Engineering**, **Retrieval-Augmented Generation (RAG)** sowie **Bild-Diffusion** kennen. Und in **Vorlesung 13 (*Reinforcement Learning*)** öffnen wir die Black Box hinter den `<think>`-Denkschritten moderner **Reasoning-Modelle** (**DeepSeek-R1** [@guo2025deepseekr1], **Qwen3-Thinking** [@yang2025qwen3], vertieft bei **Sebastian Raschka, 2025** [@raschka2025reasoning]).
+- **Vom Sprachmodell zur Praxis und zum Reasoning:** In **[Vorlesung 11 (*Generative AI für Texte und Bilder*)](/11-generative-ai-praxis/)** greifen wir direkt die heute entdeckte Halluzinations-Schwäche auf und lernen **Prompt Engineering**, **Retrieval-Augmented Generation (RAG)** sowie **Bild-Diffusion** kennen. In **[Vorlesung 12 (*Agentic AI*)](/12-agentic-ai/)** statten wir LLMs mit Werkzeugen, Speicher und Leitplanken aus, und in **[Vorlesung 13 (*Reinforcement Learning*)](/13-reinforcement-learning/)** öffnen wir die Black Box hinter den `<think>`-Denkschritten moderner **Reasoning-Modelle** (**DeepSeek-R1** [@guo2025deepseekr1], **Qwen3-Thinking** [@yang2025qwen3], vertieft bei **Sebastian Raschka, 2025** [@raschka2025reasoning]).
 
-:::slides-only{minutes="3" subtitle="Lineare Sequenzmodelle, MoE, Small Language Models (SLMs) und was nächste Woche folgt"}
-### Ausblick: Jenseits von $\mathcal{O}(n^2)$ und Brücke zu VL 11 &amp; 13
+:::slides-only{minutes="3" subtitle="Lineare & rekursive Nachfolger, MoE, SLMs und was nächste Woche folgt"}
+### Ausblick: Jenseits von $\mathcal{O}(n^2)$ & fester Tiefe · Brücke zu VL 11–13
 <div class="ml-cols">
 <div class="ml-stack">
 <div class="ml-card">
-<strong>Aktuelle Architektur-Trends (2024–2026) &amp; Nutzen</strong>
+<strong>Aktuelle Architektur-Trends &amp; Nutzen</strong>
 <ul>
-<li><strong>Mamba [@gu2024mamba] &amp; xLSTM [@beck2024xlstm]:</strong> Lineare Laufzeit <em>O</em>(<em>n</em>) statt <em>O</em>(<em>n</em><sup>2</sup>) → <strong>schnellere, günstigere Verarbeitung extrem langer Dokumente</strong>.</li>
-<li><strong>Mixture-of-Experts (MoE):</strong> Pro Token nur ein Bruchteil aktiv → <strong>Wissen eines Riesenmodells bei mittleren Rechenkosten</strong>.</li>
-<li><strong>Small Language Models (SLMs) &amp; Reasoning:</strong> Lokale Modelle (<code>Qwen3</code>) → <strong>Datenschutz &amp; Offline-Betrieb</strong>; Reasoning (<code>DeepSeek-R1</code> [@guo2025deepseekr1]) → <strong>verläßlichere Lösungen bei komplexen Aufgaben</strong>.</li>
+<li><strong>Mamba [@gu2024mamba] &amp; xLSTM [@beck2024xlstm]:</strong> Lineare Laufzeit <em>O</em>(<em>n</em>) statt <em>O</em>(<em>n</em><sup>2</sup>) → schnellere Verarbeitung extrem langer Dokumente.</li>
+<li><strong>Rekursive / Looped Transformers [@dehghani2019universal; @giannou2023looped; @geiping2025huginn]:</strong> Geteilte Schichten mehrfach durchlaufen → <strong>latentes Test-Time Compute</strong> ohne Token-Flut.</li>
+<li><strong>MoE, SLMs &amp; Reasoning:</strong> Sparsame Experten, lokale <code>Qwen3</code>-SLMs (Datenschutz) &amp; explizites Reasoning (<code>DeepSeek-R1</code> [@guo2025deepseekr1]).</li>
 </ul>
 </div>
 </div>
@@ -1119,7 +1113,7 @@ Weil der quadratische Inferenz-Aufwand $\mathcal{O}(n^2)$ und der wachsende KV-C
 <div class="ml-card">
 <strong>Wie es im Kurs weitergeht</strong>
 <ul>
-<li><strong>Nächste Woche (VL 11):</strong> <em>Generative AI in der Praxis</em> (Prompt Engineering und RAG gegen Halluzinationen, plus Bild-Diffusion).</li>
+<li><strong>Nächste Woche (VL 11):</strong> <em>Generative AI für Texte und Bilder</em> (Prompt Engineering und RAG gegen Halluzinationen, plus Bild-Diffusion).</li>
 <li><strong>VL 12:</strong> <em>Agentic AI</em> (wenn LLMs Werkzeuge nutzen, planen und handeln).</li>
 <li><strong>VL 13:</strong> <em>Reinforcement Learning</em> (wie aus Spielen und Belohnungen moderne Reasoning-LLMs entstehen).</li>
 </ul>
@@ -1129,18 +1123,47 @@ Weil der quadratische Inferenz-Aufwand $\mathcal{O}(n^2)$ und der wachsende KV-C
 
 > **Lese-Tips für Interessierte:** Für den eigenen Nachbau eines LLMs oder Reasoning-Modells in PyTorch empfehlen sich die beiden Bücher von **Sebastian Raschka** [@raschka2024llm; @raschka2025reasoning] sowie **Alammar &amp; Grootendorst** [@alammar2024llms].
 <!-- notes -->
-Schlagen Sie den klaren Bogen nach vorne: Heute haben wir den Motor unter der Motorhaube zerlegt; nächste Woche (VL 11) lernen wir, ihn sicher zu fahren (Prompting, RAG, Halluzinationen, Bild-Diffusion), und in VL 13 öffnen wir den Thinking-Modus über Reinforcement Learning.
+Schlagen Sie den klaren Bogen nach vorne: Neben linearen Modellen (Mamba/xLSTM) lohnt der kurze Hinweis auf Looped/Recursive Transformers (Universal Transformer, Giannou 2023, Huginn 2025), die Rechentiefe statt Textlänge skalieren. Nächste Woche (VL 11) fahren wir den Motor sicher (Prompting, RAG, Halluzinationen, Bild-Diffusion), und in VL 13 öffnen wir den Thinking-Modus über Reinforcement Learning.
+:::
+
+---
+
+## Selbsttest und Übungen
+
+*Stufe 1 bis 3: Verständnis, Anwendung & Vertiefungs-Challenge*
+
+**Stufe 1: Verständnisfragen (Kernpfad)**
+1. Warum versagt ein gewöhnliches MLP oder ein reines Wort-Häufigkeitsmodell bei dem Paar *„Der Hund beißt den Mann“* vs. *„Der Mann beißt den Hund“*, und welcher konkrete Baustein im Transformer löst dieses Problem heute?
+2. Erklären Sie in eigenen Worten den Unterschied zwischen **Query ($Q$)**, **Key ($K$)** und **Value ($V$)** sowie den genauen Zweck der **kausalen Maske ($-\infty$)** im Decoder.
+3. Korrigieren Sie die Aussage: *„Der Transformer hat das LSTM abgelöst, weil er bei sehr langen Texten in der Inferenz weniger Rechenaufwand hat.“*
+
+**Stufe 2: Anwendungs- und Interpretationsaufgaben (mit Explorer & Notebook)**
+4. Öffnen Sie das Notebook [`10_qwen3_einblick_pytorch.ipynb`](/notebooks/exercises/10_qwen3_einblick_pytorch.ipynb) (oder Tab 2 des Explorers): Vergleichen Sie die Token-Anzahl von `GPT-2` und `Qwen3` auf einem eigenen deutschen Fachsatz sowie einer sechsstelligen Zahl und erklären Sie, warum sich das Verhältnis bei der Zahl umkehrt.
+5. Stellen Sie im Explorer für den offenen Kaffee-Kontrollsatz zunächst $T = 0{,}20$ und anschließend $T = 1{,}65$ ein (bei Top-$p = 0{,}85$). Beobachten Sie die Anzahl aktiver Kandidaten und erklären Sie, warum `Qwen3-0.6B-Base` auf `Hamlet` bei beiden Einstellungen nahezu stabil bleibt, während der Kontrollsatz stark streut.
+
+**Stufe 3: Vertiefungs-Challenge (Theorie & Code from Scratch)**
+6. Berechnen Sie mit der KV-Cache-Formel aus Vertiefung 2, wie viele Gigabyte VRAM (BF16) ein `70-Mrd.`-Modell mit $L = 80$ Schichten, $H_{\text{KV}} = 8$ KV-Köpfen (GQA), $d_{\text{head}} = 128$ bei $n = 128.000$ Kontext-Tokens für **einen einzigen Nutzer** allein im KV-Cache belegt, und vergleichen Sie den Wert mit klassischer MHA ($H_{\text{KV}} = 64$). *(Optionaler Praxis-Transfer: Wer einmal selbst ein kompaktes Decoder-Only-Mini-GPT in PyTorch von Grund auf trainieren möchte (z. B. auf einem gemeinfreien deutschen Text wie Goethes Faust) findet den vollständig kommentierten Schritt-für-Schritt-Bauplan im Buch und freien Repository von **Sebastian Raschka (2024)** [@raschka2024llm].)*
+
+:::vertiefung{title="Lösungshinweise zum Selbsttest (alle 6 Aufgaben)"}
+1. Ein reines Wort-Häufigkeitsmodell (und selbst Attention ohne Positionssignal) behandelt Wörter wie eine ungeordnete Menge. Erst die **Positionskodierung** (heute **RoPE**, *Rotary Position Embedding* [@su2024rope]) dreht Query und Key positionsabhängig, so daß Self-Attention den relativen Abstand und die Richtung zwischen Subjekt und Objekt präzise unterscheidet.
+2. **Query ($Q$)** formuliert, wonach das aktuelle Token sucht; **Key ($K$)** beschreibt, was jedes frühere Token anbietet; das skalierte Skalarprodukt + Softmax berechnet die Ähnlichkeitsgewichte; **Value ($V$)** ist der eigentliche Inhaltsvektor, der mit diesen Gewichten gemischt wird. Die **kausale Maske ($-\infty$)** setzt alle Gewichte auf künftige Positionen ($j > i$) auf exakt `0`, damit das Modell im Training nicht einfach die Lösung abliest.
+3. **Korrektur:** Der Transformer gewann beim **parallelen Training auf GPUs** (Tiefe $\mathcal{O}(1)$ statt $\mathcal{O}(n)$) und durch direkte Fernbezüge ohne Engpaß-Vektor. Bei der **Inferenz** langer Sequenzen ist dagegen ein RNN/LSTM mit $\mathcal{O}(1)$ pro Schritt ($\mathcal{O}(n)$ gesamt) theoretisch günstiger als der Transformer mit $\mathcal{O}(n^2)$ Attention-Paaren und wachsendem KV-Cache!
+4. Bei deutschem Text ist `Qwen3` dank seines großen, mehrsprachigen `151.936`-Vokabulars deutlich kompakter als `GPT-2` (`50.257`, englisch-zentriert). Bei Zahlen kehrt sich das Bild um, weil `Qwen3` jede Ziffer (`0`–`9`) absichtlich als einzelnes Token kodiert, um Stellenwerte und Arithmetik konsistenter zu lernen.
+5. Bei `Hamlet` liegt der Logit von `' question'` meilenweit vor allen Alternativen (Entropie `0,35 Bit`, starke Pre-Training-Memorierung); selbst bei höherer Temperatur dominiert es klar. Beim offenen Kaffee-Satz liegen viele deutsche Substantiv-Anfänge eng beieinander (`6,27 Bit`), weshalb hohes $T$ die Verteilung stark abflacht und viele Kandidaten in den Top-$p$-Kern holt.
+6. Mit GQA ($H_{\text{KV}} = 8$): $2 \cdot 80 \cdot 8 \cdot 128 \cdot 128.000 \cdot 2\text{ Bytes} \approx 41{,}94\text{ GB}$ (`39,1 GiB`) pro einzelnem Nutzer! Mit klassischer MHA ($H_{\text{KV}} = 64$, Faktor `8`) wären es rund **`335,5 GB` (`312,5 GiB`)**, allein für den Cache eines einzigen Nutzers völlig unbezahlbar.
 :::
 
 ---
 
 ## Literatur und weitere Links
 
-### Primärliteratur und Lehrbücher (IEEE)
+*Stufe 2/3: Verifizierte Primärquellen, Standardwerke & interaktive Werkzeuge*
+
+### Literaturverzeichnis
 
 <!-- bibliography -->
 
-### Kommentierte Lese-Empfehlungen & interaktive Werkzeuge
+### Kommentierte Leseempfehlungen & weitere Links
 
 - **Sebastian Raschka (2024): *Build a Large Language Model (From Scratch)*** [@raschka2024llm]: Das klarste Praxisbuch für alle, die Schritt für Schritt einen eigenen GPT-Transformer samt Tokenisierung, Attention und Fine-Tuning in PyTorch nachbauen möchten (inkl. offenem Code-Repository [github.com/rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch)).
 - **Sebastian Raschka (2025): *Build a Reasoning Model (From Scratch)*** [@raschka2025reasoning]: Direkt weiterführende Lektüre zum Verständnis moderner *Thinking*- und Reasoning-LLMs (Vorbereitung auf **Vorlesung 13**, Code unter [github.com/rasbt/reasoning-from-scratch](https://github.com/rasbt/reasoning-from-scratch)).

@@ -66,7 +66,7 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Trefferquote / Sensitivität | Recall (Sensitivity / True Positive Rate) | 06 | Anteil erkannter Fälle unter allen tatsächlich positiven Fällen ($\text{TP}/(\text{TP}+\text{FN})$) |
 | Spezifität | Specificity (True Negative Rate) | 06 | Anteil korrekt abgewiesener Fälle unter allen tatsächlich negativen Fällen ($\text{TN}/(\text{TN}+\text{FP})$) |
 | F1-Maß (F1-Score) | F1 Score | 06 | Harmonisches Mittel aus Precision und Recall |
-| Entscheidungsschwellenwert | Decision Threshold | 05 / 06 | Wahrscheinlichkeitsgrenze $t$, ab der ein Modell die positive Klasse zuweist |
+| Entscheidungsschwellenwert | Decision Threshold | 05 / 06 | Wahrscheinlichkeitsgrenze $\tau$, ab der ein Modell die positive Klasse zuweist |
 | ROC-Kurve & Fläche unter der Kurve | ROC Curve & ROC-AUC | 05 / 06 | Verlauf von Sensitivität gegen Falsch-Positiv-Rate über alle Schwellenwerte hinweg |
 | Präzisions-Trefferquoten-Kurve | Precision-Recall Curve (PR-AUC) | 06 | Verlauf von Precision gegen Recall; besonders aussagekräftig bei seltenen Zielklassen |
 | Satz von Bayes | Bayes' Theorem | 06 | Regel zur Aktualisierung einer A-priori-Wahrscheinlichkeit anhand neuer Evidenz |
@@ -130,6 +130,7 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Temperatur & Top-p-Sampling | Temperature & Top-p (Nucleus) Sampling | 10 | Steuerparameter für die Auswahl des nächsten Tokens aus der Softmax-Wahrscheinlichkeitsverteilung |
 | KV-Cache | Key-Value Cache (KV Cache) | 10 | Zwischenspeicher bereits berechneter Key- und Value-Vektoren vergangener Tokens zur Beschleunigung der Inferenz |
 | Zustandsraummodell (Mamba / xLSTM) | State Space Model (Mamba / xLSTM) | 10 | Sub-quadratische Sequenzarchitekturen mit linearer Laufzeitkomplexität $\mathcal{O}(n)$ für sehr lange Kontexte |
+| Rekursiver / Looped Transformer | Recursive / Looped Transformer (Recurrent Depth) | 10 | Transformer-Variante, die denselben Gewichtsblock wiederholt durchläuft, um latente Rechenzeit zur Inferenz dynamisch zu skalieren |
 | Strategie (Policy) | Policy ($\pi$) | 13 | Entscheidungsregel $\pi(a \mid s)$ eines RL-Agenten, die jedem Zustand eine Aktion oder Aktionsverteilung zuordnet |
 | Markow-Entscheidungsprozeß (MDP) | Markov Decision Process (MDP) | 13 | Formales Grundmodell des RL aus Zuständen $S$, Aktionen $A$, Übergängen $P$, Belohnung $R$ und Diskontierungsfaktor $\gamma$ |
 | Diskontierungsfaktor | Discount Factor ($\gamma$) | 13 | Gewichtungsfaktor $\gamma \in [0, 1]$, der bestimmt, wie stark zukünftige Belohnungen gegenüber sofortigen zählen |

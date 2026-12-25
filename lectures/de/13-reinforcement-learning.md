@@ -19,8 +19,8 @@ status: "ready"
 Wie lernt ein Kleinkind laufen, wie lernt ein Mensch Fahrradfahren, und wie hat **AlphaGo** im Jahr 2016 im berühmten *37. Zug* einen Spielzug gefunden, den Großmeister zunächst für einen Fehler hielten [@silver2016alphago]? Kein Mensch programmiert für jede Spielsituation von Hand den richtigen Zug. Das System handelt, beobachtet die Konsequenzen, erhält eine Rückmeldung (Sturz oder Gleichgewicht, Niederlage oder Sieg, Gewinn oder Verlust) und paßt seine eigene Strategie schrittweise an. Genau dasselbe Grundprinzip steht hinter humanoiden Laufrobotern, hinter Assistenzsystemen im autonomen Fahren, hinter dynamischer Ressourcensteuerung und hinter modernen **Reasoning-Sprachmodellen** wie *OpenAI o1/o3*, *Gemini Thinking* oder offenen Modellen wie *DeepSeek-R1* [@guo2025deepseekr1], die knifflige Rechen-, Logik- und Programmieraufgaben Schritt für Schritt durchdenken und eigene Fehler korrigieren.
 
 Damit schließt diese dreizehnte Vorlesung gleich **zwei große Bögen** unseres Kurses:
-1. **Der Rückbezug zu Vorlesung 01:** Dort haben wir drei große Paradigmen des Machine Learning kennengelernt: Unüberwachtes Lernen (Vorlesung 03), Überwachtes Lernen (Vorlesungen 04 bis 08) und **Bestärkendes Lernen (*Reinforcement Learning*, RL)**. In dieser Woche lösen wir das letzte große Paradigma vollständig ein.
-2. **Die direkte Brücke aus Vorlesung 12 (*Agentic AI*):** In der vergangenen Woche blieben die **Modellgewichte $\theta$ des Sprachmodells eingefroren**. Wir haben das Umfeld um das Modell herum verbessert (Prompts, Karpathys `AGENTS.md`-Wiki, Werkzeuge, Guardrails, Evals und Ebene-1-Selbstverbesserung wie Karpathys `autoresearch` [@karpathy2026autoresearch]). Nun wechseln wir auf **Ebene 2 (*Weight-Level Recursive Self-Improvement*, RSI)**: Systeme lernen durch Interaktion, Belohnung und verifizierbare Prüfsignale, ihre **eigenen internen Gewichte $\theta$** zu verbessern.
+1. **Der Rückbezug zu [Vorlesung 01](/01-einfuehrung-und-uebersicht/):** Dort haben wir drei große Paradigmen des Machine Learning kennengelernt: Unüberwachtes Lernen ([Vorlesung 03](/03-unueberwachtes-lernen/)), Überwachtes Lernen ([Vorlesung 04](/04-ueberwachtes-lernen-regression/) bis [08](/08-computer-vision-cnn/)) und **Bestärkendes Lernen (*Reinforcement Learning*, RL)**. In dieser Woche lösen wir das letzte große Paradigma vollständig ein.
+2. **Die direkte Brücke aus [Vorlesung 12 (*Agentic AI*)](/12-agentic-ai/):** In der vergangenen Woche blieben die **Modellgewichte $\theta$ des Sprachmodells eingefroren**. Wir haben das Umfeld um das Modell herum verbessert (Prompts, Karpathys `AGENTS.md`-Wiki, Werkzeuge, Guardrails, Evals und Ebene-1-Selbstverbesserung wie Karpathys `autoresearch` [@karpathy2026autoresearch]). Nun wechseln wir auf **Ebene 2 (*Weight-Level Recursive Self-Improvement*, RSI)**: Systeme lernen durch Interaktion, Belohnung und verifizierbare Prüfsignale, ihre **eigenen internen Gewichte $\theta$** zu verbessern.
 
 Auch im Reinforcement Learning gilt unsere zentrale **Kurs-Kernthese** unverändert: Machine Learning komprimiert Erfahrungen so, daß sie auf unbekannte Situationen generalisieren. Ein RL-Agent kann unmöglich alle denkbaren Spielstände oder Dialogverläufe auswendig lernen; stattdessen komprimiert er Millionen gespielter Episoden oder geprüfter Lösungspfade in eine kompakte Entscheidungsstrategie (**Policy** $\pi_\theta$) oder Wertfunktion ($Q_\theta$). Zugleich lernen Sie nüchtern die drei härtesten Grenzen dieses Paradigmas kennen: **Reward Hacking**, **Model Collapse** und **Sample-Ineffizienz**.
 
@@ -88,6 +88,11 @@ Machen Sie den Unterschied zwischen festen Gewichten (VL 12) und gelernten Gewic
 ## Kurze Einführung
 
 *Stufe 1: Kernidee ohne Formelballast*
+
+:::slides-only{layout="section" minutes="0.5"}
+# 1. Kurze Einführung
+## Drei ML-Paradigmen, RL-Grundschleife & Exploration vs. Exploitation
+:::
 
 ### Die drei Paradigmen des Machine Learning
 
@@ -274,6 +279,11 @@ Die eigene Folie gibt Exploration vs. Exploitation den nötigen Raum und verbind
 ## Detaillierung
 
 *Stufe 2/3: Klassische Verfahren, Case Study A (Sonic 2 + Labor 1) & Weight-Level RSI für LLMs*
+
+:::slides-only{layout="section" minutes="0.5"}
+# 2. RL-Verfahren & Grenzen
+## Taxonomie, Q-Learning, DQN, PPO, Reward Hacking & Realitätscheck
+:::
 
 ### Taxonomie der Reinforcement-Learning-Verfahren
 
@@ -965,7 +975,7 @@ Nach Case Study A (Sonic 2 auf rohen Spielpixeln) zeigen wir nun echtes Online-R
 
 ### Case Study B: Echtes Mini-RLVR / GRPO auf `Qwen3-0.6B-Base` (Arithmetik & Text→JSON)
 
-Nachdem **Case Study A** oben klassisches Deep RL auf rohen Spielpixeln (*Sonic 2* mit CNN + PPO) gezeigt hat, erleben wir **Weight-Level Self-Improvement (Ebene 2)** nun direkt auf einem echten Sprachmodell: Wir führen ein vollständig reproduzierbares **GRPO- / RLVR-Experiment** auf genau jenem offenen Basismodell durch, das Sie bereits aus Vorlesung 10 kennen: **`Qwen/Qwen3-0.6B-Base`** (596 Mio. Parameter, Apache 2.0 [@yang2025qwen3], Skript `assets/figures/src/run_13_qwen3_rlvr.py`).
+Nachdem **Case Study A** oben klassisches Deep RL auf rohen Spielpixeln (*Sonic 2* mit CNN + PPO) gezeigt hat, erleben wir **Weight-Level Self-Improvement (Ebene 2)** nun direkt auf einem echten Sprachmodell: Wir führen ein vollständig reproduzierbares **GRPO- / RLVR-Experiment** auf genau jenem offenen Basismodell durch, das Sie bereits aus [Vorlesung 10](/10-sequenzen-transformer-llm/) kennen: **`Qwen/Qwen3-0.6B-Base`** (`596 Mio.` Parameter, Apache 2.0 [@yang2025qwen3]). Der gesamte Code steht Ihnen als eigenständiges, sofort ausführbares **`uv`-Beispielprojekt unter `examples/qwen3_lora_rlvr/`** (inkl. schnellem Offline-Selbsttest `uv run train_rlvr.py --mode selftest` und 3-stufiger Gerätewahl `cuda → mps → cpu`, ausgekoppelt aus `assets/figures/src/run_13_qwen3_rlvr.py`) zur Verfügung.
 
 Um zu zeigen, daß RLVR weit mehr kann als bloße Rechentricks, trainieren und prüfen wir das Modell gleichzeitig auf **zwei alltagsnahen, deterministisch verifizierbaren Domänen** mit streng getrenntem Train-/Test-Split (**88 Trainingsaufgaben** und **40 ungesehene Testaufgaben**, jeweils 44 Training / 20 Test pro Domäne):
 1. **Domäne 1 (Mehrstufige Arithmetik, Punkt-vor-Strich & Klammern):** Aufgaben im Stil `a + b * c`, `(a + b) * c` oder `a * b - c`, einzutragen in `<answer>ZAHL</answer>` (direkter Anschluß an das `3 + 4 · 2`-Beispiel aus Vorlesung 12).
@@ -1069,9 +1079,7 @@ def verify_math(text: str, gold: int) -> float:
 
 <div class="ml-card">
 <strong>Was ist LoRA (<em>Low-Rank Adaptation</em>)?</strong>
-<ul>
-<li>Alle 596 Mio. Basisgewichte bleiben <strong>eingefroren</strong>; nur winzige Zusatzmatrizen (<strong>0,38 %</strong> Parameter) werden per RL trainiert → läuft sogar auf einem Laptop!</li>
-</ul>
+<p>Alle 596 Mio. Basisgewichte bleiben <strong>eingefroren</strong>; nur winzige Zusatzmatrizen (<strong>0,38 %</strong> Parameter) werden per RL trainiert → läuft sogar auf einem Laptop!</p>
 </div>
 </div>
 <div class="ml-stack">
@@ -1143,12 +1151,14 @@ Besprechen Sie links den Verlauf über die Updates und rechts den klaren Balkenk
 <div class="ml-stack ml-code-col">
 
 ```bash
-# 1. Übungs-Notebook (macOS / Linux / Windows)
-cd notebooks/exercises
-uv run jupyter lab 13_reinforcement_learning_praxis.ipynb
+# 1. Eigenstaendiges uv-Projekt (Offline-Check + voller GRPO-Lauf)
+cd examples/qwen3_lora_rlvr
+uv run train_rlvr.py --mode selftest
+uv run train_rlvr.py --mode both
 
-# 2. Komplettes Qwen3-0.6B-Base GRPO-Skript
-uv run python assets/figures/src/run_13_qwen3_rlvr.py
+# 2. Uebungs-Notebook (macOS / Linux / Windows)
+cd ../../notebooks/exercises
+uv run jupyter lab 13_reinforcement_learning_praxis.ipynb
 ```
 
 </div>
@@ -1171,9 +1181,14 @@ Die Studierenden haben damit alle drei Welten griffbereit: sofort im Browser (La
 
 ---
 
-## Zusammenfassung und Ausblick
+## Zusammenfassung
 
-*Stufe 2/3: Praxiskriterien für RL, Ausblick, Verweis auf den Kurs-Abschluß & RL-Selbsttest*
+*Stufe 2: Praxiskriterien für Reinforcement Learning*
+
+:::slides-only{layout="section" minutes="0.5"}
+# 5. Zusammenfassung & Großer Kurs-Abschluß
+## Wann lohnt sich RL, die 13-Wochen-Landkarte & 5 zeitlose Prinzipien
+:::
 
 ### Wann lohnt sich Reinforcement Learning (und wann nicht)?
 
@@ -1187,8 +1202,8 @@ Vor jedem Praxisprojekt lohnt ein nüchterner Abgleich der **Vor- und Nachteile 
 | Hebt Sprachmodelle durch **RLHF/DPO/RLVR** auf Assistenten- &amp; Reasoning-Niveau | Schwer sicher in der physischen Welt zu testen (*Sim-to-Real*); **Model Collapse** ohne Realitätsanker |
 
 **Faustregel für die Praxis:**
-1. Haben Sie **gelabelte Eingabe-Ausgabe-Paare** ohne sequentielle Rückkopplung? → **Überwachtes Lernen** (XGBoost auf Tabellen, CNN/Transfer Learning auf Bildern; schneller, günstiger, stabiler).
-2. Reichen **Prompting, Grounding (RAG / Wiki) oder ein abgesicherter Agenten-Workflow** (Vorlesungen 11–12)? → **Immer zuerst ausreizen**, bevor Sie Modellgewichte anfassen!
+1. Haben Sie **gelabelte Eingabe-Ausgabe-Paare** ohne sequentielle Rückkopplung? → **Überwachtes Lernen** (XGBoost auf Tabellen in [Vorlesung 05](/05-ueberwachtes-lernen-klassifikation/), CNN/Transfer Learning auf Bildern in [Vorlesung 08](/08-computer-vision-cnn/); schneller, günstiger, stabiler).
+2. Reichen **Prompting, Grounding (RAG / Wiki) oder ein abgesicherter Agenten-Workflow** ([Vorlesung 11](/11-generative-ai-praxis/)–[12](/12-agentic-ai/))? → **Immer zuerst ausreizen**, bevor Sie Modellgewichte anfassen!
 3. Brauchen Sie konsistenten **Stil / Tonalität / Sicherheit** auf Präferenzpaaren? → **DPO** (einfach & stabil).
 4. Haben Sie einen **schnellen, objektiven Verifier** (Simulator, Mathe, Compiler, JSON-Schema, Unit-Tests) und suchen stärkere Strategien oder besseres Schlußfolgern? → **Online-RL (PPO / GRPO / RLVR)**!
 
@@ -1222,11 +1237,15 @@ Vor jedem Praxisprojekt lohnt ein nüchterner Abgleich der **Vor- und Nachteile 
 Genau diese Urteilskraft unterscheidet souveräne Anwenderinnen und Anwender von blindem Technologie-Hype.
 :::
 
-### Ausblick und Übergang zum Großen Kurs-Abschluß
+---
+
+## Ausblick
+
+*Über Vorlesungsniveau hinaus: Embodied AI, Test-Time Compute & Großer Kurs-Abschluß*
 
 Über unser Vorlesungsniveau hinaus prägen drei große Forschungslinien die Zukunft des Reinforcement Learning:
-- **Embodied AI & Robotik-Foundation-Models:** Multimodale Vision-Language-Action-Modelle verbinden Sprachverständnis (VL 10–11), Computer Vision (VL 08) und RL-Steuerung (VL 13) für physische Roboter in unstrukturierten Alltagsräumen.
-- **Test-Time Compute & selbstverifizierende Agenten:** Die Verbindung von **Agentic AI** (VL 12: Werkzeuge, Compiler, Suchmaschinen) mit **RLVR** (VL 13) erlaubt Modellen, Rechenzeit dynamisch zur Antwortzeit einzusetzen und Hypothesen aktiv gegenzuprüfen [@guo2025deepseekr1; @raschka2025reasoning].
+- **Embodied AI & Robotik-Foundation-Models:** Multimodale Vision-Language-Action-Modelle verbinden Sprachverständnis ([VL 10](/10-sequenzen-transformer-llm/)–[11](/11-generative-ai-praxis/)), Computer Vision ([VL 08](/08-computer-vision-cnn/)) und RL-Steuerung (VL 13) für physische Roboter in unstrukturierten Alltagsräumen.
+- **Test-Time Compute & selbstverifizierende Agenten:** Die Verbindung von **Agentic AI** ([VL 12](/12-agentic-ai/): Werkzeuge, Compiler, Suchmaschinen) mit **RLVR** (VL 13) erlaubt Modellen, Rechenzeit dynamisch zur Antwortzeit einzusetzen und Hypothesen aktiv gegenzuprüfen [@guo2025deepseekr1; @raschka2025reasoning].
 - **Scalable Oversight & Alignment:** Wie bewerten Menschen Systeme, deren Lösungen (etwa lange Beweise oder komplexe Software-Patches) schwerer zu prüfen sind als kurze Chat-Antworten? Das Zusammenspiel aus menschlicher Aufsicht, formeller Verifikation und sicherem Reward-Design bleibt eine der wichtigsten offenen Forschungsfragen.
 
 > **Weiter zum Großen Kurs-Abschluß (alle 13 Wochen):** Die vollständige **13-Wochen-Landkarte**, unsere **5 zeitlosen Prinzipien**, den kursübergreifenden Methoden-Wegweiser, die Rubrik *„Und was jetzt?“* sowie einen eigenen **Gesamtkurs-Selbsttest über alle Vorlesungen 01 bis 13** (mit Musterlösungen) finden Sie gesammelt auf der eigenständigen Abschlußseite [Großer Kurs-Abschluß: 13 Wochen im Überblick](/kurs-abschluss/).
@@ -1271,12 +1290,14 @@ Nehmen Sie sich für diese Schlußgrafik bewußt 2 Minuten Zeit; im Webbuch hat 
 
 > **Vielen Dank für 13 intensive Wochen!** Alle Skripte, Labore, Notebooks und Grafiken bleiben dauerhaft offen zum Nachschlagen und Weiterbauen verfügbar.
 <!-- notes -->
-Runder Schlußakkord für die gesamte Vorlesungsreihe; danach folgen automatisch die kompakten IEEE-Literatur-Schlußfolien.
+Runder Schlußakkord für die gesamte Vorlesungsreihe; danach folgen automatisch die kompakten Quellen-Schlußfolien.
 :::
 
 ---
 
-### Selbsttest und Übungen (Vorlesung 13: Reinforcement Learning)
+## Selbsttest und Übungen
+
+*Stufe 1 bis 3: Verständnis, Rechnung & RL-Praxis*
 
 **Stufe 1 (Verständnis & Einordnung):**
 1. **Paradigma & Verfahren wählen:** Ordnen Sie begründet vier Praxisprobleme dem jeweils passendsten Ansatz zu (*Überwachtes Lernen / Agenten-Workflow / DPO / Online-RL mit Verifier*): (a) Kreditausfall-Prognose auf einer Kundentabelle mit 50.000 historischen Fällen; (b) automatisches Extrahieren von Rechnungsdaten aus PDFs mit einem lokalen Sprachmodell; (c) Tonfall und Höflichkeit eines Kundenservice-Chatbots anhand von 5.000 bevorzugten Antwortpaaren angleichen; (d) einen Lagerroboter trainieren, Hindernissen auszuweichen und Pakete energieeffizient zu transportieren.
@@ -1316,7 +1337,13 @@ Runder Schlußakkord für die gesamte Vorlesungsreihe; danach folgen automatisch
 
 ## Literatur und weitere Links
 
-### Zitierte Literatur & Primärquellen
+*Stufe 2/3: Verifizierte Primärquellen, thematische Leseempfehlungen & Kurs-Repositories*
+
+### Literaturverzeichnis
+
+<!-- bibliography -->
+
+### Kommentierte Leseempfehlungen & weitere Links
 
 - **Standardwerke & historische Fundamente des Reinforcement Learning:**
   - Sutton & Barto (2018): *Reinforcement Learning: An Introduction* (2. Aufl., Open Access) [@sutton2018rl]: das unverzichtbare Standardlehrbuch für alle, die RL-Intuition und Mathematik sauber von Grund auf verstehen möchten.
@@ -1341,7 +1368,8 @@ Runder Schlußakkord für die gesamte Vorlesungsreihe; danach folgen automatisch
 
 ### Weitere Links, kuratierte Videos & Lernressourcen
 
-- **Übungs- & Lösungs-Notebooks dieser Vorlesung:** [13_reinforcement_learning_praxis.ipynb](/notebooks/exercises/13_reinforcement_learning_praxis.ipynb) · [13_reinforcement_learning_praxis_loesung.ipynb](/notebooks/solutions/13_reinforcement_learning_praxis_loesung.ipynb) · Reproduzierbares `Qwen3-0.6B`-GRPO-Skript: `assets/figures/src/run_13_qwen3_rlvr.py`.
+- **Eigenständiges `uv`-Projekt zu Case Study B:** Ordner `examples/qwen3_lora_rlvr/` (`uv run train_rlvr.py --mode selftest` / `--mode both`, 3-stufig `cuda → mps → cpu`, inkl. `pyproject.toml` und `README.md`).
+- **Übungs- & Lösungs-Notebooks dieser Vorlesung:** [13_reinforcement_learning_praxis.ipynb](/notebooks/exercises/13_reinforcement_learning_praxis.ipynb) · [13_reinforcement_learning_praxis_loesung.ipynb](/notebooks/solutions/13_reinforcement_learning_praxis_loesung.ipynb).
 - **Großer Kurs-Abschluß:** [13-Wochen-Landkarte & Gesamtkurs-Selbsttest (VL 01–13)](/kurs-abschluss/).
 - **Kuratierte RL-Video-Demos (aus den Originalfolien):**
   - [Google DeepMind DQN spielt Atari Breakout (YouTube)](https://www.youtube.com/watch?v=V1eYniJ0Rnk): Entdeckung der Tunnel-Strategie rein aus Pixeln.

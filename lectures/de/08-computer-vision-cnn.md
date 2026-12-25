@@ -16,10 +16,10 @@ status: "ready"
 
 Wenn Sie Ihr Smartphone morgens per Blick entsperren, eine Kamera im Fahrzeug ein verschmutztes Tempolimit-Schild bei Regen erfaßt, eine Fertigungslinie Haarrisse auf Solarzellen aussortiert oder ein digitales Mikroskop tausende rote Blutkörperchen auf Malaria-Erreger prüft [@rajaraman2018malaria; @reeschanner2023malaria], löst im Hintergrund ein Spezialgebiet des Deep Learnings dieselbe Grundaufgabe: **Maschinelles Sehen (*Computer Vision*)**. Für uns Menschen wirkt das Erkennen eines Hundes, eines Gesichts oder eines violetten Punktes in einer Zelle mühelos, weil rund ein Drittel unserer Großhirnrinde auf visuelle Verarbeitung spezialisiert ist [@hubel1962receptive]. Für einen Computer dagegen existiert auf einem Foto zunächst weder „Hund" noch „Zelle", sondern lediglich ein riesiges Zahlengitter aus Millionen einzelner Helligkeits- und Farbpunkte.
 
-Warum genügt dafür nicht einfach das **Mehrschichtige Perzeptron (MLP)** aus **Vorlesung 07**? Auf unseren `1.152` Smartphone-Sensorwerten konnte ein vollvernetztes MLP noch problemlos lernen. Ein einziges aktuelles Smartphone-Foto mit **48 Megapixeln** besteht jedoch aus `48.000.000` Bildpunkten mal drei Farbkanälen (**Rot, Grün, Blau**), also **144 Millionen Eingabezahlen** pro Bild! Würden wir ein solches Foto flachklopfen und in eine einzige verdeckte Schicht mit nur `1.000` Knoten schicken, müßte allein diese erste Schicht **144 Milliarden Verbindungsgewichte** lernen. Schlimmer noch: Rückt das fotografierte Objekt im Bild nur um zehn Pixel nach rechts, wandern sämtliche Zahlen auf völlig andere Eingangsknoten, und ein vollvernetztes MLP steht vor einem scheinbar unbekannten Datensatz.
+Warum genügt dafür nicht einfach das **Mehrschichtige Perzeptron (MLP)** aus **[Vorlesung 07](/07-neuronale-netze/)**? Auf unseren `1.152` Smartphone-Sensorwerten konnte ein vollvernetztes MLP noch problemlos lernen. Ein einziges aktuelles Smartphone-Foto mit **48 Megapixeln** besteht jedoch aus `48.000.000` Bildpunkten mal drei Farbkanälen (**Rot, Grün, Blau**), also **144 Millionen Eingabezahlen** pro Bild! Würden wir ein solches Foto flachklopfen und in eine einzige verdeckte Schicht mit nur `1.000` Knoten schicken, müßte allein diese erste Schicht **144 Milliarden Verbindungsgewichte** lernen. Schlimmer noch: Rückt das fotografierte Objekt im Bild nur um zehn Pixel nach rechts, wandern sämtliche Zahlen auf völlig andere Eingangsknoten, und ein vollvernetztes MLP steht vor einem scheinbar unbekannten Datensatz.
 
 Dieses achte Kapitel zeigt Ihnen die zwei wichtigsten Ideen, mit denen moderne Bild-KI beide Hürden überwindet:
-1. **Faltungsnetze (*Convolutional Neural Networks*, CNNs):** Statt jeden Bildpunkt starr mit jedem Knoten zu verdrahten, gleiten winzige lernbare Filterfenster (oft nur `3 × 3` Pixel groß) wie eine Lupe über das gesamte Bild [@fukushima1980neocognitron; @lecun1998lenet]. Sie teilen sich ihre wenigen Gewichte über alle Bildpositionen hinweg und komprimieren Pixel schrittweise von einfachen Kanten über Texturen bis zu vollständigen Objekten (unsere **Kernthese der Kompression** aus **Vorlesung 01** in Reinform).
+1. **Faltungsnetze (*Convolutional Neural Networks*, CNNs):** Statt jeden Bildpunkt starr mit jedem Knoten zu verdrahten, gleiten winzige lernbare Filterfenster (oft nur `3 × 3` Pixel groß) wie eine Lupe über das gesamte Bild [@fukushima1980neocognitron; @lecun1998lenet]. Sie teilen sich ihre wenigen Gewichte über alle Bildpositionen hinweg und komprimieren Pixel schrittweise von einfachen Kanten über Texturen bis zu vollständigen Objekten (unsere **Kernthese der Kompression** aus **[Vorlesung 01](/01-einfuehrung-und-uebersicht/)** in Reinform).
 2. **Wissenstransfer (*Transfer Learning*):** In der professionellen Praxis trainiert fast niemand ein großes Bildnetz bei Null. Statt dessen übernehmen wir ein **vortrainiertes Modell (*Pre-trained Backbone*)**, das auf Millionen Bildern bereits ein allgemeines Verständnis für Kanten, Formen und Oberflächen erworben hat [@deng2009imagenet; @yosinski2014transferable], und passen in **PyTorch** lediglich die obersten Schichten gezielt an unseren eigenen Anwendungsfall an. Das senkt Trainingszeit, Rechenkosten und benötigte Bildmenge oft um mehr als `90 %`.
 
 :::slides-only{minutes="2.5" subtitle="Warum klassische Netze an Pixelgittern scheitern und zwei Konzepte das Problem lösen"}
@@ -287,7 +287,7 @@ Erproben Sie das Zusammenspiel aus **3×3-Filterkern**, **Stride**, **Padding**,
 :::marimo{title="Interaktiver 3×3-Filter-, Faltungs- & Max-Pooling-Explorer" source="/notebooks/marimo/08_cnn_filter_explorer.py" description="Testen Sie 3×3-Kanten-, Umriß-, Schärfe- und Glättungsfilter (oder eigene 9 Gewichte) samt Stride, Padding, ReLU und 2×2-Max-Pooling live auf einer echten Malaria-Blutzelle und dem Labrador-Foto."}
 :::
 
-:::slides-only{minutes="4.0" subtitle="Interaktives Live-Experiment"}
+:::slides-only{minutes="3.5" subtitle="Interaktives Live-Experiment"}
 ### Live-Demo: Interaktiver 3×3-Filter-, Faltungs- & Max-Pooling-Explorer
 <iframe src="/marimo/08_cnn_filter_explorer/index.html?embed=slide" title="Interaktiver 3x3-Filter-, Faltungs- und Max-Pooling-Explorer auf echter Malariazelle und Labradorfoto" class="ml-demo-iframe"></iframe>
 
@@ -342,6 +342,11 @@ Wie wirken sich Änderungen an den einzelnen Stellschrauben eines CNNs auf Genau
 > **Faustregel für eigene CNNs:** Starten Sie mit **3 bis 4 Blöcken** aus `Conv2d(3×3, padding=1) → BatchNorm2d → ReLU → MaxPool2d(2×2)`, steigern Sie die Filter in Zweierpotenzen (`32 → 64 → 128`) und schließen Sie mit `AdaptiveAvgPool2d(1)` ab.
 <!-- notes -->
 Diese Tabelle ersetzt langes Herumraten bei Hyperparametern: Insbesondere die dritte Zeile ist für medizinische Bilder zentral: Wer ein 128x128-Bild fünfmal hintereinander per Pooling halbiert, behält nur 4x4 Pixel übrig, in denen ein kleiner Erreger längst verschwunden sein kann.
+:::
+
+:::slides-only{layout="section" minutes="0.5"}
+# 2b. Data Augmentation & PyTorch-CNN
+## Mehr Bildvielfalt ohne neue Fotos & 3-stufige Hardware-Beschleunigung
 :::
 
 ### Datenaugmentierung (*Data Augmentation*): Mehr Vielfalt ohne neue Fotos
@@ -614,7 +619,7 @@ Oben bei VGG16 direkt auf den gelben Kasten rechts zeigen: Von 138,4 Millionen G
 
 #### Architektur-Generation 2: Sparsame `MBConv`-Engpaßblöcke in `MobileNetV2` & `EfficientNet-B0`
 
-Für Smartphones, tragbare Diagnosegeräte oder Echtzeit-Videos sind selbst die `98 MB` von ResNet50 oft noch zu groß. **MobileNetV2 (Sandler u. a., 2018 [@sandler2018mobilenetv2])** und **EfficientNet-B0 (Tan & Le, 2019 [@tan2019efficientnet])** erreichen ihre hohe Effizienz durch denselben genialen Grundbaustein, den **umgekehrten Engpaß-Block (*Mobile Inverted Bottleneck Convolution*, `MBConv`, Abbildung 9 unten)**:
+Für Smartphones, tragbare Diagnosegeräte oder Echtzeit-Videos sind selbst die `98 MB` von ResNet50 oft noch zu groß. **MobileNetV2 (Sandler et al., 2018 [@sandler2018mobilenetv2])** und **EfficientNet-B0 (Tan & Le, 2019 [@tan2019efficientnet])** erreichen ihre hohe Effizienz durch denselben genialen Grundbaustein, den **umgekehrten Engpaß-Block (*Mobile Inverted Bottleneck Convolution*, `MBConv`, Abbildung 9 unten)**:
 
 1. **Das Innenleben eines `MBConv`- / Inverted-Residual-Blocks (Abbildung 9b):** Während ein klassischer ResNet-Block außen breite Kanäle führt und innen verengt (*breit → schmal → breit*), hält `MBConv` die Verbindungsleitungen zwischen den Blöcken extrem **schmal** (z. B. nur $C = 40$ Kanäle) und weitet sie nur im Blockinneren kurz auf (*schmal → breit → schmal*):
    - **Schritt 1 (`1 × 1` Expansion Conv):** Eine punktweise `1 × 1`-Faltung (inkl. `BatchNorm` und `ReLU6` bei MobileNetV2 bzw. glatter `SiLU`-Aktivierung bei EfficientNet) verbreitert die Kanalzahl um den Faktor `6` ($C \to 6C$, z. B. `40 → 240` Kanäle), damit genügend Darstellungsraum für komplexe Muster entsteht.
@@ -725,8 +730,8 @@ Zeile für Zeile zeigen, wie lesbar das ist: Kein verwirrendes `include_top=Fals
 *Stufe 2: Vollständige medizinische Praxis-Fallstudie mit PyTorch auf 27.558 echten Mikroskop-Blutzellen*
 
 :::slides-only{layout="section" minutes="0.5"}
-# 4. Case Study: Malaria-Mikroskopie & Ausblick
-## Vom Mikroskop-Datensatz zum Modellvergleich, Praxistransfer & Ausblick auf Vision Transformer
+# 4. Case Study: Malaria-Mikroskopie
+## Vom Mikroskop-Datensatz zum Modellvergleich & Klinik-Realitätscheck
 :::
 
 ### Klinische Ausgangslage und der NIH-Malaria-Datensatz
@@ -817,15 +822,15 @@ Diese eine Folie erzählt die gesamte Geschichte von Vorlesung 08 in echten Meß
 Fassen wir die **drei wichtigsten methodischen Lehren** aus diesem Vergleich zusammen:
 1. **Räumliche Struktur schlägt rohe Parametergröße um Längen:** Unser kleines `CompactMalariaCNN` besitzt mit `93.730` Gewichten **34-mal weniger Parameter** als das Pixel-MLP (`3.179.138` Gewichte) und **230-mal weniger Parameter** als ein altes `Flatten + Dense(512)`-CNN (`21,6 Mio.` Gewichte) und springt dennoch von `67,9 %` auf **`95,3 %`** Test-Accuracy! Gute Kompression durch lokale, geteilte `3 × 3`-Filter generalisiert, bloße Vollvernetzung nicht.
 2. **Warum eingefrorene ImageNet-Modelle auf Mikroskopbildern zunächst hinter einem Spezial-CNN liegen, und wie Phase 2 das löst:** Auf `27.558` sauberen Einzelzellen hat ein eigenes kleines CNN genug Trainingsmaterial, um seine `93.730` Gewichte zu `100 %` auf Blutzellen und violette Parasitenringe auszurichten. Ein **komplett eingefrorenes** `MobileNetV2` (`92,8 %`) oder `EfficientNet-B0` (`94,3 %`) darf seine obersten, auf Hunde, Autos und Alltagsgegenstände geeichten Filter in Phase 1 dagegen noch nicht verändern (*Domain Shift*). Sobald wir jedoch in **Phase 2** die oberen Blöcke mit kleiner Lernrate ($\eta = 1{,}5 \cdot 10^{-4}$) für nur `6` Epochen auftauen, klettert `MobileNetV2` auf **`96,5 %`** und `EfficientNet-B0` auf **`96,5 %`** (bei einem ROC-AUC von `0,992`)! Haben Sie in einem eigenen Praxisprojekt statt `27.558` Bildern nur `400` Aufnahmen zur Verfügung, fällt der Vorsprung von Transfer Learning gegenüber dem Training von Null noch weitaus deutlicher aus.
-3. **Klinische Fehlerkosten beachten (Rückblick Vorlesung 06):** In der Konfusionsmatrix (Abbildung 11, rechts) ist eine **übersehene Malaria-Infektion (`FN`, falsch-negativ)** medizinisch ungleich gefährlicher als ein Fehlalarm (`FP`), der von einer Fachkraft am Bildschirm in Sekunden überprüft wird. Durch Absenken des Entscheidungsschwellenwerts von $t = 0{,}50$ auf z. B. $t = 0{,}25$ (**Vorlesung 06**) läßt sich der Recall auf infizierten Zellen im Handumdrehen auf über `98 %` anheben.
+3. **Klinische Fehlerkosten beachten (Rückblick [Vorlesung 06](/06-modell-evaluation/)):** In der Konfusionsmatrix (Abbildung 11, rechts) ist eine **übersehene Malaria-Infektion (`FN`, falsch-negativ)** medizinisch ungleich gefährlicher als ein Fehlalarm (`FP`), der von einer Fachkraft am Bildschirm in Sekunden überprüft wird. Durch Absenken des Entscheidungsschwellenwerts von $\tau = 0{,}50$ auf z. B. $\tau = 0{,}25$ (**[Vorlesung 06](/06-modell-evaluation/)**) läßt sich der Recall auf infizierten Zellen im Handumdrehen auf über `98 %` anheben.
 
-:::slides-only{minutes="3.0" subtitle="Einordnung der Meßergebnisse"}
+:::slides-only{minutes="2.5" subtitle="Einordnung der Meßergebnisse"}
 ### Drei zentrale Lehren aus dem Malaria-Benchmark
 1. **Räumliche Kompression schlägt Parameter-Masse:** Das eigene `GAP`-CNN (`93.730` Gewichte) ist **`34×` kleiner** als das Pixel-MLP (`3,18 Mio.`), steigert die Genauigkeit auf neuen Patienten aber von **`67,9 %` auf `95,3 %`**!
 2. **Domain Shift verstehen &amp; per Fine-Tuning lösen:**
    - **Phase 1 (eingefroren):** Nur `2.562` gelernte Kopf-Gewichte liefern in Minuten bereits **`92,8 %` bis `94,3 %`**, werden aber noch durch Alltagsfoto-Oberfilter begrenzt.
    - **Phase 2 (Fine-Tuning mit $\eta = 1{,}5\cdot 10^{-4}$):** Paßt die oberen Blöcke an Mikroskopie an und hebt `MobileNetV2` sowie `EfficientNet-B0` auf **je `96,5 %`** (ROC-AUC **bis `0,992`**).
-3. **Ehrliche Evaluation &amp; Schwellenwert (VL 06):** Zufälliger Zell-Split schönt die Validierung durch Patienten-Leakage (`95,5 %` statt `93,4 %` auf neuen Ausstrichen); im Screening senkt man die Schwelle $t < 0{,}50$, um übersehene Infektionen (`FN`) zu minimieren.
+3. **Evaluation &amp; Schwellenwert (VL 06):** Zufälliger Zell-Split schönt die Validierung durch Patienten-Leakage (`95,5 %` statt `93,4 %` auf neuen Ausstrichen); im Screening senkt man die Schwelle $\tau < 0{,}50$, um übersehene Infektionen (`FN`) zu minimieren.
 
 > **Wichtige Nuance:** Bei `27.500` Bildern eines eng umgrenzten Spezialproblems kommt ein schlankes eigenes CNN erstaunlich weit; bei kleinen Datensätzen (`< 2.000` Bilder) oder komplexen Alltagsszenen ist **2-Phasen-Transfer-Learning** klar überlegen.
 <!-- notes -->
@@ -876,9 +881,14 @@ Diese Einordnung schärft das kritische Urteilsvermögen der Studierenden für j
 
 ---
 
-## Zusammenfassung und Ausblick
+## Zusammenfassung
 
-*Stufe 2/3: Entscheidungs-Kompaß, Selbsttest & Ausblick auf Vision Transformer, YOLO & SAM*
+*Stufe 2: Entscheidungs-Kompaß für eigene Computer-Vision-Projekte*
+
+:::slides-only{layout="section" minutes="0.5"}
+# 5. Zusammenfassung & Ausblick
+## Entscheidungs-Kompaß, Vision Transformer (ViT), YOLO & SAM
+:::
 
 ### Entscheidungs-Kompaß für eigene Computer-Vision-Projekte
 
@@ -906,11 +916,15 @@ Welche Strategie wählen Sie wann, wenn Sie im Studium, in der Forschung oder im
 Die vier Punkte in der Takeaway-Zeile sind die kompakte Prüfungs- und Projekt-Checkliste für Vorlesung 08.
 :::
 
-### Ausblick: Vision Transformer (ViT), Objekterkennung (YOLO) & Segmentierung (SAM)
+---
+
+## Ausblick
+
+*Über Vorlesungsniveau hinaus: Vision Transformer (ViT), Objekterkennung (YOLO) & Segmentierung (SAM)*
 
 Über drei Jahrzehnte lang galten lokale Faltungen (`Conv2d`) als unverzichtbares Grundgesetz der Computer Vision. Seit **2020/2021** hat sich das Feld in zwei spannende Richtungen weiterentwickelt:
 
-1. **Vision Transformer (ViT): Bildkacheln als „Wörter" ohne jede Faltung:** Auf der Konferenz ICLR 2021 zeigten **Alexey Dosovitskiy und Kollegen** unter dem programmatischen Titel *„An Image is Worth 16x16 Words"* [@dosovitskiy2021vit], daß dieselbe **Transformer-Architektur**, die große Sprachmodelle antreibt (**Vorlesung 10**), auch Bilder mit Spitzenwerten klassifizieren kann, ganz ohne gleitende `3 × 3`-Faltungen! Dazu zerschneidet ein Vision Transformer ein `224 × 224`-Bild in ein festes Schachbrett aus **`14 × 14 = 196` quadratischen Kacheln (*Patches*) à `16 × 16` Pixel** (Abbildung 12), wandelt jede Kachel linear in einen Embedding-Vektor (**Vorlesung 03**) um und addiert eine **Positions-Markierung (*Positional Embedding*)**, damit das Netz weiß, welche Kachel oben links und welche in der Mitte lag. Über den Mechanismus der **Selbstaufmerksamkeit (*Self-Attention*, Vorlesung 10)** vergleicht anschließend **jede Kachel gleichzeitig mit allen 195 anderen Kacheln** im gesamten Bild!
+1. **Vision Transformer (ViT): Bildkacheln als „Wörter" ohne jede Faltung:** Auf der Konferenz ICLR 2021 zeigten **Alexey Dosovitskiy und Kollegen** unter dem programmatischen Titel *„An Image is Worth 16x16 Words"* [@dosovitskiy2021vit], daß dieselbe **Transformer-Architektur**, die große Sprachmodelle antreibt (**[Vorlesung 10](/10-sequenzen-transformer-llm/)**), auch Bilder mit Spitzenwerten klassifizieren kann, ganz ohne gleitende `3 × 3`-Faltungen! Dazu zerschneidet ein Vision Transformer ein `224 × 224`-Bild in ein festes Schachbrett aus **`14 × 14 = 196` quadratischen Kacheln (*Patches*) à `16 × 16` Pixel** (Abbildung 12), wandelt jede Kachel linear in einen Embedding-Vektor (**[Vorlesung 03](/03-unueberwachtes-lernen/)**) um und addiert eine **Positions-Markierung (*Positional Embedding*)**, damit das Netz weiß, welche Kachel oben links und welche in der Mitte lag. Über den Mechanismus der **Selbstaufmerksamkeit (*Self-Attention*, [Vorlesung 10](/10-sequenzen-transformer-llm/))** vergleicht anschließend **jede Kachel gleichzeitig mit allen 195 anderen Kacheln** im gesamten Bild!
    - *Wann gewinnt CNN, wann ViT?* Weil ein ViT keine eingebaute lokale Nachbarschafts-Annahme (*Inductive Bias*) besitzt, lernt er von Null auf kleinen Datensätzen deutlich schlechter als ein CNN. Wird er jedoch auf Millionen bis Hundertmillionen Bildern vortrainiert und per **Transfer Learning** eingesetzt (wie `ViT-Tiny`, das auf unserem NIH-Malaria-Datensatz in nur `2` Fine-Tuning-Epochen über `97 %` Genauigkeit erreicht!), spielt sein globaler Blick über das gesamte Bild seine volle Stärke aus [@dosovitskiy2021vit].
 
 :::slides-and-book{minutes="3.0" subtitle="Ausblick 1: Brücke zu den Transformern in Vorlesung 10"}
@@ -918,7 +932,7 @@ Die vier Punkte in der Takeaway-Zeile sind die kompakte Prüfungs- und Projekt-C
 
 ![Gegenüberstellung der 14x14-Patch-Zerlegung eines Vision Transformers (je 16x16 Pixel = 196 Kacheln) an zwei echten NIH-Blutzellen: Links 1. Gesunde Zelle in 196 Kacheln (alle inneren rosa Zellkacheln ähneln einander ohne lokalen Kontrastbruch); Rechts 2. Infizierte Zelle in 196 Kacheln (wenige Kacheln am linken Rand enthalten den scharfen violetten Parasiten; über Self-Attention setzen alle Kacheln diese Auffälligkeit sofort global in Beziehung)](/figures/08-vit-patches-vergleich.png)
 
-*Abbildung 12: Grundprinzip des **Vision Transformers (ViT)** nach **Dosovitskiy u. a. (ICLR 2021)** [@dosovitskiy2021vit]: Statt mit einem `3 × 3`-Filter Pixel für Pixel zu gleiten, zerlegt das Modell ein `224 × 224`-Bild in `14 × 14 = 196` Kacheln (*Patches*) à `16 × 16` Pixel und vergleicht über **Self-Attention** jede Kachel direkt mit allen anderen Kacheln (Details zum Transformer folgen in **Vorlesung 10**).*
+*Abbildung 12: Grundprinzip des **Vision Transformers (ViT)** nach **Dosovitskiy et al. (ICLR 2021)** [@dosovitskiy2021vit]: Statt mit einem `3 × 3`-Filter Pixel für Pixel zu gleiten, zerlegt das Modell ein `224 × 224`-Bild in `14 × 14 = 196` Kacheln (*Patches*) à `16 × 16` Pixel und vergleicht über **Self-Attention** jede Kachel direkt mit allen anderen Kacheln (Details zum Transformer folgen in **[Vorlesung 10](/10-sequenzen-transformer-llm/)**).*
 
 > **CNN vs. Vision Transformer:** CNNs glänzen durch eingebaute lokale Nachbarschaft auf kleinen bis mittleren Datensätzen & Mobilgeräten; **vortrainierte Vision Transformer** dominieren heute oft bei sehr großen Datenmengen durch ihren globalen Bildkontext [@dosovitskiy2021vit].
 <!-- notes -->
@@ -934,8 +948,8 @@ Verfolgen wir die exakten Tensor-Dimensionen eines Standard-**Vision Transformer
 :::
 
 2. **Über die Einzelbild-Klassifikation hinaus: Objekterkennung (`YOLO`) & Segmentierung (`SAM`):** Unsere heutige Fallstudie beantwortete für ein bereits ausgeschnittenes Zellbild die Frage *„Was ist auf diesem Bild?"* (**Bildklassifikation**, Abbildung 13, links). Auf einem vollständigen Mikroskop-Blutausstrich mit `300` Zellen oder im Kamerabild eines Fahrzeugs im Stadtverkehr müssen jedoch zuerst alle Objekte überhaupt **gefunden und abgegrenzt** werden:
-   - **Objekterkennung (*Object Detection*, z. B. `YOLO`, *You Only Look Once*, Redmon u. a. 2016 [@redmon2016yolo]):** Sagt in einem einzigen schnellen Netzdurchlauf gleichzeitig beliebig viele **Begrenzungsrahmen (*Bounding Boxes* $[x, y, b, h]$)** samt Objektklasse und Konfidenz voraus (etwa alle `250` Blutzellen im Gesichtsfeld oder Fußgänger, Ampeln und Schilder in Echtzeit mit über `60` Bildern pro Sekunde).
-   - **Bildsegmentierung (*Image Segmentation*, z. B. `Segment Anything / SAM`, Kirillov u. a. 2023 [@kirillov2023sam]):** Geht noch einen Schritt weiter und ordnet **jedem einzelnen Pixel** exakt zu, zu welchem Objektumriß er gehört, unverzichtbar, um etwa das exakte Volumen eines Tumors im MRT zu vermessen oder überlappende Blutzellen sauber voneinander zu trennen. Als modernes **Vision Foundation Model** (trainiert auf `11 Millionen` Bildern mit über `1 Milliarde` Masken) kann `SAM` selbst völlig unbekannte Objekte wie Zellen unter dem Mikroskop auf einen einzigen Mausklick hin (*Promptable Segmentation*) ohne Neutraining präzise freistellen [@kirillov2023sam].
+   - **Objekterkennung (*Object Detection*, z. B. `YOLO`, *You Only Look Once*, Redmon et al. 2016 [@redmon2016yolo]):** Sagt in einem einzigen schnellen Netzdurchlauf gleichzeitig beliebig viele **Begrenzungsrahmen (*Bounding Boxes* $[x, y, b, h]$)** samt Objektklasse und Konfidenz voraus (etwa alle `250` Blutzellen im Gesichtsfeld oder Fußgänger, Ampeln und Schilder in Echtzeit mit über `60` Bildern pro Sekunde).
+   - **Bildsegmentierung (*Image Segmentation*, z. B. `Segment Anything / SAM`, Kirillov et al. 2023 [@kirillov2023sam]):** Geht noch einen Schritt weiter und ordnet **jedem einzelnen Pixel** exakt zu, zu welchem Objektumriß er gehört, unverzichtbar, um etwa das exakte Volumen eines Tumors im MRT zu vermessen oder überlappende Blutzellen sauber voneinander zu trennen. Als modernes **Vision Foundation Model** (trainiert auf `11 Millionen` Bildern mit über `1 Milliarde` Masken) kann `SAM` selbst völlig unbekannte Objekte wie Zellen unter dem Mikroskop auf einen einzigen Mausklick hin (*Promptable Segmentation*) ohne Neutraining präzise freistellen [@kirillov2023sam].
 
 :::slides-and-book{minutes="2.5" subtitle="Ausblick 2: Was kommt nach der Einzelbild-Klassifikation?"}
 #### Drei Kernaufgaben der Computer Vision: Klassifikation, Detection (YOLO) & Segmentierung (SAM)
@@ -949,7 +963,7 @@ Verfolgen wir die exakten Tensor-Dimensionen eines Standard-**Vision Transformer
 Damit schließt sich auch der Kreis zur Praxisfrage „Woher kamen eigentlich die 27.558 einzeln ausgeschnittenen Zellen im NIH-Datensatz?": In einer vollständigen Mikroskop-Pipeline findet zuerst ein Detektor/Segmentierer alle einzelnen roten Blutkörperchen auf dem großen Ausstrichfoto, und danach prüft der Klassifikator jede Zelle!
 :::
 
-Damit bleibt zum Abschluß dieses achten Kapitels genau **eine kritische Frage** offen: Unser feinangepaßtes Netz meldet auf einer Blutzelle mit hoher Konfidenz *„99,4 % Wahrscheinlichkeit für Malaria"*. **Doch woher wissen wir eigentlich, ob das Netz wirklich auf den violetten Parasiten im Zellinneren geschaut hat und nicht etwa auf eine zufällige Verformung des äußeren Zellrandes oder ein Färbe-Artefakt?** Genau dieses Röntgengerät für tiefe Black-Box-Modelle (**Explainable AI** mit **Grad-CAM**, **Attention-Heatmaps**, **SHAP**, **Fairness-Prüfung** und dem **EU AI Act**) öffnen wir nächste Woche in **Vorlesung 09** direkt an unserem heutigen Malaria-Modell!
+Damit bleibt zum Abschluß dieses achten Kapitels genau **eine kritische Frage** offen: Unser feinangepaßtes Netz meldet auf einer Blutzelle mit hoher Konfidenz *„99,4 % Wahrscheinlichkeit für Malaria"*. **Doch woher wissen wir eigentlich, ob das Netz wirklich auf den violetten Parasiten im Zellinneren geschaut hat und nicht etwa auf eine zufällige Verformung des äußeren Zellrandes oder ein Färbe-Artefakt?** Genau dieses Röntgengerät für tiefe Black-Box-Modelle (**Explainable AI** mit **Grad-CAM**, **Attention-Heatmaps**, **SHAP**, **Fairness-Prüfung** und dem **EU AI Act**) öffnen wir nächste Woche in **[Vorlesung 09](/09-explainable-ai-fairness/)** direkt an unserem heutigen Malaria-Modell!
 
 :::slides-only{minutes="2.5" subtitle="Zusammenfassung & Cliffhanger zu Vorlesung 09"}
 ### Fazit & Ausblick auf Vorlesung 09: Worauf schaut unser Netz WIRKLICH?
@@ -981,7 +995,11 @@ Damit bleibt zum Abschluß dieses achten Kapitels genau **eine kritische Frage**
 Spannender Cliffhanger für nächste Woche: Wir nehmen in Vorlesung 09 exakt unser heutiges MobileNetV2 auf derselben Malariazelle unter die Grad-CAM-Lupe und werden eine handfeste Überraschung erleben, wohin das eingefrorene Phase-1-Modell im Vergleich zum feinangepaßten Modell tatsächlich schaut!
 :::
 
-### Selbsttest und Übungen
+---
+
+## Selbsttest und Übungen
+
+*Stufe 1 bis 3: Verständnis, Anwendung & Vertiefungs-Challenge*
 
 **Stufe 1: Verständnisfragen (ohne Code beantwortbar)**
 
@@ -996,9 +1014,9 @@ Spannender Cliffhanger für nächste Woche: Wir nehmen in Vorlesung 09 exakt uns
 
 **Stufe 3: Vertiefungs-Challenge (PyTorch-Experiment im Malaria-Notebook)**
 
-6. Öffnen Sie [`notebooks/exercises/08_malaria_cnn_transfer_pytorch.ipynb`](/notebooks/exercises/08_malaria_cnn_transfer_pytorch.ipynb): Vergleichen Sie auf den ungesehenen Test-Ausstrichen Ihr `MobileNetV2` nach **Phase 1** und **Phase 2** bei drei verschiedenen Entscheidungsschwellenwerten $t \in \{0{,}50;\; 0{,}30;\; 0{,}15\}$ für die Klasse *Infiziert*. Wie stark sinkt die Zahl übersehener Malaria-Zellen (`FN`), und wie viele zusätzliche Fehlalarme (`FP`) entstehen dafür (**Vorlesung 06**)?
+6. Öffnen Sie [`notebooks/exercises/08_malaria_cnn_transfer_pytorch.ipynb`](/notebooks/exercises/08_malaria_cnn_transfer_pytorch.ipynb): Vergleichen Sie auf den ungesehenen Test-Ausstrichen Ihr `MobileNetV2` nach **Phase 1** und **Phase 2** bei drei verschiedenen Entscheidungsschwellenwerten $\tau \in \{0{,}50;\; 0{,}30;\; 0{,}15\}$ für die Klasse *Infiziert*. Wie stark sinkt die Zahl übersehener Malaria-Zellen (`FN`), und wie viele zusätzliche Fehlalarme (`FP`) entstehen dafür (**[Vorlesung 06](/06-modell-evaluation/)**)?
 
-:::vertiefung{title="Lösungshinweise zum Selbsttest"}
+:::vertiefung{title="Lösungshinweise zum Selbsttest (alle 6 Aufgaben)"}
 - **Zu 1:** **(a) Vollvernetztes MLP:** Das Bild hat $3 \times 200 \times 200 = 120.000$ Eingänge; mit `64` Zielknoten entstehen $(120.000 + 1) \times 64 = \mathbf{7.680.064}$ Parameter. **(b) `Conv2d(3, 64, kernel_size=3)`:** Jeder der `64` Filter ist ein `3 × 3 × 3`-Würfel (`27` Gewichte + `1` Bias), zusammen also $(27 + 1) \times 64 = \mathbf{1.792}$ Parameter (**über 4.280-mal weniger!**). Durch *Weight Sharing* gleitet exakt derselbe `3 × 3 × 3`-Filter auch über die um `50` Pixel verschobene Position und liefert dort denselben Ausschlag.
 - **Zu 2:** **Fehler 1 (Duplikat-Data-Leakage + verfälschter Test):** Durch das Augmentieren *vor* dem Split landen Originalzelle und leicht gedrehte Kopie derselben Zelle gleichzeitig im Training und im Test; zudem enthält das Testset künstlich veränderte statt rein realer Bilder. **Fehler 2 (Domänen-Verletzung):** `VerticalFlip` stellt Straßenschilder auf den Kopf (erzeugt real nicht existierende oder inhaltlich falsche Verkehrszeichen).
 - **Zu 3:** Der neu aufgesetzte Klassifikationskopf startet mit zufälligen Gewichten und erzeugt in den ersten Schritten hohe zufällige Fehlergradienten. Bei aufgetautem Backbone und großer Lernrate würden diese ungerichteten Gradienten die fein abgestimmten vortrainierten Filter in wenigen Updates überschreiben (*Catastrophic Forgetting*). Deshalb erst Phase 1 (Backbone eingefroren), dann Phase 2 mit rund `10×` kleinerer Lernrate!
@@ -1013,14 +1031,16 @@ Spannender Cliffhanger für nächste Woche: Wir nehmen in Vorlesung 09 exakt uns
 
 *Stufe 2/3: Verifizierte Primärquellen, Open-Access-Lehrbücher & interaktive Ressourcen*
 
+### Literaturverzeichnis
+
 <!-- bibliography -->
 
-### Kommentierte Leseempfehlungen für Studierende
+### Kommentierte Leseempfehlungen & weitere Links
 
-- **S. J. D. Prince (2023), *Understanding Deep Learning*, Kap. 10 (*Convolutional Networks*) [@prince2023udl] & A. Zhang u. a. (2023), *Dive into Deep Learning*, Kap. 7 & 8 (*Modern CNNs*) [@zhang2023d2l]:** Beide frei im Browser verfügbaren Standardwerke erklären Faltungen, Pooling, ResNet und Transfer Learning mit hervorragenden Skizzen und direkt ausführbarem PyTorch-Code.
-- **K. Fukushima (1980), *Neocognitron* [@fukushima1980neocognitron], Y. LeCun u. a. (1998), *Gradient-based learning applied to document recognition* [@lecun1998lenet] & D. Cireșan, U. Meier, J. Schmidhuber (2012), *Multi-column deep neural networks for image classification* [@ciresan2012mcdnn]:** Die drei historischen Meilensteine von der ersten tiefen Faltungshierarchie über Backprop-CNNs bis zum ersten übermenschlichen GPU-CNN-Wettbewerbssieg.
-- **J. Yosinski u. a. (2014), *How transferable are features in deep neural networks?* [@yosinski2014transferable], K. He u. a. (2016), *ResNet* [@he2016resnet], M. Sandler u. a. (2018), *MobileNetV2* [@sandler2018mobilenetv2] & A. Dosovitskiy u. a. (2021), *Vision Transformer* [@dosovitskiy2021vit]:** Die vier zentralen Architektur- und Transfer-Learning-Arbeiten, auf denen heutige Bildpipelines in Industrie und Forschung aufbauen.
-- **S. Rajaraman u. a. (2018), *PeerJ* [@rajaraman2018malaria] & R. R. Rees-Channer u. a. (2023), *Frontiers in Malaria* [@reeschanner2023malaria]:** Das Originalpaper unseres NIH-Malaria-Datensatzes zusammen mit einer realistischen klinischen Evaluierung automatisierter KI-Mikroskopie.
+- **S. J. D. Prince (2023), *Understanding Deep Learning*, Kap. 10 (*Convolutional Networks*) [@prince2023udl] & A. Zhang et al. (2023), *Dive into Deep Learning*, Kap. 7 & 8 (*Modern CNNs*) [@zhang2023d2l]:** Beide frei im Browser verfügbaren Standardwerke erklären Faltungen, Pooling, ResNet und Transfer Learning mit hervorragenden Skizzen und direkt ausführbarem PyTorch-Code.
+- **K. Fukushima (1980), *Neocognitron* [@fukushima1980neocognitron], Y. LeCun et al. (1998), *Gradient-based learning applied to document recognition* [@lecun1998lenet] & D. Cireșan, U. Meier, J. Schmidhuber (2012), *Multi-column deep neural networks for image classification* [@ciresan2012mcdnn]:** Die drei historischen Meilensteine von der ersten tiefen Faltungshierarchie über Backprop-CNNs bis zum ersten übermenschlichen GPU-CNN-Wettbewerbssieg.
+- **J. Yosinski et al. (2014), *How transferable are features in deep neural networks?* [@yosinski2014transferable], K. He et al. (2016), *ResNet* [@he2016resnet], M. Sandler et al. (2018), *MobileNetV2* [@sandler2018mobilenetv2] & A. Dosovitskiy et al. (2021), *Vision Transformer* [@dosovitskiy2021vit]:** Die vier zentralen Architektur- und Transfer-Learning-Arbeiten, auf denen heutige Bildpipelines in Industrie und Forschung aufbauen.
+- **S. Rajaraman et al. (2018), *PeerJ* [@rajaraman2018malaria] & R. R. Rees-Channer et al. (2023), *Frontiers in Malaria* [@reeschanner2023malaria]:** Das Originalpaper unseres NIH-Malaria-Datensatzes zusammen mit einer realistischen klinischen Evaluierung automatisierter KI-Mikroskopie.
 
 ### Weitere geprüfte Links
 

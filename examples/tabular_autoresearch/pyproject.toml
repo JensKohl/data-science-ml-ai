@@ -1,0 +1,11 @@
+[project]
+name = "tabular-autoresearch"
+version = "1.0.0"
+description = "Karpathys 3-Dateien-autoresearch-Muster fuer tabellarisches Machine Learning auf UCI Default of Credit Card Clients (Vorlesung 12)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.6.0",
+]

@@ -573,9 +573,7 @@ Am Schluß geben alle $B$ Bäume (z. B. `200` Bäume) **gleichgewichtet** ihre S
 </div>
 <div class="ml-card">
 <strong>Gleichgewichtete Abstimmung</strong>
-<ul>
-<li>Alle <code>B</code> Bäume zählen gleich viel; zufällige Einzelfehler mitteln sich heraus.</li>
-</ul>
+<p>Alle <code>B</code> Bäume zählen gleich viel; zufällige Einzelfehler mitteln sich heraus.</p>
 </div>
 </div>
 </div>

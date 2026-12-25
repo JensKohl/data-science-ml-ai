@@ -16,13 +16,13 @@ status: "ready"
 
 *Stufe 1: Einstieg*
 
-Fast jede Studentin und jeder Student nutzt heute täglich Sprachmodelle wie ChatGPT, Claude oder Gemini sowie Bildgeneratoren wie Midjourney, Flux, Stable Diffusion, DALL-E oder Google Nano Banana zum Schreiben, Programmieren, Zusammenfassen oder Gestalten. Genau darin liegt neben enormen Chancen auch eine trügerische Gefahr: Weil die Antworten grammatikalisch makellos, höflich und flüssig klingen, verwechseln wir **sprachliche Eleganz** leicht mit **fachlicher Verläßlichkeit**. In **Vorlesung 10** haben wir in das Innere eines modernen Sprachmodells am Beispiel von `Qwen3-0.6B` geblickt und gesehen, was im Inneren wirklich passiert: Ein LLM ist keine geprüfte Nachschlage-Datenbank für Fakten (wie ein Lexikon oder eine SQL-Datenbank), sondern eine statistische Vorhersagemaschine für das nächste Token [@yang2025qwen3; @alammar2024llms].
+Fast jede Studentin und jeder Student nutzt heute täglich Sprachmodelle wie ChatGPT, Claude oder Gemini sowie Bildgeneratoren wie Midjourney, Flux, Stable Diffusion, DALL-E oder Google Nano Banana zum Schreiben, Programmieren, Zusammenfassen oder Gestalten. Genau darin liegt neben enormen Chancen auch eine trügerische Gefahr: Weil die Antworten grammatikalisch makellos, höflich und flüssig klingen, verwechseln wir **sprachliche Eleganz** leicht mit **fachlicher Verläßlichkeit**. In **[Vorlesung 10](/10-sequenzen-transformer-llm/)** haben wir in das Innere eines modernen Sprachmodells am Beispiel von `Qwen3-0.6B` geblickt und gesehen, was im Inneren wirklich passiert: Ein LLM ist keine geprüfte Nachschlage-Datenbank für Fakten (wie ein Lexikon oder eine SQL-Datenbank), sondern eine statistische Vorhersagemaschine für das nächste Token [@yang2025qwen3; @alammar2024llms].
 
 In dieser elften Vorlesung betrachten wir die **Praxis generativer KI für Texte und Bilder** in **zwei vollständig in sich geschlossenen, symmetrischen Hauptblöcken**:
-1. **Hauptblock I: Text-LLMs in der Praxis (nahtloser Anschluß an VL 10):** Erst schauen wir uns genau an, in welcher Lebenszyklus-Phase welche systematischen Herausforderungen entstehen (insbesondere warum Halluzinationen auch ohne Zufalls-Sampling bei Temperatur $T = 0$ auftreten), danach setzen wir gezielt die beiden Praxis-Hebel **Prompt Engineering** und **Grounding (Wissensanbindung & Ontologien)** an und überprüfen ihre Wirkung unmittelbar in **Case Study Teil A** (reales **4-Stufen-Grounding-Experiment** auf `Qwen3-0.6B` mit interaktivem Explorer).
+1. **Hauptblock I: Text-LLMs in der Praxis (nahtloser Anschluß an [VL 10](/10-sequenzen-transformer-llm/)):** Erst schauen wir uns genau an, in welcher Lebenszyklus-Phase welche systematischen Herausforderungen entstehen (insbesondere warum Halluzinationen auch ohne Zufalls-Sampling bei Temperatur $T = 0$ auftreten), danach setzen wir gezielt die beiden Praxis-Hebel **Prompt Engineering** und **Grounding (Wissensanbindung & Ontologien)** an und überprüfen ihre Wirkung unmittelbar in **Case Study Teil A** (reales **4-Stufen-Grounding-Experiment** auf `Qwen3-0.6B` mit interaktivem Explorer).
 2. **Hauptblock II: Bild-GenAI & Diffusion im Detail:** Von den Vorläufern (GANs und Neural Style Transfer am Lindauer Hafen) über alle vier Phasen moderner **Diffusionsmodelle** (Latent Space, Training, Inferenz, U-Net vs. Diffusion Transformer), strukturiertes Bild-Prompting und **systematische Herausforderungen von Diffusionsmodellen** bis unmittelbar zu **Case Study Teil B** (echtes PyTorch-**2D-DDPM**, Bild-Noise-Schedule und interaktives Diffusions-Labor).
 
-Am Schluß führen wir beide Welten gemeinsam bei **Recht, Urheberrecht, Kennzeichnungspflichten (Art. 50 EU AI Act / Wasserzeichen / C2PA)**, einer nüchternen **Gesamtbilanz** und dem Ausblick auf **Vorlesung 12 (*Agentic AI*)** zusammen.
+Am Schluß führen wir beide Welten gemeinsam bei **Recht, Urheberrecht, Kennzeichnungspflichten (Art. 50 EU AI Act / Wasserzeichen / C2PA)**, einer nüchternen **Gesamtbilanz** und dem Ausblick auf **[Vorlesung 12 (*Agentic AI*)](/12-agentic-ai/)** zusammen.
 
 :::slides-only{minutes="2.5" subtitle="Vom Bewerten zum Erzeugen: Was Generative AI von Part II & III unterscheidet"}
 ### Diskriminative KI (VL 04–08) vs. Generative KI (VL 10–11)
@@ -68,6 +68,11 @@ Nach diesem elften Kapitel können Sie:
 ## Kurze Einführung: Diskriminativ vs. Generativ und die 3 Praxis-Hebel
 
 *Stufe 1: Einstieg*
+
+:::slides-only{layout="section" minutes="0.5"}
+# 1. Kurze Einführung
+## Diskriminativ vs. Generativ & die 3 Praxis-Hebel für LLMs
+:::
 
 Alle Verfahren aus **Part II und III** (Regression, Klassifikation, Entscheidungsbäume, MLPs und CNNs) waren **diskriminative Modelle**: Sie ziehen eine Trenngrenze zwischen Kategorien oder schätzen einen Zielwert $y$ gegeben ein Merkmal $x$. **Generative Modelle** lösen das umgekehrte, deutlich offenere Problem: Gegeben eine knappe Beschreibung (*Prompt*), sollen sie einen komplett neuen Text, ein Programm oder ein bislang nie fotografiertes Bild erzeugen.
 
@@ -403,9 +408,7 @@ Muster 1 ist der unmittelbare Baustein für das Grounding im nächsten Abschnitt
   "beleg_artikel": ["Art. 4a", "Anhang III Nr. 5b"],
   "unsicherheit": "niedrig | mittel | hoch"
 }</code></pre>
-<ul>
-<li>Erzwingt maschinenlesbare Ausgaben per <em>Constrained Decoding</em>, Grundlage für Werkzeuge in <strong>VL 12</strong>.</li>
-</ul>
+<p>Erzwingt maschinenlesbare Ausgaben per <em>Constrained Decoding</em>, Grundlage für Werkzeuge in <strong>VL 12</strong>.</p>
 </div>
 </div>
 </div>
@@ -1078,7 +1081,14 @@ Testen Sie alle drei Phasen (**Training**, **Inferenz & CFG** sowie **Bild-Noise
 
 ---
 
-## Zusammenfassung und Ausblick
+## Zusammenfassung
+
+*Stufe 2: Rechtliche Pflichten, Urheberrecht & Gesamtbilanz generativer KI*
+
+:::slides-only{layout="section" minutes="0.5"}
+# 5. Zusammenfassung & Ausblick
+## Recht, Gesamtbilanz & Brücke zu Agentic AI (VL 12) und RL (VL 13)
+:::
 
 *Stufe 4: Reflexion*
 
@@ -1108,7 +1118,7 @@ So beeindruckend die Chancen moderner Sprach- und Bildmodelle sind, so gravieren
 <div class="ml-card">
 <strong>Gegenmaßnahmen &amp; Recht (Anschluß an VL 09)</strong>
 <ul>
-<li><strong>Art. 50 EU AI Act:</strong> Pflicht zur maschinenlesbaren Kennzeichnung synthetischer Medien (u. a. via <strong>unsichtbare Wasserzeichen / Watermarking</strong>) &amp; Offenlegung von Deepfakes [@eu2024aiact; @eu2026omnibus].</li>
+<li><strong>Art. 50 EU AI Act:</strong> Pflicht zur maschinenlesbaren Kennzeichnung synthetischer Medien (unter anderem via <strong>unsichtbare Wasserzeichen / Watermarking</strong>) &amp; Offenlegung von Deepfakes [@eu2024aiact; @eu2026omnibus].</li>
 <li><strong>C2PA Content Credentials [@c2pa2024spec]:</strong> Kryptographische Herkunftssignatur statt fehleranfälliger „KI-Detektoren“.</li>
 </ul>
 </div>
@@ -1120,7 +1130,7 @@ So beeindruckend die Chancen moderner Sprach- und Bildmodelle sind, so gravieren
 Hier laufen beide Hauptblöcke (Text-LLMs und Bild-Diffusion) rechtlich und ethisch zusammen: Verbote (Art. 5), Transparenz & Wasserzeichen (Art. 50), C2PA-Provenienz und persönliche Fachprüfung.
 :::
 
-### Ehrliche Gesamtbilanz generativer KI
+### Gesamtbilanz generativer KI
 
 | Chancen & Stärken generativer KI | Systematische Grenzen & Herausforderungen |
 |---|---|
@@ -1159,12 +1169,16 @@ Hier laufen beide Hauptblöcke (Text-LLMs und Bild-Diffusion) rechtlich und ethi
 Fassen Sie beide Hauptblöcke (Text-LLMs + Bild-Diffusion) nüchtern zusammen.
 :::
 
-### Ausblick: Native Multimodalität, World Models und die Brücke zu Vorlesung 12 & 13
+---
+
+## Ausblick
+
+*Über Vorlesungsniveau hinaus: Native Multimodalität, World Models & Brücke zu Vorlesung 12 und 13*
 
 Die Grenzen zwischen Text-, Bild-, Audio- und Videomodellen lösen sich zunehmend auf:
 - **Native Multimodalität:** Statt getrennter Pipelines (Text-Encoder + Bild-Entrauscher) verarbeiten moderne Foundation Models Text-, Bild-, Audio- und Video-Tokens in einer **einzigen gemeinsamen Architektur** und können Bilder direkt im Dialog iterativ bearbeiten.
 - **Videogenerierung & World Models:** Diffusions-Transformer erzeugen heute auch zeitlich konsistente Videosequenzen (3D-Raum-Zeit-Patches) als erste Vorstufen sogenannter **World Models**, die physikalische Abläufe der realen Welt simulieren können.
-- **Was fehlt unseren Systemen aus Vorlesung 11 aber noch?** Selbst mit perfektem Prompt und sauberem Grounding bleibt das Sprachmodell **passiv**: Ein externes Python-Skript legt Kontext hinein, und das Modell gibt einmalig Text zurück. Es kann **nicht selbstständig recherchieren**, keine eigenen Dateien per `grep` durchsuchen oder in **Karpathys `AGENTS.md`-Wiki** verknüpfen, keine Werkzeuge ausführen und keine Fehler in einer Schleife korrigieren. Genau diesen Schritt gehen wir in **Vorlesung 12 (*Agentic AI*)**, inklusive **Research Agent**, **Literatur- & Quellen-Prüf-Subagent** (als direkte Antwort auf *Mata v. Avianca*), dem **vollständigen lokalen Self-Hosting-Tutorial (Ollama / LM Studio)** sowie **automatisierten Evals**. Und in **Vorlesung 13 (*Reinforcement Learning*)** schließen wir den Kursbogen mit Belohnungslernen, **Reasoning-Modellen** und **echtem Recursive Self-Improvement (RSI)**.
+- **Was fehlt unseren Systemen aus Vorlesung 11 aber noch?** Selbst mit perfektem Prompt und sauberem Grounding bleibt das Sprachmodell **passiv**: Ein externes Python-Skript legt Kontext hinein, und das Modell gibt einmalig Text zurück. Es kann **nicht selbstständig recherchieren**, keine eigenen Dateien per `grep` durchsuchen oder in **Karpathys `AGENTS.md`-Wiki** verknüpfen, keine Werkzeuge ausführen und keine Fehler in einer Schleife korrigieren. Genau diesen Schritt gehen wir in **[Vorlesung 12 (*Agentic AI*)](/12-agentic-ai/)**, inklusive **Research Agent**, **Literatur- & Quellen-Prüf-Subagent** (als direkte Antwort auf *Mata v. Avianca*), dem **vollständigen lokalen Self-Hosting-Tutorial (Ollama / LM Studio)** sowie **automatisierten Evals**. Und in **[Vorlesung 13 (*Reinforcement Learning*)](/13-reinforcement-learning/)** schließen wir den Kursbogen mit Belohnungslernen, **Reasoning-Modellen** und **echtem Recursive Self-Improvement (RSI)**.
 
 :::slides-only{minutes="2.5" subtitle="Warum passive Prompts nicht reichen und was in den letzten beiden Wochen folgt"}
 ### Ausblick & Brücke zu Vorlesung 12 (Agentic AI) & 13 (RL)
@@ -1197,18 +1211,38 @@ Beenden Sie die Vorlesung mit diesem klaren Spannungsbogen in die letzten beiden
 
 ---
 
-### Selbsttest und Übungen
+## Selbsttest und Übungen
 
+*Stufe 1 bis 3: Verständnis, Architekturwahl & PyTorch-Praxis*
+
+**Stufe 1 (Verständnis & Diagnose):**
 1. **Diagnose statt Raten:** Eine Mitstudierende berichtet, ihr Chatbot halluziniere beim Zusammenfassen von Fachartikeln, und will deshalb „das Modell auf 20 PDFs feintunen und die Temperatur auf `0` drehen“. Nennen Sie anhand dieser Vorlesung **drei konkrete Gegenargumente** und skizzieren Sie die deutlich bessere Lösung.
+
+**Stufe 2 (Architekturwahl & Mechanik):**
 2. **Grounding-Architektur wählen:** Entscheiden Sie begründet zwischen *Datei-Upload / Long-Context*, *Markdown-Ordner (`index.md` + ganze Abschnitte)*, *Vektor-/Hybrid-RAG* und *Ontologie / Knowledge Graph* für drei Szenarien: (a) 25-seitiger Vertrag einmalig prüfen; (b) internes Projekt-Wiki eines 6-köpfigen Teams (120 Seiten, häufige Änderungen, 0 € Budget); (c) Verknüpfung von Gesetzestext-PDFs, SQL-Kundendaten und internen Audit-Logs für mehrstufige Compliance-Fragen.
 3. **Diffusion-Verständnischeck:** Erklären Sie in jeweils 2 eigenen Sätzen: (a) Warum braucht das **Training** eines Diffusionsmodells *keine* 50-Schritte-Schleife, die **Inferenz** aber schon? (b) Welche Rolle spielt der **15-%-Prompt-Dropout** im Training für Classifier-Free Guidance? (c) Nennen Sie zwei systematische Herausforderungen von Diffusionsmodellen (z. B. Memorisation oder visuelle Halluzinationen) und eine technische Gegenmaßnahme.
+
+**Stufe 3 (Vertiefungs-Challenge im PyTorch-Notebook):**
 4. **Hands-on im PyTorch-Notebook** ([11_grounding_und_diffusion_pytorch.ipynb](/notebooks/exercises/11_grounding_und_diffusion_pytorch.ipynb)): Vergleichen Sie in Teil A einen `200`-Zeichen-Chunk mit einem ganzen Markdown-Abschnitt auf einer eigenen Kursfrage; trainieren Sie in Teil B Ihr eigenes 2D-DDPM (300 Epochen, ~10 Sek.) und beobachten Sie den Effekt von `guidance_w = 0.0, 1.0, 3.0, 6.0`.
+
+:::vertiefung{title="Lösungshinweise zum Selbsttest (alle 4 Aufgaben)"}
+- **Zu 1 (Warum Fine-Tuning + `T = 0` Halluzinationen nicht löst):** (1) **Fine-Tuning ändert Stil/Verhalten, ersetzt aber keine aktuelle Faktenbasis** und kann auf 20 PDFs sogar bestehende Fähigkeiten verzerren; (2) **Auch bei `T = 0` (Greedy Decoding) treten Halluzinationen auf**, weil das Modell bei Wissenslücken stets das statistisch wahrscheinlichste statt ein leeres Token wählt [@kalai2025hallucinate]; (3) **Bessere Lösung:** Erst **Prompt-Boundaries** (explizite Erlaubnis zur Enthaltung *„nicht belegt“*) plus **Grounding** (Artikel in `<quelle>`-Delimiter übergeben und wörtliche Quellenbelege verlangen).
+- **Zu 2 (Grounding-Architektur):** *(a) 25-seitiger Vertrag einmalig:* **Long-Context / Datei-Upload** (paßt komplett ins Kontextfenster, kein Index-Aufwand). *(b) 120-Seiten-Team-Wiki mit häufigen Änderungen:* **Markdown-Ordner mit `index.md` ohne Chunking** (sofort aktuell, 0 € Vektor-DB, vollständige Abschnitte). *(c) PDFs + SQL + Audit-Logs für mehrstufige Compliance-Fragen:* **Ontologie / Knowledge Graph (`GraphRAG`)** bzw. Hybrid-Suche über strukturierte Beziehungen.
+- **Zu 3 (Diffusion):** *(a)* Im Training läßt sich jeder beliebige Rauschzustand $z_t = \sqrt{\bar{\alpha}_t} z_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon$ in **einem einzigen geschlossenen Schritt** direkt aus dem Originalbild $z_0$ erzeugen; bei der Inferenz kennen wir $z_0$ nicht und müssen das Rauschen schrittweise aus reinem Zufallsrauschen herauslösen. *(b)* Durch `15 %` Prompt-Dropout lernt dasselbe Netz zugleich eine *unbedingte* (ohne Prompt) und eine *bedingte* (mit Prompt) Rauschschätzung, deren Differenz CFG mit Faktor $w$ verstärkt. *(c)* Typische Grenzen sind **Trainingsdaten-Memorisation** [@carlini2023extracting] (Gegenmaßnahme: Deduplizierung & Lizenz-/Prüf-Checks vor Veröffentlichung) sowie **visuelle/faktische Halluzinationen bzw. Attribute Binding** (Gegenmaßnahme: strukturierte JSON-Prompts, DiT-Architekturen & menschliche Sichtprüfung).
+- **Zu 4 (Notebook-Ergebnis):** Ganze Markdown-Abschnitte bewahren zusammenhängende Tabellen und Kennzahlen, die ein `200`-Zeichen-Chunk zerschneidet. Im 2D-DDPM liefert `guidance_w = 0.0` ungerichtete Mischformen beider Klassen, `w = 1.0–3.0` trennt die beiden Halbmonde sauber, und zu hohes `w = 6.0` drückt die Punkte übertrieben eng an den Rand (vollständiger Code in [11_grounding_und_diffusion_pytorch_loesung.ipynb](/notebooks/solutions/11_grounding_und_diffusion_pytorch_loesung.ipynb)).
+:::
 
 ---
 
 ## Literatur und weitere Links
 
-### Zitierte Literatur & Primärquellen
+*Stufe 2/3: Verifizierte Primärquellen, thematische Leseempfehlungen & interaktive Werkzeuge*
+
+### Literaturverzeichnis
+
+<!-- bibliography -->
+
+### Kommentierte Leseempfehlungen & weitere Links
 
 - **Prompting, LLMs & Halluzinationen:**
   - Alammar & Grootendorst (2024): *Hands-On Large Language Models* [@alammar2024llms] (Kap. 6 Prompt Engineering & Kap. 8 RAG).
