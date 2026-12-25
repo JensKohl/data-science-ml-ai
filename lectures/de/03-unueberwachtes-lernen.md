@@ -14,12 +14,12 @@ status: "ready"
 
 *Stufe 1: Einstieg*
 
-In **Vorlesung 2** lag die gesamte Detektivarbeit noch beim Menschen: Sie haben Rohdaten bereinigt, Kennzahlen geprüft, Diagramme entworfen und Hypothesen von Hand formuliert sowie getestet. Sobald ein Datensatz jedoch nicht mehr fünfzehn Spalten und einige tausend Zeilen umfaßt, sondern hundert Millionen Musikstücke, Millionen täglicher Kreditkartenzahlungen oder tausende hochauflösende Sensormerkmale, stößt die rein manuelle Suche an eine harte Grenze. Niemand kann hundert Millionen Lieder anhören und von Hand in Stimmungen sortieren, und keine Bank kann vorab jede erdenkliche neue Betrugsmasche als beschriftetes Trainingsbeispiel bereithalten.
+In [Vorlesung 02](/02-grundlagen-data-science/) lag die gesamte Detektivarbeit noch beim Menschen: Sie haben Rohdaten bereinigt, Kennzahlen geprüft, Diagramme entworfen und Hypothesen von Hand formuliert sowie getestet. Sobald ein Datensatz jedoch nicht mehr fünfzehn Spalten und einige tausend Zeilen umfaßt, sondern hundert Millionen Musikstücke, Millionen täglicher Kreditkartenzahlungen oder tausende hochauflösende Sensormerkmale, stößt die rein manuelle Suche an eine harte Grenze. Niemand kann hundert Millionen Lieder anhören und von Hand in Stimmungen sortieren, und keine Bank kann vorab jede erdenkliche neue Betrugsmasche als beschriftetes Trainingsbeispiel bereithalten.
 
 Genau an dieser Schwelle beginnt das **unüberwachte Lernen (*Unsupervised Learning*)**. Zum ersten Mal in diesem Kurs übernimmt der **Algorithmus selbständig** die Suche nach verborgenen Strukturen in den Daten, und zwar **ohne vorgegebene Zielwerte (*Labels* $y$)**. Sie übergeben dem Verfahren lediglich die beobachteten Merkmale $X$ und stellen ihm eine strukturelle Frage: *Welche Beobachtungen ähneln einander so stark, daß sie eine Gruppe bilden? Welche einzelnen Datenpunkte fallen völlig aus dem Rahmen? Und wie lassen sich komplexe Objekte wie Lieder, Warenkörbe oder Texte als Punkte im Raum darstellen, so daß rechnerische Nähe inhaltlicher Ähnlichkeit entspricht?*
 
 Im Alltag begegnen Ihnen unüberwachte Verfahren beinahe stündlich:
-- **Musik- und Medienempfehlungen:** Wenn Spotify Ihnen montags in *Discover Weekly* Lieder vorschlägt, die genau zu Ihrer Lern- oder Laufstimmung passen, obwohl kein Redakteur diese Titel je gemeinsam verschlagwortet hat, stecken dahinter **Embeddings** und **Clusterverfahren** auf Millionen öffentlicher Playlists [@chen2018spotify], [@barkan2016item2vec].
+- **Musik- und Medienempfehlungen:** Wenn Spotify Ihnen montags in *Discover Weekly* Lieder vorschlägt, die genau zu Ihrer Lern- oder Laufstimmung passen, obwohl kein Redakteur diese Titel je gemeinsam verschlagwortet hat, stecken dahinter **Embeddings** und **Clusterverfahren** auf Millionen öffentlicher Playlists [@chen2018spotify; @barkan2016item2vec].
 - **Betrugs- und Störungserkennung:** Wenn Ihre Bank eine ungewöhnliche Abbuchung um 3:14 Uhr nachts aus einem fremden Land sofort blockiert, hat häufig eine **Anomalieerkennung** angeschlagen, die Abweichungen vom normalen Zahlungsmuster erkennt, ohne genau diesen Betrugsfall je zuvor gesehen zu haben [@liu2008isolation].
 - **Foto-Mediatheken auf dem Smartphone:** Ihre Galerie gruppiert tausende Bilder automatisch nach denselben Gesichtern oder Orten, noch bevor Sie irgendeinen Namen eingetippt haben. Der Algorithmus findet die Gruppen; erst den Namen (*„Oma"*, *„Urlaub Lissabon"*) vergeben Sie als Mensch.
 - **Online-Handel und Warenkörbe:** Hinweise wie *„Kunden, die diesen Artikel kauften, kauften auch …"* entspringen historisch dem unüberwachten Lernen von **Assoziationsregeln** auf Millionen Kassenzetteln [@agrawal1993association].
@@ -46,14 +46,14 @@ Wie mächtig und zugleich heikel automatische Segmentierung im Alltag wirkt, zei
 - **Was kam bei der Untersuchung heraus?** In einer öffentlich erreichbaren internen Segment-Tabelle der zu Microsoft gehörenden Werbeplattform **Xandr** stießen die Journalisten auf über **650.000 kaufbare Zielgruppen-Segmente**. Neben alltäglichen Interessen wie Automarken oder Browser-Vorlieben fanden sich hochsensible Kategorien wie *„Heavy Purchasers of Pregnancy Tests"* (Häufigkäuferinnen von Schwangerschaftstests), Depressionsneigung, chronische Erkrankungen, ethnische Herkunft, Religion oder akute finanzielle Notlagen [@keegan2023xandr].
 - **Warum ist das gefährlich?** Solche Profile werden in Echtzeit-Werbeauktionen (*Real-Time Bidding*) innerhalb von Millisekunden an Höchstbietende versteigert, ohne daß Betroffene davon wissen oder falsche Zuordnungen korrigieren können. Das öffnet dem gezielten Ausnutzen menschlicher Verwundbarkeit Tür und Tor, etwa durch überteuerte Kurzzeitkredite bei Finanznot, Glücksspielwerbung bei Suchtgefährdung, unbemerkte Preisdiskriminierung oder politisches Microtargeting.
 
-Bereits im Dezember 2009 brachte der damalige Google-Vorstandschef **Eric Schmidt** in der CNBC-Dokumentation *Inside the Mind of Google* auf eine Frage zur Suchmaschinen-Privatsphäre eine Haltung auf den Punkt, die bis heute heftige Kritik von Datenschützern auslöst: *„If you have something that you don't want anyone to know, maybe you shouldn't be doing it in the first place."* [@schmidt2009privacy]. Bürgerrechtsorganisationen wie die *Electronic Frontier Foundation (EFF)* hielten dem entgegen, daß Privatsphäre kein Versteck für Fehlverhalten ist, sondern ein Grundrecht zum Schutz vor asymmetrischer Macht und ungewollter Profilbildung; ein Thema, das wir in **Vorlesung 9 (Bias, Fairness & KI-Regulierung)** systematisch vertiefen.
+Bereits im Dezember 2009 brachte der damalige Google-Vorstandschef **Eric Schmidt** in der CNBC-Dokumentation *Inside the Mind of Google* auf eine Frage zur Suchmaschinen-Privatsphäre eine Haltung auf den Punkt, die bis heute heftige Kritik von Datenschützern auslöst: *„If you have something that you don't want anyone to know, maybe you shouldn't be doing it in the first place."* [@schmidt2009privacy]. Bürgerrechtsorganisationen wie die *Electronic Frontier Foundation (EFF)* hielten dem entgegen, daß Privatsphäre kein Versteck für Fehlverhalten ist, sondern ein Grundrecht zum Schutz vor asymmetrischer Macht und ungewollter Profilbildung; ein Thema, das wir in [Vorlesung 09 (Bias, Fairness & KI-Regulierung)](/09-explainable-ai-fairness/) systematisch vertiefen.
 
 :::slides-and-book{minutes="3" subtitle="Gesellschaft & Datenschutz"}
 #### Automatische Zielgruppen-Segmentierung im Web: Der Xandr-Fall (2023)
 <div class="ml-cols-wide">
 <div class="ml-img-card">
 <img src="/figures/03-orig-xandr-segmente.png" alt="Zugeschnittener und vergrößerter Auszug aus der geleakten Xandr-Segmentliste mit Spalten Data Provider Name, Segment ID und detaillierten Zielgruppen-Bezeichnungen von Nielsen Marketing Cloud" style="background:#ffffff;padding:4px;" />
-<span><strong>Quelle:</strong> J. Keegan &amp; J. Eastwood, <em>The Markup</em> (08.06.2023): 650.000 Werbesegmente auf Microsofts Plattform Xandr [@keegan2023xandr].</span>
+<span><strong>Quelle:</strong> J. Keegan &amp; J. Eastwood, <em>The Markup</em> (08.06.2023; Bildzitat nach § 51 UrhG): 650.000 Werbesegmente auf Microsofts Plattform Xandr [@keegan2023xandr].</span>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
@@ -98,11 +98,11 @@ Nach diesem dritten Kapitel können Sie:
 
 ### Wo steht unüberwachtes Lernen in der Landkarte des Machine Learning?
 
-In **Vorlesung 1** haben Sie die Kernthese dieses Kurses kennengelernt: *Machine Learning komprimiert Daten so, daß echte Struktur erhalten bleibt und Zufallsrauschen verworfen wird* [@schmidhuber2009compression], [@domingos2012]. Innerhalb des maschinellen Lernens unterscheiden Lehrbücher wie *An Introduction to Statistical Learning (ISLP)* [@james2023islp] drei große Lernparadigmen danach, welches Rückmeldungssignal dem Algorithmus während des Trainings zur Verfügung steht:
+In [Vorlesung 01](/01-einfuehrung-und-uebersicht/) haben Sie die Kernthese dieses Kurses kennengelernt: *Machine Learning komprimiert Daten so, daß echte Struktur erhalten bleibt und Zufallsrauschen verworfen wird* [@schmidhuber2009compression; @domingos2012]. Innerhalb des maschinellen Lernens unterscheiden Lehrbücher wie *An Introduction to Statistical Learning (ISLP)* [@james2023islp] drei große Lernparadigmen danach, welches Rückmeldungssignal dem Algorithmus während des Trainings zur Verfügung steht:
 
 1. **Unüberwachtes Lernen (*Unsupervised Learning*, Fokus dieser Woche):** Der Datensatz besteht ausschließlich aus Eingabemerkmalen $X = \{x_1, x_2, \dots, x_n\}$. Es existiert **keine** Spalte $y$ mit der „richtigen Lösung" und keine Belohnung. Das Modell sucht eigenständig nach Kompression durch Gruppen, Dichte, Nachbarschaften oder gemeinsame Häufigkeiten.
-2. **Überwachtes Lernen (*Supervised Learning*, Vorlesungen 4 bis 9):** Zu jedem Beispiel $x_i$ ist ein bekannter Zielwert $y_i$ gegeben, etwa ein tatsächlicher Verkaufspreis oder die ärztlich bestätigte Diagnose *krank / gesund*. Der Algorithmus lernt eine Vorhersagefunktion $f(X) \approx y$.
-3. **Bestärkendes Lernen (*Reinforcement Learning*, Vorlesung 13):** Ein Agent trifft fortlaufend Entscheidungen in einer Umgebung (z. B. beim Go-Spiel oder beim Nachtraining großer Sprachmodelle) und optimiert seine Strategie anhand zeitverzögerter Belohnungen (*Rewards*).
+2. **Überwachtes Lernen (*Supervised Learning*, [Vorlesung 04](/04-ueberwachtes-lernen-regression/) bis [Vorlesung 09](/09-explainable-ai-fairness/)):** Zu jedem Beispiel $x_i$ ist ein bekannter Zielwert $y_i$ gegeben, etwa ein tatsächlicher Verkaufspreis oder die ärztlich bestätigte Diagnose *krank / gesund*. Der Algorithmus lernt eine Vorhersagefunktion $f(X) \approx y$.
+3. **Bestärkendes Lernen (*Reinforcement Learning*, [Vorlesung 13](/13-reinforcement-learning/)):** Ein Agent trifft fortlaufend Entscheidungen in einer Umgebung (z. B. beim Go-Spiel oder beim Nachtraining großer Sprachmodelle) und optimiert seine Strategie anhand zeitverzögerter Belohnungen (*Rewards*).
 
 Innerhalb des unüberwachten Lernens begegnen Ihnen in Wissenschaft und Unternehmenspraxis vier eng verwandte Grundaufgaben, die das folgende Schaubild zusammenfaßt:
 
@@ -180,7 +180,7 @@ Hier bezeichnet $\bar{x}_j$ den Mittelwert und $s_j$ die Standardabweichung von 
 Links auf die zwei gestrichelten senkrechten Linien zeigen: Ohne Skalierung zieht K-Means einfach vertikale Schnitte bei ca. 4.500 und 8.800 Einkommen; ob jemand 30 Tsd. oder 320 Tsd. Kredit beantragt, ist dem Algorithmus egal! Rechts nach StandardScaler: Beide Achsen formen echte 2D-Gruppen (niedriges Einkommen/kleiner Kredit, mittleres Einkommen/hoher Kredit, hohes Einkommen), und mehr als jeder vierte Antrag (160 von 583 = 27,4 %, weiße Ringe) landet in einer anderen Gruppe!
 :::
 
-*(Hinweis zu Datenqualität und Imputation: Im Rohdatensatz `Loan_Data` fehlen bei 22 der 614 Zeilen Angaben in `LoanAmount`. Wie im ursprünglichen Übungs-Notebook wurden diese Lücken zur Veranschaulichung durch den robusten Spalten-Median `128,0` Tsd. ersetzt. In einem produktiven Kreditprozeß würden Sie vorab prüfen, **warum** die Werte fehlen, und niemals blind über Trainings- und Testdaten hinweg imputieren; diesen Fallstrick namens **Data Leakage** behandeln wir ausführlich in **Vorlesung 6**.)*
+*(Hinweis zu Datenqualität und Imputation: Im Rohdatensatz `Loan_Data` fehlen bei 22 der 614 Zeilen Angaben in `LoanAmount`. Wie im ursprünglichen Übungs-Notebook wurden diese Lücken zur Veranschaulichung durch den robusten Spalten-Median `128,0` Tsd. ersetzt. In einem produktiven Kreditprozeß würden Sie vorab prüfen, **warum** die Werte fehlen, und niemals blind über Trainings- und Testdaten hinweg imputieren; diesen Fallstrick namens **Data Leakage** behandeln wir ausführlich in [Vorlesung 06](/06-modell-evaluation/).)*
 
 ### Clusteranalyse mit K-Means
 
@@ -202,7 +202,7 @@ Sie geben dem Verfahren vorab genau eine Zahl vor: die gewünschte Anzahl an Gru
 <div class="ml-cols">
 <div class="ml-img-card">
 <img src="/figures/03-orig-kmeans.gif" alt="Animation des K-Means-Algorithmus: Zufällige Startzentren wandern schrittweise durch abwechselnde Punktzuordnung und Mittelwertbildung in die Schwerpunkte der Cluster" style="max-height:265px;object-fit:contain;" />
-<span><strong>Quelle:</strong> Interaktive K-Means-Visualisierung nach Andrey Shabalin (<code>shabal.in/visuals/kmeans</code>); Algorithmus nach Lloyd (1982) [@lloyd1982kmeans] &amp; MacQueen (1967) [@macqueen1967kmeans].</span>
+<span><strong>Quelle:</strong> Interaktive K-Means-Visualisierung nach Andrey Shabalin (<code>shabal.in/visuals/kmeans</code>; Bildzitat nach § 51 UrhG); Algorithmus nach Lloyd (1982) [@lloyd1982kmeans] &amp; MacQueen (1967) [@macqueen1967kmeans].</span>
 </div>
 <div class="ml-card">
 <strong>Ablauf für vorgegebene Clusterzahl <em>k</em>:</strong>
@@ -517,9 +517,9 @@ Wie verwandelt man solche unstrukturierten Objekte überhaupt erst in sinnvolle 
   2. *Feine semantische Nuancen:* Erfaßt Stimmungen, Synonyme und implizite Ähnlichkeiten weit präziser als starre Kategorien oder Stichwortsuche.
   3. *Universeller Baustein:* Einmal gelernte Embeddings lassen sich als fertige Eingabemerkmale für spätere überwachte Modelle (**Part II & Vorlesung 7**) weiterverwenden.
 - **Nachteile & systematische Risiken:**
-  1. *Fehlende Interpretierbarkeit einzelner Achsen:* Was genau Koordinate `47` mit dem Wert `-0,31` inhaltlich bedeutet, kann kein Mensch direkt ablesen (**Vorlesung 9: Explainable AI**).
-  2. *Eingefrorene gesellschaftliche Vorurteile (Bias):* Weil Embeddings unkritisch aus historischen Texten oder Nutzerdaten lernen, bilden sie menschliche Stereotype direkt als geometrische Nähe ab, etwa geschlechtsspezifische Berufs-Assoziationen (**Vorlesung 9: Bias & Fairness**).
-  3. *Statischer Vektor & Veralten (Drift):* Klassische Verfahren wie Word2Vec/Item2Vec vergeben pro Wort oder Song nur *einen* festen Vektor (das Wort *„Bank"* erhält denselben Vektor für Parkbank und Geldinstitut!) und veralten bei neuen Trends (**Vorlesung 6: Data Drift**). Erst die **Transformer-Architektur (Vorlesung 10)** erzeugt *kontextabhängige* Embeddings, und in **Vorlesung 11** speichern wir Dokument-Embeddings in **Vektordatenbanken für RAG-Systeme**.
+  1. *Fehlende Interpretierbarkeit einzelner Achsen:* Was genau Koordinate `47` mit dem Wert `-0,31` inhaltlich bedeutet, kann kein Mensch direkt ablesen ([Vorlesung 09: Explainable AI](/09-explainable-ai-fairness/)).
+  2. *Eingefrorene gesellschaftliche Vorurteile (Bias):* Weil Embeddings unkritisch aus historischen Texten oder Nutzerdaten lernen, bilden sie menschliche Stereotype direkt als geometrische Nähe ab, etwa geschlechtsspezifische Berufs-Assoziationen ([Vorlesung 09: Bias & Fairness](/09-explainable-ai-fairness/)).
+  3. *Statischer Vektor & Veralten (Drift):* Klassische Verfahren wie Word2Vec/Item2Vec vergeben pro Wort oder Song nur *einen* festen Vektor (das Wort *„Bank"* erhält denselben Vektor für Parkbank und Geldinstitut!) und veralten bei neuen Trends ([Vorlesung 06: Data Drift](/06-modell-evaluation/)). Erst die **Transformer-Architektur ([Vorlesung 10](/10-sequenzen-transformer-llm/))** erzeugt *kontextabhängige* Embeddings, und in [Vorlesung 11](/11-generative-ai-praxis/) speichern wir Dokument-Embeddings in **Vektordatenbanken für RAG-Systeme**.
 
 :::slides-only{minutes="3" subtitle="Von Zahlentabellen zu Symbolen · Embeddings"}
 ### Embeddings: Wenn Objekte erst zu Koordinaten werden müssen
@@ -544,7 +544,7 @@ $$\max_{w_1 \in \mathbb{R}^p} \; w_1^\top \Sigma w_1 \quad \text{unter der Neben
 
 $$\Sigma w_1 = \lambda_1 w_1$$
 
-Die erste Hauptkomponente $w_1$ ist somit der **Eigenvektor zum größten Eigenwert $\lambda_1$** der Kovarianzmatrix $\Sigma$, und $\lambda_1$ gibt exakt die erklärte Varianz entlang dieser Achse an! Allgemein liefern die Top-$m$ Eigenvektoren $W_m = [w_1, \dots, w_m]$ die beste lineare Rang-$m$-Approximation der Datenmatrix (in der Praxis numerisch stabil über die Singulärwertzerlegung $Z = U S V^\top$ berechnet). Der Anteil erklärter Gesamtvarianz beträgt $\frac{\sum_{j=1}^{m}\lambda_j}{\sum_{j=1}^{p}\lambda_j}$ (vgl. *Anhang B: Mathematik*).
+Die erste Hauptkomponente $w_1$ ist somit der **Eigenvektor zum größten Eigenwert $\lambda_1$** der Kovarianzmatrix $\Sigma$, und $\lambda_1$ gibt exakt die erklärte Varianz entlang dieser Achse an! Allgemein liefern die Top-$m$ Eigenvektoren $W_m = [w_1, \dots, w_m]$ die beste lineare Rang-$m$-Approximation der Datenmatrix (in der Praxis numerisch stabil über die Singulärwertzerlegung $Z = U S V^\top$ berechnet). Der Anteil erklärter Gesamtvarianz beträgt $\frac{\sum_{j=1}^{m}\lambda_j}{\sum_{j=1}^{p}\lambda_j}$ (vgl. [Anhang B: Mathematik](/anhang-b-mathematik/)).
 
 **2. Kosinus-Ähnlichkeit vs. Euklidischer Abstand bei Embeddings:**
 Für zwei Embedding-Vektoren $u, v \in \mathbb{R}^d$ ist die Kosinus-Ähnlichkeit definiert als:
@@ -574,7 +574,7 @@ Ausgangspunkt ist eine Tabelle mit $N$ Transaktionen (Warenkörben / Kassenzette
 <div class="ml-cols">
 <div class="ml-img-card">
 <img src="/figures/03-orig-amazon-kunden.png" alt="Screenshot einer Amazon-Produktseite mit der Empfehlungsleiste Kunden, die diesen Artikel angesehen haben, haben auch angesehen" />
-<span><strong>Alltagsbeispiel:</strong> Co-Occurrence-Empfehlungen im Online-Handel; algorithmische Grundlage nach Agrawal, Imieliński &amp; Swami (1993) [@agrawal1993association].</span>
+<span><strong>Alltagsbeispiel (Amazon; Bildzitat nach § 51 UrhG):</strong> Co-Occurrence-Empfehlungen im Online-Handel; algorithmische Grundlage nach Agrawal, Imieliński &amp; Swami (1993) [@agrawal1993association].</span>
 </div>
 <div class="ml-card">
 <strong>Ziel der Market Basket Analysis:</strong>
@@ -644,7 +644,7 @@ Oben sind Zeile 9 und Zeile 15 über die volle Folienbreite sofort lesbar: Wer n
 
 *Stufe 2: Systemarchitektur at Scale & Hands-on-Praxisanalyse*
 
-In unserer zweiteiligen Case Study verbinden wir nun alle Werkzeuge dieses Kapitels: Im **ersten Teil (System Design at Scale)** untersuchen wir Schritt für Schritt, wie **Spotify** über hundert Millionen Musikstücke vollautomatisch über unüberwachte Embeddings und K-Means empfiehlt (und lösen damit unser Versprechen aus **Vorlesung 1** ein, die Kandidatensuche moderner Recommender-Systeme von innen zu öffnen). Im **zweiten Teil (Hands-on auf Echtdaten)** wechseln wir von der Streaming-Plattform in ein klassisches Handelsunternehmen und wenden Datenbereinigung, K-Means-Kundensegmentierung, Anomalieerkennung und Assoziationsregeln gemeinsam auf den offenen **UCI Online Retail**-Datensatz [@chen2015onlineretail] an.
+In unserer zweiteiligen Case Study verbinden wir nun alle Werkzeuge dieses Kapitels: Im **ersten Teil (System Design at Scale)** untersuchen wir Schritt für Schritt, wie **Spotify** über hundert Millionen Musikstücke vollautomatisch über unüberwachte Embeddings und K-Means empfiehlt (und lösen damit unser Versprechen aus [Vorlesung 01](/01-einfuehrung-und-uebersicht/) ein, die Kandidatensuche moderner Recommender-Systeme von innen zu öffnen). Im **zweiten Teil (Hands-on auf Echtdaten)** wechseln wir von der Streaming-Plattform in ein klassisches Handelsunternehmen und wenden Datenbereinigung, K-Means-Kundensegmentierung, Anomalieerkennung und Assoziationsregeln gemeinsam auf den offenen **UCI Online Retail**-Datensatz [@chen2015onlineretail] an.
 
 :::slides-only{layout="section" minutes="0.5"}
 # Case Study Teil 1: Spotify
@@ -728,7 +728,7 @@ Selbst mit kompakten 128-D-Vektoren wäre eine exakte Abstandsberechnung zwische
 Links betonen: Das Clustering läuft im echten 128-D-Raum (nicht auf dem 2D-t-SNE-Bild, das dient nur uns Menschen zur Anschauung!). Rechts zeigen: Statt 100 Millionen Abstände zu rechnen, prüft ANN nur wenige tausend Kandidaten rund um das passende Clusterzentrum und antwortet in unter 20 Millisekunden.
 :::
 
-*(Ausblick auf das reale Gesamtsystem: Um selbst einen funkelnagelneuen Song zu empfehlen, der noch in **gar keiner** Playlist liegt, kombiniert Spotify diese Playlist-Embeddings zusätzlich mit Audio-Spektrogramm-Netzen aus **Vorlesung 8** sowie einem überwachten Ranking-Modell aus **Part II & III**, das im zweiten Schritt Ihre persönliche Skip- und Hörhistorie einrechnet.)*
+*(Ausblick auf das reale Gesamtsystem: Um selbst einen funkelnagelneuen Song zu empfehlen, der noch in **gar keiner** Playlist liegt, kombiniert Spotify diese Playlist-Embeddings zusätzlich mit Audio-Spektrogramm-Netzen aus [Vorlesung 08](/08-computer-vision-cnn/) sowie einem überwachten Ranking-Modell aus Part II & III, das im zweiten Schritt Ihre persönliche Skip- und Hörhistorie einrechnet.)*
 
 :::slides-only{layout="section" minutes="0.5"}
 # Case Study Teil 2: Online Retail
@@ -899,9 +899,9 @@ Beide Seiten kurz kontrastieren: Links oben links sieht man übrigens auch zwei 
 
 ---
 
-## Zusammenfassung und Ausblick
+## Zusammenfassung
 
-*Stufe 1 bis 3: Kritische Einordnung, Selbsttest und Perspektive*
+*Stufe 1 bis 2: Kritische Einordnung & Praxisregeln*
 
 :::slides-only{layout="section" minutes="0.5"}
 # Zusammenfassung & Ausblick
@@ -910,7 +910,7 @@ Beide Seiten kurz kontrastieren: Links oben links sieht man übrigens auch zwei 
 
 ### Entdecken, nicht beweisen: Stärken und Grenzen des unüberwachten Lernens
 
-Ziehen wir am Ende von **Part I (Grundlagen: Daten & Muster)** eine nüchterne Bilanz. In älteren Praxisleitfäden liest man mitunter, unüberwachtes Lernen sei „besonders einfach anwendbar", weil man sich das mühsame Beschriften von Trainingsdaten spare. Das Gegenteil ist richtig: **Gerade weil die richtige Antwort $y$ fehlt, verlangt unüberwachtes Lernen besonders viel methodische Sorgfalt.** Ein überwachtes Modell in Vorlesung 4 wird Ihnen erbarmungslos in Euro oder Prozent anzeigen, wie stark seine Vorhersage danebenliegt; K-Means hingegen gibt *immer* bunt eingefärbte Gruppen aus, selbst auf reinem Zufallsrauschen oder unskalierten Hausnummern!
+Ziehen wir am Ende von **Part I (Grundlagen: Daten & Muster)** eine nüchterne Bilanz. In älteren Praxisleitfäden liest man mitunter, unüberwachtes Lernen sei „besonders einfach anwendbar", weil man sich das mühsame Beschriften von Trainingsdaten spare. Das Gegenteil ist richtig: **Gerade weil die richtige Antwort $y$ fehlt, verlangt unüberwachtes Lernen besonders viel methodische Sorgfalt.** Ein überwachtes Modell in [Vorlesung 04](/04-ueberwachtes-lernen-regression/) wird Ihnen erbarmungslos in Euro oder Prozent anzeigen, wie stark seine Vorhersage danebenliegt; K-Means hingegen gibt *immer* bunt eingefärbte Gruppen aus, selbst auf reinem Zufallsrauschen oder unskalierten Hausnummern!
 
 :::slides-only{minutes="3" subtitle="Kritische Bilanz"}
 ### Entdecken, nicht beweisen: Stärken & Preis des unüberwachten Lernens
@@ -948,36 +948,17 @@ Diese Gegenüberstellung schärft das kritische Urteilsvermögen: „Einfach auf
 | **4. 2D-Projektionen nur lokal deuten** | t-SNE und UMAP zeigen Nachbarschafts-Inseln, verzerren aber Inselgrößen und globale Zwischenräume. | Auf einem 2D-t-SNE-Plot Abstände abmessen oder darauf K-Means trainieren. |
 | **5. Warenkorbregeln nach Lift filtern** | Hohe *Confidence* entsteht oft allein durch allgegenwärtige Bestseller oder Versandgebühren (`POSTAGE`). | Regeln ausschließlich nach *Confidence* sortieren und Trivialitäten empfehlen. |
 
-### Selbsttest und Übungen
+---
 
-Prüfen Sie Ihr Verständnis entlang der drei Schwierigkeitsstufen:
+## Ausblick
 
-- **Stufe 1 (Verständnis):**
-  1. Was unterscheidet **unüberwachtes Lernen** grundlegend von überwachtem Lernen, und warum kann ein Smartphone Gesichter zwar automatisch gruppieren, aber nicht von selbst benennen?
-  2. Warum dominiert auf den unskalierten Kreditdaten das Monatseinkommen zu **99,9 %** den euklidischen Abstand, und wie behebt die **z-Score-Standardisierung** dieses Problem?
-  3. Erklären Sie am `POSTAGE`-Beispiel aus dem Online-Retail-Datensatz, warum eine Assoziationsregel mit **95,8 % Confidence** trotzdem praktisch nutzlos sein kann und welche Kennzahl den Irrtum aufdeckt.
-- **Stufe 2 (Anwendung):**
-  4. Öffnen Sie das interaktive Experiment (`03_clustering_skalierung.py`) im Abschnitt *Detaillierung*. Stellen Sie $k = 4$ ein, lassen Sie K-Means einmal **ohne** und einmal **mit** Skalierung bis zum Ende laufen und vergleichen Sie die Clustergrößen sowie die Form der Gruppen im Streudiagramm. Wechseln Sie anschließend auf Reiter 2 (*Isolation Forest*) und vergleichen Sie `2 %` mit `12 %` erwartetem Anomalie-Anteil.
-  5. Welches unüberwachte Verfahren wählen Sie jeweils und warum: (a) GPS-Standorte von Leihrollern in einer Stadt entlang gewundener Uferstraßen gruppieren und falsch abgestellte Einzelroller im Park als Rauschen markieren; (b) 10.000 Sensormessungen einer Turbine ohne vorherige Schadensbeispiele auf plötzliche Fehlfunktionen überwachen; (c) 50 stark korrelierte Fragebogen-Items einer psychologischen Studie linear auf drei Hauptfaktoren verdichten?
-- **Stufe 3 (Vertiefung & kritische Systemanalyse):**
-  6. Ein Datenanalyst projiziert 50.000 Kundenprofile mit 80 Spalten per **t-SNE** auf zwei Dimensionen, führt anschließend auf diesen zwei t-SNE-Koordinaten **K-Means mit $k = 5$** aus und berichtet dem Vorstand: *„Gruppe A und Gruppe B liegen im Plot doppelt so weit auseinander wie Gruppe A und C; außerdem ist Gruppe D vom Durchmesser her unser homogenstes Segment."* Benennen Sie **drei methodische Fehler** in dieser Argumentation und schlagen Sie eine saubere Pipeline vor.
-
-:::vertiefung{title="Lösungshinweise zum Selbsttest"}
-1. **Unüberwacht vs. überwacht & Foto-App:** Im unüberwachten Lernen existieren nur Eingabemerkmale $X$ ohne Zielwerte $y$. Die Foto-App berechnet für jedes Gesicht ein hochdimensionales Embedding und faßt nahe Vektoren zu Clustern (`Person 1`, `Person 2`) zusammen; welcher reale Name zu `Person 1` gehört, steckt nicht in den Pixeln und muß erst vom Menschen als Etikett ergänzt werden.
-2. **99,9 % Einkommensdominanz & z-Score:** Weil im euklidischen Abstand Differenzen quadriert werden ($\Delta \text{Einkommen}^2 \approx 2.000^2 = 4.000.000$ vs. $\Delta \text{Kredit}^2 \approx 100^2 = 10.000$), übertönt die Spalte mit den größeren Zahlenwerten alle anderen. Die z-Score-Standardisierung $z_{i,j} = (x_{i,j} - \bar{x}_j)/s_j$ bringt jede Spalte auf Mittelwert $0$ und Standardabweichung $1$, so daß Abweichungen fair in Standardabweichungen gemessen werden.
-3. **Confidence-Falle (`POSTAGE`):** `Confidence(A -> B) = P(B | A)` mißt nur, wie oft `POSTAGE` auftritt, *wenn* `Snack Boxes` gekauft wurden (95,8 %). Da `POSTAGE` aber bereits in 81,8 % *aller* deutschen Bestellungen enthalten ist, lag die Grundwahrscheinlichkeit vorher schon fast genauso hoch. Erst der **Lift** $= 0{,}958 / 0{,}818 = 1{,}17$ (nahe $1{,}0$) deckt auf, daß fast keine zusätzliche Kaufaffinität vorliegt.
-4. **Interaktives Experiment:** Ohne Skalierung bei $k = 4$ entstehen vier rein vertikale Einkommensbänder (mit einer sehr großen Gruppe links und einer winzigen rechts). Mit aktivierter Standardisierung teilen sich auch mittlere Einkommen sauber in niedrige vs. hohe Kreditsummen auf. In Reiter 2 schneidet der Regler exakt die eingestellten `2 %` (~12 Punkte) bzw. `12 %` (~74 Punkte) der kürzesten Pfadlängen ab: Die Zahl der markierten Ausreißer folgt direkt Ihrer Vorgabe `contamination`.
-5. **Verfahrenswahl:** (a) **DBSCAN**, weil Uferstraßen nicht-konvexe, langgezogene Formen bilden und Einzelroller im Park als Rauschen (`-1`) erkannt werden sollen; (b) **Isolation Forest**, weil er schnell in vielen Dimensionen seltene Abweichungen ohne gelabelte Schadenshistorie isoliert; (c) **Hauptkomponentenanalyse (PCA)** nach Standardisierung, weil sie korrelierte Variablen linear entlang maximaler Varianz auf wenige orthogonale Hauptachsen komprimiert.
-6. **Drei Fehler der t-SNE-Pipeline:** (1) *Globale Abstände überinterpretiert:* In t-SNE sind große Zwischenräume zwischen getrennten Inseln nicht metrisch vergleichbar („doppelt so weit" ist falsch). (2) *Inselgröße überinterpretiert:* t-SNE gleicht lokale Dichten künstlich an; der optische Durchmesser verrät nicht die wahre Streuung eines Segments. (3) *Clustering auf 2D-t-SNE:* t-SNE kann durch Zufallsrauschen und den `perplexity`-Parameter Schein-Inseln erzeugen. *Saubere Pipeline:* Merkmale sinnvoll transformieren und mit `StandardScaler` skalieren $\rightarrow$ ggf. moderate lineare Vorverdichtung mit **PCA** (z. B. auf 15–20 Hauptkomponenten mit > 90 % erklärter Varianz) $\rightarrow$ **K-Means / DBSCAN** in diesem Raum berechnen und mit Silhouette + Fachprofilen validieren $\rightarrow$ t-SNE/UMAP erst *ganz am Ende* ausschließlich zur 2D-Visualisierung einfärben.
-:::
-
-### Ausblick (über Vorlesungsniveau hinaus)
+*Über Vorlesungsniveau hinaus & Start in Part II*
 
 Zwei moderne Entwicklungen haben die Grundideen dieser Vorlesung zum Motor der heutigen KI-Revolution gemacht:
-- **Self-Supervised Learning & Contrastive Embeddings:** Große Sprachmodelle (VL 10) und moderne Bild-Text-Modelle wie *CLIP* starten ihr Training nicht mit Millionen teurer Hand-Labels, sondern wandeln unbeschriftete Rohdaten in Milliarden kleiner Lücken- oder Nachbarschaftsaufgaben um (*„Welches Wort folgt im Kontext?"*, *„Welches Bild und welche Bildunterschrift gehören im Embedding-Raum eng zusammen?"*). Das ist die direkte Skalierung des *Word2Vec*- und *Item2Vec*-Prinzips auf tiefe Transformer-Architekturen.
-- **Vektordatenbanken (*Vector Databases*) & Retrieval-Augmented Generation (RAG):** Weil sich heute nicht nur Songs, sondern ganze Fachbücher, PDFs, Verträge und Bilder als hochdimensionale Embeddings speichern lassen, nutzen moderne Unternehmens-KI-Systeme genau dieselbe **Approximate-Nearest-Neighbor-Suche** wie Spotify (z. B. *HNSW*-Graphen oder produktquantisierte K-Means-Indizes in *FAISS*, *pgvector* oder *Qdrant*), um einem Sprachmodell in Millisekunden die relevantesten Textpassagen herauszusuchen (**Vorlesung 11**).
+- **Self-Supervised Learning & Contrastive Embeddings:** Große Sprachmodelle ([Vorlesung 10](/10-sequenzen-transformer-llm/)) und moderne Bild-Text-Modelle wie *CLIP* starten ihr Training nicht mit Millionen teurer Hand-Labels, sondern wandeln unbeschriftete Rohdaten in Milliarden kleiner Lücken- oder Nachbarschaftsaufgaben um (*„Welches Wort folgt im Kontext?"*, *„Welches Bild und welche Bildunterschrift gehören im Embedding-Raum eng zusammen?"*). Das ist die direkte Skalierung des *Word2Vec*- und *Item2Vec*-Prinzips auf tiefe Transformer-Architekturen.
+- **Vektordatenbanken (*Vector Databases*) & Retrieval-Augmented Generation (RAG):** Weil sich heute nicht nur Songs, sondern ganze Fachbücher, PDFs, Verträge und Bilder als hochdimensionale Embeddings speichern lassen, nutzen moderne Unternehmens-KI-Systeme genau dieselbe **Approximate-Nearest-Neighbor-Suche** wie Spotify (z. B. *HNSW*-Graphen oder produktquantisierte K-Means-Indizes in *FAISS*, *pgvector* oder *Qdrant*), um einem Sprachmodell in Millisekunden die relevantesten Textpassagen herauszusuchen ([Vorlesung 11](/11-generative-ai-praxis/)).
 
-Damit schließen wir **Part I (Grundlagen: Daten & Muster)** ab. In **Vorlesung 4 (Überwachtes Lernen I: Regression)** schlagen wir das nächste große Kapitel auf: Was wird möglich, wenn wir zu unseren Merkmalen $X$ tatsächlich die **wahre Zielgröße $y$ kennen** (etwa Immobilienpreise, Umsätze oder Diagnosen), und über welchen universellen Mechanismus *lernt* eine Maschine aus ihren eigenen Vorhersagefehlern?
+Damit schließen wir **Part I (Grundlagen: Daten & Muster)** ab. In [Vorlesung 04 (Überwachtes Lernen I: Regression)](/04-ueberwachtes-lernen-regression/) schlagen wir das nächste große Kapitel auf: Was wird möglich, wenn wir zu unseren Merkmalen $X$ tatsächlich die **wahre Zielgröße $y$ kennen** (etwa Immobilienpreise, Umsätze oder Diagnosen), und über welchen universellen Mechanismus *lernt* eine Maschine aus ihren eigenen Vorhersagefehlern?
 
 :::slides-only{minutes="3" subtitle="Ausblick & Start in Part II"}
 ### Ausblick & Nächste Woche (Vorlesung 4: Überwachtes Lernen I)
@@ -1006,13 +987,40 @@ Part I rund abschließen: VL 01 hat den Systemrahmen gespannt, VL 02 das menschl
 
 ---
 
+## Selbsttest und Übungen
+
+*Stufe 1 bis 3: Verständnis, Anwendung & Systemanalyse*
+
+Prüfen Sie Ihr Verständnis entlang der drei Schwierigkeitsstufen:
+
+- **Stufe 1 (Verständnis):**
+  1. Was unterscheidet **unüberwachtes Lernen** grundlegend von überwachtem Lernen, und warum kann ein Smartphone Gesichter zwar automatisch gruppieren, aber nicht von selbst benennen?
+  2. Warum dominiert auf den unskalierten Kreditdaten das Monatseinkommen zu **99,9 %** den euklidischen Abstand, und wie behebt die **z-Score-Standardisierung** dieses Problem?
+  3. Erklären Sie am `POSTAGE`-Beispiel aus dem Online-Retail-Datensatz, warum eine Assoziationsregel mit **95,8 % Confidence** trotzdem praktisch nutzlos sein kann und welche Kennzahl den Irrtum aufdeckt.
+- **Stufe 2 (Anwendung):**
+  4. Öffnen Sie das interaktive Experiment (`03_clustering_skalierung.py`) im Abschnitt *Detaillierung*. Stellen Sie $k = 4$ ein, lassen Sie K-Means einmal **ohne** und einmal **mit** Skalierung bis zum Ende laufen und vergleichen Sie die Clustergrößen sowie die Form der Gruppen im Streudiagramm. Wechseln Sie anschließend auf Reiter 2 (*Isolation Forest*) und vergleichen Sie `2 %` mit `12 %` erwartetem Anomalie-Anteil.
+  5. Welches unüberwachte Verfahren wählen Sie jeweils und warum: (a) GPS-Standorte von Leihrollern in einer Stadt entlang gewundener Uferstraßen gruppieren und falsch abgestellte Einzelroller im Park als Rauschen markieren; (b) 10.000 Sensormessungen einer Turbine ohne vorherige Schadensbeispiele auf plötzliche Fehlfunktionen überwachen; (c) 50 stark korrelierte Fragebogen-Items einer psychologischen Studie linear auf drei Hauptfaktoren verdichten?
+- **Stufe 3 (Vertiefung & kritische Systemanalyse):**
+  6. Ein Datenanalyst projiziert 50.000 Kundenprofile mit 80 Spalten per **t-SNE** auf zwei Dimensionen, führt anschließend auf diesen zwei t-SNE-Koordinaten **K-Means mit $k = 5$** aus und berichtet dem Vorstand: *„Gruppe A und Gruppe B liegen im Plot doppelt so weit auseinander wie Gruppe A und C; außerdem ist Gruppe D vom Durchmesser her unser homogenstes Segment."* Benennen Sie **drei methodische Fehler** in dieser Argumentation und schlagen Sie eine saubere Pipeline vor.
+
+:::vertiefung{title="Lösungshinweise zum Selbsttest (alle 6 Aufgaben)"}
+1. **Unüberwacht vs. überwacht & Foto-App:** Im unüberwachten Lernen existieren nur Eingabemerkmale $X$ ohne Zielwerte $y$. Die Foto-App berechnet für jedes Gesicht ein hochdimensionales Embedding und faßt nahe Vektoren zu Clustern (`Person 1`, `Person 2`) zusammen; welcher reale Name zu `Person 1` gehört, steckt nicht in den Pixeln und muß erst vom Menschen als Etikett ergänzt werden.
+2. **99,9 % Einkommensdominanz & z-Score:** Weil im euklidischen Abstand Differenzen quadriert werden ($\Delta \text{Einkommen}^2 \approx 2.000^2 = 4.000.000$ vs. $\Delta \text{Kredit}^2 \approx 100^2 = 10.000$), übertönt die Spalte mit den größeren Zahlenwerten alle anderen. Die z-Score-Standardisierung $z_{i,j} = (x_{i,j} - \bar{x}_j)/s_j$ bringt jede Spalte auf Mittelwert $0$ und Standardabweichung $1$, so daß Abweichungen fair in Standardabweichungen gemessen werden.
+3. **Confidence-Falle (`POSTAGE`):** `Confidence(A -> B) = P(B | A)` mißt nur, wie oft `POSTAGE` auftritt, *wenn* `Snack Boxes` gekauft wurden (95,8 %). Da `POSTAGE` aber bereits in 81,8 % *aller* deutschen Bestellungen enthalten ist, lag die Grundwahrscheinlichkeit vorher schon fast genauso hoch. Erst der **Lift** $= 0{,}958 / 0{,}818 = 1{,}17$ (nahe $1{,}0$) deckt auf, daß fast keine zusätzliche Kaufaffinität vorliegt.
+4. **Interaktives Experiment:** Ohne Skalierung bei $k = 4$ entstehen vier rein vertikale Einkommensbänder (mit einer sehr großen Gruppe links und einer winzigen rechts). Mit aktivierter Standardisierung teilen sich auch mittlere Einkommen sauber in niedrige vs. hohe Kreditsummen auf. In Reiter 2 schneidet der Regler exakt die eingestellten `2 %` (~12 Punkte) bzw. `12 %` (~74 Punkte) der kürzesten Pfadlängen ab: Die Zahl der markierten Ausreißer folgt direkt Ihrer Vorgabe `contamination`.
+5. **Verfahrenswahl:** (a) **DBSCAN**, weil Uferstraßen nicht-konvexe, langgezogene Formen bilden und Einzelroller im Park als Rauschen (`-1`) erkannt werden sollen; (b) **Isolation Forest**, weil er schnell in vielen Dimensionen seltene Abweichungen ohne gelabelte Schadenshistorie isoliert; (c) **Hauptkomponentenanalyse (PCA)** nach Standardisierung, weil sie korrelierte Variablen linear entlang maximaler Varianz auf wenige orthogonale Hauptachsen komprimiert.
+6. **Drei Fehler der t-SNE-Pipeline:** (1) *Globale Abstände überinterpretiert:* In t-SNE sind große Zwischenräume zwischen getrennten Inseln nicht metrisch vergleichbar („doppelt so weit" ist falsch). (2) *Inselgröße überinterpretiert:* t-SNE gleicht lokale Dichten künstlich an; der optische Durchmesser verrät nicht die wahre Streuung eines Segments. (3) *Clustering auf 2D-t-SNE:* t-SNE kann durch Zufallsrauschen und den `perplexity`-Parameter Schein-Inseln erzeugen. *Saubere Pipeline:* Merkmale sinnvoll transformieren und mit `StandardScaler` skalieren $\rightarrow$ ggf. moderate lineare Vorverdichtung mit **PCA** (z. B. auf 15–20 Hauptkomponenten mit > 90 % erklärter Varianz) $\rightarrow$ **K-Means / DBSCAN** in diesem Raum berechnen und mit Silhouette + Fachprofilen validieren $\rightarrow$ t-SNE/UMAP erst *ganz am Ende* ausschließlich zur 2D-Visualisierung einfärben.
+:::
+
+---
+
 ## Literatur und weitere Links
 
-### Verifizierte Quellen (IEEE)
+### Literaturverzeichnis
 
 <!-- bibliography -->
 
-**Leseempfehlungen zur Einordnung:**
+### Kommentierte Leseempfehlungen & weitere Links
 - **Lehrbuch-Einstieg (Open Access):** *James, Witten, Hastie, Tibshirani & Taylor (2023, ISLP, Kapitel 12: Unsupervised Learning)* [@james2023islp] erklärt PCA, K-Means und hierarchisches Clustering mit klaren Python-Beispielen und ist auf `statlearning.com` kostenlos abrufbar.
 - **Klassiker zu Clustering & Gütemaßen:** *Lloyd (1982)* [@lloyd1982kmeans] und *MacQueen (1967)* [@macqueen1967kmeans] sind die beiden Ursprungspublikationen zu K-Means; *Arthur & Vassilvitskii (2007)* [@arthur2007kmeanspp] begründen die heute übliche `k-means++`-Initialisierung; *Thorndike (1953)* [@thorndike1953elbow] legte den Grundstein der Ellbogen-Heuristik, *Rousseeuw (1987)* [@rousseeuw1987silhouettes] führte die Silhouetten-Analyse ein, und *Ester et al. (1996)* [@ester1996dbscan] präsentierten DBSCAN für beliebig geformte Cluster mit Rauschen.
 - **Anomalieerkennung, Projektion, Embeddings & Warenkörbe:** *Liu, Ting & Zhou (2008)* [@liu2008isolation] ist das überraschend leicht lesbare Originalpaper zum Isolation Forest; *Pearson (1901)* [@pearson1901pca], *van der Maaten & Hinton (2008)* [@vandermaaten2008tsne] und *McInnes, Healy & Melville (2018)* [@mcinnes2018umap] bilden das Fundament für PCA, t-SNE und UMAP (illustriert auf dem UCI-Zifferndatensatz von *Alpaydin & Kaynak, 1998* [@alpaydin1998digits]); *Mikolov et al. (2013)* [@mikolov2013word2vec], *Barkan & Koenigstein (2016)* [@barkan2016item2vec] und *Chen et al. (2018)* [@chen2018spotify] zeigen den Weg von Wort- zu Song-Embeddings; *Agrawal, Imieliński & Swami (1993)* [@agrawal1993association] begründeten die Warenkorbanalyse (erprobt auf *Chens UCI Online Retail Datensatz* [@chen2015onlineretail]), und *Keegan & Eastwood (2023)* [@keegan2023xandr] dokumentieren am Xandr-Fall die gesellschaftliche Kehrseite automatischer Profilbildung.

@@ -18,7 +18,7 @@ Stellen Sie sich vor, ein Software-Anbieter präsentiert einer Bank ein neues KI
 
 Rechnen wir kurz nach: Wenn im Alltag nur `1 %` aller Kartenzahlungen betrügerisch sind (bzw. nur `1 %` aller Getesteten die seltene Krankheit trägt) und `99 %` unauffällig sind, dann erreicht ein Programm aus einer einzigen Codezeile (`gib immer „unauffällig" zurück`) ebenfalls exakt **`99,0 %` Genauigkeit**, ohne jemals einen einzigen Betrugsfall oder eine einzige kranke Person zu erkennen. Selbst im umgekehrten Fall gilt: Wenn ein Test tatsächlich `99 %` aller Kranken erkennt und bei `95 %` aller Gesunden Entwarnung gibt, sind bei einer seltenen `1-%`-Erkrankung am Ende **fünf von sechs positiven Alarmen Fehlalarme** (**Prävalenz-Falle / *Base-Rate Fallacy*** [@eddy1982clinical; @gigerenzer1995frequencies]).
 
-Genau an einer solchen Frage hatten wir **Vorlesung 5** beendet: Auf unserem Krankenhaus-Datensatz (`krankenhaus.csv`, 4.412 Patienten [@sadikin2020ehr]) übertraf der **Random Forest** mit **`76,0 %` Test-Genauigkeit** alle einfachen Verfahren deutlich. Doch bei der voreingestellten Standardschwelle `0,50` übersah selbst dieses Modell **`35,3 %` aller stationär behandlungsbedürftigen Patienten** (`189` von `535` stationären Fällen in der Testmenge). Wer Modelle nur nach einer einzelnen Prozentzahl beurteilt oder ein Trainingsprotokoll ungeprüft übernimmt, riskiert in der Praxis teure oder folgenreiche Fehlentscheidungen [@domingos2012; @kapoor2023leakage].
+Genau an einer solchen Frage hatten wir [Vorlesung 05](/05-ueberwachtes-lernen-klassifikation/) beendet: Auf unserem Krankenhaus-Datensatz (`krankenhaus.csv`, 4.412 Patienten [@sadikin2020ehr]) übertraf der **Random Forest** mit **`76,0 %` Test-Genauigkeit** alle einfachen Verfahren deutlich. Doch bei der voreingestellten Standardschwelle `0,50` übersah selbst dieses Modell **`35,3 %` aller stationär behandlungsbedürftigen Patienten** (`189` von `535` stationären Fällen in der Testmenge). Wer Modelle nur nach einer einzelnen Prozentzahl beurteilt oder ein Trainingsprotokoll ungeprüft übernimmt, riskiert in der Praxis teure oder folgenreiche Fehlentscheidungen [@domingos2012; @kapoor2023leakage].
 
 - **Medizin & Psychologie:** Ein übersehener Befund (*False Negative*) hat ganz andere Folgen als eine vorsorgliche Zweituntersuchung (*False Positive*); zudem hängt die Zuverlässigkeit jedes positiven Testergebnisses stark von der Grundhäufigkeit (*Prävalenz*) ab, wie wir heute auch am Beispiel von **Corona-Schnelltests** sehen werden [@eddy1982clinical].
 - **Wirtschaft, Marketing & Finanzen:** Im Direktmarketing kostet ein vergeblicher Telefonanruf wenige Euro, während ein gewonnener Festgeldvertrag ein Vielfaches einbringt [@moro2014bank]. Umgekehrt wiegt ein unentdeckter Kreditausfall schwerer als mehrere abgelehnte Grenzfälle.
@@ -72,7 +72,7 @@ Nach diesem sechsten Kapitel (dem Abschluß von **Part II: Klassisches Machine L
 
 Wenn ein Machine-Learning-System in der Praxis scheitert, liegt die Ursache fast nie daran, daß ein ML-Algorithmus, wie beispielsweise aus `scikit-learn`, intern falsch gerechnet hätte. Vielmehr entstehen **systematische Verzerrungen und methodische Fehler** an den Übergängen zwischen den fünf Phasen des Lebenszyklus [@suresh2021harm; @kapoor2023leakage] (Abbildung 2):
 
-1. **Beim Datensammeln (Phase 1):** Fehlen relevante Gruppen oder sind nur erfolgreiche Fälle in der Datenbank erhalten (*Selection* und *Survivorship Bias* aus **Vorlesung 2**), lernt das Modell auf einer verzerrten Stichprobe. Ist die gesuchte Zielklasse zudem sehr selten (z. B. `1 %` Betrug oder Krankheit), bereitet das bereits zwei spätere Bewertungsfehler vor.
+1. **Beim Datensammeln (Phase 1):** Fehlen relevante Gruppen oder sind nur erfolgreiche Fälle in der Datenbank erhalten (*Selection* und *Survivorship Bias* aus [Vorlesung 02](/02-grundlagen-data-science/)), lernt das Modell auf einer verzerrten Stichprobe. Ist die gesuchte Zielklasse zudem sehr selten (z. B. `1 %` Betrug oder Krankheit), bereitet das bereits zwei spätere Bewertungsfehler vor.
 2. **Beim Aufbereiten & Aufteilen (Phase 2):** Hier entsteht **Data Leakage (*Datenleck*)** [@kaufman2012leakage]: Fließt Wissen aus den Testdaten oder aus der Zukunft (wie die Gesprächsdauer `duration` *nach* einem Werbeanruf) unbemerkt in das Training ein, liefert das Modell auf den Testdaten scheinbar hervorragende Werte, versagt aber im echten Einsatz.
 3. **Beim Trainieren & Tunen (Phase 3):** Ein zu einfaches, starres Modell übersieht das Grundmuster (**Underfitting**); ein zu komplexes Modell ohne Begrenzung seiner Freiheitsgrade (etwa ein beliebig tiefer Entscheidungsbaum) lernt zufälliges Rauschen auswendig (**Overfitting**). Und wer wiederholt an Hyperparametern dreht und jedes Mal auf dieselbe Testmenge schaut, paßt sein Modell schrittweise an genau diese Testdaten an.
 4. **Beim Evaluieren & Entscheiden (Phase 4):** Hier drohen drei klassische Fehlurteile:
@@ -95,7 +95,7 @@ Diese Übersicht strukturiert die gesamte Vorlesung: Phase 1 ist aus Vorlesung 0
 
 ### Generalisierung: Das Zielscheiben-Modell und die Bias-Varianz-Kurve
 
-Knüpfen wir an unsere **Kernthese des Kurses** aus Vorlesung 1 an: *Machine Learning bedeutet, Muster in Daten so zu komprimieren, daß sie auf unbekannte Fälle generalisieren [@schmidhuber2009compression; @domingos2012].* Wenn ein Modell auf neuen Daten danebenliegt, setzt sich sein Gesamtfehler (neben unvermeidbarem Zufallsrauschen in den Daten selbst) aus zwei grundverschiedenen Fehlerarten zusammen, die sich am bekannten **Zielscheiben-Modell** nach **Scott Fortmann-Roe (2012)** [@fortmannroe2012biasvariance] sofort unterscheiden lassen (Abbildung 3):
+Knüpfen wir an unsere **Kernthese des Kurses** aus [Vorlesung 01](/01-einfuehrung-und-uebersicht/) an: *Machine Learning bedeutet, Muster in Daten so zu komprimieren, daß sie auf unbekannte Fälle generalisieren [@schmidhuber2009compression; @domingos2012].* Wenn ein Modell auf neuen Daten danebenliegt, setzt sich sein Gesamtfehler (neben unvermeidbarem Zufallsrauschen in den Daten selbst) aus zwei grundverschiedenen Fehlerarten zusammen, die sich am bekannten **Zielscheiben-Modell** nach **Scott Fortmann-Roe (2012)** [@fortmannroe2012biasvariance] sofort unterscheiden lassen (Abbildung 3):
 
 - **Bias (*systematische Verzerrung*):** Wie weit liegt das Modell *im Durchschnitt* neben dem wahren Muster im Zentrum der Zielscheibe? Ein **hoher Bias** entsteht, wenn das Modell zu einfach und zu starr gebaut ist (**Underfitting**, z. B. eine Gerade auf einer Kurve): Selbst wenn wir es zehnmal auf frischen Stichproben neu trainieren, treffen alle Schüsse eng gebündelt denselben falschen Fleck abseits der Mitte (Abbildung 3, unten links).
 - **Varianz (*Stichproben-Empfindlichkeit / Streuung*):** Wie stark springen die Vorhersagen hin und her, wenn man das Modell auf einer leicht veränderten Trainingsstichprobe neu trainiert? Eine **hohe Varianz** entsteht, wenn ein Modell zu komplex gewählt wird (**Overfitting**, z. B. ein sehr tiefer Einzelbaum ohne Tiefenbegrenzung): Es paßt sich jedem zufälligen Ausreißer seiner jeweiligen Trainingsdaten an, so daß die Treffer weit über die gesamte Scheibe verstreut liegen (Abbildung 3, oben rechts) [@fortmannroe2012biasvariance; @james2023islp].
@@ -228,7 +228,7 @@ Anschauliches Bild nach Bergstra & Bengio (2012): Auf einem 3x3-Gitter testen 9 
 Unter **Data Leakage (*Datenleck*)** versteht man jedes unbeabsichtigte Einfließen von Informationen in das Training, die zum realen Vorhersagezeitpunkt noch gar nicht verfügbar sind [@kaufman2012leakage; @kapoor2023leakage]. Besonders tückisch ist dabei: **Data Leakage erzeugt keine Fehlermeldung im Code, sondern künstlich überhöhte Genauigkeitswerte auf Trainings- und Testdaten.** Drei Hauptformen treten regelmäßig auf:
 
 1. **Vorverarbeitungs-Leck (*Preprocessing Leakage*):** Mittelwert und Streuung (`StandardScaler`), Lücken-Ersatzwerte (`SimpleImputer`), Merkmalsauswahl oder künstliche Minderheits-Beispiele (`SMOTE`) werden **auf der gesamten Tabelle `X` vor `train_test_split` berechnet**. Dadurch fließen Verteilung und Ausreißer von `X_test` in das Training ein [@james2023islp; @kapoor2023leakage].
-   - *Warum genügt es nicht, `X_train` einmal von Hand zu skalieren, statt eine `Pipeline` zu bauen?* Auf einem einzelnen Train/Test-Split funktioniert `scaler.fit_transform(X_train)` gefolgt von `scaler.transform(X_test)` tatsächlich fehlerfrei. Sobald Sie aber **5-Fold Cross-Validation** (`cross_val_score` oder `RandomizedSearchCV`) aufrufen, teilt Python `X_train` intern fünfmal neu in je vier Trainingsfalten und eine Validierungsfalte auf! Haben Sie ganz `X_train` vorher von Hand skaliert, steckt die jeweilige Validierungsfalte bereits im Mittelwert der Trainingsfalten. Nur eine **`scikit-learn`-`Pipeline`** führt `fit` automatisch **getrennt innerhalb jeder einzelnen Falte** nur auf den vier aktiven Trainingsfalten aus (vgl. **Anhang A**)!
+   - *Warum genügt es nicht, `X_train` einmal von Hand zu skalieren, statt eine `Pipeline` zu bauen?* Auf einem einzelnen Train/Test-Split funktioniert `scaler.fit_transform(X_train)` gefolgt von `scaler.transform(X_test)` tatsächlich fehlerfrei. Sobald Sie aber **5-Fold Cross-Validation** (`cross_val_score` oder `RandomizedSearchCV`) aufrufen, teilt Python `X_train` intern fünfmal neu in je vier Trainingsfalten und eine Validierungsfalte auf! Haben Sie ganz `X_train` vorher von Hand skaliert, steckt die jeweilige Validierungsfalte bereits im Mittelwert der Trainingsfalten. Nur eine **`scikit-learn`-`Pipeline`** führt `fit` automatisch **getrennt innerhalb jeder einzelnen Falte** nur auf den vier aktiven Trainingsfalten aus (vgl. [Anhang A](/anhang-a-python-marimo/))!
 2. **Zielvariablen-Leck aus der Zukunft (*Target Leakage*):** Eine Spalte enthält Informationen, die erst *während* oder *nach* dem vorherzusagenden Ereignis entstehen [@kaufman2012leakage]. In unserem Bank-Direktmarketing-Datensatz ist das die Spalte **`duration`** (Dauer des geführten Telefonats in Sekunden [@moro2014bank]): Bevor das Callcenter entscheidet, wen es anruft, steht die Gesprächsdauer noch gar nicht fest; lange Telefonate spiegeln bereits das Verkaufsgespräch wider.
 3. **Zeitliches, Gruppen- oder Duplikat-Leck (*Temporal / Group / Duplicate Leakage*):** Doppelte Zeilen oder mehrere Messungen derselben Person landen gleichzeitig in `X_train` und `X_test`, oder zukünftige Marktdaten (etwa das Zinsniveau von 2010) stehen durch einen Zufalls-Split schon beim Training für das Jahr 2008 bereit.
 
@@ -347,7 +347,7 @@ Stellt man Vorhersage (`0` oder `1`) und tatsächliche Klasse (`0` oder `1`) in 
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
 <img src="/figures/06-orig-schwangerschaft-konfusionsmatrix.jpeg" class="ml-book-tall" alt="Viergeteilte Illustration der Konfusionsmatrix am Beispiel einer Schwangerschaftsuntersuchung nach Paul D. Ellis: Links oben True Negative (Arzt sagt männlichem Patienten: You're not pregnant), rechts oben False Positive / Type 1 Error (Arzt sagt männlichem Patienten: You're pregnant), links unten False Negative / Type 2 Error (Ärztin sagt hochschwangerer Patientin: You're not pregnant), rechts unten True Positive (Ärztin sagt hochschwangerer Patientin: You're pregnant)" style="max-height:208px;width:auto;background:#ffffff;padding:4px;border-radius:6px;" />
-<span style="font-size:0.72rem;line-height:1.22;"><strong>Quelle:</strong> Fehler 1. und 2. Art nach P. D. Ellis, <em>Effect Size FAQs / The Essential Guide to Effect Sizes</em> (2010) [@ellis2010effectsize].</span>
+<span style="font-size:0.72rem;line-height:1.22;"><strong>Quelle:</strong> Fehler 1. und 2. Art nach P. D. Ellis, <em>Effect Size FAQs / The Essential Guide to Effect Sizes</em> (2010; Bildzitat nach § 51 UrhG) [@ellis2010effectsize].</span>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
@@ -424,24 +424,24 @@ Beide Brüche haben denselben Zähler TP = 346: Beim Recall steht unten die Gesa
 
 ### Wie senkt man den Schwellenwert konkret? Das Klinik-Problem aus VL 05 lösen
 
-Wie verändern wir nun konkret den Entscheidungsschwellenwert eines bereits trainierten Modells, um die `189` übersehenen Notfälle aus Vorlesung 5 deutlich zu senken?
+Wie verändern wir nun konkret den Entscheidungsschwellenwert eines bereits trainierten Modells, um die `189` übersehenen Notfälle aus [Vorlesung 05](/05-ueberwachtes-lernen-klassifikation/) deutlich zu senken?
 - Der Standardbefehl `rf.predict(X_test)` nutzt intern starr die Grenze `0,50`.
-- Statt dessen lesen wir über **`probs = rf.predict_proba(X_test)[:, 1]`** die geschätzten Wahrscheinlichkeiten für Klasse `1` (`stationär`) aus und vergleichen sie mit unserer selbst gewählten Schwelle $t$, in Python in einer einzigen Zeile:
+- Statt dessen lesen wir über **`probs = rf.predict_proba(X_test)[:, 1]`** die geschätzten Wahrscheinlichkeiten für Klasse `1` (`stationär`) aus und vergleichen sie mit unserer selbst gewählten Schwelle $\tau$ (*Tau*, damit $t$ im gesamten Kurs eindeutig für den Zeit- bzw. Sequenzschritt reserviert bleibt), in Python in einer einzigen Zeile:
   `y_pred_30 = (rf.predict_proba(X_test)[:, 1] >= 0.30).astype(int)`
 
-Welches $t^*$ ist optimal, wenn ein Fehlalarm die Kosten $C_{\text{FP}}$ und ein übersehener Fall die Kosten $C_{\text{FN}}$ verursacht? Für gut kalibrierte Wahrscheinlichkeiten liefert die Entscheidungstheorie den kostenoptimalen Schwellenwert:
-$$t^* = \frac{C_{\text{FP}}}{C_{\text{FP}} + C_{\text{FN}}}$$
-Sind beide Fehler gleich teuer ($C_{\text{FP}} = C_{\text{FN}}$), folgt $t^* = 0{,}50$. Wiegt ein übersehener stationärer Notfall jedoch z. B. viermal schwerer als eine vorsorgliche Nachuntersuchung ($C_{\text{FN}} = 4 \cdot C_{\text{FP}}$), sinkt die Schwelle auf `0,20` bis **`0,30`**. Abbildung 7 zeigt auf unseren `1.324` Klinik-Testpatienten: Durch Absenken auf **`t = 0,30`** steigt der **Recall von `64,7 %` auf `82,6 %`**, und die übersehenen Notfälle **halbieren sich von `189` auf `93`** (während die Precision von `72,8 %` auf `55,7 %` nachgibt):
+Welches $\tau^*$ ist optimal, wenn ein Fehlalarm die Kosten $C_{\text{FP}}$ und ein übersehener Fall die Kosten $C_{\text{FN}}$ verursacht? Für gut kalibrierte Wahrscheinlichkeiten liefert die Entscheidungstheorie den kostenoptimalen Schwellenwert:
+$$\tau^* = \frac{C_{\text{FP}}}{C_{\text{FP}} + C_{\text{FN}}}$$
+Sind beide Fehler gleich teuer ($C_{\text{FP}} = C_{\text{FN}}$), folgt $\tau^* = 0{,}50$. Wiegt ein übersehener stationärer Notfall jedoch z. B. viermal schwerer als eine vorsorgliche Nachuntersuchung ($C_{\text{FN}} = 4 \cdot C_{\text{FP}}$), sinkt die Schwelle auf `0,20` bis **`0,30`**. Abbildung 7 zeigt auf unseren `1.324` Klinik-Testpatienten: Durch Absenken auf **`τ = 0,30`** steigt der **Recall von `64,7 %` auf `82,6 %`**, und die übersehenen Notfälle **halbieren sich von `189` auf `93`** (während die Precision von `72,8 %` auf `55,7 %` nachgibt):
 
 :::book-only
-![Zweigeteilte Grafik auf den 1.324 Klinik-Testpatienten: Links die 2x2-Konfusionsmatrix des Random Forest bei Standardschwelle 0,50 mit TN = 660, FP = 129, rot hervorgehobenem FN = 189 übersehenen Notfällen (35,3 % verpaßt) und TP = 346 (Recall 64,7 %); rechts die Schwellenwert-Kurven von t = 0,10 bis 0,85, auf denen das Absenken der Schwelle von 0,50 auf die Klinik-Schwelle t = 0,30 den Recall von 64,7 % auf 82,6 % anhebt und die übersehenen Notfälle von 189 auf 93 halbiert, während Precision und Gesamt-Accuracy nachgeben](/figures/06-krankenhaus-konfusionsmatrix-schwelle.png)
+![Zweigeteilte Grafik auf den 1.324 Klinik-Testpatienten: Links die 2x2-Konfusionsmatrix des Random Forest bei Standardschwelle 0,50 mit TN = 660, FP = 129, rot hervorgehobenem FN = 189 übersehenen Notfällen (35,3 % verpaßt) und TP = 346 (Recall 64,7 %); rechts die Schwellenwert-Kurven von τ = 0,10 bis 0,85, auf denen das Absenken der Schwelle von 0,50 auf die Klinik-Schwelle τ = 0,30 den Recall von 64,7 % auf 82,6 % anhebt und die übersehenen Notfälle von 189 auf 93 halbiert, während Precision und Gesamt-Accuracy nachgeben](/figures/06-krankenhaus-konfusionsmatrix-schwelle.png)
 
-*Abbildung 7: Links die Konfusionsmatrix bei `rf.predict(X_test)` (`t = 0,50`); rechts die Steuerung über `(rf.predict_proba(X_test)[:, 1] >= t)`: Bei `t = 0,30` steigt der Recall auf `82,6 %` [@sadikin2020ehr; @fawcett2006roc].*
+*Abbildung 7: Links die Konfusionsmatrix bei `rf.predict(X_test)` ($\tau = 0{,}50$); rechts die Steuerung über `(rf.predict_proba(X_test)[:, 1] >= τ)`: Bei $\tau = 0{,}30$ steigt der Recall auf `82,6 %` [@sadikin2020ehr; @fawcett2006roc].*
 :::
 
 :::slides-only{minutes="3" subtitle="Lösung des Klinik-Problems aus VL 05 (189 → 93 Übersehene)"}
 ### Schwellenwert mit `predict_proba` senken
-<img src="/figures/06-krankenhaus-konfusionsmatrix-schwelle.png" alt="Links Konfusionsmatrix bei Schwelle 0,50 mit 189 übersehenen Notfällen, rechts Schwellenkurve mit Halbierung auf 93 übersehene Notfälle bei t = 0,30" style="max-height:224px;width:auto;margin:0 auto 0.3rem auto;border-radius:6px;border:1px solid rgba(255,255,255,0.14);" />
+<img src="/figures/06-krankenhaus-konfusionsmatrix-schwelle.png" alt="Links Konfusionsmatrix bei Schwelle 0,50 mit 189 übersehenen Notfällen, rechts Schwellenkurve mit Halbierung auf 93 übersehene Notfälle bei τ = 0,30" style="max-height:224px;width:auto;margin:0 auto 0.3rem auto;border-radius:6px;border:1px solid rgba(255,255,255,0.14);" />
 <div class="ml-cols">
 <div class="ml-stack">
 <div class="ml-card" style="padding:0.45rem 0.78rem;">
@@ -454,51 +454,51 @@ Sind beide Fehler gleich teuer ($C_{\text{FP}} = C_{\text{FN}}$), folgt $t^* = 0
 </div>
 <div class="ml-stack">
 <div class="ml-card" style="padding:0.45rem 0.78rem;">
-<strong>2. Passende Grenze <code>t</code> über Fehlerkosten wählen</strong>
+<strong>2. Passende Grenze <code>τ</code> über Fehlerkosten wählen</strong>
 <ul>
-<li>Kostenformel [@fawcett2006roc]: <code>t* = C_FP / (C_FP + C_FN)</code> (bei <code>FN ≈ 2,3–4× FP</code> → <strong><code>t ≈ 0,20–0,30</code></strong>).</li>
-<li><strong>Effekt bei <code>t = 0,30</code>:</strong> Übersehene Notfälle halbieren sich (<strong><code>189 → 93</code></strong>, Recall <code>64,7 % → 82,6 %</code>).</li>
+<li>Kostenformel [@fawcett2006roc]: <code>τ* = C_FP / (C_FP + C_FN)</code> (bei <code>FN ≈ 2,3–4× FP</code> → <strong><code>τ ≈ 0,20–0,30</code></strong>).</li>
+<li><strong>Effekt bei <code>τ = 0,30</code>:</strong> Übersehene Notfälle halbieren sich (<strong><code>189 → 93</code></strong>, Recall <code>64,7 % → 82,6 %</code>).</li>
 </ul>
 </div>
 </div>
 </div>
 
-> Mit `predict_proba(X_test)[:, 1] >= t` erhöhen wir den Recall gezielt auf Kosten zusätzlicher Fehlalarme.
+> Mit `predict_proba(X_test)[:, 1] >= τ` erhöhen wir den Recall gezielt auf Kosten zusätzlicher Fehlalarme.
 <!-- notes -->
 Die zwei Schritte in der linken Box betonen: Das Modell selbst wird NICHT neu trainiert! Wir fragen mit predict_proba lediglich seine geschätzte Einweisungswahrscheinlichkeit ab und stufen ab 30 % statt erst ab 50 % vorsorglich zur ärztlichen Abklärung ein.
 :::
 
 ### ROC-Kurve vs. Precision-Recall-Kurve: Wie liest man beide Diagramme?
 
-Um zwei Modelle unabhängig von einer einzelnen Schwelle über **alle möglichen Schwellenwerte $t$ zwischen `0` und `1`** zu vergleichen, verschiebt der Computer $t$ schrittweise von `1,00` bis `0,00` und zeichnet für jedes $t$ einen Punkt in ein Diagramm (Abbildung 8):
+Um zwei Modelle unabhängig von einer einzelnen Schwelle über **alle möglichen Schwellenwerte $\tau$ zwischen `0` und `1`** zu vergleichen, verschiebt der Computer $\tau$ schrittweise von `1,00` bis `0,00` und zeichnet für jedes $\tau$ einen Punkt in ein Diagramm (Abbildung 8):
 
 1. **Links: Die ROC-Kurve (*Receiver Operating Characteristic*, Fläche darunter: `ROC-AUC` [@fawcett2006roc]):**
    - **Y-Achse:** **Recall ($\text{TPR} = \text{TP} / (\text{TP} + \text{FN})$)**, also *wie viel Prozent aller tatsächlichen Käufer* erkannt werden.
    - **X-Achse:** **Falsch-Positiv-Rate ($\text{FPR} = \text{FP} / (\text{FP} + \text{TN})$)**, also *wie viel Prozent aller Nicht-Käufer* fälschlich angerufen werden. Je weiter die Kurve links oben über der gestrichelten Zufallsdiagonalen (`0,500`) wölbt, desto besser sortiert das Modell (`1,000` = perfekt).
-   - **Warum wirkt die ROC-Kurve bei seltenen Zielklassen zu optimistisch?** Auf unserem Bank-Datensatz gibt es `10.965` Nicht-Käufer (`88,7 %` Negative). Ruft das Modell bei `t = 0,10` neben `940` Käufern auch **`1.754` Nicht-Käufer vergeblich an ($\text{FP}$)**, teilt die ROC-X-Achse diese `1.754` Fehlalarme durch alle `10.965` Nicht-Käufer: $\text{FPR} = 1.754 / 10.965 = \mathbf{16{,}0\,\%}$. Wegen des riesigen Nenners aus Nicht-Käufern bleibt der Punkt weit links, und `ROC-AUC = 0,812` sieht sehr hoch aus [@saito2015pr].
+   - **Warum wirkt die ROC-Kurve bei seltenen Zielklassen zu optimistisch?** Auf unserem Bank-Datensatz gibt es `10.965` Nicht-Käufer (`88,7 %` Negative). Ruft das Modell bei $\tau = 0{,}10$ neben `940` Käufern auch **`1.754` Nicht-Käufer vergeblich an ($\text{FP}$)**, teilt die ROC-X-Achse diese `1.754` Fehlalarme durch alle `10.965` Nicht-Käufer: $\text{FPR} = 1.754 / 10.965 = \mathbf{16{,}0\,\%}$. Wegen des riesigen Nenners aus Nicht-Käufern bleibt der Punkt weit links, und `ROC-AUC = 0,812` sieht sehr hoch aus [@saito2015pr].
 2. **Rechts: Die Precision-Recall-Kurve (`PR-AUC` / *Average Precision* [@saito2015pr]):**
-   - **X-Achse:** **Recall** (`67,5 %` gefundene Käufer bei `t = 0,10`).
-   - **Y-Achse:** **Precision ($\text{TP} / (\text{TP} + \text{FP})$)**, also *wie viel Prozent der getätigten Anrufe tatsächlich zu einem Abschluß führen*. Hier kommen die tausenden korrekt ignorierten Nicht-Käufer ($\text{TN}$) gar nicht vor! Sofort sieht man am exakt selben Punkt `t = 0,10`, daß unter den `940 + 1.754 = 2.694` Anrufen nur **`34,9 %` Treffer** sind (`PR-AUC = 0,488` gegenüber der Zufalls-Grundquote von `11,3 %`):
+   - **X-Achse:** **Recall** (`67,5 %` gefundene Käufer bei $\tau = 0{,}10$).
+   - **Y-Achse:** **Precision ($\text{TP} / (\text{TP} + \text{FP})$)**, also *wie viel Prozent der getätigten Anrufe tatsächlich zu einem Abschluß führen*. Hier kommen die tausenden korrekt ignorierten Nicht-Käufer ($\text{TN}$) gar nicht vor! Sofort sieht man am exakt selben Punkt $\tau = 0{,}10$, daß unter den `940 + 1.754 = 2.694` Anrufen nur **`34,9 %` Treffer** sind (`PR-AUC = 0,488` gegenüber der Zufalls-Grundquote von `11,3 %`):
 
 :::book-only
-![Gegenüberstellung zweier Kurven desselben sauberen Bank-Marketing-Modells auf 12.357 Testkunden: Links die ROC-Kurve mit scheinbar hohem ROC-AUC = 0,812, auf der bei Schwelle t = 0,10 die Falsch-Positiv-Rate mit 16,0 % klein wirkt, obwohl dahinter 1.754 Fehlalarme stecken; rechts die Precision-Recall-Kurve mit PR-AUC = 0,488 gegenüber der Zufalls-Grundquote von 11,3 %, die am selben Punkt t = 0,10 ehrlich zeigt, daß bei 67,5 % Recall die Precision auf 34,9 % sinkt](/figures/06-roc-vs-pr-kurve.png)
+![Gegenüberstellung zweier Kurven desselben sauberen Bank-Marketing-Modells auf 12.357 Testkunden: Links die ROC-Kurve mit scheinbar hohem ROC-AUC = 0,812, auf der bei Schwelle τ = 0,10 die Falsch-Positiv-Rate mit 16,0 % klein wirkt, obwohl dahinter 1.754 Fehlalarme stecken; rechts die Precision-Recall-Kurve mit PR-AUC = 0,488 gegenüber der Zufalls-Grundquote von 11,3 %, die am selben Punkt τ = 0,10 direkt zeigt, daß bei 67,5 % Recall die Precision auf 34,9 % sinkt](/figures/06-roc-vs-pr-kurve.png)
 
-*Abbildung 8: Jeder Kurvenpunkt entspricht einem Schwellenwert $t$: Links teilt die **ROC-X-Achse** die `1.754` Fehlalarme durch alle `10.965` Nicht-Käufer (`16,0 %` wirkt klein); rechts teilt die **PR-Y-Achse** die `940` Treffer direkt durch alle `2.694` Anrufe (`34,9 %` echte Trefferdichte) [@fawcett2006roc; @saito2015pr].*
+*Abbildung 8: Jeder Kurvenpunkt entspricht einem Schwellenwert $\tau$: Links teilt die **ROC-X-Achse** die `1.754` Fehlalarme durch alle `10.965` Nicht-Käufer (`16,0 %` wirkt klein); rechts teilt die **PR-Y-Achse** die `940` Treffer direkt durch alle `2.694` Anrufe (`34,9 %` echte Trefferdichte) [@fawcett2006roc; @saito2015pr].*
 :::
 
 :::slides-only{minutes="2" subtitle="Modellvergleich über alle Schwellenwerte (1/2)"}
 ### Die ROC-Kurve: Aufbau & warum sie bei seltenen Klassen täuscht
 <div class="ml-cols">
 <div class="ml-img-card">
-<img src="/figures/06-roc-kurve-einzeln.png" alt="ROC-Kurve des Bank-Marketing-Modells mit ROC-AUC = 0,812 und Markierung bei t = 0,10 (Recall 67,5 %, FPR 16,0 % entspricht 1.754 Fehlalarmen)" style="max-height:248px;width:auto;border-radius:6px;" />
+<img src="/figures/06-roc-kurve-einzeln.png" alt="ROC-Kurve des Bank-Marketing-Modells mit ROC-AUC = 0,812 und Markierung bei τ = 0,10 (Recall 67,5 %, FPR 16,0 % entspricht 1.754 Fehlalarmen)" style="max-height:248px;width:auto;border-radius:6px;" />
 </div>
 <div class="ml-stack">
 <div class="ml-card">
 <strong>Wie liest man die ROC-Kurve [@fawcett2006roc]?</strong>
 <ol>
-<li><strong>Entstehung:</strong> Man verschiebt die Schwelle <code>t</code> von <code>1,00</code> bis <code>0,00</code>; jedes <code>t</code> ergibt einen Kurvenpunkt.</li>
+<li><strong>Entstehung:</strong> Man verschiebt die Schwelle <code>τ</code> von <code>1,00</code> bis <code>0,00</code>; jedes <code>τ</code> ergibt einen Kurvenpunkt.</li>
 <li><strong>Achsen &amp; Fläche (<code>ROC-AUC</code>):</strong> <strong>Y = Recall</strong> (<code>% erkannter Käufer</code>) gegen <strong>X = Falsch-Positiv-Rate</strong> <code>FP / (FP + TN)</code> (<code>0,50</code> = Zufall, <code>1,00</code> = perfekt).</li>
-<li><strong>Schwäche bei seltenen Klassen (<code>t = 0,10</code>) [@saito2015pr]:</strong> <code>1.754</code> Fehlalarme geteilt durch <strong>alle <code>10.965</code> Nicht-Käufer</strong> ergibt nur <code>16,0 %</code>; die vielen <code>TN</code> lassen <code>ROC-AUC = 0,812</code> sehr hoch wirken!</li>
+<li><strong>Schwäche bei seltenen Klassen (<code>τ = 0,10</code>) [@saito2015pr]:</strong> <code>1.754</code> Fehlalarme geteilt durch <strong>alle <code>10.965</code> Nicht-Käufer</strong> ergibt nur <code>16,0 %</code>; die vielen <code>TN</code> lassen <code>ROC-AUC = 0,812</code> sehr hoch wirken!</li>
 </ol>
 </div>
 </div>
@@ -506,22 +506,22 @@ Um zwei Modelle unabhängig von einer einzelnen Schwelle über **alle möglichen
 
 > **Merksatz zur ROC-Kurve:** Bei ausgewogenen Klassen (`~50:50`) ist **`ROC-AUC`** ein gutes Gesamtmaß; bei einem großen Überschuß an Negativen (`TN`) verdeckt die X-Achse jedoch tausende Fehlalarme.
 <!-- notes -->
-Schritt für Schritt am gelben Punkt t = 0,10 zeigen: Das Modell ruft 1.754 Menschen vergeblich an (FP). Weil im Nenner der ROC-X-Achse aber alle 10.965 Nicht-Käufer der Datenbank stehen (1.754 / 10.965 = 16,0 %), bleibt der Punkt weit links und die Kurve sieht scheinbar hervorragend aus.
+Schritt für Schritt am gelben Punkt τ = 0,10 zeigen: Das Modell ruft 1.754 Menschen vergeblich an (FP). Weil im Nenner der ROC-X-Achse aber alle 10.965 Nicht-Käufer der Datenbank stehen (1.754 / 10.965 = 16,0 %), bleibt der Punkt weit links und die Kurve sieht scheinbar hervorragend aus.
 :::
 
 :::slides-only{minutes="2" subtitle="Modellvergleich über alle Schwellenwerte (2/2)"}
-### Die Precision-Recall-Kurve: Ehrliche Trefferquote bei seltenen Klassen
+### Die Precision-Recall-Kurve: Reale Trefferquote bei seltenen Klassen
 <div class="ml-cols">
 <div class="ml-img-card">
-<img src="/figures/06-pr-kurve-einzeln.png" alt="Precision-Recall-Kurve desselben Bank-Marketing-Modells mit PR-AUC = 0,488 gegenüber 11,3 % Zufalls-Grundquote und Markierung bei t = 0,10 (Recall 67,5 %, Precision 34,9 % aus 940 Treffern bei 2.694 Anrufen)" style="max-height:248px;width:auto;border-radius:6px;" />
+<img src="/figures/06-pr-kurve-einzeln.png" alt="Precision-Recall-Kurve desselben Bank-Marketing-Modells mit PR-AUC = 0,488 gegenüber 11,3 % Zufalls-Grundquote und Markierung bei τ = 0,10 (Recall 67,5 %, Precision 34,9 % aus 940 Treffern bei 2.694 Anrufen)" style="max-height:248px;width:auto;border-radius:6px;" />
 </div>
 <div class="ml-stack">
 <div class="ml-card">
 <strong>Was macht die PR-Kurve anders [@saito2015pr]?</strong>
 <ol>
-<li><strong>Andere Y-Achse:</strong> Zeigt über alle Schwellen <code>t</code> den <strong>Recall (X)</strong> direkt gegen die <strong>Precision (Y)</strong> <code>TP / (TP + FP)</code>.</li>
+<li><strong>Andere Y-Achse:</strong> Zeigt über alle Schwellen <code>τ</code> den <strong>Recall (X)</strong> direkt gegen die <strong>Precision (Y)</strong> <code>TP / (TP + FP)</code>.</li>
 <li><strong>Kein <code>TN</code>-Polster:</strong> Die <code>9.211</code> gar nicht erst angerufenen Nicht-Käufer (<code>TN</code>) fallen aus der Formel weg (Zufallslinie = <strong>Grundquote <code>11,3 %</code></strong>).</li>
-<li><strong>Gleicher Punkt <code>t = 0,10</code> ehrlich gelesen:</strong> Unter <code>940 + 1.754 = 2.694</code> Anrufen sind nur <strong><code>34,9 %</code> Abschlüsse</strong> (fast zwei Drittel Fehlalarme, <code>PR-AUC = 0,488</code>).</li>
+<li><strong>Gleicher Punkt <code>τ = 0,10</code> direkt gelesen:</strong> Unter <code>940 + 1.754 = 2.694</code> Anrufen sind nur <strong><code>34,9 %</code> Abschlüsse</strong> (fast zwei Drittel Fehlalarme, <code>PR-AUC = 0,488</code>).</li>
 </ol>
 </div>
 </div>
@@ -529,12 +529,12 @@ Schritt für Schritt am gelben Punkt t = 0,10 zeigen: Das Modell ruft 1.754 Mens
 
 > **Leseregel nach Saito & Rehmsmeier (2015):** Sobald die gesuchte Zielklasse selten ist (`< 15–20 %`), nutzen Sie die **Precision-Recall-Kurve (`PR-AUC`)**, weil sie direkt zeigt, wie viele Alarme echte Treffer sind!
 <!-- notes -->
-Der direkte Vergleich mit der vorherigen Folie bringt den Aha-Moment: Es ist exakt dasselbe Modell und exakt derselbe gelbe Punkt t = 0,10! Aber hier fragt die Y-Achse aus Sicht des Callcenters: „Wie viel Prozent unserer 2.694 Anrufe führen wirklich zum Abschluß?" Antwort: 34,9 %.
+Der direkte Vergleich mit der vorherigen Folie bringt den Aha-Moment: Es ist exakt dasselbe Modell und exakt derselbe gelbe Punkt τ = 0,10! Aber hier fragt die Y-Achse aus Sicht des Callcenters: „Wie viel Prozent unserer 2.694 Anrufe führen wirklich zum Abschluß?" Antwort: 34,9 %.
 :::
 
-Und wie geht man vor, wenn für Fehlalarme und echte Treffer **konkrete Euro-Beträge** vorliegen? Dann braucht man keinen abstrakten Kompromiß wie den F1-Score zu schätzen, sondern rechnet für jeden Kandidaten-Schwellenwert $t$ (z. B. in `0,01`-Schritten auf Validierungsdaten) aus den Feldern $\text{TP}(t)$ und $\text{FP}(t)$ direkt den wirtschaftlichen Gesamtwert aus:
-$$\text{Gesamtgewinn}(t) = \text{TP}(t) \cdot \text{Netto-Ertrag je Treffer} - \text{FP}(t) \cdot \text{Kosten je Fehlalarm}$$
-*(bzw. minimiert die Gesamtkosten $\text{FN}(t) \cdot C_{\text{FN}} + \text{FP}(t) \cdot C_{\text{FP}}$)* und wählt genau dasjenige $t^*$, bei dem der Euro-Gewinn am höchsten bzw. der Gesamtschaden am kleinsten ist!
+Und wie geht man vor, wenn für Fehlalarme und echte Treffer **konkrete Euro-Beträge** vorliegen? Dann braucht man keinen abstrakten Kompromiß wie den F1-Score zu schätzen, sondern rechnet für jeden Kandidaten-Schwellenwert $\tau$ (z. B. in `0,01`-Schritten auf Validierungsdaten) aus den Feldern $\text{TP}(\tau)$ und $\text{FP}(\tau)$ direkt den wirtschaftlichen Gesamtwert aus:
+$$\text{Gesamtgewinn}(\tau) = \text{TP}(\tau) \cdot \text{Netto-Ertrag je Treffer} - \text{FP}(\tau) \cdot \text{Kosten je Fehlalarm}$$
+*(bzw. minimiert die Gesamtkosten $\text{FN}(\tau) \cdot C_{\text{FN}} + \text{FP}(\tau) \cdot C_{\text{FP}}$)* und wählt genau dasjenige $\tau^*$, bei dem der Euro-Gewinn am höchsten bzw. der Gesamtschaden am kleinsten ist!
 
 :::slides-only{minutes="3" subtitle="Orientierung für Projekte"}
 ### Metrik-Wegweiser & Optimierung mit Euro-Beträgen
@@ -543,13 +543,52 @@ $$\text{Gesamtgewinn}(t) = \text{TP}(t) \cdot \text{Netto-Ertrag je Treffer} - \
 |---|---|---|
 | **Ausgewogene Klassen (`~50:50`)** | Nur Train-Acc | **Test-Accuracy** &amp; **`ROC-AUC`** [@fawcett2006roc] |
 | **Seltene Zielklasse (`< 15 %`)** | Accuracy / nur `ROC-AUC` | **`PR-AUC`** (*Average Precision*) &amp; **F1-Score** [@saito2015pr] |
-| **Übersehen (`FN`) kritisch** *(Triage)* | Schwelle `0,50` | **Mindest-Recall** vorgeben → Schwelle `t` via `predict_proba` senken |
-| **Fehlalarm (`FP`) kritisch** *(Spam)* | Nur Recall | **Hohe Precision** erzwingen → Schwelle `t` anheben |
-| **Fehlerkosten &amp; Nutzen bezifferbar** *(z. B. Kampagne, Kredit)* | Abstrakte Maße | Für jedes `t`: **`Gewinn(t) = TP(t)·Netto-Ertrag − FP(t)·FP-Kosten`** berechnen &amp; Maximum `t*` wählen! |
+| **Übersehen (`FN`) kritisch** *(Triage)* | Schwelle `0,50` | **Mindest-Recall** vorgeben → Schwelle `τ` via `predict_proba` senken |
+| **Fehlalarm (`FP`) kritisch** *(Spam)* | Nur Recall | **Hohe Precision** erzwingen → Schwelle `τ` anheben |
+| **Fehlerkosten &amp; Nutzen bezifferbar** *(z. B. Kampagne, Kredit)* | Abstrakte Maße | Für jedes `τ`: **`Gewinn(τ) = TP(τ)·Netto-Ertrag − FP(τ)·FP-Kosten`** berechnen &amp; Maximum `τ*` wählen! |
 
-> **Merksatz:** Wählen Sie das beste Wahrscheinlichkeitsmodell über **`ROC-AUC` bzw. `PR-AUC`** und bestimmen Sie danach den **Schwellenwert `t*`** über Ihre fachliche Kosten- oder Gewinnformel.
+> **Merksatz:** Wählen Sie das beste Wahrscheinlichkeitsmodell über **`ROC-AUC` bzw. `PR-AUC`** und bestimmen Sie danach den **Schwellenwert `τ*`** über Ihre fachliche Kosten- oder Gewinnformel.
 <!-- notes -->
 Auf die unterste Zeile besonders hinweisen: Sobald die Fachabteilung sagen kann, was ein Fehlalarm (FP) kostet und was ein Treffer (TP) bringt, übersetzt diese einfache Summenformel jede Konfusionsmatrix direkt in Euro, genau wie wir es gleich in der Direktmarketing-Case-Study tun!
+:::
+
+### Machine Learning auf unbalancierten Daten: Resampling vs. Kalibrierung & Kosten-Schwelle $\tau^*$
+
+Sobald eine Zielklasse selten vorkommt (z. B. `11,3 %` Festgeldabschlüsse, `1 %` Kreditkartenbetrug oder `0,5 %` Maschinenausfälle), begegnen Ihnen in älteren Tutorials drei Reflexe, um die Trainingsdaten künstlich auf `50 : 50` auszubalancieren:
+1. **Klassengewichtung im Verlust (`class_weight="balanced"` in `scikit-learn`, `scale_pos_weight = N_neg / N_pos` in `XGBoost`/`LightGBM`):** Jeder Fehler auf einem seltenen positiven Fall erhält im Training automatisch ein höheres Gewicht.
+2. **Oversampling / SMOTE (*Synthetic Minority Over-sampling Technique*, Chawla et al., 2002 [@chawla2002smote]) & Undersampling:** Die Minderheitsklasse wird dupliziert bzw. durch synthetische Zwischenpunkte zwischen Nachbarn aufgefüllt, oder die Mehrheitsklasse wird zufällig ausgedünnt. **Eiserne Anti-Leakage-Regel:** Wenn Sie überhaupt Resampling testen, darf es **ausschließlich innerhalb der Trainingsfalten einer Pipeline** (z. B. `imblearn.pipeline.Pipeline`) laufen, **niemals** vor `train_test_split` oder vor Cross-Validation, da sonst nahe Kopien derselben Fälle zugleich in Training und Test auftauchen!
+3. **Der entscheidende Befund aus der Forschung (van den Goorbergh et al., *JAMIA* 2022 [@vandengoorbergh2022imbalance]):** Eine umfassende Simulations- und Praxisstudie zeigt, daß künstliches Ausbalancieren (Oversampling, Undersampling, SMOTE oder `class_weight="balanced"`) die reine Trennschärfe (`ROC-AUC`) moderner Modelle **kaum verbessert**, aber systematisch die **Wahrscheinlichkeitskalibrierung zerstört**!
+
+Ein direkter Test auf unserem eigenen Bank-Marketing-Datensatz (`12.357` Testkunden, wahre Abschlußquote **`11,3 %`**) belegt genau diesen Effekt:
+- **`HistGradientBoosting` auf Originalverteilung:** `ROC-AUC = 0,812`, `PR-AUC = 0,488`, Kalibrierungsfehler (*Brier Score*) **`0,075`**, mittlere vorhergesagte Abschlußwahrscheinlichkeit **`11,2 %`** (fast exakt die reale Grundquote!).
+- **`HistGradientBoosting` mit `class_weight="balanced"`:** `ROC-AUC = 0,814`, `PR-AUC = 0,490` (praktisch unverändert), aber der Brier Score **verdoppelt sich auf `0,152`** und die mittlere geschätzte Wahrscheinlichkeit schießt künstlich auf **`37,7 %`** hoch! Bei `LogisticRegression` bleibt der `ROC-AUC` exakt gleich (`0,803`), `PR-AUC` fällt leicht (`0,468 → 0,462`), während die mittlere Schätzung auf **`39,1 %`** verzerrt wird.
+
+Damit wird unsere Kostenformel $\tau^* = C_{\text{FP}} / (C_{\text{FP}} + C_{\text{FN}})$ auf unkalibrierten, künstlich balancierten Modellen sofort unbrauchbar! **Die bewährte Reihenfolge für unbalancierte Daten lautet deshalb:** Trainieren Sie das Modell zuerst auf den **unveränderten realen Klassenanteilen**, bewerten Sie die Trennqualität über **`PR-AUC`** und steuern Sie die Entscheidung über den **kostenoptimalen Schwellenwert $\tau^*$** (nur wenn ein Verfahren bei extremer Seltenheit $< 0{,}1\,\%$ sonst gar keine Struktur lernt, lohnt ein Test mit `class_weight` bzw. SMOTE **streng in der Pipeline**, gefolgt von einer **Rekalibrierung** per `CalibratedClassifierCV`).
+
+:::slides-only{minutes="3" subtitle="Praxisfalle Klassen-Ungleichgewicht"}
+### Unbalancierte Daten: Warum Schwellenwert $\tau^*$ meist SMOTE schlägt
+<div class="ml-cols">
+<div class="ml-card">
+<strong>Verbreitete Trainings-Eingriffe &amp; Risiko</strong>
+<ul>
+<li><strong>Klassengewichte:</strong> <code>class_weight="balanced"</code> / <code>scale_pos_weight</code> gewichten seltene Fälle höher.</li>
+<li><strong>SMOTE [@chawla2002smote] / Resampling:</strong> Synthetische Minderheitsfälle sind <strong>nur in der Trainings-Pipeline</strong> erlaubt (niemals vor Split/CV!).</li>
+<li><strong>Befund (van den Goorbergh et al., 2022 [@vandengoorbergh2022imbalance]):</strong> Trennschärfe (<code>AUC</code>) steigt kaum, aber <strong>Wahrscheinlichkeiten werden stark verzerrt</strong>!</li>
+</ul>
+</div>
+<div class="ml-card">
+<strong>Messung auf unseren Bankdaten (wahr: <code>11,3 %</code>)</strong>
+<ul>
+<li><strong>Original-HGB:</strong> <code>PR-AUC = 0,488</code>, mittlere Schätzung <strong><code>11,2 %</code></strong> (kalibriert; <code>Brier = 0,075</code>).</li>
+<li><strong>Mit <code>class_weight="balanced"</code>:</strong> <code>PR-AUC = 0,490</code>, aber Schätzung springt auf <strong><code>37,7 %</code></strong> (<code>Brier = 0,152</code>)!</li>
+<li><strong>Standardweg:</strong> Originaldaten behalten → per <strong><code>PR-AUC</code></strong> vergleichen → Entscheidung über <strong><code>τ*</code></strong> steuern.</li>
+</ul>
+</div>
+</div>
+
+> **Faustregel:** Künstliches Balancieren verzerrt Wahrscheinlichkeiten [@vandengoorbergh2022imbalance]; erst Originalverteilung + `PR-AUC` + Kosten-Schwelle $\tau^*$ nutzen!
+<!-- notes -->
+Ein häufiger Irrtum in der Praxis lautet: „Bei 10 % Minderheitsklasse muß man sofort SMOTE anwenden.“ Unser eigenes Experiment auf den 41.188 Bankanrufen bestätigt van den Goorbergh et al. (2022) direkt: PR-AUC bleibt praktisch identisch (0,488 vs. 0,490), aber die Wahrscheinlichkeiten werden um mehr als Faktor 3 aufgebläht (37,7 % statt 11,3 %), wodurch jede Euro-Kostenformel für τ* versagt!
 :::
 
 :::slides-only{layout="section" minutes="0.5"}
@@ -633,12 +672,12 @@ Beim **fortlaufenden Bayes'schen Updating** wird dieser *Posterior* $P_1(K) = \f
 
 $$P(K \mid +_1, +_2) = \frac{0{,}99 \cdot \frac{1}{6}}{0{,}99 \cdot \frac{1}{6} + 0{,}05 \cdot \frac{5}{6}} = \frac{0{,}99}{0{,}99 + 0{,}25} = \frac{0{,}99}{1{,}24} \approx \mathbf{0{,}7984\;(79{,}8\,\%)}$$
 
-Dasselbe Prinzip nutzt auch der **Naive-Bayes-Klassifikator** aus **Vorlesung 5** [@hand2001naivebayes]: Er startet mit der Klassenhäufigkeit $P(y = 1)$ im Trainingsdatensatz und multipliziert schrittweise die Einzel-Evidenzen $P(x_1 \mid y=1) \cdots P(x_p \mid y=1)$ auf. *(Grundlagen der Wahrscheinlichkeitsrechnung finden Sie in **Anhang B**.)*
+Dasselbe Prinzip nutzt auch der **Naive-Bayes-Klassifikator** aus [Vorlesung 05](/05-ueberwachtes-lernen-klassifikation/) [@hand2001naivebayes]: Er startet mit der Klassenhäufigkeit $P(y = 1)$ im Trainingsdatensatz und multipliziert schrittweise die Einzel-Evidenzen $P(x_1 \mid y=1) \cdots P(x_p \mid y=1)$ auf. *(Grundlagen der Wahrscheinlichkeitsrechnung finden Sie in [Anhang B](/anhang-b-mathematik/).)*
 :::
 
 ### Interaktives Experiment: Schwellenwert-, Kosten- und Corona-/Bayes-Simulator
 
-Im folgenden Simulator erproben Sie beide Konzepte an unseren Echtdaten. Im **ersten Reiter** sehen Sie auf der **Notaufnahme (`1.324` Patienten)** rechts die echten **Recall-, Precision- und Accuracy-Kurven** über dem Schwellenwert $t$ samt einstellbarem klinischem Mindest-Recall; schalten Sie auf **Bank-Direktmarketing (`12.357` Kunden)** um, erscheint rechts die betriebswirtschaftliche **Gewinnkurve in Euro**. Im **zweiten Reiter** können Sie direkt zwischen dem `1-%`-Screening und dem **Corona-Schnelltest im Sommer (`0,5 %`) vs. Winter (`15 %`)** umschalten:
+Im folgenden Simulator erproben Sie beide Konzepte an unseren Echtdaten. Im **ersten Reiter** sehen Sie auf der **Notaufnahme (`1.324` Patienten)** rechts die echten **Recall-, Precision- und Accuracy-Kurven** über dem Schwellenwert $\tau$ samt einstellbarem klinischem Mindest-Recall; schalten Sie auf **Bank-Direktmarketing (`12.357` Kunden)** um, erscheint rechts die betriebswirtschaftliche **Gewinnkurve in Euro**. Im **zweiten Reiter** können Sie direkt zwischen dem `1-%`-Screening und dem **Corona-Schnelltest im Sommer (`0,5 %`) vs. Winter (`15 %`)** umschalten:
 
 :::marimo{title="Schwellenwert-, Fehlerkosten- & Corona-/Bayes-Simulator" source="/notebooks/marimo/06_evaluation_schwelle_bayes.py" description="Tab 1: Steuern Sie auf Notaufnahme-Daten (1.324 Patienten) Recall, Precision und übersehene Notfälle und auf Bank-Direktmarketing-Daten (12.357 Kunden) die Gewinnkurve in Euro. Tab 2: Vergleichen Sie medizinisches Screening und Corona-Schnelltests bei Sommer- und Winter-Inzidenz an 10.000 Personen."}
 :::
@@ -647,7 +686,7 @@ Im folgenden Simulator erproben Sie beide Konzepte an unseren Echtdaten. Im **er
 ### Live-Demo: Schwellenwert, Gewinnkurve & Corona-/Bayes-Simulator
 <iframe src="/marimo/06_evaluation_schwelle_bayes/index.html?embed=slide" title="Interaktiver Simulator für Konfusionsmatrix, klinische Recall-Steuerung, Euro-Gewinnkurve sowie Satz von Bayes am Corona-Schnelltest" class="ml-demo-iframe"></iframe>
 
-> **Zum Ausprobieren:** In **Tab 1** auf *Notaufnahme* die Schwelle auf `0,30` senken (Recall/Precision-Kurve) und danach auf *Bank-Direktmarketing* wechseln (Euro-Gewinnkurve mit Maximum bei `t* ≈ 0,12`)! In **Tab 2** zwischen *Corona-Schnelltest Sommer (`11,8 %`)* und *Winter (`82,5 %`)* umschalten.
+> **Zum Ausprobieren:** In **Tab 1** auf *Notaufnahme* die Schwelle auf `0,30` senken (Recall/Precision-Kurve) und danach auf *Bank-Direktmarketing* wechseln (Euro-Gewinnkurve mit Maximum bei `τ* ≈ 0,12`)! In **Tab 2** zwischen *Corona-Schnelltest Sommer (`11,8 %`)* und *Winter (`82,5 %`)* umschalten.
 <!-- notes -->
 Kurz beide Modi demonstrieren: In Tab 1 sieht man bei Notaufnahme rechts Recall, Precision und Accuracy in Prozent; beim Wechsel auf Bank-Direktmarketing schaltet das rechte Diagramm auf die Gewinnkurve in Euro um! Danach in Tab 2 per Dropdown Corona Sommer (0,5 %) gegen Corona Winter (15 %) anklicken.
 :::
@@ -753,29 +792,29 @@ Bewerten wir unser lecksicheres Modell nun innerhalb einer aktuellen Marktphase 
 - Jeder abgeschlossene Festgeldvertrag bringt **`80 €`** Brutto-Deckungsbeitrag, also nach Abzug der `8 €` Anrufkosten **`+72 €` Netto-Ertrag** je True Positive (genau diese `72 €` entgehen der Bank bei einem verpaßten Käufer: $C_{\text{FN}} = 72\,\text{EUR}$).
 
 Setzen wir diese Beträge in unsere Schwellenwert-Formel ein, lohnt sich ein Anruf bereits ab einer geschätzten Abschlußwahrscheinlichkeit von:
-$$t_{\text{theor}}^* = \frac{C_{\text{FP}}}{C_{\text{FP}} + C_{\text{FN}}} = \frac{8\,\text{EUR}}{8\,\text{EUR} + 72\,\text{EUR}} = \frac{8\,\text{EUR}}{80\,\text{EUR}} = \mathbf{0{,}10\;(10\,\%)}$$
-weil ab `10 %` Erfolgschance der erwartete Ertrag ($0{,}10 \times 80\,\text{EUR} = 8\,\text{EUR}$) die Anrufkosten deckt. Werten wir $\text{Gewinn}(t) = \text{TP}(t)\cdot 72\,\text{EUR} - \text{FP}(t)\cdot 8\,\text{EUR}$ über alle Schwellenwerte aus (Abbildung 12), erzielt die Standardschwelle `t = 0,50` nur `+22.984 €`, während der Bereich um `t = 0,10` (`+53.648 €`) bis **`t* = 0,125`** mit **`+54.384 €`** bei `2.292` gezielten Anrufen den höchsten Gewinn erreicht *(in Produktivprojekten legt man $t^*$ über die Kostenformel `0,10` oder per Cross-Validation auf `X_train` fest, bevor `X_test` ausgewertet wird)*:
+$$\tau_{\text{theor}}^* = \frac{C_{\text{FP}}}{C_{\text{FP}} + C_{\text{FN}}} = \frac{8\,\text{EUR}}{8\,\text{EUR} + 72\,\text{EUR}} = \frac{8\,\text{EUR}}{80\,\text{EUR}} = \mathbf{0{,}10\;(10\,\%)}$$
+weil ab `10 %` Erfolgschance der erwartete Ertrag ($0{,}10 \times 80\,\text{EUR} = 8\,\text{EUR}$) die Anrufkosten deckt. Werten wir $\text{Gewinn}(\tau) = \text{TP}(\tau)\cdot 72\,\text{EUR} - \text{FP}(\tau)\cdot 8\,\text{EUR}$ über alle Schwellenwerte aus (Abbildung 12), erzielt die Standardschwelle $\tau = 0{,}50$ nur `+22.984 €`, während der Bereich um $\tau = 0{,}10$ (`+53.648 €`) bis **$\tau^* = 0{,}125$** mit **`+54.384 €`** bei `2.292` gezielten Anrufen den höchsten Gewinn erreicht *(in Produktivprojekten legt man $\tau^*$ über die Kostenformel `0,10` oder per Cross-Validation auf `X_train` fest, bevor `X_test` ausgewertet wird)*:
 
 :::slides-and-book{minutes="3.5" subtitle="Geschäftsentscheidung unter Fehlerkosten"}
 #### Gewinnkurve auf 12.357 Bankkunden: Kostenoptimum nahe 0,12 statt Standardschwelle 0,50
 
-![Gewinnkurve in Tausend Euro über dem Entscheidungsschwellenwert t von 0,00 bis 0,80 auf 12.357 Testkunden bei 8 Euro Kosten je Anruf und 80 Euro Ertrag je Abschluß: Waagerecht bei 0 Euro liegt der Mehrheits-Dummy (0 Anrufe, 88,7 % Accuracy); links bei t = 0,00 (alle 12.357 blind anrufen) bleiben nur +12.504 Euro; die grüne Kurve steigt steil auf ihr Maximum beim Kostenoptimum t* = 0,12 mit +54.384 Euro Gewinn bei 2.292 gezielten Anrufen und fällt rechts zur Standardschwelle t = 0,50 auf nur +22.984 Euro ab](/figures/06-bank-gewinnkurve.png)
+![Gewinnkurve in Tausend Euro über dem Entscheidungsschwellenwert τ von 0,00 bis 0,80 auf 12.357 Testkunden bei 8 Euro Kosten je Anruf und 80 Euro Ertrag je Abschluß: Waagerecht bei 0 Euro liegt der Mehrheits-Dummy (0 Anrufe, 88,7 % Accuracy); links bei τ = 0,00 (alle 12.357 blind anrufen) bleiben nur +12.504 Euro; die grüne Kurve steigt steil auf ihr Maximum beim Kostenoptimum τ* = 0,12 mit +54.384 Euro Gewinn bei 2.292 gezielten Anrufen und fällt rechts zur Standardschwelle τ = 0,50 auf nur +22.984 Euro ab](/figures/06-bank-gewinnkurve.png)
 
-*Abbildung 12: Wirtschaftliche Auswertung auf `12.357` Testkunden (`8 €` Anrufkosten, `80 €` Ertrag je Abschluß): Ein Schwellenwert nahe $8/80 = 0{,}10$ (`t* = 0,125`) mehr als verdoppelt den Gewinn gegenüber der Standardschwelle `0,50` [@moro2014bank].*
+*Abbildung 12: Wirtschaftliche Auswertung auf `12.357` Testkunden (`8 €` Anrufkosten, `80 €` Ertrag je Abschluß): Ein Schwellenwert nahe $8/80 = 0{,}10$ ($\tau^* = 0{,}125$) mehr als verdoppelt den Gewinn gegenüber der Standardschwelle `0,50` [@moro2014bank].*
 
-> **Ökonomisches Fazit:** Bei `8 €` Anrufkosten und `80 €` Ertrag liegt die optimale Schwelle nahe **`8 / 80 = 0,10` (`t* = 0,12`)**: Mit nur **`18,5 %` der Anrufe** erzielt die Kampagne **`+54.384 €` Gewinn** gegenüber `+22.984 €` bei `t = 0,50` und `+12.504 €` bei ungezielten Anrufen.
+> **Ökonomisches Fazit:** Bei `8 €` Anrufkosten und `80 €` Ertrag liegt die optimale Schwelle nahe **`8 / 80 = 0,10` (`τ* = 0,12`)**: Mit nur **`18,5 %` der Anrufe** erzielt die Kampagne **`+54.384 €` Gewinn** gegenüber `+22.984 €` bei `τ = 0,50` und `+12.504 €` bei ungezielten Anrufen.
 <!-- notes -->
-Die Kurve zeigt direkt, wie `Gewinn(t) = TP(t) * 72 € - FP(t) * 8 €` arbeitet: Rechts bei t = 0,50 ist die Accuracy am höchsten (90,17 %), aber es werden viel zu wenige Interessenten angerufen; links bei t = 0,125 erreicht der Euro-Gewinn sein Maximum.
+Die Kurve zeigt direkt, wie `Gewinn(τ) = TP(τ) * 72 € - FP(τ) * 8 €` arbeitet: Rechts bei τ = 0,50 ist die Accuracy am höchsten (90,17 %), aber es werden viel zu wenige Interessenten angerufen; links bei τ = 0,125 erreicht der Euro-Gewinn sein Maximum.
 :::
 
 Die folgende Tabelle faßt alle vier Strategien auf den `12.357` Testkunden zusammen:
 
 | Kampagnen-Strategie (`12.357` Kunden, davon `1.392` Interessenten) | Getätigte Anrufe | Gewonnene Verträge (`TP`) | Recall | Precision | Test-Accuracy | Netto-Gewinn (`8 €` / `80 €`) |
 |---|---:|---:|---:|---:|---:|---:|
-| **1. Niemanden anrufen (`Dummy`, `t > 1`)** | `0` | `0` | `0,0 %` | `0,0 %` | `88,74 %` | **`0 €`** |
-| **2. Alle ungefiltert anrufen (`t = 0,00`)** | `12.357` (`100 %`) | `1.392` | `100,0 %` | `11,3 %` | `11,26 %` | **`+12.504 €`** |
-| **3. Modell mit Standardschwelle (`t = 0,50`)** | `497` (`4,0 %`) | `337` | `24,2 %` | `67,8 %` | **`90,17 %`** | **`+22.984 €`** |
-| **4. Modell mit Kosten-Schwelle (`t* = 0,125`)** | **`2.292` (`18,5 %`)** | **`909`** | **`65,3 %`** | **`39,7 %`** | `84,90 %` | **`+54.384 €`** |
+| **1. Niemanden anrufen (`Dummy`, `τ > 1`)** | `0` | `0` | `0,0 %` | `0,0 %` | `88,74 %` | **`0 €`** |
+| **2. Alle ungefiltert anrufen (`τ = 0,00`)** | `12.357` (`100 %`) | `1.392` | `100,0 %` | `11,3 %` | `11,26 %` | **`+12.504 €`** |
+| **3. Modell mit Standardschwelle (`τ = 0,50`)** | `497` (`4,0 %`) | `337` | `24,2 %` | `67,8 %` | **`90,17 %`** | **`+22.984 €`** |
+| **4. Modell mit Kosten-Schwelle (`τ* = 0,125`)** | **`2.292` (`18,5 %`)** | **`909`** | **`65,3 %`** | **`39,7 %`** | `84,90 %` | **`+54.384 €`** |
 
 Strategie 4 weist mit **`84,90 %` eine niedrigere Accuracy auf als das Nichtstun (`88,74 %`)**, liefert aber mit **`+54.384 €`** das beste wirtschaftliche Ergebnis und spart `81,5 %` der Telefonate gegenüber einer ungefilterten Kampagne ein. Das Beispiel zeigt deutlich, warum die Gesamt-Trefferquote (*Accuracy*) bei ungleichen Fehlerkosten kein geeignetes Optimierungsziel ist.
 
@@ -785,22 +824,22 @@ Strategie 4 weist mit **`84,90 %` eine niedrigere Accuracy auf als das Nichtstun
 | Strategie (`8 €` Kosten / `80 €` Ertrag) | Anrufe | Verträge (`TP`) | Recall | Precision | Accuracy | Kampagnen-Gewinn |
 |---|---:|---:|---:|---:|---:|---:|
 | **1. Niemanden anrufen (`Dummy`)** | `0` | `0` | `0,0 %` | `0,0 %` | `88,7 %` | `0 €` |
-| **2. Alle anrufen (`t = 0,00`)** | `12.357` | `1.392` | `100,0 %` | `11,3 %` | `11,3 %` | `+12.504 €` |
-| **3. Modell Standardschwelle (`t = 0,50`)** | `497` | `337` | `24,2 %` | `67,8 %` | **`90,2 %`** | `+22.984 €` |
-| **4. Modell Kostenoptimum (`t* = 0,125`)** | **`2.292`** | **`909`** | **`65,3 %`** | **`39,7 %`** | `84,9 %` | **`+54.384 €`** |
+| **2. Alle anrufen (`τ = 0,00`)** | `12.357` | `1.392` | `100,0 %` | `11,3 %` | `11,3 %` | `+12.504 €` |
+| **3. Modell Standardschwelle (`τ = 0,50`)** | `497` | `337` | `24,2 %` | `67,8 %` | **`90,2 %`** | `+22.984 €` |
+| **4. Modell Kostenoptimum (`τ* = 0,125`)** | **`2.292`** | **`909`** | **`65,3 %`** | **`39,7 %`** | `84,9 %` | **`+54.384 €`** |
 
 > **Kernaussage der Tabelle:** Die wirtschaftlich beste Strategie (`+54.384 €`) hat mit **`84,9 %` eine niedrigere Accuracy als das Nichtstun (`88,7 %`)**. Modelle schätzen Wahrscheinlichkeiten; erst der kostenbasierte Schwellenwert macht daraus eine gute Entscheidung.
 <!-- notes -->
 Wichtiger Praxisschluß: Würde man ein Team ausschließlich auf maximale Accuracy verpflichten, käme Strategie 3 heraus (90,2 % Accuracy, aber über 31.000 € weniger Ertrag als Strategie 4).
 :::
 
-*Zum eigenständigen Nachprogrammieren stehen Ihnen die geprüften Begleit-Notebooks unter `notebooks/exercises/06_direktmarketing_evaluation.ipynb` (Übung) sowie `notebooks/solutions/06_direktmarketing_evaluation_loesung.ipynb` (vollständige Musterlösung) zur Verfügung.*
+*Zum eigenständigen Nachprogrammieren stehen Ihnen die geprüften Begleit-Notebooks unter [`06_direktmarketing_evaluation.ipynb`](/notebooks/exercises/06_direktmarketing_evaluation.ipynb) (Übung) sowie [`06_direktmarketing_evaluation_loesung.ipynb`](/notebooks/solutions/06_direktmarketing_evaluation_loesung.ipynb) (vollständige Musterlösung) zur Verfügung.*
 
 ---
 
-## Zusammenfassung und Ausblick
+## Zusammenfassung
 
-*Stufe 2/3: Praxis-Checkliste, Selbsttest & MLOps in der Cloud*
+*Stufe 2: Praxis-Checkliste vor jedem Modell-Einsatz*
 
 :::slides-only{layout="section" minutes="0.5"}
 # Zusammenfassung & Ausblick
@@ -809,17 +848,17 @@ Wichtiger Praxisschluß: Würde man ein Team ausschließlich auf maximale Accura
 
 ### Praxis-Checkliste: Sieben Prüfsteine vor jedem Modell-Einsatz
 
-Bevor Sie ein Modell im Semesterprojekt (**Anhang D**), in einer Abschlußarbeit oder in der Praxis freigeben, prüfen Sie diese **sieben Punkte**:
+Bevor Sie ein Modell im Semesterprojekt ([Anhang D](/anhang-d-projektarbeit/)), in einer Abschlußarbeit oder in der Praxis freigeben, prüfen Sie diese **sieben Punkte**:
 
 1. **Wurde die Baseline übertroffen?** Liegt das Modell auf der fachlich passenden Leitmetrik klar über dem `Dummy`-Modell *und* über einer einfachen Linearen/Logistischen Referenz [@ng2018yearning]?
 2. **Paßt die Aufteilung zur Datenstruktur?** Wurde bei Zeitstempeln chronologisch geteilt, bei mehreren Zeilen pro Person nach Gruppen getrennt (`GroupKFold`) und sonst stratifiziert (`StratifiedKFold`) [@kohavi1995cv]?
 3. **Ist jede Spalte frei von Zukunftswissen (*Target Leakage*)?** Stand jeder Merkmalswert bereits *vor* dem Vorhersagezeitpunkt fest [@kaufman2012leakage; @kapoor2023leakage]?
 4. **Liegt die Vorverarbeitung in einer `Pipeline`?** Warum nicht von Hand? Weil bei einer 5-Fold Cross-Validation `X_train` intern fünfmal neu geteilt wird und nur eine `Pipeline` sicherstellt, daß Skalierung und Imputation in jedem Lauf ausschließlich auf den jeweiligen vier Trainingsfalten berechnet werden!
 5. **Blieben die zurückgehaltenen Testdaten während des Tunings unberührt?** Wurden Modellwahl und Hyperparameter (`RandomizedSearchCV` [@bergstra2012randomsearch]) allein per Kreuzvalidierung auf `X_train` entschieden?
-6. **Stimmt die Metrik zur Klassenverteilung?** Wurden bei seltenen Zielklassen (`< 15–20 %`) Konfusionsmatrix und **`PR-AUC`** statt bloßer Accuracy und `ROC-AUC` herangezogen [@saito2015pr]?
-7. **Sind Schwellenwert $t$ und Grundhäufigkeit (Bayes) berücksichtigt?** Wurde $t$ an die realen Fehlerkosten angepaßt (`predict_proba >= t`) und die Trefferquote an der tatsächlichen Prävalenz geprüft [@gigerenzer1995frequencies]?
+6. **Stimmt die Metrik zur Klassenverteilung?** Wurden bei seltenen Zielklassen (`< 15–20 %`) Konfusionsmatrix und **`PR-AUC`** statt bloßer Accuracy und `ROC-AUC` herangezogen [@saito2015pr], und blieben die Wahrscheinlichkeiten unbalanciert/kalibriert [@vandengoorbergh2022imbalance]?
+7. **Sind Schwellenwert $\tau$ und Grundhäufigkeit (Bayes) berücksichtigt?** Wurde $\tau$ an die realen Fehlerkosten angepaßt (`predict_proba >= τ`) und die Trefferquote an der tatsächlichen Prävalenz geprüft [@gigerenzer1995frequencies]?
 
-:::slides-only{minutes="2.5" subtitle="Für Ihre Projektarbeit"}
+:::slides-only{minutes="2.5" subtitle="Zusammenfassung · Für Ihre Projektarbeit"}
 ### Praxis-Checkliste: 7 Prüfsteine vor jedem Modell-Einsatz
 <div class="ml-cols">
 <div class="ml-card">
@@ -835,7 +874,7 @@ Bevor Sie ein Modell im Semesterprojekt (**Anhang D**), in einer Abschlußarbeit
 <strong>Urteil &amp; Betrieb (Phasen 4–5)</strong>
 <ol start="5">
 <li><strong>Passende Kurve gewählt?</strong> Bei seltenen Klassen <strong><code>PR-AUC</code></strong> statt bloßer Accuracy / <code>ROC-AUC</code> [@saito2015pr].</li>
-<li><strong>Schwelle <code>t</code> nach Kosten gesetzt?</strong> Über <code>predict_proba &gt;= t</code> statt starrer Grenze <code>0,50</code>.</li>
+<li><strong>Schwelle <code>τ</code> nach Kosten gesetzt?</strong> Über <code>predict_proba &gt;= τ</code> statt starrer Grenze <code>0,50</code> (ohne Kalibrierung zu zerstören [@vandengoorbergh2022imbalance]).</li>
 <li><strong>Prävalenz &amp; Drift geprüft?</strong> Grundhäufigkeit (Bayes) beachtet &amp; Überwachung für den Live-Betrieb eingeplant.</li>
 </ol>
 </div>
@@ -846,40 +885,18 @@ Bevor Sie ein Modell im Semesterprojekt (**Anhang D**), in einer Abschlußarbeit
 Diese sieben Fragen eignen sich direkt als Checkliste für die Abgabe des eigenen Semesterprojekts (Anhang D).
 :::
 
-### Selbsttest und Übungen
+---
 
-**Stufe 1: Verständnisfragen (ohne Code beantwortbar)**
+## Ausblick
 
-1. Ein Anbieter bewirbt ein Modell zur Vorhersage von Maschinenausfällen (reale Ausfallquote: `0,5 %` pro Tag) mit **`99,3 %` Test-Accuracy**. Warum genügt diese Zahl nicht, wie hoch liegt bereits die Mehrheits-Baseline, und welche beiden Kennzahlen verlangen Sie statt dessen?
-2. Erklären Sie, warum eine manuelle Skalierung `X_train_scaled = StandardScaler().fit_transform(X_train)` noch *vor* `cross_val_score(clf, X_train_scaled, y_train, cv=5)` zu **Data Leakage** führt und wie `make_pipeline(StandardScaler(), clf)` dieses Problem behebt.
-3. Ein Corona-Antigen-Schnelltest habe **`80 %` Sensitivität** und **`97 %` Spezifität**. Berechnen Sie an `10.000` Personen, wie hoch der Anteil tatsächlich Infizierter unter allen positiven Schnelltests ist, wenn die aktuelle Grundhäufigkeit (a) im Sommer bei **`0,5 %`** (`50` Infizierte) bzw. (b) im Winter bei **`15 %`** (`1.500` Infizierte) liegt!
+*Über Vorlesungsniveau hinaus: MLOps in der Cloud & Start in Part III*
 
-**Stufe 2: Anwendungs- und Interpretationsaufgaben**
-
-4. In der Notaufnahme-Studie lieferte unser Random Forest bei `t = 0,50` die Werte $\text{TP} = 346$, $\text{FN} = 189$, $\text{FP} = 129$, $\text{TN} = 660$, bei `t = 0,30` dagegen $\text{TP} = 442$, $\text{FN} = 93$, $\text{FP} = 352$, $\text{TN} = 437$. Wie lautet die Python-Zeile für `t = 0,30`, wie hoch sind Recall, Precision und Spezifität, und ab welchem Schadensverhältnis $C_{\text{FN}} / C_{\text{FP}}$ lohnt sich `t = 0,30`?
-5. Öffnen Sie den interaktiven Simulator (oder `notebooks/marimo/06_evaluation_schwelle_bayes.py`), schalten Sie in **Tab 1** auf **„2. Bank-Direktmarketing"** und vergleichen Sie einen Ertrag von **`24 €` (`3×` Anrufkosten)** mit **`120 €` (`15×` Anrufkosten)**. Wie verschiebt sich der gewinnmaximale Schwellenwert $t^*$, und warum deckt sich das mit $t^* \approx \text{Kosten} / \text{Ertrag}$?
-
-**Stufe 3: Vertiefungs-Challenge (Zeitlicher Drift & Retraining im Notebook)**
-
-6. Öffnen Sie `notebooks/exercises/06_direktmarketing_evaluation.ipynb`: Auf dem zeitlichen `70/30`-Split (`s = int(len(df) * 0.70)`, Hochzinsphase → Niedrigzinsphase) fiel der `ROC-AUC` auf `0,565` (`PR-AUC = 0,294`). Prüfen Sie zwei Gegenmaßnahmen: (a) Entfernen Sie die fünf stark driftenden Makro-Spalten (`euribor3m`, `emp.var.rate`, `nr.employed`, `cons.price.idx`, `cons.conf.idx`), und (b) simulieren Sie ein **Retraining**, das die ersten `15 %` des Zukunftsfensters (`s2 = s + int(0.15 * (len(df) - s))`) mit ins Training aufnimmt. Wie verändern sich `ROC-AUC` und `PR-AUC` auf den verbleibenden `10.504` Zukunftskontakten?
-
-:::vertiefung{title="Lösungshinweise zum Selbsttest"}
-- **Zu 1:** Die Mehrheits-Baseline (*„nie Wartungsalarm geben"*) erreicht bereits **`99,5 %` Accuracy**; mit `99,3 %` liegt das Modell darunter. Aussagekräftig sind die **Konfusionsmatrix** (**Recall** und **Precision**) sowie der **`PR-AUC`** im Vergleich zur Grundquote `0,005`.
-- **Zu 2:** Bei manueller Skalierung von ganz `X_train` fließen alle fünf Teilfalten in Mittelwert und Standardabweichung ein; in jedem der fünf CV-Läufe steckt somit Information der jeweiligen Validierungsfalte im Skalierer. In `make_pipeline(StandardScaler(), clf)` ruft `cross_val_score` das `fit` des Skalierers dagegen in jedem Lauf frisch nur auf den vier aktiven Trainingsfalten auf.
-- **Zu 3:** **(a) Sommer (`0,5 %` von `10.000`):** `50` Infizierte $\rightarrow 0{,}80 \cdot 50 = \mathbf{40}$ echte Treffer (`TP`); `9.950` Nicht-Infizierte $\rightarrow 0{,}03 \cdot 9.950 = \mathbf{298{,}5}$ Fehlalarme (`FP`). Trefferquote: $40 / (40 + 298{,}5) \approx \mathbf{11{,}8\,\%}$. **(b) Winter (`15 %` von `10.000`):** `1.500` Infizierte $\rightarrow \mathbf{1.200}$ echte Treffer (`TP`); `8.500` Nicht-Infizierte $\rightarrow 0{,}03 \cdot 8.500 = \mathbf{255}$ Fehlalarme (`FP`). Trefferquote: $1.200 / (1.200 + 255) \approx \mathbf{82{,}5\,\%}$.
-- **Zu 4:** Codezeile: `y_pred = (rf.predict_proba(X_test)[:, 1] >= 0.30).astype(int)`. Kennzahlen: $\text{Recall} = 442 / 535 = \mathbf{82{,}6\,\%}$, $\text{Precision} = 442 / 794 = \mathbf{55{,}7\,\%}$, $\text{Spezifität} = 437 / 789 = \mathbf{55{,}4\,\%}$. Für $189 - 93 = \mathbf{96}$ zusätzlich erkannte Notfälle fallen $352 - 129 = \mathbf{223}$ zusätzliche Untersuchungen an (`2,32` je gerettetem Notfall); `t = 0,30` lohnt sich also ab $C_{\text{FN}} > 2{,}32 \cdot C_{\text{FP}}$.
-- **Zu 5:** Bei `24 €` Ertrag (`8 €` Kosten) liegt die Schwelle bei rund $8/24 \approx \mathbf{0{,}33}$ ($t^*$ wandert nach rechts, weniger Anrufe). Bei `120 €` Ertrag genügt schon rund $8/120 \approx \mathbf{0{,}07}$ Erfolgschance ($t^*$ wandert nach links, deutlich mehr Kunden werden angerufen).
-- **Zu 6:** Durch Weglassen der fünf Makro-Spalten steigt der `ROC-AUC` auf dem 70/30-Zeitsplit von `0,565` auf **`0,643`** (`PR-AUC`: `0,294 → 0,350`). Durch **Retraining** mit den ersten `15 %` der neuen Zinsphase (`s2 = 30.684`) steigt der `ROC-AUC` auf den restlichen `10.504` Zukunftskontakten auf **`0,702`** und der **`PR-AUC` von `0,294` auf `0,484`** (bei fünfstufigem rollierendem Retraining auf **`ROC-AUC = 0,745`**; vollständiger Code in `notebooks/solutions/06_direktmarketing_evaluation_loesung.ipynb`).
-:::
-
-### Ausblick: Vom Notebook in die Cloud (MLOps, A/B-Tests & Part III)
-
-Was ist nötig, damit ein fertig evaluiertes Modell wie unsere **Systembeispiele aus Vorlesung 1** zuverlässig im laufenden Cloud-Betrieb (Amazon Web Services, Google Cloud oder Microsoft Azure) arbeitet?
+Was ist nötig, damit ein fertig evaluiertes Modell wie unsere **Systembeispiele aus [Vorlesung 01](/01-einfuehrung-und-uebersicht/)** zuverlässig im laufenden Cloud-Betrieb (Amazon Web Services, Google Cloud oder Microsoft Azure) arbeitet?
 
 **D. Sculley und Kollegen (Google Research, 2015)** zeigten in *Hidden Technical Debt in Machine Learning Systems*, daß der eigentliche ML-Modellcode in einem produktiven Gesamtsystem oft nur rund **`5 %`** des Aufwands ausmacht [@sculley2015debt]. Die übrigen Bausteine werden unter **MLOps (*Machine Learning Operations*)** zusammengefaßt. Abbildung 13 zeigt eine reale Cloud-Referenzarchitektur zur Betrugserkennung mit drei farbig eingerahmten Funktionsbereichen:
 
 1. **Bereich 1: Echtzeit-Schnittstelle & Steuerung (*Amazon API Gateway + AWS Lambda*):** Prüft Berechtigungen und Authentifizierung eingehender Anfragen (z. B. einer Kartenzahlung an der Kasse), ruft über eine leichtgewichtige Funktion die Modelle auf und gibt das Ergebnis in wenigen Millisekunden zurück, ohne daß rund um die Uhr teure Trainingsrechner laufen müssen.
-2. **Bereich 2: Modell-Inferenz & Modell-/Datenspeicher (*Amazon SageMaker + Amazon S3*):** Im Objektspeicher (*S3*) liegen historische Trainingsdaten sowie **versionierte Modellstände (*Model Registry*)**. Bemerkenswert für unseren Kurs: In dieser Referenzarchitektur arbeiten ein **unüberwachter Anomaliedetektor** (*Random Cut Forest* für neuartige Ausreißer, vgl. **Vorlesung 3**) und ein **überwachtes Baum-Ensemble** (*XGBoost* für bekannte Betrugsmuster, **Vorlesung 5**) parallel zusammen!
+2. **Bereich 2: Modell-Inferenz & Modell-/Datenspeicher (*Amazon SageMaker + Amazon S3*):** Im Objektspeicher (*S3*) liegen historische Trainingsdaten sowie **versionierte Modellstände (*Model Registry*)**. Bemerkenswert für unseren Kurs: In dieser Referenzarchitektur arbeiten ein **unüberwachter Anomaliedetektor** (*Random Cut Forest* für neuartige Ausreißer, vgl. [Vorlesung 03](/03-unueberwachtes-lernen/)) und ein **überwachtes Baum-Ensemble** (*XGBoost* für bekannte Betrugsmuster, [Vorlesung 05](/05-ueberwachtes-lernen-klassifikation/)) parallel zusammen!
 3. **Bereich 3: Laufende Protokollierung & Drift-Monitoring (*Amazon Kinesis Data Firehose + S3 Results + Amazon QuickSight*):** Jeder einzelne Modellaufruf samt Eingabemerkmalen und Risiko-Score wird über einen Datenstrom (*Kinesis*) dauerhaft protokolliert und im Dashboard (*QuickSight*) überwacht. Verschieben sich die Eingangsverteilungen (**Data Drift**, wie beim `euribor3m` 2009) oder läßt die Trefferquote nach (**Concept Drift**), wird ein **automatisiertes Retraining** auf aktuellen Daten angestoßen.
 4. **Kontrolliertes Ausrollen per A/B-Test & weitere MLOps-Bausteine:** Ein neu trainiertes Modell ersetzt das bisherige System im Live-Betrieb fast nie schlagartig zu `100 %`. Statt dessen führt man einen **Online-A/B-Test** durch: Das bisherige Modell (*Variante A*) bedient weiterhin z. B. `90 %` der Anfragen, während das neue Modell (*Variante B*) parallel `10 %` zufällig ausgewählte Echtzeit-Anfragen übernimmt. Erst wenn Variante B über einen definierten Prüfzeitraum auf den realen Geschäfts- und Fehlermetriken (etwa tatsächliche Betrugsausfälle und Antwortlatenz) statistisch belastbar besser abschneidet, wird der gesamte Datenverkehr umgestellt (ergänzt um einen *Feature Store* für konsistente Merkmale zwischen Training und Live-API sowie automatische *Rollback*-Mechanismen bei Fehlern).
 
@@ -889,7 +906,7 @@ Was ist nötig, damit ein fertig evaluiertes Modell wie unsere **Systembeispiele
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
 <img src="/figures/06-aws-referenzarchitektur-annotiert.png" class="ml-book-tall" alt="Cloud-Referenzarchitektur zur Betrugserkennung auf Amazon Web Services mit drei farbig eingerahmten Funktionsbereichen: Bereich 1 Echtzeit-Schnittstelle und Steuerung (Amazon API Gateway und AWS Lambda), Bereich 2 Modell-Inferenz und Modell-/Datenspeicher (Amazon SageMaker mit Random Cut Forest zur Anomalieerkennung und XGBoost zur Betrugserkennung sowie Amazon S3 für Modelle und Trainingsdaten), Bereich 3 Laufende Protokollierung und Drift-Monitoring (Amazon Kinesis Data Firehose, Ergebnis-S3-Bucket und Amazon QuickSight)" style="max-height:192px;width:auto;background:#ffffff;padding:4px;border-radius:6px;" />
-<span style="font-size:0.69rem;line-height:1.2;"><strong>Quelle:</strong> AWS-Referenzarchitektur (<a href="https://aws.amazon.com/de/solutions/implementations/fraud-detection-using-machine-learning/" target="_blank" rel="noopener noreferrer">Fraud Detection Using Machine Learning</a>; Google Cloud &amp; Azure analog).</span>
+<span style="font-size:0.69rem;line-height:1.2;"><strong>Quelle:</strong> AWS-Referenzarchitektur (<a href="https://aws.amazon.com/de/solutions/implementations/fraud-detection-using-machine-learning/" target="_blank" rel="noopener noreferrer">Fraud Detection Using Machine Learning</a>; Bildzitat nach § 51 UrhG; Google Cloud &amp; Azure analog).</span>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
@@ -909,17 +926,17 @@ Was ist nötig, damit ein fertig evaluiertes Modell wie unsere **Systembeispiele
 Die drei farbig markierten Bereiche im Bild der Reihe nach durchgehen: 1. Blau = Türsteher und Steuerung für Echtzeitanfragen; 2. Grün = die beiden gelernten Modelle (Random Cut Forest + XGBoost) samt versioniertem S3-Speicher; 3. Orange = das Gedächtnis im Betrieb, das jeden Aufruf mitprotokolliert, Drift sichtbar macht und vor dem Austausch per A/B-Test warnt.
 :::
 
-Damit ist **Part II (Klassisches Machine Learning)** abgeschlossen: Für strukturierte Tabellendaten kennen Sie nun den gesamten Weg von der Regression (VL 04) über Klassifikations- und Baum-Ensembles (VL 05) bis zur methodisch sauberen Evaluation unter realen Fehlerkosten (VL 06). In der nächsten Woche beginnt **Part III (Deep Learning & Verantwortung)**: In **Vorlesung 07 (Neuronale Netze & Deep Learning Grundlagen)** untersuchen wir, wie aus einfachen künstlichen Neuronen, Aktivierungsfunktionen, mehrschichtigen Netzen und Backpropagation leistungsfähige Modelle entstehen, die auch unstrukturierte Daten wie Bilder, Audio und Text verarbeiten können.
+Damit ist **Part II (Klassisches Machine Learning)** abgeschlossen: Für strukturierte Tabellendaten kennen Sie nun den gesamten Weg von der Regression ([Vorlesung 04](/04-ueberwachtes-lernen-regression/)) über Klassifikations- und Baum-Ensembles ([Vorlesung 05](/05-ueberwachtes-lernen-klassifikation/)) bis zur methodisch sauberen Evaluation unter realen Fehlerkosten (VL 06). In der nächsten Woche beginnt **Part III (Deep Learning & Verantwortung)**: In [Vorlesung 07 (Neuronale Netze & Deep Learning Grundlagen)](/07-neuronale-netze/) untersuchen wir, wie aus einfachen künstlichen Neuronen, Aktivierungsfunktionen, mehrschichtigen Netzen und Backpropagation leistungsfähige Modelle entstehen, die auch unstrukturierte Daten wie Bilder, Audio und Text verarbeiten können.
 
-:::slides-only{minutes="2.5" subtitle="Rückblick & Vorschau"}
-### Zusammenfassung Part II & Ausblick auf Vorlesung 07 (Neuronale Netze)
+:::slides-only{minutes="2.5" subtitle="Ausblick & Start in Part III"}
+### Ausblick: Von Part II zu Vorlesung 07 (Neuronale Netze)
 <div class="ml-cols">
 <div class="ml-card">
 <strong>Rückblick auf Part I &amp; II (Vorlesungen 01–06)</strong>
 <ul>
 <li><strong>Part I (VL 01–03):</strong> Explorative Datenanalyse, Skalierung, K-Means, Isolation Forest &amp; Embeddings.</li>
 <li><strong>VL 04–05:</strong> Lineare &amp; Logistische Regression, Verlustfunktionen, Gradient Descent, Entscheidungsbäume, <strong>Random Forest &amp; Boosting</strong>.</li>
-<li><strong>VL 06:</strong> Kreuzvalidierung, Leckschutz-Pipelines, Konfusionsmatrix, <strong>PR-Kurve, Kostenschwelle &amp; Satz von Bayes</strong>.</li>
+<li><strong>VL 06:</strong> Kreuzvalidierung, Leckschutz-Pipelines, Konfusionsmatrix, <strong>PR-Kurve, Kostenschwelle <code>τ*</code> &amp; Satz von Bayes</strong>.</li>
 </ul>
 </div>
 <div class="ml-card">
@@ -938,17 +955,49 @@ Ruhiger Brückenschlag in die nächste Woche: Das einzelne künstliche Neuron in
 
 ---
 
+## Selbsttest und Übungen
+
+*Stufe 1 bis 3: Verständnis, Anwendung & Vertiefungs-Challenge*
+
+**Stufe 1: Verständnisfragen (ohne Code beantwortbar)**
+
+1. Ein Anbieter bewirbt ein Modell zur Vorhersage von Maschinenausfällen (reale Ausfallquote: `0,5 %` pro Tag) mit **`99,3 %` Test-Accuracy**. Warum genügt diese Zahl nicht, wie hoch liegt bereits die Mehrheits-Baseline, und welche beiden Kennzahlen verlangen Sie statt dessen?
+2. Erklären Sie, warum eine manuelle Skalierung `X_train_scaled = StandardScaler().fit_transform(X_train)` noch *vor* `cross_val_score(clf, X_train_scaled, y_train, cv=5)` zu **Data Leakage** führt und wie `make_pipeline(StandardScaler(), clf)` dieses Problem behebt.
+3. Ein Corona-Antigen-Schnelltest habe **`80 %` Sensitivität** und **`97 %` Spezifität**. Berechnen Sie an `10.000` Personen, wie hoch der Anteil tatsächlich Infizierter unter allen positiven Schnelltests ist, wenn die aktuelle Grundhäufigkeit (a) im Sommer bei **`0,5 %`** (`50` Infizierte) bzw. (b) im Winter bei **`15 %`** (`1.500` Infizierte) liegt!
+
+**Stufe 2: Anwendungs- und Interpretationsaufgaben**
+
+4. In der Notaufnahme-Studie lieferte unser Random Forest bei $\tau = 0{,}50$ die Werte $\text{TP} = 346$, $\text{FN} = 189$, $\text{FP} = 129$, $\text{TN} = 660$, bei $\tau = 0{,}30$ dagegen $\text{TP} = 442$, $\text{FN} = 93$, $\text{FP} = 352$, $\text{TN} = 437$. Wie lautet die Python-Zeile für $\tau = 0{,}30$, wie hoch sind Recall, Precision und Spezifität, und ab welchem Schadensverhältnis $C_{\text{FN}} / C_{\text{FP}}$ lohnt sich $\tau = 0{,}30$?
+5. Öffnen Sie den interaktiven Simulator (oder `notebooks/marimo/06_evaluation_schwelle_bayes.py`), schalten Sie in **Tab 1** auf **„2. Bank-Direktmarketing"** und vergleichen Sie einen Ertrag von **`24 €` (`3×` Anrufkosten)** mit **`120 €` (`15×` Anrufkosten)**. Wie verschiebt sich der gewinnmaximale Schwellenwert $\tau^*$, und warum deckt sich das mit $\tau^* \approx \text{Kosten} / \text{Ertrag}$?
+
+**Stufe 3: Vertiefungs-Challenge (Zeitlicher Drift & Retraining im Notebook)**
+
+6. Öffnen Sie [`06_direktmarketing_evaluation.ipynb`](/notebooks/exercises/06_direktmarketing_evaluation.ipynb): Auf dem zeitlichen `70/30`-Split (`s = int(len(df) * 0.70)`, Hochzinsphase → Niedrigzinsphase) fiel der `ROC-AUC` auf `0,565` (`PR-AUC = 0,294`). Prüfen Sie zwei Gegenmaßnahmen: (a) Entfernen Sie die fünf stark driftenden Makro-Spalten (`euribor3m`, `emp.var.rate`, `nr.employed`, `cons.price.idx`, `cons.conf.idx`), und (b) simulieren Sie ein **Retraining**, das die ersten `15 %` des Zukunftsfensters (`s2 = s + int(0.15 * (len(df) - s))`) mit ins Training aufnimmt. Wie verändern sich `ROC-AUC` und `PR-AUC` auf den verbleibenden `10.504` Zukunftskontakten?
+
+:::vertiefung{title="Lösungshinweise zum Selbsttest (alle 6 Aufgaben)"}
+- **Zu 1:** Die Mehrheits-Baseline (*„nie Wartungsalarm geben"*) erreicht bereits **`99,5 %` Accuracy**; mit `99,3 %` liegt das Modell darunter. Aussagekräftig sind die **Konfusionsmatrix** (**Recall** und **Precision**) sowie der **`PR-AUC`** im Vergleich zur Grundquote `0,005`.
+- **Zu 2:** Bei manueller Skalierung von ganz `X_train` fließen alle fünf Teilfalten in Mittelwert und Standardabweichung ein; in jedem der fünf CV-Läufe steckt somit Information der jeweiligen Validierungsfalte im Skalierer. In `make_pipeline(StandardScaler(), clf)` ruft `cross_val_score` das `fit` des Skalierers dagegen in jedem Lauf frisch nur auf den vier aktiven Trainingsfalten auf.
+- **Zu 3:** **(a) Sommer (`0,5 %` von `10.000`):** `50` Infizierte $\rightarrow 0{,}80 \cdot 50 = \mathbf{40}$ echte Treffer (`TP`); `9.950` Nicht-Infizierte $\rightarrow 0{,}03 \cdot 9.950 = \mathbf{298{,}5}$ Fehlalarme (`FP`). Trefferquote: $40 / (40 + 298{,}5) \approx \mathbf{11{,}8\,\%}$. **(b) Winter (`15 %` von `10.000`):** `1.500` Infizierte $\rightarrow \mathbf{1.200}$ echte Treffer (`TP`); `8.500` Nicht-Infizierte $\rightarrow 0{,}03 \cdot 8.500 = \mathbf{255}$ Fehlalarme (`FP`). Trefferquote: $1.200 / (1.200 + 255) \approx \mathbf{82{,}5\,\%}$.
+- **Zu 4:** Codezeile: `y_pred = (rf.predict_proba(X_test)[:, 1] >= 0.30).astype(int)`. Kennzahlen: $\text{Recall} = 442 / 535 = \mathbf{82{,}6\,\%}$, $\text{Precision} = 442 / 794 = \mathbf{55{,}7\,\%}$, $\text{Spezifität} = 437 / 789 = \mathbf{55{,}4\,\%}$. Für $189 - 93 = \mathbf{96}$ zusätzlich erkannte Notfälle fallen $352 - 129 = \mathbf{223}$ zusätzliche Untersuchungen an (`2,32` je gerettetem Notfall); $\tau = 0{,}30$ lohnt sich also ab $C_{\text{FN}} > 2{,}32 \cdot C_{\text{FP}}$.
+- **Zu 5:** Bei `24 €` Ertrag (`8 €` Kosten) liegt die Schwelle bei rund $8/24 \approx \mathbf{0{,}33}$ ($\tau^*$ wandert nach rechts, weniger Anrufe). Bei `120 €` Ertrag genügt schon rund $8/120 \approx \mathbf{0{,}07}$ Erfolgschance ($\tau^*$ wandert nach links, deutlich mehr Kunden werden angerufen).
+- **Zu 6:** Durch Weglassen der fünf Makro-Spalten steigt der `ROC-AUC` auf dem 70/30-Zeitsplit von `0,565` auf **`0,643`** (`PR-AUC`: `0,294 → 0,350`). Durch **Retraining** mit den ersten `15 %` der neuen Zinsphase (`s2 = 30.684`) steigt der `ROC-AUC` auf den restlichen `10.504` Zukunftskontakten auf **`0,702`** und der **`PR-AUC` von `0,294` auf `0,484`** (bei fünfstufigem rollierendem Retraining auf **`ROC-AUC = 0,745`**; vollständiger Code in [`06_direktmarketing_evaluation_loesung.ipynb`](/notebooks/solutions/06_direktmarketing_evaluation_loesung.ipynb)).
+:::
+
+---
+
 ## Literatur und weitere Links
 
 *Stufe 2/3: Verifizierte Primärquellen, Standardwerke & interaktive Ressourcen*
 
+### Literaturverzeichnis
+
 <!-- bibliography -->
 
-### Kommentierte Leseempfehlungen für Studierende
+### Kommentierte Leseempfehlungen & weitere Links
 
-- **A. Ng (2018), *Machine Learning Yearning* [@ng2018yearning] & G. James u. a. (2023), *An Introduction to Statistical Learning (ISLP)*, Kapitel 5 (*Resampling Methods*) [@james2023islp]:** Beide Werke erklären kompakt und praxisnah, wie man Baselines, Train/Validation/Test-Splits und Kreuzvalidierung in Projekten aufsetzt (ISLP ist kostenlos als PDF mit Python-Code verfügbar).
+- **A. Ng (2018), *Machine Learning Yearning* [@ng2018yearning] & G. James et al. (2023), *An Introduction to Statistical Learning (ISLP)*, Kapitel 5 (*Resampling Methods*) [@james2023islp]:** Beide Werke erklären kompakt und praxisnah, wie man Baselines, Train/Validation/Test-Splits und Kreuzvalidierung in Projekten aufsetzt (ISLP ist kostenlos als PDF mit Python-Code verfügbar).
 - **S. Kapoor & A. Narayanan (2023), *Leakage and the reproducibility crisis in machine-learning-based science* [@kapoor2023leakage]:** Gut lesbarer Open-Access-Übersichtsartikel aus *Patterns*, der wiederkehrende Data-Leakage-Muster in wissenschaftlichen Studien systematisiert und eine Prüfcheckliste bereitstellt.
-- **T. Fawcett (2006), *An introduction to ROC analysis* [@fawcett2006roc] & T. Saito, M. Rehmsmeier (2015), *The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets* [@saito2015pr]:** Grundlegende Arbeiten zu Konfusionsmatrizen, Schwellenwerten sowie zum Unterschied zwischen ROC- und PR-Kurven bei seltenen Zielklassen (Saito & Rehmsmeier ist frei bei *PLOS ONE* verfügbar).
+- **T. Fawcett (2006), *An introduction to ROC analysis* [@fawcett2006roc], T. Saito & M. Rehmsmeier (2015), *The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets* [@saito2015pr] sowie R. van den Goorbergh et al. (2022), *The harm of class imbalance corrections for risk prediction models* [@vandengoorbergh2022imbalance]:** Grundlegende Arbeiten zu Konfusionsmatrizen, Schwellenwerten, PR-Kurven sowie zur Frage, warum künstliches Balancieren (SMOTE/Oversampling) die Wahrscheinlichkeitskalibrierung schädigt.
 - **G. Gigerenzer & U. Hoffrage (1995), *How to Improve Bayesian Reasoning Without Instruction: Frequency Formats* [@gigerenzer1995frequencies]:** Zeigt anschaulich, wie natürliche Häufigkeiten helfen, bedingte Wahrscheinlichkeiten und medizinische Testergebnisse fehlerfrei einzuordnen.
 
 ### Weitere geprüfte Links

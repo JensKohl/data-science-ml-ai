@@ -266,7 +266,7 @@ function buildBibliographySlides(orderedKeys, bibEntries, footerText, startPageN
     slides.push({
       frontmatter: `class: ml-bib-slide${denseClass}`,
       body: [
-        `# Verwendete Quellen (IEEE)${partSuffix}`,
+        `# Verwendete Quellen${partSuffix}`,
         '## Klickbare Primärliteratur dieser Vorlesung',
         '',
         '<div class="ml-body">',

@@ -28,10 +28,12 @@
 
 ### 2.1 Abschnitt 5 (`## Zusammenfassung und Ausblick`) — Ist-Zustand vs. Ziel-Standard
 
-**Verbindlicher Ziel-Standard (für alle 13 Kapitel + `AUTHORING_GUIDE.md` + `scripts/check.mjs`):**
-1. `### Zusammenfassung: <variierendes Praxisformat>` *(Praxis-Checkliste / Entscheidungs-Kompaß / Mythos vs. Realität / Kernprinzipien)*
-2. `### Ausblick (über Vorlesungsniveau hinaus)` *(inkl. Vorschau auf die nächste Vorlesung; auf den Folien eigene Schlußfolie getrennt von der Zusammenfassung)*
-3. `### Selbsttest und Übungen` *(einheitlich ganz am Kapitelende vor Abschnitt 6)*
+**Verbindlicher Ziel-Standard (aktualisiert in Phase 5.2a für alle 13 Kapitel + `AUTHORING_GUIDE.md` + `scripts/check.mjs`):**
+Statt eines kombinierten Abschnitts `## Zusammenfassung und Ausblick` mit doppelten Unterüberschriften erhält jeder Bereich ein eigenes `##`-Kapitel:
+5. `## Zusammenfassung` *(darunter das variierende Praxisformat wie `### Praxis-Checkliste: …`, `### Entscheidungs-Kompaß: …`, `### Mythos vs. Realität` oder `### Kernprinzipien`)*
+6. `## Ausblick` *(über Vorlesungsniveau hinaus + Vorschau auf die nächste Vorlesung; auf den Folien eigene Schlußfolie getrennt von der Zusammenfassung)*
+7. `## Selbsttest und Übungen` *(einheitlich als eigener Abschnitt am Kapitelende vor dem Literaturverzeichnis)*
+8. `## Literatur und weitere Links` (`### Literaturverzeichnis` ohne `(IEEE)` + `### Kommentierte Leseempfehlungen & weitere Links`)
 
 | Kapitel | Aktuelle Reihenfolge & Benennung | Änderungsbedarf in Phase 5.2 |
 |---|---|---|
@@ -141,13 +143,13 @@ Damit kein bereinigter Fehler jemals zurückkehrt, ergänzen wir `scripts/check.
   - *Bekannte Originale* (Drew Conway, Harvard CS109, Eric Ries Build-Measure-Learn, Ellis Schwangerschaftstest, Maradona, AlphaGo Move 37, ARD/CBS/Shannon-Pie, Icecream-Drowning, Xandr, Sonic 2, Atari, Wayve) **sowie das DiCaprio-Bild (`01-orig-dicaprio.jpeg`)**: im Original belassen, sauber mit `§ 51 UrhG` kennzeichnen und in `LICENSE-CONTENT` ausdrücklich von `CC BY-SA 4.0` ausnehmen.
   - *Übrige Produkt-/Stockfotos* (`01-orig-apple-m4.jpeg`, `01-orig-nvidia-blackwell.jpeg`, `05-orig-notaufnahme.png`, `03-orig-amazon-kunden.png`): durch saubere freie Alternativen (Wikimedia CC/PD) ersetzen, falls verfügbar; ansonsten ebenfalls sauber mit `§ 51 UrhG` kennzeichnen.
 - **Hochschule-Fresenius-Logo:** **Option A** (im Repo behalten, in `LICENSE-CONTENT` per Markenrechts-Vorbehalt ausdrücklich von `CC BY-SA 4.0` ausnehmen und in `slides/styles/index.css` / `README.md` Fork-Austausch dokumentieren).
-- **Phase 5.2a (Harness + VL 01–06 + Notebooks VL 02/04):**
-  - `AUTHORING_GUIDE.md` & `scripts/check.mjs` erweitern (verbindliche Abschnitt-5-Reihenfolge `Zusammenfassung → Ausblick (über Vorlesungsniveau hinaus) → Selbsttest und Übungen`, Abschnitt 6 `Literaturverzeichnis` ohne `(IEEE)`, Übergangsfolien-Regel, deterministische Checks aus Abschnitt 7).
-  - `scripts/build-slides.mjs` (`Verwendete Quellen` ohne `(IEEE)`) und `web/src/plugins/remark-lecture-directives.mjs` (`BASE_PATH`-Fix für interne Kapitel-Links `/01-..` bis `/13-..`, `/kurs-abschluss/`, `/glossar/`).
-  - Vollständige Konsolidierung von **VL 01 bis VL 06** gemäß Abschnitt 1–5 oben (inkl. Imbalanced Data in VL 06, $t \to \tau$ + Neurendering der VL-06-Grafiken, Übergangsfolien, klickbare Querverweise, Medien-Regel).
-  - Zwei neue `uv`/Colab-Übungs- & Lösungs-Notebooks: **VL 02 (Spotify EDA)** und **VL 04 (California Housing Regression)**.
-- **Phase 5.2b (VL 07–13 + `examples/` + Slidev-Review):**
-  - Vollständige Konsolidierung von **VL 07 bis VL 13** (inkl. **Recursive / Looped Transformers** im Ausblick von VL 10, `uv`-Fix in VL-10-Notebooks, Übergangsfolien, klickbare Querverweise, Abschnitt 5/6 einheitlich).
+- **[x] Phase 5.2a (Harness + VL 01–06 + Notebooks VL 02/04) — ERLEDIGT:**
+  - [x] `AUTHORING_GUIDE.md` & `scripts/check.mjs` erweitert (verbindliche 8-Abschnitte-Struktur mit getrennten `## Zusammenfassung` → `## Ausblick` → `## Selbsttest und Übungen` → `## Literatur und weitere Links` mit `### Literaturverzeichnis` ohne `(IEEE)`, Übergangsfolien-Regel, deterministische Checks aus Abschnitt 7).
+  - [x] `scripts/build-slides.mjs` (`Verwendete Quellen` ohne `(IEEE)`) und `web/src/plugins/remark-lecture-directives.mjs` (`BASE_PATH`-Fix für interne Kapitel-Links `/01-..` bis `/13-..`, `/kurs-abschluss/`, `/glossar/`).
+  - [x] Vollständige Konsolidierung von **VL 01 bis VL 06** gemäß Abschnitt 1–5 oben (inkl. Imbalanced Data in VL 06 nach van den Goorbergh et al. 2022, $t \to \tau$ + Neurendering aller 6 VL-06-Grafiken, Übergangsfolien, klickbare Querverweise, Kollege-KI-SVGs & `§ 51 UrhG`-Kennzeichnung, 0 Fehler & 0 Warnungen in `scripts/check.mjs --strict`).
+  - [x] Zwei neue `uv`/Colab-Übungs- & Lösungs-Notebooks: **VL 02 (Spotify EDA)** und **VL 04 (California Housing Regression)** (ausgeführt & verifiziert).
+- **[ ] Phase 5.2b (VL 07–13 + `examples/` + Slidev-Review):**
+  - Vollständige Konsolidierung von **VL 07 bis VL 13** (inkl. **Recursive / Looped Transformers** im Ausblick von VL 10, `uv`-Fix in VL-10-Notebooks, Übergangsfolien, klickbare Querverweise, getrennte Kapitel `## Zusammenfassung` → `## Ausblick` → `## Selbsttest und Übungen` → `## Literatur und weitere Links` mit `### Literaturverzeichnis` ohne `(IEEE)`).
   - Zwei neue eigenständige `uv`-Beispielprojekte in `examples/` (keine weiteren Notebooks migrieren!):
     1. `examples/qwen3_lora_rlvr/` (sauber aus `assets/figures/src/run_13_qwen3_rlvr.py` ausgekoppelt).
     2. `examples/tabular_autoresearch/` (Karpathys 3-Dateien-Ansatz auf *UCI Default of Credit Card Clients*, 30.000 Kunden, `CC BY 4.0`, asymmetrische Kostenmetrik `FN = 5 × FP` + `PR-AUC`, `Train / Val / Hidden Test Vault`).

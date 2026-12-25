@@ -199,12 +199,12 @@ def build_krankenhaus_confusion_and_threshold() -> None:
     ax2.scatter([0.50, 0.30], [64.7, rec_30], color=[C_WARN, C_TEAL], s=75, zorder=7, edgecolor="#ffffff", linewidth=1.2)
 
     box_kw = dict(boxstyle="round,pad=0.30", facecolor="#12161c", linewidth=1.1)
-    ax2.annotate(f"Klinik-Schwelle t = 0,30:\nRecall steigt auf {fmt_pct(rec_30)}\n(nur noch {fn_30} statt 189 verpaßt!)",
+    ax2.annotate(f"Klinik-Schwelle τ = 0,30:\nRecall steigt auf {fmt_pct(rec_30)}\n(nur noch {fn_30} statt 189 verpaßt!)",
                  xy=(0.30, rec_30), xytext=(0.35, 88.5),
                  color=C_TEAL, fontsize=8.5, fontweight="bold",
                  bbox=dict(**box_kw, edgecolor=C_TEAL),
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.2))
-    ax2.annotate("Standard t = 0,50:\nRecall nur 64,7 %\n(189 Notfälle verpaßt)",
+    ax2.annotate("Standard τ = 0,50:\nRecall nur 64,7 %\n(189 Notfälle verpaßt)",
                  xy=(0.50, 64.7), xytext=(0.55, 45.0),
                  color=C_WARN, fontsize=8.5, fontweight="bold",
                  bbox=dict(**box_kw, edgecolor=C_WARN),
@@ -212,9 +212,9 @@ def build_krankenhaus_confusion_and_threshold() -> None:
 
     ax2.set_xlim(0.10, 0.85)
     ax2.set_ylim(32, 101)
-    ax2.set_xlabel("Entscheidungsschwellenwert t (stationär ab p ≥ t)", color=TEXT_MUTED, fontsize=9.4)
+    ax2.set_xlabel("Entscheidungsschwellenwert τ (stationär ab p ≥ τ)", color=TEXT_MUTED, fontsize=9.4)
     ax2.set_ylabel("Kennzahl auf Testdaten (%)", color=TEXT_MUTED, fontsize=9.4)
-    ax2.set_title("Schwellenwert-Steuerung: Mehr Notfälle retten durch niedrigeres t",
+    ax2.set_title("Schwellenwert-Steuerung: Mehr Notfälle retten durch niedrigeres τ",
                   color=TEXT_MAIN, fontsize=10.3, fontweight="bold", pad=10)
     style_legend(ax2, loc="lower left", fontsize=8.1)
 
@@ -282,7 +282,7 @@ def build_roc_vs_pr_curves(clean_pair) -> None:
     ax.scatter([fpr_10], [tpr_10], color=C_AMBER, s=75, zorder=7, edgecolor="#ffffff", linewidth=1.2)
     box_kw = dict(boxstyle="round,pad=0.30", facecolor="#12161c", linewidth=1.1)
     fp_str = f"{fp:,}".replace(",", ".")
-    ax.annotate(f"Bei t = 0,10:\nFPR wirkt klein ({fmt_pct(fpr_10*100)}),\naber das sind {fp_str} Fehlalarme!",
+    ax.annotate(f"Bei τ = 0,10:\nFPR wirkt klein ({fmt_pct(fpr_10*100)}),\naber das sind {fp_str} Fehlalarme!",
                 xy=(fpr_10, tpr_10), xytext=(0.33, 0.44),
                 color=C_AMBER, fontsize=8.5, fontweight="bold",
                 bbox=dict(**box_kw, edgecolor=C_AMBER),
@@ -306,7 +306,7 @@ def build_roc_vs_pr_curves(clean_pair) -> None:
 
     prec_10 = tp / (tp + fp)
     ax2.scatter([tpr_10], [prec_10], color=C_AMBER, s=75, zorder=7, edgecolor="#ffffff", linewidth=1.2)
-    ax2.annotate(f"Gleicher Punkt t = 0,10:\nRecall = {fmt_pct(tpr_10*100)},\nPrecision = {fmt_pct(prec_10*100)}",
+    ax2.annotate(f"Gleicher Punkt τ = 0,10:\nRecall = {fmt_pct(tpr_10*100)},\nPrecision = {fmt_pct(prec_10*100)}",
                  xy=(tpr_10, prec_10), xytext=(0.24, 0.72),
                  color=C_AMBER, fontsize=8.5, fontweight="bold",
                  bbox=dict(**box_kw, edgecolor=C_AMBER),
@@ -332,7 +332,7 @@ def build_roc_vs_pr_curves(clean_pair) -> None:
     ax_r.plot(fpr, tpr, color=C_BLUE, linewidth=2.8, label=f"Bank-Modell (ROC-AUC = {fmt_dec(roc_auc)})")
     ax_r.plot([0, 1], [0, 1], color="#8a94a0", linestyle="--", linewidth=1.3, label="Zufallsraten (ROC-AUC = 0,500)")
     ax_r.scatter([fpr_10], [tpr_10], color=C_AMBER, s=85, zorder=7, edgecolor="#ffffff", linewidth=1.3)
-    ax_r.annotate(f"Schwelle t = 0,10:\nRecall = {fmt_pct(tpr_10*100)}\nFPR = {fmt_pct(fpr_10*100)} ({fp_str} Fehlalarme!)",
+    ax_r.annotate(f"Schwelle τ = 0,10:\nRecall = {fmt_pct(tpr_10*100)}\nFPR = {fmt_pct(fpr_10*100)} ({fp_str} Fehlalarme!)",
                   xy=(fpr_10, tpr_10), xytext=(0.31, 0.42),
                   color=C_AMBER, fontsize=8.9, fontweight="bold",
                   bbox=dict(**box_kw, edgecolor=C_AMBER),
@@ -357,7 +357,7 @@ def build_roc_vs_pr_curves(clean_pair) -> None:
                  label=f"Zufalls-Grundquote ({fmt_pct(base_rate*100)} Käufer)")
     ax_p.scatter([tpr_10], [prec_10], color=C_AMBER, s=85, zorder=7, edgecolor="#ffffff", linewidth=1.3)
     calls_str = f"{tp + fp:,}".replace(",", ".")
-    ax_p.annotate(f"Gleiche Schwelle t = 0,10:\nRecall = {fmt_pct(tpr_10*100)}\nPrecision = {fmt_pct(prec_10*100)} ({tp} / {calls_str} Anrufe)",
+    ax_p.annotate(f"Gleiche Schwelle τ = 0,10:\nRecall = {fmt_pct(tpr_10*100)}\nPrecision = {fmt_pct(prec_10*100)} ({tp} / {calls_str} Anrufe)",
                   xy=(tpr_10, prec_10), xytext=(0.33, 0.72),
                   color=C_AMBER, fontsize=8.9, fontweight="bold",
                   bbox=dict(**box_kw, edgecolor=C_AMBER),
@@ -408,7 +408,7 @@ def build_bank_leakage_and_drift(clean_pair, leak_pair, chr_pair) -> None:
     box_kw = dict(boxstyle="round,pad=0.30", facecolor="#12161c", linewidth=1.3)
     ax.text(0, 1.115, "Scheingenauigkeit (Leakage)!\nIm Live-Einsatz unbrauchbar", ha="center", va="center",
             color=C_WARN, fontsize=8.5, fontweight="bold", bbox=dict(**box_kw, edgecolor=C_WARN))
-    ax.text(1, 1.115, "Ehrliche Modellgüte\nvor dem Telefonat", ha="center", va="center",
+    ax.text(1, 1.115, "Reale Modellgüte\nvor dem Telefonat", ha="center", va="center",
             color=C_TEAL, fontsize=8.5, fontweight="bold", bbox=dict(**box_kw, edgecolor=C_TEAL))
     ax.text(2, 1.115, "Euribor fällt 4,69 % → 1,14 %\nRetraining nötig!", ha="center", va="center",
             color=C_AMBER, fontsize=8.5, fontweight="bold", bbox=dict(**box_kw, edgecolor=C_AMBER))
@@ -467,13 +467,13 @@ def build_bank_profit_curve(clean_pair) -> None:
     p_all_s = f"{p_all*1000:,.0f}".replace(",", ".")
 
     box_kw = dict(boxstyle="round,pad=0.30", facecolor="#12161c", linewidth=1.1)
-    ax.annotate(f"Kostenoptimum t* = {fmt_dec(t_best, 2)} (nahe 8 € / 80 € = 0,10):\n+{p_best_s} € Gewinn ({calls_best_s} gezielte Anrufe)",
+    ax.annotate(f"Kostenoptimum τ* = {fmt_dec(t_best, 2)} (nahe 8 € / 80 € = 0,10):\n+{p_best_s} € Gewinn ({calls_best_s} gezielte Anrufe)",
                 xy=(t_best, p_best), xytext=(0.24, 52.5),
                 color=C_TEAL, fontsize=8.7, fontweight="bold",
                 bbox=dict(**box_kw, edgecolor=C_TEAL),
                 arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.3))
 
-    ax.annotate(f"Standardschwelle t = 0,50:\nnur +{p_50_s} € (verschenkt > 31.000 €!)",
+    ax.annotate(f"Standardschwelle τ = 0,50:\nnur +{p_50_s} € (verschenkt > 31.000 €!)",
                 xy=(0.50, p_50), xytext=(0.43, 36.5),
                 color=C_WARN, fontsize=8.6, fontweight="bold",
                 bbox=dict(**box_kw, edgecolor=C_WARN),
@@ -487,7 +487,7 @@ def build_bank_profit_curve(clean_pair) -> None:
 
     ax.set_xlim(-0.02, 0.80)
     ax.set_ylim(-5, 63)
-    ax.set_xlabel("Entscheidungsschwellenwert t (Kunde anrufen ab geschätzter Abschlußchance p ≥ t)",
+    ax.set_xlabel("Entscheidungsschwellenwert τ (Kunde anrufen ab geschätzter Abschlußchance p ≥ τ)",
                   color=TEXT_MUTED, fontsize=9.3)
     ax.set_ylabel("Kampagnengewinn auf Testset (Tausend €)", color=TEXT_MUTED, fontsize=9.4)
     ax.set_title("Vom Wahrscheinlichkeits-Score zur Geschäftsentscheidung: Gewinnkurve auf 12.357 Kunden",

@@ -14,7 +14,7 @@ status: "ready"
 
 *Stufe 1: Einstieg*
 
-In **Vorlesung 1** haben Sie gesehen, wie moderne Machine-Learning-Systeme Milliarden Beiträge in Millisekunden sortieren und warum Daten eine der vier Grundvoraussetzungen moderner KI bilden. Bevor jedoch ein einziger Lernalgorithmus trainiert wird, steht eine mindestens ebenso anspruchsvolle menschliche Aufgabe: **aus rohen, oft unvollständigen oder fehlerhaften Daten systematisch Muster zu entdecken, tragfähige Hypothesen zu formulieren und diese kritisch zu verifizieren.** Genau das ist der Kern von **Data Science**.
+In [Vorlesung 01](/01-einfuehrung-und-uebersicht/) haben Sie gesehen, wie moderne Machine-Learning-Systeme Milliarden Beiträge in Millisekunden sortieren und warum Daten eine der vier Grundvoraussetzungen moderner KI bilden. Bevor jedoch ein einziger Lernalgorithmus trainiert wird, steht eine mindestens ebenso anspruchsvolle menschliche Aufgabe: **aus rohen, oft unvollständigen oder fehlerhaften Daten systematisch Muster zu entdecken, tragfähige Hypothesen zu formulieren und diese kritisch zu verifizieren.** Genau das ist der Kern von **Data Science**.
 
 In der Fachliteratur gibt es mehrere einflußreiche Definitionen dieses jungen Feldes:
 - **David Donoho (Stanford, 2017)** beschreibt Data Science in seinem vielzitierten Grundlagenartikel *50 Years of Data Science* als eigenständige Wissenschaft des Lernens aus Daten (*„The would-be notion takes data science as the science of learning from data, with all that this entails.“*, D. Donoho, 2017, Abschnitt 3 [@donoho2017fifty]). Er gliedert das Feld in sechs Arbeitsbereiche: Datenaufbereitung und Erkundung, Datenrepräsentation und Transformation, Rechnen mit Daten, Datenmodellierung, Datenvisualisierung und Präsentation sowie die Reflexion der eigenen Methodik.
@@ -49,6 +49,11 @@ Nach diesem zweiten Kapitel können Sie:
 
 *Stufe 1: Einstieg*
 
+:::slides-only{layout="section" minutes="0.5"}
+# Kurze Einführung
+## Data Science, 5-Schritte-Workflow, Hypothesen & Datenqualität
+:::
+
 ### Was macht Data Science interdisziplinär?
 
 Data Science ist kein reines Informatik- und kein reines Statistikfach. Bereits 2010 faßte **Drew Conway** (*„The Data Science Venn Diagram“*, `drewconway.com`, 2010) diese Erkenntnis prägnant zusammen: Echte Data Science entsteht erst im Schnittpunkt dreier Kompetenzen, nämlich **Programmier- und Werkzeugkenntnissen (*Hacking Skills*)**, **Mathematik- und Statistikverständnis (*Math & Statistics Knowledge*)** sowie **inhaltlichem Fachwissen (*Substantive Expertise*)**.
@@ -60,7 +65,7 @@ Data Science ist kein reines Informatik- und kein reines Statistikfach. Bereits 
 <div class="ml-cols">
 <div class="ml-img-card">
 <img src="/figures/02-orig-drew-conway.png" alt="Drew Conway Data Science Venn Diagram von 2010 mit den drei Kreisen Hacking Skills, Math and Statistics Knowledge und Substantive Expertise" style="background:#ffffff;padding:8px;" />
-<span><strong>Quelle:</strong> Drew Conway, „The Data Science Venn Diagram“, drewconway.com, 2010.</span>
+<span><strong>Quelle:</strong> Drew Conway, „The Data Science Venn Diagram“, drewconway.com, 2010 (Bildzitat nach § 51 UrhG).</span>
 </div>
 <div class="ml-card">
 <strong>Was die Überlappungen bedeuten:</strong>
@@ -92,7 +97,7 @@ Damit eine Datenanalyse nicht im planlosen Durchprobieren von Tabellen und Diagr
 <div class="ml-cols">
 <div class="ml-img-card">
 <img src="/figures/02-orig-cs109-workflow.png" alt="Originalgrafik Generische Vorgehensweise Data Science mit den fünf Stufen Ask an interesting question, Get the Data, Explore the Data, Model the Data und Communicate/Visualize the Results" style="background:#ffffff;padding:8px;" />
-<span><strong>Quelle:</strong> P. Protopapas, K. Rader &amp; C. Tanner, <em>CS109 Data Science</em>, Harvard University (2019/2020).</span>
+<span><strong>Quelle:</strong> P. Protopapas, K. Rader &amp; C. Tanner, <em>CS109 Data Science</em>, Harvard University (2019/2020; Bildzitat nach § 51 UrhG).</span>
 </div>
 <div class="ml-card">
 <strong>Die fünf Schritte im Überblick:</strong>
@@ -135,7 +140,7 @@ Genau diese Denkweise verbindet **Eric Ries** in *The Lean Startup* (2011) im so
 <div class="ml-cols">
 <div class="ml-img-card">
 <img src="/figures/02-orig-build-measure-learn.png" alt="Originalgrafik Build-Measure-Learn Feedback Loop nach Eric Ries The Lean Startup 2011 mit den Stationen Ideas, Build, Product, Measure, Data, Learn" style="background:#ffffff;padding:6px;" />
-<span><strong>Quelle:</strong> E. Ries, „The Lean Start-up“, 2011.</span>
+<span><strong>Quelle:</strong> E. Ries, „The Lean Start-up“, 2011 (Bildzitat nach § 51 UrhG).</span>
 </div>
 <div class="ml-card">
 <strong>Anwendung auf eine Data-Science-Frage:</strong>
@@ -204,6 +209,11 @@ Die Originaldefinitionen der DGIQ / MIT Total Data Quality Management Program (R
 
 *Stufe 2: Anwendung und Vertiefung*
 
+:::slides-only{layout="section" minutes="0.5"}
+# Visualisierung & Kausalität
+## Wie Grafiken aufklären, täuschen oder Confounder verbergen
+:::
+
 ### Gute vs. schlechte Visualisierungen: Wie Grafiken aufklären oder täuschen
 
 Visualisierungen sind das schärfste Werkzeug der Data Science, weil das menschliche Sehsystem Muster, Brüche und Ausreißer in Sekundenbruchteilen erkennt. Gleichzeitig haben **William S. Cleveland und Robert McGill** bereits 1984 experimentell nachgewiesen, daß Menschen **Positionen und Längen entlang einer gemeinsamen Skala** (wie in Balken- oder Streudiagrammen) weitaus präziser vergleichen können als **Winkel oder Flächen** (wie in Kreisdiagrammen) [@cleveland1984graphical]. Wie leicht sich Menschen dennoch durch abgeschnittene Achsen, verzerrte Flächen oder selektive Ausschnitte täuschen lassen, beschrieb bereits **Darrell Huff** 1954 in seinem weltberühmten Klassiker *How to Lie with Statistics* [@huff1954lie].
@@ -211,7 +221,7 @@ Visualisierungen sind das schärfste Werkzeug der Data Science, weil das menschl
 #### Drei reale Negativbeispiele aus Medien und Presse
 
 **1. Das verdrehte Kreisdiagramm (Umfrage zum Flughafen Shannon, 2003):**
-*Hintergrund & Quelle:* Vor dem Irakkrieg 2003 druckte eine irische Tageszeitung eine Leserumfrage zu der Frage, ob US-Truppen auf dem Weg in den Irak am irischen Flughafen Shannon zwischenlanden dürften (dokumentiert u. a. in Datenvisualisierungs-Sammlungen und auf `reddit.com/r/CrappyDesign`).
+*Hintergrund & Quelle:* Vor dem Irakkrieg 2003 druckte eine irische Tageszeitung eine Leserumfrage zu der Frage, ob US-Truppen auf dem Weg in den Irak am irischen Flughafen Shannon zwischenlanden dürften (dokumentiert unter anderem in Datenvisualisierungs-Sammlungen und auf `reddit.com/r/CrappyDesign`).
 *Was im Bild zu sehen ist:* Die Beschriftung nennt **33 % „YES“** und **67 % „NO“**. Zeichnerisch wurden die Segmente jedoch schlicht vertauscht: Die blaue „YES 33 %“-Fläche nimmt rund **zwei Drittel** des Kreises ein, die rote „NO 67 %“-Fläche nur rund **ein Drittel**. Wer das Diagramm nur flüchtig betrachtet, nimmt visuell das genaue Gegenteil der tatsächlichen Mehrheit wahr.
 
 **2. Das 128-Prozent-Kreisdiagramm (CBS News / CBSN Poll):**
@@ -219,7 +229,7 @@ Visualisierungen sind das schärfste Werkzeug der Data Science, weil das menschl
 *Was im Bild zu sehen ist:* Drei verschiedene Zeitpunkte (**51 % Today**, **43 % Last Year**, **34 % 1997**) wurden in ein einziges Kreisdiagramm gepreßt; zusammen ergeben sie **128 %**! Ein Kreisdiagramm darf jedoch ausschließlich Teile eines gemeinsamen Ganzen (Summe exakt 100 %) darstellen; für zeitliche Entwicklungen gehört hier zwingend ein Balken- oder Liniendiagramm hin.
 
 **3. Verzerrte Balkenhöhen in den Fernsehnachrichten (ARD *Bericht aus Berlin*, 8. September 2024):**
-*Hintergrund & Quelle:* In der ARD-Sendung *Bericht aus Berlin* vom **8. September 2024** zeigte eine Sonntagsfrage von **infratest dimap** die aktuellen Umfragewerte der Parteien (dokumentiert u. a. in *Die Welt* und *t-online*; die ARD entschuldigte sich am 9. September 2024 offiziell für den Grafikfehler).
+*Hintergrund & Quelle:* In der ARD-Sendung *Bericht aus Berlin* vom **8. September 2024** zeigte eine Sonntagsfrage von **infratest dimap** die aktuellen Umfragewerte der Parteien (dokumentiert unter anderem in *Die Welt* und *t-online*; die ARD entschuldigte sich am 9. September 2024 offiziell für den Grafikfehler).
 *Was im Bild zu sehen ist:* Die nachträglich eingezeichnete rote Hilfslinie entlarvt den Maßstabsfehler sofort: Der blaue Balken für **17 % (AfD)** ist sichtbar **niedriger** als der rote Balken für **15 % (SPD)** und exakt gleich hoch wie **11 % (Grüne)**. Sobald Balkenlängen nicht mehr proportional zu den Zahlen sind, verliert eine Grafik ihre Glaubwürdigkeit.
 
 :::slides-and-book{minutes="3" subtitle="Visualisierung · Negativbeispiele"}
@@ -227,19 +237,19 @@ Visualisierungen sind das schärfste Werkzeug der Data Science, weil das menschl
 <div class="ml-cols-3">
 <div class="ml-img-card">
 <img src="/figures/02-orig-bad-pie.jpeg" alt="Irisches Zeitungs-Kreisdiagramm zur Umfrage am Flughafen Shannon 2003, bei dem YES 33 Prozent zwei Drittel der Fläche einnimmt" />
-<span><strong>Vertauschte Flächen:</strong> 33 % füllt zwei Drittel, 67 % nur ein Drittel. <strong>Quelle:</strong> Irische Tageszeitung, Umfrage Flughafen Shannon (2003; dok. <code>r/CrappyDesign</code>).</span>
+<span><strong>Vertauschte Flächen:</strong> 33 % füllt zwei Drittel, 67 % nur ein Drittel. <strong>Quelle:</strong> Irische Tageszeitung, Umfrage Flughafen Shannon (2003; § 51 UrhG).</span>
 </div>
 <div class="ml-img-card">
 <img src="/figures/02-orig-bad-cbs.jpeg" alt="CBS News Poll Kreisdiagramm zu Marihuana-Konsum mit drei Segmenten 51 Prozent, 43 Prozent und 34 Prozent, die zusammen 128 Prozent ergeben" />
-<span><strong>Summe 128 %:</strong> Drei Zeitpunkte (51 % + 43 % + 34 %) falsch als Kreis! <strong>Quelle:</strong> CBS News / CBSN Poll (MOE ±4 %; dok. <code>r/NotMyJob</code>).</span>
+<span><strong>Summe 128 %:</strong> Drei Zeitpunkte (51 % + 43 % + 34 %) falsch als Kreis! <strong>Quelle:</strong> CBS News / CBSN Poll (MOE ±4 %; § 51 UrhG).</span>
 </div>
 <div class="ml-img-card">
 <img src="/figures/02-orig-bad-ard.jpeg" alt="ARD Bericht aus Berlin Sonntagsfrage von infratest dimap vom 8. September 2024 mit fehlerhaften Balkenhöhen: 17 Prozent ist kürzer als 15 Prozent" />
-<span><strong>Kaputter Maßstab:</strong> 17 % kürzer als 15 % und gleich hoch wie 11 %. <strong>Quelle:</strong> ARD <em>Bericht aus Berlin</em> (08.09.2024; Daten: infratest dimap; Korrektur 09.09.2024).</span>
+<span><strong>Kaputter Maßstab:</strong> 17 % kürzer als 15 % und gleich hoch wie 11 %. <strong>Quelle:</strong> ARD <em>Bericht aus Berlin</em> (08.09.2024; infratest dimap; § 51 UrhG).</span>
 </div>
 </div>
 
-> **Goldene Regel:** Balkenlängen und Flächen müssen exakt proportional zu den Zahlen sein; Balken beginnen bei 0, Kreise ergeben stets 100 % [@cleveland1984graphical] [@huff1954lie].
+> **Goldene Regel:** Balkenlängen und Flächen müssen exakt proportional zu den Zahlen sein; Balken beginnen bei 0, Kreise ergeben stets 100 % [@cleveland1984graphical; @huff1954lie].
 <!-- notes -->
 Alle drei realen Mediengrafiken mit ihren exakten Quellen kurz im Hörsaal entlarven lassen und auf den Buchklassiker Darrell Huff („How to Lie with Statistics“, 1954) verweisen.
 :::
@@ -260,7 +270,7 @@ Selbst wenn eine Grafik technisch sauber skaliert ist, lauert die klassische Kau
 </div>
 <div class="ml-img-card">
 <img src="/figures/02-orig-icecream-drowning.jpeg" alt="Statista-Liniendiagramm 2020 zu Ertrinkungstodesfällen und Speiseeiskonsum pro Monat in Spanien 2018" />
-<span><strong>Confounder (Sommer-Temperatur):</strong> „Drowning Deaths and Ice Cream Consumption by Month in Spain (2018)“. <strong>Quelle:</strong> Grafik nach <a href="https://www.statista.com/" target="_blank" rel="noopener noreferrer">Statista</a> (2020; spanische Monatsdaten 2018); Lehrbuch-Konzept Confounder [@spiegelhalter2019art].</span>
+<span><strong>Confounder (Sommer-Temperatur):</strong> „Drowning Deaths and Ice Cream Consumption by Month in Spain (2018)“. <strong>Quelle:</strong> Grafik nach <a href="https://www.statista.com/" target="_blank" rel="noopener noreferrer">Statista</a> (2020; § 51 UrhG); Lehrbuch-Konzept Confounder [@spiegelhalter2019art].</span>
 </div>
 </div>
 
@@ -313,6 +323,11 @@ Der Kontrast zur Miasma-Theorie macht den Wert von Data Science greifbar: Noch b
 > **Maßstab für Klarheit:** Gute Visualisierung vereinfacht nicht durch Weglassen wichtiger Realität, sondern durch intelligente visuelle Kodierung.
 <!-- notes -->
 Die 6 Dimensionen kurz am Bild abfahren: links dickes beiges Band (422.000 Mann), rechts Moskau (100.000), schwarzes Rückzugsband schrumpft bei jedem Kälteeinbruch unten auf 10.000 zusammen.
+:::
+
+:::slides-only{layout="section" minutes="0.5"}
+# Deskriptive Statistik & EDA
+## Kennzahlen, Anscombe's Quartet & der Plot-Auswahl-Kompaß
 :::
 
 ### Deskriptive Statistik und warum Kennzahlen allein täuschen
@@ -440,6 +455,11 @@ Um alle sechs Kategorien unseres Plot-Auswahl-Kompasses vollständig abzudecken,
 
 *Abbildung 6: Balkendiagramm (links), Liniendiagramm (Mitte) und Violinplot (rechts) vervollständigen alle sechs Kategorien des Plot-Auswahl-Kompasses.*
 
+:::slides-only{layout="section" minutes="0.5"}
+# Data Cleaning & Biases
+## Rohdaten bereinigen und systematische Daten-Fallen entlarven
+:::
+
 ### Data Cleaning und Feature Engineering in der Praxis
 
 Reale Rohdaten sehen fast nie so sauber aus wie Lehrbuchtabellen. Ein typischer Kredit-Datensatz aus der Praxis enthält häufig genau jene Fehler, die Sie vor jeder Analyse und jedem Modelltraining systematisch aufspüren müssen:
@@ -527,7 +547,7 @@ Viele statistische Verfahren und ML-Verlustfunktionen bauen auf wenigen Grundver
 
 *Stufe 2: Anwendung in der Praxis*
 
-:::slides-only{layout="section" minutes="1"}
+:::slides-only{layout="section" minutes="0.5"}
 # Case Study
 ## Explorative Datenanalyse von 90.000 Spotify-Songs
 :::
@@ -659,13 +679,13 @@ Auch die beiden weiteren realen Plots aus dem Spotify-Notebook bestätigen diese
 | **H4:** Starker Zusammenhang `instrumentalness` ↔ `popularity` | Korrelationskoeffizient $r = -0{,}0951$ ($r^2 < 1\,\%$); trotz kleinem $p$-Wert praktisch sehr schwach. | **Widerlegt** |
 
 **Erklären die Attribute im Datensatz also gar nicht, was populär ist?**
-Einzeln und linear betrachtet tatsächlich fast gar nicht (alle Korrelationskoeffizienten liegen unter $0{,}10$, also jeweils unter **1 %** erklärter Varianz $r^2$). Selbst wenn Sie alle rund 15 Audio-Attribute gemeinsam in eine einfache lineare Regression (**Vorlesung 4**) stecken, steigt die Erklärungskraft meist nur auf etwa **5 bis 10 %**, weil ein rein lineares Modell Wechselwirkungen zwischen Merkmalen übersieht.
+Einzeln und linear betrachtet tatsächlich fast gar nicht (alle Korrelationskoeffizienten liegen unter $0{,}10$, also jeweils unter **1 %** erklärter Varianz $r^2$). Selbst wenn Sie alle rund 15 Audio-Attribute gemeinsam in eine einfache lineare Regression ([Vorlesung 04](/04-ueberwachtes-lernen-regression/)) stecken, steigt die Erklärungskraft meist nur auf etwa **5 bis 10 %**, weil ein rein lineares Modell Wechselwirkungen zwischen Merkmalen übersieht.
 
 In der Praxis wirken die Attribute im Datensatz erst als **nichtlineare Kombinationen (Kontextmuster)** zusammen:
 - **Muster A (Mainstream-Zusammenspiel):** Erst wenn **fünf Attribute gleichzeitig** ineinander greifen (z. B. `track_genre` in Pop/Dance/Latin + `danceability > 0,65` + `loudness > −6 dB` + `instrumentalness < 0,05` + Dauer ca. 2,5 bis 3,5 Minuten), steigt die Popularitäts-Wahrscheinlichkeit merklich über den Durchschnitt.
 - **Muster B (Gegensätzliche Wirkung je nach Genre):** Niedrige `energy` kombiniert mit hoher `acousticness` charakterisiert erfolgreiche Tracks im Genre *Acoustic* oder *Folk*, drückt aber im Genre *EDM* oder *Club* die Popularität deutlich nach unten. In einer globalen linearen Korrelation über alle 90.000 Songs heben sich diese gegensätzlichen Effekte rechnerisch fast auf Null auf!
 
-Genau deshalb benötigen wir nach der Explorativen Datenanalyse **nichtlineare Machine-Learning-Modelle** wie Entscheidungsbäume und Ensembles (**Vorlesung 5**) oder neuronale Netze (**Vorlesung 7**), die solche mehrstufigen Merkmalskombinationen systematisch aus den Daten lernen.
+Genau deshalb benötigen wir nach der Explorativen Datenanalyse **nichtlineare Machine-Learning-Modelle** wie Entscheidungsbäume und Ensembles ([Vorlesung 05](/05-ueberwachtes-lernen-klassifikation/)) oder neuronale Netze ([Vorlesung 07](/07-neuronale-netze/)), die solche mehrstufigen Merkmalskombinationen systematisch aus den Daten lernen.
 
 :::slides-only{minutes="2" subtitle="Case Study Spotify · Schritt 5 (Übersicht)"}
 ### Überblick aller 4 Hypothesen: Was sagen die Einzelmerkmale?
@@ -708,50 +728,51 @@ Die vier Analysestufen lassen sich systematisch gegenüberstellen:
 | **Stufe 3** | Alle ~15 Audio-Attribute gemeinsam | Multiple lineare Regression (VL 4) | **~5–10 %** | Kombiniert alle numerischen Spalten additiv, scheitert aber an gegensätzlichen Genre-Trends (links). |
 | **Stufe 4** | Audio-Attribute **×** `track_genre` (Wechselwirkungen) | Entscheidungsbäume / Ensembles (VL 5) & Neuronale Netze (VL 7) | **Deutlich höher** | Lernt kontextabhängige Wenn-Dann-Kombinationen (z. B. *Muster A* & *Muster B*); ein unvorhersagbarer Rest (Zufall / Musikgeschmack) bleibt dennoch bestehen. |
 
+> **Begleitendes `uv`- & Colab-Notebook (Hands-on EDA):** Reproduzieren Sie die gesamte Data-Cleaning-, Korrelations- und Hypothesenprüfung der Spotify-Case-Study selbständig im Übungs-Notebook ([`02_spotify_eda.ipynb`](/notebooks/exercises/02_spotify_eda.ipynb) · [In Google Colab öffnen](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/exercises/02_spotify_eda.ipynb)) und vergleichen Sie Ihre Ergebnisse mit der Musterlösung ([`02_spotify_eda_loesung.ipynb`](/notebooks/solutions/02_spotify_eda_loesung.ipynb) · [Lösung in Colab](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/solutions/02_spotify_eda_loesung.ipynb)). Lokal genügt im Projektverzeichnis `uv sync && uv run jupyter lab`.
+
 *(Hinweis für das Selbststudium: Ein zweites, durchgängiges Referenz-Fallbeispiel auf dem **Titanic-Datensatz**, das den gesamten Bogen von multivariater Data-Science-Exploration über Feature Engineering bis zu den Machine-Learning-Modellen aus Part II schlägt, stellen wir gesondert im Anhang bereit.)*
 
 ---
 
-## Zusammenfassung und Ausblick
+## Zusammenfassung
 
-*Stufe 1 bis 3: Transfer, Selbsttest und Perspektive*
+*Stufe 1 bis 2: Kernaussagen für die Praxis*
+
+:::slides-only{layout="section" minutes="0.5"}
+# Zusammenfassung & Ausblick
+## Praxis-Checkliste, Kausale Inferenz & Vorschau auf VL 03
+:::
 
 ### Praxis-Checkliste: 5 Fragen für jede Datenanalyse
 
 1. **Ist meine Frage falsifizierbar?** Weiß ich vorab, welches Ergebnis meine Hypothese widerlegen würde?
 2. **Wer oder was fehlt in den Daten?** Habe ich auf *Survivorship Bias*, *Selection Bias* und Duplikate geprüft?
 3. **Habe ich die Daten geplottet?** Verlasse ich mich nicht blind auf `mean`, `std` und Korrelationskoeffizienten (*Anscombe's Quartet*)?
-4. **Sind meine Achsen und Maßstäbe ehrlich?** Beginnen Balken bei 0, und ergeben Kreisdiagramme exakt 100 %?
+4. **Sind meine Achsen und Maßstäbe konsistent?** Beginnen Balken bei 0, und ergeben Kreisdiagramme exakt 100 %?
 5. **Habe ich Effektstärke und Untergruppen geprüft?** Unterscheide ich $p$-Wert von praktischer Relevanz, und habe ich auf *Confounder* und *Simpson's Paradox* geprüft?
 
-### Selbsttest und Übungen
+:::slides-only{minutes="2" subtitle="Zusammenfassung · Praxis-Checkliste"}
+### 5 Fragen für jede Datenanalyse
+1. **Ist meine Frage falsifizierbar?** Weiß ich vorab, was meine Hypothese widerlegt?
+2. **Wer oder was fehlt?** Habe ich auf *Survivorship Bias*, *Selection Bias* und Duplikate geprüft?
+3. **Habe ich geplottet?** Niemals blind auf `mean`, `std` oder $r$ vertrauen (*Anscombe's Quartet*).
+4. **Stimmen Achsen & Maßstäbe?** Balken starten bei 0, Kreisdiagramme ergeben exakt 100 %.
+5. **Effektstärke & Untergruppen geprüft?** $p$-Wert ≠ Relevanz; stets auf *Confounder* & *Simpson's Paradox* testen.
 
-Prüfen Sie Ihr Verständnis entlang der drei Schwierigkeitsstufen:
-
-- **Stufe 1 (Verständnis):**
-  1. Erklären Sie in eigenen Worten, was Drew Conway als **„Danger Zone!“** bezeichnet und warum diese Gefahr trotz (oder gerade wegen) moderner LLMs aktuell bleibt.
-  2. Worin besteht der Unterschied zwischen einer **reinen Scheinkorrelation** (Käsekonsum vs. Bettlaken) und einem **Confounder** (Eiscreme vs. Ertrinken)?
-  3. Warum ist der **Median** bei Einkommens- oder Immobilienpreisdaten meist aussagekräftiger als der **Mittelwert (Mean)**?
-- **Stufe 2 (Anwendung):**
-  4. Öffnen Sie das interaktive Marimo-Experiment (`02_eda_ausreisser_korrelation.py`) im Abschnitt *Detaillierung*. Stellen Sie in Tab 1 den Ausreißer auf `45.000 €` ein (wie stark steigen Mean vs. Median?) und ziehen Sie in Tab 2 den orange markierten Punkt in Datensatz III auf die Linie der übrigen Punkte (welchen Wert nimmt der Korrelationskoeffizient $r$ an?).
-  5. Welche Diagrammart wählen Sie für: (a) Verteilung von Prüfungsnoten, (b) Zusammenhang zwischen Werbebudget und Umsatz, (c) Vergleich der Schlafdauer zwischen drei Studiengängen?
-- **Stufe 3 (Vertiefung & kritische Analyse):**
-  6. Ein Online-Shop stellt fest, daß Kundinnen und Kunden mit kostenpflichtigem Premium-Versand im Schnitt doppelt so viel ausgeben wie Standard-Kunden ($p < 0{,}001$ bei $n = 50.000$). Die Geschäftsführung schlägt vor, Premium-Versand für alle gratis freizuschalten, um den Umsatz zu verdoppeln. Welche **zwei** systematischen Denkfehler könnten dahinterstecken, und wie prüfen Sie die Idee mit einem **Build–Measure–Learn-MVP** sauber?
-
-:::vertiefung{title="Lösungshinweise zum Selbsttest"}
-1. **Danger Zone (Drew Conway):** Sie liegt im Schnittbereich aus Programmierkenntnissen und Domänenwissen *ohne* statistisches Verständnis. Da LLMs heute in Sekunden lauffähigen Code erzeugen, ist die Hürde für technisch funktionierende, aber statistisch falsche Analysen (Scheinkorrelationen, p-Hacking, übersehene Biases) niedriger als je zuvor.
-2. **Scheinkorrelation vs. Confounder:** Bei einer reinen Scheinkorrelation laufen zwei völlig unabhängige Größen rein zufällig parallel. Bei einem Confounder existiert eine versteckte dritte Variable (z. B. Sommer-Temperatur), die beide Größen real beeinflußt, ohne daß sie sich gegenseitig verursachen.
-3. **Median vs. Mean:** Einkommen und Immobilienpreise sind stark rechtsschief; wenige Extremwerte ziehen den Mittelwert nach oben, während der Median exakt die Mitte markiert und robust bleibt.
-4. **Marimo-Experiment:** In Tab 1 springt der Mittelwert bei `45.000 €` von ca. `3.520 €` auf etwa `4.880 €` (+1.360 €), während der Median bei ca. `3.480 €` stabil bleibt. In Tab 2 (Anscombe III) steigt der Korrelationskoeffizient $r$ beim Herunterziehen des Ausreißers um ca. `−4,0` von `0,816` auf fast `1,000`!
-5. **Plot-Auswahl:** (a) Histogramm oder Boxplot, (b) Streudiagramm (Scatterplot), (c) gruppierter Boxplot oder Violinplot.
-6. **Online-Shop-Szenario:** (1) *Selbstselektion / umgekehrte Kausalität* (Vielkäufer buchen den Premium-Versand, der Versand *verursacht* nicht den hohen Warenkorb) und (2) *Confounder* (z. B. Haushaltseinkommen). *MVP-Prüfung:* Randomisierter A/B-Test (kleine Zufallsstichprobe erhält Gratis-Premium-Versand vs. Kontrollgruppe) und Vergleich von Nettoumsatz minus Versandkosten.
+> **Kompaß:** Gute Datenarbeit widerlegt falsche Annahmen früh, bevor sie in teure Modelle einfließen.
+<!-- notes -->
+Die fünf Prüffragen als kompakten Merksatz-Anker abschließen und anschließend zur Ausblicksfolie auf Vorlesung 03 überleiten.
 :::
 
-### Ausblick (über Vorlesungsniveau hinaus)
+---
+
+## Ausblick
+
+*Über Vorlesungsniveau hinaus & Vorschau auf die nächste Vorlesung*
 
 Zwei Forschungs- und Praxisbereiche knüpfen unmittelbar an diese Vorlesung an. Erstens liefert die **Kausale Inferenz (*Causal Inference*)** das methodische Werkzeug, um von bloßen Korrelationen zu echten Ursache-Wirkungs-Aussagen zu gelangen: über randomisierte kontrollierte Experimente (**A/B-Tests**), natürliche Experimente sowie grafische **Kausalgraphen (Directed Acyclic Graphs, DAGs)**, mit denen Confounder systematisch kontrolliert werden. Zweitens wandelt sich das moderne Data Engineering rasant: Statt schwerfälliger Großcluster verarbeiten spaltenorientierte Werkzeuge wie **DuckDB** oder **Polars** heute Millionen Zeilen auf einem einzigen Laptop in Sekundenbruchteilen, während Unternehmen strukturierte Tabellen und unstrukturierte Rohdaten zunehmend in **Lakehouse-Architekturen** vereinen.
 
-In **Vorlesung 3 (Unüberwachtes Lernen: Muster, Anomalien & Embeddings)** vollziehen wir den ersten großen Schritt von der menschlichen Datenanalyse zum maschinellen Lernen: Alles, was Sie heute noch mühsam von Hand in Plots gesucht haben (Gruppen, Ausreißer und Ähnlichkeiten), übernimmt nächste Woche erstmals der **Algorithmus selbständig** und ganz ohne vorgegebene Zielwerte.
+In [Vorlesung 03 (Unüberwachtes Lernen: Muster, Anomalien & Embeddings)](/03-unueberwachtes-lernen/) vollziehen wir den ersten großen Schritt von der menschlichen Datenanalyse zum maschinellen Lernen: Alles, was Sie heute noch mühsam von Hand in Plots gesucht haben (Gruppen, Ausreißer und Ähnlichkeiten), übernimmt nächste Woche erstmals der **Algorithmus selbständig** und ganz ohne vorgegebene Zielwerte.
 
 :::slides-only{minutes="3" subtitle="Ausblick & Vorschau auf Vorlesung 3"}
 ### Ausblick & Nächste Woche (Vorlesung 3)
@@ -782,13 +803,40 @@ Den Bogen sauber spannen: In VL 2 war der Mensch der Mustererkenner; ab VL 3 (Un
 
 ---
 
+## Selbsttest und Übungen
+
+*Stufe 1 bis 3: Verständnis, Anwendung & kritische Analyse*
+
+Prüfen Sie Ihr Verständnis entlang der drei Schwierigkeitsstufen:
+
+- **Stufe 1 (Verständnis):**
+  1. Erklären Sie in eigenen Worten, was Drew Conway als **„Danger Zone!“** bezeichnet und warum diese Gefahr trotz (oder gerade wegen) moderner LLMs aktuell bleibt.
+  2. Worin besteht der Unterschied zwischen einer **reinen Scheinkorrelation** (Käsekonsum vs. Bettlaken) und einem **Confounder** (Eiscreme vs. Ertrinken)?
+  3. Warum ist der **Median** bei Einkommens- oder Immobilienpreisdaten meist aussagekräftiger als der **Mittelwert (Mean)**?
+- **Stufe 2 (Anwendung):**
+  4. Öffnen Sie das interaktive Marimo-Experiment (`02_eda_ausreisser_korrelation.py`) im Abschnitt *Detaillierung*. Stellen Sie in Tab 1 den Ausreißer auf `45.000 €` ein (wie stark steigen Mean vs. Median?) und ziehen Sie in Tab 2 den orange markierten Punkt in Datensatz III auf die Linie der übrigen Punkte (welchen Wert nimmt der Korrelationskoeffizient $r$ an?).
+  5. Bearbeiten Sie das Spotify-EDA-Übungs-Notebook ([`02_spotify_eda.ipynb`](/notebooks/exercises/02_spotify_eda.ipynb)) und bestimmen Sie zudem, welche Diagrammart Sie jeweils wählen für: (a) Verteilung von Prüfungsnoten, (b) Zusammenhang zwischen Werbebudget und Umsatz, (c) Vergleich der Schlafdauer zwischen drei Studiengängen.
+- **Stufe 3 (Vertiefung & kritische Analyse):**
+  6. Ein Online-Shop stellt fest, daß Kundinnen und Kunden mit kostenpflichtigem Premium-Versand im Schnitt doppelt so viel ausgeben wie Standard-Kunden ($p < 0{,}001$ bei $n = 50.000$). Die Geschäftsführung schlägt vor, Premium-Versand für alle gratis freizuschalten, um den Umsatz zu verdoppeln. Welche **zwei** systematischen Denkfehler könnten dahinterstecken, und wie prüfen Sie die Idee mit einem **Build–Measure–Learn-MVP** sauber?
+
+:::vertiefung{title="Lösungshinweise zum Selbsttest (alle 6 Aufgaben)"}
+1. **Danger Zone (Drew Conway):** Sie liegt im Schnittbereich aus Programmierkenntnissen und Domänenwissen *ohne* statistisches Verständnis. Da LLMs heute in Sekunden lauffähigen Code erzeugen, ist die Hürde für technisch funktionierende, aber statistisch falsche Analysen (Scheinkorrelationen, p-Hacking, übersehene Biases) niedriger als je zuvor.
+2. **Scheinkorrelation vs. Confounder:** Bei einer reinen Scheinkorrelation laufen zwei völlig unabhängige Größen rein zufällig parallel. Bei einem Confounder existiert eine versteckte dritte Variable (z. B. Sommer-Temperatur), die beide Größen real beeinflußt, ohne daß sie sich gegenseitig verursachen.
+3. **Median vs. Mean:** Einkommen und Immobilienpreise sind stark rechtsschief; wenige Extremwerte ziehen den Mittelwert nach oben, während der Median exakt die Mitte markiert und robust bleibt.
+4. **Marimo-Experiment:** In Tab 1 springt der Mittelwert bei `45.000 €` von ca. `3.520 €` auf etwa `4.880 €` (+1.360 €), während der Median bei ca. `3.480 €` stabil bleibt. In Tab 2 (Anscombe III) steigt der Korrelationskoeffizient $r$ beim Herunterziehen des Ausreißers um ca. `−4,0` von `0,816` auf fast `1,000`!
+5. **Plot-Auswahl & Notebook:** (a) Histogramm oder Boxplot, (b) Streudiagramm (Scatterplot), (c) gruppierter Boxplot oder Violinplot; die ausgeführten Kennzahlen und Plots der Spotify-EDA finden Sie in [`02_spotify_eda_loesung.ipynb`](/notebooks/solutions/02_spotify_eda_loesung.ipynb).
+6. **Online-Shop-Szenario:** (1) *Selbstselektion / umgekehrte Kausalität* (Vielkäufer buchen den Premium-Versand, der Versand *verursacht* nicht den hohen Warenkorb) und (2) *Confounder* (z. B. Haushaltseinkommen). *MVP-Prüfung:* Randomisierter A/B-Test (kleine Zufallsstichprobe erhält Gratis-Premium-Versand vs. Kontrollgruppe) und Vergleich von Nettoumsatz minus Versandkosten.
+:::
+
+---
+
 ## Literatur und weitere Links
 
-### Verifizierte Quellen (IEEE)
+### Literaturverzeichnis
 
 <!-- bibliography -->
 
-**Leseempfehlungen zur Einordnung:**
+### Kommentierte Leseempfehlungen & weitere Links
 - **Grundlagen & Leitbild:** *Donoho (2017)* [@donoho2017fifty] liefert den klarsten historischen und methodischen Gesamtüberblick, was Data Science als Wissenschaft ausmacht; *Tukey (1977)* [@tukey1977eda] begründete die Explorative Datenanalyse als eigenständige Disziplin; *Spiegelhalter (2019)* [@spiegelhalter2019art] erklärt statistisches Denken, Unsicherheit und Hypothesenprüfung ohne unnötigen Formelballast für alle Fachrichtungen.
 - **Lehrbuch-Anker für Data Science & Klassisches Machine Learning:** *James, Witten, Hastie, Tibshirani & Taylor (2023, ISLP)* [@james2023islp] ist als kostenloses PDF auf `statlearning.com` verfügbar und deckt **Data Science, Statistik sowie klassisches Machine Learning (inkl. Clustering und Grundlagen Deep Learning)** hervorragend mit Python-Beispielen ab; für moderne Generative AI, LLMs und Agentic AI (Part IV) nutzen wir ab Woche 10 aktuelle Primärpublikationen.
 - **Visualisierung, Datenqualität, Biases & Kausalitäts-Klassiker:** *Wang & Strong (1996)* [@wang1996dataquality] (das grundlegende MIT-TDQM-Paper zu Datenqualitätsdimensionen), *Anscombe (1973)* [@anscombe1973graphs] (nur fünf Seiten lang, Pflichtlektüre zur Bedeutung von Grafiken), *Cleveland & McGill (1984)* [@cleveland1984graphical] (warum Balken Kreisen überlegen sind), *Huff (1954)* [@huff1954lie] (der zeitlose Klassiker *How to Lie with Statistics*), *Bickel, Hammel & O'Connell (1975)* [@bickel1975sex] (das klassische *Science*-Paper zu Simpson's Paradox in Berkeley), *Suresh & Guttag (2021)* [@suresh2021harm] (systematische Bias-Taxonomie entlang des gesamten ML-Lebenszyklus) sowie *Vigen (2015)* [@vigen2015spurious] zu Scheinkorrelationen. Ergänzend zu iterativem Hypothesentesten: Eric Ries, *The Lean Startup* (2011).

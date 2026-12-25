@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 510" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <!-- Background card -->
+  <rect width="860" height="510" rx="12" fill="#f8fafb" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Column headers -->
+  <rect x="16" y="16" width="136" height="44" rx="7" fill="#e2e8f0"/>
+  <text x="84" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Kriterium</text>
+
+  <rect x="160" y="16" width="336" height="44" rx="7" fill="#156082"/>
+  <text x="328" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Überwachtes (Supervised) Lernen</text>
+
+  <rect x="504" y="16" width="340" height="44" rx="7" fill="#2c7a6b"/>
+  <text x="674" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Unüberwachtes (Unsupervised) Lernen</text>
+
+  <!-- Row 1: Eingabe -->
+  <rect x="16" y="66" width="136" height="62" rx="5" fill="#f1f5f9"/>
+  <text x="28" y="102" font-size="12.5" font-weight="700" fill="#1e293b">Eingabe</text>
+  <rect x="160" y="66" width="336" height="62" rx="5" fill="#f1f7fa" stroke="#cbdce6" stroke-width="1"/>
+  <text x="328" y="88" text-anchor="middle" font-size="12.2" font-weight="700" fill="#156082">Gekennzeichnete Daten (X, y)</text>
+  <text x="328" y="106" text-anchor="middle" font-size="11.2" fill="#334155">Bekannte Zielwerte / korrekte Antworten</text>
+  <text x="328" y="121" text-anchor="middle" font-size="11.2" fill="#334155">(Zahlenwerte oder Klassen-Etiketten)</text>
+  <rect x="504" y="66" width="340" height="62" rx="5" fill="#eff8f5" stroke="#c7e2da" stroke-width="1"/>
+  <text x="674" y="88" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1c5348">Ungekennzeichnete Daten (nur X)</text>
+  <text x="674" y="106" text-anchor="middle" font-size="11.2" fill="#334155">Keine Zielwerte vorgegeben; Struktur wird</text>
+  <text x="674" y="121" text-anchor="middle" font-size="11.2" fill="#334155">eigenständig aus den Merkmalen erarbeitet</text>
+
+  <!-- Row 2: Eignung -->
+  <rect x="16" y="134" width="136" height="36" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="28" y="156" font-size="12.5" font-weight="700" fill="#1e293b">Eignung</text>
+  <rect x="160" y="134" width="336" height="36" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="328" y="156" text-anchor="middle" font-size="11.8" fill="#1e293b">Vorhersagen / Einteilung künftiger Fälle</text>
+  <rect x="504" y="134" width="340" height="36" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="674" y="156" text-anchor="middle" font-size="11.8" fill="#1e293b">Struktur entdecken &amp; Datenmengen verstehen</text>
+
+  <!-- Row 3: Vorgehen -->
+  <rect x="16" y="176" width="136" height="36" rx="5" fill="#f1f5f9"/>
+  <text x="28" y="198" font-size="12.5" font-weight="700" fill="#1e293b">Vorgehen</text>
+  <rect x="160" y="176" width="336" height="36" rx="5" fill="#f1f7fa" stroke="#cbdce6" stroke-width="1"/>
+  <text x="328" y="198" text-anchor="middle" font-size="11.8" font-weight="600" fill="#156082">Regression (VL 04), Klassifikation (VL 05)</text>
+  <rect x="504" y="176" width="340" height="36" rx="5" fill="#eff8f5" stroke="#c7e2da" stroke-width="1"/>
+  <text x="674" y="198" text-anchor="middle" font-size="11.8" font-weight="600" fill="#1c5348">Clustering, Anomalien, PCA, Embeddings (VL 03)</text>
+
+  <!-- Row 4: Ausgabe -->
+  <rect x="16" y="218" width="136" height="44" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="28" y="244" font-size="12.5" font-weight="700" fill="#1e293b">Ausgabe</text>
+  <rect x="160" y="218" width="336" height="44" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="328" y="244" text-anchor="middle" font-size="11.8" fill="#1e293b">Stetige Zahlenwerte oder diskrete Kategorien</text>
+  <rect x="504" y="218" width="340" height="44" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="674" y="236" text-anchor="middle" font-size="11.5" fill="#1e293b">Homogene Gruppen, Ausreißer &amp; Regeln</text>
+  <text x="674" y="252" text-anchor="middle" font-size="11.5" fill="#1e293b">für verborgene Muster in den Daten</text>
+
+  <!-- Row 5: Hauptanwendungen -->
+  <rect x="16" y="268" width="136" height="46" rx="5" fill="#f1f5f9"/>
+  <text x="28" y="287" font-size="12.2" font-weight="700" fill="#1e293b">Haupt-</text>
+  <text x="28" y="303" font-size="12.2" font-weight="700" fill="#1e293b">Anwendungen</text>
+  <rect x="160" y="268" width="336" height="46" rx="5" fill="#f1f7fa" stroke="#cbdce6" stroke-width="1"/>
+  <text x="328" y="287" text-anchor="middle" font-size="11.5" fill="#1e293b">Preis-, Risiko- &amp; Bedarfsprognosen,</text>
+  <text x="328" y="303" text-anchor="middle" font-size="11.5" fill="#1e293b">medizinische Triage, Betrugserkennung</text>
+  <rect x="504" y="268" width="340" height="46" rx="5" fill="#eff8f5" stroke="#c7e2da" stroke-width="1"/>
+  <text x="674" y="287" text-anchor="middle" font-size="11.5" fill="#1e293b">Kundensegmente, Anomalieerkennung,</text>
+  <text x="674" y="303" text-anchor="middle" font-size="11.5" fill="#1e293b">Warenkorbregeln &amp; Musik-Embeddings</text>
+
+  <!-- Row 6: Vorteile -->
+  <rect x="16" y="320" width="136" height="82" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="28" y="365" font-size="12.5" font-weight="700" fill="#1c5348">Vorteile</text>
+  <rect x="160" y="320" width="336" height="82" rx="5" fill="#ffffff" stroke="#cbdce6" stroke-width="1"/>
+  <text x="174" y="340" font-size="11.4" fill="#1e293b">• Klare Kontrolle &amp; meßbare Zielmetrik (ŷ vs. y)</text>
+  <text x="174" y="358" font-size="11.4" fill="#1e293b">• Einfachere Fehlererkennung auf Testdaten</text>
+  <text x="174" y="376" font-size="11.4" fill="#1e293b">• Ergebnisse fachlich direkt überprüfbar</text>
+  <text x="174" y="394" font-size="11.4" fill="#1e293b">• Oft schon mit überschaubarer Datenmenge möglich</text>
+  <rect x="504" y="320" width="340" height="82" rx="5" fill="#ffffff" stroke="#c7e2da" stroke-width="1"/>
+  <text x="518" y="340" font-size="11.4" fill="#1e293b">• Kein aufwendiges Beschriften (Labeling) nötig</text>
+  <text x="518" y="358" font-size="11.4" fill="#1e293b">• Direkt auf unstrukturierten Rohdaten einsetzbar</text>
+  <text x="518" y="376" font-size="11.4" fill="#1e293b">• Weniger menschliche Vorannahmen bei der Suche</text>
+  <text x="518" y="394" font-size="11.4" fill="#1e293b">• Deckt zuvor unbekannte Muster und Gruppen auf</text>
+
+  <!-- Row 7: Nachteile -->
+  <rect x="16" y="408" width="136" height="72" rx="5" fill="#fdf6f5" stroke="#e5c7c3" stroke-width="1"/>
+  <text x="28" y="448" font-size="12.5" font-weight="700" fill="#9a3428">Nachteile</text>
+  <rect x="160" y="408" width="336" height="72" rx="5" fill="#fdf6f5" stroke="#e5c7c3" stroke-width="1"/>
+  <text x="174" y="428" font-size="11.4" fill="#1e293b">• Zeit- &amp; kostenintensive Erstellung gelabelter Daten</text>
+  <text x="174" y="446" font-size="11.4" fill="#1e293b">• Erkennt keine neuen Kategorien, die im Training</text>
+  <text x="174" y="462" font-size="11.4" fill="#1e293b">  nicht vorkamen (schlechte Extrapolation)</text>
+  <rect x="504" y="408" width="340" height="72" rx="5" fill="#fdf6f5" stroke="#e5c7c3" stroke-width="1"/>
+  <text x="518" y="428" font-size="11.4" fill="#1e293b">• Gefundene Gruppen sind nicht immer fachlich relevant</text>
+  <text x="518" y="446" font-size="11.4" fill="#1e293b">• Keine objektive Richtig/Falsch-Wahrheit ohne y</text>
+  <text x="518" y="464" font-size="11.4" fill="#1e293b">• Stark abhängig von Skalierung, Distanzmaß &amp; k</text>
+
+  <!-- Footer attribution -->
+  <text x="844" y="498" text-anchor="end" font-size="10.2" fill="#64748b">Eigene Darstellung nach S. Gröner &amp; S. Heinecke, Kollege KI (2019) · CC BY-SA 4.0</text>
+</svg>

@@ -51,6 +51,11 @@ Nach diesem ersten Kapitel können Sie:
 
 *Stufe 1: Einstieg*
 
+:::slides-only{layout="section" minutes="0.5"}
+# Kurze Einführung
+## Taxonomie, Regeln vs. Lernen & Live-Experiment
+:::
+
 In Medien und Unternehmenspräsentationen werden die Begriffe **Data Science**, **Künstliche Intelligenz (Artificial Intelligence, KI)**, **Machine Learning (ML)**, **Deep Learning** und **Generative AI** häufig synonym verwendet. Für ein klares technisches Urteilsvermögen lohnt sich eine saubere Trennung.
 
 In der **Data Science** stehen zunächst *Menschen* im Mittelpunkt: Sie formulieren eine konkrete Frage, beschaffen Daten, prüfen deren Qualität, visualisieren Zusammenhänge und ziehen belastbare Schlüsse. Im **Machine Learning** übergeben wir den Schritt der Mustererkennung an einen Algorithmus, der aus Beispielen eigenständig eine mathematische Beschreibung (ein Modell) lernt. **Deep Learning** ist ein besonders leistungsfähiger Teilbereich des Machine Learning, der mehrschichtige neuronale Netze einsetzt, um komplexe Signale wie Bilder, Sprache oder Audio zu verarbeiten. **Generative AI (GenAI)** und **KI-Agenten (AI Agents)** bauen wiederum auf solchen tiefen Netzen auf, um neue Texte, Bilder oder Code zu erzeugen und über Werkzeuge selbständig Aufgaben auszuführen.
@@ -111,6 +116,11 @@ Direkt hier auf der Folie die Schieberegler bewegen! Studierende rufen Werte fü
 
 *Stufe 2: Anwendung und Hintergründe*
 
+:::slides-only{layout="section" minutes="0.5"}
+# Detaillierung
+## Data Science, KI-Historie & die drei ML-Paradigmen
+:::
+
 ### Data Science im Alltag: Warum der Mensch zuerst auf die Daten schaut
 
 Bevor ein einziger Algorithmus trainiert wird, liefert oft schon eine gute Visualisierung erstaunliche Einsichten. Ein bekanntes und augenzwinkerndes Beispiel aus der Daten-Community (*r/dataisbeautiful* bzw. *r/popculturechat*) ist das sogenannte „Leo's Law“: Trägt man das Alter des Schauspielers Leonardo DiCaprio über die Jahre gegen das Alter seiner Partnerinnen auf, springt jedem Betrachter in weniger als zwei Sekunden eine scharfe Obergrenze bei 25 Jahren ins Auge. In einer trockenen Tabelle wäre dieses Muster leicht zu übersehen.
@@ -120,14 +130,14 @@ Bevor ein einziger Algorithmus trainiert wird, liefert oft schon eine gute Visua
 
 ![Infografik Leo's Law: Alter von Leonardo DiCaprio im Zeitverlauf im Vergleich zum Alter seiner Partnerinnen mit Obergrenze bei 25 Jahren](/figures/01-orig-dicaprio.jpeg)
 
-*Abbildung 1: „Leo's Law“ (Quelle: r/popculturechat / u/TrustLittleBrother, nach r/dataisbeautiful).*
+*Abbildung 1: „Leo's Law“ (Quelle: r/popculturechat / u/TrustLittleBrother, nach r/dataisbeautiful; Bildzitat nach § 51 UrhG).*
 
 > **Kernidee Data Science:** Eine präzise Grafik macht Strukturen sichtbar, die in Rohdaten verborgen bleiben (mehr dazu in Vorlesung 2).
 <!-- notes -->
 Humorvoller Eisbrecher aus den bestehenden Folien: Zeigt ohne jede Formel, was Data Science bedeutet (der Mensch entdeckt das Muster durch geschickte Darstellung).
 :::
 
-Dasselbe Prinzip trägt weit über Popkultur hinaus: Städteplaner und Ökonomen kartieren Immobilienpreise nach geografischer Lage und Bevölkerungsdichte (wie im berühmten *California-Housing*-Datensatz, der uns in Vorlesung 4 wieder begegnet), und Sportanalysten zerlegen mit räumlichen Zonen-Heatmaps den Spielstil legendärer Fußballer wie Diego Maradona bei der Weltmeisterschaft 1986. Genau hier verläuft die Grenze zu Machine Learning: Solange wenige Variablen betrachtet werden, erkennt das menschliche Auge Muster brillant. Sobald jedoch tausende Merkmale, Millionen Pixel oder Milliarden Texte zusammenkommen, stößt manuelle Analyse an harte Grenzen.
+Dasselbe Prinzip trägt weit über Popkultur hinaus: Städteplaner und Ökonomen kartieren Immobilienpreise nach geografischer Lage und Bevölkerungsdichte (wie im berühmten *California-Housing*-Datensatz, der uns in [Vorlesung 04](/04-ueberwachtes-lernen-regression/) wieder begegnet), und Sportanalysten zerlegen mit räumlichen Zonen-Heatmaps den Spielstil legendärer Fußballer wie Diego Maradona bei der Weltmeisterschaft 1986. Genau hier verläuft die Grenze zu Machine Learning: Solange wenige Variablen betrachtet werden, erkennt das menschliche Auge Muster brillant. Sobald jedoch tausende Merkmale, Millionen Pixel oder Milliarden Texte zusammenkommen, stößt manuelle Analyse an harte Grenzen.
 
 :::slides-and-book{minutes="2" subtitle="Data Science in der Praxis"}
 #### Data Science in Wirtschaft, Planung & Sport
@@ -138,7 +148,7 @@ Dasselbe Prinzip trägt weit über Popkultur hinaus: Städteplaner und Ökonomen
 </div>
 <div class="ml-img-card">
 <img src="/figures/01-orig-maradona.png" alt="StatsBomb Heatmap der Paßannahmen von Diego Maradona nach Spielfeldzonen bei der WM 1986 gegen England, Belgien und Deutschland" />
-<span><strong>Sportanalyse (StatsBomb):</strong> Paßannahmen von Diego Maradona (WM 1986) zeigen taktische Spielräume.</span>
+<span><strong>Sportanalyse (StatsBomb; § 51 UrhG):</strong> Paßannahmen von Diego Maradona (WM 1986) zeigen taktische Spielräume.</span>
 </div>
 </div>
 
@@ -169,18 +179,18 @@ prob = model.predict_proba([[6, 7]])[0, 1]
 print("Bestehenswahrscheinlichkeit:", round(float(prob), 2))  # Ausgabe: 0.73
 ```
 
-Entscheidend ist die Trennung in zwei Phasen: Mit `fit` komprimiert der Algorithmus die Trainingsbeispiele in wenige interne Zahlen (Gewichte). Mit `predict_proba` wendet das fertige Modell diese komprimierte Regel auf einen **neuen, unbekannten Fall** an und schätzt hier eine Bestehenswahrscheinlichkeit von 73 %. Wie dieser Lernprozeß mathematisch funktioniert, entschlüsseln Sie in **Vorlesung 4**; falls Ihnen die Python-Syntax hier noch ungewohnt erscheint, finden Sie in [Anhang A: Python, Notebooks & Marimo](/anhang-a-python-marimo/) eine kompakte Einführung ohne Vorkenntnisse.
+Entscheidend ist die Trennung in zwei Phasen: Mit `fit` komprimiert der Algorithmus die Trainingsbeispiele in wenige interne Zahlen (Gewichte). Mit `predict_proba` wendet das fertige Modell diese komprimierte Regel auf einen **neuen, unbekannten Fall** an und schätzt hier eine Bestehenswahrscheinlichkeit von 73 %. Wie dieser Lernprozeß mathematisch funktioniert, entschlüsseln Sie in [Vorlesung 04](/04-ueberwachtes-lernen-regression/); falls Ihnen die Python-Syntax hier noch ungewohnt erscheint, finden Sie in [Anhang A: Python, Notebooks & Marimo](/anhang-a-python-marimo/) eine kompakte Einführung ohne Vorkenntnisse.
 
 ### Kurze Historie: Warum der Durchbruch erst jetzt kam
 
-Künstliche Intelligenz wirkt in der öffentlichen Debatte oft wie eine Erfindung der letzten Jahre. Tatsächlich begann das Forschungsfeld bereits **1950** mit Alan Turings Frage, ob Maschinen denken können, und der **Dartmouth-Konferenz 1956**, auf der der Begriff *Artificial Intelligence* geprägt wurde. Danach folgten **mehrere Jahrzehnte** (von den 1960er bis in die 1990er Jahre) mit abwechselnden Wellen aus Euphorie, überzogenen Versprechungen und Ernüchterung. In zwei großen **KI-Wintern** (Mitte der 1970er sowie Ende der 1980er bis Anfang der 1990er Jahre) brachen Forschungsgelder ein, weil die theoretischen Ideen auf völlig unzureichende Hardware und winzige Datensätze trafen. Erst die Kombination aus großen digitalen Datenmengen und hochparallelen **Grafikprozessoren (GPUs)** löste ab 2012 den praktischen Durchbruch aus.
+Künstliche Intelligenz wirkt in der öffentlichen Debatte oft wie eine Erfindung der letzten Jahre. Tatsächlich begann das Forschungsfeld bereits **1950** mit Alan Turings Frage, ob Maschinen denken können, und der **Dartmouth-Konferenz 1956**, auf der der Begriff *Artificial Intelligence* geprägt wurde. Danach folgten **mehrere Jahrzehnte** (von den 1960er bis in die 1990er Jahre) mit abwechselnden Wellen aus Euphorie, überzogenen Versprechungen und Ernüchterung. In zwei großen **KI-Wintern** (Mitte der 1970er sowie Ende der 1980er bis Anfang der 1990er Jahre) brachen Forschungsgelder ein, weil die theoretischen Ideen auf völlig unzureichende Hardware und winzige Datensätze trafen. Erst die Kombination aus großen digitalen Datenmengen und hochparallelen **Grafikprozessoren (GPUs)** löste ab 2011/2012 den praktischen Durchbruch aus.
 
 :::slides-and-book{minutes="3" subtitle="Historischer Überblick"}
 #### Meilensteine der Künstlichen Intelligenz (1950 bis heute)
 - **1950 / 1956:** Turing-Test und Dartmouth-Konferenz begründen die KI-Forschung.
 - **1960er–1990er:** Mehrere Jahrzehnte mit Aufschwüngen und zwei „KI-Wintern“ mangels Rechenleistung & Daten.
 - **1997 (Deep Blue):** Klassische Baumsuche & handcodierte Schachregeln schlagen Kasparow (*kein* modernes ML).
-- **2012 (AlexNet):** Tiefe neuronale Netze auf GPUs bringen den Durchbruch in der Bilderkennung.
+- **2011/2012 (GPU-CNNs & AlexNet):** Tiefe neuronale Netze auf GPUs (frühe GPU-CNNs von Cireșan, Meier & Schmidhuber [@ciresan2012mcdnn] sowie AlexNet auf ImageNet [@krizhevsky2012alexnet]) bringen den Durchbruch in der Bilderkennung.
 - **2016–2017 (AlphaGo & Transformer):** Deep RL meistert Go [@silver2016alphago]; die Transformer-Architektur legt den Grundstein für LLMs.
 - **2021 → heute (AI for Science & Agenten):** Proteinfaltung [@jumper2021alphafold], Wetterprognose [@lam2023graphcast] und autonome Forschungsagenten [@novikov2025alphaevolve].
 
@@ -196,7 +206,7 @@ Kaum ein Kontrast macht den Unterschied zwischen klassischer KI und modernem Mac
 
 Noch bedeutsamer für Wissenschaft und Gesellschaft sind Durchbrüche jenseits von Spielen:
 
-- **Proteinfaltung (AlphaFold):** Proteine sind die molekularen Werkzeuge fast aller Lebensprozesse, und ihre biologische Funktion hängt direkt von ihrer dreidimensionalen Faltung ab. Über fünfzig Jahre lang galt es als eines der schwersten offenen Probleme der Biologie, diese 3D-Struktur allein aus der eindimensionalen Kette von Aminosäuren vorherzusagen, da es astronomisch viele theoretische Faltungsmöglichkeiten gibt (*Levinthal-Paradoxon*) und eine experimentelle Vermessung im Labor oft Monate bis Jahre dauerte. Frühe akademische Vorarbeiten zeigten bereits den Weg über tiefe neuronale Netze: So demonstrierten **Vladimir Golkov, Daniel Cremers und Kollegen an der TU München bereits 2016**, daß *Convolutional Networks* auf evolutionären Ko-Evolutionsdaten räumliche Kontakte innerhalb gefalteter Proteine präzise vorhersagen können [@golkov2016protein]. **DeepMind** baute diese Richtung mit **AlphaFold** massiv aus [@jumper2021alphafold] und kombinierte evolutionäre Sequenzvergleiche (*Multiple Sequence Alignments*) mit einer spezialisierten **Attention-/Transformer-Architektur** (*Evoformer*) sowie geometrischen 3D-Strukturmodulen, um Proteinstrukturen nahezu auf experimentellem Laborniveau zu bestimmen. Die zugrunde liegenden Bausteine lernen Sie in diesem Kurs Schritt für Schritt in **Vorlesung 7 (Neuronale Netze)**, **Vorlesung 8 (Convolutional Neural Networks)** und **Vorlesung 10 (Attention & Transformer)** kennen.
+- **Proteinfaltung (AlphaFold):** Proteine sind die molekularen Werkzeuge fast aller Lebensprozesse, und ihre biologische Funktion hängt direkt von ihrer dreidimensionalen Faltung ab. Über fünfzig Jahre lang galt es als eines der schwersten offenen Probleme der Biologie, diese 3D-Struktur allein aus der eindimensionalen Kette von Aminosäuren vorherzusagen, da es astronomisch viele theoretische Faltungsmöglichkeiten gibt (*Levinthal-Paradoxon*) und eine experimentelle Vermessung im Labor oft Monate bis Jahre dauerte. Frühe akademische Vorarbeiten zeigten bereits den Weg über tiefe neuronale Netze: So demonstrierten **Vladimir Golkov, Daniel Cremers und Kollegen an der TU München bereits 2016**, daß *Convolutional Networks* auf evolutionären Ko-Evolutionsdaten räumliche Kontakte innerhalb gefalteter Proteine präzise vorhersagen können [@golkov2016protein]. **DeepMind** baute diese Richtung mit **AlphaFold** massiv aus [@jumper2021alphafold] und kombinierte evolutionäre Sequenzvergleiche (*Multiple Sequence Alignments*) mit einer spezialisierten **Attention-/Transformer-Architektur** (*Evoformer*) sowie geometrischen 3D-Strukturmodulen, um Proteinstrukturen nahezu auf experimentellem Laborniveau zu bestimmen. Die zugrunde liegenden Bausteine lernen Sie in diesem Kurs Schritt für Schritt in [Vorlesung 07 (Neuronale Netze)](/07-neuronale-netze/), [Vorlesung 08 (Convolutional Neural Networks)](/08-computer-vision-cnn/) und [Vorlesung 10 (Attention & Transformer)](/10-sequenzen-transformer-llm/) kennen.
 - **Wettervorhersage statt klassischer Strömungsgleichungen (GraphCast):** Klassische Wettermodelle lösen auf Supercomputern stundenlang numerische Annäherungen der atmosphärischen Strömungsmechanik (der Navier-Stokes-Gleichungen). **GraphCast** trainiert stattdessen ein neuronales Netz direkt auf jahrzehntelangen globalen Wetterdaten, prognostiziert hunderte Wettervariablen für zehn Tage im Voraus in **unter einer Minute** und übertrifft dabei die genauesten klassischen operationellen Systeme bei 90 % von 1.380 Prüfgrößen [@lam2023graphcast]. Maschinelles Lernen ersetzt hier nicht die zugrunde liegende Physik, beschleunigt aber hochkomplexe numerische Simulationen in der Praxis dramatisch.
 - **Algorithmische und Software-Agenten (Ausblick):** Neuere Systeme wie **AlphaEvolve** koppeln große Sprachmodelle mit automatischen Bewertungsprogrammen, um selbständig Rechenzentrums-Scheduling, Hardware-Schaltkreise und offene algorithmische Verfahren (etwa effizientere Matrixmultiplikationen oder kombinatorische Schranken) iterativ zu verbessern [@novikov2025alphaevolve]. Gerade hier entsteht eine spannende Perspektive für Informatik und Mathematik: Während die ganz großen formalen Millennium-Probleme (wie die Riemannsche Vermutung oder der allgemeine Existenz- und Glattheitsbeweis der Navier-Stokes-Gleichungen) weiterhin ungelöst sind, unterstützen solche algorithmischen Agenten Forschende zunehmend dabei, neue Konstruktionen, schnellere Algorithmen und Gegenbeispiele systematisch zu entdecken.
 
@@ -205,7 +215,7 @@ Noch bedeutsamer für Wissenschaft und Gesellschaft sind Durchbrüche jenseits v
 <div class="ml-cols">
 <div class="ml-img-card">
 <img src="/figures/01-orig-alphago-move37.png" alt="Live-Übertragung des Google DeepMind AlphaGo Challenge Match 2016 bei Zug 37 mit den verblüfften Kommentatoren" />
-<span><strong>AlphaGo „Move 37“ (2016):</strong> Live-Kommentatoren halten den Zug zunächst für einen Fehler; er erweist sich als spielentscheidend [@silver2016alphago].</span>
+<span><strong>AlphaGo „Move 37“ (2016; § 51 UrhG):</strong> Live-Kommentatoren halten den Zug zunächst für einen Fehler; er erweist sich als spielentscheidend [@silver2016alphago].</span>
 </div>
 <div class="ml-card">
 <strong>Von Spielen zu AI for Science:</strong>
@@ -238,7 +248,12 @@ Alle Verfahren, die Sie in den kommenden zwölf Wochen kennenlernen, lassen sich
 
 > **Orientierung:** Generative AI (Wochen 10–12) kombiniert selbstüberwachtes Vortraining (z. B. das nächste Wort vorhersagen) mit Reinforcement Learning.
 <!-- notes -->
-Die Tabelle dient als mentaler Kompass für das ganze Semester. Kurz erklären, wofür X (Eingaben) und y (gesuchter Zielwert) stehen, damit die Notation von Anfang an unverkrampft sitzt.
+Die Tabelle dient als mentaler Kompaß für das ganze Semester. Kurz erklären, wofür X (Eingaben) und y (gesuchter Zielwert) stehen, damit die Notation von Anfang an unverkrampft sitzt.
+:::
+
+:::slides-only{layout="section" minutes="0.5"}
+# Voraussetzungen & Infrastruktur
+## Algorithmen, Rechenleistung, Daten, Menschen & Cloud
 :::
 
 ### Die vier Grundvoraussetzungen moderner KI
@@ -280,15 +295,15 @@ Die Geschichte moderner Computerhardware beginnt nicht erst 1947: Bereits **1925
 <div class="ml-cols-3">
 <div class="ml-img-card">
 <img src="/figures/01-orig-transistor-1947.jpeg" alt="Nachbau des ersten Spitzentransistors aus den Bell Labs von 1947" />
-<span><strong>1925 / 1947:</strong> Prinzip erfunden von J. E. Lilienfeld (1925); erster funktionsfähiger Nachbau in den Bell Labs (1947).</span>
+<span><strong>1925 / 1947 (Bell Labs; § 51 UrhG):</strong> Prinzip erfunden von J. E. Lilienfeld (1925); erster funktionsfähiger Nachbau in den Bell Labs (1947).</span>
 </div>
 <div class="ml-img-card">
 <img src="/figures/01-orig-apple-m4.jpeg" alt="Mikroskopaufnahme des Apple M4 Prozessors mit CPU-, GPU- und NPU-Bereichen" />
-<span><strong>2024 (Apple M4):</strong> ~28 Mrd. Transistoren mit dedizierter GPU &amp; NPU (Quelle: TechInsights).</span>
+<span><strong>2024 (Apple M4; TechInsights, § 51 UrhG):</strong> ~28 Mrd. Transistoren mit dedizierter GPU &amp; NPU.</span>
 </div>
 <div class="ml-img-card">
 <img src="/figures/01-orig-nvidia-blackwell.jpeg" alt="NVIDIA Blackwell KI-Beschleuniger Dual-Die-Modul präsentiert von Jensen Huang" />
-<span><strong>2024/25 (NVIDIA Blackwell):</strong> ~208 Mrd. Transistoren pro Dual-Die-Modul für KI-Training.</span>
+<span><strong>2024/25 (NVIDIA Blackwell; § 51 UrhG):</strong> ~208 Mrd. Transistoren pro Dual-Die-Modul für KI-Training.</span>
 </div>
 </div>
 
@@ -357,7 +372,7 @@ Für die praktischen Übungen dieses Kurses reicht Ihr normaler Laptop oder ein 
 
 Genau hier liegt der wirtschaftliche Kern von **Cloud Computing** (über große Anbieter wie Amazon Web Services, Microsoft Azure oder Google Cloud): Statt eigene Rechenzentren für seltene Spitzenlasten zu kaufen und zu warten, mieten Teams Rechenleistung und Speicher bedarfsgerecht nach Nutzung. **Ein konkretes Kostenbeispiel macht die Größenordnung deutlich:** Ein einzelner professioneller KI-Server mit acht Hochleistungs-GPUs kostet in der Anschaffung schnell **250.000 bis 400.000 Euro** (hinzu kommen Stromversorgung, Kühlung, Rechenzentrumsfläche und Personal). Ein Forschungs- oder Startup-Team, das ein eigenes Modell für ein Projekt zwanzig Stunden lang auf genau so einem Server in der Cloud trainiert, zahlt dafür typischerweise nur **einige hundert Euro** statt einer Viertelmillion Fixkosten. Gleichzeitig bieten Cloud-Plattformen verwaltete ML-Dienste und automatisierte Modellpipelines (**AutoML**), die wiederkehrende Infrastrukturarbeit abnehmen.
 
-**Abwägung in der Praxis:** Cloud Computing ist dennoch kein Selbstläufer. Wer streng geschützte Daten verarbeitet (etwa klinische Patientendaten unter der DSGVO), hohe laufende Datenübertragungskosten (*Egress-Kosten*) vermeiden möchte oder eine starke Abhängigkeit von einem einzelnen Cloud-Anbieter (*Vendor Lock-in*) scheut, fährt oft mit eigenen oder hybriden Servern (*On-Premise*) besser. Auch wirtschaftlich kippt die Rechnung bei dauerhafter Vollauslastung: Läuft ein GPU-Server im Großunternehmen rund um die Uhr (24/7) unter voller Last, liegen die jährlichen Cloud-Mietkosten oft in derselben Größenordnung wie der Kaufpreis, so daß sich eigene Hardware nach etwa ein bis zwei Jahren amortisiert. Wie man produktive Modelle danach dauerhaft überwacht und wartet, greifen wir in **Vorlesung 6 (Machine Learning Operations, MLOps)** und **Vorlesung 12 (Agentic AI Stack)** wieder auf.
+**Abwägung in der Praxis:** Cloud Computing ist dennoch kein Selbstläufer. Wer streng geschützte Daten verarbeitet (etwa klinische Patientendaten unter der DSGVO), hohe laufende Datenübertragungskosten (*Egress-Kosten*) vermeiden möchte oder eine starke Abhängigkeit von einem einzelnen Cloud-Anbieter (*Vendor Lock-in*) scheut, fährt oft mit eigenen oder hybriden Servern (*On-Premise*) besser. Auch wirtschaftlich kippt die Rechnung bei dauerhafter Vollauslastung: Läuft ein GPU-Server im Großunternehmen rund um die Uhr (24/7) unter voller Last, liegen die jährlichen Cloud-Mietkosten oft in derselben Größenordnung wie der Kaufpreis, so daß sich eigene Hardware nach etwa ein bis zwei Jahren amortisiert. Wie man produktive Modelle danach dauerhaft überwacht und wartet, greifen wir in [Vorlesung 06 (Machine Learning Operations, MLOps)](/06-modell-evaluation/) und für autonome Agenten in [Vorlesung 12 (Agentic AI at Scale)](/12-agentic-ai/) wieder auf.
 
 :::slides-only{minutes="3" subtitle="Infrastruktur in der Praxis"}
 ### Warum moderne KI in der Cloud läuft
@@ -366,7 +381,7 @@ Genau hier liegt der wirtschaftliche Kern von **Cloud Computing** (über große 
 - **Chancengleichheit:** Auch Startups und Hochschulen nutzen ohne Millioneninvestition moderne GPU-Cluster (AWS, Azure, Google Cloud).
 - **Wann On-Premise gewinnt:** Streng regulierte Daten (DSGVO/Klinik), *Vendor Lock-in* oder 24/7-Vollauslastung (Break-even oft nach 1–2 Jahren).
 
-> **Brücke im Kurs:** Betrieb und Überwachung produktiver Modelle vertiefen wir in Vorlesung 6 (MLOps) und Vorlesung 12.
+> **Brücke im Kurs:** Klassischer ML-Betrieb (MLOps) folgt in VL 06; produktive Agenten-Stacks (Agentic AI at Scale) in VL 12.
 <!-- notes -->
 Das Kostenbeispiel (250k–400k € Kaufpreis inkl. Betrieb vs. wenige hundert € stundenweise Miete) macht sofort klar, warum Cloud-Computing für Experimente gewinnt, bei 24/7-Vollauslastung aber wieder eigene Cluster wirtschaftlich sind.
 :::
@@ -375,17 +390,17 @@ Das Kostenbeispiel (250k–400k € Kaufpreis inkl. Betrieb vs. wenige hundert �
 
 Bevor Sie Ihr erstes eigenes Modell trainieren, sollten Sie vier systematische Schwächen kennen, an denen ML-Vorhaben unabhängig vom Algorithmus immer wieder scheitern:
 
-1. **Datenqualität schlägt Modellkomplexität (*Garbage in, garbage out*):** Fehlende Werte, uneinheitliche Einheiten oder verzerrte Stichproben lassen selbst das modernste Modell falsche Schlüsse ziehen. *Gegenmaßnahme:* Systematische **Explorative Datenanalyse (EDA)** und Qualitätsprüfung vor jedem Modelltraining (Vorlesung 2).
-2. **Auswendiglernen statt Kompression (Überanpassung / Overfitting):** Ein sehr komplexes Modell kann Trainingsdaten perfekt reproduzieren, indem es zufälliges Rauschen mitlernt, und auf neuen Daten versagen. *Gegenmaßnahme:* Strikte Trennung von Trainings- und Testdaten sowie einfache Baselines als Vergleichsmaßstab (Vorlesung 4 und 6).
-3. **Korrelation ist keine Kausalität:** Machine Learning entdeckt statistische Zusammenhänge, keine Ursache-Wirkungs-Ketten. Daß Eisverkäufe und Sonnenbrände gemeinsam steigen, bedeutet nicht, daß Eisessen Sonnenbrand verursacht. Auch Verfahren der **Erklärbaren KI (Explainable AI, XAI)** zeigen nur, welche Merkmale ein Modell nutzt, beweisen aber keine Kausalität. *Gegenmaßnahme:* Fachliches Domänenwissen und kontrollierte Experimente statt blinder Interpretation von Modellgewichten (Vorlesung 2 und 9).
-4. **Infrastruktur-, Latenz- und Kostenrealität:** Ein Modell, das im Notebook 95 % Genauigkeit erreicht, aber drei Sekunden Antwortzeit (**Latenz, Latency**) pro Anfrage benötigt oder Millionen an Cloud-Kosten verursacht, ist für eine Echtzeit-App unbrauchbar. *Gegenmaßnahme:* Frühzeitige Last- und Kostenabschätzung sowie mehrstufige Systemarchitekturen (siehe Case Study unten).
+1. **Datenqualität schlägt Modellkomplexität (*Garbage in, garbage out*):** Fehlende Werte, uneinheitliche Einheiten oder verzerrte Stichproben lassen selbst das modernste Modell falsche Schlüsse ziehen. *Gegenmaßnahme:* Systematische **Explorative Datenanalyse (EDA)** und Qualitätsprüfung vor jedem Modelltraining ([Vorlesung 02](/02-grundlagen-data-science/)).
+2. **Auswendiglernen statt Kompression (Überanpassung / Overfitting):** Ein sehr komplexes Modell kann Trainingsdaten perfekt reproduzieren, indem es zufälliges Rauschen mitlernt, und auf neuen Daten versagen. *Gegenmaßnahme:* Strikte Trennung von Trainings- und Testdaten sowie einfache Baselines als Vergleichsmaßstab ([Vorlesung 04](/04-ueberwachtes-lernen-regression/) und [Vorlesung 06](/06-modell-evaluation/)).
+3. **Korrelation ist keine Kausalität:** Machine Learning entdeckt statistische Zusammenhänge, keine Ursache-Wirkungs-Ketten. Daß Eisverkäufe und Sonnenbrände gemeinsam steigen, bedeutet nicht, daß Eisessen Sonnenbrand verursacht. Auch Verfahren der **Erklärbaren KI (Explainable AI, XAI)** zeigen nur, welche Merkmale ein Modell nutzt, beweisen aber keine Kausalität. *Gegenmaßnahme:* Fachliches Domänenwissen und kontrollierte Experimente statt blinder Interpretation von Modellgewichten ([Vorlesung 02](/02-grundlagen-data-science/) und [Vorlesung 09](/09-explainable-ai-fairness/)).
+4. **Infrastruktur-, Latenz- und Kostenrealität:** Ein Modell, das im Notebook 95 % Genauigkeit erreicht, aber drei Sekunden Antwortzeit (**Latenz, Latency**) pro Anfrage benötigt oder Millionen an Cloud-Kosten verursacht, ist für eine Echtzeit-App unbrauchbar. *Gegenmaßnahme:* Frühzeitige Last- und Kostenabschätzung sowie mehrstufige Systemarchitekturen (siehe Case Study unten sowie [Vorlesung 06](/06-modell-evaluation/) & [Vorlesung 12](/12-agentic-ai/)).
 
 :::slides-only{minutes="4" subtitle="Kritische Einordnung"}
 ### Vier typische systematische Herausforderungen im ML
-- **Datenqualität (*Garbage in, garbage out*):** Fehlerhafte Daten ruinieren jedes Modell → *Gegenmaßnahme:* Explorative Datenanalyse (EDA, VL 2).
-- **Überanpassung (Overfitting):** Modell lernt Rauschen statt Struktur → *Gegenmaßnahme:* Evaluation auf neuen Daten (VL 6).
-- **Korrelation ≠ Kausalität:** Vorhersagekraft beweist keine Ursache → *Gegenmaßnahme:* Domänenwissen & Experimente (VL 2 & 9).
-- **Skalierung, Latenz & Kosten:** Notebook-Erfolg ≠ Produktionsreife → *Gegenmaßnahme:* Mehrstufige Architektur (Case Study & VL 12).
+- **Datenqualität (*Garbage in, garbage out*):** Fehlerhafte Daten ruinieren jedes Modell → *Gegenmaßnahme:* Explorative Datenanalyse (EDA, VL 02).
+- **Überanpassung (Overfitting):** Modell lernt Rauschen statt Struktur → *Gegenmaßnahme:* Evaluation auf neuen Daten (VL 06).
+- **Korrelation ≠ Kausalität:** Vorhersagekraft beweist keine Ursache → *Gegenmaßnahme:* Domänenwissen & Experimente (VL 02 & 09).
+- **Skalierung, Latenz & Kosten:** Notebook-Erfolg ≠ Produktionsreife → *Gegenmaßnahme:* Mehrstufige Architektur (Case Study, MLOps VL 06 & Agentic AI VL 12).
 
 > **Grundregel:** Ein kritisches Verständnis der Grenzen eines Modells ist wertvoller als blindes Optimieren auf die nächste Nachkommastelle.
 <!-- notes -->
@@ -406,7 +421,7 @@ Das bestätigt direkt unsere Kurs-Kernthese: Ein zu großes Modell auf zu wenige
 
 *Stufe 2: Anwendung in der Praxis*
 
-:::slides-only{layout="section" minutes="1"}
+:::slides-only{layout="section" minutes="0.5"}
 # Case Study
 ## Schrittweiser Aufbau eines Daten- & ML-Systems (Instagram & YouTube)
 :::
@@ -415,7 +430,7 @@ Das bestätigt direkt unsere Kurs-Kernthese: Ein zu großes Modell auf zu wenige
 
 In den kommenden Wochen arbeiten wir meist mit überschaubaren, bereits vorliegenden Datensätzen. Um jedoch zu verstehen, **woher** reale Milliarden-Datensätze stammen, warum Cloud-Infrastruktur unverzichtbar ist und **wie** fast alle Themen dieses Kurses in einer einzigen Alltags-App zusammenspielen, nutzen wir die Methode des **System Design** für **datenintensive verteilte Systeme** (*Data-Intensive Distributed Systems*) [@kleppmann2017].
 
-Große Tech-Unternehmen entwerfen komplexe Plattformen nicht aus dem Bauch heraus, sondern nach einem bewährten **Sechs-Schritte-Vorgehen**, das sich in der Softwarearchitektur und Fachliteratur (u. a. nach Kleppmann [@kleppmann2017]) etabliert hat:
+Große Tech-Unternehmen entwerfen komplexe Plattformen nicht aus dem Bauch heraus, sondern nach einem bewährten **Sechs-Schritte-Vorgehen**, das sich in der Softwarearchitektur und Fachliteratur (unter anderem nach Kleppmann [@kleppmann2017]) etabliert hat:
 
 1. **Betrachtungsumfang & Anforderungen:** Klärt präzise, *was* das System können muß (funktional) und wie schnell bzw. ausfallsicher es sein soll (nicht-funktional), damit nicht am eigentlichen Problem vorbei gebaut wird.
 2. **Lastabschätzung (*Back-of-the-Envelope*):** Überschlägt Datenmengen und Bandbreiten mit einfachen Zehnerpotenzen, so daß sofort sichtbar wird, ob ein Rechner genügt oder weltweite Rechenzentren nötig sind.
@@ -561,14 +576,14 @@ Warum wendet Instagram dabei nicht einfach ein einziges, extrem genaues neuronal
 
 *Abbildung 5: Gesamtsystem aus Cloud-Datenpfad (Blau) und 4-Stufen-ML-Schicht (Smaragd; eigene Darstellung nach Vorotilov & Shugaepov, Engineering at Meta [@meta2023instagram] und Kleppmann [@kleppmann2017]).*
 
-> **Vorschau auf das gesamte Semester:** Moderation (VL 8/9), Embeddings & Retrieval (VL 3/10), Ranking (VL 5/7) und Fairness/Safety (VL 9) greifen hier ineinander [@meta2023instagram].
+> **Vorschau auf das gesamte Semester:** Bildklassifikation/Moderation (VL 08), Embeddings & Retrieval (VL 03/11), Ranking (VL 05/07) und Fairness/Safety (VL 09) greifen hier ineinander [@meta2023instagram].
 <!-- notes -->
 Jetzt sieht man das große Ganze: Blau ist unser skalierbares Datensystem aus Schritt 5, Smaragdgrün zeigt genau, wo ML-Modelle im Upload- und Lesepfad greifen. Auf der nächsten Folie schlüsseln wir die konkreten ML-Anwendungen einzeln auf.
 :::
 
 Im Detail arbeiten die vier Stufen wie ein immer feinerer Filter [@meta2023instagram]:
 
-1. **Stufe 1: Retrieval (Milliarden → Hunderte/Tausende):** Verschiedene Kandidatenquellen, insbesondere ein **Two-Tower-Neuronales-Netz** (ein Turm komprimiert Nutzerprofile in eine kompakte Zahlenliste, eine sogenannte **Einbettung / Embedding**, der andere Turm komprimiert Beiträge in einen gleichartigen Vektor), durchsuchen per näherungsweiser Schnellsuche (**Approximate Nearest Neighbors, ANN**) blitzschnell Milliarden Einträge. Dieses Embedding-Prinzip lernen Sie in **Vorlesung 3** am Beispiel von Spotify kennen.
+1. **Stufe 1: Retrieval (Milliarden → Hunderte/Tausende):** Verschiedene Kandidatenquellen, insbesondere ein **Two-Tower-Neuronales-Netz** (ein Turm komprimiert Nutzerprofile in eine kompakte Zahlenliste, eine sogenannte **Einbettung / Embedding**, der andere Turm komprimiert Beiträge in einen gleichartigen Vektor), durchsuchen per näherungsweiser Schnellsuche (**Approximate Nearest Neighbors, ANN**) blitzschnell Milliarden Einträge. Dieses Embedding-Prinzip lernen Sie in [Vorlesung 03](/03-unueberwachtes-lernen/) am Beispiel von Spotify (und im Dokumenten-Retrieval in [Vorlesung 11](/11-generative-ai-praxis/)) kennen.
 2. **Stufe 2: First-Stage Ranking (Tausende → Top ~100):** Ein leichtgewichtiges Two-Tower-Netz mit umfangreichem Caching filtert die Kandidaten vor. Es wird darauf trainiert, die Auswahl des langsameren Hauptmodells aus Stufe 3 nachzuahmen (**Modelldestillation / Model Distillation**).
 3. **Stufe 3: Second-Stage Ranking (Top ~100 → Wert-Score):** Erst für diese kleine Restmenge läuft ein rechenintensives **Multi-Task-Multi-Label-Netz (MTML)**, das feine Interaktionsmerkmale zwischen Nutzer und Beitrag auswertet. Es schätzt mehrere Wahrscheinlichkeiten $P(\dots)$ gleichzeitig (etwa für Klick, Like oder „Weniger anzeigen“) und gewichtet sie über ein vom Produktteam festgelegtes **Expected Value Model** mit Gewichten $W$:
    $$\text{Expected Value} = W_{\text{click}} \cdot P(\text{Click}) + W_{\text{like}} \cdot P(\text{Like}) - W_{\text{see less}} \cdot P(\text{See less}) + \dots$$
@@ -586,7 +601,7 @@ Im Detail arbeiten die vier Stufen wie ein immer feinerer Filter [@meta2023insta
 Die Formel des Expected Value Models kurz diskutieren: Hier sieht man direkt, wie technische Gewichte (W_click positiv vs. W_see_less als Abzug) gesellschaftliche und psychologische Wirkung erzeugen (Clickbait vs. Nutzerzufriedenheit)!
 :::
 
-**Kritischer Blick auf den Trade-off:** Die Formel des Expected Value Models zeigt eindrücklich, daß ML-Architekturen niemals rein „neutral“ sind. Wählt das Produktteam das Gewicht $W_{\text{click}}$ sehr hoch und das Strafgewicht $W_{\text{see less}}$ zu niedrig, belohnt das Modell reißerischen Clickbait oder polarisierende Inhalte. Technische Optimierung und menschliche Zielsetzung lassen sich nicht trennen. Genau dieses Spannungsfeld vertiefen wir in **Vorlesung 9 (XAI, Bias & EU AI Act)**.
+**Kritischer Blick auf den Trade-off:** Die Formel des Expected Value Models zeigt eindrücklich, daß ML-Architekturen niemals rein „neutral“ sind. Wählt das Produktteam das Gewicht $W_{\text{click}}$ sehr hoch und das Strafgewicht $W_{\text{see less}}$ zu niedrig, belohnt das Modell reißerischen Clickbait oder polarisierende Inhalte. Technische Optimierung und menschliche Zielsetzung lassen sich nicht trennen. Genau dieses Spannungsfeld vertiefen wir in [Vorlesung 09 (XAI, Bias & EU AI Act)](/09-explainable-ai-fairness/).
 
 ### Teil B: YouTube Schritt für Schritt hergeleitet
 
@@ -615,9 +630,14 @@ Die Analogie zu Instagram klar herausarbeiten: Gleiche 6 System-Design-Schritte,
 
 ---
 
-## Zusammenfassung und Ausblick
+## Zusammenfassung
 
-*Stufe 1 bis 3: Transfer, Selbsttest und Perspektive*
+*Stufe 1 bis 2: Kernaussagen für die Praxis*
+
+:::slides-only{layout="section" minutes="0.5"}
+# Zusammenfassung & Ausblick
+## Praxis-Checkliste, Perspektiven & Vorschau auf VL 02
+:::
 
 ### Praxis-Checkliste: 5 Fragen vor jedem KI-Projekt
 
@@ -629,38 +649,30 @@ Bevor Sie im Studium, in einer Projektarbeit oder im Beruf ein Machine-Learning-
 4. **Trägt die Infrastruktur den Betrieb?** Passen Latenz, Speicher und Cloud-Kosten zum Ziel?
 5. **Wer verantwortet den Betrieb?** Wie erkennen wir Datendrift (Data Drift) und Nebenwirkungen?
 
-> **Kompass:** Ein gutes KI-Projekt beginnt nicht beim neuesten Modell, sondern bei einer präzisen Frage und sauberen Daten.
+> **Kompaß:** Ein gutes KI-Projekt beginnt nicht beim neuesten Modell, sondern bei einer präzisen Frage und sauberen Daten.
 
-### Selbsttest und Übungen
+:::slides-only{minutes="2" subtitle="Zusammenfassung · Praxis-Checkliste"}
+### 5 Fragen vor jedem KI-Projekt
+1. **Brauchen wir ML?** Reicht eine deterministische Regel oder eine gute Grafik?
+2. **Wie sauber sind die Daten?** Sind Qualität, Datenschutz und Biases geklärt?
+3. **Woran messen wir Erfolg?** Generalisiert das Modell auf *neue* Fälle, und welche Fehler kosten am meisten?
+4. **Trägt die Infrastruktur den Betrieb?** Passen Latenz, Speicher und Cloud-Kosten zum Ziel?
+5. **Wer verantwortet den Betrieb?** Wie erkennen wir Data Drift und Nebenwirkungen?
 
-Prüfen Sie Ihr Verständnis entlang der drei Schwierigkeitsstufen:
-
-- **Stufe 1 (Verständnis):**
-  1. Erklären Sie in zwei bis drei eigenen Sätzen, warum **Deep Blue (1997)** kein Beispiel für modernes Machine Learning war und was der grundlegende Unterschied zu **AlphaGo (2016)** ist.
-  2. Nennen Sie ein Problem aus Ihrem eigenen Studienfach, für das klassische Programmierregeln besser geeignet sind als Machine Learning, und ein zweites, bei dem ML im Vorteil ist.
-  3. Warum reicht ein genialer Algorithmus allein laut Domingos [@domingos2012] und Banko & Brill [@banko2001] oft nicht aus?
-- **Stufe 2 (Anwendung):**
-  4. Öffnen Sie das interaktive Marimo-Experiment (`01_regeln_vs_ml.py`) im Abschnitt *Kurze Einführung*. Wie hoch ist die beste Trefferquote, die Sie per Hand erreichen, und wie nahe kommt das gelernte Modell? Warum erreicht selbst das ML-Modell keine 100 %?
-  5. Führen Sie eine eigene *Back-of-the-Envelope*-Abschätzung für eine Audio-Streaming-App mit 50 Millionen täglichen Nutzenden durch, die im Schnitt 20 Songs à 4 MB pro Tag streamen. Wie viel Datenvolumen (in TB/Tag und GB/s) muß das CDN ausliefern?
-- **Stufe 3 (Vertiefung & kritische Analyse):**
-  6. Vergleichen Sie Metas *Expected Value Model* (Instagram) mit YouTubes Optimierung auf *Expected Watch Time* [@covington2016youtube; @meta2023instagram]: Welche unerwünschten Effekte entstehen, wenn eine Plattform ausschließlich Klicks maximiert, und welche neuen Risiken können selbst bei einer reinen Watch-Time-Optimierung auftreten? Schlagen Sie zwei konkrete Gegenmaßnahmen für die Reranking-Stufe vor.
-
-:::vertiefung{title="Lösungshinweise zum Selbsttest"}
-1. **Deep Blue vs. AlphaGo:** Deep Blue bewertete Schachstellungen mit einer von Menschen programmierten Bewertungsfunktion und massiver Alpha-Beta-Baumsuche, lernte also nicht aus Daten. AlphaGo hingegen erlernte seine Spielstärke über tiefe neuronale Netze (*Policy-* und *Value-Network*), *Monte-Carlo Tree Search* und Bestärkendes Lernen (Reinforcement Learning) und entdeckte Strategien jenseits menschlicher Lehrmeinung [@silver2016alphago].
-2. **Regeln vs. ML im eigenen Fach (Beispiele):** *Klassische Regeln* eignen sich für eindeutige Gesetze oder Berechnungen (z. B. gesetzliche Umsatzsteuer, statistische Notenschlüssel, feste Ein- und Ausschlußkriterien in Fragebögen). *ML* ist im Vorteil bei unscharfen, hochdimensionalen Signalen (z. B. Betrugserkennung in Zahlungsströmen, automatische Auswertung offener Freitextantworten oder medizinische Bildbefundung).
-3. **Daten vs. Algorithmus:** Selbst ein ausgefeilter Algorithmus kann auf zu wenigen oder verrauschten Daten keine stabilen Muster komprimieren. Empirisch übertrifft ein deutlich größerer, sauberer Datensatz mit einfachem Verfahren oft ein komplexes Verfahren auf knappen Daten [@banko2001; @domingos2012].
-4. **Marimo-Experiment:** Das gelernte Modell erreicht auf den 60 synthetischen Datenpunkten typischerweise rund 90–95 % Trefferquote. 100 % sind mit einer einzelnen geraden Trennlinie unmöglich, weil die Daten gezielt realistisches Rauschen enthalten (einzelne Studierende bestehen trotz wenig Schlaf oder fallen trotz vieler Lernstunden durch).
-5. **Rechenweg Audio-Streaming:**
-   $$50 \cdot 10^6 \times 20 \times 4\,\text{MB} = 4 \cdot 10^9\,\text{MB/Tag} = 4.000\,\text{TB/Tag} = 4\,\text{PB/Tag}$$
-   Geteilt durch $86.400\,\text{s/Tag}$ ergibt das eine durchschnittliche Auslieferungsrate von rund **$46{,}3\,\text{GB/s}$** (in Spitzenzeiten deutlich mehr).
-6. **Expected Value vs. Watch Time (Diskussionspunkte):** Reine Klick-Maximierung fördert Clickbait und irreführende Vorschaubilder. Reine Watch-Time-Maximierung dämpft zwar kurzen Clickbait, kann aber überlange, fesselnde oder stark polarisierende Inhalte (*Rabbit Holes*) übermäßig begünstigen. Mögliche Gegenmaßnahmen im Reranking: explizite Zufriedenheitsumfragen und „Weniger anzeigen“-Signale stark negativ gewichten, Themen- und Autorenvielfalt erzwingen sowie automatische Safety-/Integrity-Filter anwenden.
+> **Kompaß:** Ein gutes KI-Projekt beginnt nicht beim neuesten Modell, sondern bei einer präzisen Frage und sauberen Daten.
+<!-- notes -->
+Die fünf Prüffragen kurz zusammenfassen und dann auf der letzten Folie den Ausblick sowie die Brücke zu Vorlesung 02 schlagen.
 :::
 
-### Ausblick (über Vorlesungsniveau hinaus)
+---
 
-Die Grenzen dessen, was durch datengetriebene Kompression erreichbar ist, verschieben sich derzeit stetig in zwei Richtungen. Erstens entsteht mit **AI for Science** ein neues wissenschaftliches Werkzeug: Neben Proteinfaltung [@golkov2016protein; @jumper2021alphafold] und Wetterprognose [@lam2023graphcast] beschleunigen ML-Modelle heute Materialforschung, medizinische Bildgebung und physikalische Simulationen. Zweitens entwickeln sich KI-Systeme von passiven Vorhersage- oder Textwerkzeugen zu **autonomen algorithmischen und Software-Agenten**, die Hypothesen testen, Code schreiben, Experimente auswerten und komplexe Software oder mathematische Algorithmen iterativ verbessern [@novikov2025alphaevolve].
+## Ausblick
 
-In **Vorlesung 2 (Grundlagen Data Science)** schalten wir bewußt einen Gang zurück an den Anfang jeder erfolgreichen ML-Pipeline: Bevor Algorithmen lernen dürfen, stehen Sie als Mensch im Mittelpunkt. Sie lernen den strukturierten Data-Science-Prozeß kennen, untersuchen echte Datensätze mit **Explorativer Datenanalyse (EDA)**, formulieren und verifizieren belastbare Hypothesen, entlarven irreführende Visualisierungen und bereiten rohe, fehlerhafte Daten sauber für spätere Modelle auf.
+*Über Vorlesungsniveau hinaus & Vorschau auf die nächste Vorlesung*
+
+Die Grenzen dessen, was durch datengetriebene Kompression erreichbar ist, verschieben sich derzeit stetig in zwei Richtungen. Erstens entsteht mit **AI for Science** ein neues wissenschaftliches Werkzeug: Neben Proteinfaltung [@golkov2016protein; @jumper2021alphafold] und Wetterprognose [@lam2023graphcast] beschleunigen ML-Modelle heute Materialforschung, medizinische Bildgebung und physikalische Simulationen. Zweitens entwickeln sich KI-Systeme von passiven Vorhersage- oder Textwerkzeugen zu **autonomen algorithmischen und Software-Agenten**, die Hypothesen testen, Code schreiben, Experimente auswerten und komplexe Software oder mathematische Algorithmen iterativ verbessern [@novikov2025alphaevolve] ([Vorlesung 12](/12-agentic-ai/)).
+
+In [Vorlesung 02 (Grundlagen Data Science)](/02-grundlagen-data-science/) schalten wir bewußt einen Gang zurück an den Anfang jeder erfolgreichen ML-Pipeline: Bevor Algorithmen lernen dürfen, stehen Sie als Mensch im Mittelpunkt. Sie lernen den strukturierten Data-Science-Prozeß kennen, untersuchen echte Datensätze mit **Explorativer Datenanalyse (EDA)**, formulieren und verifizieren belastbare Hypothesen, entlarven irreführende Visualisierungen und bereiten rohe, fehlerhafte Daten sauber für spätere Modelle auf.
 
 :::slides-only{minutes="3" subtitle="Ausblick & Vorschau auf Vorlesung 2"}
 ### Ausblick & Nächste Woche (Vorlesung 2)
@@ -670,13 +682,13 @@ In **Vorlesung 2 (Grundlagen Data Science)** schalten wir bewußt einen Gang zur
 <ul>
 <li><strong>AI for Science:</strong> Proteinfaltung [@jumper2021alphafold], Wetterprognosen [@lam2023graphcast] und Materialforschung.</li>
 <li><strong>Algorithmische Agenten:</strong> Systeme wie AlphaEvolve verbessern Code und Algorithmen iterativ selbst [@novikov2025alphaevolve] (VL 12).</li>
-<li><strong>Verantwortung:</strong> Erklärbarkeit, Fairness und EU AI Act (VL 9).</li>
+<li><strong>Verantwortung:</strong> Erklärbarkeit, Fairness und EU AI Act (VL 09).</li>
 </ul>
 </div>
 <div class="ml-card">
 <strong>Nächste Woche: Grundlagen Data Science</strong>
 <ul>
-<li><strong>Workflow:</strong> Vom Fachproblem zu einer prüfbaren Datenfrage (CRISP-DM &amp; Lean-Startup-Hypothesen).</li>
+<li><strong>Workflow:</strong> Vom Fachproblem zu einer prüfbaren Datenfrage (Harvard CS109 &amp; Lean-Startup-Hypothesen).</li>
 <li><strong>Explorative Datenanalyse (EDA):</strong> Verteilungen, Ausreißer und Muster selbst entdecken.</li>
 <li><strong>Visualisierung &amp; Fallstricke:</strong> Gute Diagramme bauen und irreführende Grafiken entlarven.</li>
 <li><strong>Praxis:</strong> Erstes echtes Notebook zur Datenbereinigung (optional vorab: <em>Anhang A: Python</em>).</li>
@@ -691,13 +703,42 @@ Sauberen Abschlußbogen schlagen und konkret Lust auf Vorlesung 2 machen: nächs
 
 ---
 
+## Selbsttest und Übungen
+
+*Stufe 1 bis 3: Verständnis, Anwendung & kritische Analyse*
+
+Prüfen Sie Ihr Verständnis entlang der drei Schwierigkeitsstufen:
+
+- **Stufe 1 (Verständnis):**
+  1. Erklären Sie in zwei bis drei eigenen Sätzen, warum **Deep Blue (1997)** kein Beispiel für modernes Machine Learning war und was der grundlegende Unterschied zu **AlphaGo (2016)** ist.
+  2. Nennen Sie ein Problem aus Ihrem eigenen Studienfach, für das klassische Programmierregeln besser geeignet sind als Machine Learning, und ein zweites, bei dem ML im Vorteil ist.
+  3. Warum reicht ein genialer Algorithmus allein laut Domingos [@domingos2012] und Banko & Brill [@banko2001] oft nicht aus?
+- **Stufe 2 (Anwendung):**
+  4. Öffnen Sie das interaktive Marimo-Experiment (`01_regeln_vs_ml.py`) im Abschnitt *Kurze Einführung*. Wie hoch ist die beste Trefferquote, die Sie per Hand erreichen, und wie nahe kommt das gelernte Modell? Warum erreicht selbst das ML-Modell keine 100 %?
+  5. Führen Sie eine eigene *Back-of-the-Envelope*-Abschätzung für eine Audio-Streaming-App mit 50 Millionen täglichen Nutzenden durch, die im Schnitt 20 Songs à 4 MB pro Tag streamen. Wie viel Datenvolumen (in TB/Tag und GB/s) muß das CDN ausliefern?
+- **Stufe 3 (Vertiefung & kritische Analyse):**
+  6. Vergleichen Sie Metas *Expected Value Model* (Instagram) mit YouTubes Optimierung auf *Expected Watch Time* [@covington2016youtube; @meta2023instagram]: Welche unerwünschten Effekte entstehen, wenn eine Plattform ausschließlich Klicks maximiert, und welche neuen Risiken können selbst bei einer reinen Watch-Time-Optimierung auftreten? Schlagen Sie zwei konkrete Gegenmaßnahmen für die Reranking-Stufe vor.
+
+:::vertiefung{title="Lösungshinweise zum Selbsttest (alle 6 Aufgaben)"}
+1. **Deep Blue vs. AlphaGo:** Deep Blue bewertete Schachstellungen mit einer von Menschen programmierten Bewertungsfunktion und massiver Alpha-Beta-Baumsuche, lernte also nicht aus Daten. AlphaGo hingegen erlernte seine Spielstärke über tiefe neuronale Netze (*Policy-* und *Value-Network*), *Monte-Carlo Tree Search* und Bestärkendes Lernen (Reinforcement Learning) und entdeckte Strategien jenseits menschlicher Lehrmeinung [@silver2016alphago].
+2. **Regeln vs. ML im eigenen Fach (Beispiele):** *Klassische Regeln* eignen sich für eindeutige Gesetze oder Berechnungen (z. B. gesetzliche Umsatzsteuer, statistische Notenschlüssel, feste Ein- und Ausschlußkriterien in Fragebögen). *ML* ist im Vorteil bei unscharfen, hochdimensionalen Signalen (z. B. Betrugserkennung in Zahlungsströmen, automatische Auswertung offener Freitextantworten oder medizinische Bildbefundung).
+3. **Daten vs. Algorithmus:** Selbst ein ausgefeilter Algorithmus kann auf zu wenigen oder verrauschten Daten keine stabilen Muster komprimieren. Empirisch übertrifft ein deutlich größerer, sauberer Datensatz mit einfachem Verfahren oft ein komplexes Verfahren auf knappen Daten [@banko2001; @domingos2012].
+4. **Marimo-Experiment:** Das gelernte Modell erreicht auf den 60 synthetischen Datenpunkten typischerweise rund 90–95 % Trefferquote. 100 % sind mit einer einzelnen geraden Trennlinie unmöglich, weil die Daten gezielt realistisches Rauschen enthalten (einzelne Studierende bestehen trotz wenig Schlaf oder fallen trotz vieler Lernstunden durch).
+5. **Rechenweg Audio-Streaming:**
+   $$50 \cdot 10^6 \times 20 \times 4\,\text{MB} = 4 \cdot 10^9\,\text{MB/Tag} = 4.000\,\text{TB/Tag} = 4\,\text{PB/Tag}$$
+   Geteilt durch $86.400\,\text{s/Tag}$ ergibt das eine durchschnittliche Auslieferungsrate von rund **$46{,}3\,\text{GB/s}$** (in Spitzenzeiten deutlich mehr).
+6. **Expected Value vs. Watch Time (Diskussionspunkte):** Reine Klick-Maximierung fördert Clickbait und irreführende Vorschaubilder. Reine Watch-Time-Maximierung dämpft zwar kurzen Clickbait, kann aber überlange, fesselnde oder stark polarisierende Inhalte (*Rabbit Holes*) übermäßig begünstigen. Mögliche Gegenmaßnahmen im Reranking: explizite Zufriedenheitsumfragen und „Weniger anzeigen“-Signale stark negativ gewichten, Themen- und Autorenvielfalt erzwingen sowie automatische Safety-/Integrity-Filter anwenden.
+:::
+
+---
+
 ## Literatur und weitere Links
 
-### Verifizierte Quellen (IEEE)
+### Literaturverzeichnis
 
 <!-- bibliography -->
 
-**Leseempfehlungen zur Einordnung:**
+### Kommentierte Leseempfehlungen & weitere Links
 - **Für alle Fachrichtungen (Pflicht-Leseempfehlung):** *Domingos (2012)* [@domingos2012] faßt auf zehn gut lesbaren Seiten die wichtigsten praktischen Lehren des Machine Learning zusammen, die den gesamten Kurs begleiten; *Banko & Brill (2001)* [@banko2001] liefert dazu die klassische empirische Studie zum Effekt großer Trainingsdatenmengen, und *Schmidhuber (2009)* [@schmidhuber2009compression] vertieft die Leitidee von Lernen als Kompression.
 - **Für System- und Praxisinteressierte:** *Kleppmann (2017, Kapitel 1)* [@kleppmann2017] erklärt klar, was verläßliche und skalierbare Datensysteme ausmacht; *Vorotilov & Shugaepov (2023)* [@meta2023instagram] und *Covington et al. (2016)* [@covington2016youtube] zeigen echte Produktionsarchitekturen aus erster Hand.
 - **Für wissenschaftliche Meilensteine & Vertiefung:** *Silver et al. (2016)* [@silver2016alphago] (AlphaGo), *Golkov, Cremers et al. (2016)* [@golkov2016protein] (frühe tiefe Netze für Proteinkontakte), *Jumper et al. (2021)* [@jumper2021alphafold] (AlphaFold), *Lam et al. (2023)* [@lam2023graphcast] (GraphCast), *Hoffmann et al. (2022)* [@hoffmann2022chinchilla] (Chinchilla-Skalierungsgesetze) und *Novikov et al. (2025)* [@novikov2025alphaevolve] (AlphaEvolve als moderner Forschungsagent) sind frei oder per arXiv/Nature/NeurIPS einsehbare Schlüsselpublikationen.

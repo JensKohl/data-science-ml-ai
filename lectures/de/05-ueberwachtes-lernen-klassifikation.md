@@ -14,7 +14,7 @@ status: "ready"
 
 *Stufe 1: Einstieg*
 
-In **Vorlesung 4** haben wir gelernt, wie ein überwachtes Modell aus historischen Beispielen $(X, y)$ eine Vorhersageformel für **stetige Zahlenwerte** ($y \in \mathbb{R}$) berechnet, etwa einen Immobilienpreis in Dollar oder eine Fahrzeit in Minuten, bei denen die genaue Größe der Abweichung zählt. Doch viele wichtige Entscheidungen im Alltag, in der Medizin, in der Psychologie und in der Wirtschaft verlangen am Ende keine beliebige Kommazahl, sondern ein **klares Urteil zwischen diskreten, das heißt endlich vielen (abzählbaren) Kategorien** ($y \in \{0, 1, \dots, K-1\}$):
+In [Vorlesung 04](/04-ueberwachtes-lernen-regression/) haben wir gelernt, wie ein überwachtes Modell aus historischen Beispielen $(X, y)$ eine Vorhersageformel für **stetige Zahlenwerte** ($y \in \mathbb{R}$) berechnet, etwa einen Immobilienpreis in Dollar oder eine Fahrzeit in Minuten, bei denen die genaue Größe der Abweichung zählt. Doch viele wichtige Entscheidungen im Alltag, in der Medizin, in der Psychologie und in der Wirtschaft verlangen am Ende keine beliebige Kommazahl, sondern ein **klares Urteil zwischen diskreten, das heißt endlich vielen (abzählbaren) Kategorien** ($y \in \{0, 1, \dots, K-1\}$):
 
 - **Notaufnahme und klinische Ersteinschätzung:** Muß eine Patientin anhand ihrer Blutwerte und ihres Alters **stationär aufgenommen** werden (`1`), oder genügt eine **ambulante Behandlung** (`0`) [@sadikin2020ehr]? Genau diesen medizinischen Anwendungsfall werden wir heute in unserer Case Study auf 4.412 Patientenakten Schritt für Schritt modellieren.
 - **Zahlungsverkehr und Betrugserkennung:** Wenn Sie im Ausland mit Ihrer Karte bezahlen, entscheidet ein Modell in wenigen Dutzend Millisekunden zwischen *regulärer Zahlung* (`0`) und *Kreditkartenbetrug: Karte sperren* (`1`).
@@ -35,7 +35,7 @@ In **Vorlesung 4** haben wir gelernt, wie ein überwachtes Modell aus historisch
 Mit einer Alltagssituation einsteigen: Jede und jeder im Hörsaal hat heute morgen schon mehrere Klassifikatoren ausgelöst (Spam-Filter im Postfach, Entsperrung am Smartphone, Betrugsprüfung beim kontaktlosen Bezahlen). Wichtig beim Kontrast zu VL 04: Bei Regression zählte der numerische Abstand in Euro oder Minuten; bei Klassifikation gibt es kein „halb schwanger" oder „fast zwischen Katze und Hund", sondern diskrete Klassen und Wahrscheinlichkeiten!
 :::
 
-Zugleich räumt dieses fünfte Kapitel mit einem verbreiteten Irrtum auf. Wer heute Berichte über Künstliche Intelligenz liest, gewinnt leicht den Eindruck, tiefe neuronale Netze hätten alle älteren Verfahren abgelöst. Für Bilder, Audio und Sprache trifft das tatsächlich zu (**Part III & IV** ab Vorlesung 7). Sobald Daten jedoch als **strukturierte Tabelle mit Zeilen und fachlich benannten Spalten** (*tabellarische Daten*) vorliegen, zeigt die Forschung ein anderes Bild: Dort sind **baumbasierte Ensemble-Verfahren**, insbesondere **Random Forests** [@breiman2001randomforest] und **Gradient Boosting** (`XGBoost`, `LightGBM`, `HistGradientBoosting`) [@chen2016xgboost], [@ke2017lightgbm], bis heute der praktische Standard und übertreffen tiefe neuronale Netze auf typischen Tabellengrößen regelmäßig in Genauigkeit, Trainingsgeschwindigkeit und Robustheit [@grinsztajn2022tabular].
+Zugleich räumt dieses fünfte Kapitel mit einem verbreiteten Irrtum auf. Wer heute Berichte über Künstliche Intelligenz liest, gewinnt leicht den Eindruck, tiefe neuronale Netze hätten alle älteren Verfahren abgelöst. Für Bilder, Audio und Sprache trifft das tatsächlich zu (**Part III & IV** ab [Vorlesung 07](/07-neuronale-netze/)). Sobald Daten jedoch als **strukturierte Tabelle mit Zeilen und fachlich benannten Spalten** (*tabellarische Daten*) vorliegen, zeigt die Forschung ein anderes Bild: Dort sind **baumbasierte Ensemble-Verfahren**, insbesondere **Random Forests** [@breiman2001randomforest] und **Gradient Boosting** (`XGBoost`, `LightGBM`, `HistGradientBoosting`) [@chen2016xgboost; @ke2017lightgbm], bis heute der praktische Standard und übertreffen tiefe neuronale Netze auf typischen Tabellengrößen regelmäßig in Genauigkeit, Trainingsgeschwindigkeit und Robustheit [@grinsztajn2022tabular].
 
 Wie sich die Verfahren der letzten drei Wochen und unsere heutigen Klassifikatoren in eine gemeinsame Übersicht einfügen, zeigt das Auswahlschema nach **Stefan Gröner und Stephanie Heinecke (2019)** [@groener2019kollege]:
 
@@ -43,8 +43,8 @@ Wie sich die Verfahren der letzten drei Wochen und unsere heutigen Klassifikator
 #### Welcher Algorithmus wofür? Einordnung in den Gesamtkurs
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
-<img src="/figures/05-orig-algorithmen-kompass.png" class="ml-book-tall" alt="Entscheidungsdiagramm zur Algorithmenauswahl nach Gröner und Heinecke: Ohne gelabelte Daten führen die Pfade zu Clustering und Dimensionsreduktion; mit gelabelten Daten verzweigt der Pfad je nach numerischer Vorhersage zur Regression oder bei Kategorien zur Klassifikation mit Logistischer Regression, Entscheidungsbaum, Naive Bayes, k-NN, Stützvektormaschine und Entscheidungsbaum-Ensembles" style="max-height:186px;width:auto;background:#ffffff;padding:5px;border-radius:6px;" />
-<span style="font-size:0.72rem;line-height:1.22;"><strong>Quelle:</strong> Modellwahl nach S. Gröner &amp; S. Heinecke, <em>Kollege KI</em> (2019) [@groener2019kollege].</span>
+<img src="/diagrams/05-algorithmen-kompass.drawio.svg" class="ml-book-tall" alt="Entscheidungsdiagramm zur Algorithmenauswahl nach Gröner und Heinecke: Ohne gelabelte Daten führen die Pfade zu Clustering und Dimensionsreduktion; mit gelabelten Daten verzweigt der Pfad je nach numerischer Vorhersage zur Regression oder bei Kategorien zur Klassifikation mit Logistischer Regression, Entscheidungsbaum, Naive Bayes, k-NN, Stützvektormaschine und Entscheidungsbaum-Ensembles" style="max-height:192px;width:auto;border-radius:6px;" />
+<span style="font-size:0.72rem;line-height:1.22;"><strong>Eigene Darstellung</strong> nach S. Gröner &amp; S. Heinecke, <em>Kollege KI</em> (2019) [@groener2019kollege].</span>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
@@ -91,7 +91,7 @@ Nach diesem fünften Kapitel können Sie:
 
 In der Klassifikation nimmt die Zielvariable $y$ endlich viele diskrete Werte an. Bei genau zwei Ausprägungen sprechen wir von **binärer Klassifikation** ($y \in \{0, 1\}$, etwa `0 = ambulant`, `1 = stationär`), bei drei oder mehr Kategorien von **Mehrklassen-Klassifikation** (*Multiclass Classification*, etwa zehn Handschriftziffern `0` bis `9` oder drei Pflanzenarten).
 
-Ein zentraler Grundgedanke gleich zu Beginn: **Moderne Klassifikatoren geben intern nicht sofort eine nackte Klassenzahl `0` oder `1` aus, sondern schätzen zuerst eine Wahrscheinlichkeit** $\hat{p}_i = P(y_i = 1 \mid x_i)$ zwischen `0` (`0 %`) und `1` (`100 %`). Erst im zweiten Schritt ordnet ein **Entscheidungsschwellenwert (*Decision Threshold*)**, standardmäßig `0,50`, den Fall einer konkreten Klasse zu (`Klasse 1`, falls $\hat{p}_i \ge 0{,}50$, sonst `Klasse 0`). Dieser Zwischenschritt ist in der Praxis enorm hilfreich: Eine Notaufnahme bewertet eine geschätzte Einweisungswahrscheinlichkeit von `0,96` anders als einen Grenzfall mit `0,51`, und in **Vorlesung 6** werden wir diesen Schwellenwert gezielt anpassen, sobald ein übersehener Krankheitsfall schwerer wiegt als eine vorsorgliche Nachuntersuchung.
+Ein zentraler Grundgedanke gleich zu Beginn: **Moderne Klassifikatoren geben intern nicht sofort eine nackte Klassenzahl `0` oder `1` aus, sondern schätzen zuerst eine Wahrscheinlichkeit** $\hat{p}_i = P(y_i = 1 \mid x_i)$ zwischen `0` (`0 %`) und `1` (`100 %`). Erst im zweiten Schritt ordnet ein **Entscheidungsschwellenwert (*Decision Threshold*)**, standardmäßig `0,50`, den Fall einer konkreten Klasse zu (`Klasse 1`, falls $\hat{p}_i \ge 0{,}50$, sonst `Klasse 0`). Dieser Zwischenschritt ist in der Praxis enorm hilfreich: Eine Notaufnahme bewertet eine geschätzte Einweisungswahrscheinlichkeit von `0,96` anders als einen Grenzfall mit `0,51`, und in [Vorlesung 06](/06-modell-evaluation/) werden wir diesen Schwellenwert gezielt anpassen, sobald ein übersehener Krankheitsfall schwerer wiegt als eine vorsorgliche Nachuntersuchung.
 
 Vor jedem Training gelten zwei methodische Grundlagen für die Datenaufteilung und den Vergleichsmaßstab:
 
@@ -133,7 +133,7 @@ Den Unterschied zwischen 50 % Münzwurf und 59,6 % Mehrheits-Baseline klar beton
 Wie trennt ein Computer nun Klassen anhand von Merkmalen? Stellen Sie sich ein zweidimensionales Koordinatensystem vor: Jedes gemessene Merkmal bildet eine Achse, etwa waagerecht die Blutplättchen (*Thrombozyten*) und senkrecht die weißen Blutkörperchen (*Leukozyten*). Jeder Patient ist ein Punkt in diesem Diagramm, blau für ambulant (`0`) und orange für stationär (`1`). Alle Verfahren dieser Vorlesung folgen einer von zwei Grundideen:
 
 - **Familie A: Geometrische Gleichungen und Abstände (*Logistische Regression, SVM, k-NN*):** Diese Verfahren rechnen direkt mit Koordinaten und Abständen im Diagramm. Eine mathematische Gleichung wie $w_1 x_1 + w_2 x_2 + b = 0$ definiert dabei eine **durchgehende Gerade**, kompliziertere Abstandsfunktionen (wie bei SVM oder k-NN) eine **geschwungene Kurve**, die den Raum in einen „ambulanten" und einen „stationären" Bereich teilt (**Entscheidungsgrenze**, engl. *Decision Boundary*). Weil eine Spalte mit großen Zahlen (z. B. Einkommen in Euro) jede Abstandsmessung dominieren würde, benötigen diese Verfahren zwingend eine **Standardisierung (`StandardScaler`)** aus Vorlesung 3 und 4.
-- **Familie B: Wenn-Dann-Entscheidungsbäume (*Decision Tree, Random Forest, Gradient Boosting*):** Ein Entscheidungsbaum rechnet keine schrägen Linien über mehrere Spalten gleichzeitig aus. Stattdessen stellt er nacheinander einfache Schwellenfragen an jeweils **eine einzelne Spalte**: *„Liegen die Thrombozyten unter 145? Falls nein: Liegen die Leukozyten über 12,5?"* Weil jede Frage nur eine Achse bei einem festen Zahlenwert teilt, entsteht im Diagramm ein **senkrechter oder waagerechter Schnitt**, der die Fläche Schritt für Schritt in **rechteckige Bereiche (Boxen)** zerlegt. Da sich die Antwort auf `Alter > 50 Jahre?` nicht ändert, wenn man das Alter in Monaten angibt, benötigen Bäume **keinerlei Skalierung** [@breiman1984cart], [@james2023islp]. Stellt ein einzelner Baum jedoch viel zu viele Fragen hintereinander, umzäunt er einzelne Zufallspunkte mit winzigen Mini-Rechtecken (**Auswendiglernen / *Overfitting***); erst die Kombination vieler Bäume (**Ensemble**) löst dieses Problem.
+- **Familie B: Wenn-Dann-Entscheidungsbäume (*Decision Tree, Random Forest, Gradient Boosting*):** Ein Entscheidungsbaum rechnet keine schrägen Linien über mehrere Spalten gleichzeitig aus. Stattdessen stellt er nacheinander einfache Schwellenfragen an jeweils **eine einzelne Spalte**: *„Liegen die Thrombozyten unter 145? Falls nein: Liegen die Leukozyten über 12,5?"* Weil jede Frage nur eine Achse bei einem festen Zahlenwert teilt, entsteht im Diagramm ein **senkrechter oder waagerechter Schnitt**, der die Fläche Schritt für Schritt in **rechteckige Bereiche (Boxen)** zerlegt. Da sich die Antwort auf `Alter > 50 Jahre?` nicht ändert, wenn man das Alter in Monaten angibt, benötigen Bäume **keinerlei Skalierung** [@breiman1984cart; @james2023islp]. Stellt ein einzelner Baum jedoch viel zu viele Fragen hintereinander, umzäunt er einzelne Zufallspunkte mit winzigen Mini-Rechtecken (**Auswendiglernen / *Overfitting***); erst die Kombination vieler Bäume (**Ensemble**) löst dieses Problem.
 
 :::slides-only{minutes="3" subtitle="Mentales Modell"}
 ### Zwei Grundideen: Geometrie vs. Wenn-Dann-Regeln
@@ -347,7 +347,7 @@ Jeder Algorithmus bringt eine eigene eingebaute Grundannahme darüber mit, **wel
 
 ![Sechsteiliges Raster auf denselben verrauschten Halbmond-Daten mit blauen und orangen Trainingspunkten sowie weißer bzw. roter Trennlinie: 1. Logistische Regression mit starrer Schräggerade (Train 88,0 %, Test 84,8 %); 2. Gaussian Naive Bayes mit leicht gekrümmter Grenze (Train 88,0 %, Test 83,9 %); 3. k-NN mit k=7 und lokaler Nachbarschaftskontur (Train 89,4 %, Test 86,6 %); 4. SVM mit RBF-Kernel und glatter S-förmiger Trennlinie (Train 88,5 %, Test 88,4 %); 5. Unbegrenzter Einzelbaum mit scharfkantigen roten Rausch-Streifen (Train 100,0 %, Test 83,0 %, Overfit!); 6. Random Forest aus 100 Bäumen mit geglätteter Stufenkontur (Train 97,1 %, Test 85,7 %)](/figures/05-entscheidungsgrenzen-vergleich.png)
 
-*Abbildung 4: Gleiche Daten, sechs verschiedene Arten, Klassen durch Trennlinien abzugrenzen. Der unbegrenzte Einzelbaum (unten Mitte) erreicht `100,0 %` im Training, schneidet im Test (`83,0 %`) aber am schwächsten ab [@domingos2012], [@schmidhuber2009compression].*
+*Abbildung 4: Gleiche Daten, sechs verschiedene Arten, Klassen durch Trennlinien abzugrenzen. Der unbegrenzte Einzelbaum (unten Mitte) erreicht `100,0 %` im Training, schneidet im Test (`83,0 %`) aber am schwächsten ab [@domingos2012; @schmidhuber2009compression].*
 
 > Wer jeden (möglicherweise verrauschten) Trainingspunkt richtig klassifizieren will (Trainings-Accuracy nahe `100 %`), lernt Zufälle auswendig und trifft im realen Einsatz auf neuen Fällen schlechtere Entscheidungen!
 <!-- notes -->
@@ -358,8 +358,8 @@ Die Konsequenz für die Praxis klar aussprechen: Wenn ein Ausreißer-Patient im 
 
 Bevor wir Entscheidungsbäume und Ensembles im Detail aufbauen, ordnen wir die drei klassischen nicht-baumbasierten Alternativen verständlich ein:
 
-1. **Naive Bayes (`GaussianNB` und `MultinomialNB`, untersucht u. a. von David J. Hand und Keming Yu, 2001 [@hand2001naivebayes]):**
-   Statt eine Trennlinie durch den Raum zu legen, betrachtet Naive Bayes die Trainingsdaten **für jede Klasse getrennt Spalte für Spalte** und wendet darauf den **Satz von Bayes** an *(den wir in **Vorlesung 6** ausführlich herleiten)*:
+1. **Naive Bayes (`GaussianNB` und `MultinomialNB`, untersucht unter anderem von David J. Hand und Keming Yu, 2001 [@hand2001naivebayes]):**
+   Statt eine Trennlinie durch den Raum zu legen, betrachtet Naive Bayes die Trainingsdaten **für jede Klasse getrennt Spalte für Spalte** und wendet darauf den **Satz von Bayes** an *(den wir in [Vorlesung 06](/06-modell-evaluation/) ausführlich herleiten)*:
    - *Wie funktioniert das konkret?* Das Modell prüft für jede einzelne Spalte: *„Wie wahrscheinlich ist dieser Meßwert bei einem stationären Patienten, und wie wahrscheinlich ist er bei einem ambulanten Patienten?"* Bei **stetigen Zahlenwerten** (wie Blutwerten oder Alter) schätzt **`GaussianNB`** dafür pro Spalte und Klasse einfach Mittelwert und Streuung einer Gaußschen Glockenkurve. Bei **Textdokumenten** (wie E-Mails im Spam-Filter) zählt **`MultinomialNB`** stattdessen, wie häufig bestimmte Wörter (*„Gewinn"*, *„Passwort"*, *„Vorlesung"*) in Spam-Mails gegenüber normalen Mails vorkommen.
    - *Warum heißt das Verfahren „naiv"?* Um aus allen Einzelspalten ein Gesamturteil zu berechnen, multipliziert der Algorithmus die Einzelhinweise aller Spalten einfach miteinander. Er tut rechnerisch also so, **als wären sämtliche Spalten voneinander unabhängig**. Bei Wortzählungen im Spam-Filter funktioniert diese Vereinfachung erstaunlich gut und blitzschnell; enthalten Daten jedoch **mehrere eng zusammenhängende Spalten** (wie *Hämatokrit*, *Hämoglobin* und *Erythrozyten* im Blutbild), zählt Naive Bayes ein und denselben Hinweis mehrfach und schätzt deutlich ungenauer.
 
@@ -391,7 +391,7 @@ Bevor wir Entscheidungsbäume und Ensembles im Detail aufbauen, ordnen wir die d
 </ul>
 </div>
 <div class="ml-card">
-<strong>3. SVM (RBF-Kernel) [@vapnik1974pattern], [@cortes1995svm]</strong><br />
+<strong>3. SVM (RBF-Kernel) [@vapnik1974pattern; @cortes1995svm]</strong><br />
 <em>Legt die „breiteste freie Straße" (Margin) zwischen beide Klassen.</em>
 <ul class="ml-pm-list">
 <li class="ml-pm-plus">Sehr präzise, glatte Kurvengrenzen bei mittleren Datenmengen.</li>
@@ -458,7 +458,7 @@ Nach welchem mathematischen Maßstab entscheidet der Computer aber, welche Frage
      $$G = 1 - \sum_{k=1}^{K} p_k^2 \quad \text{(bei 2 Klassen mit } p = p_1\text{: } G(p) = 1 - p^2 - (1-p)^2 = 2p(1 - p)\text{)}$$
      Setzen wir unsere Beispiele ein, folgt sofort $G(1{,}0) = 2 \cdot 1 \cdot 0 = 0{,}00$ und $G(0{,}5) = 2 \cdot 0{,}5 \cdot 0{,}5 = 0{,}50$.
 
-2. **Entropie und Informationsgewinn (*Entropy & Information Gain*, genutzt in ID3/C4.5 [@quinlan1986id3], [@shannon1948entropy]):**
+2. **Entropie und Informationsgewinn (*Entropy & Information Gain*, genutzt in ID3/C4.5 [@quinlan1986id3; @shannon1948entropy]):**
    Die **Entropie** mißt nach Claude Shannon den **Grad der Ungewißheit (oder Überraschung)** in einem Knoten: Besteht ein Knoten zu `100 %` aus einer einzigen Klasse, herrscht null Ungewißheit (**Entropie $H = 0$**); stehen die Klassen `50 : 50`, ist der Ausgang völlig offen und die Ungewißheit am größten (**Entropie $H = 1{,}0$** bei zwei Klassen):
    $$H = -\sum_{k=1}^{K} p_k \log_2(p_k)$$
    Der **Informationsgewinn (*Information Gain*)** einer Frage ist dann schlicht die Differenz: *Ungewißheit vor der Frage minus durchschnittliche Ungewißheit nach der Frage*, also um wie viel klarer die Einteilung durch diese Frage geworden ist. In der Praxis liefern Gini-Unreinheit und Entropie in über 95 % aller Fälle nahezu dieselben Baumstrukturen [@james2023islp].
@@ -470,7 +470,7 @@ Warum mittelt der Baum die beiden neuen Teilgruppen nach einer Frage nicht einfa
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
 <img src="/figures/05-baum-gini-reinheit.png" class="ml-book-tall" alt="Bogenkurve der Gini-Unreinheit G(p) = 2p(1-p) und halbierten Entropie H(p)/2 über dem Klassenanteil p von 0 % bis 100 % mit drei visuellen Punkte-Gruppen: links bei 0 % sechs blaue Punkte mit Gini = 0,00 (rein), oben in der Mitte bei 50:50 drei blaue und drei orange Punkte mit größter Unordnung Gini = 0,50, rechts bei 100 % sechs orange Punkte mit Gini = 0,00 (rein)" style="max-height:208px;width:auto;border-radius:6px;" />
-<span style="font-size:0.72rem;line-height:1.22;"><strong>Abbildung 6:</strong> Unreinheit eines Baumknotens von 0 % bis 100 % [@breiman1984cart], [@quinlan1986id3].</span>
+<span style="font-size:0.72rem;line-height:1.22;"><strong>Abbildung 6:</strong> Unreinheit eines Baumknotens von 0 % bis 100 % [@breiman1984cart; @quinlan1986id3].</span>
 </div>
 <div class="ml-card">
 <strong>Prinzip der besten Ja/Nein-Frage</strong>
@@ -539,7 +539,7 @@ Das **Ensemble-Lernen (*Ensemble Learning*)** löst diesen Zielkonflikt, indem e
 
 ![Zweigeteiltes Architekturdiagramm: Links zeigt Bagging (Random Forest), wie aus den Trainingsdaten parallel viele unabhängige tiefe Bäume auf Zufallsstichproben mit Zufalls-Spalten trainiert werden und per gleichgewichteter Mehrheitsabstimmung ein gemeinsames Urteil bilden, was Zufallsschwankungen verringert; rechts zeigt Boosting (Gradient Boosting / XGBoost), wie flache Bäume nacheinander trainiert werden, wobei Baum 2 gezielt den Fehler r1 von Baum 1 lernt und alle Korrekturen gedämpft mit Lernrate eta aufaddiert werden](/diagrams/05-bagging-vs-boosting.drawio.svg)
 
-*Abbildung 8: Die beiden zentralen Ensemble-Strategien im Vergleich: **Bagging** trainiert unabhängige Bäume parallel und mittelt ihre Vorhersagen [@breiman1996bagging], [@breiman2001randomforest]; **Boosting** baut flache Korrekturbäume Schritt für Schritt hintereinander auf [@friedman2001gbm], [@chen2016xgboost].*
+*Abbildung 8: Die beiden zentralen Ensemble-Strategien im Vergleich: **Bagging** trainiert unabhängige Bäume parallel und mittelt ihre Vorhersagen [@breiman1996bagging; @breiman2001randomforest]; **Boosting** baut flache Korrekturbäume Schritt für Schritt hintereinander auf [@friedman2001gbm; @chen2016xgboost].*
 
 > **Grundunterschied:** **Bagging (Random Forest)** trainiert viele Bäume unabhängig parallel und mittelt ihre Vorhersagen gleichgewichtet (verringert Zufallsschwankungen). **Boosting** trainiert flache Bäume nacheinander, wobei jeder neue Baum gezielt die Fehler der bisherigen Bäume korrigiert.
 <!-- notes -->
@@ -550,7 +550,7 @@ Betrachten wir beide zentralen Ensemble-Verfahren mit ihren jeweiligen Funktions
 
 #### 1. Bagging und Random Forest (Leo Breiman, 1996 & 2001)
 
-Damit eine Abstimmung über 200 Entscheidungsbäume überhaupt einen Mehrwert bringt, dürfen die 200 Bäume **nicht alle identisch aussehen** (denn 200 Kopien desselben Baums machen auch 200 Mal denselben Fehler!). **Leo Breiman** kombinierte deshalb zwei gezielte Zufallsmechanismen zum **Random Forest (*Zufallswald*)** [@breiman1996bagging], [@breiman2001randomforest] (Abbildung 8, links):
+Damit eine Abstimmung über 200 Entscheidungsbäume überhaupt einen Mehrwert bringt, dürfen die 200 Bäume **nicht alle identisch aussehen** (denn 200 Kopien desselben Baums machen auch 200 Mal denselben Fehler!). **Leo Breiman** kombinierte deshalb zwei gezielte Zufallsmechanismen zum **Random Forest (*Zufallswald*)** [@breiman1996bagging; @breiman2001randomforest] (Abbildung 8, links):
 1. **Zufällige Datenzeilen pro Baum (*Bootstrap-Stichprobe / Bagging*, 1996):** Hat die Trainingstabelle $n$ Zeilen, zieht jeder Baum vor seinem Training $n$ Zeilen **zufällig mit Zurücklegen**. Dadurch erhält jeder Baum eine etwas andere Trainingsmischung (rund `63,2 %` der Originalzeilen, manche doppelt).
 2. **Zufällige Merkmalsspalten pro Knoten (*Feature Subsampling*, 2001):** Würde man nur die Zeilen variieren, gäbe es ein Problem: Existiert eine besonders starke Spalte (wie die *Thrombozyten* in unserer Klinik-Tabelle), würde trotzdem fast jeder Baum ganz oben zuerst nach den Thrombozyten fragen, und alle Bäume würden sich stark ähneln. Deshalb bekommt ein Random Forest **an jedem einzelnen Knoten nur eine kleine, neu ausgeloste Teilmenge von $m \approx \sqrt{p}$ Spalten zur Auswahl** (bei $p = 10$ Spalten also nur `3` zufällige Spalten pro Frage!). Fehlt darunter die Thrombozyten-Spalte, muß der Baum eigenständige Muster in *Leukozyten*, *Hämatokrit* oder *Alter* nutzen.
 
@@ -594,7 +594,7 @@ Das **Gradient Boosting**, 2001 von **Jerome H. Friedman** eingeführt [@friedma
 
 Drei eng verwandte Implementierungen prägen heute die Praxis auf tabellarischen Daten:
 - **`XGBoost` (Tianqi Chen & Carlos Guestrin, 2016 [@chen2016xgboost]):** Ergänzte Gradient Boosting um eingebaute Gewichts-Regularisierung (analog zu Ridge und Lasso aus Vorlesung 4!) sowie einen automatisch mitgelernten Abzweig für fehlende Werte (`NaN`).
-- **`LightGBM` (Guolin Ke u. a., 2017 [@ke2017lightgbm]) & `HistGradientBoostingClassifier` (direkt in `scikit-learn` enthalten):** Ein klassischer Baum muß bei `100.000` Patienten tausende exakte Kommawerte pro Spalte als mögliche Trennschwelle durchprobieren. **Histogramm-Boosting** faßt jede Zahlenspalte vor dem Training in höchstens **`255` feste Werte-Intervalle (Histogramm-Körbe)** zusammen und prüft Schnitte nur noch an diesen `255` Intervallgrenzen. Dadurch läuft das Training **10- bis 20-mal schneller**, braucht viel weniger Speicher und verarbeitet fehlende Werte (`NaN`) sowie kategoriale Spalten direkt ohne Vorab-Umwandlung!
+- **`LightGBM` (Guolin Ke et al., 2017 [@ke2017lightgbm]) & `HistGradientBoostingClassifier` (direkt in `scikit-learn` enthalten):** Ein klassischer Baum muß bei `100.000` Patienten tausende exakte Kommawerte pro Spalte als mögliche Trennschwelle durchprobieren. **Histogramm-Boosting** faßt jede Zahlenspalte vor dem Training in höchstens **`255` feste Werte-Intervalle (Histogramm-Körbe)** zusammen und prüft Schnitte nur noch an diesen `255` Intervallgrenzen. Dadurch läuft das Training **10- bis 20-mal schneller**, braucht viel weniger Speicher und verarbeitet fehlende Werte (`NaN`) sowie kategoriale Spalten direkt ohne Vorab-Umwandlung!
 
 Wichtiger Unterschied zum Random Forest: Weil Boosting Fehler aktiv nachkorrigiert, können **zu viele Bäume bei zu großer Lernrate $\eta$** am Ende doch Zufallsrauschen auswendig lernen. Deshalb kombiniert man beim Boosting stets eine kleine Lernrate (`learning_rate = 0.05`), flache Bäume (`max_depth = 3..6`) und **Early Stopping** (automatischer Trainingsstopp, sobald sich die Güte auf Validierungsdaten nicht mehr verbessert).
 
@@ -681,7 +681,7 @@ Diese eigene Folie nimmt den Druck, für jede Excel- oder Datenbank-Tabelle sofo
 2. **Wie verrät ein Ensemble aus 200 Bäumen, welche Spalten wichtig waren (*Feature Importance*)?**
    Einen einzelnen kleinen Entscheidungsbaum mit Tiefe 3 kann man ausdrucken und Ast für Ast lesen; bei `200` Bäumen im Random Forest oder Gradient Boosting ist das unmöglich. Als kompakte Zusammenfassung berechnet `model.feature_importances_` deshalb die **Merkmalswichtigkeit (*Feature Importance*)**: Für jede Spalte wird über alle Knoten aller 200 Bäume aufsummiert, **um wie viel diese Spalte die Gini-Unreinheit insgesamt verringert hat**, umgerechnet in Prozent (`Summe = 100 %`).
    - *Wozu das nützlich ist:* Sie erkennen sofort auf einen Blick, ob das Modell fachlich plausible Haupttreiber nutzt (oder versehentlich eine laufende Kundennummer / ein Datenleck ausnutzt!).
-   - *Zwei Grenzen, die Sie kennen müssen:* Erstens gibt die Feature Importance **kein Vorzeichen** an (sie zeigt z. B. `21,6 %` Bedeutung für *Thrombozyten*, sagt allein aber noch nicht, ob *hohe* oder *niedrige* Werte das Risiko steigern). Zweitens bevorzugt diese Gini-Summierung Spalten mit sehr vielen verschiedenen Zahlenwerten gegenüber einfachen `0/1`-Spalten und teilt bei zwei stark korrelierten Spalten (etwa *Hämoglobin* und *Hämatokrit*) die Prozentpunkte auf beide auf. Genauere, vorzeichentreue Erklärverfahren (**Permutation Importance** und **SHAP**) lernen Sie in **Vorlesung 9 (Explainable AI)** kennen.
+   - *Zwei Grenzen, die Sie kennen müssen:* Erstens gibt die Feature Importance **kein Vorzeichen** an (sie zeigt z. B. `21,6 %` Bedeutung für *Thrombozyten*, sagt allein aber noch nicht, ob *hohe* oder *niedrige* Werte das Risiko steigern). Zweitens bevorzugt diese Gini-Summierung Spalten mit sehr vielen verschiedenen Zahlenwerten gegenüber einfachen `0/1`-Spalten und teilt bei zwei stark korrelierten Spalten (etwa *Hämoglobin* und *Hämatokrit*) die Prozentpunkte auf beide auf. Genauere, vorzeichentreue Erklärverfahren (**Permutation Importance** und **SHAP**) lernen Sie in [Vorlesung 09 (Explainable AI)](/09-explainable-ai-fairness/) kennen.
 
 :::slides-only{minutes="2.5" subtitle="Modell-Erklärbarkeit"}
 ### Feature Importance: Welche Merkmale treiben ein Baum-Ensemble?
@@ -734,7 +734,7 @@ Wir nutzen dafür den unter **CC BY 4.0** veröffentlichten, anonymisierten Kran
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
 <img src="/figures/05-orig-notaufnahme.png" class="ml-book-tall" alt="Blick durch die geöffnete Tür einer Krankenhaus-Notaufnahme mit Schild Notaufnahme Behandlung 1 bis 10, Sanitätern mit Krankentrage und Pflegepersonal auf dem Flur" style="max-height:214px;width:auto;border-radius:6px;" />
-<span style="font-size:0.72rem;line-height:1.22;"><strong>Abbildung 9:</strong> Abb. aus Vorlesungsmaterial · Datensatz: M. Sadikin (2020), 4.412 Patientenakten (CC BY 4.0) [@sadikin2020ehr].</span>
+<span style="font-size:0.72rem;line-height:1.22;"><strong>Abbildung 9:</strong> Abb. aus Vorlesungsmaterial (§ 51 UrhG) · Datensatz: M. Sadikin (2020), 4.412 Patientenakten (CC BY 4.0) [@sadikin2020ehr].</span>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
@@ -872,14 +872,14 @@ Ein Blick in die Rohdaten bestätigt dabei exakt unsere Begründung aus Abschnit
 
 ![Zweiteiliges Balkendiagramm auf dem Krankenhaus-Datensatz: Links das horizontale Ranking der Test-Genauigkeit von der Mehrheits-Baseline bei 59,6 % über den unbegrenzten Einzelbaum (66,1 %, rot), Naive Bayes (68,7 %), Logistische Regression (71,7 %), Einzelbaum Tiefe 5 (73,9 %), SVM (74,9 %), HistGradientBoosting (75,2 %) und Gradient Boosting (75,8 %) bis zum Random Forest mit 76,0 %; rechts die Feature Importance des Random Forest mit Thrombozyten an der Spitze (21,6 %), gefolgt von Leukozyten (12,3 %), Hämatokrit (11,7 %), Erythrozyten (10,2 %), Alter (9,8 %) bis Geschlecht (1,8 %)](/figures/05-krankenhaus-case-study.png)
 
-*Abbildung 10: Links der Test-Vergleich auf 1.324 Patienten; rechts der relative Entscheidungsbeitrag (*Feature Importance*) der zehn Merkmale im Random Forest [@sadikin2020ehr], [@breiman2001randomforest].*
+*Abbildung 10: Links der Test-Vergleich auf 1.324 Patienten; rechts der relative Entscheidungsbeitrag (*Feature Importance*) der zehn Merkmale im Random Forest [@sadikin2020ehr; @breiman2001randomforest].*
 
 > Wichtigste Merkmale im Random Forest sind **Blutplättchen (Thrombozyten, `21,6 %`)**, **weiße Blutkörperchen (Leukozyten, `12,3 %`)** und **Hämatokrit (`11,7 %`)**, während das **Geschlecht (`1,8 %`)** für die Einweisungsentscheidung kaum eine Rolle spielt.
 <!-- notes -->
 Rechts das Balkendiagramm konkret ablesen: Thrombozyten stehen mit 21,6 % klar an der Spitze (weil zu wenig wie zu viel Blutplättchen kritisch sind), danach folgen Entzündungsabwehr (Leukozyten 12,3 %) und die sechs eng verwandten Werte des roten Blutbilds.
 :::
 
-Damit schließt unsere Case Study mit einer wichtigen Warnung für den verantwortungsvollen KI-Einsatz: Obwohl Random Forest und Gradient Boosting die Mehrheits-Baseline um über `16 Prozentpunkte` schlagen, übersieht selbst der Random Forest bei der Standardschwelle `0,50` noch **`35,3 %` der stationär behandlungsbedürftigen Patienten** (`189` von `535` Fällen im Testset!). Einen akut kranken Menschen nach Hause zu schicken wiegt medizinisch jedoch viel schwerer als eine vorsorgliche Zweituntersuchung. Wie wir diese beiden Fehlerarten in einer **Konfusionsmatrix** sauber trennen und über den **Schwellenwert** gezielt steuern, klären wir nächste Woche in **Vorlesung 6**!
+Damit schließt unsere Case Study mit einer wichtigen Warnung für den verantwortungsvollen KI-Einsatz: Obwohl Random Forest und Gradient Boosting die Mehrheits-Baseline um über `16 Prozentpunkte` schlagen, übersieht selbst der Random Forest bei der Standardschwelle `0,50` noch **`35,3 %` der stationär behandlungsbedürftigen Patienten** (`189` von `535` Fällen im Testset!). Einen akut kranken Menschen nach Hause zu schicken wiegt medizinisch jedoch viel schwerer als eine vorsorgliche Zweituntersuchung. Wie wir diese beiden Fehlerarten in einer **Konfusionsmatrix** sauber trennen und über den **Schwellenwert** gezielt steuern, klären wir nächste Woche in [Vorlesung 06](/06-modell-evaluation/)!
 
 :::slides-only{minutes="2.5" subtitle="Kritische Einordnung & Brücke zu VL 06"}
 ### Warum 76 % Genauigkeit allein in der Klinik noch nicht ausreichen
@@ -905,13 +905,13 @@ Damit schließt unsere Case Study mit einer wichtigen Warnung für den verantwor
 Direkter Brückenschlag zu Woche 6: Heute ging es darum, wie Modelle aus Tabellendaten möglichst gute Wahrscheinlichkeiten lernen. Nächste Woche geht es darum, wie man Modelle ehrlich prüft, Datenlecks verhindert und den Schwellenwert nach realen Fehlerkosten einstellt!
 :::
 
-*Zum eigenständigen Nachprogrammieren stehen Ihnen die Begleit-Notebooks unter `notebooks/exercises/05_krankenhaus_klassifikation.ipynb` (Übung) sowie `notebooks/solutions/05_krankenhaus_klassifikation_loesung.ipynb` (Lösung) zur Verfügung.*
+*Zum eigenständigen Nachprogrammieren stehen Ihnen die Begleit-Notebooks unter [`05_krankenhaus_klassifikation.ipynb`](/notebooks/exercises/05_krankenhaus_klassifikation.ipynb) (Übung) sowie [`05_krankenhaus_klassifikation_loesung.ipynb`](/notebooks/solutions/05_krankenhaus_klassifikation_loesung.ipynb) (Lösung) zur Verfügung.*
 
 ---
 
-## Zusammenfassung und Ausblick
+## Zusammenfassung
 
-*Stufe 2/3: Entscheidungs-Kompaß für die Praxis, Selbsttest & aktuelle Forschung*
+*Stufe 2: Entscheidungs-Kompaß für die Praxis*
 
 :::slides-only{layout="section" minutes="0.5"}
 # Zusammenfassung & Ausblick
@@ -928,10 +928,10 @@ Für eigene Klassifikationsprojekte auf tabellarischen Daten hat sich in Wissens
 | **1. Schnelle Referenz & direkt lesbare Wirkrichtungen** | **Logistische Regression** (`LogisticRegression`) [@cox1958logistic] | `StandardScaler()` in `Pipeline` zwingend; übersieht ohne Zusatzmerkmale beidseitige Risikoschwellen. |
 | **2. Einfaches Regelwerk zum Ausdrucken und Diskutieren** | **Flacher Entscheidungsbaum** (`max_depth = 3..5`) [@breiman1984cart] | Keine Skalierung nötig; **niemals** unbegrenzt (`max_depth=None`) nutzen, sonst sofortiges Auswendiglernen! |
 | **3. Robuster Standard auf tabellarischen Daten (wenig Tuning)** | **Random Forest** (`n_estimators >= 200`) [@breiman2001randomforest] | Keine Skalierung nötig, parallelisierbar; Feature Importance bei korrelierten Spalten umsichtig lesen. |
-| **4. Höchste Genauigkeit auf mittleren bis großen Tabellen** | **Gradient Boosting** (`HistGradientBoosting`, `LightGBM`, `XGBoost`) [@chen2016xgboost], [@ke2017lightgbm] | Kleine Lernrate (`0,03–0,10`), flache Bäume (`max_depth = 3..6`) und *Early Stopping* kombinieren. |
+| **4. Höchste Genauigkeit auf mittleren bis großen Tabellen** | **Gradient Boosting** (`HistGradientBoosting`, `LightGBM`, `XGBoost`) [@chen2016xgboost; @ke2017lightgbm] | Kleine Lernrate (`0,03–0,10`), flache Bäume (`max_depth = 3..6`) und *Early Stopping* kombinieren. |
 | **5. Sehr wenig Daten / Wortzähl-Texte vs. glatte Geometrie** | **Naive Bayes** (Text/wenig Daten) [@hand2001naivebayes] bzw. **SVM mit RBF-Kernel** ($n < 30.000$) [@cortes1995svm] | Naive Bayes meidet man bei stark korrelierten Meßspalten; SVM verlangt `StandardScaler` sowie Tuning von `C` und `gamma`. |
 
-:::slides-only{minutes="3" subtitle="Für die Praxis"}
+:::slides-only{minutes="3" subtitle="Zusammenfassung · Für die Praxis"}
 ### Entscheidungs-Kompaß: Welcher Klassifikator für Ihre Tabelle?
 
 | Situation / Ziel | Erste Wahl | Worauf Sie achten müssen |
@@ -947,38 +947,16 @@ Für eigene Klassifikationsprojekte auf tabellarischen Daten hat sich in Wissens
 Mit dieser kompakten Tabelle haben die Studierenden einen klaren Fahrplan für ihre eigene Projektarbeit: Zuerst Baseline, dann lineare Referenz, dann Baum-Ensemble!
 :::
 
-### Selbsttest und Übungen
+---
 
-**Stufe 1: Verständnisfragen (ohne Code beantwortbar)**
+## Ausblick
 
-1. Ein Teammitglied trainiert auf einem Datensatz zur Kreditkartenbetrugserkennung (in dem `99,2 %` aller Zahlungen regulär sind) ein Modell und freut sich über **`99,0 %` Test-Accuracy**. Warum sollten Sie sofort nachhaken, und welchen Vergleichswert prüfen Sie als erstes?
-2. Warum benötigt eine `LogisticRegression` oder `SVC(kernel="rbf")` vor dem Training zwingend einen `StandardScaler()`, während ein `DecisionTreeClassifier` oder `RandomForestClassifier` exakt dieselben Entscheidungen trifft, egal ob eine Spalte *Monatsgehalt in Euro* oder *Monatsgehalt in Tausend Euro* heißt?
-3. Erklären Sie den Unterschied zwischen **Random Forest (Bagging)** und **Gradient Boosting**: Warum nutzt der Random Forest typischerweise *tiefe* Einzelbäume in gleichgewichteter Abstimmung, Gradient Boosting dagegen *flache* Bäume (`max_depth = 3..5`) mit einer kleinen Lernrate $\eta$?
-
-**Stufe 2: Anwendungs- und Interpretationsaufgaben**
-
-4. Im Krankenhaus-Vergleich erzielte ein unbegrenzter Entscheidungsbaum `100,0 %` Trainings-Genauigkeit und `66,1 %` Test-Genauigkeit; ein Random Forest aus 200 ebenso tiefen Bäumen hatte ebenfalls `100,0 %` Trainings-Genauigkeit, erreichte im Test aber **`76,0 %`**. Warum bricht der Random Forest auf neuen Fällen nicht wie der Einzelbaum ein, und welche Rolle spielt dabei die zufällige Spaltenauswahl $m \approx \sqrt{p}$ pro Knoten?
-5. Öffnen Sie das interaktive Experiment (oder `notebooks/marimo/05_klassifikation_grenzen_baeume.py`), schalten Sie auf **„2. Krankenhaus 2D (Thrombozyten/Leuko.)"** um und vergleichen Sie **Logistische Regression**, **Entscheidungsbaum (Tiefe 12)** und **Random Forest**. Warum kann die gerade Linie der Logistischen Regression die stationären Fälle bei sehr niedrigen Thrombozyten *und* stark erhöhten Werten nicht gleichzeitig sauber abtrennen?
-
-**Stufe 3: Vertiefungs-Challenge (Transfer auf Mammographie-Daten)**
-
-6. Öffnen Sie `notebooks/exercises/05_krankenhaus_klassifikation.ipynb` (oder laden Sie ergänzend den klassischen *UCI Mammographic Masses*-Datensatz zur Brustkrebs-Abklärung aus `BI-RADS`, `Alter`, `Form`, `Rand` und `Dichte`). Vergleichen Sie `HistGradientBoostingClassifier` direkt auf Daten **mit fehlenden Werten (`NaN`)** gegen eine `Pipeline` aus `SimpleImputer(strategy="median")`, `StandardScaler()` und `LogisticRegression()`. Welches Verfahren erzielt den höheren `ROC-AUC`, und welche Merkmale sind am wichtigsten?
-
-:::vertiefung{title="Lösungshinweise zum Selbsttest"}
-- **Zu 1:** Ein simpler `DummyClassifier(strategy="most_frequent")`, der jede Zahlung ungeprüft als regulär (`0`) einstuft, erreicht bereits **`99,2 %` Accuracy**, erkennt aber `0 %` aller Betrugsfälle! Mit `99,0 %` liegt das Modell des Teammitglieds sogar *unter* dieser Mehrheits-Baseline.
-- **Zu 2:** Regularisierte lineare Modelle und RBF-Kernel-Abstände hängen direkt von der Zahlengröße der Achsen ab (`1.000 €` Differenz überdeckt `1` Jahr Altersunterschied). Ein Entscheidungsbaum prüft dagegen nur die Reihenfolge innerhalb einer einzelnen Spalte: Die Gruppe `Gehalt > 3.500 €` enthält exakt dieselben Personen wie `Gehalt_in_Tsd > 3,5` (Gini-Unreinheit und Baumstruktur bleiben identisch).
-- **Zu 3:** Beim **Random Forest** wird parallel und gleichgewichtet gemittelt: Das Mitteln unabhängiger Bäume verringert Zufallsschwankungen (**Varianz**), kann aber keine zu grobe Grundform korrigieren; daher darf jeder Einzelbaum tief wachsen. Beim **Gradient Boosting** werden Bäume **nacheinander aufaddiert**, um Restfehler Schritt für Schritt abzubauen; wären die Bäume tief und $\eta$ groß, würde schon der erste Baum die Zufälle im Training auswendig lernen.
-- **Zu 4:** Im Einzelbaum bestimmt ein einziger zufälliger Ausreißer-Ast die Vorhersage. Im Random Forest erhält jeder Baum andere Bootstrap-Zeilen *und* pro Knoten nur $\sqrt{p} \approx 3$ zufällige Spalten: Dadurch liegen die Zufallsfehler der 200 Bäume an verschiedenen Stellen und gleichen sich in der Abstimmung weitgehend aus, während das echte klinische Signal stabil bleibt.
-- **Zu 5:** Sowohl sehr niedrige Thrombozyten (links) als auch hohe Leukozyten/Thrombozyten (oben/rechts) sprechen für eine stationäre Aufnahme, während unauffällige Fälle dazwischen liegen. Eine Gerade teilt die Fläche nur einmal gerade durch; der tiefe Einzelbaum (Tiefe 12) zerfällt in viele kleine Rausch-Rechtecke (`Overfitting`), während der Random Forest den Risikobereich ruhig umrandet.
-- **Zu 6:** `HistGradientBoostingClassifier` lernt an jedem Knoten automatisch mit, welchem Ast fehlende Werte (`NaN`) zugeordnet werden sollten, und übertrifft auf gemischten medizinischen Tabellen mit fehlenden Einträgen eine einfach median-imputierte Logistische Regression im `ROC-AUC` typischerweise um `3` bis `5` Prozentpunkte.
-:::
-
-### Ausblick: Tabular Foundation Models (`TabPFN`) und die Brücke zu Vorlesung 06
+*Über Vorlesungsniveau hinaus & Vorschau auf Vorlesung 06*
 
 Zwei aktuelle Entwicklungen führen direkt über unsere heutigen Baum-Ensembles hinaus:
-- **Tabular Foundation Models (`TabPFN`, Noah Hollmann, Frank Hutter u. a., *Nature* 2025 [@hollmann2025tabpfn]):** Während herkömmliche neuronale Netze auf jeder neuen kleinen Tabelle bei null starten und an Rauschen oder irrelevanten Spalten verlieren [@grinsztajn2022tabular], ging ein Forschungsteam um die Universität Freiburg einen neuen Weg: Es trainierte einen großen **Transformer** (die Architektur hinter modernen Sprachmodellen, **Vorlesung 10**) einmalig vorab auf **Millionen künstlich erzeugter Tabellendatensätze** mit verschiedensten Schwellenwerten, Ausreißern und fehlenden Einträgen. Übergibt man diesem vortrainierten Modell (`TabPFN v2`) anschließend eine neue Tabelle mit bis zu `10.000` Zeilen, liefert es **in rund einer Sekunde ohne klassisches Nachtrainieren** Vorhersagen, die auf kleinen Tabellen oft sogar aufwendig getunte `XGBoost`-Ensembles übertreffen. Auf sehr großen Tabellen mit hunderttausenden Zeilen oder strengen Echtzeit-Vorgaben bleiben `LightGBM` und `XGBoost` dagegen weiterhin führend.
+- **Tabular Foundation Models (`TabPFN`, Noah Hollmann, Frank Hutter et al., *Nature* 2025 [@hollmann2025tabpfn]):** Während herkömmliche neuronale Netze auf jeder neuen kleinen Tabelle bei null starten und an Rauschen oder irrelevanten Spalten verlieren [@grinsztajn2022tabular], ging ein Forschungsteam um die Universität Freiburg einen neuen Weg: Es trainierte einen großen **Transformer** (die Architektur hinter modernen Sprachmodellen, [Vorlesung 10](/10-sequenzen-transformer-llm/)) einmalig vorab auf **Millionen künstlich erzeugter Tabellendatensätze** mit verschiedensten Schwellenwerten, Ausreißern und fehlenden Einträgen. Übergibt man diesem vortrainierten Modell (`TabPFN v2`) anschließend eine neue Tabelle mit bis zu `10.000` Zeilen, liefert es **in rund einer Sekunde ohne klassisches Nachtrainieren** Vorhersagen, die auf kleinen Tabellen oft sogar aufwendig getunte `XGBoost`-Ensembles übertreffen. Auf sehr großen Tabellen mit hunderttausenden Zeilen oder strengen Echtzeit-Vorgaben bleiben `LightGBM` und `XGBoost` dagegen weiterhin führend.
 - **Automatisierte Modellkombination (*AutoML*, z. B. `AutoGluon` / `FLAML`):** In Produktivsystemen kombiniert man heute häufig automatisch ein `LightGBM`-, ein `XGBoost`-, ein `RandomForest`- und ein lineares Modell in einer übergeordneten Abstimmung (*Stacking*).
-- **Vorschau auf Vorlesung 06 (Modell-Evaluation, Generalisierung & Fallstricke in der Praxis):** Nächste Woche lösen wir genau das Dilemma aus unserer Notaufnahme-Studie auf: Sie lernen, Fehlerarten in der **Konfusionsmatrix** (*Precision, Recall, Spezifität, F1, ROC-AUC*) sauber zu trennen, den **Entscheidungsschwellenwert** nach realen **Fehlerkosten** einzustellen, Modelle per **k-Fold Cross-Validation** abzusichern, **Data Leakage** zu verhindern und mit dem **Satz von Bayes** (*Prävalenz-Falle*) zu berechnen, warum selbst ein Test mit „99 % Genauigkeit" bei seltenen Ereignissen überwiegend Fehlalarme liefern kann.
+- **Vorschau auf [Vorlesung 06 (Modell-Evaluation, Generalisierung & Fallstricke in der Praxis)](/06-modell-evaluation/):** Nächste Woche lösen wir genau das Dilemma aus unserer Notaufnahme-Studie auf: Sie lernen, Fehlerarten in der **Konfusionsmatrix** (*Precision, Recall, Spezifität, F1, ROC-AUC*) sauber zu trennen, den **Entscheidungsschwellenwert** nach realen **Fehlerkosten** einzustellen, Modelle per **k-Fold Cross-Validation** abzusichern, **Data Leakage** zu verhindern und mit dem **Satz von Bayes** (*Prävalenz-Falle*) zu berechnen, warum selbst ein Test mit „99 % Genauigkeit" bei seltenen Ereignissen überwiegend Fehlalarme liefern kann.
 
 :::slides-only{minutes="3" subtitle="Forschung & Vorschau VL 06"}
 ### Ausblick: Tabular Foundation Models (`TabPFN`) & Vorlesung 06
@@ -1008,18 +986,50 @@ Runder Abschluß: Von Cox (1958) und Vapnik/Chervonenkis (1974) über Breiman (1
 
 ---
 
+## Selbsttest und Übungen
+
+*Stufe 1 bis 3: Verständnis, Anwendung & Vertiefungs-Challenge*
+
+**Stufe 1: Verständnisfragen (ohne Code beantwortbar)**
+
+1. Ein Teammitglied trainiert auf einem Datensatz zur Kreditkartenbetrugserkennung (in dem `99,2 %` aller Zahlungen regulär sind) ein Modell und freut sich über **`99,0 %` Test-Accuracy**. Warum sollten Sie sofort nachhaken, und welchen Vergleichswert prüfen Sie als erstes?
+2. Warum benötigt eine `LogisticRegression` oder `SVC(kernel="rbf")` vor dem Training zwingend einen `StandardScaler()`, während ein `DecisionTreeClassifier` oder `RandomForestClassifier` exakt dieselben Entscheidungen trifft, egal ob eine Spalte *Monatsgehalt in Euro* oder *Monatsgehalt in Tausend Euro* heißt?
+3. Erklären Sie den Unterschied zwischen **Random Forest (Bagging)** und **Gradient Boosting**: Warum nutzt der Random Forest typischerweise *tiefe* Einzelbäume in gleichgewichteter Abstimmung, Gradient Boosting dagegen *flache* Bäume (`max_depth = 3..5`) mit einer kleinen Lernrate $\eta$?
+
+**Stufe 2: Anwendungs- und Interpretationsaufgaben**
+
+4. Im Krankenhaus-Vergleich erzielte ein unbegrenzter Entscheidungsbaum `100,0 %` Trainings-Genauigkeit und `66,1 %` Test-Genauigkeit; ein Random Forest aus 200 ebenso tiefen Bäumen hatte ebenfalls `100,0 %` Trainings-Genauigkeit, erreichte im Test aber **`76,0 %`**. Warum bricht der Random Forest auf neuen Fällen nicht wie der Einzelbaum ein, und welche Rolle spielt dabei die zufällige Spaltenauswahl $m \approx \sqrt{p}$ pro Knoten?
+5. Öffnen Sie das interaktive Experiment (oder `notebooks/marimo/05_klassifikation_grenzen_baeume.py`), schalten Sie auf **„2. Krankenhaus 2D (Thrombozyten/Leuko.)"** um und vergleichen Sie **Logistische Regression**, **Entscheidungsbaum (Tiefe 12)** und **Random Forest**. Warum kann die gerade Linie der Logistischen Regression die stationären Fälle bei sehr niedrigen Thrombozyten *und* stark erhöhten Werten nicht gleichzeitig sauber abtrennen?
+
+**Stufe 3: Vertiefungs-Challenge (Transfer auf Mammographie-Daten)**
+
+6. Öffnen Sie [`05_krankenhaus_klassifikation.ipynb`](/notebooks/exercises/05_krankenhaus_klassifikation.ipynb) (oder laden Sie ergänzend den klassischen *UCI Mammographic Masses*-Datensatz zur Brustkrebs-Abklärung aus `BI-RADS`, `Alter`, `Form`, `Rand` und `Dichte`). Vergleichen Sie `HistGradientBoostingClassifier` direkt auf Daten **mit fehlenden Werten (`NaN`)** gegen eine `Pipeline` aus `SimpleImputer(strategy="median")`, `StandardScaler()` und `LogisticRegression()`. Welches Verfahren erzielt den höheren `ROC-AUC`, und welche Merkmale sind am wichtigsten?
+
+:::vertiefung{title="Lösungshinweise zum Selbsttest (alle 6 Aufgaben)"}
+- **Zu 1:** Ein simpler `DummyClassifier(strategy="most_frequent")`, der jede Zahlung ungeprüft als regulär (`0`) einstuft, erreicht bereits **`99,2 %` Accuracy**, erkennt aber `0 %` aller Betrugsfälle! Mit `99,0 %` liegt das Modell des Teammitglieds sogar *unter* dieser Mehrheits-Baseline.
+- **Zu 2:** Regularisierte lineare Modelle und RBF-Kernel-Abstände hängen direkt von der Zahlengröße der Achsen ab (`1.000 €` Differenz überdeckt `1` Jahr Altersunterschied). Ein Entscheidungsbaum prüft dagegen nur die Reihenfolge innerhalb einer einzelnen Spalte: Die Gruppe `Gehalt > 3.500 €` enthält exakt dieselben Personen wie `Gehalt_in_Tsd > 3,5` (Gini-Unreinheit und Baumstruktur bleiben identisch).
+- **Zu 3:** Beim **Random Forest** wird parallel und gleichgewichtet gemittelt: Das Mitteln unabhängiger Bäume verringert Zufallsschwankungen (**Varianz**), kann aber keine zu grobe Grundform korrigieren; daher darf jeder Einzelbaum tief wachsen. Beim **Gradient Boosting** werden Bäume **nacheinander aufaddiert**, um Restfehler Schritt für Schritt abzubauen; wären die Bäume tief und $\eta$ groß, würde schon der erste Baum die Zufälle im Training auswendig lernen.
+- **Zu 4:** Im Einzelbaum bestimmt ein einziger zufälliger Ausreißer-Ast die Vorhersage. Im Random Forest erhält jeder Baum andere Bootstrap-Zeilen *und* pro Knoten nur $\sqrt{p} \approx 3$ zufällige Spalten: Dadurch liegen die Zufallsfehler der 200 Bäume an verschiedenen Stellen und gleichen sich in der Abstimmung weitgehend aus, während das echte klinische Signal stabil bleibt.
+- **Zu 5:** Sowohl sehr niedrige Thrombozyten (links) als auch hohe Leukozyten/Thrombozyten (oben/rechts) sprechen für eine stationäre Aufnahme, während unauffällige Fälle dazwischen liegen. Eine Gerade teilt die Fläche nur einmal gerade durch; der tiefe Einzelbaum (Tiefe 12) zerfällt in viele kleine Rausch-Rechtecke (`Overfitting`), während der Random Forest den Risikobereich ruhig umrandet.
+- **Zu 6:** `HistGradientBoostingClassifier` lernt an jedem Knoten automatisch mit, welchem Ast fehlende Werte (`NaN`) zugeordnet werden sollten, und übertrifft auf gemischten medizinischen Tabellen mit fehlenden Einträgen eine einfach median-imputierte Logistische Regression im `ROC-AUC` typischerweise um `3` bis `5` Prozentpunkte.
+:::
+
+---
+
 ## Literatur und weitere Links
 
 *Stufe 2/3: Verifizierte Primärquellen, Standardwerke & interaktive Ressourcen*
 
+### Literaturverzeichnis
+
 <!-- bibliography -->
 
-### Kommentierte Leseempfehlungen für Studierende
+### Kommentierte Leseempfehlungen & weitere Links
 
 - **G. James, D. Witten, T. Hastie, R. Tibshirani & J. Taylor (2023), *An Introduction to Statistical Learning with Applications in Python (ISLP)*, Kapitel 4 (*Classification*) & Kapitel 8 (*Tree-Based Methods*) [@james2023islp]:** Kostenlos als PDF auf `statlearning.com` verfügbar; erklärt Logistische Regression, Naive Bayes, Entscheidungsbäume, Bagging, Random Forests und Boosting anschaulich und mit direkt ausführbarem Python-Code.
 - **L. Breiman (2001), *Random Forests* [@breiman2001randomforest] & T. Chen, C. Guestrin (2016), *XGBoost: A Scalable Tree Boosting System* [@chen2016xgboost]:** Zwei der einflußreichsten Originalarbeiten des maschinellen Lernens; Breimans Artikel liest sich gut zugänglich und zeigt klar, wie Varianz und Unabhängigkeit zwischen Bäumen zusammenspielen.
 - **L. Grinsztajn, E. Oyallon & G. Varoquaux (2022), *Why do tree-based models still outperform deep learning on tabular data?* [@grinsztajn2022tabular]:** Empfehlenswerte Lektüre für alle, die die drei strukturellen Gründe für die Stärke baumbasierter Ensembles auf tabellarischen Daten im Original nachlesen möchten (frei auf arXiv zugänglich).
-- **N. Hollmann, S. Müller, L. Purucker, F. Hutter u. a. (2025), *Accurate predictions on small data with a tabular foundation model (TabPFN)* [@hollmann2025tabpfn]:** Zeigt anschaulich, wie vortrainierte Transformer-Modelle nun auch für kleinere tabellarische Datensätze nutzbar werden.
+- **N. Hollmann, S. Müller, L. Purucker, F. Hutter et al. (2025), *Accurate predictions on small data with a tabular foundation model (TabPFN)* [@hollmann2025tabpfn]:** Zeigt anschaulich, wie vortrainierte Transformer-Modelle nun auch für kleinere tabellarische Datensätze nutzbar werden.
 
 ### Weitere geprüfte Links
 

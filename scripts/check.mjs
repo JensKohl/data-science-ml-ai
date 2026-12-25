@@ -60,11 +60,26 @@ const REQUIRED_SECTIONS = [
   'Kurze Einführung',
   'Detaillierung',
   'Case Study',
-  'Zusammenfassung und Ausblick',
   'Literatur und weitere Links',
 ];
 
 const citedAcrossReady = new Set();
+
+const validInternalSlugs = new Set([
+  ...allParsed.map((l) => l.slug),
+  'glossar',
+  'spenden',
+]);
+
+// Strip fenced code blocks, inline code, URLs and LaTeX commands for prose checks
+function stripNonProse(text) {
+  return text
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/`[^`\n]+`/g, '')
+    .replace(/https?:\/\/[^\s)>\]]+/g, '')
+    .replace(/\$\$[\s\S]*?\$\$/g, '')
+    .replace(/\$[^$\n]+\$/g, '');
+}
 
 for (const lec of targets) {
   const tag = `[${lec.file}]`;
@@ -154,6 +169,7 @@ for (const lec of targets) {
 
   // 6. Check em-dashes in prose (outside code fences)
   const noCode = lec.content.replace(/```[\s\S]*?```/g, '');
+  const proseOnly = stripNonProse(lec.content);
   const emDashes = (noCode.match(/—/g) || []).length;
   if (emDashes > 0) {
     warnings.push(`${tag} Found ${emDashes} em-dash character(s) ("—") in prose.`);
@@ -172,6 +188,139 @@ for (const lec of targets) {
     const sentences = quoteOnly.split(/[.!?]+/).filter((s) => s.trim().length > 10);
     if (sentences.length > 2) {
       warnings.push(`${tag} Direct blockquote has >2 sentences (check §51 UrhG): "${bq.slice(0, 80)}..."`);
+    }
+  }
+
+  // 9. Deterministic audit checks (Phase 5.2)
+  // 9a. "u. a." in prose/citations (use "et al." for authors or spell out "unter anderem")
+  const uaMatches = proseOnly.match(/(?:^|[\s(])u\.\s*a\./g) || [];
+  if (uaMatches.length > 0) {
+    warnings.push(`${tag} Found ${uaMatches.length} occurrence(s) of "u. a." (use "et al." for authors or "unter anderem").`);
+  }
+
+  // 9b. "pip install" in Markdown (allow explicit Colab fallback hints)
+  const pipLines = lec.content
+    .split(/\r?\n/)
+    .filter((l) => /\bpip\s+install\b/i.test(l) && !/colab/i.test(l) && !/kein\s+`?pip/i.test(l));
+  if (pipLines.length > 0) {
+    warnings.push(`${tag} Found ${pipLines.length} non-Colab "pip install" line(s) (use uv).`);
+  }
+
+  // 9c. "(IEEE)" in literature headings (## / ###) & canonical "### Literaturverzeichnis"
+  const ieeeHeadings = noCode.match(/^#{2,3}\s+.*\(IEEE\).*$/gm) || [];
+  for (const h of ieeeHeadings) {
+    warnings.push(`${tag} Heading contains "(IEEE)" (remove): "${h.trim()}"`);
+  }
+  if (lec.data.act <= 4) {
+    const sec6Start = noCode.search(/^##\s+Literatur und weitere Links\b/mi);
+    if (sec6Start !== -1 && !/^###\s+Literaturverzeichnis\b/m.test(noCode.slice(sec6Start))) {
+      warnings.push(`${tag} Section 6 missing canonical heading "### Literaturverzeichnis".`);
+    }
+  }
+
+  // 9d. Mandatory end-of-chapter H2 structure:
+  //     ## Zusammenfassung -> ## Ausblick -> ## Selbsttest und Übungen -> ## Literatur und weitere Links
+  if (lec.data.act <= 4) {
+    const webNoCode = noCode.replace(/^:::(?:slides-only|slide-only)[^\n]*\n[\s\S]*?^:::\s*$/gm, '');
+    const h2List = [...webNoCode.matchAll(/^##\s+(.+)$/gm)].map((m) => m[1].trim());
+    const hasLegacyCombined = h2List.some((h) => /^Zusammenfassung und Ausblick\b/i.test(h));
+    const idxZus = h2List.findIndex((h) => /^Zusammenfassung$/i.test(h));
+    const idxAus = h2List.findIndex((h) => /^Ausblick\b/i.test(h));
+    const idxSel = h2List.findIndex((h) => /^Selbsttest und Übungen\b/i.test(h));
+    const idxLit = h2List.findIndex((h) => /^Literatur und weitere Links\b/i.test(h));
+
+    if (hasLegacyCombined) {
+      warnings.push(
+        `${tag} Uses legacy combined "## Zusammenfassung und Ausblick" — split into separate "## Zusammenfassung", "## Ausblick", and "## Selbsttest und Übungen" sections.`
+      );
+    } else {
+      if (idxZus === -1) errors.push(`${tag} Missing required section heading: "## Zusammenfassung"`);
+      if (idxAus === -1) errors.push(`${tag} Missing required section heading: "## Ausblick"`);
+      if (idxSel === -1) errors.push(`${tag} Missing required section heading: "## Selbsttest und Übungen"`);
+      if (idxZus !== -1 && idxAus !== -1 && idxZus > idxAus) {
+        errors.push(`${tag} Section order violated: "## Zusammenfassung" must precede "## Ausblick".`);
+      }
+      if (idxAus !== -1 && idxSel !== -1 && idxAus > idxSel) {
+        errors.push(`${tag} Section order violated: "## Ausblick" must precede "## Selbsttest und Übungen".`);
+      }
+      if (idxSel !== -1 && idxLit !== -1 && idxSel > idxLit) {
+        errors.push(`${tag} Section order violated: "## Selbsttest und Übungen" must precede "## Literatur und weitere Links".`);
+      }
+    }
+  }
+
+  // 9e. Common new-orthography traps (old German orthography is mandatory)
+  const orthoRe = /\b(dass|muss|müsste|müssten|lässt|Schluss|Schlussfolgerung\w*|Abschluss\w*|Prozess|Prozesses?|Kompromiss|Kompass|bewusst|bewussten?|passt|verlässlich\w*|sodass)\b/g;
+  // Filter out words that legitimately take "ss" between vowels (e.g. Prozesses -> okay, wait: Prozess is ß, Prozesse/Prozesses is ss!)
+  const orthoHits = [];
+  let om;
+  while ((om = orthoRe.exec(proseOnly)) !== null) {
+    const w = om[1];
+    if (/^Prozesse(n|s)?$/i.test(w)) continue;
+    orthoHits.push(w);
+  }
+  if (orthoHits.length > 0) {
+    const unique = [...new Set(orthoHits)].slice(0, 8).join(', ');
+    warnings.push(`${tag} Possible new-orthography spelling(s) (${orthoHits.length}x): ${unique}`);
+  }
+
+  // 9f. Forbidden NC / ND license markers (incompatible with CC BY-SA 4.0)
+  const ncNdMatches = noCode.match(/\b(CC\s+BY-N[CD][-\w]*|BY-NC-SA|BY-NC-ND|NC-SA|NC-ND)\b/gi) || [];
+  if (ncNdMatches.length > 0) {
+    errors.push(`${tag} Forbidden NC/ND license marker found: ${[...new Set(ncNdMatches)].join(', ')}`);
+  }
+
+  // 9g. Forbidden timestamps "(Stand 202x)" and filler phrases ("ehrlicher Test", "ehrliche Evaluation/Gesamtbilanz")
+  const standMatches = proseOnly.match(/\(Stand\s+20\d{2}\)/gi) || [];
+  if (standMatches.length > 0) {
+    warnings.push(`${tag} Forbidden timestamp in prose/heading: ${standMatches.join(', ')}`);
+  }
+  const fillerMatches = proseOnly.match(/\behrlich(?:er|e|en|es)?\s+(?:Test[-\w]*|Evaluation|Gesamtbilanz)/gi) || [];
+  if (fillerMatches.length > 0) {
+    warnings.push(`${tag} Forbidden filler phrase(s): ${fillerMatches.join(', ')}`);
+  }
+
+  // 9h. Separated multiple citations [@a], [@b] -> [@a; @b]
+  const sepCitMatches = noCode.match(/\[@[a-zA-Z0-9_:-]+\]\s*,\s*\[@[a-zA-Z0-9_:-]+\]/g) || [];
+  if (sepCitMatches.length > 0) {
+    warnings.push(`${tag} Found ${sepCitMatches.length} separated citation bracket(s) ("[@a], [@b]" -> use "[@a; @b]").`);
+  }
+
+  // 9i. Internal chapter/appendix/page links validation
+  const internalLinkRe = /(?:\]\(|href=")(\/(?:\d{2}-[a-z0-9-]+|anhang-[a-z0-9-]+|kurs-abschluss|glossar|spenden)\/?(?:#[^") ]*)?)(?:\)|")/g;
+  let ilm;
+  while ((ilm = internalLinkRe.exec(noCode)) !== null) {
+    const rawTarget = ilm[1];
+    const cleanSlug = rawTarget.split('#')[0].replace(/^\/|\/$/g, '');
+    if (!validInternalSlugs.has(cleanSlug)) {
+      errors.push(`${tag} Broken internal link target: ${rawTarget}`);
+    }
+  }
+}
+
+// 10. Check notebooks/**/*.ipynb for non-Colab "pip install"
+if (!lectureFilter) {
+  const nbRoot = path.join(ROOT, 'notebooks');
+  for (const sub of ['exercises', 'solutions']) {
+    const dir = path.join(nbRoot, sub);
+    if (!fs.existsSync(dir)) continue;
+    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.ipynb')).sort()) {
+      const nbRaw = fs.readFileSync(path.join(dir, file), 'utf8');
+      let nb;
+      try {
+        nb = JSON.parse(nbRaw);
+      } catch (e) {
+        errors.push(`[notebooks/${sub}/${file}] Invalid JSON: ${e.message}`);
+        continue;
+      }
+      for (const cell of nb.cells || []) {
+        const lines = Array.isArray(cell.source) ? cell.source : [String(cell.source || '')];
+        for (const line of lines) {
+          if (/\bpip\s+install\b/i.test(line) && !/colab/i.test(line)) {
+            warnings.push(`[notebooks/${sub}/${file}] Non-Colab "pip install" line found (use uv): ${line.trim().slice(0, 80)}`);
+          }
+        }
+      }
     }
   }
 }

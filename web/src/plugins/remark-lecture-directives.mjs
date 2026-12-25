@@ -207,7 +207,7 @@ export function remarkLectureDirectives() {
       visit(tree, 'html', (node) => {
         if (typeof node.value === 'string') {
           node.value = node.value.replace(
-            /(src|href)="(\/(?:figures|diagrams|marimo|notebooks|slides|anhang-)[^"]*)"/g,
+            /(src|href|poster)="(\/(?!\/)[^"]*)"/g,
             (_, attr, url) => `${attr}="${withBase(url)}"`
           );
         }

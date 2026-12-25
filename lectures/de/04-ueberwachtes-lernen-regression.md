@@ -14,7 +14,7 @@ status: "ready"
 
 *Stufe 1: Einstieg*
 
-In den ersten drei Wochen dieses Kurses lag noch kein einziges vorab bekanntes Zielergebnis vor, aus dem eine Maschine eine Vorhersageformel hätte lernen können: In **Vorlesung 2** untersuchten *Menschen* Datensätze explorativ mit Kennzahlen und Diagrammen; in **Vorlesung 3** gruppierte erstmals der *Algorithmus* unbeschriftete Merkmale $X$ selbständig nach Abständen, Dichten und Nachbarschaften. Mit **Part II (Klassisches Machine Learning)** vollziehen wir heute den Schritt, der die meisten wirtschaftlichen, medizinischen und technischen KI-Anwendungen im Alltag antreibt: Zu jedem historischen Datenpunkt $x_i$ kennen wir nun auch die tatsächliche Antwort $y_i$ (*Label* oder *Zielvariable*).
+In den ersten drei Wochen dieses Kurses lag noch kein einziges vorab bekanntes Zielergebnis vor, aus dem eine Maschine eine Vorhersageformel hätte lernen können: In [Vorlesung 02](/02-grundlagen-data-science/) untersuchten *Menschen* Datensätze explorativ mit Kennzahlen und Diagrammen; in [Vorlesung 03](/03-unueberwachtes-lernen/) gruppierte erstmals der *Algorithmus* unbeschriftete Merkmale $X$ selbständig nach Abständen, Dichten und Nachbarschaften. Mit **Part II (Klassisches Machine Learning)** vollziehen wir heute den Schritt, der die meisten wirtschaftlichen, medizinischen und technischen KI-Anwendungen im Alltag antreibt: Zu jedem historischen Datenpunkt $x_i$ kennen wir nun auch die tatsächliche Antwort $y_i$ (*Label* oder *Zielvariable*).
 
 Damit beginnt das **überwachte Lernen (*Supervised Learning*)**, und zwar mit seiner ältesten und zugleich grundlegendsten Disziplin: der **Regression**, also der Vorhersage **stetiger Zahlenwerte** ($y \in \mathbb{R}$). Immer dann, wenn eine Anwendung im Alltag keine bloße Kategorie, sondern eine konkrete Zahl schätzt, arbeitet im Hintergrund ein Regressionsmodell:
 - **Wohnungs- und Immobilienbewertung:** Wenn Immobilienportale, Banken oder Städte aus Wohnfläche, Baujahr, Lagekoordinaten und Nachbarschaftseinkommen einen erwarteten Kauf- oder Mietpreis in Euro bzw. Dollar berechnen, lösen sie ein Regressionsproblem [@pace1997california].
@@ -44,8 +44,8 @@ Wie sich das überwachte Lernen systematisch vom unüberwachten Lernen der Vorwo
 #### Überwachtes vs. Unüberwachtes Lernen im direkten Vergleich
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
-<img src="/figures/04-orig-supervised-vs-unsupervised.png" class="ml-book-tall" alt="Tabellarische Gegenüberstellung von überwachtem und unüberwachtem Lernen nach Eingabe, Eignung, Vorgehen, Ausgabe, Datenmenge, Trainingsumfeld, Hauptanwendungen sowie Vor- und Nachteilen" style="max-height:224px;width:auto;background:#ffffff;padding:5px;border-radius:6px;" />
-<span style="font-size:0.74rem;line-height:1.25;"><strong>Quelle:</strong> Gegenüberstellung der beiden Lernparadigmen nach S. Gröner &amp; S. Heinecke, <em>Kollege KI</em> (2019) [@groener2019kollege].</span>
+<img src="/diagrams/04-supervised-vs-unsupervised.drawio.svg" class="ml-book-tall" alt="Tabellarische Gegenüberstellung von überwachtem und unüberwachtem Lernen nach Eingabe, Eignung, Vorgehen, Ausgabe, Hauptanwendungen sowie Vor- und Nachteilen" style="max-height:224px;width:auto;border-radius:6px;" />
+<span style="font-size:0.74rem;line-height:1.25;"><strong>Eigene Darstellung</strong> nach S. Gröner &amp; S. Heinecke, <em>Kollege KI</em> (2019) [@groener2019kollege].</span>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
@@ -92,7 +92,7 @@ Nach diesem vierten Kapitel können Sie:
 
 Innerhalb des überwachten Lernens entscheidet allein der **Datentyp der Zielvariable $y$**, welche der beiden Hauptaufgaben vorliegt [@james2023islp]:
 - **Regression (Fokus dieser Vorlesung):** Die Zielgröße $y$ ist ein **stetiger numerischer Wert**, etwa eine Kaltmiete in Euro (`1.180 €`), ein Immobilienwert in Dollar (`245.000 $`), eine Temperatur in Grad Celsius (`18,4 °C`) oder eine Lieferdauer in Minuten. Zwischen zwei Werten sind beliebig feine Zwischenstufen sinnvoll, und ein Vorhersagefehler von `10 €` ist objektiv besser als ein Fehler von `500 €`.
-- **Klassifikation (Fokus von Vorlesung 5):** Die Zielgröße $y$ ist eine **diskrete Kategorie oder Klasse**, etwa *Spam / Kein Spam*, *Kreditrückzahlung ja / nein* oder *Handschriftziffer 0 bis 9*. Dort gibt es kein natürliches „fast richtig zwischen Katze und Hund", sondern Klassenzugehörigkeiten und Wahrscheinlichkeiten; wir starten dazu nächste Woche mit der **Logistischen Regression** als einfachstem linearen Klassifikator.
+- **Klassifikation (Fokus von [Vorlesung 05](/05-ueberwachtes-lernen-klassifikation/)):** Die Zielgröße $y$ ist eine **diskrete Kategorie oder Klasse**, etwa *Spam / Kein Spam*, *Kreditrückzahlung ja / nein* oder *Handschriftziffer 0 bis 9*. Dort gibt es kein natürliches „fast richtig zwischen Katze und Hund", sondern Klassenzugehörigkeiten und Wahrscheinlichkeiten; wir starten dazu nächste Woche mit der **Logistischen Regression** als einfachstem linearen Klassifikator.
 
 Mindestens ebenso wichtig wie die formale Definition ist ein früher Realitätscheck: **Nicht jede Zahlenreihe läßt sich durch Regression sinnvoll vorhersagen.** Ein klassisches Lehrgeld-Beispiel vieler Einsteiger ist der Versuch, den morgigen Aktienkurs allein aus den Kursen der vergangenen Tage per Regression vorherzusagen. Auf historischen Trainingscharts sieht eine solche Kurve oft verblüffend treffsicher aus, weil das Modell schlicht lernt, den heutigen Kurs als Schätzwert für morgen fortzuschreiben. Auf echten zukünftigen Kursänderungen bricht die Prognose jedoch regelmäßig zusammen: In weitgehend effizienten Finanzmärkten sind bekannte Informationen bereits im aktuellen Preis enthalten, so daß kurzfristige Preisänderungen einem nahezu unvorhersagbaren Zufallspfad (*Random Walk*) folgen. Ein Regressionsmodell kann nur dort verallgemeinern, wo zwischen den Merkmalen $X$ und der Zielgröße $y$ ein **stabiler, über die Zeit tragfähiger Zusammenhang** existiert und das Signal stärker ist als das Zufallsrauschen [@domingos2012].
 
@@ -124,18 +124,18 @@ Die Aktienkurs-Warnung aus den Originalfolien kommt bei Studierenden immer sehr 
 
 ### Der überwachte ML-Workflow: Train/Test-Split und die Pflicht zur Baseline
 
-In der Praxis besteht überwachtes Lernen niemals nur aus dem Aufruf `model.fit(X, y)`. Wie das Ablaufdiagramm unten verdeutlicht, beginnt jedes tragfähige Projekt bei der fachlichen Problemformulierung (*ML Problem Framing*), führt über Datensammlung, Bereinigung und explorative Analyse (unser Handwerk aus **Vorlesung 2**) in die Merkmalsaufbereitung (*Feature Engineering*), das Modelltraining und die Evaluation, bevor ein System überhaupt produktiv Vorhersagen ausspielen und überwacht werden darf.
+In der Praxis besteht überwachtes Lernen niemals nur aus dem Aufruf `model.fit(X, y)`. Wie das Ablaufschema unten verdeutlicht, bildet das Training mit offenen Gewichten lediglich **Phase 2** zwischen sauberer Datenarbeit ([Vorlesung 02](/02-grundlagen-data-science/)) samt Datenaufteilung (Phase 1), einmaliger Prüfung mit eingefrorenem Modell auf dem Testtresor (Phase 3, vertieft in [Vorlesung 06](/06-modell-evaluation/)) sowie laufendem Betrieb und Drift-Monitoring (Phase 4: klassisches MLOps in [Vorlesung 06](/06-modell-evaluation/), produktive Agenten-Stacks in [Vorlesung 12](/12-agentic-ai/)).
 
 Damit uns das Modell bei der Evaluation nicht täuscht, gelten ab heute zwei eiserne Spielregeln für den gesamten restlichen Kurs:
 1. **Strikte Trennung in Trainings- und Testdaten (`train_test_split`):** Stellen Sie sich die Vorbereitung auf die theoretische Führerscheinprüfung vor. Wenn der Prüfer Ihnen am Prüfungstag exakt dieselben 30 Übungsbögen vorlegt, die Sie am Vorabend samt Lösungsbuch auswendig gelernt haben, erzielen Sie null Fehlerpunkte, obwohl Sie im echten Straßenverkehr an der ersten ungewohnten Kreuzung scheitern. Genau deshalb legen wir vor **jedem** Training einen Teil der Daten (typischerweise **20 %**) als unberührte **Testmenge** in den Tresor. Das Modell (inklusive jeder Skalierung!) darf ausschließlich auf den **80 % Trainingsdaten** lernen; sein wahres Können beweist es erst auf den ungesehenen Testdaten [@james2023islp].
 2. **Immer zuerst eine triviale Baseline schlagen:** Bevor Sie komplexe Verfahren feiern, berechnen Sie die einfachste denkbare Schätzung ohne jedes Merkmal $X$: Für jedes neue Objekt sagen Sie stur den **Durchschnitt $\bar{y}_{\text{Train}}$ der Trainingszielwerte** voraus (z. B. den mittleren Wohnungspreis aller Trainingswohnungen). Jedes Machine-Learning-Modell, das auf den Testdaten nicht spürbar genauer schätzt als dieser simple Mittelwert, ist für die Praxis wertlos.
 
 :::slides-and-book{minutes="3" subtitle="Workflow & Spielregeln"}
-#### Vom Geschäftsproblem zur ehrlichen Bewertung: Workflow, Split & Baseline
+#### Vom Rohdatensatz zur verläßlichen Bewertung: 4-Phasen-Ablauf, Split & Baseline
 <div class="ml-cols-wide">
 <div class="ml-img-card">
-<img src="/figures/04-orig-ml-workflow.jpeg" alt="End-to-End-Ablaufdiagramm eines Machine-Learning-Projekts von Business Problem und ML Problem Framing über Data Collection, Cleaning, Visualization, Feature Engineering, Model Training und Model Evaluation bis zu Deployment, Predictions, Monitoring und Re-Training" />
-<span><strong>End-to-End-Workflow:</strong> Modelltraining ist nur ein Baustein zwischen Datenarbeit (VL 02), Evaluation (VL 06) und Betrieb (VL 12).</span>
+<img src="/diagrams/06-training-vs-evaluation-ablauf.drawio.svg" alt="Vierteiliges Ablaufdiagramm des überwachten Lernens: 1. Datenaufteilung in Trainings-, Validierungs- und zurückgehaltene Testdaten; 2. Trainingsschleife mit offenen Gewichten und Parameter-Updates; 3. Einmalige Prüfung mit fest eingefrorenen Gewichten auf X_test; 4. Live-Betrieb mit API und Drift-Monitoring" />
+<span><strong>4-Phasen-Ablauf (Part II):</strong> Datenarbeit (VL 02) → Training → eingefrorene Evaluation &amp; MLOps (VL 06) → Betrieb (VL 12).</span>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
@@ -177,7 +177,7 @@ model = LinearRegression().fit(X_train, y_train)
 
 Beachten Sie die Reihenfolge: `train_test_split` steht **vor** jedem `.fit(...)`. Der Parameter `random_state=42` legt dabei den Startwert (*Seed*) des Pseudozufallszahlengenerators fest, so daß die 80/20-Aufteilung bei jedem erneuten Ausführen exakt identisch und damit **reproduzierbar** ausfällt (die Zahl `42` selbst ist technisch beliebig und eine humorvolle Informatik-Konvention nach *Per Anhalter durch die Galaxis*). Der `DummyRegressor(strategy="mean")` speichert lediglich den Mittelwert von `y_train` und dient als nüchterner Maßstab, gegen den sich `LinearRegression` und alle späteren Verfahren auf `X_test, y_test` behaupten müssen.
 
-An dieser Trennung zwischen Übungs- und Prüfungsdaten hängen drei Schlüsselbegriffe, die uns ab sofort durch alle weiteren Vorlesungen begleiten [@domingos2012], [@james2023islp]:
+An dieser Trennung zwischen Übungs- und Prüfungsdaten hängen drei Schlüsselbegriffe, die uns ab sofort durch alle weiteren Vorlesungen begleiten [@domingos2012; @james2023islp]:
 - **Underfitting (*Unteranpassung*):** Wie ein Prüfling, der kaum gelernt hat, ist das Modell **zu einfach gebaut**, um den wahren Zusammenhang der Realität abzubilden; es schneidet schon auf den Trainingsdaten und ebenso auf den Testdaten schwach ab (kaum besser als die Mittelwert-Baseline).
 - **Overfitting (*Überanpassung / Auswendiglernen*):** Wie ein Prüfling, der alte Übungsbögen samt Druckfehlern Wort für Wort auswendig lernt, paßt sich ein zu komplexes Modell an zufällige Ausreißer der Trainingsdaten an; auf den Trainingsdaten glänzt es nahezu fehlerfrei, auf neuen Testdaten bricht es jedoch ein.
 - **Generalisierung (*Verallgemeinerung*):** Das eigentliche Ziel jedes Machine-Learning-Modells: Es erfaßt die zugrundeliegende Gesetzmäßigkeit so treffend, daß es sowohl die Mittelwert-Baseline deutlich schlägt als auch auf **ungesehenen Testdaten** zuverlässige Vorhersagen liefert (wir greifen dieses Spannungsfeld weiter unten bei der Regularisierung sowie in **Vorlesung 5 und 6** vertieft wieder auf).
@@ -268,7 +268,7 @@ In der heutigen Machine-Learning-Praxis begegnen Ihnen drei eng verwandte Fehler
    Der MAE nimmt den Betrag jedes Fehlers und mittelt ihn direkt in der Originaleinheit der Zielgröße (z. B. Euro). Ein Fehler von `200 €` wiegt exakt doppelt so schwer wie ein Fehler von `100 €`. Dadurch ist der MAE **unmittelbar verständlich** und **robust gegenüber einzelnen extremen Ausreißern**.
 2. **Mittlerer quadratischer Fehler (*Mean Squared Error*, MSE):**
    $$\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2$$
-   Die klassische Gauß-Legendre-Verlustfunktion [@legendre1805], [@gauss1809] quadriert jeden Einzelfehler vor dem Aufsummieren und Mitteln und ist die **Standard-Verlustfunktion beim Modelltraining**. Ihre glatte Parabelform mit überall stetiger Ableitung ist für das automatische Lernen aus zwei Gründen entscheidend: Erstens besitzt eine Parabel genau **ein** eindeutiges Tal ohne irreführende Nebenmulden; zweitens hat sie im Gegensatz zum Betrag $\lvert e \rvert$ keinen spitzen Knick bei null, sondern wird zum Minimum hin gleichmäßig immer flacher, so daß der Optimierer an jeder Stelle die genaue Abstiegsrichtung kennt und nahe am Ziel von selbst sanft abbremst. Zugleich bestraft das Quadrieren große Abweichungen überproportional: Ein Fehler von `1.000 €` zählt nicht zehnmal, sondern **hundertmal** so stark wie ein Fehler von `100 €` ($1.000^2 = 1.000.000$ gegen $100^2 = 10.000$).
+   Die klassische Gauß-Legendre-Verlustfunktion [@legendre1805; @gauss1809] quadriert jeden Einzelfehler vor dem Aufsummieren und Mitteln und ist die **Standard-Verlustfunktion beim Modelltraining**. Ihre glatte Parabelform mit überall stetiger Ableitung ist für das automatische Lernen aus zwei Gründen entscheidend: Erstens besitzt eine Parabel genau **ein** eindeutiges Tal ohne irreführende Nebenmulden; zweitens hat sie im Gegensatz zum Betrag $\lvert e \rvert$ keinen spitzen Knick bei null, sondern wird zum Minimum hin gleichmäßig immer flacher, so daß der Optimierer an jeder Stelle die genaue Abstiegsrichtung kennt und nahe am Ziel von selbst sanft abbremst. Zugleich bestraft das Quadrieren große Abweichungen überproportional: Ein Fehler von `1.000 €` zählt nicht zehnmal, sondern **hundertmal** so stark wie ein Fehler von `100 €` ($1.000^2 = 1.000.000$ gegen $100^2 = 10.000$).
 3. **Wurzel des mittleren quadratischen Fehlers (*Root Mean Squared Error*, RMSE):**
    $$\text{RMSE} = \sqrt{\text{MSE}} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2}$$
    Zieht man am Ende die Quadratwurzel aus dem MSE, liegt der Gesamtfehler wieder direkt auf derselben Skala wie die Zielgröße $y$ (etwa Euro, Minuten oder Dollar), behält aber die scharfe Bestrafung großer Einzelfehler bei. Deshalb ist der RMSE neben dem MAE die meistberichtete Evaluationsmetrik in Berichten und Wettbewerben.
@@ -475,7 +475,7 @@ Halten wir den direkten Vierervergleich auch statisch fest (Abbildung 4) und bes
 
 ![Vierer-Panel auf denselben 80 verrauschten Trainingspunkten von sin(x): 1. Lineare Regression als starre Gerade (Train-R2 0,43, wahres Test-R2 0,62, Underfitting); 2. Polynom Grad 4 mit Ridge als glatte Sinusanpassung (Train-R2 0,78, wahres Test-R2 0,98, optimal); 3. k-NN mit k=5 und distance-Gewichtung mit scharfen Zacken durch jeden Rauschpunkt (Train-R2 1,00, wahres Test-R2 0,91, In-Sample-Falle); 4. Entscheidungsbaum max_depth=5 als gezackte Treppenkurve (Train-R2 0,95, wahres Test-R2 0,74)](/figures/04-sinus-modellvergleich.png)
 
-*Abbildung 4: Derselbe Datensatz aus 80 verrauschten Punkten, vier Regressionsmodelle. Nicht das höchste Trainings-$R^2$ (`1,00` unten links) gewinnt, sondern das Modell, das Signal behält und Rauschen ignoriert (`0,98` oben rechts) [@schmidhuber2009compression], [@domingos2012].*
+*Abbildung 4: Derselbe Datensatz aus 80 verrauschten Punkten, vier Regressionsmodelle. Nicht das höchste Trainings-$R^2$ (`1,00` unten links) gewinnt, sondern das Modell, das Signal behält und Rauschen ignoriert (`0,98` oben rechts) [@schmidhuber2009compression; @domingos2012].*
 
 > **Schlüsselerkenntnis (Kernthese des Kurses):** Auf verrauschten Daten *darf* ein gutes Modell gar kein `Train-R² = 1,00` erreichen; wer 100 % der Trainingspunkte exakt trifft, hat das Zufallsrauschen mitgelernt!
 <!-- notes -->
@@ -525,10 +525,10 @@ Die vier Boxen geben Studierenden einen klaren Werkzeugkasten an die Hand: Jedes
 :::
 
 Über diese vier Grundfamilien hinaus begegnen Ihnen in `scikit-learn` und in der Unternehmenspraxis noch vier wichtige Erweiterungen für Regressionsaufgaben:
-- **Support Vector Regression (SVR, eingeführt von Harris Drucker, Vladimir Vapnik u. a., 1997 [@drucker1997svr]):** Statt jeden kleinsten Abstand zu bestrafen, legt SVR einen fehlertoleranten Schlauch der Breite $\varepsilon$ um die Kurve (*$\varepsilon$-insensitive Tube*): Punkte innerhalb des Schlauchs erzeugen gar keinen Fehler; Punkte außerhalb werden nur linear bestraft. Über den sogenannten *Kernel-Trick* (z. B. `SVR(kernel="rbf")`) bildet SVR auch glatte gekrümmte Zusammenhänge wie unsere Sinuskurve sehr präzise und ausreißerrobust ab, benötigt allerdings Merkmalsskalierung und skaliert ab einigen zehntausend Zeilen langsamer als lineare oder baumbasierte Modelle.
-- **Baum-Ensembles (*Random Forest Regressor* & *Gradient Boosting* wie `XGBoost`, `LightGBM`, `HistGradientBoostingRegressor`):** Kombinieren hunderte Entscheidungsbäume so, daß die eckigen Treppenstufen und das Overfitting des Einzelbaums verschwinden; heute der Genauigkeits-Goldstandard auf großen Tabellen (**Vorlesung 5**).
+- **Support Vector Regression (SVR, eingeführt von Harris Drucker, Vladimir Vapnik et al., 1997 [@drucker1997svr]):** Statt jeden kleinsten Abstand zu bestrafen, legt SVR einen fehlertoleranten Schlauch der Breite $\varepsilon$ um die Kurve (*$\varepsilon$-insensitive Tube*): Punkte innerhalb des Schlauchs erzeugen gar keinen Fehler; Punkte außerhalb werden nur linear bestraft. Über den sogenannten *Kernel-Trick* (z. B. `SVR(kernel="rbf")`) bildet SVR auch glatte gekrümmte Zusammenhänge wie unsere Sinuskurve sehr präzise und ausreißerrobust ab, benötigt allerdings Merkmalsskalierung und skaliert ab einigen zehntausend Zeilen langsamer als lineare oder baumbasierte Modelle.
+- **Baum-Ensembles (*Random Forest Regressor* & *Gradient Boosting* wie `XGBoost`, `LightGBM`, `HistGradientBoostingRegressor`):** Kombinieren hunderte Entscheidungsbäume so, daß die eckigen Treppenstufen und das Overfitting des Einzelbaums verschwinden; heute der Genauigkeits-Goldstandard auf großen Tabellen ([Vorlesung 05](/05-ueberwachtes-lernen-klassifikation/)).
 - **Elastic Net & Robuste Regression (`HuberRegressor`):** Elastic Net verbindet Ridge- und Lasso-Strafe; der `HuberRegressor` behandelt kleine Abweichungen quadratisch wie MSE und große Ausreißer ab einer Schwelle linear wie MAE.
-- **Neuronale Netze (*Multi-Layer Perceptrons*, MLP) & Gauß-Prozesse:** Tiefe Netze (**Vorlesung 7**) spielen ihre Stärke bei riesigen Datenmengen sowie Bildern, Audio und Text aus, während *Gaussian Process Regressors* auf kleineren naturwissenschaftlichen Datensätzen zu jedem Schätzwert gleich ein kalibriertes Unsicherheitsintervall mitliefern.
+- **Neuronale Netze (*Multi-Layer Perceptrons*, MLP) & Gauß-Prozesse:** Tiefe Netze ([Vorlesung 07](/07-neuronale-netze/)) spielen ihre Stärke bei riesigen Datenmengen sowie Bildern, Audio und Text aus, während *Gaussian Process Regressors* auf kleineren naturwissenschaftlichen Datensätzen zu jedem Schätzwert gleich ein kalibriertes Unsicherheitsintervall mitliefern.
 
 :::slides-only{layout="section" minutes="0.5"}
 # Multiple Regression & Regularisierung
@@ -574,7 +574,7 @@ Das Beispiel Fläche vs. Zimmerzahl unbedingt kurz durchspielen: Allein betracht
 
 ### Underfitting, Overfitting und die Komplexitätsbremse: Ridge ($L_2$) & Lasso ($L_1$)
 
-Kehren wir mit unserem erweiterten Werkzeugkasten noch einmal zu dem **Prüfungsbeispiel** aus der Einführung zurück und fassen die Grundspannung jedes überwachten Modells im Vergleich zur **Mittelwert-Baseline $\bar{y}$** zusammen (in **Vorlesung 6** vertiefen wir dies mathematisch als *Bias-Varianz-Abwägung* [@domingos2012], [@james2023islp]):
+Kehren wir mit unserem erweiterten Werkzeugkasten noch einmal zu dem **Prüfungsbeispiel** aus der Einführung zurück und fassen die Grundspannung jedes überwachten Modells im Vergleich zur **Mittelwert-Baseline $\bar{y}$** zusammen (in [Vorlesung 06](/06-modell-evaluation/) vertiefen wir dies mathematisch als *Bias-Varianz-Abwägung* [@domingos2012; @james2023islp]):
 - **Mindestlatte Mittelwert-Baseline ($\bar{y}$, $R^2 = 0{,}00$):** Jedes brauchbare Modell muß sowohl auf den Trainingsdaten als auch auf ungesehenen Testdaten spürbar genauer schätzen als der konstante Durchschnittswert.
 - **Underfitting (*Modell zu einfach / zu starr*):** Wie bei jemandem, der kaum für die Prüfung gelernt hat, reicht die Ausdruckskraft des Modells nicht aus, um die wahre Struktur der Realität überhaupt abzubilden (z. B. eine Gerade auf einer Wellenkurve): Trainingsgüte und Testgüte bleiben **beide schwach** und heben sich nur wenig von der Mittelwert-Baseline ab.
 - **Overfitting (*zu viele ungebremste Freiheitsgrade*):** „Viele Freiheitsgrade" bedeutet anschaulich, daß das Modell im Verhältnis zur Anzahl der Trainingspunkte **zu viele frei drehbare Stellschrauben** besitzt (etwa zwölf ungebremste Polynomgewichte $w_1 \dots w_{12}$ für ein Dutzend Datenpunkte oder beliebig tiefe Baumverzweigungen). Wie ein biegsamer Draht windet sich die Kurve mit riesigen, gegeneinander arbeitenden Gewichten ($w_3 = +48.000$, $w_4 = -47.995$) exakt durch jeden einzelnen Zufallspunkt der Übungsbögen: Das Trainings-$R^2$ klettert auf `1,00`, doch auf neuen Testpunkten und an den Rändern bricht die Vorhersage Richtung Baseline (oder sogar darunter, $R^2 < 0$) ein!
@@ -664,7 +664,7 @@ Beachten Sie an $\hat{w}_{\text{Ridge}}$ einen wunderbaren Nebeneffekt von Hoerl
 :::
 
 :::vertiefung{title="Vertiefung 2: Warum erzeugt Lasso (L₁) exakte Nullen, Ridge (L₂) aber nicht?"}
-Man kann die Minimierung von $\text{MSE}(w) + \alpha \lVert w \rVert$ äquivalent als Nebenbedingungsproblem formulieren: *Minimiere den $\text{MSE}(w)$ unter einem festen Gewichtsbudget*, nämlich $w_1^2 + w_2^2 \le t$ bei **Ridge ($L_2$)** bzw. $\lvert w_1 \rvert + \lvert w_2 \rvert \le t$ bei **Lasso ($L_1$)** [@tibshirani1996lasso], [@james2023islp]:
+Man kann die Minimierung von $\text{MSE}(w) + \alpha \lVert w \rVert$ äquivalent als Nebenbedingungsproblem formulieren: *Minimiere den $\text{MSE}(w)$ unter einem festen Gewichtsbudget*, nämlich $w_1^2 + w_2^2 \le t$ bei **Ridge ($L_2$)** bzw. $\lvert w_1 \rvert + \lvert w_2 \rvert \le t$ bei **Lasso ($L_1$)** [@tibshirani1996lasso; @james2023islp]:
 - **Geometrische Sicht:** Die Höhenlinien gleichen Fehlers $\text{MSE}(w) = \text{konst.}$ bilden im $(w_1, w_2)$-Raum konzentrische Ellipsen um das ungebremste OLS-Optimum $\hat{w}_{\text{OLS}}$. Das zulässige Ridge-Budget $w_1^2 + w_2^2 \le t$ ist eine **glatte Kreisscheibe**: Wenn sich die Fehlerellipsen vom OLS-Punkt aus aufblähen, berühren sie den runden Kreisrand fast sicher an einem beliebigen glatten Punkt mit $w_1 \neq 0$ und $w_2 \neq 0$. Das zulässige Lasso-Budget $\lvert w_1 \rvert + \lvert w_2 \rvert \le t$ ist dagegen eine **spitze Raute (Diamant)**, deren Ecken exakt auf den Koordinatenachsen liegen (also bei $(0, \pm t)$ und $(\pm t, 0)$). Trifft eine wachsende Fehlerellipse auf eine solche herausragende Spitze, ist eine der Koordinaten dort **exakt gleich null**!
 - **Gradientensicht:** Die $L_2$-Strafe $\alpha w_j^2$ hat die Ableitung $2\alpha w_j$. Je näher ein Gewicht der Null kommt, desto schwächer wird die Rückstellkraft ($2\alpha \cdot 0{,}001 \approx 0$), so daß das Gewicht sanft abbremst, ohne die Null ganz zu erreichen. Die $L_1$-Strafe $\alpha \lvert w_j \rvert$ besitzt dagegen überall außerhalb der Null eine **konstante Rückstellkraft** $\pm \alpha$: Sobald der Erklärungsbeitrag eines schwachen Merkmals am MSE kleiner ist als die Schwelle $\alpha$, schiebt die konstante Kraft $\alpha$ das Gewicht kompromißlos bis exakt auf `0` und hält es dort fest (*Soft-Thresholding*). *(Kombiniert man in der Praxis beide Strafen $\alpha_1 \lVert w \rVert_1 + \alpha_2 \lVert w \rVert_2^2$, spricht man vom **Elastic Net**, das Gruppen korrelierter Merkmale stabil gemeinsam auswählt.)*
 :::
@@ -682,7 +682,7 @@ Man kann die Minimierung von $\text{MSE}(w) + \alpha \lVert w \rVert$ äquivalen
 
 ### Ausgangslage: Die kalifornischen Immobiliendaten aus Vorlesung 01 modellieren
 
-Erinnern Sie sich an die Kalifornien-Karte aus **Vorlesung 1**, an der wir den Grundunterschied zwischen starren *Wenn-Dann*-Regeln und maschinellem Lernen zum ersten Mal betrachtet haben? An genau diesen Daten entwickeln wir nun Schritt für Schritt ein vollständiges Bewertungsmodell. Der klassische **California-Housing-Datensatz** von **R. Kelley Pace und Ronald P. Barry (1997)** [@pace1997california], erhoben aus der US-Volkszählung von 1990, umfaßt **20.640 Zensus-Blockgruppen** (*Districts*, typischerweise 600 bis 3.000 Einwohner) mit **acht numerischen Eingabemerkmalen**:
+Erinnern Sie sich an die Kalifornien-Karte aus [Vorlesung 01](/01-einfuehrung-und-uebersicht/), an der wir den Grundunterschied zwischen starren *Wenn-Dann*-Regeln und maschinellem Lernen zum ersten Mal betrachtet haben? An genau diesen Daten entwickeln wir nun Schritt für Schritt ein vollständiges Bewertungsmodell. Der klassische **California-Housing-Datensatz** von **R. Kelley Pace und Ronald P. Barry (1997)** [@pace1997california], erhoben aus der US-Volkszählung von 1990, umfaßt **20.640 Zensus-Blockgruppen** (*Districts*, typischerweise 600 bis 3.000 Einwohner) mit **acht numerischen Eingabemerkmalen**:
 - `MedInc`: Mittleres Haushaltseinkommen im Bezirk (in `10.000 $`; ein Wert von `3,87` entspricht `38.700 $` Jahreseinkommen).
 - `HouseAge`: Mittleres Gebäudealter im Bezirk (in Jahren).
 - `AveRooms` und `AveBedrms`: Durchschnittliche Anzahl aller Räume bzw. Schlafzimmer pro Haushalt.
@@ -725,7 +725,7 @@ Ein Blick auf die Trainingsdaten mit den EDA-Werkzeugen aus **Vorlesung 2** enth
 Schöner Bogen zurück in die allererste Vorlesungsstunde: Damals haben wir an genau dieser Kalifornien-Karte gefragt, wie man tausende Regeln durch Lernen ersetzt. Heute bauen wir das echte Modell darauf und sehen zugleich, warum VL 02 (EDA) kein trockenes Vorgeplänkel war!
 :::
 
-### Vier Modellstufen im ehrlichen Testvergleich
+### Vier Modellstufen im systematischen Testvergleich
 
 Bauen wir das Bewertungsmodell nun exakt so auf, wie ein professionelles Data-Science-Team vorgeht, nämlich schrittweise vom trivialen Referenzpunkt bis zum regularisierten nichtlinearen Modell, stets gemessen auf denselben **4.128 ungesehenen Testbezirken**:
 
@@ -767,7 +767,7 @@ Untersuchen wir zum Abschluß in Abbildung 6, **wo** unser Modell gut trifft, **
 
 ![Zweiteilige Grafik zum California-Housing-Testdatensatz: Links Streudiagramm Vorhersage gegen tatsächlichen Hauswert über 4.128 Testbezirke mit enger Punktwolke entlang der grünen Ideallinie; rechts horizontales Balkendiagramm der standardisierten Gewichte für OLS (blau) und Lasso alpha=0,03 (grün), wobei Einkommen stark positiv, Breiten- und Längengrad stark negativ wirken und Lasso AveRooms sowie Population auf null blendet](/figures/04-california-housing-case.png)
 
-*Abbildung 6: Links die Testvorhersagen unseres Modells der Stufe 3 gegen die tatsächlichen Bezirks-Hauswerte; rechts der Einfluß pro $+1$ Standardabweichung im direkten Vergleich zwischen ungebremster multipler Regression (OLS) und Lasso [@tibshirani1996lasso], [@pace1997california].*
+*Abbildung 6: Links die Testvorhersagen unseres Modells der Stufe 3 gegen die tatsächlichen Bezirks-Hauswerte; rechts der Einfluß pro $+1$ Standardabweichung im direkten Vergleich zwischen ungebremster multipler Regression (OLS) und Lasso [@tibshirani1996lasso; @pace1997california].*
 
 > **Ausblick auf Vorlesung 05:** Glatte Polynome kommen bei `Test-R² = 0,70` an ihre natürliche Grenze, weil Immobilienpreise an Küstenlinien und Stadtgrenzen **abrupt springen**; genau dort spielen in VL 05 **Entscheidungsbäume & Ensembles** ihre Stärke aus!
 <!-- notes -->
@@ -777,6 +777,7 @@ Links die Punktwolke entlang der Ideallinie zeigen (inklusive der am rechten Ran
 Den kompletten reproduzierbaren Vier-Stufen-Vergleich setzen Sie in Python in fünfzehn klaren Zeilen um:
 
 ```python
+import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler, PolynomialFeatures
@@ -785,22 +786,25 @@ from sklearn.pipeline import make_pipeline
 from sklearn.metrics import root_mean_squared_error, r2_score
 
 X_tr, X_te, y_tr, y_te = train_test_split(X, y * 100_000, test_size=0.20, random_state=42)
-clean = (X_tr["AveRooms"] < 20) & (X_tr["AveOccup"] < 10)
+clean = (X_tr["AveRooms"] < 25) & (X_tr["AveOccup"] < 15)
 
 ols = LinearRegression().fit(X_tr, y_tr)
 poly_ridge = make_pipeline(
     StandardScaler(), PolynomialFeatures(degree=2, include_bias=False), Ridge(alpha=50.0)
 ).fit(X_tr[clean], y_tr[clean])
+pred_poly = np.clip(poly_ridge.predict(X_te), 15_000, 550_000)
 
 print("OLS Test-R²:", round(r2_score(y_te, ols.predict(X_te)), 3))
-print("Polynom+Ridge Test-RMSE ($):", round(root_mean_squared_error(y_te, poly_ridge.predict(X_te))))
+print("Polynom+Ridge Test-RMSE ($):", round(root_mean_squared_error(y_te, pred_poly)))
 ```
+
+> **Begleitendes `uv`- & Colab-Notebook (Hands-on Regression):** Reproduzieren Sie den gesamten Vier-Stufen-Aufbau, die Residuen-Diagnose sowie den Vergleich OLS vs. Ridge vs. Lasso & `HuberRegressor` selbständig im Übungs-Notebook ([`04_california_housing_regression.ipynb`](/notebooks/exercises/04_california_housing_regression.ipynb) · [In Google Colab öffnen](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/exercises/04_california_housing_regression.ipynb)) und vergleichen Sie Ihre Ergebnisse mit der Musterlösung ([`04_california_housing_regression_loesung.ipynb`](/notebooks/solutions/04_california_housing_regression_loesung.ipynb) · [Lösung in Colab](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/solutions/04_california_housing_regression_loesung.ipynb)). Lokal genügt im Projektverzeichnis `uv sync && uv run jupyter lab`.
 
 ---
 
-## Zusammenfassung und Ausblick
+## Zusammenfassung
 
-*Stufe 2/3: Synthese, Praxisregeln, Selbsttest & Brücke in die nächsten Wochen*
+*Stufe 2: Synthese & Praxisregeln*
 
 :::slides-only{layout="section" minutes="0.5"}
 # Zusammenfassung & Ausblick
@@ -824,7 +828,7 @@ Nehmen Sie für jedes zukünftige Regressionsprojekt diese fünf kompakten Leitp
 5. **Koeffizienten stets im Verbund (*ceteris paribus*) und nicht kausal lesen**
    *Problem:* Bei korrelierten Spalten kippen OLS-Vorzeichen scheinbar widersprüchlich um, oder Vorhersagegewichte werden als ursächliche Stellhebel mißdeutet. *Praxisregel:* Prüfen Sie Korrelationen vorab, stabilisieren Sie Gewichte mit Ridge oder Lasso und ziehen Sie kausale Schlüsse nur mit Fachexperimenten (A/B-Tests).
 
-:::slides-only{minutes="3" subtitle="Für die Praxis"}
+:::slides-only{minutes="3" subtitle="Zusammenfassung · Für die Praxis"}
 ### 5 Praxisregeln für jedes Regressionsprojekt
 1. **Split & Baseline zuerst:** Vor jedem Training `train_test_split` ziehen und den Testfehler des simplen Mittelwerts $\bar{y}_{\text{Train}}$ als Mindestlatte berechnen.
 2. **Loss bewußt wählen:** **MSE/RMSE**, wenn große Einzelfehler stark zählen sollen; **MAE** (oder *Huber*), wenn Ausreißer in den Daten stecken.
@@ -832,50 +836,31 @@ Nehmen Sie für jedes zukünftige Regressionsprojekt diese fünf kompakten Leitp
 4. **Immer in einer `Pipeline` skalieren:** Vor Gradient Descent, k-NN, Ridge und Lasso gehört `StandardScaler()` zwingend vor das Modell (*nur auf `X_train` gefittet!*).
 5. **Gewichte vorsichtig deuten:** $w_j$ gilt nur *ceteris paribus* im Merkmalsverbund und beweist für sich allein **keine Kausalität**.
 
-> **Merksatz:** Ein sauberes lineares oder regularisiertes Modell mit ehrlichem Test-Split schlägt in der Praxis fast immer ein komplexes Modell ohne saubere Evaluation!
+> **Merksatz:** Ein sauberes lineares oder regularisiertes Modell mit sauberem Test-Split schlägt in der Praxis fast immer ein komplexes Modell ohne systematische Evaluation!
 <!-- notes -->
 Diese fünf Punkte sind die direkte Checkliste für das eigene Semesterprojekt der Studierenden, sobald eine numerische Zielgröße geschätzt werden soll.
 :::
 
-### Selbsttest und Übungen
+---
 
-**Stufe 1: Verständnisfragen (ohne Code beantwortbar)**
-1. Ein Kollege trainiert einen `KNeighborsRegressor(n_neighbors=3, weights="distance")` auf 200 historischen Filialumsätzen, berechnet direkt danach `r2_score(y, model.predict(X))` auf denselben 200 Filialen und jubelt über `R² = 1,00`. Erklären Sie ihm in zwei Sätzen, warum dieses Ergebnis wertlos ist und was er stattdessen messen muß.
-2. Sie schätzen Lieferzeiten von Paketen. An 99 % der Tage liegen die Fahrzeiten zwischen 15 und 50 Minuten, doch an drei Wintertagen steckten Lieferwagen wegen Autobahnsperrungen 9 Stunden (540 Minuten) fest. Wie unterscheiden sich eine auf **MSE** und eine auf **MAE** trainierte Regressionsgerade, und welche Kennzahl bildet die typische Alltagslieferzeit besser ab?
-3. Beim Training mit Gradient Descent springt Ihr MSE-Verlust nach fünf Epochen von `1.200` über `48.000` und `9.400.000` auf `inf`. Welche beiden Ursachen prüfen Sie als allererstes?
+## Ausblick
 
-**Stufe 2: Anwendungs- und Interpretationsaufgaben**
-4. Im California-Housing-Modell der Stufe 2 (multiple Regression auf standardisierten Merkmalen) hatte `AveBedrms` (Schlafzimmer pro Haushalt) ein Gewicht von `+33,9 Tsd. $`, `AveRooms` (Gesamträume pro Haushalt) dagegen `-29,4 Tsd. $`. Warum bedeutet das negative Vorzeichen **nicht**, daß größere Häuser in Kalifornien billiger sind, und warum verschwindet `AveRooms` bei Lasso ($\alpha = 0{,}03$) auf `0,0`?
-5. Öffnen Sie das interaktive Sinuskurven-Experiment (oder `notebooks/marimo/04_regression_sinus_gradient.py`), stellen Sie *Polynom-Regression* auf Grad $d = 12$ mit $\alpha = 0{,}00$ und erhöhen Sie anschließend die Ridge-Bremse schrittweise von `0,00` über `0,10` auf `2,00`. Notieren Sie, wie sich **Train-$R^2$** und **wahres Test-$R^2$** gegenläufig bewegen!
-
-**Stufe 3: Vertiefungs-Challenge**
-6. Laden Sie den California-Housing-Datensatz in Python und ersetzen Sie in unserem Vier-Stufen-Skript `LinearRegression()` einmal durch `HuberRegressor()` (der kleine Fehler quadratisch wie MSE und große Ausreißer linear wie MAE behandelt) sowie einmal durch `Lasso(alpha=0.05)` auf den 44 standardisierten Polynommerkmalen zweiten Grades. Wie viele der 44 Interaktions- und Quadratterme behält Lasso ungleich null, und welches Test-$R^2$ erreicht dieses ausgedünnte Modell?
-
-:::vertiefung{title="Lösungshinweise zum Selbsttest"}
-- **Zu 1:** Bei `weights="distance"` erhält jeder Trainingspunkt bei einer Abfrage an seiner eigenen Position wegen Distanz $0$ das volle Gewicht $1/\max(0,\varepsilon)$ und reproduziert exakt seinen eigenen Wert $y_i$, einschließlich jedes Zufallsfehlers (`Train-R² = 1,00` per Konstruktion!). Die wahre Prognosegüte zeigt sich erst nach einem vorab gezogenen `train_test_split` auf ungesehenen Testfilialen.
-- **Zu 2:** Im MSE wiegt eine Abweichung von `500 Minuten` mit $500^2 = 250.000\,\text{Min}^2$ tausendmal schwerer als eine normale Abweichung von `15,8 Minuten` ($250\,\text{Min}^2$), zieht die Vorhersage also spürbar nach oben. Eine MAE-Regression orientiert sich am bedingten Median und bildet die reguläre Alltagslieferzeit deutlich robuster ab.
-- **Zu 3:** Erstens ist die **Lernrate $\eta$ zu groß** gewählt (Überschießen über das Parabeltal mit Aufschaukeln); zweitens wurde häufig vergessen, die Eingabemerkmale vorab mit `StandardScaler` zu skalieren, so daß Merkmale im Zehnertausender-Bereich riesige Gradienten erzeugen.
-- **Zu 4:** Wegen der *ceteris-paribus*-Bedingung mißt das Gewicht von `AveRooms` die Änderung *bei festgehaltener Schlafzimmerzahl und festgehaltenem Einkommen* (und umgekehrt); weil beide Spalten stark miteinander korrelieren (Multikollinearität), teilen sie ihr Signal mit entgegengesetzten Vorzeichen künstlich auf. Lasso streicht die redundante Spalte `AveRooms` exakt auf null und bündelt die Information stabil.
-- **Zu 5:** Bei $d = 12, \alpha = 0$ schmiegt sich das Polynom enger an Rauschpunkte (höheres Train-$R^2$, niedrigeres Test-$R^2$ durch Randschwingungen). Mit Einschalten von $\alpha = 0{,}10$ bis `2,00` sinkt das Train-$R^2$ leicht ab, während das **wahre Test-$R^2$ deutlich ansteigt**, weil die geschrumpften Gewichte das Überschwingen glätten.
-- **Zu 6:** Auf den 44 standardisierten Polynomtermen streicht `Lasso(alpha=0.05)` rund zwei Drittel aller Terme exakt auf null (es verbleiben vor allem `MedInc`, `Latitude`, `Longitude`, `HouseAge` sowie wenige Schlüsselinteraktionen wie `Latitude * Longitude` und `MedInc²`) und erreicht dennoch ein Test-$R^2$ von rund `0,65–0,67` bei dramatisch einfacherer Interpretierbarkeit.
-:::
-
-### Ausblick: Adaptive Optimierer (Adam), Quantilregression und die Brücke zu Vorlesung 05
+*Über Vorlesungsniveau hinaus & Brücke zu Vorlesung 05*
 
 Über das heutige Fundament hinaus führen drei spannende Linien direkt in Forschung, Unternehmenspraxis und unsere kommenden Kapitel:
-- **Von einfachem Gradient Descent zu Adam im Deep Learning (Vorlesung 7 & 10):** Eine einzige feste Lernrate $\eta$ für sämtliche Gewichte stößt in tiefen neuronalen Netzen rasch an Grenzen, weil manche Schichten steile und andere extrem flache Gradienten aufweisen. **Diederik P. Kingma und Jimmy Ba** stellten deshalb **2015** auf der International Conference on Learning Representations (ICLR) den Algorithmus **Adam (*Adaptive Moment Estimation*)** vor [@kingma2015adam]: Adam merkt sich für jedes einzelne Gewicht sowohl einen gleitenden Durchschnitt vergangener Richtungen (*Momentum*, wie eine schwere Kugel, die Schwung behält und in engen Schluchten weniger zittert) als auch die typische Größe vergangener Gradienten und paßt die effektive Schrittweite **pro Gewicht automatisch** an. Mit weit über hunderttausend Zitationen ist Adam (bzw. *AdamW* mit entkoppeltem $L_2$-Weight-Decay) heute der Standard-Optimierer beim Training fast aller tiefen Netze und großen Sprachmodelle.
+- **Von einfachem Gradient Descent zu Adam im Deep Learning ([Vorlesung 07](/07-neuronale-netze/) & [Vorlesung 10](/10-sequenzen-transformer-llm/)):** Eine einzige feste Lernrate $\eta$ für sämtliche Gewichte stößt in tiefen neuronalen Netzen rasch an Grenzen, weil manche Schichten steile und andere extrem flache Gradienten aufweisen. **Diederik P. Kingma und Jimmy Ba** stellten deshalb **2015** auf der International Conference on Learning Representations (ICLR) den Algorithmus **Adam (*Adaptive Moment Estimation*)** vor [@kingma2015adam]: Adam merkt sich für jedes einzelne Gewicht sowohl einen gleitenden Durchschnitt vergangener Richtungen (*Momentum*, wie eine schwere Kugel, die Schwung behält und in engen Schluchten weniger zittert) als auch die typische Größe vergangener Gradienten und paßt die effektive Schrittweite **pro Gewicht automatisch** an. Mit weit über hunderttausend Zitationen ist Adam (bzw. *AdamW* mit entkoppeltem $L_2$-Weight-Decay) heute der Standard-Optimierer beim Training fast aller tiefen Netze und großen Sprachmodelle.
 - **Intervalle statt Punktzahlen (*Quantilregression*):** In Logistik, Finanzrisiko oder Energiehandel reicht ein einzelner erwarteter Mittelwert $\hat{y}$ oft nicht aus; ein Netzbetreiber muß wissen, welcher Spitzenbedarf mit **95 % Wahrscheinlichkeit nicht überschritten** wird. Durch eine leicht asymmetrische Betrags-Verlustfunktion (*Pinball Loss*) schätzt die **Quantilregression** direkt das 10-%- und 90-%-Quantil und liefert damit belastbare Unsicherheitsbänder statt bloßer Punktschätzungen.
-- **Wie geht es nächste Woche in Vorlesung 05 weiter?** Heute war die Zielgröße $y$ eine kontinuierliche Zahl. In **Vorlesung 5 (Überwachtes Lernen II: Klassifikation, Entscheidungsbäume & Ensembles)** wechseln wir zur Vorhersage diskreter Entscheidungen (*Kauf / Kein Kauf*, *Kreditausfall ja / nein*, *Krankheit erkannt / nicht erkannt*). Wir knüpfen dabei nahtlos an Ihre heutige Geradengleichung $w^\top x + b$ an: Indem wir sie durch eine S-förmige Sigmoid-Funktion in eine Wahrscheinlichkeit zwischen `0` und `1` übersetzen, entsteht die **Logistische Regression** als einfachster linearer Klassifikator. Und genau wie heute an der Sinuskurve werden wir anschließend alle wichtigen **Klassifikationsfamilien** (Logistische Regression, k-NN, Entscheidungsbäume, **Random Forests** und **Gradient Boosting**) anschaulich gegeneinander antreten lassen, auch auf tabellarischen Daten, bei denen Baum-Ensembles die glatten Polynome aus unserer heutigen Case Study noch einmal deutlich übertreffen!
+- **Wie geht es nächste Woche in [Vorlesung 05](/05-ueberwachtes-lernen-klassifikation/) weiter?** Heute war die Zielgröße $y$ eine kontinuierliche Zahl. In [Vorlesung 05 (Überwachtes Lernen II: Klassifikation, Entscheidungsbäume & Ensembles)](/05-ueberwachtes-lernen-klassifikation/) wechseln wir zur Vorhersage diskreter Entscheidungen (*Kauf / Kein Kauf*, *Kreditausfall ja / nein*, *Krankheit erkannt / nicht erkannt*). Wir knüpfen dabei nahtlos an Ihre heutige Geradengleichung $w^\top x + b$ an: Indem wir sie durch eine S-förmige Sigmoid-Funktion in eine Wahrscheinlichkeit zwischen `0` und `1` übersetzen, entsteht die **Logistische Regression** als einfachster linearer Klassifikator. Und genau wie heute an der Sinuskurve werden wir anschließend alle wichtigen **Klassifikationsfamilien** (Logistische Regression, k-NN, Entscheidungsbäume, **Random Forests** und **Gradient Boosting**) anschaulich gegeneinander antreten lassen, auch auf tabellarischen Daten, bei denen Baum-Ensembles die glatten Polynome aus unserer heutigen Case Study noch einmal deutlich übertreffen!
 
-:::slides-only{minutes="3" subtitle="Synthese & Brücke zu VL 05"}
-### Zusammenfassung & Ausblick auf Vorlesung 05 (Klassifikation)
+:::slides-only{minutes="3" subtitle="Ausblick & Brücke zu VL 05"}
+### Ausblick: Adam, Quantilregression & Vorlesung 05 (Klassifikation)
 <div class="ml-cols">
 <div class="ml-card">
-<strong>Was Sie aus VL 04 mitnehmen</strong>
+<strong>Über Vorlesungsniveau hinaus</strong>
 <ul>
-<li><strong>Der universelle Lernzyklus:</strong> Vorhersage <code>ŷ</code> → Verlust <code>L</code> (MSE/MAE) → Korrektur per <strong>Gradient Descent</strong> (Lernrate <code>η</code>).</li>
-<li><strong>Generalisierung vor In-Sample-Glanz:</strong> Train/Test-Split, Mittelwert-Baseline und <strong>Ridge (L<sub>2</sub>) / Lasso (L<sub>1</sub>)</strong> schützen vor dem Auswendiglernen von Rauschen.</li>
-<li><strong>Blick voraus ins Deep Learning (VL 07):</strong> Aus Gradient Descent + L<sub>2</sub> wird dort <strong>Adam</strong> [@kingma2015adam] + <em>Weight Decay</em>!</li>
+<li><strong>Adaptive Optimierer (Adam / AdamW, VL 07 &amp; 10):</strong> Automatische Schrittweite pro Gewicht + Momentum &amp; entkoppeltes Weight Decay [@kingma2015adam].</li>
+<li><strong>Quantilregression (<em>Pinball Loss</em>):</strong> Schätzt statt eines einzelnen Mittelwerts direkt 10-%- und 90-%-Unsicherheitsbänder.</li>
+<li><strong>Blick voraus ins Deep Learning:</strong> Dieselbe Schleife aus Loss + Gradient Descent trainiert später Millionen Gewichte.</li>
 </ul>
 </div>
 <div class="ml-card">
@@ -895,13 +880,42 @@ Den nahtlosen Übergang zu Vorlesung 05 betonen: Nichts von heute war „nur fü
 
 ---
 
+## Selbsttest und Übungen
+
+*Stufe 1 bis 3: Verständnis, Anwendung & Vertiefungs-Challenge*
+
+**Stufe 1: Verständnisfragen (ohne Code beantwortbar)**
+1. Ein Kollege trainiert einen `KNeighborsRegressor(n_neighbors=3, weights="distance")` auf 200 historischen Filialumsätzen, berechnet direkt danach `r2_score(y, model.predict(X))` auf denselben 200 Filialen und jubelt über `R² = 1,00`. Erklären Sie ihm in zwei Sätzen, warum dieses Ergebnis wertlos ist und was er stattdessen messen muß.
+2. Sie schätzen Lieferzeiten von Paketen. An 99 % der Tage liegen die Fahrzeiten zwischen 15 und 50 Minuten, doch an drei Wintertagen steckten Lieferwagen wegen Autobahnsperrungen 9 Stunden (540 Minuten) fest. Wie unterscheiden sich eine auf **MSE** und eine auf **MAE** trainierte Regressionsgerade, und welche Kennzahl bildet die typische Alltagslieferzeit besser ab?
+3. Beim Training mit Gradient Descent springt Ihr MSE-Verlust nach fünf Epochen von `1.200` über `48.000` und `9.400.000` auf `inf`. Welche beiden Ursachen prüfen Sie als allererstes?
+
+**Stufe 2: Anwendungs- und Interpretationsaufgaben**
+4. Im California-Housing-Modell der Stufe 2 (multiple Regression auf standardisierten Merkmalen) hatte `AveBedrms` (Schlafzimmer pro Haushalt) ein Gewicht von `+33,9 Tsd. $`, `AveRooms` (Gesamträume pro Haushalt) dagegen `-29,4 Tsd. $`. Warum bedeutet das negative Vorzeichen **nicht**, daß größere Häuser in Kalifornien billiger sind, und warum verschwindet `AveRooms` bei Lasso ($\alpha = 0{,}03$) auf `0,0`?
+5. Öffnen Sie das interaktive Sinuskurven-Experiment (oder `notebooks/marimo/04_regression_sinus_gradient.py`), stellen Sie *Polynom-Regression* auf Grad $d = 12$ mit $\alpha = 0{,}00$ und erhöhen Sie anschließend die Ridge-Bremse schrittweise von `0,00` über `0,10` auf `2,00`. Notieren Sie, wie sich **Train-$R^2$** und **wahres Test-$R^2$** gegenläufig bewegen!
+
+**Stufe 3: Vertiefungs-Challenge**
+6. Öffnen Sie das Begleit-Notebook [`04_california_housing_regression.ipynb`](/notebooks/exercises/04_california_housing_regression.ipynb) und ersetzen Sie in unserem Vier-Stufen-Skript `LinearRegression()` einmal durch `HuberRegressor()` (der kleine Fehler quadratisch wie MSE und große Ausreißer linear wie MAE behandelt) sowie einmal durch `Lasso(alpha=0.05)` auf den 44 standardisierten Polynommerkmalen zweiten Grades. Wie viele der 44 Interaktions- und Quadratterme behält Lasso ungleich null, und welches Test-$R^2$ erreicht dieses ausgedünnte Modell?
+
+:::vertiefung{title="Lösungshinweise zum Selbsttest (alle 6 Aufgaben)"}
+- **Zu 1:** Bei `weights="distance"` erhält jeder Trainingspunkt bei einer Abfrage an seiner eigenen Position wegen Distanz $0$ das volle Gewicht $1/\max(0,\varepsilon)$ und reproduziert exakt seinen eigenen Wert $y_i$, einschließlich jedes Zufallsfehlers (`Train-R² = 1,00` per Konstruktion!). Die wahre Prognosegüte zeigt sich erst nach einem vorab gezogenen `train_test_split` auf ungesehenen Testfilialen.
+- **Zu 2:** Im MSE wiegt eine Abweichung von `500 Minuten` mit $500^2 = 250.000\,\text{Min}^2$ tausendmal schwerer als eine normale Abweichung von `15,8 Minuten` ($250\,\text{Min}^2$), zieht die Vorhersage also spürbar nach oben. Eine MAE-Regression orientiert sich am bedingten Median und bildet die reguläre Alltagslieferzeit deutlich robuster ab.
+- **Zu 3:** Erstens ist die **Lernrate $\eta$ zu groß** gewählt (Überschießen über das Parabeltal mit Aufschaukeln); zweitens wurde häufig vergessen, die Eingabemerkmale vorab mit `StandardScaler` zu skalieren, so daß Merkmale im Zehnertausender-Bereich riesige Gradienten erzeugen.
+- **Zu 4:** Wegen der *ceteris-paribus*-Bedingung mißt das Gewicht von `AveRooms` die Änderung *bei festgehaltener Schlafzimmerzahl und festgehaltenem Einkommen* (und umgekehrt); weil beide Spalten stark miteinander korrelieren (Multikollinearität), teilen sie ihr Signal mit entgegengesetzten Vorzeichen künstlich auf. Lasso streicht die redundante Spalte `AveRooms` exakt auf null und bündelt die Information stabil.
+- **Zu 5:** Bei $d = 12, \alpha = 0$ schmiegt sich das Polynom enger an Rauschpunkte (höheres Train-$R^2$, niedrigeres Test-$R^2$ durch Randschwingungen). Mit Einschalten von $\alpha = 0{,}10$ bis `2,00` sinkt das Train-$R^2$ leicht ab, während das **wahre Test-$R^2$ deutlich ansteigt**, weil die geschrumpften Gewichte das Überschwingen glätten.
+- **Zu 6:** Auf den 44 standardisierten Polynomtermen streicht `Lasso(alpha=0.05)` rund zwei Drittel aller Terme exakt auf null (es verbleiben vor allem `MedInc`, `Latitude`, `Longitude`, `HouseAge` sowie wenige Schlüsselinteraktionen wie `Latitude * Longitude` und `MedInc²`) und erreicht dennoch ein Test-$R^2$ von rund `0,65–0,67` bei dramatisch einfacherer Interpretierbarkeit (vollständiger Code in [`04_california_housing_regression_loesung.ipynb`](/notebooks/solutions/04_california_housing_regression_loesung.ipynb)).
+:::
+
+---
+
 ## Literatur und weitere Links
 
 *Stufe 2/3: Vertiefende Primärquellen, Lehrbücher & interaktive Ressourcen*
 
+### Literaturverzeichnis
+
 <!-- bibliography -->
 
-### Kommentierte Leseempfehlungen für Studierende
+### Kommentierte Leseempfehlungen & weitere Links
 
 - **G. James, D. Witten, T. Hastie, R. Tibshirani & J. Taylor (2023), *An Introduction to Statistical Learning with Applications in Python (ISLP)*, Kapitel 3 (*Linear Regression*) & Kapitel 6 (*Linear Model Selection and Regularization*) [@james2023islp]:** Das weltweit führende, auf `statlearning.com` kostenlos verfügbare Einführungslehrbuch; erklärt einfache und multiple Regression, $R^2$, Interaktionsterme, Multikollinearität sowie die Geometrie von Ridge und Lasso mit klaren Grafiken und direkt ausführbarem Python-Code.
 - **P. Domingos (2012), *A Few Useful Things to Know about Machine Learning* [@domingos2012]:** Zwölf zeitlose Seiten über die zentrale Rolle von Generalisierung, Overfitting und das Zusammenspiel aus *Representation + Evaluation (Loss) + Optimization (Gradient Descent)*.

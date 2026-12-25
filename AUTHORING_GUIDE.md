@@ -157,7 +157,8 @@ Vortragsnotiz: Mit der Prüfungs-Analogie starten (Altklausuren auswendig lernen
 | **Takeaway-Boxen** | Präzise, fachlich exakte Kernaussage (Ursache und Wirkung nicht verwechseln, keine abgebrochenen Formel-Reste in Klammern, klare Zeilenumbrüche bei mehreren Punkten). |
 | **Aufbau-Serien (`1/n..n/n`)** | Alle Folientitel der Serie müssen **einzeilig** bleiben und das linke Hauptdiagramm exakt an derselben X/Y-Position verankert sein (kein vertikales Springen beim Durchklicken). |
 | **Case-Study-Ergebnisse** | Zu jeder Fallstudie gehören 1–2 eigene Folien mit sichtbarem Demo- oder Meßergebnis (z. B. Vorher/Nachher bei Guardrails, Eval-Report oder Modell-Output). |
-| **Literatur-Folien** | Gesammelt am Ende des Decks auf **maximal 2 kompakten Folien** (keine doppelten Zwischen-Literaturfolien). |
+| **Übergangsfolien** | Einheitliche Abschnittstrenner (`:::slides-only{layout="section" minutes="0.5"}`) bei **allen `H2 → H2`-Übergängen** (*Kurze Einführung*, *Detaillierung*, *Case Study*, *Zusammenfassung*, *Ausblick*) sowie bei **großen `H3 → H3`-Themenwechseln** innerhalb der Detaillierung. |
+| **Literatur-Folien** | Gesammelt am Ende des Decks auf **maximal 2 kompakten Folien** unter dem Titel **`Verwendete Quellen`** (ohne „(IEEE)“; keine doppelten Zwischen-Literaturfolien). |
 | **SVG & Diagramme** | Beamer-taugliche Schriftgrößen, keine abgeschnittenen Labels, Pfeile *hinter* Knoten rendern, sinnvolle Zeilenumbrüche (nicht vor Klammern/Relativsätzen), Pfeilrichtungen und Logik nach dem Rendern visuell prüfen. Wo ein echter technischer Schaltplan das Verständnis trägt, Schaltplan und Kurz-Erklärung kombinieren. |
 | **Interaktive Labore** | Immer direkt am Ende der *zugehörigen* Case Study einbetten (keine späteren Fallstudien vorwegnehmen). Schritte bei **`1`** beginnen (nicht `0`), jeden Tab mit 1–3 Sätzen erklären (*was passiert und was lernt man?*) und in jedem Schritt eine explizite **„Sichtbarer Output“-Box** zeigen. |
 | **Webbook-Hierarchie & Selbsttest** | Lückenlose Überschriften-Hierarchie (niemals `3.1` ohne vorheriges `3.`). Selbsttest einheitlich mit **Stufe 1 / Stufe 2 / Stufe 3** und Lösungshinweisen im Block `:::vertiefung{title="Lösungshinweise zum Selbsttest (alle 5 Aufgaben)"}` (kein rohes `<details>`). |
@@ -262,9 +263,9 @@ Vortragsnotiz: Mit der Prüfungs-Analogie starten (Altklausuren auswendig lernen
 
 ---
 
-## 5. Verbindliche Kapitelstruktur (6 Abschnitte + 4 Anhänge)
+## 5. Verbindliche Kapitelstruktur (8 Abschnitte + 4 Anhänge)
 
-Jede der 13 Vorlesungen folgt derselben 6-Abschnitte-Struktur mit sanft steigender Tiefe
+Jede der 13 Vorlesungen folgt derselben klaren 8-Abschnitte-Struktur mit sanft steigender Tiefe
 (*Stufe 1 Einstieg → Stufe 2 Anwendung → Stufe 3 optionale Vertiefung*):
 
 1. **Übersicht und Relevanz**
@@ -285,22 +286,29 @@ Jede der 13 Vorlesungen folgt derselben 6-Abschnitte-Struktur mit sanft steigend
    vollständigem Open-Source-Code. Fokus auf **Entscheidungen und Trade-offs** (Metrik,
    Fehlerkosten, Fallstricke), verknüpft mit interaktivem Browser-Labor und/oder `uv`-Notebook
    (`.ipynb` Übung + Lösung).
-5. **Zusammenfassung und Ausblick**
-   - **Kernaussagen für die Praxis** (Format zwischen den Kapiteln bewußt variieren:
-     *Entscheidungs-Kompaß*, *Mythos vs. Realität*, *Praxis-Checkliste* oder *Kernprinzipien*).
-   - **Selbsttest und Übungen** (**Stufe 1** Verständnisfragen, **Stufe 2** Anwendungsaufgaben
-     mit Notebook-Bezug, **Stufe 3** vertiefende Challenge; Lösungshinweise in
-     `:::vertiefung{title="Lösungshinweise zum Selbsttest (alle 5 Aufgaben)"}` sowie
-     Code-Lösungen in `notebooks/solutions/`).
-   - **Ausblick** (über Vorlesungsniveau hinaus: offene Forschungsfragen, aktuelle arXiv-Arbeiten,
-     Vorwärtsverweis auf kommende Wochen).
-6. **Literatur und weitere Links**
-   Nummeriertes IEEE-Literaturverzeichnis aus `references.bib` (mit je 1 Satz, warum und für wen
-   sich die Lektüre lohnt) plus kuratierte, geprüfte Videos, interaktive Browser-Demos und
-   Repositories.
+5. **Zusammenfassung** (`## Zusammenfassung`)
+   Kernaussagen für die Praxis — eigenständiges Kapitel ohne doppeltes „Zusammenfassung:“-Präfix
+   in Unterüberschriften (Format zwischen den Kapiteln bewußt variieren: *Praxis-Checkliste*,
+   *Entscheidungs-Kompaß*, *Mythos vs. Realität* oder *Kernprinzipien*).
+6. **Ausblick** (`## Ausblick`)
+   Eigenständiges Kapitel *über Vorlesungsniveau hinaus* (offene Forschungsfragen, aktuelle
+   arXiv-Arbeiten und Vorwärtsverweis auf die nächste Vorlesung; auf den Folien als eigene
+   Schlußfolie getrennt von der Zusammenfassung).
+7. **Selbsttest und Übungen** (`## Selbsttest und Übungen`)
+   Immer als eigener Abschnitt am Kapitelende vor dem Literaturverzeichnis (**Stufe 1**
+   Verständnisfragen, **Stufe 2** Anwendungsaufgaben mit Notebook-Bezug, **Stufe 3** vertiefende
+   Challenge; Lösungshinweise in
+   `:::vertiefung{title="Lösungshinweise zum Selbsttest (alle N Aufgaben)"}` sowie
+   Code-Lösungen in `notebooks/solutions/`).
+8. **Literatur und weitere Links** (`## Literatur und weitere Links`)
+   Einheitliche Unterüberschrift **`### Literaturverzeichnis`** (ohne „(IEEE)“; automatisch
+   nummeriertes IEEE-Literaturverzeichnis aus `references.bib`) plus
+   **`### Kommentierte Leseempfehlungen & weitere Links`** (je 1 Satz, warum und für wen sich die
+   Lektüre lohnt, sowie kuratierte Videos, interaktive Browser-Demos und Repositories).
 
-*Slide-Blöcke decken Abschnitte 1 bis 4 sowie das Wesentliche aus Abschnitt 5 ab (Abschnitt 6 und
-Selbsttests bleiben im Webbook; die kompakten IEEE-Quellen stehen auf maximal 2 Schlußfolien).*
+*Slide-Blöcke decken Abschnitte 1 bis 6 ab (Abschnitte 7 und 8 — Selbsttest sowie vollständiges
+Literaturverzeichnis — bleiben im Webbook; die kompakten Quellen stehen auf maximal 2 Schlußfolien
+unter `# Verwendete Quellen`).*
 
 ### Anhang (`lectures/de/anhang-*.md`)
 - **Anhang A: Python, Notebooks & Marimo** (Einführung + Vertiefung zu Python/DataFrames/Plots/Marimo + Links zu umfangreichen Kursen)
@@ -464,9 +472,14 @@ aus, bis sämtliche Builds und Prüfungen mit null Fehlern durchlaufen**:
   `scripts/check` offene `[ZITAT-PRÜFEN]`-Marker als menschliche Prüfliste; im Release-Modus
   (`scripts/check --strict`) scheitert jeder ungelöste `[ZITAT-PRÜFEN]`-Marker, sofern das Zitat
   nicht in `research/verified-quotes.md` bestätigt oder freigegeben wurde.
-- **Grafiken, Glossar & Links:** Jede Grafik hat Quellskript oder Lizenzangabe, deutsche
-  Bildunterschrift und Alt-Text; Begriffe konsistent mit `glossary.md`; externe Links werden mit
-  `scripts/check --check-links` lokal (mit Netzwerk) sowie automatisch in GitHub Actions geprüft.
+- **Grafiken, Glossar, Stil & Links:** Jede Grafik hat Quellskript oder Lizenzangabe, deutsche
+  Bildunterschrift und Alt-Text; Begriffe konsistent mit `glossary.md`; `scripts/check.mjs` prüft
+  zudem deterministisch auf `u. a.`, `pip install`, `(IEEE)` in Literatur-Überschriften, die
+  verbindliche Kapitel-Reihenfolge (*`## Zusammenfassung` → `## Ausblick` → `## Selbsttest und Übungen` → `## Literatur und weitere Links`*), häufige
+  Neue-Rechtschreibungs-Fallen, verbotene `NC`/`ND`-Lizenzmarker, Zeitstempel/Füllwörter
+  (`(Stand 202x)`, `ehrlicher Test`) sowie tote interne Kapitel-/Anhangs-Links; externe Links
+  werden mit `scripts/check --check-links` lokal (mit Netzwerk) sowie automatisch in GitHub Actions
+  geprüft.
 
 ---
 
