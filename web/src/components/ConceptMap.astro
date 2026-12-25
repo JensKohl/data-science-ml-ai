@@ -1,27 +1,61 @@
 ---
+import { COURSE } from '../course.config';
+import { getStrings } from '../i18n/de';
+
+const t = getStrings(COURSE.language);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const nodes = [
-  { id: '01', x: 110, y: 65, act: 1, title: '01 Übersicht', sub: 'Daten & Systeme', href: `${base}/01-einfuehrung-und-uebersicht/` },
-  { id: '02', x: 295, y: 65, act: 1, title: '02 Data Science', sub: 'EDA & Hypothesen', href: `${base}/02-grundlagen-data-science/` },
-  { id: '03', x: 490, y: 65, act: 1, title: '03 Unsupervised', sub: 'Cluster & Embeddings', href: `${base}/03-unueberwachtes-lernen/` },
+interface MapNode {
+  id: string;
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  act: number;
+  title: string;
+  sub: string;
+  href: string;
+  dashed?: boolean;
+  accent?: boolean;
+}
 
-  { id: '04', x: 110, y: 170, act: 2, title: '04 Regression', sub: 'Loss & Gradient Descent', href: `${base}/04-ueberwachtes-lernen-regression/` },
-  { id: '05', x: 295, y: 170, act: 2, title: '05 Bäume', sub: 'RF & XGBoost', href: `${base}/05-ueberwachtes-lernen-klassifikation/` },
-  { id: '06', x: 490, y: 170, act: 2, title: '06 Evaluation', sub: 'Leakage & Bayes', href: `${base}/06-modell-evaluation/` },
+const nodes: MapNode[] = [
+  // Akt I
+  { id: '01', x: 100, y: 60, act: 1, title: '01 Übersicht', sub: 'Daten & Systeme', href: `${base}/01-einfuehrung-und-uebersicht/` },
+  { id: '02', x: 290, y: 60, act: 1, title: '02 Data Science', sub: 'EDA & Hypothesen', href: `${base}/02-grundlagen-data-science/` },
+  { id: '03', x: 480, y: 60, act: 1, title: '03 Unsupervised', sub: 'Cluster & Embeddings', href: `${base}/03-unueberwachtes-lernen/` },
 
-  { id: '07', x: 110, y: 275, act: 3, title: '07 Neuronale Netze', sub: 'PyTorch & Backprop', href: `${base}/07-neuronale-netze/` },
-  { id: '08', x: 295, y: 275, act: 3, title: '08 Vision & CNN', sub: 'Transfer Learning', href: `${base}/08-computer-vision-cnn/` },
-  { id: '09', x: 490, y: 275, act: 3, title: '09 XAI & Fairness', sub: 'SHAP, Grad-CAM, AI Act', href: `${base}/09-explainable-ai-fairness/` },
+  // Akt II
+  { id: '04', x: 100, y: 158, act: 2, title: '04 Regression', sub: 'Loss & Gradient Descent', href: `${base}/04-ueberwachtes-lernen-regression/` },
+  { id: '05', x: 290, y: 158, act: 2, title: '05 Klassifikation', sub: 'Bäume, RF & XGBoost', href: `${base}/05-ueberwachtes-lernen-klassifikation/` },
+  { id: '06', x: 480, y: 158, act: 2, title: '06 Evaluation', sub: 'Leakage, Bayes & MLOps', href: `${base}/06-modell-evaluation/` },
 
-  { id: '10', x: 110, y: 380, act: 4, title: '10 Transformer', sub: 'Attention & LLMs', href: `${base}/10-sequenzen-transformer-llm/` },
-  { id: '11', x: 295, y: 380, act: 4, title: '11 GenAI Praxis', sub: 'Prompting, RAG, Diffusion', href: `${base}/11-generative-ai-praxis/` },
-  { id: '12', x: 490, y: 380, act: 4, title: '12 Agentic AI', sub: 'ReAct, Tools & Evals', href: `${base}/12-agentic-ai/` },
-  { id: '13', x: 685, y: 380, act: 4, title: '13 Reinforcement', sub: 'PPO, RLHF & Reasoning', href: `${base}/13-reinforcement-learning/` },
+  // Akt III
+  { id: '07', x: 100, y: 256, act: 3, title: '07 Neuronale Netze', sub: 'PyTorch & Backprop', href: `${base}/07-neuronale-netze/` },
+  { id: '08', x: 290, y: 256, act: 3, title: '08 Vision & CNN', sub: 'Transfer Learning', href: `${base}/08-computer-vision-cnn/` },
+  { id: '09', x: 480, y: 256, act: 3, title: '09 XAI & Fairness', sub: 'SHAP, Grad-CAM, AI Act', href: `${base}/09-explainable-ai-fairness/` },
+
+  // Akt IV
+  { id: '10', x: 100, y: 354, act: 4, title: '10 Transformer', sub: 'Attention & LLMs', href: `${base}/10-sequenzen-transformer-llm/` },
+  { id: '11', x: 290, y: 354, act: 4, title: '11 GenAI Praxis', sub: 'Prompting, RAG, Diffusion', href: `${base}/11-generative-ai-praxis/` },
+  { id: '12', x: 480, y: 354, act: 4, title: '12 Agentic AI', sub: 'ReAct, Tools & Evals', href: `${base}/12-agentic-ai/` },
+  { id: '13', x: 670, y: 354, act: 4, title: '13 Reinforcement', sub: 'PPO, RLHF & GRPO', href: `${base}/13-reinforcement-learning/` },
+
+  // Synthese & Praxis-Fallbeispiele (Reihe 5a)
+  { id: '★', x: 100, y: 462, act: 5, title: '★ Kurs-Abschluß', sub: 'Landkarte & Selbsttest', href: `${base}/kurs-abschluss/`, accent: true },
+  { id: 'E1', x: 290, y: 462, act: 5, title: 'E1 Titanic E2E', sub: 'Klassisches ML komplett', href: `${base}/anhang-e1-titanic-end-to-end/` },
+  { id: 'E2', x: 480, y: 462, act: 5, title: 'E2 Prod-Agents', sub: 'Betrieb, Evals & OTel', href: `${base}/anhang-e2-productionalizing-agents/` },
+  { id: 'F', x: 670, y: 462, act: 5, title: 'F Zukunftsthemen', sub: 'Causal, World Models & Co.', href: `${base}/anhang-f-forschungsfronten/` },
+
+  // Werkzeugkästen & Projektarbeit (Reihe 5b)
+  { id: 'A', x: 100, y: 534, h: 42, act: 5, title: 'Anhang A: Python', sub: 'uv, Colab & Marimo', href: `${base}/anhang-a-python-marimo/` },
+  { id: 'B', x: 290, y: 534, h: 42, act: 5, title: 'Anhang B: Mathe', sub: 'Werkzeugkasten VL 02–13', href: `${base}/anhang-b-mathematik/` },
+  { id: 'C', x: 480, y: 534, h: 42, act: 5, title: 'Anhang C: Zeitreihen', sub: 'TimeSeriesSplit & ARIMA', href: `${base}/anhang-c-zeitreihen/` },
+  { id: 'D', x: 670, y: 534, h: 42, act: 5, title: 'Anhang D: Projekt', sub: 'Semesterarbeit (geplant)', href: `${base}/anhang-d-projektarbeit/`, dashed: true },
 ];
 
 const edges: [string, string, string][] = [
-  ['01', '02', 'Datenfluss'],
+  ['01', '02', 'Datenfluß'],
   ['02', '03', 'Mensch → Maschine'],
   ['03', '04', 'Ohne → mit Labels'],
   ['04', '05', 'Linear → Bäume'],
@@ -34,6 +68,12 @@ const edges: [string, string, string][] = [
   ['10', '11', 'LLM → RAG'],
   ['11', '12', 'Prompt → Agent'],
   ['12', '13', 'Feedback → RL'],
+  ['13', '★', 'Gesamtkurs-Synthese'],
+  ['06', 'E1', 'Leakage & Evaluation in der Praxis'],
+  ['12', 'E2', 'Agenten produktiv betreiben'],
+  ['10', 'F', 'Looped Transformers & Effizienz'],
+  ['13', 'F', 'World Models & Oversight'],
+  ['06', 'C', 'Zeitliche Splits'],
 ];
 
 const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
@@ -43,24 +83,24 @@ const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
   <div class="flex flex-wrap items-center justify-between gap-2 mb-4 font-sans">
     <div>
       <span class="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)]">
-        Kurs-Konzeptkarte
+        {t.conceptMap.eyebrow}
       </span>
       <p class="text-sm text-[var(--color-muted)] mt-0.5">
-        Fahren Sie über ein Kapitel, um fachliche Verbindungen hervorzuheben, oder klicken Sie direkt hinein.
+        {t.conceptMap.description}
       </p>
     </div>
     <span id="concept-map-hint" class="text-xs font-mono text-[var(--color-muted)]">
-      13 Wochen · 4 Parts
+      {t.conceptMap.defaultHint}
     </span>
   </div>
 
   <div class="overflow-x-auto">
     <svg
       id="concept-map-svg"
-      viewBox="0 0 790 435"
-      class="w-full min-w-[640px] h-auto select-none font-sans"
+      viewBox="0 0 770 572"
+      class="w-full min-w-[660px] h-auto select-none font-sans"
       role="img"
-      aria-label="Interaktive Konzeptkarte der 13 Vorlesungswochen"
+      aria-label={t.conceptMap.ariaLabel}
     >
       <defs>
         <marker id="cm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
@@ -69,24 +109,30 @@ const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
       </defs>
 
       <!-- Act row labels -->
-      <text x="8" y="24" font-size="10" font-weight="700" class="fill-[var(--color-muted)]">AKT I · GRUNDLAGEN</text>
-      <text x="8" y="130" font-size="10" font-weight="700" class="fill-[var(--color-muted)]">AKT II · KLASSISCHES ML</text>
-      <text x="8" y="235" font-size="10" font-weight="700" class="fill-[var(--color-muted)]">AKT III · DEEP LEARNING &amp; VERANTWORTUNG</text>
-      <text x="8" y="340" font-size="10" font-weight="700" class="fill-[var(--color-muted)]">AKT IV · GENAI, AGENTEN &amp; RL</text>
+      <text x="24" y="24" font-size="10" font-weight="700" class="fill-[var(--color-muted)]">{t.conceptMap.actLabels[1]}</text>
+      <text x="24" y="122" font-size="10" font-weight="700" class="fill-[var(--color-muted)]">{t.conceptMap.actLabels[2]}</text>
+      <text x="24" y="220" font-size="10" font-weight="700" class="fill-[var(--color-muted)]">{t.conceptMap.actLabels[3]}</text>
+      <text x="24" y="318" font-size="10" font-weight="700" class="fill-[var(--color-muted)]">{t.conceptMap.actLabels[4]}</text>
+
+      <!-- Subtle divider before Synthese & Anhänge -->
+      <line x1="24" y1="406" x2="746" y2="406" stroke-dasharray="4 4" class="stroke-[var(--color-border)] dark:stroke-[#3a3a36]" stroke-width="1" />
+      <text x="24" y="426" font-size="10" font-weight="700" class="fill-[var(--color-terracotta)]">{t.conceptMap.actLabels[5]}</text>
 
       <!-- Connections -->
       {edges.map(([from, to, label]) => {
         const a = byId[from];
         const b = byId[to];
+        const ah = (a.h || 46) / 2 + 2;
+        const bh = (b.h || 46) / 2 + 2;
         const isRowJump = a.y !== b.y;
         const pathD = isRowJump
-          ? `M ${a.x} ${a.y + 26} C ${a.x} ${(a.y + b.y) / 2}, ${b.x} ${(a.y + b.y) / 2}, ${b.x} ${b.y - 26}`
-          : `M ${a.x + 76} ${a.y} L ${b.x - 76} ${b.y}`;
+          ? `M ${a.x} ${a.y + ah} C ${a.x} ${(a.y + b.y) / 2}, ${b.x} ${(a.y + b.y) / 2}, ${b.x} ${b.y - bh}`
+          : `M ${a.x + 77} ${a.y} L ${b.x - 77} ${b.y}`;
         return (
           <path
             d={pathD}
             fill="none"
-            stroke-width="1.6"
+            stroke-width="1.5"
             marker-end="url(#cm-arrow)"
             data-edge-from={from}
             data-edge-to={to}
@@ -97,43 +143,53 @@ const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
       })}
 
       <!-- Nodes -->
-      {nodes.map((n) => (
-        <a href={n.href} data-node-id={n.id} data-node-title={`${n.title}: ${n.sub}`} class="cm-node group cursor-pointer">
-          <rect
-            x={n.x - 74}
-            y={n.y - 24}
-            width="148"
-            height="48"
-            rx="8"
-            class="cm-rect fill-[var(--color-beige)] dark:fill-[#1a1a18] stroke-[var(--color-border)] dark:stroke-[#3a3a36] group-hover:stroke-[var(--color-terracotta)] transition-colors"
-            stroke-width="1.5"
-          />
-          <text
-            x={n.x}
-            y={n.y - 4}
-            text-anchor="middle"
-            font-size="12"
-            font-weight="700"
-            class="fill-[var(--color-charcoal)] dark:fill-[var(--color-cream)] group-hover:fill-[var(--color-terracotta)]"
-          >
-            {n.title}
-          </text>
-          <text
-            x={n.x}
-            y={n.y + 13}
-            text-anchor="middle"
-            font-size="10"
-            class="fill-[var(--color-muted)]"
-          >
-            {n.sub}
-          </text>
-        </a>
-      ))}
+      {nodes.map((n) => {
+        const w = n.w || 150;
+        const h = n.h || 46;
+        return (
+          <a href={n.href} data-node-id={n.id} data-node-title={`${n.title}: ${n.sub}`} class="cm-node group cursor-pointer">
+            <rect
+              x={n.x - w / 2}
+              y={n.y - h / 2}
+              width={w}
+              height={h}
+              rx="8"
+              stroke-dasharray={n.dashed ? '5 3' : undefined}
+              class:list={[
+                'cm-rect transition-colors group-hover:stroke-[var(--color-terracotta)]',
+                n.accent
+                  ? 'fill-[var(--color-terracotta)]/10 dark:fill-[#2c5f76]/25 stroke-[var(--color-terracotta)]'
+                  : 'fill-[var(--color-beige)] dark:fill-[#1a1a18] stroke-[var(--color-border)] dark:stroke-[#3a3a36]',
+              ]}
+              stroke-width={n.accent ? '1.8' : '1.4'}
+            />
+            <text
+              x={n.x}
+              y={n.y - 3}
+              text-anchor="middle"
+              font-size="11.5"
+              font-weight="700"
+              class="fill-[var(--color-charcoal)] dark:fill-[var(--color-cream)] group-hover:fill-[var(--color-terracotta)]"
+            >
+              {n.title}
+            </text>
+            <text
+              x={n.x}
+              y={n.y + 12}
+              text-anchor="middle"
+              font-size="9.5"
+              class="fill-[var(--color-muted)]"
+            >
+              {n.sub}
+            </text>
+          </a>
+        );
+      })}
     </svg>
   </div>
 </div>
 
-<script is:inline>
+<script is:inline define:vars={{ defaultHint: t.conceptMap.defaultHint }}>
   (() => {
     const svg = document.getElementById('concept-map-svg');
     const hint = document.getElementById('concept-map-hint');
@@ -150,15 +206,14 @@ const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
         edges.forEach((e) => {
           const connected =
             e.getAttribute('data-edge-from') === id || e.getAttribute('data-edge-to') === id;
-          e.style.opacity = connected ? '1' : '0.2';
-          e.style.strokeWidth = connected ? '2.4' : '1.4';
-          if (connected) e.style.color = 'var(--color-terracotta)';
-          else e.style.color = '';
+          e.style.opacity = connected ? '1' : '0.16';
+          e.style.strokeWidth = connected ? '2.4' : '1.3';
+          e.style.color = connected ? 'var(--color-terracotta)' : '';
         });
       });
 
       node.addEventListener('mouseleave', () => {
-        if (hint) hint.textContent = '13 Wochen · 4 Parts';
+        if (hint) hint.textContent = defaultHint;
         edges.forEach((e) => {
           e.style.opacity = '';
           e.style.strokeWidth = '';

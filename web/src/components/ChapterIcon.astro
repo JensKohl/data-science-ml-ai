@@ -1,0 +1,226 @@
+---
+interface Props {
+  chapterKey: string;
+}
+
+const { chapterKey } = Astro.props;
+---
+
+{chapterKey === 'F' ? (
+  <!-- Anhang F (Zukunftsthemen): horizon arcs + emerging research nodes -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6">
+    <path d="M16 90 Q60 54 104 90" stroke-width="2.8" />
+    <line x1="16" y1="90" x2="104" y2="90" stroke-dasharray="4 4" />
+    <circle cx="60" cy="40" r="10" fill="currentColor" fill-opacity="0.22" />
+    <circle cx="30" cy="54" r="6" fill="currentColor" fill-opacity="0.18" />
+    <circle cx="90" cy="54" r="6" fill="currentColor" fill-opacity="0.18" />
+    <path d="M35 51 L51 43 M85 51 L69 43 M60 50 V72" stroke-linecap="round" />
+    <path d="M60 18 V25 M42 25 L47 30 M78 25 L73 30" stroke-linecap="round" />
+  </svg>
+) : chapterKey === 'E2' ? (
+  <!-- Anhang E2 (Productionalizing Agents): layered architecture + trace waterfall + shield -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6">
+    <rect x="16" y="20" width="56" height="16" rx="4" fill="currentColor" fill-opacity="0.2" />
+    <rect x="26" y="44" width="52" height="16" rx="4" fill="currentColor" fill-opacity="0.16" />
+    <rect x="36" y="68" width="44" height="16" rx="4" fill="currentColor" fill-opacity="0.24" />
+    <path d="M44 36 V44 M52 60 V68" stroke-linecap="round" />
+    <path d="M90 36 L106 42 V58 C106 70 98 78 90 82 C82 78 74 70 74 58 V42 Z" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round" />
+    <path d="M84 58 L89 63 L97 53" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+) : chapterKey === 'E1' ? (
+  <!-- Anhang E1 (Titanic End-to-End): leak-free pipeline stages -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6">
+    <rect x="14" y="42" width="24" height="34" rx="5" fill="currentColor" fill-opacity="0.16" />
+    <rect x="48" y="34" width="24" height="50" rx="5" fill="currentColor" fill-opacity="0.24" />
+    <rect x="82" y="42" width="24" height="34" rx="5" fill="currentColor" fill-opacity="0.2" />
+    <path d="M38 59 H48 M72 59 H82" stroke-width="3" stroke-linecap="round" />
+    <path d="M89 59 L93 63 L100 54" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="20" y1="53" x2="32" y2="53" />
+    <line x1="20" y1="63" x2="30" y2="63" />
+  </svg>
+) : chapterKey === 'D' ? (
+  <!-- Anhang D (Projektarbeit): checklist & milestones -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.8">
+    <rect x="24" y="18" width="72" height="84" rx="8" fill="currentColor" fill-opacity="0.1" />
+    <path d="M38 42 L44 48 L54 36" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="62" y1="42" x2="84" y2="42" stroke-linecap="round" />
+    <path d="M38 62 L44 68 L54 56" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="62" y1="62" x2="84" y2="62" stroke-linecap="round" />
+    <circle cx="44" cy="82" r="5" />
+    <line x1="62" y1="82" x2="80" y2="82" stroke-linecap="round" />
+  </svg>
+) : chapterKey === 'C' ? (
+  <!-- Anhang C (Zeitreihen): temporal curve + vertical train/val split + forecast -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.8">
+    <path d="M18 24 V94 H104" stroke-linecap="round" />
+    <path d="M22 76 L38 62 L52 70 L68 48" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="68" y1="24" x2="68" y2="94" stroke-dasharray="5 4" stroke-width="2.2" />
+    <path d="M68 48 L84 42 L100 32" stroke-dasharray="4 3" stroke-linecap="round" />
+    <circle cx="68" cy="48" r="4.5" fill="currentColor" />
+    <circle cx="100" cy="32" r="4.5" fill="currentColor" fill-opacity="0.4" />
+  </svg>
+) : chapterKey === 'B' ? (
+  <!-- Anhang B (Mathematik): Sigma & vector coordinates -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3">
+    <path d="M84 26 H34 L62 60 L34 94 H84" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="88" cy="60" r="12" fill="currentColor" fill-opacity="0.18" />
+    <path d="M88 53 V67 M81 60 H95" stroke-width="2.4" stroke-linecap="round" />
+  </svg>
+) : chapterKey === 'A' ? (
+  <!-- Anhang A (Python / Entwicklungsumgebung): terminal window with prompt -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.8">
+    <rect x="16" y="24" width="88" height="72" rx="8" fill="currentColor" fill-opacity="0.1" />
+    <line x1="16" y1="42" x2="104" y2="42" />
+    <circle cx="28" cy="33" r="3" fill="currentColor" />
+    <circle cx="39" cy="33" r="3" fill="currentColor" />
+    <path d="M32 60 L46 70 L32 80" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="54" y1="80" x2="82" y2="80" stroke-linecap="round" />
+  </svg>
+) : chapterKey === '★' ? (
+  <!-- Großer Kurs-Abschluß: 4-act synthesis star / compass network -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6">
+    <circle cx="60" cy="60" r="38" stroke-dasharray="5 4" />
+    <polygon points="60,20 71,49 100,60 71,71 60,100 49,71 20,60 49,49" fill="currentColor" fill-opacity="0.22" stroke-linejoin="round" />
+    <circle cx="60" cy="60" r="7" fill="currentColor" fill-opacity="0.4" />
+  </svg>
+) : chapterKey === '13' ? (
+  <!-- Reinforcement Learning: agent-environment loop + reward star -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.8">
+    <rect x="20" y="24" width="34" height="24" rx="6" fill="currentColor" fill-opacity="0.22" />
+    <rect x="66" y="72" width="34" height="24" rx="6" fill="currentColor" fill-opacity="0.18" />
+    <path d="M54 36 H83 V68" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M77 62 L83 70 L89 62" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M66 84 H37 V52" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M31 58 L37 50 L43 58" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="92,24 95,31 103,31 97,36 99,43 92,39 85,43 87,36 81,31 89,31" fill="currentColor" fill-opacity="0.35" stroke-width="1.8" />
+  </svg>
+) : chapterKey === '12' ? (
+  <!-- Agentic AI: ReAct loop + tool nodes + guardrail ring -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6">
+    <circle cx="60" cy="60" r="22" fill="currentColor" fill-opacity="0.18" />
+    <path d="M46 26 A38 38 0 0 1 94 46" stroke-linecap="round" />
+    <path d="M94 74 A38 38 0 0 1 46 94" stroke-linecap="round" />
+    <path d="M26 74 A38 38 0 0 1 26 46" stroke-linecap="round" />
+    <circle cx="60" cy="22" r="7" fill="currentColor" fill-opacity="0.26" />
+    <circle cx="96" cy="60" r="7" fill="currentColor" fill-opacity="0.26" />
+    <circle cx="60" cy="98" r="7" fill="currentColor" fill-opacity="0.26" />
+    <circle cx="24" cy="60" r="7" fill="currentColor" fill-opacity="0.26" />
+  </svg>
+) : chapterKey === '11' ? (
+  <!-- Generative AI Praxis: RAG document + generative spark -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6">
+    <rect x="18" y="24" width="46" height="66" rx="6" fill="currentColor" fill-opacity="0.14" />
+    <line x1="28" y1="42" x2="54" y2="42" stroke-linecap="round" />
+    <line x1="28" y1="54" x2="54" y2="54" stroke-linecap="round" />
+    <line x1="28" y1="66" x2="46" y2="66" stroke-linecap="round" />
+    <path d="M84 30 L89 45 L104 50 L89 55 L84 70 L79 55 L64 50 L79 45 Z" fill="currentColor" fill-opacity="0.28" stroke-linejoin="round" />
+    <path d="M74 82 L77 89 L84 92 L77 95 L74 102 L71 95 L64 92 L71 89 Z" fill="currentColor" fill-opacity="0.2" stroke-width="2" />
+  </svg>
+) : chapterKey === '10' ? (
+  <!-- Sequences & Transformer: token chips connected by self-attention arcs -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.8">
+    <path d="M24 72 Q60 18 96 72" stroke-width="2.6" />
+    <path d="M24 72 Q48 36 72 72" stroke-width="2.2" />
+    <path d="M48 72 Q72 36 96 72" stroke-width="2.2" />
+    <path d="M48 72 Q60 50 72 72" stroke-width="2.0" />
+    <rect x="14" y="74" width="20" height="22" rx="4" fill="currentColor" fill-opacity="0.18" />
+    <rect x="38" y="74" width="20" height="22" rx="4" fill="currentColor" fill-opacity="0.22" />
+    <rect x="62" y="74" width="20" height="22" rx="4" fill="currentColor" fill-opacity="0.22" />
+    <rect x="86" y="74" width="20" height="22" rx="4" fill="currentColor" fill-opacity="0.3" />
+    <circle cx="60" cy="24" r="5" fill="currentColor" fill-opacity="0.35" />
+  </svg>
+) : chapterKey === '09' ? (
+  <!-- Explainable AI & Fairness: balance scale + magnifying lens -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3">
+    <line x1="56" y1="18" x2="56" y2="96" stroke-linecap="round" />
+    <line x1="36" y1="96" x2="76" y2="96" stroke-linecap="round" />
+    <line x1="22" y1="34" x2="90" y2="34" stroke-linecap="round" />
+    <path d="M22 34 L12 58 H32 Z" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round" />
+    <path d="M90 34 L80 58 H100 Z" fill="currentColor" fill-opacity="0.18" stroke-linejoin="round" />
+    <circle cx="88" cy="82" r="16" fill="currentColor" fill-opacity="0.12" stroke-width="3.2" />
+    <line x1="99" y1="93" x2="110" y2="104" stroke-width="3.8" stroke-linecap="round" />
+  </svg>
+) : chapterKey === '08' ? (
+  <!-- Computer Vision: 3x3 convolution grid + camera/eye focus frame -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3">
+    <rect x="14" y="18" width="60" height="60" rx="6" />
+    <line x1="34" y1="18" x2="34" y2="78" stroke-width="2" />
+    <line x1="54" y1="18" x2="54" y2="78" stroke-width="2" />
+    <line x1="14" y1="38" x2="74" y2="38" stroke-width="2" />
+    <line x1="14" y1="58" x2="74" y2="58" stroke-width="2" />
+    <rect x="34" y="38" width="40" height="40" rx="4" fill="currentColor" fill-opacity="0.18" stroke-width="3.2" />
+    <circle cx="88" cy="84" r="20" stroke-width="3.2" />
+    <circle cx="88" cy="84" r="8" fill="currentColor" fill-opacity="0.3" />
+    <path d="M58 62 L72 72" stroke-width="2.8" stroke-linecap="round" />
+  </svg>
+) : chapterKey === '07' ? (
+  <!-- Neural Networks: multi-layer nodes -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.6">
+    <line x1="24" y1="28" x2="60" y2="42" /><line x1="24" y1="60" x2="60" y2="42" />
+    <line x1="24" y1="60" x2="60" y2="78" /><line x1="24" y1="92" x2="60" y2="78" />
+    <line x1="60" y1="42" x2="96" y2="60" /><line x1="60" y1="78" x2="96" y2="60" />
+    <circle cx="24" cy="28" r="7" fill="currentColor" fill-opacity="0.2" />
+    <circle cx="24" cy="60" r="7" fill="currentColor" fill-opacity="0.2" />
+    <circle cx="24" cy="92" r="7" fill="currentColor" fill-opacity="0.2" />
+    <circle cx="60" cy="42" r="8" fill="currentColor" fill-opacity="0.25" />
+    <circle cx="60" cy="78" r="8" fill="currentColor" fill-opacity="0.25" />
+    <circle cx="96" cy="60" r="9" fill="currentColor" fill-opacity="0.3" />
+  </svg>
+) : chapterKey === '06' ? (
+  <!-- Model Evaluation: target bullseye -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3">
+    <circle cx="64" cy="58" r="40" />
+    <circle cx="64" cy="58" r="25" />
+    <circle cx="64" cy="58" r="10" fill="currentColor" fill-opacity="0.28" />
+    <line x1="64" y1="10" x2="64" y2="26" /><line x1="64" y1="90" x2="64" y2="106" />
+    <line x1="16" y1="58" x2="32" y2="58" /><line x1="96" y1="58" x2="112" y2="58" />
+  </svg>
+) : chapterKey === '05' ? (
+  <!-- Classification: decision tree -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.8">
+    <rect x="46" y="16" width="28" height="18" rx="4" fill="currentColor" fill-opacity="0.2" />
+    <path d="M60 34 L34 58 M60 34 L86 58 M34 74 L22 94 M34 74 L46 94 M86 74 L74 94 M86 74 L98 94" />
+    <rect x="20" y="58" width="28" height="16" rx="4" />
+    <rect x="72" y="58" width="28" height="16" rx="4" />
+    <circle cx="22" cy="98" r="6" fill="currentColor" fill-opacity="0.25" />
+    <circle cx="46" cy="98" r="6" /><circle cx="74" cy="98" r="6" />
+    <circle cx="98" cy="98" r="6" fill="currentColor" fill-opacity="0.25" />
+  </svg>
+) : chapterKey === '04' ? (
+  <!-- Regression: axes + scatter + fitted line -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3">
+    <path d="M20 20 V98 H102" stroke-linecap="round" />
+    <line x1="26" y1="88" x2="96" y2="28" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="34" cy="76" r="4" fill="currentColor" />
+    <circle cx="50" cy="70" r="4" fill="currentColor" />
+    <circle cx="64" cy="52" r="4" fill="currentColor" />
+    <circle cx="80" cy="46" r="4" fill="currentColor" />
+    <circle cx="90" cy="30" r="4" fill="currentColor" />
+  </svg>
+) : chapterKey === '03' ? (
+  <!-- Unsupervised: 3 clusters -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4">
+    <circle cx="40" cy="40" r="20" stroke-dasharray="5 4" />
+    <circle cx="84" cy="44" r="18" stroke-dasharray="5 4" />
+    <circle cx="62" cy="84" r="20" stroke-dasharray="5 4" />
+    <circle cx="36" cy="36" r="4" fill="currentColor" /><circle cx="45" cy="44" r="4" fill="currentColor" />
+    <circle cx="82" cy="40" r="4" fill="currentColor" /><circle cx="88" cy="49" r="4" fill="currentColor" />
+    <circle cx="58" cy="82" r="4" fill="currentColor" /><circle cx="68" cy="87" r="4" fill="currentColor" />
+  </svg>
+) : chapterKey === '02' ? (
+  <!-- Data Science: bars + magnifying glass -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3">
+    <rect x="20" y="62" width="14" height="34" rx="2" fill="currentColor" fill-opacity="0.18" />
+    <rect x="42" y="42" width="14" height="54" rx="2" fill="currentColor" fill-opacity="0.24" />
+    <rect x="64" y="28" width="14" height="68" rx="2" fill="currentColor" fill-opacity="0.18" />
+    <circle cx="84" cy="52" r="18" fill="white" fill-opacity="0.1" />
+    <line x1="97" y1="65" x2="109" y2="77" stroke-width="4" stroke-linecap="round" />
+  </svg>
+) : (
+  <!-- 01 / General AI Compass watermark -->
+  <svg class="w-16 h-16 md:w-20 md:h-20" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.8">
+    <circle cx="60" cy="60" r="40" />
+    <polygon points="60,28 72,60 60,92 48,60" fill="currentColor" fill-opacity="0.2" />
+    <circle cx="60" cy="60" r="5" fill="currentColor" />
+  </svg>
+)}

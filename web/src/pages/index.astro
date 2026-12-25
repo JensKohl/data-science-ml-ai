@@ -3,8 +3,11 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import ConceptMap from '../components/ConceptMap.astro';
+import Footer from '../components/Footer.astro';
 import { ACTS, COURSE } from '../course.config';
+import { getStrings } from '../i18n/de';
 
+const t = getStrings(COURSE.language);
 const allLectures = (await getCollection('lectures')).sort(
   (a, b) => a.data.order - b.data.order
 );
@@ -21,14 +24,16 @@ const grouped = ACTS.map((act) => ({
   <Header showSidebarToggle={false} />
 
   <main class="max-w-5xl mx-auto px-5 md:px-8 py-12 md:py-16">
-    <!-- Hero matching claude-code-from-source.com editorial style -->
+    <!-- Hero matching editorial open-textbook style -->
     <section class="text-center mb-16 md:mb-20">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-sans font-medium bg-[var(--color-beige)] dark:bg-[var(--color-dark-surface)] text-[var(--color-muted)] mb-6 border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-full text-xs font-sans font-medium bg-[var(--color-beige)] dark:bg-[var(--color-dark-surface)] text-[var(--color-muted)] mb-6 border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
         <span>{COURSE.semester}</span>
         <span>·</span>
         <span>{COURSE.author}</span>
         <span>·</span>
-        <span>Open Webbook</span>
+        <span>{t.common.openWebbook}</span>
+        <span>·</span>
+        <span>{COURSE.licenseContent}</span>
       </div>
 
       <h1 class="text-3xl md:text-5xl font-bold tracking-tight leading-tight text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-5">
@@ -36,7 +41,9 @@ const grouped = ACTS.map((act) => ({
       </h1>
 
       <p class="text-lg md:text-xl text-[var(--color-secondary)] dark:text-[#d5d3c9] max-w-2xl mx-auto leading-relaxed mb-8">
-        In <span class="text-[var(--color-terracotta)] font-semibold">13 Vorlesungen</span> von Data Science und klassischem Machine Learning über Deep Learning und XAI bis zu Transformern, RAG, Agentic AI und Reinforcement Learning.
+        {t.home.heroSummaryLead}{' '}
+        <span class="text-[var(--color-terracotta)] dark:text-[#7ab7d1] font-semibold">{t.home.heroSummaryWeeks}</span>{' '}
+        {t.home.heroSummaryRest}
       </p>
 
       <div class="flex flex-wrap justify-center gap-3 font-sans">
@@ -45,15 +52,27 @@ const grouped = ACTS.map((act) => ({
             href={`${base}/${firstLecture.id}/`}
             class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[var(--color-terracotta)] hover:bg-[var(--color-terracotta-dark)] text-white font-semibold text-sm transition-colors shadow-sm"
           >
-            <span>Mit Vorlesung 1 starten</span>
+            <span>{t.home.startLecture1}</span>
             <span aria-hidden="true">→</span>
           </a>
         )}
         <a
           href="#inhaltsverzeichnis"
-          class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] text-[var(--color-charcoal)] dark:text-[var(--color-cream)] font-medium text-sm transition-colors"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] text-[var(--color-charcoal)] dark:text-[var(--color-cream)] font-medium text-sm transition-colors"
         >
-          <span>Inhaltsverzeichnis</span>
+          <span>{t.home.tableOfContents}</span>
+        </a>
+        <a
+          href={`${base}/glossar/`}
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] text-[var(--color-charcoal)] dark:text-[var(--color-cream)] font-medium text-sm transition-colors"
+        >
+          <span>{t.home.openGlossary}</span>
+        </a>
+        <a
+          href={`${base}/spenden/`}
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[#2a7b4f] text-[var(--color-charcoal)] dark:text-[var(--color-cream)] font-medium text-sm transition-colors"
+        >
+          <span>{t.home.openDonate}</span>
         </a>
       </div>
     </section>
@@ -61,56 +80,22 @@ const grouped = ACTS.map((act) => ({
     <!-- What you'll learn (2x2 editorial cards, formal Sie) -->
     <section class="mb-14">
       <h2 class="text-2xl font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-6">
-        Was Sie erwartet
+        {t.home.whatToExpect}
       </h2>
       <div class="grid md:grid-cols-2 gap-5">
-        <div class="p-5 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white dark:bg-[var(--color-dark-surface)]">
-          <div class="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)] mb-2">
-            Intuition zuerst
+        {t.home.cards.map((card) => (
+          <div class="p-5 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white dark:bg-[var(--color-dark-surface)]">
+            <div class="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)] dark:text-[#7ab7d1] mb-2">
+              {card.eyebrow}
+            </div>
+            <h3 class="text-lg font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-2">
+              {card.title}
+            </h3>
+            <p class="text-sm text-[var(--color-secondary)] dark:text-[#cfcdc3] leading-relaxed">
+              {card.body}
+            </p>
           </div>
-          <h3 class="text-lg font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-2">
-            Verständlich für alle Fachrichtungen
-          </h3>
-          <p class="text-sm text-[var(--color-secondary)] dark:text-[#cfcdc3] leading-relaxed">
-            Gedacht für Studierende aus Wirtschaft, Psychologie, Sozial-, Natur- und Ingenieurwissenschaften. Jedes Kapitel beginnt mit Alltagsrelevanz und klarem Verständnis statt Formelwänden.
-          </p>
-        </div>
-
-        <div class="p-5 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white dark:bg-[var(--color-dark-surface)]">
-          <div class="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)] mb-2">
-            Optionale Vertiefung
-          </div>
-          <h3 class="text-lg font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-2">
-            Tiefe auf Wunsch zum Aufklappen
-          </h3>
-          <p class="text-sm text-[var(--color-secondary)] dark:text-[#cfcdc3] leading-relaxed">
-            Jedes Kapitel enthält klar markierte <strong>Vertiefung (optional)</strong> Boxen sowie die Anhänge zu Python und Mathematik für alle, die Formeln und technische Details nachvollziehen möchten.
-          </p>
-        </div>
-
-        <div class="p-5 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white dark:bg-[var(--color-dark-surface)]">
-          <div class="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)] mb-2">
-            Single Source
-          </div>
-          <h3 class="text-lg font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-2">
-            Webbook & 90-Minuten-Folien aus einer Quelle
-          </h3>
-          <p class="text-sm text-[var(--color-secondary)] dark:text-[#cfcdc3] leading-relaxed">
-            Diese Webseite dient als ausführliches Skript ohne Zeitlimit. Die dunklen 90-Minuten-Präsentationsfolien (Slidev) entstehen automatisch aus denselben Markdown-Quelldateien.
-          </p>
-        </div>
-
-        <div class="p-5 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white dark:bg-[var(--color-dark-surface)]">
-          <div class="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)] mb-2">
-            Interaktiv & reproduzierbar
-          </div>
-          <h3 class="text-lg font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-2">
-            Diagramme, Marimo & Colab-Notebooks
-          </h3>
-          <p class="text-sm text-[var(--color-secondary)] dark:text-[#cfcdc3] leading-relaxed">
-            Mit interaktiven Marimo-Notebooks im Browser, ausführlichen Fallstudien in Google Colab (PyTorch & scikit-learn) und verifizierten Primärquellen im IEEE-Stil.
-          </p>
-        </div>
+        ))}
       </div>
     </section>
 
@@ -119,17 +104,17 @@ const grouped = ACTS.map((act) => ({
       <ConceptMap />
     </section>
 
-    <!-- Table of contents grouped by Act + Anhang -->
+    <!-- Table of contents grouped by Act + Abschluß & Anhang -->
     <section id="inhaltsverzeichnis" class="mb-16 scroll-mt-20">
       <h2 class="text-2xl font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-8">
-        Inhaltsverzeichnis
+        {t.home.tableOfContents}
       </h2>
 
       <div class="space-y-10">
         {grouped.map((group) => (
           <div>
             <div class="mb-3 pb-2 border-b border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
-              <span class="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)]">
+              <span class="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)] dark:text-[#7ab7d1]">
                 {group.label}
               </span>
               <h3 class="text-xl font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mt-0.5">
@@ -154,11 +139,15 @@ const grouped = ACTS.map((act) => ({
                           {item.data.id}
                         </span>
                         <div>
-                          <div class="font-sans font-semibold text-base text-[var(--color-charcoal)] dark:text-[var(--color-cream)] group-hover:text-[var(--color-terracotta)] transition-colors">
+                          <div class="font-sans font-semibold text-base text-[var(--color-charcoal)] dark:text-[var(--color-cream)] group-hover:text-[var(--color-terracotta)] dark:group-hover:text-[#7ab7d1] transition-colors">
                             {item.data.title}
-                            {item.data.status === 'ready' && (
+                            {item.data.status === 'ready' ? (
                               <span class="ml-2 align-middle text-[0.65rem] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#2a7b4f]/15 text-[#2a7b4f] dark:text-[#6ee7a8]">
-                                Fertig
+                                {t.common.readyBadge}
+                              </span>
+                            ) : (
+                              <span class="ml-2 align-middle text-[0.65rem] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--color-border)]/60 dark:bg-[#31363b] text-[var(--color-muted)]">
+                                {t.common.plannedBadge}
                               </span>
                             )}
                           </div>
@@ -174,7 +163,7 @@ const grouped = ACTS.map((act) => ({
                         href={`${base}/${item.id}/`}
                         class="text-xs font-medium px-2.5 py-1 rounded border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] text-[var(--color-secondary)] dark:text-[#d2d0c6]"
                       >
-                        Webbook
+                        {t.common.webbook}
                       </a>
                       {slidesHref && (
                         <a
@@ -183,7 +172,7 @@ const grouped = ACTS.map((act) => ({
                           rel="noopener noreferrer"
                           class="text-xs font-medium px-2.5 py-1 rounded bg-[var(--color-petrol)]/10 text-[var(--color-petrol)] dark:bg-[var(--color-petrol)]/30 dark:text-[#88d0ff] hover:bg-[var(--color-petrol)] hover:text-white transition-colors"
                         >
-                          Folien ↗
+                          {t.common.slidesOpen}
                         </a>
                       )}
                     </div>
@@ -196,64 +185,131 @@ const grouped = ACTS.map((act) => ({
       </div>
     </section>
 
-    <!-- Acknowledgements / Danksagung & Gestaltungshinweise -->
-    <section id="danksagung" class="mb-14 scroll-mt-20 p-6 md:p-8 rounded-xl bg-white dark:bg-[var(--color-dark-surface)] border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
-      <div class="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta-dark)] dark:text-[var(--color-terracotta)] mb-1">
-        Danksagung &amp; Gestaltungshinweise
+    <!-- Open Source & Charity Donation Callout Box -->
+    <section
+      aria-label={t.home.charityBox.eyebrow}
+      class="mb-14 p-6 md:p-8 rounded-xl border border-[#2a7b4f]/35 bg-[#2a7b4f]/[0.05] dark:bg-[#2a7b4f]/[0.12] dark:border-[#6ee7a8]/25"
+    >
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="font-sans text-xs font-semibold uppercase tracking-widest text-[#2a7b4f] dark:text-[#6ee7a8]">
+            {t.home.charityBox.eyebrow}
+          </div>
+          <h2 class="text-2xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3]">
+            {t.home.charityBox.title}
+          </h2>
+          <p class="text-sm text-[var(--color-secondary)] dark:text-[#d6dce0] leading-relaxed">
+            {t.home.charityBox.deLead}
+          </p>
+          <p class="text-xs italic text-[var(--color-muted)] dark:text-[#b4bec6] leading-relaxed">
+            {t.home.charityBox.enLead}
+          </p>
+        </div>
+
+        <div class="shrink-0 font-sans">
+          <a
+            href={`${base}/spenden/`}
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#2a7b4f] hover:bg-[#21633f] text-white font-semibold text-sm transition-colors shadow-xs"
+          >
+            <span>{t.home.charityBox.cta}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
-      <h2 class="text-2xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-4">
-        Acknowledgements
+    </section>
+
+    <!-- Acknowledgements, AI Transparency & Licenses -->
+    <section id="danksagung" class="mb-6 scroll-mt-20 p-6 md:p-8 rounded-xl bg-white dark:bg-[var(--color-dark-surface)] border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+      <div class="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] mb-1">
+        {t.home.acknowledgements.eyebrow}
+      </div>
+      <h2 class="text-2xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-5">
+        {t.home.acknowledgements.title}
       </h2>
+
+      <!-- Dedicated Transparency Block -->
+      <div class="mb-6 p-4 md:p-5 rounded-lg bg-[var(--color-cream)] dark:bg-[#24282c] border-l-4 border-[var(--color-terracotta)] border-y border-r border-y-[var(--color-border)] border-r-[var(--color-border)] dark:border-y-[var(--color-dark-border)] dark:border-r-[var(--color-dark-border)] text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
+        <h3 class="font-sans font-semibold text-base text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-2">
+          {t.home.acknowledgements.aiTransparencyHeading}
+        </h3>
+        <p class="mb-2">{t.home.acknowledgements.aiTransparencyBody1}</p>
+        <p class="mb-2">
+          {t.home.acknowledgements.aiTransparencyBody2}{' '}
+          <a
+            href={`${COURSE.repoUrl}/blob/${COURSE.defaultBranch}/AUTHORING_GUIDE.md`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-xs text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+          >
+            AUTHORING_GUIDE.md
+          </a>
+          .
+        </p>
+        <p class="font-medium text-[var(--color-charcoal)] dark:text-[#eef1f3]">
+          {t.home.acknowledgements.aiTransparencyBody3}
+        </p>
+      </div>
+
       <div class="grid md:grid-cols-2 gap-6 text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
         <div>
           <h3 class="font-sans font-semibold text-base text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-2">
-            Design, Struktur &amp; Open-Source-Werkzeuge
+            {t.home.acknowledgements.designHeading}
           </h3>
           <ul class="space-y-1.5 list-disc pl-5">
             <li>
+              <strong>Dual-Lizenz:</strong> Inhalte unter{' '}
+              <a
+                href={`${COURSE.repoUrl}/blob/${COURSE.defaultBranch}/LICENSE-CONTENT`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+              >
+                CC BY-SA 4.0
+              </a>{' '}
+              (inkl. Logo- und §-51-UrhG-Hinweisen), Code unter{' '}
+              <a
+                href={`${COURSE.repoUrl}/blob/${COURSE.defaultBranch}/LICENSE-CODE`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+              >
+                GPL-3.0-or-later
+              </a>
+              .
+            </li>
+            <li>
               <strong>Webbook-Struktur &amp; Concept Map:</strong> Inspiriert von{' '}
-              <a href="https://claude-code-from-source.com/" target="_blank" rel="noopener noreferrer" class="text-[var(--color-terracotta-dark)] dark:text-[var(--color-terracotta)] hover:underline">
+              <a href="https://claude-code-from-source.com/" target="_blank" rel="noopener noreferrer" class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline">
                 Claude Code from Source
               </a>{' '}
               (Alejandro Balderas).
             </li>
             <li>
               <strong>Farbpalette &amp; Designsprache:</strong> Inspiriert von{' '}
-              <a href="https://html5up.net/future-imperfect" target="_blank" rel="noopener noreferrer" class="text-[var(--color-terracotta-dark)] dark:text-[var(--color-terracotta)] hover:underline">
+              <a href="https://html5up.net/future-imperfect" target="_blank" rel="noopener noreferrer" class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline">
                 Future Imperfect (HTML5 UP)
               </a>{' '}
               von AJ (<code>@ajlkn</code>, CCA 3.0).
             </li>
             <li>
-              <strong>Technische Basis:</strong> Erstellt als Single-Source-Publikation mit Astro, Tailwind CSS, Slidev, Marimo, Mermaid und KaTeX.
+              <strong>Technische Basis:</strong> Single-Source-Publikation mit Astro, Tailwind CSS, Slidev, Marimo, Mermaid und KaTeX.
             </li>
           </ul>
         </div>
         <div>
           <h3 class="font-sans font-semibold text-base text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-2">
-            Dank an Mitwirkende &amp; Korrekturlesende
+            {t.home.acknowledgements.thanksHeading}
           </h3>
-          <p class="mb-2">
-            Ein herzlicher Dank gilt allen Studierenden, Kolleginnen und Kollegen sowie Korrekturlesenden, die mit kritischem Feedback, Fehlerhinweisen und Praxisbeispielen zur Qualität dieses offenen Lehrbuchs beitragen.
+          <p class="mb-3">
+            {t.home.acknowledgements.thanksBody}
           </p>
-          <p class="text-xs font-sans text-[var(--color-muted)] italic">
-            Diese Liste wird nach Abschluß der Korrektur- und Review-Phase namentlich erweitert.
+          <p class="text-xs font-sans text-[var(--color-muted)] leading-relaxed">
+            {t.home.acknowledgements.thanksNote}
           </p>
         </div>
       </div>
     </section>
 
-    <footer class="border-t border-[var(--color-border)] dark:border-[var(--color-dark-border)] pt-8 pb-6 text-center text-sm text-[var(--color-muted)] font-sans">
-      <p>
-        {COURSE.title} · {COURSE.author} · Open Educational Resource
-      </p>
-      <p class="mt-1">
-        Quellcode, Markdown-Quelldateien &amp; Authoring Guide auf{' '}
-        <a href={COURSE.repoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--color-terracotta)] hover:underline">
-          GitHub
-        </a>
-        .
-      </p>
-    </footer>
+    <Footer />
   </main>
 </BaseLayout>

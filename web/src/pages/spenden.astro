@@ -1,0 +1,195 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import GiscusWall from '../components/GiscusWall.astro';
+import Footer from '../components/Footer.astro';
+import { COURSE, buildGitHubEditUrl } from '../course.config';
+import { getStrings } from '../i18n/de';
+
+const t = getStrings(COURSE.language);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+function resolveRepoFile(filename: string): string {
+  const candidates = [
+    path.resolve(process.cwd(), '..', filename),
+    path.resolve(process.cwd(), filename),
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+  return candidates[0];
+}
+
+interface WallEntry {
+  date: string;
+  name: string;
+  org: string;
+  note: string;
+}
+
+const wallPath = resolveRepoFile('WALL_OF_GOOD.md');
+const rawWall = fs.existsSync(wallPath) ? fs.readFileSync(wallPath, 'utf8') : '';
+const wallNoComments = rawWall.replace(/<!--[\s\S]*?-->/g, '');
+const wallEntries: WallEntry[] = wallNoComments
+  .split(/\r?\n/)
+  .filter((line) => line.trim().startsWith('|'))
+  .slice(2) // skip table header and separator
+  .map((line) => {
+    const cells = line
+      .split('|')
+      .slice(1, -1)
+      .map((c) => c.trim());
+    if (cells.length < 3 || !cells[0]) return null;
+    return {
+      date: cells[0],
+      name: cells[1] || 'Anonym',
+      org: cells[2] || '',
+      note: cells[3] || '',
+    };
+  })
+  .filter((e): e is WallEntry => e !== null);
+
+const editWallUrl = buildGitHubEditUrl('WALL_OF_GOOD.md');
+---
+
+<BaseLayout title={t.donate.title} description={t.donate.subtitle}>
+  <Header showSidebarToggle={false} />
+
+  <main class="max-w-5xl mx-auto px-5 md:px-8 py-10 md:py-14">
+    <div class="bg-white dark:bg-[var(--color-dark-surface)] border border-[var(--color-border)] dark:border-[var(--color-dark-border)] rounded-xl px-6 md:px-10 py-8 md:py-10 shadow-xs">
+      <!-- Page header -->
+      <div class="pb-6 mb-8 border-b border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-sans">
+          <a
+            href={`${base}/`}
+            class="no-print text-xs font-medium text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+          >
+            ← {t.common.backToHome}
+          </a>
+          <span class="font-mono text-xs text-[#2a7b4f] dark:text-[#6ee7a8]">
+            Open Educational Resource · Pay It Forward
+          </span>
+        </div>
+
+        <h1 class="text-3xl md:text-4xl font-bold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-2">
+          {t.donate.title}
+        </h1>
+        <p class="text-base text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
+          {t.donate.subtitle}
+        </p>
+      </div>
+
+      <!-- Bilingual DE & EN Charity Callout -->
+      <section class="grid md:grid-cols-2 gap-6 mb-10">
+        <!-- Deutsch -->
+        <div class="p-6 rounded-xl bg-[var(--color-cream)] dark:bg-[#24282c] border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+          <span class="inline-block font-sans text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[var(--color-petrol)]/12 text-[var(--color-petrol)] dark:bg-[#7ab7d1]/20 dark:text-[#88d0ff] mb-3">
+            {t.donate.deBadge}
+          </span>
+          <h2 class="text-xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-3">
+            Wissen teilen, statt es einzusperren
+          </h2>
+          <div class="space-y-3 text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
+            <p>
+              Dieser gesamte 13-Wochen-Kurs (Webbook, 90-Minuten-Slidev-Folien, interaktive Browser-Labore, Beispielprojekte und Python-Notebooks) ist dauerhaft <strong>kostenlos, frei lizenziert</strong> (<code>CC BY-SA 4.0</code> &amp; <code>GPL-3.0-or-later</code>), werbefrei und ohne Tracking nutzbar.
+            </p>
+            <p>
+              Falls Ihnen das Webbuch oder die Folien im Studium, Beruf oder anderweitig geholfen haben, würde ich mich sehr über eine <strong>kleine Spende an eine gemeinnützige Organisation Ihrer freien Wahl</strong> freuen.
+            </p>
+            <p>
+              Ganz gleich ob 5 Euro, 20 Euro oder ein anderer Betrag, der zu Ihrer Lebenssituation paßt: Sie entscheiden selbst, wo Ihre Unterstützung gerade am meisten bewirkt.
+            </p>
+          </div>
+        </div>
+
+        <!-- English -->
+        <div class="p-6 rounded-xl bg-[var(--color-cream)] dark:bg-[#24282c] border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+          <span class="inline-block font-sans text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#2a7b4f]/15 text-[#2a7b4f] dark:text-[#6ee7a8] mb-3">
+            {t.donate.enBadge}
+          </span>
+          <h2 class="text-xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-3">
+            Free Forever, Pay It Forward
+          </h2>
+          <div class="space-y-3 text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
+            <p>
+              This entire 13-week course (webbook, 90-minute Slidev decks, interactive browser labs, example projects, and Python notebooks) is <strong>free forever</strong> under open licenses (<code>CC BY-SA 4.0</code> &amp; <code>GPL-3.0-or-later</code>), with no paywall, no ads, and no tracking.
+            </p>
+            <p>
+              If this webbook or the slides helped you in your studies, at work, or elsewhere, I would be delighted if you considered making a <strong>small donation to a charitable organization of your choice</strong>.
+            </p>
+            <p>
+              Whether it is a local community initiative or an international nonprofit, every contribution makes a difference. Feel free to leave a note on our shared <em>Wall of Good</em> below to inspire others!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wall of Good Table (backed by WALL_OF_GOOD.md via 1-click GitHub PR) -->
+      <section id="wall-of-good" class="scroll-mt-20 p-6 rounded-xl border border-[#2a7b4f]/35 bg-[#2a7b4f]/[0.04] dark:bg-[#2a7b4f]/[0.10] dark:border-[#6ee7a8]/25 font-sans">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest text-[#2a7b4f] dark:text-[#6ee7a8] mb-1">
+              Community · GitHub Pull Request
+            </div>
+            <h2 class="text-2xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3]">
+              {t.donate.wallTitle}
+            </h2>
+            <p class="text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] mt-1 max-w-2xl leading-relaxed">
+              {t.donate.wallSubtitle}
+            </p>
+          </div>
+          <a
+            href={editWallUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="no-print shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#2a7b4f] hover:bg-[#21633f] text-white text-xs font-semibold transition-colors shadow-xs"
+          >
+            <span>{t.donate.wallAddButton}</span>
+          </a>
+        </div>
+
+        <div class="overflow-x-auto rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white dark:bg-[var(--color-dark-surface)]">
+          <table class="w-full border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-[var(--color-beige)]/70 dark:bg-[#24282c] text-left text-xs uppercase tracking-wider text-[var(--color-muted)]">
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">{t.donate.wallCols.date}</th>
+                <th class="py-2.5 px-3 font-semibold">{t.donate.wallCols.name}</th>
+                <th class="py-2.5 px-3 font-semibold">{t.donate.wallCols.org}</th>
+                <th class="py-2.5 px-3 font-semibold">{t.donate.wallCols.note}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--color-border)]/50 dark:divide-[var(--color-dark-border)]/70">
+              {wallEntries.length > 0 ? (
+                wallEntries.map((entry) => (
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono text-xs text-[var(--color-muted)] whitespace-nowrap">{entry.date}</td>
+                    <td class="py-2.5 px-3 font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3]">{entry.name}</td>
+                    <td class="py-2.5 px-3 text-[var(--color-secondary)] dark:text-[#cfd5da]">{entry.org}</td>
+                    <td class="py-2.5 px-3 text-[var(--color-secondary)] dark:text-[#cfd5da]">{entry.note}</td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colspan="4" class="py-6 px-4 text-center text-sm text-[var(--color-muted)] italic">
+                    {t.donate.wallEmpty}
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-3 text-xs text-[var(--color-muted)]">
+          Quelle: <code>WALL_OF_GOOD.md</code> im Repository. Neue Einträge werden per 1-Klick-Pull-Request vorgeschlagen und nach kurzer Prüfung gegen Spam direkt veröffentlicht.
+        </p>
+      </section>
+
+      <!-- Giscus Wall of Good (ready to activate via course.config.ts) -->
+      <GiscusWall />
+
+      <Footer />
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,59 @@
+---
+import { COURSE } from '../course.config';
+import { getStrings } from '../i18n/de';
+
+const t = getStrings(COURSE.language);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<footer class="site-footer border-t border-[var(--color-border)] dark:border-[var(--color-dark-border)] pt-7 pb-8 mt-12 text-center text-xs md:text-sm text-[var(--color-muted)] font-sans">
+  <p class="font-medium text-[var(--color-secondary)] dark:text-[#cfd5da]">
+    {COURSE.title} · {COURSE.author} · {t.footer.oerLabel}
+  </p>
+  <p class="mt-1 text-xs">
+    {t.footer.dualLicense}
+  </p>
+  <p class="mt-2 max-w-2xl mx-auto text-xs leading-relaxed opacity-90">
+    {t.footer.aiNote}
+  </p>
+  <nav aria-label="Footer-Links" class="no-print mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs">
+    <a href={`${base}/glossar/`} class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline">
+      {t.footer.links.glossary}
+    </a>
+    <span aria-hidden="true">·</span>
+    <a href={`${base}/spenden/`} class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline">
+      {t.footer.links.donate}
+    </a>
+    <span aria-hidden="true">·</span>
+    <a href={`${base}/#danksagung`} class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline">
+      {t.footer.links.transparency}
+    </a>
+    <span aria-hidden="true">·</span>
+    <a
+      href={`${COURSE.repoUrl}/blob/${COURSE.defaultBranch}/CITATION.cff`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+    >
+      {t.footer.links.citation}
+    </a>
+    <span aria-hidden="true">·</span>
+    <a
+      href={`${COURSE.repoUrl}/blob/${COURSE.defaultBranch}/LICENSE-CONTENT`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+    >
+      {t.footer.links.licenses}
+    </a>
+    <span aria-hidden="true">·</span>
+    <a
+      href={COURSE.repoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+    >
+      {t.footer.links.github}
+    </a>
+  </nav>
+</footer>

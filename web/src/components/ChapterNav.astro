@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { COURSE } from '../course.config';
+import { getStrings } from '../i18n/de';
 
 interface Props {
   prev?: CollectionEntry<'lectures'>;
@@ -7,16 +9,17 @@ interface Props {
 }
 
 const { prev, next } = Astro.props;
+const t = getStrings(COURSE.language);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<nav aria-label="Kapitelnavigation" class="mt-16 pt-8 border-t border-[var(--color-border)] dark:border-[var(--color-dark-border)] flex flex-col sm:flex-row gap-4 font-sans">
+<nav aria-label={t.lecture.chapterNavAria} class="no-print mt-10 pt-8 border-t border-[var(--color-border)] dark:border-[var(--color-dark-border)] flex flex-col sm:flex-row gap-4 font-sans">
   {prev ? (
     <a
       href={`${base}/${prev.id}/`}
       class="flex-1 p-4 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] transition-colors group"
     >
-      <div class="text-xs text-[var(--color-muted)] mb-1">← Vorheriges Kapitel</div>
+      <div class="text-xs text-[var(--color-muted)] mb-1">{t.lecture.prevChapter}</div>
       <div class="text-sm font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] group-hover:text-[var(--color-terracotta)]">
         <span class="font-mono text-xs text-[var(--color-muted)] mr-1.5">{prev.data.id}</span>
         {prev.data.title}
@@ -31,7 +34,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       href={`${base}/${next.id}/`}
       class="flex-1 p-4 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] transition-colors text-right group"
     >
-      <div class="text-xs text-[var(--color-muted)] mb-1">Nächstes Kapitel →</div>
+      <div class="text-xs text-[var(--color-muted)] mb-1">{t.lecture.nextChapter}</div>
       <div class="text-sm font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] group-hover:text-[var(--color-terracotta)]">
         <span class="font-mono text-xs text-[var(--color-muted)] mr-1.5">{next.data.id}</span>
         {next.data.title}

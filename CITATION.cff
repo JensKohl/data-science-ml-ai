@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+title: "Einführung in Machine Learning (data-science-ml-ai)"
+message: "Wenn Sie diesen Kurs, das Webbook, die Slidev-Folien oder die Notebooks verwenden oder zitieren, nutzen Sie bitte die folgenden bibliografischen Angaben."
+type: software
+authors:
+  - family-names: "Kohl"
+    given-names: "Jens"
+repository-code: "https://github.com/JensKohl/data-science-ml-ai"
+url: "https://jenskohl.github.io/data-science-ml-ai/"
+abstract: >-
+  Offener, interdisziplinärer 13-Wochen-Kurs zu Data Science, Machine Learning
+  und Künstlicher Intelligenz als Single-Source-Publikation: ausführliches
+  Astro-Webbook, 90-Minuten-Slidev-Präsentationsfolien, interaktive
+  Browser-Labore (Marimo) sowie reproduzierbare Python-Notebooks (uv / Google
+  Colab) von explorativer Datenanalyse und klassischem ML über Deep Learning,
+  Computer Vision und Explainable AI bis zu Transformern, RAG, Agentic AI und
+  Reinforcement Learning.
+keywords:
+  - "machine-learning"
+  - "data-science"
+  - "artificial-intelligence"
+  - "deep-learning"
+  - "explainable-ai"
+  - "large-language-models"
+  - "agentic-ai"
+  - "reinforcement-learning"
+  - "open-educational-resources"
+  - "slidev"
+  - "astro"
+license: "GPL-3.0-or-later"
+date-released: "2026-12-25"
+preferred-citation:
+  type: book
+  authors:
+    - family-names: "Kohl"
+      given-names: "Jens"
+  title: "Einführung in Machine Learning: Offener 13-Wochen-Kurs (Webbook, Folien & Notebooks)"
+  year: 2026
+  url: "https://jenskohl.github.io/data-science-ml-ai/"
+  repository-code: "https://github.com/JensKohl/data-science-ml-ai"
+  notes: "Dual-licensed: Educational content under CC BY-SA 4.0 (see LICENSE-CONTENT); source code under GPL-3.0-or-later (see LICENSE-CODE)."

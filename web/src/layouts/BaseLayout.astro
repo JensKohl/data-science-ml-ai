@@ -5,6 +5,7 @@ import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import '../styles/prose.css';
 import { COURSE } from '../course.config';
+import { getStrings } from '../i18n/de';
 
 interface Props {
   title?: string;
@@ -12,12 +13,13 @@ interface Props {
 }
 
 const { title, description = COURSE.subtitle } = Astro.props;
+const t = getStrings(COURSE.language);
 const pageTitle = title ? `${title} | ${COURSE.title}` : COURSE.title;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <!doctype html>
-<html lang="de">
+<html lang={t.lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -34,10 +36,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </script>
   </head>
   <body class="bg-[var(--color-cream)] text-[var(--color-charcoal)] dark:bg-[var(--color-charcoal)] dark:text-[var(--color-cream)]">
-    <div id="reading-progress" aria-hidden="true"></div>
+    <div id="reading-progress" class="no-print" aria-hidden="true"></div>
     <slot />
 
-    <script is:inline>
+    <script is:inline define:vars={{ copyLabel: t.common.copy, copiedLabel: t.common.copied, copyErrorLabel: t.common.copyError }}>
       // Reading progress bar
       const progressBar = document.getElementById('reading-progress');
       const updateProgress = () => {
@@ -60,16 +62,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'copy-button';
-        btn.textContent = 'Kopieren';
+        btn.className = 'copy-button no-print';
+        btn.textContent = copyLabel;
         btn.addEventListener('click', async () => {
           const text = pre.textContent || '';
           try {
             await navigator.clipboard.writeText(text);
-            btn.textContent = 'Kopiert!';
-            setTimeout(() => (btn.textContent = 'Kopieren'), 1500);
+            btn.textContent = copiedLabel;
+            setTimeout(() => (btn.textContent = copyLabel), 1500);
           } catch {
-            btn.textContent = 'Fehler';
+            btn.textContent = copyErrorLabel;
           }
         });
         wrapper.appendChild(btn);

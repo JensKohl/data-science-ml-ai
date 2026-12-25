@@ -1,36 +1,57 @@
 ---
 import { getCollection } from 'astro:content';
+import { COURSE } from '../course.config';
+import { getStrings } from '../i18n/de';
 
+const t = getStrings(COURSE.language);
 const lectures = (await getCollection('lectures')).sort(
   (a, b) => a.data.order - b.data.order
 );
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const searchIndex = lectures.map((l) => {
-  const plainBody = (l.body || '')
-    .replace(/^:::(slides-only|slide-only)[\s\S]*?^:::\s*$/gm, ' ')
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/[#*_>`\[\]()]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 2200);
-  return {
-    id: l.data.id,
-    title: l.data.title,
-    subtitle: l.data.subtitle || '',
-    leitfrage: l.data.leitfrage,
-    href: `${base}/${l.id}/`,
-    body: plainBody,
-  };
-});
+const searchIndex = [
+  ...lectures.map((l) => {
+    const plainBody = (l.body || '')
+      .replace(/^:::(slides-only|slide-only)[\s\S]*?^:::\s*$/gm, ' ')
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/[#*_>`\[\]()]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 2200);
+    return {
+      id: l.data.id,
+      title: l.data.title,
+      subtitle: l.data.subtitle || '',
+      leitfrage: l.data.leitfrage,
+      href: `${base}/${l.id}/`,
+      body: plainBody,
+    };
+  }),
+  {
+    id: 'AZ',
+    title: t.glossary.title,
+    subtitle: 'Durchsuchbares DE ↔ EN Fachbegriffs-Glossar',
+    leitfrage: t.glossary.subtitle,
+    href: `${base}/glossar/`,
+    body: 'glossar fachbegriffe deutsch englisch lexikon definitionen übersetzung',
+  },
+  {
+    id: '✦',
+    title: t.donate.title,
+    subtitle: 'Wall of Good & Pay It Forward',
+    leitfrage: t.donate.subtitle,
+    href: `${base}/spenden/`,
+    body: 'spenden charity wall of good open source kostenlos bildung kinderhilfe',
+  },
+];
 ---
 
 <div
   id="search-modal"
-  class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-start justify-center pt-20 px-4 font-sans"
+  class="no-print hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-start justify-center pt-20 px-4 font-sans"
   role="dialog"
   aria-modal="true"
-  aria-label="Kurssuche"
+  aria-label={t.search.ariaLabel}
 >
   <div class="w-full max-w-xl rounded-xl border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-[var(--color-cream)] dark:bg-[var(--color-dark-surface)] shadow-2xl overflow-hidden">
     <div class="flex items-center gap-3 px-4 py-3 border-b border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
@@ -41,7 +62,7 @@ const searchIndex = lectures.map((l) => {
       <input
         id="search-input"
         type="search"
-        placeholder="Kapitel, Begriffe oder Leitfragen durchsuchen…"
+        placeholder={t.search.placeholder}
         class="w-full bg-transparent text-sm text-[var(--color-charcoal)] dark:text-[var(--color-cream)] outline-none placeholder:text-[var(--color-muted)]"
       />
       <button
@@ -58,7 +79,7 @@ const searchIndex = lectures.map((l) => {
   </div>
 </div>
 
-<script is:inline define:vars={{ searchIndex }}>
+<script is:inline define:vars={{ searchIndex, noResultsPrefix: t.search.noResultsPrefix, noResultsSuffix: t.search.noResultsSuffix }}>
   (() => {
     const modal = document.getElementById('search-modal');
     const input = document.getElementById('search-input');
@@ -67,6 +88,9 @@ const searchIndex = lectures.map((l) => {
     const openBtn = document.getElementById('search-open');
 
     if (!modal || !input || !results) return;
+
+    const escapeHtml = (s) =>
+      String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
     const render = (q) => {
       const term = q.trim().toLowerCase();
@@ -79,7 +103,7 @@ const searchIndex = lectures.map((l) => {
           );
 
       if (hits.length === 0) {
-        results.innerHTML = `<p class="p-4 text-sm text-[var(--color-muted)] text-center">Keine Treffer für „${q}“.</p>`;
+        results.innerHTML = `<p class="p-4 text-sm text-[var(--color-muted)] text-center">${noResultsPrefix}${escapeHtml(q)}${noResultsSuffix}</p>`;
         return;
       }
 

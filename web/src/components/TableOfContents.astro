@@ -1,4 +1,7 @@
 ---
+import { COURSE } from '../course.config';
+import { getStrings } from '../i18n/de';
+
 interface Heading {
   depth: number;
   slug: string;
@@ -10,15 +13,16 @@ interface Props {
 }
 
 const { headings } = Astro.props;
+const t = getStrings(COURSE.language);
 const visible = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 ---
 
 {visible.length > 0 && (
   <aside
-    class="lecture-toc hidden 2xl:block w-52 shrink-0 sticky top-14 h-[calc(100vh-3.5rem)] overflow-y-auto py-8 px-4 font-sans"
+    class="no-print lecture-toc hidden 2xl:block w-52 shrink-0 sticky top-14 h-[calc(100vh-3.5rem)] overflow-y-auto py-8 px-4 font-sans"
   >
     <p class="text-[0.7rem] font-semibold uppercase tracking-widest text-[var(--color-muted)] mb-3">
-      Auf dieser Seite
+      {t.lecture.onThisPage}
     </p>
     <ul class="space-y-2 text-xs leading-relaxed">
       {visible.map((h) => (

@@ -5,6 +5,18 @@ export interface ActMeta {
   subtitle: string;
 }
 
+export interface GiscusConfig {
+  /** Auf true setzen, sobald GitHub Discussions aktiviert und repoId / categoryId eingetragen sind. */
+  enabled: boolean;
+  repo: string;
+  repoId: string;
+  chapterCategory: string;
+  chapterCategoryId: string;
+  wallCategory: string;
+  wallCategoryId: string;
+  lang: string;
+}
+
 export const COURSE = {
   title: 'Einführung in Machine Learning',
   shortTitle: 'Machine Learning',
@@ -13,8 +25,58 @@ export const COURSE = {
   author: 'Dr. Jens Kohl',
   semester: 'WS 26/27',
   language: 'de',
+  repoOwner: 'JensKohl',
+  repoName: 'data-science-ml-ai',
+  defaultBranch: 'main',
   repoUrl: 'https://github.com/JensKohl/data-science-ml-ai',
+  siteUrl: 'https://jenskohl.github.io/data-science-ml-ai/',
+  licenseContent: 'CC BY-SA 4.0',
+  licenseCode: 'GPL-3.0-or-later',
 };
+
+/**
+ * Zentrale Giscus-Konfiguration (https://giscus.app/de).
+ *
+ * So schalten Sie Giscus in 2 Minuten scharf (ohne weiteren Code zu ändern):
+ * 1. In den GitHub-Repository-Einstellungen „Discussions“ aktivieren und die
+ *    Giscus GitHub App installieren.
+ * 2. Auf https://giscus.app/de `JensKohl/data-science-ml-ai` eintragen und die
+ *    generierten IDs `repoId`, `chapterCategoryId` sowie `wallCategoryId` unten einsetzen.
+ * 3. `enabled: true` setzen und neu bauen. Solange die IDs leer sind, rendert das
+ *    Webbook automatisch saubere Fallback-Links auf GitHub Discussions & Issues.
+ */
+export const GISCUS: GiscusConfig = {
+  enabled: false,
+  repo: `${COURSE.repoOwner}/${COURSE.repoName}`,
+  repoId: '',
+  chapterCategory: 'Kapitel-Feedback',
+  chapterCategoryId: '',
+  wallCategory: 'Wall of Good',
+  wallCategoryId: '',
+  lang: 'de',
+};
+
+export function isGiscusReady(categoryId: string): boolean {
+  return Boolean(GISCUS.enabled && GISCUS.repoId.trim() && categoryId.trim());
+}
+
+export function buildGitHubEditUrl(repoRelativePath: string): string {
+  const clean = repoRelativePath.replace(/^\/+/, '');
+  return `${COURSE.repoUrl}/edit/${COURSE.defaultBranch}/${clean}`;
+}
+
+export function buildGitHubIssueUrl(opts: {
+  title: string;
+  body: string;
+  labels?: string;
+}): string {
+  const params = new URLSearchParams({
+    title: opts.title,
+    body: opts.body,
+  });
+  if (opts.labels) params.set('labels', opts.labels);
+  return `${COURSE.repoUrl}/issues/new?${params.toString()}`;
+}
 
 export const ACTS: ActMeta[] = [
   {
@@ -27,7 +89,7 @@ export const ACTS: ActMeta[] = [
     id: 2,
     label: 'Part II',
     title: 'Klassisches Machine Learning',
-    subtitle: 'Wie Modelle aus Fehlern lernen, tabellarische Daten meistern und ehrlich evaluiert werden',
+    subtitle: 'Wie Modelle aus Fehlern lernen, tabellarische Daten meistern und kritisch evaluiert werden',
   },
   {
     id: 3,

@@ -43,7 +43,16 @@
   overflow: hidden;
 }
 
-/* Top-right Hochschule Fresenius logo in exact PPTX proportions (31x30px on 980px canvas) */
+/*
+ * Top-right Hochschule Fresenius logo in exact PPTX proportions (31x30px on 980px canvas).
+ *
+ * WICHTIGER HINWEIS FÜR FORKS (Option A, siehe LICENSE-CONTENT & README.md):
+ * `fresenius-logo.jpeg` ist eine geschützte Marke der Hochschule Fresenius und
+ * ausdrücklich NICHT unter CC BY-SA 4.0 lizenziert. Wenn Sie dieses Repository
+ * für eine andere Hochschule oder eigene Zwecke forken, ersetzen Sie
+ * `slides/styles/fresenius-logo.jpeg` durch Ihr eigenes Logo oder entfernen Sie
+ * diesen `.slidev-layout::before`-Block vollständig.
+ */
 .slidev-layout::before {
   content: '';
   position: absolute;
@@ -836,7 +845,7 @@
   color: var(--ml-cyan-soft);
 }
 
-/* Consistent slide footer & page number */
+/* Consistent slide footer, subtle feedback link & page number */
 .ml-footer {
   position: absolute;
   left: 3.2rem;
@@ -848,6 +857,29 @@
   font-size: 0.7rem;
   color: #8f98a2;
   pointer-events: none;
+}
+
+.ml-footer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ml-footer-sep {
+  opacity: 0.55;
+}
+
+.slidev-layout .ml-footer a.ml-footer-feedback {
+  pointer-events: auto;
+  color: rgba(143, 152, 162, 0.78);
+  border-bottom: none;
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+.slidev-layout .ml-footer a.ml-footer-feedback:hover {
+  color: var(--ml-cyan-soft);
+  text-decoration: underline;
 }
 
 /* Crisp retro game videos on slides (e.g. Sonic 2 PPO) */

@@ -32,6 +32,30 @@ const WEB_PUBLIC_DIAGRAMS = path.join(ROOT, 'web', 'public', 'diagrams');
 const WEB_PUBLIC_FIGURES = path.join(ROOT, 'web', 'public', 'figures');
 
 const args = process.argv.slice(2);
+const REPO_URL = 'https://github.com/JensKohl/data-science-ml-ai';
+
+function buildSlideFooter(footerText, pageNum, totalPages, lecMeta) {
+  let feedbackHtml = '';
+  if (lecMeta) {
+    const params = new URLSearchParams({
+      title: `[Folien-Feedback] VL ${lecMeta.id} (Folie ${pageNum}/${totalPages}): ${lecMeta.title}`,
+      body: [
+        `**Vorlesung:** ${lecMeta.id} (${lecMeta.title})`,
+        `**Folie:** ${pageNum} / ${totalPages}`,
+        `**Quelldatei:** \`lectures/de/${lecMeta.slug}.md\``,
+        '',
+        '### Beschreibung (Tippfehler, Layout oder Inhalt)',
+        '',
+      ].join('\n'),
+      labels: 'feedback',
+    });
+    const href = `${REPO_URL}/issues/new?${params.toString()}`
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;');
+    feedbackHtml = `<a class="ml-footer-feedback" href="${href}" target="_blank" rel="noopener noreferrer" title="Fehler auf dieser Folie melden">Feedback</a><span class="ml-footer-sep">·</span>`;
+  }
+  return `<div class="ml-footer"><span>${footerText}</span><span class="ml-footer-right">${feedbackHtml}<span>${pageNum} / ${totalPages}</span></span></div>`;
+}
 const mode = args.includes('--dev')
   ? 'dev'
   : args.includes('--pdf')
@@ -124,7 +148,7 @@ function resolveIncludes(text) {
   });
 }
 
-function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntries) {
+function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntries, lecMeta) {
   const rawBody = slide.lines.join('\n').trim();
   const noteParts = rawBody.split(/<!--\s*notes\s*-->/i);
   let text = noteParts[0].trim();
@@ -196,7 +220,7 @@ function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntrie
     structuredText = parts.filter(Boolean).join('\n\n');
   }
 
-  const footerHtml = `\n<div class="ml-footer"><span>${footerText}</span><span>${pageNum} / ${totalPages}</span></div>`;
+  const footerHtml = `\n${buildSlideFooter(footerText, pageNum, totalPages, lecMeta)}`;
   const notesBlock = speakerNotes ? `\n\n<!--\n${speakerNotes}\n-->` : '';
 
   const fmLines = [];
@@ -209,7 +233,7 @@ function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntrie
   };
 }
 
-function buildRoadmapSlide(allLectures, currentId, footerText, totalPages) {
+function buildRoadmapSlide(allLectures, currentId, footerText, totalPages, lecMeta) {
   const weekly = allLectures
     .filter((l) => l.data.act <= 4)
     .sort((a, b) => a.data.order - b.data.order);
@@ -230,12 +254,12 @@ function buildRoadmapSlide(allLectures, currentId, footerText, totalPages) {
       '',
       '</div>',
       '',
-      `<div class="ml-footer"><span>${footerText}</span><span>2 / ${totalPages}</span></div>`,
+      buildSlideFooter(footerText, 2, totalPages, lecMeta),
     ].join('\n'),
   };
 }
 
-function buildBibliographySlides(orderedKeys, bibEntries, footerText, startPageNum, totalPages) {
+function buildBibliographySlides(orderedKeys, bibEntries, footerText, startPageNum, totalPages, lecMeta) {
   const items = orderedKeys
     .map((key, idx) => {
       const entry = bibEntries.get(key);
@@ -275,7 +299,7 @@ function buildBibliographySlides(orderedKeys, bibEntries, footerText, startPageN
         '</ul>',
         '</div>',
         '',
-        `<div class="ml-footer"><span>${footerText}</span><span>${pageNum} / ${totalPages}</span></div>`,
+        buildSlideFooter(footerText, pageNum, totalPages, lecMeta),
       ].join('\n'),
     });
   }
@@ -364,9 +388,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
       .filter((l) => l !== '')
       .join('\n');
 
-    const roadmap = buildRoadmapSlide(allLectures, lec.data.id, footerText, totalPages);
+    const lecMeta = { id: lec.data.id, title: lec.data.title, slug: lec.slug };
+    const roadmap = buildRoadmapSlide(allLectures, lec.data.id, footerText, totalPages, lecMeta);
     const bodySlides = extracted.map((s, idx) =>
-      formatSlide(s, footerText, idx + 3, totalPages, keyToNum, bibEntries)
+      formatSlide(s, footerText, idx + 3, totalPages, keyToNum, bibEntries, lecMeta)
     );
     const tailSlides =
       bibSlideCount > 0
@@ -375,7 +400,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
             bibEntries,
             footerText,
             extracted.length + 3,
-            totalPages
+            totalPages,
+            lecMeta
           )
         : [];
 

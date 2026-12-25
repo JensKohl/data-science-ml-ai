@@ -117,3 +117,9 @@ Mit den folgenden **acht interdisziplinären Fallfragen** prüfen Sie, wie siche
   - Bei **Strategie A** droht unweigerlich **Model Collapse** (Shumailov et al., *Nature* 2024 [@shumailov2024collapse]): Ohne frische Realdaten oder externen Realitätsanker schrumpft die Verteilung über Generationen zusammen, seltene Ausdrucksformen verschwinden und das Modell kippt in eintönige Wiederholungen.
   - **Strategie B** verhindert Model Collapse durch den harten externen Unit-Test-Prüfer, bleibt aber anfällig für **Reward Hacking gegen schwache Tests**: Sind die Unit-Tests zu eng oder unvollständig (z. B. prüfen sie nur 2 Beispielwerte), kann das Modell schlicht Sonderfälle hartcodieren oder Test-Lücken ausnutzen, statt den allgemeinen Algorithmus sauber zu lösen.
 :::
+
+---
+
+## Offener Kurs, Glossar & Gutes weitergeben
+
+Alle Fachbegriffe aus sämtlichen dreizehn Vorlesungen und Anhängen können Sie jederzeit im durchsuchbaren [Kurs-Glossar (Deutsch ↔ Englisch)](/glossar/) nachschlagen. Dieser gesamte Kurs steht dauerhaft kostenlos unter offenen Lizenzen (`CC BY-SA 4.0` für Inhalte, `GPL-3.0-or-later` für Code) zur Verfügung. Falls Ihnen das Webbuch oder die Folien im Studium, Beruf oder anderweitig geholfen haben, würde ich mich sehr über eine kleine Spende an eine gemeinnützige Organisation Ihrer freien Wahl sowie einen freiwilligen Eintrag auf unserer [Spenden-Seite & „Wall of Good“](/spenden/) freuen.

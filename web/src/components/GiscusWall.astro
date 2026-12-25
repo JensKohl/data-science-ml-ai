@@ -1,0 +1,86 @@
+---
+import { COURSE, GISCUS, isGiscusReady } from '../course.config';
+import { getStrings } from '../i18n/de';
+
+const t = getStrings(COURSE.language);
+const giscusReady = isGiscusReady(GISCUS.wallCategoryId);
+const discussionsUrl = `${COURSE.repoUrl}/discussions`;
+---
+
+<section class="no-print mt-10 p-6 rounded-xl border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white dark:bg-[var(--color-dark-surface)] font-sans">
+  <h2 class="text-xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-1">
+    {t.donate.giscusWallTitle}
+  </h2>
+  <p class="text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] mb-4 leading-relaxed">
+    {t.donate.giscusWallDesc}
+  </p>
+
+  {giscusReady ? (
+    <div
+      id="giscus-wall-mount"
+      data-giscus-repo={GISCUS.repo}
+      data-giscus-repo-id={GISCUS.repoId}
+      data-giscus-category={GISCUS.wallCategory}
+      data-giscus-category-id={GISCUS.wallCategoryId}
+      data-giscus-lang={GISCUS.lang}
+    >
+      <p class="text-xs text-[var(--color-muted)]">{t.feedback.giscusLoading}</p>
+    </div>
+  ) : (
+    <div class="p-4 rounded-lg bg-[var(--color-cream)] dark:bg-[#24282c] border border-[var(--color-border)] dark:border-[var(--color-dark-border)] text-xs md:text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
+      <p class="mb-2">
+        Sobald GitHub Discussions im Repository aktiviert und <code>repoId</code> sowie <code>wallCategoryId</code> in <code>web/src/course.config.ts</code> eingetragen sind, erscheint das interaktive Giscus-Kommentarfeld direkt an dieser Stelle.
+      </p>
+      <a
+        href={discussionsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+      >
+        {t.feedback.openDiscussions}
+      </a>
+    </div>
+  )}
+</section>
+
+<script is:inline>
+  (() => {
+    const mount = document.getElementById('giscus-wall-mount');
+    if (!mount) return;
+    const repoId = mount.getAttribute('data-giscus-repo-id');
+    const categoryId = mount.getAttribute('data-giscus-category-id');
+    if (!repoId || !categoryId) return;
+
+    const getTheme = () =>
+      document.documentElement.classList.contains('dark') ? 'dark_dimmed' : 'light';
+
+    mount.innerHTML = '';
+    const script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.setAttribute('data-repo', mount.getAttribute('data-giscus-repo') || '');
+    script.setAttribute('data-repo-id', repoId);
+    script.setAttribute('data-category', mount.getAttribute('data-giscus-category') || 'Wall of Good');
+    script.setAttribute('data-category-id', categoryId);
+    script.setAttribute('data-mapping', 'specific');
+    script.setAttribute('data-term', 'Wall of Good');
+    script.setAttribute('data-strict', '0');
+    script.setAttribute('data-reactions-enabled', '1');
+    script.setAttribute('data-emit-metadata', '0');
+    script.setAttribute('data-input-position', 'top');
+    script.setAttribute('data-theme', getTheme());
+    script.setAttribute('data-lang', mount.getAttribute('data-giscus-lang') || 'de');
+    mount.appendChild(script);
+
+    window.addEventListener('ml-theme-change', () => {
+      const iframe = document.querySelector('iframe.giscus-frame');
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: getTheme() } } },
+          'https://giscus.app'
+        );
+      }
+    });
+  })();
+</script>

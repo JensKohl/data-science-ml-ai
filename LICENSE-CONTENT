@@ -1,0 +1,110 @@
+# Content License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+Copyright (c) 2026 Dr. Jens Kohl
+
+---
+
+## 1. Geltungsbereich / Scope
+
+Sofern nicht ausdrücklich anders vermerkt (siehe Abschnitte 3 bis 5), stehen sämtliche Lehrinhalte dieses Repositories (insbesondere die Markdown-Quelldateien `lectures/`, das generierte Webbook, die Slidev-Präsentationsfolien, eigene Diagramme in `assets/diagrams/`, eigene Abbildungen in `assets/figures/`, das Glossar `glossary.md`, der `AUTHORING_GUIDE.md` sowie Begleittexte) unter der Lizenz:
+
+**Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**
+
+- Kurzfassung (Human-Readable Summary): https://creativecommons.org/licenses/by-sa/4.0/deed.de (Deutsch) · https://creativecommons.org/licenses/by-sa/4.0/ (English)
+- Vollständiger Rechtstext (Legal Code): https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+### Was Sie dürfen (Kurzüberblick)
+
+- **Teilen:** Das Material in jedwedem Format oder Medium vervielfältigen und weiterverbreiten.
+- **Bearbeiten:** Das Material remixen, verändern und darauf aufbauen, auch für kommerzielle Zwecke (z. B. eigene Hochschullehre, Schulungen, Lehrbücher).
+
+### Unter folgenden Bedingungen
+
+- **Namensnennung (Attribution):** Sie müssen angemessene Urheber- und Rechteangaben machen (*„Dr. Jens Kohl: Einführung in Machine Learning (data-science-ml-ai), CC BY-SA 4.0“*), einen Link zur Lizenz beifügen und angeben, ob Änderungen vorgenommen wurden.
+- **Weitergabe unter gleichen Bedingungen (ShareAlike):** Wenn Sie das Material remixen, verändern oder anderweitig direkt darauf aufbauen, dürfen Sie Ihre Beiträge nur unter derselben Lizenz (`CC BY-SA 4.0`) oder einer kompatiblen Lizenz verbreiten.
+- **Keine weiteren Einschränkungen:** Sie dürfen keine zusätzlichen Klauseln oder technischen Verfahren einsetzen, die anderen rechtlich irgendetwas untersagen, was die Lizenz erlaubt.
+
+Für sämtlichen **Quellcode** dieses Repositories (`web/`, `slides/`, `scripts/`, `notebooks/`, `examples/`, `assets/figures/src/`) gilt die separate Code-Lizenz **`GPL-3.0-or-later`** in [`LICENSE-CODE`](./LICENSE-CODE).
+
+---
+
+## 2. Zitierhinweis / Recommended Attribution
+
+> Kohl, J. (2026). *Einführung in Machine Learning (data-science-ml-ai): Offener 13-Wochen-Kurs (Webbook, Slidev-Folien & Notebooks)*. GitHub. https://github.com/JensKohl/data-science-ml-ai (Lizenz: CC BY-SA 4.0).
+
+Maschinenlesbare Zitationsmetadaten (BibTeX / APA über GitHub „Cite this repository“) finden Sie in [`CITATION.cff`](./CITATION.cff).
+
+---
+
+## 3. Marken- und Logo-Vorbehalt (Ausgenommen von CC BY-SA 4.0)
+
+**Wichtiger Hinweis für Forks und Nachnutzung (Option A):**
+
+- `slides/styles/fresenius-logo.jpeg` (Wort-/Bildmarke bzw. Logo der **Hochschule Fresenius**)
+
+Dieses Logo ist eine eingetragene Marke bzw. ein geschütztes Kennzeichen der Hochschule Fresenius und **ausdrücklich von der `CC BY-SA 4.0`-Lizenz ausgenommen**. Die Einbindung in diesem Repository dient ausschließlich dem Einsatz in den regulären Lehrveranstaltungen des Autors an der Hochschule Fresenius.
+
+Wenn Sie dieses Repository forken, anpassen oder außerhalb der Hochschule Fresenius verwenden, **müssen Sie `slides/styles/fresenius-logo.jpeg` entfernen oder durch Ihr eigenes Hochschul- bzw. Institutionslogo ersetzen** (siehe Anleitung in `slides/styles/index.css` und `README.md`).
+
+---
+
+## 4. Dritt-Bild- und Videozitate nach § 51 UrhG (Ausgenommen von CC BY-SA 4.0)
+
+Die folgenden Dateien sind urheberrechtlich geschützte Werke Dritter bzw. Verlagsgrafiken, die im Rahmen dieses Lehrwerks ausschließlich als **wissenschaftliche Bild- bzw. Videozitate zu Lehr-, Erläuterungs- und Belegzwecken gemäß § 51 UrhG** (bzw. Fair Use / Quotation Right) eingebunden sind.
+
+**Diese Dateien stehen NICHT unter `CC BY-SA 4.0` und dürfen nicht isoliert unter `CC BY-SA 4.0` weiterlizenziert werden.** Bei einer Weiterverwendung außerhalb des jeweiligen wissenschaftlichen Zitatzwecks müssen Sie die betreffenden Dateien entfernen, durch eigene Grafiken ersetzen oder selbst eine entsprechende Nutzungsberechtigung bei den Rechteinhabern einholen.
+
+| Datei (`assets/figures/...`) | Kapitel | Ursprung / Rechteinhaber | Zitatzweck (§ 51 UrhG) |
+|---|---|---|---|
+| `01-orig-dicaprio.jpeg` | VL 01 | r/popculturechat / u/TrustLittleBrother (nach r/dataisbeautiful) | Didaktischer Einstieg in Datenvisualisierung & Mustererkennung („Leo's Law“) |
+| `01-orig-maradona.png` | VL 01 | StatsBomb | Beispiel für Sportanalyse und räumliche Ereignisdaten (WM 1986) |
+| `01-orig-alphago-move37.png` | VL 01 | DeepMind / AlphaGo Live-Übertragung (2016) | Analyse des historischen Zuges „Move 37“ im Kontext von ML & RL |
+| `01-orig-transistor-1947.jpeg` | VL 01 | Bell Labs (1947) | Historischer Hardware-Meilenstein neben J. E. Lilienfelds Prinzip (1925) |
+| `01-orig-apple-m4.jpeg` | VL 01 | TechInsights / Apple (2024) | Hardware-Skalierung moderner SoCs mit GPU & NPU |
+| `01-orig-nvidia-blackwell.jpeg` | VL 01 | NVIDIA (2024/25) | Hardware-Skalierung moderner KI-Rechenzentren |
+| `02-orig-drew-conway.png` | VL 02 | Drew Conway, *The Data Science Venn Diagram* (2010) | Klassische disziplinäre Einordnung von Data Science |
+| `02-orig-cs109-workflow.png` | VL 02 | P. Protopapas, K. Rader & C. Tanner, Harvard CS109 (2019/2020) | Gegenüberstellung klassischer Data-Science-Prozeßmodelle |
+| `02-orig-build-measure-learn.png` | VL 02 | Eric Ries, *The Lean Start-up* (2011) | Einordnung iterativer Produkt- und Experimentierschleifen |
+| `02-orig-bad-pie.jpeg` | VL 02 | Irische Tageszeitung, Umfrage Flughafen Shannon (2003) | Kritik fehlerhafter Visualisierungen (vertauschte Flächen) |
+| `02-orig-bad-cbs.jpeg` | VL 02 | CBS News / CBSN Poll | Kritik fehlerhafter Visualisierungen (Kreisdiagramm > 100 %) |
+| `02-orig-bad-ard.jpeg` | VL 02 | ARD *Bericht aus Berlin* / infratest dimap (08.09.2024) | Kritik fehlerhafter Visualisierungen (verzerrter Balkenmaßstab) |
+| `02-orig-icecream-drowning.jpeg` | VL 02 | Grafik nach Statista (2020) | Illustration von Scheinkorrelation und Störvariable (*Confounder*) |
+| `03-orig-xandr-segmente.png` | VL 03 | J. Keegan & J. Eastwood, *The Markup* (2023) | Reales Fallbeispiel für automatisierte Werbesegmente (Xandr) |
+| `03-orig-kmeans.gif` | VL 03 | Andrey Shabalin (`shabal.in/visuals/kmeans`) | Didaktische Visualisierung iterativer K-Means-Konvergenz |
+| `03-orig-amazon-kunden.png` | VL 03 | Amazon | Alltagsbeispiel für Co-Occurrence- und Warenkorb-Empfehlungen |
+| `05-orig-notaufnahme.png` | VL 05 | Vorlesungsmaterial / Klinik-Kontext | Einordnung medizinischer Triage-Klassifikation (Case Study) |
+| `06-orig-schwangerschaft-konfusionsmatrix.jpeg` | VL 06 | P. D. Ellis, *The Essential Guide to Effect Sizes* (2010) | Didaktische Erklärung von Fehlern 1. und 2. Art (FP vs. FN) |
+| `06-aws-referenzarchitektur-annotiert.png` | VL 06 | Amazon Web Services (*Fraud Detection Using Machine Learning*, annotiert) | Architekturanalyse produktiver MLOps-Systeme (Inferenz & Drift) |
+| `13-orig-atari-dqn.gif` | VL 13 | DeepMind / Atari 2600 (Mnih et al., 2015) | Analyse von Deep Q-Networks (DQN) auf Rohpixel-Eingaben |
+| `13-orig-alphago.jpg` | VL 13 | DeepMind (Silver et al., 2016/2017) | Analyse von Selbstspiel und Monte-Carlo-Baumsuche (AlphaGo) |
+| `13-orig-wayve-drive.png` | VL 13 | Wayve | Anwendungsbeispiel für autonomes Fahren / Embodied RL |
+| `13-orig-sonic-looping.jpg` | VL 13 | SEGA (*Sonic the Hedgehog 2*, Screenshot) | Problemstellung zeitverzögerter Belohnung (Emerald Hill Zone) |
+| `13-sonic-v13-stehenbleiben.mp4` (+ `-poster.png`) | VL 13 | Eigene Aufzeichnung des PPO-Agenten in *Sonic 2* (SEGA) | Analyse von Reward Hacking / Überbestrafung |
+| `13-sonic-looping-fehler.mp4` (+ `-poster.png`) | VL 13 | Eigene Aufzeichnung des PPO-Agenten in *Sonic 2* (SEGA) | Analyse von Reward-Shaping-Fehlschlägen vor Rampen |
+| `13-sonic-v18-erfolg.mp4` (+ `-poster.png`) | VL 13 | Eigene Aufzeichnung des PPO-Agenten in *Sonic 2* (SEGA) | Nachweis erfolgreicher PPO-Policy (V18, Emerald Hill Zone) |
+| `anhang-e2-kohl-test-pyramid.png` | Anhang E2 | J. Kohl et al. (2026), Fig. 2 (`©2025 IEEE`, nach M. Cohn 2010) | Test-Automatisierungspyramide für LLM-basierte Agenten |
+
+*(Hinweis: Sofern in einzelnen Bildunterschriften weitere Drittmedien ausdrücklich mit `§ 51 UrhG` gekennzeichnet sind, gilt derselbe Ausschluß von `CC BY-SA 4.0`.)*
+
+---
+
+## 5. Freie Drittmedien & Datensätze unter kompatiblen offenen Lizenzen
+
+Folgende Drittmaterialien stehen unter eigenen offenen, mit `CC BY-SA 4.0` kompatiblen Lizenzen (die jeweilige Quellen- und Lizenzangabe ist bei Weiterverwendung beizubehalten):
+
+- `01-orig-moores-law-owid.png`: Our World in Data (`CC BY 4.0`).
+- `02-orig-john-snow.png`: John Snow, Cholera-Karte Soho (1855, Public Domain).
+- `02-orig-minard.png`: Charles Joseph Minard, Rußlandfeldzug-Karte (1869, Public Domain).
+- `08-malaria-zellraster-original.png` & `08-malaria-blutausstrich-original.jpg`: National Institutes of Health (NIH) / National Library of Medicine, Malaria Cell Images Dataset (Public Domain / CC0).
+- `11-style-transfer-lindau.jpg` & `11-style-transfer-lindau-book.jpg`: Foto Hafen Lindau von Julian Herzog (Wikimedia Commons, `CC BY 4.0`), kombiniert mit Vincent van Gogh *Sternennacht* (1889, Public Domain).
+- Sämtliche im Kurs verwendeten Datensätze (`datasets/`, `notebooks/`, `examples/`) stehen unter offenen, `CC BY-SA 4.0`-kompatiblen Lizenzen (`Public Domain / CC0`, `CC BY 4.0`, `MIT / Apache-2.0`); es werden **keine `NC`- (Non-Commercial) oder `ND`- (NoDerivatives) Materialien** verwendet.
+
+---
+
+## 6. Vollständiger Rechtstext / Full Legal Code Reference
+
+Der verbindliche vollständige Rechtstext der **Creative Commons Attribution-ShareAlike 4.0 International Public License** ist abrufbar unter:
+
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Mit der Ausübung der lizenzierten Rechte erklären Sie sich mit den Bedingungen dieser Lizenz einverstanden. Im Falle von Abweichungen zwischen der obigen Kurzfassung und dem vollständigen Rechtstext gilt ausschließlich der offizielle Rechtstext von Creative Commons.
