@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Vorlesung 13 — Case Study B: Reproduzierbares Mini-RLVR / GRPO mit pure-PyTorch-LoRA
+Vorlesung 13: Case Study B: Reproduzierbares Mini-RLVR / GRPO mit pure-PyTorch-LoRA
 auf Qwen/Qwen3-0.6B-Base (Apache-2.0-Lizenz).
 
-Eigenstaendiges Lehr- und Experimentierprojekt, sauber ausgekoppelt aus
-`assets/figures/src/run_13_qwen3_rlvr.py`.
+Eigenstaendiges Lehr- und Experimentierprojekt (synchronisiert mit
+`assets/figures/src/run_13_qwen3_rlvr.py`).
 
 Testet zwei deterministisch verifizierbare Aufgaben-Domaenen (Zero-Shot auf dem Basismodell):
   1) Arithmetik (Punkt-vor-Strich & Klammern -> <answer>ZAHL</answer>)
@@ -391,7 +391,9 @@ def run_grpo(
             opt.step()
             opt.zero_grad(set_to_none=True)
 
-        if device.type == "mps":
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+        elif device.type == "mps":
             torch.mps.empty_cache()
 
         if upd % 3 == 0 or upd == num_updates:
@@ -408,7 +410,9 @@ def run_grpo(
     elapsed_s = round(time.time() - t0, 1)
     del model, opt, lora_params
     gc.collect()
-    if device.type == "mps":
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
+    elif device.type == "mps":
         torch.mps.empty_cache()
 
     return {
@@ -485,6 +489,7 @@ def main() -> None:
     parser.add_argument("--group-size", type=int, default=6, help="Kandidaten G pro Prompt")
     parser.add_argument("--lr", type=float, default=8e-5, help="Lernrate fuer AdamW")
     parser.add_argument("--kl-beta", type=float, default=0.05, help="KL-Strafgewicht (clean)")
+    parser.add_argument("--kl-beta-sloppy", type=float, default=0.02, help="KL-Strafgewicht (sloppy / Proxy-Kontrolle)")
     parser.add_argument("--out", default="results.json", help="Zielpfad fuer Ergebnis-JSON")
     args = parser.parse_args()
 
@@ -499,8 +504,13 @@ def main() -> None:
     tok = AutoTokenizer.from_pretrained(args.model)
     if tok.pad_token_id is None:
         tok.pad_token_id = tok.eos_token_id
-    dtype = torch.bfloat16 if device.type in ("cuda", "mps") else torch.float32
-    base_model = AutoModelForCausalLM.from_pretrained(args.model, dtype=dtype).to(device)
+    if device.type == "cuda":
+        dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    elif device.type == "mps":
+        dtype = torch.bfloat16
+    else:
+        dtype = torch.float32
+    base_model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=dtype).to(device)
     base_model.eval()
     total_params = sum(p.numel() for p in base_model.parameters())
 
@@ -542,7 +552,7 @@ def main() -> None:
             prompts_per_update=args.prompts_per_update,
             group_size=args.group_size,
             lr=args.lr,
-            kl_beta=0.02,
+            kl_beta=args.kl_beta_sloppy,
             label="proxy_hacking",
         )
 

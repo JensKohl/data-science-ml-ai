@@ -82,7 +82,8 @@ const discussionsUrl = `${COURSE.repoUrl}/discussions`;
     </div>
   </div>
 
-  <!-- Standardmäßig zugeklapptes In-Page-Feedback (Giscus) -->
+  <!-- Standardmäßig zugeklapptes In-Page-Feedback (Giscus / Discussions, nur aktiv wenn freigeschaltet) -->
+  {(giscusReady || GISCUS.discussionsEnabled) && (
   <details
     class="mt-4 rounded-lg border border-[#b87c1a]/25 dark:border-[#d4a04a]/25 bg-white/90 dark:bg-[var(--color-dark-surface)] overflow-hidden group"
     data-giscus-details
@@ -138,6 +139,7 @@ const discussionsUrl = `${COURSE.repoUrl}/discussions`;
       )}
     </div>
   </details>
+  )}
 </section>
 
 <script is:inline>

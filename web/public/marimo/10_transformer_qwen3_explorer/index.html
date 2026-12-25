@@ -30,6 +30,11 @@
     .mini-btn { padding: 4px 5px; border: 1px solid var(--border); border-radius: 5px; background: #fff;
       color: var(--heading); font-size: 10.4px; font-weight: 600; cursor: pointer; }
     .mini-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 5px; }
+    .mode-btn { padding: 3.5px 6px; border: 1px solid var(--border); border-radius: 5px; background: #fff;
+      color: var(--heading); font-size: 10.6px; font-weight: 600; cursor: pointer; }
+    .mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .tab-intro { margin: 0 0 7px; font-size: 12px; color: var(--heading); }
     .sample-btn { width: 100%; padding: 5px 8px; border: none; border-radius: 6px; background: var(--teal);
       color: #fff; font-weight: 700; font-size: 11.4px; cursor: pointer; margin-top: 2px; }
     .sample-btn:hover { background: #216154; }
@@ -72,7 +77,9 @@
 
     /* Compact Slidev embed mode (fits 274px iframe with zero clipping across all 3 tabs) */
     body.slide-embed { padding: 2px 5px; font-size: 8.6px; line-height: 1.25; overflow: hidden; }
-    body.slide-embed .intro, body.slide-embed .note, body.slide-embed #tab-code-btn, body.slide-embed .metrics { display: none !important; }
+    body.slide-embed .intro, body.slide-embed .tab-intro, body.slide-embed .note, body.slide-embed #tab-code-btn, body.slide-embed .metrics { display: none !important; }
+    body.slide-embed .mode-row { gap: 3px; margin-bottom: 3px; }
+    body.slide-embed .mode-btn { padding: 1.5px 4px; font-size: 7.6px; }
     body.slide-embed .tabs { gap: 4px; margin-bottom: 3px; padding-bottom: 2px; }
     body.slide-embed .tab-btn { padding: 2px 7px; font-size: 8.2px; }
     body.slide-embed .grid { grid-template-columns: 224px 1fr; gap: 6px; }
@@ -101,10 +108,10 @@
   <p class="intro"><strong>Worum geht es?</strong> Dieser Explorer nutzt die <strong>echten, aus <code>Qwen/Qwen3-0.6B-Base</code> exportierten Logits, Token-Zerlegungen und Self-Attention-Matrizen</strong> unserer 7 Weltliteratur-Klassiker plus Kontrollsatz. Verstellen Sie Temperatur <em>T</em> und Top-<em>p</em> live, vergleichen Sie Tokenizer oder klicken Sie einzelne Wörter im Satz an.</p>
 
   <div class="tabs">
-    <button id="tab-dec-btn" class="tab-btn active" type="button">1. Next-Token, Temperatur &amp; Top-p</button>
+    <button id="tab-dec-btn" class="tab-btn active" type="button">1. Next-Token, Temperatur &amp; Top-p / Top-k</button>
     <button id="tab-tok-btn" class="tab-btn" type="button">2. BPE-Tokenizer (GPT-2 vs. Qwen3)</button>
     <button id="tab-att-btn" class="tab-btn" type="button">3. Self-Attention (Klick-Röntgenbild)</button>
-    <button id="tab-code-btn" class="tab-btn" type="button">PyTorch-Code (Qwen3-0.6B)</button>
+    <button id="tab-code-btn" class="tab-btn" type="button">4. PyTorch-Code (Qwen3-0.6B)</button>
   </div>
 
   <!-- TAB 1: DECODING -->
@@ -119,7 +126,14 @@
         <input id="temp-sl" type="range" min="0.10" max="2.00" step="0.05" value="1.00" />
       </div>
       <div class="control">
-        <label for="topp-sl"><span>Top-<em>p</em> (Nucleus-Schwelle)</span><span id="topp-val">0,85</span></label>
+        <label><span>Filter-Strategie umschalten</span></label>
+        <div class="mode-row">
+          <button id="mode-topp" class="mode-btn active" type="button">Top-<em>p</em> (p=0,85)</button>
+          <button id="mode-topk" class="mode-btn" type="button">Top-<em>k</em> (k=5)</button>
+        </div>
+      </div>
+      <div class="control">
+        <label for="topp-sl"><span id="filter-lbl">Top-<em>p</em> (Nucleus-Schwelle)</span><span id="topp-val">0,85</span></label>
         <input id="topp-sl" type="range" min="0.50" max="1.00" step="0.05" value="0.85" />
       </div>
       <div class="btn-row">
@@ -139,14 +153,15 @@
       <div id="dec-bars"></div>
       <div class="legend">
         <span><strong style="color:#2c7a6b;">■</strong> Wahrscheinlichstes Token</span>
-        <span><strong style="color:#2c5f76;">■</strong> Im Top-<em>p</em>-Kern enthalten</span>
-        <span><strong style="color:#94a3b8;">■</strong> Durch Top-<em>p</em> abgeschnitten</span>
+        <span id="leg-kept"><strong style="color:#2c5f76;">■</strong> Im Top-<em>p</em>-Kern enthalten</span>
+        <span id="leg-pruned"><strong style="color:#94a3b8;">■</strong> Durch Top-<em>p</em> abgeschnitten</span>
       </div>
     </div>
   </div>
 
   <!-- TAB 2: TOKENIZER -->
   <div id="view-tok" class="hidden">
+    <p class="tab-intro"><strong>Was lernen Sie hier?</strong> Vergleichen Sie direkt, wie das ältere englisch-zentrierte <code>GPT-2</code>-Vokabular (<code>50.257</code>) und das moderne mehrsprachige <code>Qwen3</code>-Vokabular (<code>151.936</code>) denselben Satz in Subword-Chips zerlegen.</p>
     <div class="panel" style="margin-bottom:7px;">
       <div class="control" style="margin-bottom:0;">
         <label for="tok-sel"><span>Satz auswählen (direkter Vergleich GPT-2 vs. Qwen3)</span></label>
@@ -164,7 +179,9 @@
   </div>
 
   <!-- TAB 3: ATTENTION -->
-  <div id="view-att" class="grid hidden">
+  <div id="view-att" class="hidden">
+    <p class="tab-intro"><strong>Was lernen Sie hier?</strong> Klicken Sie links ein beliebiges Wort (Query) an, um live zu sehen, wie stark es dank kausaler Maske ausschließlich auf frühere Schlüsselwörter (Keys) in der ausgewählten Transformer-Schicht blickt.</p>
+    <div class="grid">
     <div class="panel">
       <div class="control">
         <label for="att-sel"><span>Beispielsatz (echte Qwen3-Attention)</span></label>
@@ -180,8 +197,9 @@
       <div id="att-head" class="prompt-box"></div>
       <div id="att-bars"></div>
       <div class="legend">
-        <span>Kausale Maske: Das gewählte Token darf nur auf sich selbst und frühere Wörter schauen (Zukunft = ausgeblendet).</span>
+        <span>Kausale Maske: Das gewählte Token darf nur auf sich selbst und frühere Wörter schauen (Zukunft = ausgeblendet). Schicht &amp; Kopf sind 1-basiert gezählt (PyTorch-Code nutzt 0-basierte Indizes <code>layer-1</code>, <code>head-1</code>).</span>
       </div>
+    </div>
     </div>
   </div>
 
@@ -261,13 +279,44 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
     tokSel.value = "6"; // Three Kingdoms for striking GPT-2 vs Qwen3 contrast
 
     let currentDist = [];
+    let filterMode = "topp"; // "topp" | "topk"
+    let savedTopP = 0.85;
+    let savedTopK = 5;
+
+    function setFilterMode(mode) {
+      filterMode = mode;
+      document.getElementById("mode-topp").classList.toggle("active", mode === "topp");
+      document.getElementById("mode-topk").classList.toggle("active", mode === "topk");
+      const sl = document.getElementById("topp-sl");
+      if (mode === "topp") {
+        document.getElementById("filter-lbl").innerHTML = "Top-<em>p</em> (Nucleus-Schwelle)";
+        sl.min = "0.50"; sl.max = "1.00"; sl.step = "0.05"; sl.value = String(savedTopP);
+        document.getElementById("leg-kept").innerHTML = '<strong style="color:#2c5f76;">■</strong> Im Top-<em>p</em>-Kern enthalten';
+        document.getElementById("leg-pruned").innerHTML = '<strong style="color:#94a3b8;">■</strong> Durch Top-<em>p</em> abgeschnitten';
+      } else {
+        document.getElementById("filter-lbl").innerHTML = "Top-<em>k</em> (feste Kandidatenzahl)";
+        sl.min = "1"; sl.max = "12"; sl.step = "1"; sl.value = String(savedTopK);
+        document.getElementById("leg-kept").innerHTML = '<strong style="color:#2c5f76;">■</strong> In Top-<em>k</em> enthalten';
+        document.getElementById("leg-pruned").innerHTML = '<strong style="color:#94a3b8;">■</strong> Außerhalb Top-<em>k</em>';
+      }
+      computeDecoding();
+    }
+
+    document.getElementById("mode-topp").addEventListener("click", () => setFilterMode("topp"));
+    document.getElementById("mode-topk").addEventListener("click", () => setFilterMode("topk"));
 
     function computeDecoding() {
       const s = DATA.sentences[Number(decSel.value)];
       const T = Number(document.getElementById("temp-sl").value);
-      const topP = Number(document.getElementById("topp-sl").value);
+      const slVal = Number(document.getElementById("topp-sl").value);
       document.getElementById("temp-val").textContent = fmt(T, 2);
-      document.getElementById("topp-val").textContent = fmt(topP, 2);
+      if (filterMode === "topp") {
+        savedTopP = slVal;
+        document.getElementById("topp-val").textContent = fmt(slVal, 2);
+      } else {
+        savedTopK = Math.round(slVal);
+        document.getElementById("topp-val").textContent = "k = " + savedTopK;
+      }
 
       const topLogits = s.top.map(x => x.l);
       const scTop = topLogits.map(l => l / Math.max(T, 0.01));
@@ -284,7 +333,7 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
       let cum = 0;
       let keptCount = 0;
       const marked = items.map((it, i) => {
-        const keep = (i === 0) || (cum < topP);
+        const keep = filterMode === "topp" ? ((i === 0) || (cum < savedTopP)) : (i < savedTopK);
         cum += it.p;
         if (keep) keptCount += 1;
         return { ...it, keep };
@@ -318,7 +367,9 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
     document.querySelectorAll(".mini-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.getElementById("temp-sl").value = btn.dataset.t;
-        document.getElementById("topp-sl").value = btn.dataset.p;
+        if (filterMode === "topp") {
+          document.getElementById("topp-sl").value = btn.dataset.p;
+        }
         computeDecoding();
       });
     });
@@ -381,7 +432,7 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
 
       const weights = p.mat[activeQ];
       document.getElementById("att-meta").innerHTML =
-        `<strong>Qwen3-0.6B-Base</strong> — Schicht <strong>${p.layer}</strong>, Kopf <strong>${p.head}</strong> (Query #${activeQ}: <code>${cleanTok(p.tokens[activeQ])}</code>)`;
+        `<strong>Qwen3-0.6B-Base</strong> · Schicht <strong>${p.layer}</strong>, Kopf <strong>${p.head}</strong> (1-basiert; Query #${activeQ}: <code>${cleanTok(p.tokens[activeQ])}</code>)`;
       document.getElementById("att-head").innerHTML =
         `<strong>Wohin schaut „${cleanTok(p.tokens[activeQ])}“?</strong> Stärkste Vorgänger-Tokens (Key):`;
 
@@ -408,11 +459,15 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
       renderAttention();
     });
 
-    // Initial renders
+    // Initial renders & responsive redraw on resize
     computeDecoding();
     renderTokenizer();
     activeQ = DATA.probes[0].tokens.length - 1;
     renderAttention();
+    window.addEventListener("resize", () => {
+      computeDecoding();
+      renderAttention();
+    });
   </script>
 </body>
 </html>

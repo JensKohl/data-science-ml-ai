@@ -32,7 +32,8 @@
     body.slide-embed .canvas-row { gap: 8px; }
     body.slide-embed canvas#boundary-cv { width: 176px; height: 176px; }
     body.slide-embed svg#loss-svg { max-height: 176px; }
-    body.slide-embed .explain-box { margin-top: 4px; padding: 4px 7px; font-size: 9.0px; line-height: 1.2; }
+    body.slide-embed .explain-box { margin-top: 3px; padding: 4px 7px; font-size: 9.0px; line-height: 1.2; }
+    body.slide-embed .out-head { margin-top: 3px; font-size: 8.3px; }
 
     .intro { margin: 0 0 10px; color: var(--heading); font-size: 13px; }
     .tabs { display: flex; gap: 8px; margin-bottom: 11px; border-bottom: 1px solid var(--border); padding-bottom: 8px; flex-wrap: wrap; }
@@ -63,8 +64,9 @@
     @media (max-width: 620px) { .canvas-row { grid-template-columns: 1fr; justify-items: center; } }
     canvas#boundary-cv { width: 248px; height: 248px; border-radius: 6px; border: 1px solid var(--border); display: block; }
     svg { width: 100%; height: auto; display: block; }
-    .explain-box { margin-top: 8px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    .explain-box { margin-top: 4px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
       border-radius: 7px; padding: 8px 11px; font-size: 11.9px; color: var(--heading); }
+    .out-head { margin-top: 8px; font-size: 10.6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
     .note { margin-top: 7px; font-size: 11.2px; color: var(--muted); }
     .hidden { display: none !important; }
     .code-wrap { background: #1c1f23; color: #e6edf3; border-radius: 8px; padding: 14px; max-height: 450px; overflow: auto;
@@ -139,8 +141,9 @@
           <svg id="loss-svg" viewBox="0 0 310 210" aria-label="Verlauf von Trainings- und Validierungsverlust"></svg>
         </div>
       </div>
+      <div class="out-head">Sichtbarer Output</div>
       <div id="explain" class="explain-box"></div>
-      <p class="note">Blaue Kreise = Klasse 0, rote Dreiecke = Klasse 1 (verrauschte Stichprobe: 140 Trainings- und 80 Validierungspunkte). Die gelbe Kontur markiert die gelernte Entscheidungsgrenze p = 0,50.</p>
+      <p class="note">Blaue Kreise = Klasse 0, orangefarbene Dreiecke = Klasse 1 (verrauschte Stichprobe: 140 Trainings- und 80 Validierungspunkte). Die dunkelblaue Kontur markiert die gelernte Entscheidungsgrenze p = 0,50.</p>
     </div>
   </div>
 
@@ -164,7 +167,15 @@ class SimpleMLP(nn.Module):
     def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
         return self.net(x)
 
-model = SimpleMLP(in_features=2, dropout=0.2)
+# 3-stufige Gerätewahl: NVIDIA-GPU (cuda) -> Apple Silicon (mps) -> CPU
+device = torch.device(
+    "cuda" if torch.cuda.is_available()
+    else "mps" if hasattr(torch.backends, "mps") and torch.backends.mps.is_available()
+    else "cpu"
+)
+
+model = SimpleMLP(in_features=2, dropout=0.2).to(device)
+X_train, y_train = X_train.to(device), y_train.to(device)
 criterion = nn.BCEWithLogitsLoss()
 optimizer = torch.optim.AdamW(model.parameters(), lr=0.02, weight_decay=1e-2)
 
@@ -455,10 +466,10 @@ for epoch in range(200):
           const x1 = minC + ((gx + 0.5) / G) * (maxC - minC);
           const p = net.predictProb([x1, x2]);
           row.push(p);
-          // Blend petrol-blue (#d5e8f2) to warm coral (#f7dad6)
-          const r = Math.round(213 + (247 - 213) * p);
-          const g = Math.round(232 + (218 - 232) * p);
-          const b = Math.round(242 + (214 - 242) * p);
+          // Blend petrol-blue (#d5e8f2) to warm amber (#f4e6d2)
+          const r = Math.round(213 + (244 - 213) * p);
+          const g = Math.round(232 + (230 - 232) * p);
+          const b = Math.round(242 + (210 - 242) * p);
           ctx.fillStyle = `rgb(${r},${g},${b})`;
           ctx.fillRect(gx * cellW, gy * cellH, Math.ceil(cellW), Math.ceil(cellH));
         }
@@ -466,7 +477,7 @@ for epoch in range(200):
       }
 
       // Draw p=0.50 contour cells
-      ctx.fillStyle = "#b8732a";
+      ctx.fillStyle = "#1f485b";
       for (let gy = 0; gy < G - 1; gy++) {
         for (let gx = 0; gx < G - 1; gx++) {
           const a = gridP[gy][gx] >= 0.5;
@@ -476,20 +487,20 @@ for epoch in range(200):
         }
       }
 
-      // Draw points
+      // Draw points (Striktes Rot-Protokoll: Klasse 0 = Petrol, Klasse 1 = Amber/Orange)
       const drawPts = (pts, isVal) => {
         for (const p of pts) {
           const px = ((p.x[0] - minC) / (maxC - minC)) * W;
           const py = ((maxC - p.x[1]) / (maxC - minC)) * H;
           ctx.lineWidth = isVal ? 1.5 : 0.9;
-          ctx.strokeStyle = isVal ? "#111827" : "#ffffff";
+          ctx.strokeStyle = isVal ? "#1f485b" : "#ffffff";
           if (p.y === 0) {
             ctx.fillStyle = "#2c5f76";
             ctx.beginPath();
             ctx.arc(px, py, isVal ? 3.2 : 3.6, 0, Math.PI * 2);
             ctx.fill(); ctx.stroke();
           } else {
-            ctx.fillStyle = "#c0483a";
+            ctx.fillStyle = "#b8732a";
             const s = isVal ? 3.6 : 4.0;
             ctx.beginPath();
             ctx.moveTo(px, py - s);

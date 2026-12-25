@@ -22,7 +22,7 @@ Für diesen Kurs benötigen Sie keine Mathematik- oder Programmier-Vorkenntnisse
 
 :::slides-only{minutes="4" subtitle="Motivation & Alltagsrelevanz"}
 ### Ihr Morgen mit Machine Learning
-<p class="ml-lead">Sie nutzen täglich verschiedenste Machine Learning-Algorithmen</p>
+<p class="ml-lead">Sie nutzen täglich verschiedenste Machine-Learning-Algorithmen</p>
 
 - **07:30 Uhr:** Gesichtserkennung entsperrt das Smartphone
 - **07:35 Uhr:** Spam-Filter sortiert E-Mails, Feed-Modell rankt Instagram & YouTube
@@ -36,7 +36,7 @@ Einstieg über die ersten 30 Minuten des eigenen Morgens. Kurz im Hörsaal frage
 
 ### Die Kernthese dieses Kurses
 
-Durch alle dreizehn Wochen dieses Webbooks zieht sich ein einziger roter Faden: **Machine Learning bedeutet, Muster in Daten so zu komprimieren, daß sie auf unbekannte Fälle generalisieren (Generalization), und jedes Verfahren ist ein anderer Kompromiß auf diesem Weg.** Diese Sichtweise schließt unmittelbar an Jürgen Schmidhubers Prinzip an, wonach Lernen, Wissenschaft und Entdeckung auf dem Streben nach immer besserer Datenkompression beruhen („In particular, we reject the traditional Boltzmann / Shannon notion of surprise, and demonstrate that both science and art can be regarded as by-products of the desire to create / discover more data that is compressible in hitherto unknown ways“, J. Schmidhuber, 2009, S. 4 [@schmidhuber2009compression]). Gute Kompression trennt echte, wiederkehrende Struktur von zufälligem Rauschen. Ein Modell, das Trainingsbeispiele bloß auswendig lernt, komprimiert nichts und versagt, sobald neue Daten aus der echten Welt auftauchen.
+Durch alle dreizehn Wochen dieses Webbooks zieht sich ein einziger roter Faden: **Machine Learning bedeutet, Muster in Daten so zu komprimieren, daß sie auf unbekannte Fälle generalisieren (Generalization), und jedes Verfahren ist ein anderer Kompromiß auf diesem Weg.** Diese Sichtweise schließt unmittelbar an Jürgen Schmidhubers Prinzip an, wonach Lernen, Wissenschaft und Entdeckung auf dem Streben nach immer besserer Datenkompression beruhen [@schmidhuber2009compression]. Gute Kompression trennt echte, wiederkehrende Struktur von zufälligem Rauschen. Ein Modell, das Trainingsbeispiele bloß auswendig lernt, komprimiert nichts und versagt, sobald neue Daten aus der echten Welt auftauchen.
 
 Nach diesem ersten Kapitel können Sie:
 1. Data Science, Künstliche Intelligenz, Machine Learning, Deep Learning und Generative AI sauber voneinander abgrenzen.
@@ -56,9 +56,11 @@ Nach diesem ersten Kapitel können Sie:
 ## Taxonomie, Regeln vs. Lernen & Live-Experiment
 :::
 
+### Begriffsabgrenzung: Data Science, KI, ML, Deep Learning & GenAI
+
 In Medien und Unternehmenspräsentationen werden die Begriffe **Data Science**, **Künstliche Intelligenz (Artificial Intelligence, KI)**, **Machine Learning (ML)**, **Deep Learning** und **Generative AI** häufig synonym verwendet. Für ein klares technisches Urteilsvermögen lohnt sich eine saubere Trennung.
 
-In der **Data Science** stehen zunächst *Menschen* im Mittelpunkt: Sie formulieren eine konkrete Frage, beschaffen Daten, prüfen deren Qualität, visualisieren Zusammenhänge und ziehen belastbare Schlüsse. Im **Machine Learning** übergeben wir den Schritt der Mustererkennung an einen Algorithmus, der aus Beispielen eigenständig eine mathematische Beschreibung (ein Modell) lernt. **Deep Learning** ist ein besonders leistungsfähiger Teilbereich des Machine Learning, der mehrschichtige neuronale Netze einsetzt, um komplexe Signale wie Bilder, Sprache oder Audio zu verarbeiten. **Generative AI (GenAI)** und **KI-Agenten (AI Agents)** bauen wiederum auf solchen tiefen Netzen auf, um neue Texte, Bilder oder Code zu erzeugen und über Werkzeuge selbständig Aufgaben auszuführen.
+In der **Data Science** stehen zunächst *Menschen* im Mittelpunkt: Sie formulieren eine konkrete Frage, beschaffen Daten, prüfen deren Qualität, visualisieren Zusammenhänge und ziehen belastbare Schlüsse. **Künstliche Intelligenz (Artificial Intelligence, KI)** bildet den übergeordneten Sammelbegriff für Computersysteme, die Aufgaben lösen, für die üblicherweise menschliche Intelligenz nötig ist, von festen Regelwerken bis zu lernenden Verfahren. Im **Machine Learning** (dem heute dominierenden Teilbereich der KI) übergeben wir den Schritt der Mustererkennung an einen Algorithmus, der aus Beispielen eigenständig eine mathematische Beschreibung (ein Modell) lernt. **Deep Learning** ist ein besonders leistungsfähiger Teilbereich des Machine Learning, der mehrschichtige neuronale Netze einsetzt, um komplexe Signale wie Bilder, Sprache oder Audio zu verarbeiten. **Generative AI (GenAI)** und **KI-Agenten (AI Agents)** bauen wiederum auf solchen tiefen Netzen auf, um neue Texte, Bilder oder Code zu erzeugen und über Werkzeuge selbständig Aufgaben auszuführen.
 
 :::slides-and-book{minutes="3" subtitle="Begriffsklärung"}
 #### Wie Data Science, KI, ML, Deep Learning und GenAI zusammenhängen
@@ -143,8 +145,8 @@ Dasselbe Prinzip trägt weit über Popkultur hinaus: Städteplaner und Ökonomen
 #### Data Science in Wirtschaft, Planung & Sport
 <div class="ml-cols">
 <div class="ml-img-card">
-<img src="/figures/01-orig-california-housing.png" alt="Geografische Streudiagramm-Karte der Immobilienpreise in Kalifornien nach Längengrad, Breitengrad und Bevölkerung" />
-<span><strong>California Housing:</strong> Lage, Küstennähe und Bevölkerungsdichte erklären Immobilienpreise auf einen Blick.</span>
+<img src="/figures/01-california-housing-karte.png" alt="Kalifornien-Karte mit 20.640 Zensus-Bezirken: Punktgröße zeigt die Bevölkerung, Farbskala viridis den Median-Hauswert in US-Dollar entlang von Längen- und Breitengrad" style="background:#ffffff;padding:4px;border-radius:6px;" />
+<span><strong>California Housing:</strong> Lage, Küstennähe und Bevölkerungsdichte erklären Immobilienpreise auf einen Blick (Eigene Darstellung auf Basis von Pace &amp; Barry, 1997).</span>
 </div>
 <div class="ml-img-card">
 <img src="/figures/01-orig-maradona.png" alt="StatsBomb Heatmap der Paßannahmen von Diego Maradona nach Spielfeldzonen bei der WM 1986 gegen England, Belgien und Deutschland" />
@@ -187,12 +189,11 @@ Künstliche Intelligenz wirkt in der öffentlichen Debatte oft wie eine Erfindun
 
 :::slides-and-book{minutes="3" subtitle="Historischer Überblick"}
 #### Meilensteine der Künstlichen Intelligenz (1950 bis heute)
-- **1950 / 1956:** Turing-Test und Dartmouth-Konferenz begründen die KI-Forschung.
-- **1960er–1990er:** Mehrere Jahrzehnte mit Aufschwüngen und zwei „KI-Wintern“ mangels Rechenleistung & Daten.
-- **1997 (Deep Blue):** Klassische Baumsuche & handcodierte Schachregeln schlagen Kasparow (*kein* modernes ML).
-- **2011/2012 (GPU-CNNs & AlexNet):** Tiefe neuronale Netze auf GPUs (frühe GPU-CNNs von Cireșan, Meier & Schmidhuber [@ciresan2012mcdnn] sowie AlexNet auf ImageNet [@krizhevsky2012alexnet]) bringen den Durchbruch in der Bilderkennung.
-- **2016–2017 (AlphaGo & Transformer):** Deep RL meistert Go [@silver2016alphago]; die Transformer-Architektur legt den Grundstein für LLMs.
-- **2021 → heute (AI for Science & Agenten):** Proteinfaltung [@jumper2021alphafold], Wetterprognose [@lam2023graphcast] und autonome Forschungsagenten [@novikov2025alphaevolve].
+- **1950–1990er:** Turing-Test (1950) &amp; Dartmouth-Konferenz (1956), gefolgt von Jahrzehnten mit zwei „KI-Wintern“ mangels Rechenleistung und Daten.
+- **1997 (Deep Blue):** Klassische Baumsuche &amp; handcodierte Schachregeln schlagen Kasparow (*kein* modernes ML).
+- **2011/2012 (GPU-CNNs &amp; AlexNet):** Tiefe Netze auf GPUs [@ciresan2012mcdnn; @krizhevsky2012alexnet] bringen den Durchbruch in der Bilderkennung.
+- **2016–2017 (AlphaGo &amp; Transformer):** Deep RL meistert Go [@silver2016alphago]; die Transformer-Architektur [@vaswani2017attention] begründet moderne LLMs.
+- **2021 → heute (AI for Science &amp; Agenten):** Proteinfaltung [@jumper2021alphafold], Wetterprognose [@lam2023graphcast] und Forschungsagenten [@novikov2025alphaevolve].
 
 > **Lehre der Geschichte:** Viele Ideen existierten Jahrzehnte zuvor; erst Rechenleistung und Daten machten sie praxistauglich.
 <!-- notes -->
@@ -412,7 +413,7 @@ Die Beobachtung von Banko & Brill [@banko2001] und Domingos [@domingos2012], da�
 
 Das zentrale Ergebnis widerlegte den damals verbreiteten Trend, Modelle immer größer zu machen, ohne die Datenmenge mitwachsen zu lassen: Für ein festes Rechenbudget $C$ sollten die Anzahl der Modellparameter $N$ und die Anzahl der Trainingstokens $D$ **gleichmäßig skalieren** (verdoppelt man die Modellgröße $N$, sollte man auch die Datenmenge $D$ verdoppeln) [@hoffmann2022chinchilla]. Ein rechenoptimal trainiertes 70-Milliarden-Modell (*Chinchilla*), trainiert mit **demselben Trainingsbudget wie Gopher (280 Mrd. Parameter)**, aber auf viermal so vielen Tokens, übertraf dadurch sowohl Gopher als auch GPT-3 (175 Mrd.) und deutlich größere Modelle, bei erheblich geringeren Inferenzkosten [@hoffmann2022chinchilla].
 
-Das bestätigt direkt unsere Kurs-Kernthese: Ein zu großes Modell auf zu wenigen Daten hat zu viel freie Kapazität (schwache Kompression, hohes Overfitting-Risiko); erst das richtige Gleichgewicht aus Modellkapazität und Datenmenge erzwingt generalisierende Kompression.
+Das bestätigt direkt unsere Kurs-Kernthese: Ein zu großes Modell auf zu wenigen Daten hat zu viel freie Kapazität (schwache Kompression, hohes Overfitting-Risiko); erst das richtige Gleichgewicht aus Modellkapazität und Datenmenge erzwingt generalisierende Kompression. Jürgen Schmidhuber formulierte dieses Kompressionsprinzip im Original noch grundsätzlicher für Lernen, Wissenschaft und Entdeckung („In particular, we reject the traditional Boltzmann / Shannon notion of surprise, and demonstrate that both science and art can be regarded as by-products of the desire to create / discover more data that is compressible in hitherto unknown ways“, J. Schmidhuber, 2009, S. 4 [@schmidhuber2009compression]).
 :::
 
 ---
@@ -738,7 +739,7 @@ Prüfen Sie Ihr Verständnis entlang der drei Schwierigkeitsstufen:
 
 <!-- bibliography -->
 
-### Kommentierte Leseempfehlungen & weitere Links
+### Kommentierte Leseempfehlungen
 - **Für alle Fachrichtungen (Pflicht-Leseempfehlung):** *Domingos (2012)* [@domingos2012] faßt auf zehn gut lesbaren Seiten die wichtigsten praktischen Lehren des Machine Learning zusammen, die den gesamten Kurs begleiten; *Banko & Brill (2001)* [@banko2001] liefert dazu die klassische empirische Studie zum Effekt großer Trainingsdatenmengen, und *Schmidhuber (2009)* [@schmidhuber2009compression] vertieft die Leitidee von Lernen als Kompression.
 - **Für System- und Praxisinteressierte:** *Kleppmann (2017, Kapitel 1)* [@kleppmann2017] erklärt klar, was verläßliche und skalierbare Datensysteme ausmacht; *Vorotilov & Shugaepov (2023)* [@meta2023instagram] und *Covington et al. (2016)* [@covington2016youtube] zeigen echte Produktionsarchitekturen aus erster Hand.
 - **Für wissenschaftliche Meilensteine & Vertiefung:** *Silver et al. (2016)* [@silver2016alphago] (AlphaGo), *Golkov, Cremers et al. (2016)* [@golkov2016protein] (frühe tiefe Netze für Proteinkontakte), *Jumper et al. (2021)* [@jumper2021alphafold] (AlphaFold), *Lam et al. (2023)* [@lam2023graphcast] (GraphCast), *Hoffmann et al. (2022)* [@hoffmann2022chinchilla] (Chinchilla-Skalierungsgesetze) und *Novikov et al. (2025)* [@novikov2025alphaevolve] (AlphaEvolve als moderner Forschungsagent) sind frei oder per arXiv/Nature/NeurIPS einsehbare Schlüsselpublikationen.

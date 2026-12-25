@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-Erzeugt reproduzierbare Konzept- und Datengrafiken für Anhang E2 und Anhang F:
-  1. anhang-e2-otel-trace-waterfall.png   (OpenTelemetry-Trace-Waterfall eines Agenten-Laufs)
-  2. anhang-f-01-recursive-depth.png      (Standard-Transformer vs. CoT vs. Recursive/Looped)
-  3. anhang-f-02-causal-ml-dag.png        (DAG mit Confounder/Collider & Double/Debiased ML)
-  4. anhang-f-03-world-models-jepa.png    (Pixel-Vorhersage vs. PMAX/JEPA Latent Prediction -> VLA)
-  5. anhang-f-04-mech-interp-oversight.png(Attribution Graphs / SAE & Weak-to-Strong-Lücke)
-  6. anhang-f-05-efficiency-scaling.png   (O(n^2) vs. O(n) & 70B-Modell-Speicher bis BitNet b1.58)
+Erzeugt reproduzierbare Konzept- und Datengrafiken für Anhang E1, E2 und Anhang F:
+  1. anhang-e1-titanic-eda.png            (2-Panel-EDA auf titanic3.csv: sex × pclass & Altersverteilung)
+  2. anhang-e2-otel-trace-waterfall.png   (OpenTelemetry-Trace-Waterfall eines Agenten-Laufs)
+  3. anhang-f-01-recursive-depth.png      (Standard-Transformer vs. CoT vs. Recursive/Looped)
+  4. anhang-f-02-causal-ml-dag.png        (DAG mit Confounder/Collider & Double/Debiased ML)
+  5. anhang-f-03-world-models-jepa.png    (Pixel-Vorhersage vs. PMAX/JEPA + MPC-Planer & paralleler VLA-Pfad)
+  6. anhang-f-04-mech-interp-oversight.png(Attribution Graphs / SAE & Weak-to-Strong-Lücke)
+  7. anhang-f-05-efficiency-scaling.png   (O(n^2) vs. O(n) & 70B-Modell-Speicher bis BitNet b1.58)
 
 Farb-Protokoll gemäß AUTHORING_GUIDE.md:
   - Petrol (#156082), Schieferblau (#3b7ea1), Cyan (#45B0E1), Violett (#6d4c9e), Grün (#2a7b4f)
@@ -18,6 +19,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 import numpy as np
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
 DEST_DIRS = [
@@ -118,15 +120,101 @@ def draw_arrow(
     )
 
 
+def make_e1_titanic_eda() -> None:
+    df = pd.read_csv(ROOT / "datasets" / "titanic3.csv")
+    fig, axes = plt.subplots(1, 2, figsize=(12.0, 4.6))
+
+    # Panel A: Überlebensrate nach sex × pclass mit Fallzahlen
+    ax = axes[0]
+    grp = (
+        df.groupby(["pclass", "sex"])["survived"]
+        .agg(["mean", "count"])
+        .unstack("sex")
+    )
+    classes = [1, 2, 3]
+    x = np.arange(len(classes))
+    w = 0.36
+
+    f_rates = [grp.loc[c, ("mean", "female")] * 100 for c in classes]
+    f_counts = [int(grp.loc[c, ("count", "female")]) for c in classes]
+    m_rates = [grp.loc[c, ("mean", "male")] * 100 for c in classes]
+    m_counts = [int(grp.loc[c, ("count", "male")]) for c in classes]
+
+    bars_f = ax.bar(x - w / 2, f_rates, width=w, color=PETROL, edgecolor="white", linewidth=1.1, label="Frauen", zorder=3)
+    bars_m = ax.bar(x + w / 2, m_rates, width=w, color=CYAN, edgecolor="white", linewidth=1.1, label="Männer", zorder=3)
+
+    for bar, rate, cnt in zip(bars_f, f_rates, f_counts):
+        lbl = f"{rate:.1f} %".replace(".", ",") + f"\n(n={cnt})"
+        ax.text(bar.get_x() + bar.get_width() / 2, rate + 1.8, lbl, ha="center", va="bottom", fontsize=8.1, fontweight="bold", color=DARK)
+    for bar, rate, cnt in zip(bars_m, m_rates, m_counts):
+        lbl = f"{rate:.1f} %".replace(".", ",") + f"\n(n={cnt})"
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            rate + 1.8,
+            lbl,
+            ha="center",
+            va="bottom",
+            fontsize=8.1,
+            fontweight="bold",
+            color=DARK,
+            bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.82),
+            zorder=5,
+        )
+
+    overall = df["survived"].mean() * 100
+    ax.axhline(overall, color=VIOLET, linestyle="--", linewidth=1.3, zorder=2, label=f"Gesamtschnitt ({overall:.1f} %)".replace(".", ","))
+    ax.set_xticks(x)
+    ax.set_xticklabels(["1. Klasse", "2. Klasse", "3. Klasse"], fontsize=9.2, color=DARK)
+    ax.set_ylim(0, 115)
+    ax.set_ylabel("Überlebensrate (%)", fontsize=9.2, color=DARK)
+    ax.set_title("A) Überlebensrate nach Geschlecht × Passagierklasse", fontsize=10.0, fontweight="bold", color=DARK, pad=8)
+    ax.grid(axis="y", linestyle="--", alpha=0.4, color=BORDER, zorder=1)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.legend(loc="upper right", fontsize=8.2, frameon=True, facecolor="white", edgecolor=BORDER)
+
+    # Panel B: Altersverteilung Überlebende vs. Verstorbene
+    ax = axes[1]
+    age_surv = df.loc[df["survived"] == 1, "age"].dropna()
+    age_died = df.loc[df["survived"] == 0, "age"].dropna()
+    bins = np.arange(0, 85, 5)
+    ax.hist(age_died, bins=bins, color=SLATE, alpha=0.55, edgecolor="white", linewidth=0.9, label=f"Verstorben (n={len(age_died)}, Median {age_died.median():.0f} J.)", zorder=2)
+    ax.hist(age_surv, bins=bins, color=GREEN, alpha=0.68, edgecolor="white", linewidth=0.9, label=f"Überlebt (n={len(age_surv)}, Median {age_surv.median():.0f} J.)", zorder=3)
+    ax.axvline(age_surv.median(), color=GREEN, linestyle="--", linewidth=1.5, zorder=4)
+    ax.axvline(age_died.median(), color=DARK, linestyle=":", linewidth=1.5, zorder=4)
+    ax.annotate(
+        "Kinder (< 10 J.):\nüberproportional\ngerettet (Master)",
+        xy=(2.8, 35),
+        xytext=(1.5, 82),
+        arrowprops=dict(arrowstyle="->", color=PETROL, lw=1.4),
+        fontsize=8.1,
+        fontweight="bold",
+        color=PETROL,
+        bbox=dict(boxstyle="round,pad=0.25", fc="#eef6fa", ec=PETROL, lw=0.9),
+        zorder=5,
+    )
+    ax.set_xlabel("Alter (Jahre, 263 fehlende Werte ausgeblendet)", fontsize=9.2, color=DARK)
+    ax.set_ylabel("Anzahl Passagiere", fontsize=9.2, color=DARK)
+    ax.set_title("B) Altersverteilung: Überlebende vs. Verstorbene", fontsize=10.0, fontweight="bold", color=DARK, pad=8)
+    ax.set_xlim(0, 82)
+    ax.grid(axis="y", linestyle="--", alpha=0.4, color=BORDER, zorder=1)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.legend(loc="upper right", fontsize=8.0, frameon=True, facecolor="white", edgecolor=BORDER)
+
+    fig.tight_layout()
+    save_all(fig, "anhang-e1-titanic-eda.png")
+
+
 def make_e2_otel_waterfall() -> None:
     fig, ax = plt.subplots(figsize=(11.5, 5.0))
     spans = [
-        ("agent.research (Root-Span)", 0.00, 4.82, PETROL, "4,82 s | 3.180 Tok | OK"),
-        ("  1. gen_ai.chat (Planung)", 0.05, 0.84, SLATE, "0,84 s | TTFT 0,21 s | 580->42 Tok"),
+        ("agent.research (Root-Span)", 0.00, 4.82, PETROL, "4,82 s | 2.967 Tok | OK"),
+        ("  1. gen_ai.chat (Planung)", 0.05, 0.84, SLATE, "0,84 s | TTFT 0,21 s | 580→42 Tok"),
         ("  2. gen_ai.execute_tool (search_openalex)", 0.91, 0.62, CYAN, "0,62 s | UNTRUSTED_TEXT"),
-        ("  3. gen_ai.chat (Synthese + Wiki-Write)", 1.56, 1.74, SLATE, "1,74 s | 1.420->310 Tok"),
+        ("  3. gen_ai.chat (Synthese + Wiki-Write)", 1.56, 1.74, SLATE, "1,74 s | 1.420→310 Tok"),
         ("  4. guardrail.citation_audit (Code-Check)", 3.31, 0.04, VIOLET, "0,04 s | 0 Tok | PASS"),
-        ("  5. subagent.verifier (isolierter Kontext)", 3.37, 1.41, GREEN, "1,41 s | 520->95 Tok | BELEGT"),
+        ("  5. subagent.verifier (isolierter Kontext)", 3.37, 1.41, GREEN, "1,41 s | 520→95 Tok | BELEGT"),
         ("      5a. gen_ai.execute_tool (verify_doi)", 3.72, 0.46, CYAN, "0,46 s | DOI 200 OK"),
     ]
     y_pos = np.arange(len(spans))[::-1]
@@ -205,7 +293,7 @@ def make_f01_recursive_depth() -> None:
     draw_arrow(ax, (2.55, 5.25), (2.95, 5.25), color=PETROL)
     draw_arrow(ax, (4.95, 5.25), (5.35, 5.25), color=PETROL)
     draw_arrow(ax, (7.35, 5.25), (7.75, 5.25), color=PETROL)
-    draw_box(ax, 1.2, 2.6, 7.6, 1.2, "Diskreter Text-Engpaß:\njeder Gedanke -> 1 Token -> neuer Pass", fc="#fef2f2", ec=RED, tc=RED, fontsize=8.2)
+    draw_box(ax, 1.2, 2.6, 7.6, 1.2, "Diskreter Text-Engpaß:\njeder Gedanke → 1 Token → neuer Pass", fc="#fef2f2", ec=RED, tc=RED, fontsize=8.2)
     draw_arrow(ax, (5.0, 4.65), (5.0, 3.85), color=RED)
     draw_box(ax, 1.8, 0.8, 6.4, 1.0, "Antwort (gut lesbar, aber teuer)", fc="#dcfce7", ec=GREEN, fontsize=8.4, bold=True)
     draw_arrow(ax, (5.0, 2.55), (5.0, 1.85), color=GREEN)
@@ -259,7 +347,7 @@ def make_f02_causal_ml() -> None:
     draw_box(ax, 5.5, 5.2, 4.0, 1.4, "ML-Modell 2 (Cross-Fit)\nschätzt Ergebnis Ŷ(Z)", fc="#e6f2f7", ec=PETROL, fontsize=8.3)
     draw_box(ax, 0.5, 2.7, 4.0, 1.3, "Residuum T̃ = T - T̂(Z)\n(Z herausgerechnet)", fc="#ede9fe", ec=VIOLET, fontsize=8.3)
     draw_box(ax, 5.5, 2.7, 4.0, 1.3, "Residuum Ỹ = Y - Ŷ(Z)\n(Z herausgerechnet)", fc="#ede9fe", ec=VIOLET, fontsize=8.3)
-    draw_box(ax, 1.8, 0.5, 6.4, 1.2, "Regression von Ỹ auf T̃  -->  unverzerrter Effekt θ̂", fc="#dcfce7", ec=GREEN, fontsize=8.6, bold=True)
+    draw_box(ax, 1.8, 0.5, 6.4, 1.2, "Regression von Ỹ auf T̃  →  unverzerrter Effekt θ̂", fc="#dcfce7", ec=GREEN, fontsize=8.6, bold=True)
 
     draw_arrow(ax, (4.3, 7.95), (2.6, 6.65), color=SLATE)
     draw_arrow(ax, (5.7, 7.95), (7.4, 6.65), color=SLATE)
@@ -273,48 +361,62 @@ def make_f02_causal_ml() -> None:
 
 
 def make_f03_world_models() -> None:
-    fig, ax = plt.subplots(figsize=(11.8, 5.0))
-    ax.set_xlim(0, 14)
-    ax.set_ylim(0, 8.2)
+    fig, ax = plt.subplots(figsize=(12.2, 6.4))
+    ax.set_xlim(0, 14.2)
+    ax.set_ylim(0, 10.4)
     ax.axis("off")
     ax.set_title(
-        "World Models: Pixel-Rekonstruktion vs. Latente Vorhersage (PMAX 1993 -> JEPA / V-JEPA 2 -> VLA)",
-        fontsize=10.8,
+        "World Models: Pixel-Rekonstruktion vs. Latente Vorhersage (PMAX 1993 → JEPA / V-JEPA 2) & paralleler VLA-Pfad",
+        fontsize=10.4,
         fontweight="bold",
         color=DARK,
         pad=10,
     )
 
     # Top lane: Generative Pixel Prediction (Bottleneck)
-    ax.text(0.2, 7.45, "1) Generatives Pixel-Modell (Video-Rekonstruktion)", fontsize=9.3, fontweight="bold", color=RED)
-    draw_box(ax, 0.2, 5.7, 2.3, 1.3, "Video-Kontext\n$x_t$ (Pixel)", fc="#f1f5f9", ec=SLATE, fontsize=8.5)
-    draw_box(ax, 3.2, 5.7, 2.7, 1.3, "Encoder + Prädiktor", fc="#e6f2f7", ec=SLATE, fontsize=8.5)
-    draw_box(ax, 6.6, 5.7, 2.6, 1.3, "Pixel-Decoder", fc="#fef2f2", ec=RED, tc=RED, fontsize=8.5)
-    draw_box(ax, 9.9, 5.7, 3.8, 1.3, r"Alle künftigen Pixel $\hat{x}_{t+1}$" + "\n(Blätter, Schatten, Rauschen!)", fc="#fef2f2", ec=RED, tc=RED, fontsize=8.3, bold=True)
-    draw_arrow(ax, (2.55, 6.35), (3.15, 6.35), color=SLATE)
-    draw_arrow(ax, (5.95, 6.35), (6.55, 6.35), color=RED)
-    draw_arrow(ax, (9.25, 6.35), (9.85, 6.35), color=RED)
+    ax.text(0.2, 9.65, "1) Generatives Pixel-Modell (Video-Rekonstruktion)", fontsize=9.3, fontweight="bold", color=RED)
+    draw_box(ax, 0.2, 7.9, 2.3, 1.3, "Video-Kontext\n$x_t$ (Pixel)", fc="#f1f5f9", ec=SLATE, fontsize=8.5)
+    draw_box(ax, 3.2, 7.9, 2.7, 1.3, "Encoder + Prädiktor", fc="#e6f2f7", ec=SLATE, fontsize=8.5)
+    draw_box(ax, 6.6, 7.9, 2.6, 1.3, "Pixel-Decoder", fc="#fef2f2", ec=RED, tc=RED, fontsize=8.5)
+    draw_box(ax, 9.9, 7.9, 4.0, 1.3, r"Alle künftigen Pixel $\hat{x}_{t+1}$" + "\n(Blätter, Schatten, Rauschen!)", fc="#fef2f2", ec=RED, tc=RED, fontsize=8.3, bold=True)
+    draw_arrow(ax, (2.55, 8.55), (3.15, 8.55), color=SLATE)
+    draw_arrow(ax, (5.95, 8.55), (6.55, 8.55), color=RED)
+    draw_arrow(ax, (9.25, 8.55), (9.85, 8.55), color=RED)
 
-    # Divider
-    ax.plot([0.2, 13.7], [5.05, 5.05], color=BORDER, linestyle="--", linewidth=1.0)
+    # Divider 1
+    ax.plot([0.2, 13.9], [7.25, 7.25], color=BORDER, linestyle="--", linewidth=1.0)
 
-    # Bottom lane: PMAX / JEPA Latent Space -> Planning / VLA
-    ax.text(0.2, 4.45, "2) Vorhersage im abstrakten Repräsentationsraum (Schmidhuber & Prelinger PMAX 1993 -> JEPA / V-JEPA 2)", fontsize=9.3, fontweight="bold", color=PETROL)
-    draw_box(ax, 0.2, 2.6, 2.1, 1.2, "Kontext $x_t$\n(Kamera/Video)", fc="#f1f5f9", ec=PETROL, fontsize=8.3)
-    draw_box(ax, 2.9, 2.6, 2.1, 1.2, "Encoder $E_x$\n" + r"$\rightarrow s_t$", fc="#e6f2f7", ec=PETROL, fontsize=8.5, bold=True)
-    draw_box(ax, 5.7, 2.6, 2.4, 1.2, "Latent-Prädiktor\n" + r"$P(s_t, a_t) \rightarrow \hat{s}_{t+\Delta}$", fc="#ede9fe", ec=VIOLET, fontsize=8.3, bold=True)
-    draw_box(ax, 5.7, 0.5, 2.4, 1.1, "Aktion $a_t$ / Ziel\n(Planung im Kopf)", fc="#e0f2fe", ec=CYAN, fontsize=8.2)
-    draw_box(ax, 8.9, 2.6, 2.3, 1.2, "Vergleich im\nLatent Space\n" + r"$\|\hat{s} - s_{t+\Delta}\|$", fc="#dcfce7", ec=GREEN, fontsize=8.2, bold=True)
-    draw_box(ax, 8.9, 0.5, 2.3, 1.1, "Ziel-Encoder $E_y$\n" + r"(aus $x_{t+\Delta}$)", fc="#f1f5f9", ec=SLATE, fontsize=8.2)
-    draw_box(ax, 11.8, 2.1, 2.0, 2.0, "Roboter-Policy\n/ VLA (π₀)\nFlow Matching\n-> Motoren", fc="#e6f2f7", ec=PETROL, fontsize=8.3, bold=True)
+    # Middle lane: PMAX / JEPA Latent Space -> MPC Planner
+    ax.text(0.2, 6.65, "2) Vorhersage im abstrakten Repräsentationsraum (Schmidhuber & Prelinger PMAX 1993 → JEPA / V-JEPA 2)", fontsize=9.3, fontweight="bold", color=PETROL)
+    draw_box(ax, 0.2, 4.85, 2.0, 1.2, "Kontext $x_t$\n(Kamera/Video)", fc="#f1f5f9", ec=PETROL, fontsize=8.2)
+    draw_box(ax, 2.75, 4.85, 1.95, 1.2, "Encoder $E_x$\n" + r"$\rightarrow s_t$", fc="#e6f2f7", ec=PETROL, fontsize=8.4, bold=True)
+    draw_box(ax, 5.25, 4.85, 2.45, 1.2, "Latent-Prädiktor\n" + r"$P(s_t, a_t) \rightarrow \hat{s}_{t+\Delta}$", fc="#ede9fe", ec=VIOLET, fontsize=8.2, bold=True)
+    draw_box(ax, 5.25, 3.05, 2.45, 1.05, "Aktion $a_t$ / Ziel\n(Planung im Kopf)", fc="#e0f2fe", ec=CYAN, fontsize=8.1)
+    draw_box(ax, 8.3, 4.85, 2.25, 1.2, "Vergleich im\nLatent Space\n" + r"$\|\hat{s} - s_{t+\Delta}\|$", fc="#dcfce7", ec=GREEN, fontsize=8.1, bold=True)
+    draw_box(ax, 8.3, 3.05, 2.25, 1.05, "Ziel-Encoder $E_y$\n" + r"(aus $x_{t+\Delta}$)", fc="#f1f5f9", ec=SLATE, fontsize=8.1)
+    draw_box(ax, 11.15, 4.45, 2.75, 1.8, "Planer\n(MPC im Latent Space)\n→ optimale Aktion $a_t$", fc="#e6f2f7", ec=PETROL, fontsize=8.2, bold=True)
 
-    draw_arrow(ax, (2.35, 3.2), (2.85, 3.2), color=PETROL)
-    draw_arrow(ax, (5.05, 3.2), (5.65, 3.2), color=PETROL)
-    draw_arrow(ax, (6.9, 1.65), (6.9, 2.55), color=CYAN)
-    draw_arrow(ax, (8.15, 3.2), (8.85, 3.2), color=GREEN, lw=1.8)
-    draw_arrow(ax, (10.05, 1.65), (10.05, 2.55), color=SLATE)
-    draw_arrow(ax, (11.25, 3.15), (11.75, 3.15), color=PETROL, lw=1.8)
-    ax.text(10.05, 0.12, "Anti-Kollaps-Regel verhindert triviale Konstant-Lösung", ha="center", fontsize=7.9, color=VIOLET, style="italic")
+    draw_arrow(ax, (2.25, 5.45), (2.7, 5.45), color=PETROL)
+    draw_arrow(ax, (4.75, 5.45), (5.2, 5.45), color=PETROL)
+    draw_arrow(ax, (6.47, 4.15), (6.47, 4.8), color=CYAN)
+    draw_arrow(ax, (7.75, 5.45), (8.25, 5.45), color=GREEN, lw=1.8)
+    draw_arrow(ax, (9.42, 4.15), (9.42, 4.8), color=SLATE)
+    draw_arrow(ax, (10.6, 5.35), (11.1, 5.35), color=PETROL, lw=1.8)
+    ax.text(9.42, 2.68, "Anti-Kollaps-Regel verhindert triviale Konstant-Lösung", ha="center", fontsize=7.8, color=VIOLET, style="italic")
+
+    # Divider 2
+    ax.plot([0.2, 13.9], [2.25, 2.25], color=BORDER, linestyle=":", linewidth=1.1)
+
+    # Bottom lane: Parallel VLA path (pi_0, Flow Matching)
+    ax.text(0.2, 1.72, "3) Paralleler Pfad: Vision-Language-Action-Modell (VLA, z. B. π₀ mit Flow Matching)", fontsize=9.3, fontweight="bold", color=VIOLET)
+    draw_box(ax, 0.2, 0.25, 3.1, 1.15, "Kamera-Bilder +\nSprachbefehl (Aufgabe)", fc="#f1f5f9", ec=SLATE, fontsize=8.3)
+    draw_box(ax, 4.0, 0.25, 3.2, 1.15, "Vortrainiertes VLM-Backbone\n(Semantik & Weltwissen)", fc="#ede9fe", ec=VIOLET, fontsize=8.3, bold=True)
+    draw_box(ax, 7.9, 0.25, 2.8, 1.15, "Flow-Matching-Kopf\n(VLA π₀)", fc="#e6f2f7", ec=PETROL, fontsize=8.3, bold=True)
+    draw_box(ax, 11.35, 0.25, 2.55, 1.15, "Glatte Motor-Trajektorien\n→ Roboter-Aktoren", fc="#dcfce7", ec=GREEN, fontsize=8.2, bold=True)
+
+    draw_arrow(ax, (3.35, 0.82), (3.95, 0.82), color=VIOLET)
+    draw_arrow(ax, (7.25, 0.82), (7.85, 0.82), color=PETROL, lw=1.8)
+    draw_arrow(ax, (10.75, 0.82), (11.3, 0.82), color=GREEN, lw=1.8)
 
     fig.tight_layout()
     save_all(fig, "anhang-f-03-world-models-jepa.png")
@@ -352,7 +454,7 @@ def make_f04_mech_interp_oversight() -> None:
     improved = np.array([0.55, 0.67, 0.78, 0.86])
 
     ax.plot(x, ceiling, marker="o", color=GREEN, lw=2.2, label="Obergrenze (voll überwacht / Gold-Labels)")
-    ax.plot(x, improved, marker="s", color=PETROL, lw=2.2, label="Stark + Zuversichts-Verlust / Verifier")
+    ax.plot(x, improved, marker="s", color=PETROL, lw=2.2, label="Stark + Konfidenz-Verlust / Verifier")
     ax.plot(x, naive, marker="^", color=SLATE, lw=2.0, linestyle="--", label="Stark nur mit schwachen Lehrer-Labels")
     ax.axhline(0.55, color=MUTED, linestyle=":", lw=1.2, label="Leistung des schwachen Aufsehers")
 
@@ -406,7 +508,7 @@ def make_f05_efficiency_scaling() -> None:
 
     # Right: Exact weight memory for a 70B parameter model across bit widths
     ax = axes[1]
-    formats = ["FP16 / BF16\n(16 Bit)", "INT8\n(8 Bit)", "INT4\n(4 Bit)", "BitNet b1.58\n(1,58 Bit)"]
+    formats = ["FP16 / BF16\n(16 Bit)", "INT8\n(8 Bit)", "INT4\n(4 Bit)", "BitNet b1.58\n(≈ 1,585 Bit)"]
     # Exact memory in GB (decimal 10^9 bytes): 70e9 * bits / 8 / 1e9 = 8.75 * bits
     bits = np.array([16.0, 8.0, 4.0, np.log2(3)])
     mem_gb = 70.0 * bits / 8.0
@@ -449,10 +551,11 @@ def make_f05_efficiency_scaling() -> None:
 
 
 if __name__ == "__main__":
+    make_e1_titanic_eda()
     make_e2_otel_waterfall()
     make_f01_recursive_depth()
     make_f02_causal_ml()
     make_f03_world_models()
     make_f04_mech_interp_oversight()
     make_f05_efficiency_scaling()
-    print("Alle 6 Grafiken erfolgreich erzeugt und synchronisiert.")
+    print("Alle 7 Grafiken erfolgreich erzeugt und synchronisiert.")

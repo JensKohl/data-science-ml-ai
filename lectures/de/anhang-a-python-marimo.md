@@ -2,7 +2,7 @@
 id: "A"
 order: 14
 act: 5
-title: "Übersicht Programmier- und Entwicklungsumgebung"
+title: "Übersicht: Programmier- und Entwicklungsumgebung"
 subtitle: "Python, uv, Google Colab, Jupyter & Marimo für den schnellen Praxis-Einstieg"
 leitfrage: "Wie lesen, starten und reproduzieren Sie Python-Code, Google-Colab-Notebooks und interaktive Marimo-Labore sicher in diesem Kurs?"
 duration: "Referenz (~15–20 Min)"
@@ -221,16 +221,16 @@ test_probs = pipe.predict_proba(X_test)[:, 1]
 
 Ab [Vorlesung 07](/07-neuronale-netze/) arbeiten wir mit **PyTorch** [@paszke2019pytorch]. PyTorch-Tensoren verhalten sich fast wie NumPy-Arrays, können jedoch zusätzlich (a) auf Grafikprozessoren rechnen und (b) über **Autograd** automatisch Ableitungen für Backpropagation berechnen.
 
-In sämtlichen Kurs-Notebooks nutzen wir eine **einheitliche 3-stufige Gerätewahl** (`cuda → mps → cpu`), damit derselbe Code sowohl auf NVIDIA-GPUs (Linux/Windows/Colab), auf Apple-Silicon-Macs (M-Serie über Metal Performance Shaders `mps`) als auch auf jedem normalen Prozessor (`cpu`) ohne Anpassung läuft:
+In sämtlichen PyTorch-Notebooks (ab [Vorlesung 07](/07-neuronale-netze/)) nutzen wir eine **einheitliche 3-stufige Gerätewahl** (`cuda → mps → cpu`). Derselbe Code läuft damit ohne Anpassung auf NVIDIA-GPUs (Linux, Windows, Google Colab), auf Apple-Silicon-Macs (M-Serie über Metal Performance Shaders `mps`) sowie auf jedem normalen Prozessor (`cpu`):
 
 ```python
 import torch
 import torch.nn as nn
 
-# Verbindliche 3-stufige Hardware-Wahl im gesamten Kurs
+# Verbindliche 3-stufige Hardware-Wahl in allen PyTorch-Notebooks
 device = torch.device(
     "cuda" if torch.cuda.is_available()
-    else "mps" if torch.backends.mps.is_available()
+    else "mps" if hasattr(torch.backends, "mps") and torch.backends.mps.is_available()
     else "cpu"
 )
 print("Verwendetes Rechengerät:", device)

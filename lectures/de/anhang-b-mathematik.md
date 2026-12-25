@@ -27,6 +27,7 @@ Dieser Anhang ordnet sämtliche Formeln des Kurses strikt nach der **Vorlesungsw
 | **[Woche 08](/08-computer-vision-cnn/)** | Diskrete 2D-Faltung & Tensor-Dimensionen | `nn.Conv2d`, Padding/Stride, Parameterbudgets |
 | **[Woche 09](/09-explainable-ai-fairness/)** | Shapley-Werte, Grad-CAM & Fairness-Identität | SHAP, visuelle Heatmaps, Unmöglichkeitstheorem |
 | **[Woche 10–11](/10-sequenzen-transformer-llm/)** | Informationstheorie, KL-Divergenz & Scaled Dot-Product Attention | Next-Token-Loss, Self-Attention, Temperatur-Sampling |
+| **[Woche 12](/12-agentic-ai/)** | Unabhängige Erfolgswahrscheinlichkeiten (`pass@k` vs. `pass^k`) | Agenten-Evals, mehrstufige Zuverlässigkeit |
 | **[Woche 13](/13-reinforcement-learning/)** | MDP, Bellman-Gleichung, PPO-Clipping & GRPO-Vorteil | Q-Learning, Policy Gradients, DPO & RLVR |
 
 ---
@@ -58,8 +59,8 @@ In [Vorlesung 03](/03-unueberwachtes-lernen/) wird jede Beobachtung (Kunde, Song
 - **Euklidische Distanz** (Standard bei K-Means):
   $$d_2(x, y) = \|x - y\|_2 = \sqrt{\sum_{j=1}^{p} (x_j - y_j)^2}$$
 - **Skalarprodukt und Kosinus-Ähnlichkeit** (Standard bei Text- und Song-Embeddings sowie RAG in [Vorlesung 11](/11-generative-ai-praxis/)):
-  $$x^\top y = \sum_{j=1}^{p} x_j y_j, \qquad \cos(\theta) = \frac{x^\top y}{\|x\|_2 \, \|y\|_2} \in [-1, +1]$$
-  Die Kosinus-Ähnlichkeit mißt ausschließlich den **Winkel** zwischen zwei Vektoren, unabhängig von ihrer Länge (z. B. Dokumentlänge).
+  $$x^\top y = \sum_{j=1}^{p} x_j y_j, \qquad \cos(\varphi) = \frac{x^\top y}{\|x\|_2 \, \|y\|_2} \in [-1, +1]$$
+  Die Kosinus-Ähnlichkeit mißt ausschließlich den **Winkel $\varphi$** zwischen zwei Vektoren, unabhängig von ihrer Länge (z. B. Dokumentlänge).
 
 :::vertiefung{title="Kovarianzmatrix und Hauptkomponentenanalyse (PCA)"}
 Die zentrierte Datenmatrix $\tilde{X} \in \mathbb{R}^{n \times p}$ besitzt die empirische **Kovarianzmatrix** $\Sigma = \frac{1}{n-1}\tilde{X}^\top \tilde{X} \in \mathbb{R}^{p \times p}$. Die Hauptkomponentenanalyse (Pearson, 1901 [@pearson1901pca]) sucht Einheitsvektoren $w_1, w_2, \dots$ ($\|w_k\|_2 = 1$, paarweise orthogonal), welche die projizierte Varianz $w_k^\top \Sigma w_k$ maximieren. Die Lösung sind exakt die **Eigenvektoren** von $\Sigma$ geordnet nach absteigenden **Eigenwerten** $\lambda_1 \ge \lambda_2 \ge \dots \ge 0$; der Anteil erklärter Varianz der $k$-ten Achse beträgt $\lambda_k / \sum_j \lambda_j$. Eine ausführliche Herleitung bietet das freie Lehrbuch *Mathematics for Machine Learning* [@deisenroth2020mml].
@@ -76,8 +77,8 @@ In [Vorlesung 04](/04-ueberwachtes-lernen-regression/) sagt ein lineares Modell 
   Geometrisch zeigt $\nabla_w \mathcal{L}$ immer in die Richtung des **steilsten Anstiegs** der Fehlerlandschaft.
 - **Gradient Descent (Cauchy, 1847 [@cauchy1847gradient]):** Um den Fehler zu *minimieren*, gehen wir einen Schritt der Größe $\eta$ (Lernrate) in die **entgegengesetzte** Richtung:
   $$w_{\text{neu}} = w_{\text{alt}} - \eta \, \nabla_w \mathcal{L}(w_{\text{alt}}, b_{\text{alt}})$$
-- **Regularisierung (Ridge $L_2$ vs. Lasso $L_1$):** Um Overfitting zu bremsen, addieren wir eine Strafe auf die Größe der Gewichte ($\alpha \ge 0$):
-  $$\mathcal{L}_{\text{Ridge}} = \mathcal{L}_{\text{MSE}} + \alpha \|w\|_2^2 \quad \text{[@hoerl1970ridge]}, \qquad \mathcal{L}_{\text{Lasso}} = \mathcal{L}_{\text{MSE}} + \alpha \|w\|_1 \quad \text{[@tibshirani1996lasso]}$$
+- **Regularisierung (Ridge $L_2$ nach Hoerl & Kennard, 1970 [@hoerl1970ridge] vs. Lasso $L_1$ nach Tibshirani, 1996 [@tibshirani1996lasso]):** Um Overfitting zu bremsen, addieren wir eine Strafe auf die Größe der Gewichte ($\alpha \ge 0$):
+  $$\mathcal{L}_{\text{Ridge}} = \mathcal{L}_{\text{MSE}} + \alpha \|w\|_2^2, \qquad \mathcal{L}_{\text{Lasso}} = \mathcal{L}_{\text{MSE}} + \alpha \|w\|_1$$
   Ridge schrumpft große Gewichte glatt in Richtung null; Lasso besitzt an den Koordinatenachsen scharfe Ecken und setzt unwichtige Gewichte exakt auf $0$ (*Sparsity*).
 
 :::vertiefung{title="Matrixmultiplikation auf einen Blick (Voraussetzung für VL 04, 07 & 10)"}
@@ -116,11 +117,11 @@ In [Vorlesung 06](/06-modell-evaluation/) klären wir, warum selbst ein sehr gut
 
 ## Woche 7: Kettenregel, Backpropagation & Softmax
 
-Wenn eine Ausgangsgröße $y = f(g(x))$ über eine Zwischenstufe $u = g(x)$ von einer Eingangsgröße $x$ abhängt, beschreibt die **Kettenregel** (erstmals **1676** von **Gottfried Wilhelm Leibniz** formuliert [@leibniz1676chainrule]), wie empfindlich $y$ auf eine kleine Änderung von $x$ reagiert: Die Einzelsteigungen der Stufen werden miteinander **multipliziert**:
+Hängt eine Ausgangsgröße $y = f(g(x))$ über eine Zwischenstufe $u = g(x)$ von einer Eingangsgröße $x$ ab, beschreibt die **Kettenregel**, wie empfindlich $y$ auf eine kleine Änderung von $x$ reagiert. Das Prinzip wurde bereits **1676** in einem Manuskript von **Gottfried Wilhelm Leibniz** notiert [@leibniz1676chainrule] und besagt, daß die Einzelsteigungen der Stufen miteinander **multipliziert** werden:
 
 $$\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} \qquad \text{bzw. in Funktionsschreibweise} \qquad \bigl(f(g(x))\bigr)' = f'(g(x)) \cdot g'(x)$$
 
-Genau diese Multiplikation wendet **Backpropagation** (Linnainmaa, 1970/1976 [@linnainmaa1976autodiff]; Werbos, 1974 [@werbos1974backprop]; Rumelhart et al., 1986 [@rumelhart1986backprop]) rückwärts durch alle Schichten eines neuronalen Netzes an:
+Genau diese Multiplikation (in der mehrdimensionalen Fassung über alle Pfade summiert) wendet **Backpropagation** (Linnainmaa, 1970/1976 [@linnainmaa1976autodiff]; Werbos, 1974 [@werbos1974backprop]; Rumelhart et al., 1986 [@rumelhart1986backprop]) rückwärts durch alle Schichten eines neuronalen Netzes an:
 
 - **Elementare Ableitungen für [Vorlesung 07](/07-neuronale-netze/):**
   - **Lineare Schicht ($z = w \cdot x + b$):** $\frac{\partial z}{\partial w} = x$, $\quad \frac{\partial z}{\partial b} = 1$, $\quad \frac{\partial z}{\partial x} = w$.
@@ -139,7 +140,7 @@ $$Z_{r, c} = b + \sum_{u=0}^{k-1} \sum_{v=0}^{k-1} I_{\,r \cdot s + u,\, c \cdot
 
 Bei Eingabegröße $H_{\text{ein}} \times W_{\text{ein}}$, Kernelgröße $k$, Null-Rand (*Padding*) $p$ und Schrittweite (*Stride*) $s$ beträgt die räumliche Ausgabegröße:
 
-$$H_{\text{aus}} = \left\lfloor \frac{H_{\text{ein}} + 2p - k}{s} \right\rfloor + 1, \qquad \text{Parameterzahl (`Conv2d`): } \bigl(C_{\text{ein}} \cdot k^2 + 1\bigr) \cdot C_{\text{aus}}$$
+$$H_{\text{aus}} = \left\lfloor \frac{H_{\text{ein}} + 2p - k}{s} \right\rfloor + 1, \qquad \text{Parameterzahl (}\texttt{Conv2d}\text{): } \bigl(C_{\text{ein}} \cdot k^2 + 1\bigr) \cdot C_{\text{aus}}$$
 
 ---
 
@@ -150,6 +151,8 @@ $$H_{\text{aus}} = \left\lfloor \frac{H_{\text{ein}} + 2p - k}{s} \right\rfloor 
 $$
 \phi_j(x) = \sum_{S \subseteq P \setminus \{j\}} \frac{|S|!\,(p - |S| - 1)!}{p!}\,\Bigl(v\bigl(S \cup \{j\}\bigr) - v(S)\Bigr), \qquad \text{mit } \quad f(x) = \phi_0 + \sum_{j=1}^{p} \phi_j(x)
 $$
+
+Dabei bezeichnet $v(S)$ die erwartete Modellausgabe auf Basis der Merkmalsteilmenge $S$ und $\phi_0 = \mathbb{E}[f(X)]$ den Basiswert (mittlere Vorhersage über den Datensatz).
 
 2. **Grad-CAM (Selvaraju et al., 2017 [@selvaraju2017gradcam]):** Für Zielklasse $c$ (Logit $y^c$ vor Softmax) und die $K$ Merkmalskarten $A^k \in \mathbb{R}^{U \times V}$ der letzten Faltungsschicht:
 
@@ -197,6 +200,17 @@ $$\text{Attention}(Q, K, V) = \text{Softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}} 
 
 ---
 
+## Woche 12: Zuverlässigkeit mehrstufiger Agenten (`pass@k` vs. `pass^k`)
+
+In [Vorlesung 12](/12-agentic-ai/) (sowie vertieft in [Anhang E2](/anhang-e2-productionalizing-agents/)) bewerten wir stochastische Agenten über $k$ unabhängige Wiederholungen derselben Aufgabe. Besitzt ein einzelner Lauf die Erfolgswahrscheinlichkeit $p \in [0, 1]$, unterscheiden wir zwei komplementäre Zuverlässigkeitsmaße:
+
+$$\text{pass@}k = 1 - (1 - p)^k \quad \text{(mindestens 1 Erfolg in } k \text{ Versuchen)}, \qquad \text{pass}^k = p^k \quad \text{(alle } k \text{ Versuche fehlerfrei)}$$
+
+- **`pass@k`** wächst mit $k$ rasch gegen $1$ (bei $p = 0{,}85$ und $k = 3$ bereits `99,7 %`) und paßt zu Szenarien, in denen ein Mensch oder ein Compiler das beste Ergebnis auswählt.
+- **`pass^k`** fällt dagegen exponentiell ab (bei $p = 0{,}85$ und $k = 3$ auf `61,4 %`, bei $k = 5$ auf `44,4 %`) und ist das maßgebliche Kriterium für verläßliche produktive Workflows.
+
+---
+
 ## Woche 13: Markov-Entscheidungsprozesse, Bellman-Gleichung & GRPO-Vorteil
 
 In [Vorlesung 13](/13-reinforcement-learning/) lernt ein Agent durch Interaktion in einem **Markov-Entscheidungsprozeß (MDP)** $(\mathcal{S}, \mathcal{A}, P, R, \gamma)$ (Bellman, 1957 [@bellman1957dp]; Sutton & Barto, 2018 [@sutton2018rl]):
@@ -205,10 +219,10 @@ In [Vorlesung 13](/13-reinforcement-learning/) lernt ein Agent durch Interaktion
   $$G_t = \sum_{k=0}^{\infty} \gamma^k \, R_{t+k+1}$$
 - **Bellman-Optimalitätsgleichung für den Aktionswert $Q^*(s, a)$:** Der optimale Gesamtwert einer Aktion $a$ im Zustand $s$ ist die erwartete unmittelbare Belohnung plus der abdiskontierte Bestwert des Folgezustands:
   $$Q^*(s, a) = \mathbb{E}\!\left[R_{t+1} + \gamma \max_{a' \in \mathcal{A}} Q^*(S_{t+1}, a') \,\middle|\, S_t = s, A_t = a\right]$$
-  **Q-Learning** (Watkins & Dayan, 1992 [@watkins1992qlearning]) nähert genau diese Gleichung iterativ über den *Temporal-Difference-Fehler* $\delta_t = r + \gamma \max_{a'} Q(s', a') - Q(s, a)$ an: $Q(s, a) \leftarrow Q(s, a) + \alpha \, \delta_t$.
+  **Q-Learning** (Watkins & Dayan, 1992 [@watkins1992qlearning]) nähert genau diese Gleichung iterativ mit Schrittweite/Lernrate $\alpha \in (0, 1]$ über den *Temporal-Difference-Fehler* $\delta_t = r + \gamma \max_{a'} Q(s', a') - Q(s, a)$ an: $Q(s, a) \leftarrow Q(s, a) + \alpha \, \delta_t$.
 - **PPO-Clipping und GRPO-Gruppenvorteil:** Bei Policy-Gradient-Verfahren wie **PPO** (Schulman et al., 2017 [@schulman2017ppo]) begrenzt das Wahrscheinlichkeitsverhältnis $r_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{alt}}}(a_t \mid s_t)}$ auf das Intervall $[1 - \varepsilon, 1 + \varepsilon]$ zu große, destabilisierende Politiksprünge. Bei **GRPO** (Shao et al., 2024 [@shao2024deepseekmath]) entfällt das eigene Critic-Netz: Für denselben Prompt werden $G$ vollständige Antworten $\{o_1, \dots, o_G\}$ mit Verifier-Belohnungen $\{r_1, \dots, r_G\}$ erzeugt und relativ zur Gruppe normiert:
   $$A_i = \frac{r_i - \text{mean}(r_1, \dots, r_G)}{\text{std}(r_1, \dots, r_G) + \epsilon}$$
-  Antworten über dem Gruppendurchschnitt erhalten $A_i > 0$ (werden verstärkt), schwächere Antworten $A_i < 0$ (werden gedämpft), stets gebremst durch den KL-Strafterm zur Referenz-Policy $\pi_{\text{ref}}$.
+  Dabei verhindert die kleine Stabilitätskonstante $\epsilon > 0$ eine Division durch null. Antworten über dem Gruppendurchschnitt erhalten $A_i > 0$ (werden verstärkt), schwächere Antworten $A_i < 0$ (werden gedämpft), stets gebremst durch den KL-Strafterm zur Referenz-Policy $\pi_{\text{ref}}$.
 
 ---
 

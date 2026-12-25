@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Einführung in Machine Learning (data-science-ml-ai)"
-message: "Wenn Sie diesen Kurs, das Webbook, die Slidev-Folien oder die Notebooks verwenden oder zitieren, nutzen Sie bitte die folgenden bibliografischen Angaben."
+message: "Wenn Sie diesen Kurs, das Webbook, die Slidev-Folien oder die Notebooks verwenden oder zitieren, nutzen Sie bitte die folgenden bibliographischen Angaben."
 type: software
 authors:
   - family-names: "Kohl"
@@ -27,7 +27,9 @@ keywords:
   - "open-educational-resources"
   - "slidev"
   - "astro"
-license: "GPL-3.0-or-later"
+license:
+  - "CC-BY-SA-4.0"
+  - "GPL-3.0-or-later"
 date-released: "2026-12-25"
 preferred-citation:
   type: book

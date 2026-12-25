@@ -12,6 +12,7 @@ Bauprinzip:
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any
@@ -30,7 +31,7 @@ Regeln:
 - Vergib fuer jede gepruefte Aussage genau ein Urteil:
   * [BELEGT]      : Aussage, Zahl und Quelle stimmen mit `raw/` bzw. OpenAlex ueberein.
   * [UNBELEGT]    : Quelle/DOI existiert nicht oder stuetzt die Zahl nicht (Halluzinations-Verdacht!).
-  * [WIDERSPRUCH] : Zwei Quellen widersprechen sich; Konflikt muss offen benannt werden.
+  * [WIDERSPRUCH] : Zwei Quellen widersprechen sich; Konflikt muß offen benannt werden.
 - Gib am Ende eine knappe Markdown-Prueftabelle aus.
 """
 
@@ -113,11 +114,7 @@ def verify_report(report_text: str, max_steps: int = 6, trace_cb: Any = None) ->
     ]
 
     schemas = tools.get_schemas(VERIFIER_TOOLS)
-    verifier_model = None
-    import os
-
-    if os.environ.get("VERIFIER_MODEL"):
-        verifier_model = os.environ["VERIFIER_MODEL"]
+    verifier_model = os.environ.get("VERIFIER_MODEL") or None
 
     for step in range(1, max_steps + 1):
         reply = llm.chat(
@@ -136,8 +133,15 @@ def verify_report(report_text: str, max_steps: int = 6, trace_cb: Any = None) ->
         for call in tool_calls:
             fn_name = call["function"]["name"]
             raw_args = call["function"].get("arguments", "{}")
-            args = json.loads(raw_args) if isinstance(raw_args, str) else (raw_args or {})
-            result = tools.run_tool(fn_name, args, allowed=VERIFIER_TOOLS)
+            try:
+                args = json.loads(raw_args) if isinstance(raw_args, str) else (raw_args or {})
+                if not isinstance(args, dict):
+                    raise json.JSONDecodeError("Argumente muessen ein JSON-Objekt sein", str(raw_args), 0)
+            except json.JSONDecodeError as e:
+                args = {}
+                result = f"FEHLER: Ungueltige JSON-Argumente fuer Tool '{fn_name}': {e}. Bitte valides JSON-Objekt senden."
+            else:
+                result = tools.run_tool(fn_name, args, allowed=VERIFIER_TOOLS)
             if trace_cb:
                 trace_cb("verifier_tool", f"{fn_name}({args}) -> {result[:100]}")
             messages.append(

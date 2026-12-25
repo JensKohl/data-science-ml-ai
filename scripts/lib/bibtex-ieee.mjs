@@ -5,6 +5,66 @@ import path from 'node:path';
  * Minimal, deterministic BibTeX parser + IEEE citation formatter shared by
  * Astro (webbook), Slidev (build-slides.mjs), and scripts/check.mjs.
  */
+function parseBalancedFields(body) {
+  const fields = {};
+  let i = 0;
+  const len = body.length;
+  while (i < len) {
+    while (i < len && /[\s,]/.test(body[i])) i++;
+    if (i >= len) break;
+    const nameStart = i;
+    while (i < len && /[a-zA-Z0-9_-]/.test(body[i])) i++;
+    const fname = body.slice(nameStart, i).toLowerCase();
+    while (i < len && /\s/.test(body[i])) i++;
+    if (!fname || body[i] !== '=') {
+      while (i < len && body[i] !== '\n') i++;
+      continue;
+    }
+    i++; // skip '='
+    while (i < len && /\s/.test(body[i])) i++;
+    let val = '';
+    if (body[i] === '{') {
+      let depth = 0;
+      const start = i + 1;
+      while (i < len) {
+        if (body[i] === '{') depth++;
+        else if (body[i] === '}') {
+          depth--;
+          if (depth === 0) {
+            val = body.slice(start, i);
+            i++;
+            break;
+          }
+        }
+        i++;
+      }
+    } else if (body[i] === '"') {
+      i++;
+      const start = i;
+      while (i < len && !(body[i] === '"' && body[i - 1] !== '\\')) i++;
+      val = body.slice(start, i);
+      if (body[i] === '"') i++;
+    } else {
+      const start = i;
+      while (i < len && !/[\s,}]/.test(body[i])) i++;
+      val = body.slice(start, i);
+    }
+    fields[fname] = cleanBibTeXValue(val);
+  }
+  return fields;
+}
+
+function cleanBibTeXValue(val = '') {
+  return String(val)
+    .replace(/\s+/g, ' ')
+    .replace(/\\&/g, '&')
+    .replace(/``/g, '„')
+    .replace(/''/g, '“')
+    .replace(/\{\\L\}/g, 'Ł')
+    .replace(/\{\\l\}/g, 'ł')
+    .trim();
+}
+
 export function parseBibTeX(bibPath) {
   const entries = new Map();
   if (!fs.existsSync(bibPath)) return entries;
@@ -16,17 +76,7 @@ export function parseBibTeX(bibPath) {
   while ((m = entryRe.exec(raw)) !== null) {
     const type = m[1].toLowerCase();
     const key = m[2].trim();
-    const body = m[3];
-    const fields = {};
-
-    const fieldRe = /([a-zA-Z0-9_-]+)\s*=\s*(?:\{([\s\S]*?)\}|"([\s\S]*?)"|(\d+))\s*,?/g;
-    let fm;
-    while ((fm = fieldRe.exec(body)) !== null) {
-      const fname = fm[1].toLowerCase();
-      const val = (fm[2] ?? fm[3] ?? fm[4] ?? '').replace(/\s+/g, ' ').trim();
-      fields[fname] = val;
-    }
-
+    const fields = parseBalancedFields(m[3]);
     entries.set(key, { type, key, ...fields });
   }
   return entries;
@@ -38,7 +88,13 @@ export function parseBibTeX(bibPath) {
 function formatAuthorsIEEE(authorStr = '') {
   if (!authorStr) return 'o. A.';
   const authors = authorStr.split(/\s+and\s+/i).map((a) => a.trim()).filter(Boolean);
-  const fmtOne = (name) => {
+  const fmtOne = (rawName) => {
+    const trimmed = rawName.trim();
+    // Corporate / institutional author wrapped in extra braces: {OpenTelemetry}
+    if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+      return trimmed.slice(1, -1).trim();
+    }
+    const name = trimmed.replace(/[{}]/g, '');
     if (name.includes(',')) {
       const [last, first] = name.split(',').map((s) => s.trim());
       const initials = (first || '')

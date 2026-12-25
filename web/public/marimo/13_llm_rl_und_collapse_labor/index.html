@@ -147,8 +147,8 @@
         </div>
         <div class="ctrl-row">
           <label for="c_n">Stichproben n / Gen.:</label>
-          <input id="c_n" type="range" min="60" max="500" step="20" value="160" oninput="simCollapse()" />
-          <span class="ctrl-val" id="c_n_v">160</span>
+          <input id="c_n" type="range" min="60" max="500" step="20" value="180" oninput="simCollapse()" />
+          <span class="ctrl-val" id="c_n_v">180</span>
         </div>
         <svg id="dist_svg" class="dist" viewBox="0 0 460 225"></svg>
       </div>
@@ -219,8 +219,8 @@ function renderStep() {
     const r = rewards[i], adv = advs[i], p = curStep === 4 ? pNew[i] : c.p0;
     let cls = "cand-card";
     if (curStep >= 2) cls += (r >= 0.5 ? " pos" : " neg");
-    const badge = curStep >= 2 ? `<span class="mono" style="font-weight:800;color:${r>=0.5?'#1a7a6d':'#b91c1c'};">r = ${r.toFixed(1)}</span>` : `<span class="mono" style="color:#475569;">p₀ = ${(c.p0*100).toFixed(0)} %</span>`;
-    const advTxt = curStep >= 3 ? `<span><strong>A<sub>${i+1}</sub> = ${adv>=0?'+':''}${adv.toFixed(2)}</strong></span>` : "";
+    const badge = curStep >= 2 ? `<span class="mono" style="font-weight:800;color:${r>=0.5?'#1a7a6d':'#b91c1c'};">r = ${r.toFixed(1).replace(".", ",")}</span>` : `<span class="mono" style="color:#475569;">p₀ = ${(c.p0*100).toFixed(0)} %</span>`;
+    const advTxt = curStep >= 3 ? `<span><strong>A<sub>${i+1}</sub> = ${adv>=0?'+':''}${adv.toFixed(2).replace(".", ",")}</strong></span>` : "";
     const probTxt = curStep === 4 ? `<span>p<sub>neu</sub> = <strong>${(pNew[i]*100).toFixed(0)} %</strong> (vorher ${(c.p0*100).toFixed(0)} %)</span>` : `<span>${c.note}</span>`;
     const barCls = curStep >= 3 ? (adv > 0.05 ? "pos" : (adv < -0.05 ? "neg" : "")) : "";
     cbox.innerHTML += `
@@ -245,12 +245,12 @@ function renderStep() {
     const sloppyWarn = curVerifier === "sloppy"
       ? `<br/><span style="color:#b91c1c;font-weight:700;">Achtung Reward Hacking:</span> Der schlampige Verifier vergibt <strong>r = 1,0</strong> auch für falsche Inhalte (z. B. falsche Zahl oder „OK.“)!`
       : `Nur mathematisch/inhaltlich exakt korrekte Antworten erhalten <strong>r = 1,0</strong>.`;
-    outBody.innerHTML = `Gruppen-Belohnungen: <span class="mono">[${rewards.map(x=>x.toFixed(1)).join(", ")}]</span>. ${sloppyWarn}`;
+    outBody.innerHTML = `Gruppen-Belohnungen: <span class="mono">[${rewards.map(x=>x.toFixed(1).replace(".", ",")).join("; ")}]</span>. ${sloppyWarn}`;
   } else if (curStep === 3) {
-    calc.innerHTML = `<strong>Schritt 3 (GRPO-Gruppenvorteil ohne Critic):</strong><br/>Gruppenmittel <span class="mono">μ<sub>r</sub> = ${mu.toFixed(2)}</span>, Streuung <span class="mono">σ<sub>r</sub> = ${sd.toFixed(2)}</span>.<br/>Formel: <span class="mono">A<sub>i</sub> = (r<sub>i</sub> − μ<sub>r</sub>) / σ<sub>r</sub></span>.<br/>Überdurchschnittliche Antworten bekommen <strong>A<sub>i</sub> &gt; 0</strong>, unterdurchschnittliche <strong>A<sub>i</sub> &lt; 0</strong>: das spart gegenüber PPO ein ganzes zweites Sprachmodell als Critic!`;
+    calc.innerHTML = `<strong>Schritt 3 (GRPO-Gruppenvorteil ohne Critic):</strong><br/>Gruppenmittel <span class="mono">μ<sub>r</sub> = ${mu.toFixed(2).replace(".", ",")}</span>, Streuung <span class="mono">σ<sub>r</sub> = ${sd.toFixed(2).replace(".", ",")}</span>.<br/>Formel: <span class="mono">A<sub>i</sub> = (r<sub>i</sub> − μ<sub>r</sub>) / σ<sub>r</sub></span>.<br/>Überdurchschnittliche Antworten bekommen <strong>A<sub>i</sub> &gt; 0</strong>, unterdurchschnittliche <strong>A<sub>i</sub> &lt; 0</strong>: das spart gegenüber PPO ein ganzes zweites Sprachmodell als Critic!`;
     outBody.innerHTML = sd < 1e-6
-      ? `<strong>Null-Varianz-Falle (σ<sub>r</sub> = 0)!</strong> Alle 4 Antworten bekamen denselben Reward (${mu.toFixed(1)}) → alle Vorteile sind 0, das Modell lernt in diesem Schritt nichts! Genau das passiert oft bei zu schlampigen Proxy-Prüfern.`
-      : `Berechnete Vorteile: <span class="mono">[${advs.map(a=>(a>=0?'+':'')+a.toFixed(2)).join(", ")}]</span>. Grün wird verstärkt, Rot wird gedämpft.`;
+      ? `<strong>Null-Varianz-Falle (σ<sub>r</sub> = 0)!</strong> Alle 4 Antworten bekamen denselben Reward (${mu.toFixed(1).replace(".", ",")}) → alle Vorteile sind 0, das Modell lernt in diesem Schritt nichts! Genau das passiert oft bei zu schlampigen Proxy-Prüfern.`
+      : `Berechnete Vorteile: <span class="mono">[${advs.map(a=>(a>=0?'+':'')+a.toFixed(2).replace(".", ",")).join("; ")}]</span>. Grün wird verstärkt, Rot wird gedämpft.`;
   } else {
     const trueBefore = t.candidates.reduce((s,c)=>s+(c.clean>0?c.p0:0),0)*100;
     const trueAfter = t.candidates.reduce((s,c,i)=>s+(c.clean>0?pNew[i]:0),0)*100;
@@ -354,7 +354,7 @@ function renderCollapse() {
     <polyline fill="none" stroke="#0f172a" stroke-width="2" stroke-dasharray="5,4" points="${pts0}"/>
     <polyline fill="none" stroke="${col}" stroke-width="2.6" points="${ptsG}"/>
     <text x="${padL+6}" y="15" font-size="10.5" fill="#0f172a">--- Realität (Gen. 0, σ = 1,00)</text>
-    <text x="${W-padR-4}" y="15" font-size="10.5" font-weight="700" text-anchor="end" fill="${col}">─── Generation ${g} (σ = ${st.sd.toFixed(2)})</text>
+    <text x="${W-padR-4}" y="15" font-size="10.5" font-weight="700" text-anchor="end" fill="${col}">─── Generation ${g} (σ = ${st.sd.toFixed(2).replace(".", ",")})</text>
     <text x="${xOf(-2)}" y="${H-9}" font-size="9.5" text-anchor="middle" fill="#64748b">−2σ (Rand)</text>
     <text x="${xOf(0)}" y="${H-9}" font-size="9.5" text-anchor="middle" fill="#64748b">0 (Mitte)</text>
     <text x="${xOf(2)}" y="${H-9}" font-size="9.5" text-anchor="middle" fill="#64748b">+2σ (Rand)</text>
@@ -371,15 +371,28 @@ function renderCollapse() {
   const tailKeptPct = Math.min(100, (tailG / 0.0455) * 100);
 
   const out = document.getElementById("c_out");
-  out.className = "output-box " + (varPct < 35 ? "warn" : "ok");
-  document.getElementById("c_out_text").innerHTML = varPct < 35
-    ? `<strong>MODEL COLLAPSE in Generation ${g}!</strong> Die Verteilung hat <strong>${(100 - varPct).toFixed(0)} %</strong> ihrer ursprünglichen Varianz verloren; seltene Randfälle (&gt;2σ) sind fast vollständig ausgestorben.`
-    : `<strong>Verteilung stabil in Generation ${g}.</strong> ${cMode === "verifier" ? "Der harte externe Verifier" : "Der konstante Zufluß frischer Realdaten"} verhindert den Kollaps der Verteilungsenden.`;
+  let outCls = "ok";
+  let outMsg = "";
+  if (g === 0) {
+    outCls = "ok";
+    outMsg = `<strong>Ausgangszustand (Generation 0 · Originaldaten).</strong> Noch kein synthetisches Nachtraining: volle Varianz (100,0 %) und intakte Verteilungsenden.`;
+  } else if (varPct < 35) {
+    outCls = "warn";
+    outMsg = `<strong>MODEL COLLAPSE in Generation ${g}!</strong> Die Verteilung hat <strong>${(100 - varPct).toFixed(0)} %</strong> ihrer ursprünglichen Varianz verloren; seltene Randfälle (&gt;2σ) sind fast vollständig ausgestorben.`;
+  } else if (cMode === "unfiltered") {
+    outCls = "warn";
+    outMsg = `<strong>Beginnender Varianzverlust in Generation ${g} (ungefiltert).</strong> Ohne frische Realdaten oder Verifier dünnen die Ränder bereits sichtbar aus (noch ${varPct.toFixed(1).replace(".", ",")} % Varianz).`;
+  } else {
+    outCls = "ok";
+    outMsg = `<strong>Verteilung stabil in Generation ${g}.</strong> ${cMode === "verifier" ? "Der harte externe Verifier" : "Der konstante Zufluß frischer Realdaten"} verhindert den Kollaps der Verteilungsenden.`;
+  }
+  out.className = "output-box " + outCls;
+  document.getElementById("c_out_text").innerHTML = outMsg;
 
   document.getElementById("c_kpis").innerHTML = `
-    <div class="kpi ${varPct < 35 ? 'bad' : 'good'}"><div class="v">${varPct.toFixed(1)} %</div><div class="l">Verbliebene Varianz</div></div>
+    <div class="kpi ${varPct < 35 ? 'bad' : 'good'}"><div class="v">${varPct.toFixed(1).replace(".", ",")} %</div><div class="l">Verbliebene Varianz</div></div>
     <div class="kpi ${tailKeptPct < 20 ? 'bad' : 'good'}"><div class="v">${tailKeptPct.toFixed(0)} %</div><div class="l">Erhaltene Randfälle</div></div>
-    <div class="kpi"><div class="v">${Math.abs(st.mu).toFixed(2)}</div><div class="l">Mittelwert-Drift |μ|</div></div>
+    <div class="kpi"><div class="v">${Math.abs(st.mu).toFixed(2).replace(".", ",")}</div><div class="l">Mittelwert-Drift |μ|</div></div>
   `;
 
   let ex = "";

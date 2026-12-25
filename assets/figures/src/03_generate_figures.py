@@ -13,6 +13,8 @@ from scipy.optimize import linear_sum_assignment
 from sklearn.cluster import KMeans
 from sklearn.ensemble import IsolationForest
 from sklearn.preprocessing import StandardScaler
+from matplotlib.ticker import FuncFormatter
+from mlxtend.frequent_patterns import apriori, association_rules
 
 ROOT = Path(__file__).resolve().parents[3]
 FIG_DIR = ROOT / "assets" / "figures"
@@ -164,5 +166,102 @@ def build_scaling_comparison() -> None:
     print(f"Saved {out_path}")
 
 
+def build_retail_rules() -> None:
+    """Erzeugt 03-retail-regeln.png konsistent auf allen gültigen UK-Rechnungen (`valid`, inkl. Gastbestellungen)."""
+    retail_pkl = DATA_DIR / "retail.pkl"
+    if retail_pkl.exists():
+        df = pd.read_pickle(retail_pkl)
+    else:
+        df = pd.read_excel(DATA_DIR / "Online Retail.xlsx")
+
+    df["InvoiceNo"] = df["InvoiceNo"].astype(str)
+    valid = df[
+        (~df["InvoiceNo"].str.startswith("C"))
+        & df["Description"].notna()
+        & (df["Quantity"] > 0)
+        & (df["UnitPrice"] > 0)
+    ].copy()
+    valid["Description"] = valid["Description"].str.strip()
+
+    uk = valid[valid["Country"] == "United Kingdom"]
+    basket_uk = (
+        uk.groupby(["InvoiceNo", "Description"])["Quantity"]
+        .sum()
+        .unstack()
+        .fillna(0)
+        > 0
+    )
+    freq_items = apriori(basket_uk, min_support=0.02, use_colnames=True)
+    rules = association_rules(freq_items, metric="lift", min_threshold=1.2)
+    rules = rules.sort_values("lift", ascending=True).reset_index(drop=True)
+
+    n_rules = len(rules)
+    max_lift = float(rules["lift"].max())
+    max_conf = float(rules["confidence"].max())
+
+    fig, ax = plt.subplots(figsize=(8.6, 5.2), dpi=180)
+    fig.patch.set_facecolor(BG_OUTER)
+    ax.set_facecolor(BG_PANEL)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_color(GRID_COL)
+    ax.grid(True, color=GRID_COL, linewidth=0.8, alpha=0.85)
+    ax.set_axisbelow(True)
+
+    sc = ax.scatter(
+        rules["support"],
+        rules["confidence"],
+        c=rules["lift"],
+        cmap="viridis",
+        s=46,
+        alpha=0.88,
+        edgecolors="#0e1116",
+        linewidths=0.45,
+        zorder=4,
+    )
+
+    # Annotate top-lift rule cleanly in open top-right area
+    top_rule = rules.iloc[-1]
+    ax.annotate(
+        f"Top-Lift: {max_lift:.1f}".replace(".", ",") + " (Weihnachts-Set)",
+        xy=(float(top_rule["support"]), float(top_rule["confidence"])),
+        xytext=(0.0315, 0.875),
+        fontsize=8.8,
+        fontweight="600",
+        color=TEXT_MAIN,
+        arrowprops=dict(arrowstyle="->", color="#e0a952", lw=1.1, shrinkA=2, shrinkB=4),
+        bbox=dict(boxstyle="round,pad=0.3", facecolor="#12161c", edgecolor="#e0a952", alpha=0.92),
+        zorder=6,
+    )
+
+    cbar = fig.colorbar(sc, ax=ax, pad=0.03)
+    cbar.set_label("Lift", color=TEXT_MUTED, fontsize=10, labelpad=6)
+    cbar.ax.tick_params(colors=TEXT_MUTED, labelsize=9.0)
+    cbar.outline.set_edgecolor(GRID_COL)
+
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:.3f}".replace(".", ",")))
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{y:.1f}".replace(".", ",")))
+    ax.set_xlim(0.019, float(rules["support"].max()) + 0.002)
+    ax.set_ylim(0.18, 0.96)
+    ax.set_xlabel("Support (Anteil der 18.019 UK-Warenkörbe mit Regel)", color=TEXT_MUTED, fontsize=10, labelpad=6)
+    ax.set_ylabel("Confidence", color=TEXT_MUTED, fontsize=10, labelpad=6)
+    ax.tick_params(colors=TEXT_MUTED, labelsize=9.2)
+    ax.set_title(
+        f"{n_rules} Regeln im UK-Datensatz (valid): Support, Confidence, Lift",
+        color=TEXT_MAIN,
+        fontsize=11.6,
+        fontweight="bold",
+        pad=10,
+    )
+
+    plt.tight_layout(pad=1.2)
+    out_path = FIG_DIR / "03-retail-regeln.png"
+    fig.savefig(out_path, facecolor=BG_OUTER)
+    plt.close(fig)
+    print(f"Saved {out_path} ({n_rules} rules, max_lift={max_lift:.2f}, max_conf={max_conf:.3f})")
+
+
 if __name__ == "__main__":
     build_scaling_comparison()
+    build_retail_rules()

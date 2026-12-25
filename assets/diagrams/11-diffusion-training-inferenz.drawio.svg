@@ -48,8 +48,8 @@
   <text x="454" y="204.5" font-size="13.8" font-weight="500" fill="#0f172a" text-anchor="start">(z_t, t, CLIP(c)).</text>
   <text x="454" y="227.0" font-size="13.8" font-weight="500" fill="#0f172a" text-anchor="start">15 % Text leer (CFG)</text>
   <line x1="637" y1="195.0" x2="655" y2="195.0" stroke="#0f5c6e" stroke-width="2.3" marker-end="url(#arr-petrol)"/>
-  <rect x="656" y="124" width="184" height="142" rx="9" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
-  <text x="748.0" y="153.0" font-size="15.0" font-weight="700" fill="#b91c1c" text-anchor="middle">4 · MSE-Verlust</text>
+  <rect x="656" y="124" width="184" height="142" rx="9" fill="#fdf3e7" stroke="#b8732a" stroke-width="1.8"/>
+  <text x="748.0" y="153.0" font-size="15.0" font-weight="700" fill="#b8732a" text-anchor="middle">4 · MSE-Verlust</text>
   <text x="666" y="182.0" font-size="13.8" font-weight="500" fill="#0f172a" text-anchor="start">Vergleiche echtes</text>
   <text x="666" y="204.5" font-size="13.8" font-weight="500" fill="#0f172a" text-anchor="start">vs. geratenes ε̂:</text>
   <text x="666" y="227.0" font-size="13.8" font-weight="500" fill="#0f172a" text-anchor="start">L = || ε − ε̂ ||²</text>

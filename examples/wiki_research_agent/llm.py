@@ -96,7 +96,7 @@ def chat(
     }
     if tools:
         body["tools"] = [{"type": "function", "function": t} for t in tools]
-    # Wichtige Self-Hosting-Option fuer Ollama: verhindert stilles Abschneiden bei 4096 Tokens
+    # Bei Ollama (Port 11434) als options.num_ctx mitgesendet; serverseitig dennoch OLLAMA_CONTEXT_LENGTH=32768 setzen
     if num_ctx and "11434" in base_url:
         body["options"] = {"num_ctx": num_ctx}
 

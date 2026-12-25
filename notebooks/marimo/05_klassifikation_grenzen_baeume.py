@@ -136,8 +136,9 @@ def _(
         csv_found = next((p for p in csv_candidates if p.exists()), None)
         if csv_found is not None:
             df_h = pd.read_csv(csv_found)
-            df_h = df_h[(df_h["THROMBOCYTE"] <= 600) & (df_h["LEUCOCYTE"] <= 26)].sample(
-                n=320, random_state=42
+            df_h = df_h[(df_h["THROMBOCYTE"] <= 600) & (df_h["LEUCOCYTE"] <= 26)]
+            df_h, _ = train_test_split(
+                df_h, train_size=195, stratify=df_h["SOURCE"], random_state=42
             )
             X = df_h[["THROMBOCYTE", "LEUCOCYTE"]].to_numpy(dtype=float)
             y = (df_h["SOURCE"] == "in").astype(int).to_numpy()

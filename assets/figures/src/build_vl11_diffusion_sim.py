@@ -23,7 +23,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA_PATH = ROOT / "assets" / "figures" / "src" / "vl11_diffusion_data.json"
-CORDOBA_SRC = Path("/Users/jens/.gemini/antigravity/brain/8b56d7fb-7735-4f4b-9533-42f94c5cae51/vl11_bp_cordoba_1797956312650.jpg")
+CORDOBA_SRC = ROOT / "assets" / "figures" / "11-blueprint-puente-romano-cordoba.jpg"
 
 OUT_HTMLS = [
     ROOT / "web" / "public" / "marimo" / "11_diffusion_training_und_inferenz" / "index.html",
@@ -33,19 +33,20 @@ OUT_MARIMO_PY = ROOT / "notebooks" / "marimo" / "11_diffusion_training_und_infer
 
 
 def make_clean_photo_b64() -> str:
-    """Erstellt eine kompakte 288x162-RGB-Kopie (mittlerer Ausschnitt der Puente Romano) als Base64-JPEG."""
+    """Erstellt eine hochaufloesende 640x360-RGB-Kopie (Ausschnitt der Puente Romano) als Base64-JPEG."""
     im = Image.open(CORDOBA_SRC).convert("RGB")
     w, h = im.size
     # Slight crop inside the white blueprint border for clean photo feel
     crop = im.crop((int(w * 0.05), int(h * 0.16), int(w * 0.95), int(h * 0.92)))
-    crop = crop.resize((320, 180), Image.Resampling.LANCZOS)
+    crop = crop.resize((640, 360), Image.Resampling.LANCZOS)
     buf = io.BytesIO()
-    crop.save(buf, format="JPEG", quality=84)
+    crop.save(buf, format="JPEG", quality=86)
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
 
 
 def build_html(data: dict, photo_b64: str) -> str:
     data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    n_params_de = f"{data['meta']['n_params']:,}".replace(",", ".")
     return f"""<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -101,7 +102,7 @@ def build_html(data: dict, photo_b64: str) -> str:
 <div class="wrap">
   <div class="head">
     <h1>Interaktives Diffusions-Labor (PyTorch-2D-DDPM &amp; Bild-Noise-Schedule)</h1>
-    <div class="meta">Echte trainierte Gewichte ({data["meta"]["n_params"]:,} Parameter · {data["meta"]["epochs"]} Epochen · T={data["meta"]["t_steps"]} Schritte)</div>
+    <div class="meta">Echte trainierte Gewichte ({n_params_de} Parameter · {data["meta"]["epochs"]} Epochen · T={data["meta"]["t_steps"]} Schritte)</div>
   </div>
 
   <div class="tabs">
@@ -184,19 +185,19 @@ def build_html(data: dict, photo_b64: str) -> str:
     </div>
   </div>
 
-  <!-- TAB 3: IMAGE NOISE & LATENT SPACE -->
+  <!-- TAB 3: IMAGE NOISE & LATENT SPACE (Vollbreiten-Layout für große Córdoba-Brücke) -->
   <div id="tab-img" class="panel">
-    <div class="grid2">
-      <div>
-        <canvas id="cv-img" width="460" height="260"></canvas>
-        <div class="kpi-row">
-          <div class="kpi"><div class="v" id="kpi-abar">1,000</div><div class="l">Signalanteil ᾱ_t</div></div>
-          <div class="kpi"><div class="v" id="kpi-snr">+30,0 dB</div><div class="l">Signal/Rausch (SNR)</div></div>
-          <div class="kpi"><div class="v">48×</div><div class="l">Latent-Kompression</div></div>
-        </div>
+    <div style="max-width:840px;margin:0 auto 10px;">
+      <canvas id="cv-img" width="840" height="472" style="max-width:840px;width:100%;height:auto;margin:0 auto;"></canvas>
+      <div class="kpi-row">
+        <div class="kpi"><div class="v" id="kpi-abar">1,000</div><div class="l">Signalanteil ᾱ_t</div></div>
+        <div class="kpi"><div class="v" id="kpi-snr">+30,0 dB</div><div class="l">Signal/Rausch (SNR)</div></div>
+        <div class="kpi"><div class="v">48×</div><div class="l">Latent-Kompression</div></div>
       </div>
+    </div>
+    <div class="grid2" style="grid-template-columns:1fr 1fr;max-width:840px;margin:0 auto;">
       <div>
-        <div class="ctrl">
+        <div class="ctrl" style="margin-bottom:0;">
           <label><span>Forward-Rausch-Schritt t (0 = Original → 999 = reines Rauschen)</span><span id="lbl-img-t">t = 0</span></label>
           <input id="sl-img-t" type="range" min="0" max="100" step="1" value="0" />
           <label style="margin-top:8px;"><span>Noise-Schedule vergleichen</span></label>
@@ -210,9 +211,11 @@ def build_html(data: dict, photo_b64: str) -> str:
             <button class="chip" data-lat="latent">Latent-Raster (64×64×4 = 16.384 · 48× kleiner)</button>
           </div>
         </div>
-        <canvas id="cv-sched" width="340" height="150"></canvas>
-        <div class="note">
-          <strong>Warum Latent Diffusion?</strong> Beim linearen Schedule ist das Motiv schon bei <code>t = 500</code> kaum noch erkennbar, während der Cosine-Schedule Struktur länger erhält. Durch die <strong>48×-Kompression</strong> des VAE rechnet das Diffusionsnetz auf einem winzigen 64×64-Gitter statt auf 786.432 Einzelpixeln.
+      </div>
+      <div>
+        <canvas id="cv-sched" width="420" height="170"></canvas>
+        <div class="note" style="margin-top:8px;">
+          <strong>Warum Latent Diffusion?</strong> Beim linearen Schedule ist das Motiv schon bei <code>t = 500</code> kaum noch erkennbar, während der Cosine-Schedule Struktur länger erhält. Durch die <strong>48×-Kompression</strong> des VAE rechnet das Diffusionsnetz auf einem kompakten 64×64-Gitter statt auf 786.432 Einzelpixeln.
         </div>
       </div>
     </div>
@@ -436,7 +439,8 @@ function drawInfer() {{
   }}
 
   const runKey = (curCls === "uncond" ? "uncond_w0.0" : curCls + "_w" + curW);
-  const tVal = RECORD_STEPS[curStepIdx];
+  const safeIdx = Math.max(0, Math.min(RECORD_STEPS.length - 1, curStepIdx));
+  const tVal = RECORD_STEPS[safeIdx];
   const pts = DATA.inference_runs[runKey][String(tVal)];
   const ptCol = curCls === "class0" ? "#0f5c6e" : curCls === "class1" ? "#b8732a" : "#1a7a6d";
 
@@ -462,14 +466,14 @@ let curLatMode = "pixel";
 const baseImg = new Image();
 baseImg.onload = () => {{
   const off = document.createElement("canvas");
-  off.width = 320; off.height = 180;
+  off.width = 640; off.height = 360;
   const octx = off.getContext("2d");
-  octx.drawImage(baseImg, 0, 0, 320, 180);
-  basePixels = octx.getImageData(0, 0, 320, 180);
+  octx.drawImage(baseImg, 0, 0, 640, 360);
+  basePixels = octx.getImageData(0, 0, 640, 360);
   // Fixed deterministic Gaussian noise via Box-Muller (seed LCG)
   let s = 1337;
   const rnd = () => {{ s = (s * 1664525 + 1013904223) >>> 0; return (s + 1) / 4294967297; }};
-  fixedNoise = new Float32Array(320 * 180 * 3);
+  fixedNoise = new Float32Array(640 * 360 * 3);
   for (let i = 0; i < fixedNoise.length; i += 2) {{
     const u1 = Math.max(rnd(), 1e-6), u2 = rnd();
     const r = Math.sqrt(-2 * Math.log(u1));
@@ -500,8 +504,9 @@ document.querySelectorAll("#lat-btns .chip").forEach(b => {{
 }});
 
 function drawImageNoise() {{
-  const idx = Number(document.getElementById("sl-img-t").value);
   const sc = DATA.schedules_1000;
+  const rawIdx = Number(document.getElementById("sl-img-t").value);
+  const idx = Math.max(0, Math.min(sc.t.length - 1, rawIdx));
   const tVal = sc.t[idx];
   const ab = curSched === "linear" ? sc.linear_alpha_bar[idx] : sc.cosine_alpha_bar[idx];
   const snr = curSched === "linear" ? sc.linear_snr_db[idx] : sc.cosine_snr_db[idx];
@@ -518,9 +523,9 @@ function drawImageNoise() {{
   const W = cv.width, H = cv.height;
 
   const off = document.createElement("canvas");
-  off.width = 320; off.height = 180;
+  off.width = 640; off.height = 360;
   const octx = off.getContext("2d");
-  const out = octx.createImageData(320, 180);
+  const out = octx.createImageData(640, 360);
   const src = basePixels.data;
   const dst = out.data;
   const sA = Math.sqrt(ab), sB = Math.sqrt(Math.max(1 - ab, 0));
@@ -537,17 +542,17 @@ function drawImageNoise() {{
 
   ctx.clearRect(0, 0, W, H);
   if (curLatMode === "latent") {{
-    // Downsample to 40x22 coarse grid to visualize 8x spatial compression
+    // Downsample to 80x45 coarse grid to visualize 8x spatial compression of 640x360
     const tiny = document.createElement("canvas");
-    tiny.width = 40; tiny.height = 22;
-    tiny.getContext("2d").drawImage(off, 0, 0, 40, 22);
+    tiny.width = 80; tiny.height = 45;
+    tiny.getContext("2d").drawImage(off, 0, 0, 80, 45);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(tiny, 0, 0, W, H);
     ctx.imageSmoothingEnabled = true;
-    ctx.fillStyle = "rgba(15,92,110,0.85)";
-    ctx.fillRect(10, 10, 290, 24);
-    ctx.fillStyle = "#fff"; ctx.font = "600 11.5px Inter, sans-serif";
-    ctx.fillText("8× verkleinertes Latent-Raster (48× weniger Werte)", 18, 26);
+    ctx.fillStyle = "rgba(15,92,110,0.88)";
+    ctx.fillRect(14, 14, 345, 28);
+    ctx.fillStyle = "#fff"; ctx.font = "600 13px Inter, sans-serif";
+    ctx.fillText("8× verkleinertes Latent-Raster (80×45 · 48× weniger Werte)", 24, 32);
   }} else {{
     ctx.drawImage(off, 0, 0, W, H);
   }}
@@ -607,7 +612,7 @@ def main() -> None:
 
     OUT_MARIMO_PY.parent.mkdir(parents=True, exist_ok=True)
     OUT_MARIMO_PY.write_text(
-        '''import marimo
+        r'''import marimo
 
 __generated_with = "0.11.0"
 app = marimo.App(width="medium")
@@ -615,16 +620,68 @@ app = marimo.App(width="medium")
 
 @app.cell
 def _():
+    import math
     import marimo as mo
-    mo.md("# Vorlesung 11: Interaktives Diffusions-Labor (2D-DDPM & Noise-Schedule)")
-    return (mo,)
+    import numpy as np
+    return math, mo, np
 
 
 @app.cell
 def _(mo):
     mo.md(
-        "Dieses Begleit-Notebook entspricht dem eingebetteten Browser-Simulator "
-        "aus Vorlesung 11 (`assets/figures/src/measure_vl11_diffusion.py`)."
+        """
+        # Vorlesung 11: Interaktives Diffusions-Labor (Noise-Schedule & CFG)
+        Vergleichen Sie interaktiv den **Linear-Schedule** (Ho et al. 2020) mit dem **Cosine-Schedule**
+        (Nichol & Dhariwal 2021) über alle Zeitschritte $t \\in [0, 999]$ und prüfen Sie die Wirkung der
+        **Classifier-Free Guidance Scale $w$**.
+        """
+    )
+    return
+
+
+@app.cell
+def _(mo):
+    sched = mo.ui.dropdown(
+        options={"Cosine (Nichol & Dhariwal 2021)": "cosine", "Linear (Ho et al. 2020)": "linear"},
+        value="Cosine (Nichol & Dhariwal 2021)",
+        label="Noise-Schedule",
+    )
+    t_step = mo.ui.slider(0, 999, step=10, value=500, label="Rausch-Zeitschritt t")
+    cfg_w = mo.ui.slider(0.0, 8.0, step=0.5, value=3.0, label="Classifier-Free Guidance Scale w")
+    mo.hstack([sched, t_step, cfg_w])
+    return cfg_w, sched, t_step
+
+
+@app.cell
+def _(cfg_w, math, mo, np, sched, t_step):
+    T = 1000
+    t_idx = int(t_step.value)
+    if sched.value == "linear":
+        betas = np.linspace(1e-4, 0.02, T)
+        alpha_bars = np.cumprod(1.0 - betas)
+    else:
+        ts = np.linspace(0.0, 1.0, T + 1)
+        f = np.cos(((ts + 0.008) / 1.008) * (np.pi / 2.0)) ** 2
+        alpha_bars = np.clip(f[1:] / f[0], 1e-5, 0.9999)
+    ab = float(alpha_bars[min(t_idx, T - 1)])
+    sig_w = math.sqrt(ab)
+    noise_w = math.sqrt(max(1.0 - ab, 0.0))
+    snr_db = 10.0 * math.log10(max(ab, 1e-8) / max(1.0 - ab, 1e-8))
+    cfg_note = (
+        "Prompt ignoriert (rein unbedingt)"
+        if cfg_w.value == 0.0
+        else "Sanfte bis ausgewogene Prompt-Steuerung"
+        if cfg_w.value <= 4.0
+        else "Sehr starke Führung (Gefahr von Übersättigung / Modus-Verengung)"
+    )
+    mo.md(
+        f"### Sichtbarer Output · Schedule & CFG\n\n"
+        f"| Kennzahl | Wert |\n|---|---:|\n"
+        f"| **Schedule** | `{sched.value}` bei `t = {t_idx}` |\n"
+        f"| **Signalanteil $\\bar{{\\alpha}}_t$** | `{ab:.4f}` (Bildgewicht $\\sqrt{{\\bar{{\\alpha}}_t}} = {sig_w:.3f}$) |\n"
+        f"| **Rauschgewicht $\\sqrt{{1-\\bar{{\\alpha}}_t}}$** | `{noise_w:.3f}` |\n"
+        f"| **Signal-zu-Rausch-Verhältnis (SNR)** | `{snr_db:+.1f} dB` |\n"
+        f"| **CFG-Gewicht $w$** | `{cfg_w.value:.1f}` ({cfg_note}) |"
     )
     return
 

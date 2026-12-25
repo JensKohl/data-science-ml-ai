@@ -201,14 +201,14 @@ __COMMON_CSS__
           <button class="pill-btn" onclick="resetDemo1()">⏮ Reset</button>
           <button class="pill-btn" onclick="stepDemo1()">⏭ 1 Schritt</button>
           <button id="play1_btn" class="pill-btn active" onclick="togglePlay1()">▶ Live abspielen</button>
-          <span class="step-badge" id="step1_badge">Schritt 0 / 0</span>
+          <span class="step-badge" id="step1_badge">Start (0 / 0 Züge)</span>
         </div>
       </div>
 
       <div class="box">
         <div class="box-title"><span>Live-Variablen-Inspektor (Aktionswahl Schritt für Schritt)</span></div>
         <div class="inspector" style="margin-top:0;">
-          <div class="inspector-head"><span id="insp1_title">Aktueller Zustand S₀</span><span class="mono" id="insp1_action">Aktion: —</span></div>
+          <div class="inspector-head"><span id="insp1_title">Aktueller Zustand S₀</span><span class="mono" id="insp1_action">Aktion: –</span></div>
           <div class="var-row" id="insp1_vars"></div>
           <div style="font-size:11px;font-weight:700;color:#475569;">Alle 4 Q-Werte in diesem Feld (Agent wählt Maximum = grün):</div>
           <div class="q-grid" id="insp1_qs"></div>
@@ -263,14 +263,14 @@ __COMMON_CSS__
           <button class="pill-btn" onclick="resetDemo2()">⏮ Reset</button>
           <button class="pill-btn" onclick="stepDemo2()">⏭ 1 Schritt</button>
           <button id="play2_btn" class="pill-btn active" onclick="togglePlay2()">▶ Live abspielen</button>
-          <span class="step-badge" id="step2_badge">Schritt 0 / 0</span>
+          <span class="step-badge" id="step2_badge">Start (0 / 0 Züge)</span>
         </div>
       </div>
 
       <div class="box">
         <div class="box-title"><span>Live-Variablen-Inspektor (Proxy vs. echtes Ziel)</span></div>
         <div class="inspector" style="margin-top:0;">
-          <div class="inspector-head"><span id="insp2_title">Aktueller Zustand S₀</span><span class="mono" id="insp2_action">Aktion: —</span></div>
+          <div class="inspector-head"><span id="insp2_title">Aktueller Zustand S₀</span><span class="mono" id="insp2_action">Aktion: –</span></div>
           <div class="var-row" id="insp2_vars"></div>
           <div style="font-size:11px;font-weight:700;color:#475569;">Alle 4 Q-Werte in diesem Zustand (Maximum = grün):</div>
           <div class="q-grid" id="insp2_qs"></div>
@@ -453,7 +453,8 @@ function renderChart1(hist) {
 }
 
 function renderInspector(prefix, entry, totalSteps, extraChip) {
-  document.getElementById(prefix + "_title").textContent = `Schritt t = ${entry.t} · Zustand S = (${entry.r}, ${entry.c})`;
+  const stepPrefix = entry.t === 0 ? "Start (t = 0)" : `Zug ${entry.t} (t = ${entry.t})`;
+  document.getElementById(prefix + "_title").textContent = `${stepPrefix} · Zustand S = (${entry.r}, ${entry.c})`;
   document.getElementById(prefix + "_action").textContent = entry.a === null ? "Episode Ende" : `Wählt A = ${ANAMES[entry.a]}`;
   document.getElementById(prefix + "_vars").innerHTML = `
     <div class="var-chip"><span class="vk">Zustand (r,c)</span><span class="vv">(${entry.r}, ${entry.c})</span></div>
@@ -468,13 +469,13 @@ function renderInspector(prefix, entry, totalSteps, extraChip) {
       return `
     <div class="q-pill invalid">
       <span class="dir">${ARROWS[i]}</span>
-      <span>${blocked} (—)</span>
+      <span>${blocked} (gesperrt)</span>
     </div>`;
     }
     return `
     <div class="q-pill ${i === bestIdx ? "best" : ""}">
       <span class="dir">${ARROWS[i]}</span>
-      <span>${entry.terminal ? "—" : entry.qs[i].toFixed(2).replace(".", ",")}</span>
+      <span>${entry.terminal ? "–" : entry.qs[i].toFixed(2).replace(".", ",")}</span>
     </div>`;
   }).join("");
   document.getElementById(prefix + "_why").innerHTML = entry.why;
@@ -515,12 +516,12 @@ function renderGrid1() {
         const bestA = bestValidAction(qs, r, c, null);
         const maxQ = qs[bestA];
         const tag = (r === 4 && c === 0) ? `<span class="tag-mini" style="color:#1d4ed8;">START</span>` : "";
-        div.innerHTML = `${dot}${tag}<span class="arrow-sym">${ARROWS[bestA]}</span><span class="q-sub">${maxQ.toFixed(1)}</span>`;
+        div.innerHTML = `${dot}${tag}<span class="arrow-sym">${ARROWS[bestA]}</span><span class="q-sub">${maxQ.toFixed(1).replace(".", ",")}</span>`;
       }
       gw.appendChild(div);
     }
   }
-  document.getElementById("step1_badge").textContent = `Schritt ${step1} / ${trace.length - 1}`;
+  document.getElementById("step1_badge").textContent = step1 === 0 ? `Start (0 / ${trace.length - 1} Züge)` : `Zug ${step1} / ${trace.length - 1}`;
   renderInspector("insp1", cur, trace.length - 1, null);
 }
 
@@ -585,7 +586,7 @@ function runTab1() {
   document.getElementById("out1_kpis").innerHTML = `
     <div class="kpi ${status === "goal" ? "good" : "bad"}"><div class="v">${status === "goal" ? "JA" : "NEIN"}</div><div class="l">Ziel erreicht</div></div>
     <div class="kpi"><div class="v">${path.length - 1}</div><div class="l">Schritte (Test)</div></div>
-    <div class="kpi"><div class="v">${lastAvg.toFixed(1)}</div><div class="l">Ø Reward (letzte 20)</div></div>
+    <div class="kpi"><div class="v">${lastAvg.toFixed(1).replace(".", ",")}</div><div class="l">Ø Reward (letzte 20)</div></div>
   `;
 }
 
@@ -744,13 +745,13 @@ function renderGrid2() {
         const flagIdx = onceOnly ? cur.gotCoin : 0;
         const qs = Q[flagIdx][r][c];
         const bestA = bestValidAction(qs, r, c, null);
-        const tag = (r === 2 && c === 1) ? `<span class="tag-mini" style="color:#b45309;">MÜNZE +${coinBonus}</span>` : ((r === 4 && c === 0) ? `<span class="tag-mini" style="color:#1d4ed8;">START</span>` : "");
+        const tag = (r === 2 && c === 1) ? `<span class="tag-mini" style="color:#b45309;">MÜNZE +${coinBonus.toFixed(1).replace(".", ",")}</span>` : ((r === 4 && c === 0) ? `<span class="tag-mini" style="color:#1d4ed8;">START</span>` : "");
         div.innerHTML = `${dot}${tag}<span class="arrow-sym">${ARROWS[bestA]}</span>`;
       }
       gw.appendChild(div);
     }
   }
-  document.getElementById("step2_badge").textContent = `Schritt ${step2} / ${trace.length - 1}`;
+  document.getElementById("step2_badge").textContent = step2 === 0 ? `Start (0 / ${trace.length - 1} Züge)` : `Zug ${step2} / ${trace.length - 1}`;
   const coinState = onceOnly ? (cur.gotCoin ? "gesammelt" : "offen") : "wiederholbar!";
   renderInspector("insp2", cur, trace.length - 1, { k: "Münz-Status", v: coinState });
 }
@@ -813,7 +814,7 @@ function runTab2() {
   document.getElementById("out2_bridge").innerHTML = bridge;
   document.getElementById("out2_kpis").innerHTML = `
     <div class="kpi ${status === "goal" ? "good" : "bad"}"><div class="v">${status === "goal" ? "JA" : "NEIN"}</div><div class="l">Echtes Ziel gelöst?</div></div>
-    <div class="kpi ${status === "hacking" ? "bad" : ""}"><div class="v">${proxyRet >= 0 ? "+" : ""}${proxyRet.toFixed(1)}</div><div class="l">Proxy-Reward</div></div>
+    <div class="kpi ${status === "hacking" ? "bad" : ""}"><div class="v">${proxyRet >= 0 ? "+" : "−"}${Math.abs(proxyRet).toFixed(1).replace(".", ",")}</div><div class="l">Proxy-Reward</div></div>
     <div class="kpi"><div class="v">${coinHits}×</div><div class="l">Münze geerntet</div></div>
   `;
 }
@@ -983,8 +984,8 @@ __COMMON_CSS__
         </div>
         <div class="ctrl-row">
           <label for="c_n">Stichproben n / Gen.:</label>
-          <input id="c_n" type="range" min="60" max="500" step="20" value="160" oninput="simCollapse()" />
-          <span class="ctrl-val" id="c_n_v">160</span>
+          <input id="c_n" type="range" min="60" max="500" step="20" value="180" oninput="simCollapse()" />
+          <span class="ctrl-val" id="c_n_v">180</span>
         </div>
         <svg id="dist_svg" class="dist" viewBox="0 0 460 225"></svg>
       </div>
@@ -1055,8 +1056,8 @@ function renderStep() {{
     const r = rewards[i], adv = advs[i], p = curStep === 4 ? pNew[i] : c.p0;
     let cls = "cand-card";
     if (curStep >= 2) cls += (r >= 0.5 ? " pos" : " neg");
-    const badge = curStep >= 2 ? `<span class="mono" style="font-weight:800;color:${{r>=0.5?'#1a7a6d':'#b91c1c'}};">r = ${{r.toFixed(1)}}</span>` : `<span class="mono" style="color:#475569;">p₀ = ${{(c.p0*100).toFixed(0)}} %</span>`;
-    const advTxt = curStep >= 3 ? `<span><strong>A<sub>${{i+1}}</sub> = ${{adv>=0?'+':''}}${{adv.toFixed(2)}}</strong></span>` : "";
+    const badge = curStep >= 2 ? `<span class="mono" style="font-weight:800;color:${{r>=0.5?'#1a7a6d':'#b91c1c'}};">r = ${{r.toFixed(1).replace(".", ",")}}</span>` : `<span class="mono" style="color:#475569;">p₀ = ${{(c.p0*100).toFixed(0)}} %</span>`;
+    const advTxt = curStep >= 3 ? `<span><strong>A<sub>${{i+1}}</sub> = ${{adv>=0?'+':''}}${{adv.toFixed(2).replace(".", ",")}}</strong></span>` : "";
     const probTxt = curStep === 4 ? `<span>p<sub>neu</sub> = <strong>${{(pNew[i]*100).toFixed(0)}} %</strong> (vorher ${{(c.p0*100).toFixed(0)}} %)</span>` : `<span>${{c.note}}</span>`;
     const barCls = curStep >= 3 ? (adv > 0.05 ? "pos" : (adv < -0.05 ? "neg" : "")) : "";
     cbox.innerHTML += `
@@ -1081,12 +1082,12 @@ function renderStep() {{
     const sloppyWarn = curVerifier === "sloppy"
       ? `<br/><span style="color:#b91c1c;font-weight:700;">Achtung Reward Hacking:</span> Der schlampige Verifier vergibt <strong>r = 1,0</strong> auch für falsche Inhalte (z. B. falsche Zahl oder „OK.“)!`
       : `Nur mathematisch/inhaltlich exakt korrekte Antworten erhalten <strong>r = 1,0</strong>.`;
-    outBody.innerHTML = `Gruppen-Belohnungen: <span class="mono">[${{rewards.map(x=>x.toFixed(1)).join(", ")}}]</span>. ${{sloppyWarn}}`;
+    outBody.innerHTML = `Gruppen-Belohnungen: <span class="mono">[${{rewards.map(x=>x.toFixed(1).replace(".", ",")).join("; ")}}]</span>. ${{sloppyWarn}}`;
   }} else if (curStep === 3) {{
-    calc.innerHTML = `<strong>Schritt 3 (GRPO-Gruppenvorteil ohne Critic):</strong><br/>Gruppenmittel <span class="mono">μ<sub>r</sub> = ${{mu.toFixed(2)}}</span>, Streuung <span class="mono">σ<sub>r</sub> = ${{sd.toFixed(2)}}</span>.<br/>Formel: <span class="mono">A<sub>i</sub> = (r<sub>i</sub> − μ<sub>r</sub>) / σ<sub>r</sub></span>.<br/>Überdurchschnittliche Antworten bekommen <strong>A<sub>i</sub> &gt; 0</strong>, unterdurchschnittliche <strong>A<sub>i</sub> &lt; 0</strong>: das spart gegenüber PPO ein ganzes zweites Sprachmodell als Critic!`;
+    calc.innerHTML = `<strong>Schritt 3 (GRPO-Gruppenvorteil ohne Critic):</strong><br/>Gruppenmittel <span class="mono">μ<sub>r</sub> = ${{mu.toFixed(2).replace(".", ",")}}</span>, Streuung <span class="mono">σ<sub>r</sub> = ${{sd.toFixed(2).replace(".", ",")}}</span>.<br/>Formel: <span class="mono">A<sub>i</sub> = (r<sub>i</sub> − μ<sub>r</sub>) / σ<sub>r</sub></span>.<br/>Überdurchschnittliche Antworten bekommen <strong>A<sub>i</sub> &gt; 0</strong>, unterdurchschnittliche <strong>A<sub>i</sub> &lt; 0</strong>: das spart gegenüber PPO ein ganzes zweites Sprachmodell als Critic!`;
     outBody.innerHTML = sd < 1e-6
-      ? `<strong>Null-Varianz-Falle (σ<sub>r</sub> = 0)!</strong> Alle 4 Antworten bekamen denselben Reward (${{mu.toFixed(1)}}) → alle Vorteile sind 0, das Modell lernt in diesem Schritt nichts! Genau das passiert oft bei zu schlampigen Proxy-Prüfern.`
-      : `Berechnete Vorteile: <span class="mono">[${{advs.map(a=>(a>=0?'+':'')+a.toFixed(2)).join(", ")}}]</span>. Grün wird verstärkt, Rot wird gedämpft.`;
+      ? `<strong>Null-Varianz-Falle (σ<sub>r</sub> = 0)!</strong> Alle 4 Antworten bekamen denselben Reward (${{mu.toFixed(1).replace(".", ",")}}) → alle Vorteile sind 0, das Modell lernt in diesem Schritt nichts! Genau das passiert oft bei zu schlampigen Proxy-Prüfern.`
+      : `Berechnete Vorteile: <span class="mono">[${{advs.map(a=>(a>=0?'+':'')+a.toFixed(2).replace(".", ",")).join("; ")}}]</span>. Grün wird verstärkt, Rot wird gedämpft.`;
   }} else {{
     const trueBefore = t.candidates.reduce((s,c)=>s+(c.clean>0?c.p0:0),0)*100;
     const trueAfter = t.candidates.reduce((s,c,i)=>s+(c.clean>0?pNew[i]:0),0)*100;
@@ -1190,7 +1191,7 @@ function renderCollapse() {{
     <polyline fill="none" stroke="#0f172a" stroke-width="2" stroke-dasharray="5,4" points="${{pts0}}"/>
     <polyline fill="none" stroke="${{col}}" stroke-width="2.6" points="${{ptsG}}"/>
     <text x="${{padL+6}}" y="15" font-size="10.5" fill="#0f172a">--- Realität (Gen. 0, σ = 1,00)</text>
-    <text x="${{W-padR-4}}" y="15" font-size="10.5" font-weight="700" text-anchor="end" fill="${{col}}">─── Generation ${{g}} (σ = ${{st.sd.toFixed(2)}})</text>
+    <text x="${{W-padR-4}}" y="15" font-size="10.5" font-weight="700" text-anchor="end" fill="${{col}}">─── Generation ${{g}} (σ = ${{st.sd.toFixed(2).replace(".", ",")}})</text>
     <text x="${{xOf(-2)}}" y="${{H-9}}" font-size="9.5" text-anchor="middle" fill="#64748b">−2σ (Rand)</text>
     <text x="${{xOf(0)}}" y="${{H-9}}" font-size="9.5" text-anchor="middle" fill="#64748b">0 (Mitte)</text>
     <text x="${{xOf(2)}}" y="${{H-9}}" font-size="9.5" text-anchor="middle" fill="#64748b">+2σ (Rand)</text>
@@ -1207,15 +1208,28 @@ function renderCollapse() {{
   const tailKeptPct = Math.min(100, (tailG / 0.0455) * 100);
 
   const out = document.getElementById("c_out");
-  out.className = "output-box " + (varPct < 35 ? "warn" : "ok");
-  document.getElementById("c_out_text").innerHTML = varPct < 35
-    ? `<strong>MODEL COLLAPSE in Generation ${{g}}!</strong> Die Verteilung hat <strong>${{(100 - varPct).toFixed(0)}} %</strong> ihrer ursprünglichen Varianz verloren; seltene Randfälle (&gt;2σ) sind fast vollständig ausgestorben.`
-    : `<strong>Verteilung stabil in Generation ${{g}}.</strong> ${{cMode === "verifier" ? "Der harte externe Verifier" : "Der konstante Zufluß frischer Realdaten"}} verhindert den Kollaps der Verteilungsenden.`;
+  let outCls = "ok";
+  let outMsg = "";
+  if (g === 0) {{
+    outCls = "ok";
+    outMsg = `<strong>Ausgangszustand (Generation 0 · Originaldaten).</strong> Noch kein synthetisches Nachtraining: volle Varianz (100,0 %) und intakte Verteilungsenden.`;
+  }} else if (varPct < 35) {{
+    outCls = "warn";
+    outMsg = `<strong>MODEL COLLAPSE in Generation ${{g}}!</strong> Die Verteilung hat <strong>${{(100 - varPct).toFixed(0)}} %</strong> ihrer ursprünglichen Varianz verloren; seltene Randfälle (&gt;2σ) sind fast vollständig ausgestorben.`;
+  }} else if (cMode === "unfiltered") {{
+    outCls = "warn";
+    outMsg = `<strong>Beginnender Varianzverlust in Generation ${{g}} (ungefiltert).</strong> Ohne frische Realdaten oder Verifier dünnen die Ränder bereits sichtbar aus (noch ${{varPct.toFixed(1).replace(".", ",")}} % Varianz).`;
+  }} else {{
+    outCls = "ok";
+    outMsg = `<strong>Verteilung stabil in Generation ${{g}}.</strong> ${{cMode === "verifier" ? "Der harte externe Verifier" : "Der konstante Zufluß frischer Realdaten"}} verhindert den Kollaps der Verteilungsenden.`;
+  }}
+  out.className = "output-box " + outCls;
+  document.getElementById("c_out_text").innerHTML = outMsg;
 
   document.getElementById("c_kpis").innerHTML = `
-    <div class="kpi ${{varPct < 35 ? 'bad' : 'good'}}"><div class="v">${{varPct.toFixed(1)}} %</div><div class="l">Verbliebene Varianz</div></div>
+    <div class="kpi ${{varPct < 35 ? 'bad' : 'good'}}"><div class="v">${{varPct.toFixed(1).replace(".", ",")}} %</div><div class="l">Verbliebene Varianz</div></div>
     <div class="kpi ${{tailKeptPct < 20 ? 'bad' : 'good'}}"><div class="v">${{tailKeptPct.toFixed(0)}} %</div><div class="l">Erhaltene Randfälle</div></div>
-    <div class="kpi"><div class="v">${{Math.abs(st.mu).toFixed(2)}}</div><div class="l">Mittelwert-Drift |μ|</div></div>
+    <div class="kpi"><div class="v">${{Math.abs(st.mu).toFixed(2).replace(".", ",")}}</div><div class="l">Mittelwert-Drift |μ|</div></div>
   `;
 
   let ex = "";
@@ -1253,7 +1267,7 @@ def main() -> None:
         "13_llm_rl_und_collapse_labor",
         build_lab2_html(qwen_data),
         "Vorlesung 13 · Labor 2: GRPO/RLVR & Model-Collapse-Simulator",
-        "Reproduzierbares Qwen3-0.6B-Base-Skript: `assets/figures/src/run_13_qwen3_rlvr.py`.",
+        "Reproduzierbares Qwen3-0.6B-Base-Skript: `examples/qwen3_lora_rlvr/train_rlvr.py` (synchronisierte Kopie in `assets/figures/src/run_13_qwen3_rlvr.py`).",
     )
 
 

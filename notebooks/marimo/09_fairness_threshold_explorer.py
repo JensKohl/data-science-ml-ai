@@ -119,7 +119,7 @@ def _(confusion_matrix, is_young_te, mo, p_age, p_noage, pd, t_est, t_young, var
 
     def _stats(mask, th):
         yh = (probs[mask] >= th).astype(int)
-        tn, fp, fn, tp = confusion_matrix(y_te[mask], yh).ravel()
+        tn, fp, fn, tp = confusion_matrix(y_te[mask], yh, labels=[0, 1]).ravel()
         return {
             "Bewilligungsquote (%)": round(float((yh == 0).mean() * 100), 1),
             "Fehlablehnung FPR (%)": round(float(fp / (fp + tn) * 100), 1),

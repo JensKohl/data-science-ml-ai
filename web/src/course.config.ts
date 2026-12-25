@@ -8,6 +8,8 @@ export interface ActMeta {
 export interface GiscusConfig {
   /** Auf true setzen, sobald GitHub Discussions aktiviert und repoId / categoryId eingetragen sind. */
   enabled: boolean;
+  /** Auf true setzen, sobald GitHub Discussions im Repository aktiviert sind (verhindert 404-Links vor dem Public-Switch). */
+  discussionsEnabled: boolean;
   repo: string;
   repoId: string;
   chapterCategory: string;
@@ -47,6 +49,7 @@ export const COURSE = {
  */
 export const GISCUS: GiscusConfig = {
   enabled: false,
+  discussionsEnabled: false,
   repo: `${COURSE.repoOwner}/${COURSE.repoName}`,
   repoId: '',
   chapterCategory: 'Kapitel-Feedback',
@@ -81,25 +84,25 @@ export function buildGitHubIssueUrl(opts: {
 export const ACTS: ActMeta[] = [
   {
     id: 1,
-    label: 'Part I',
+    label: 'Akt I',
     title: 'Grundlagen: Daten & Muster',
     subtitle: 'Vom menschlichen Entdecken in Daten zu ersten selbstlernenden Algorithmen',
   },
   {
     id: 2,
-    label: 'Part II',
+    label: 'Akt II',
     title: 'Klassisches Machine Learning',
     subtitle: 'Wie Modelle aus Fehlern lernen, tabellarische Daten meistern und kritisch evaluiert werden',
   },
   {
     id: 3,
-    label: 'Part III',
+    label: 'Akt III',
     title: 'Deep Learning & Verantwortung',
     subtitle: 'Neuronale Netze, Computer Vision mit PyTorch sowie Erklärbarkeit, Fairness und Regulierung',
   },
   {
     id: 4,
-    label: 'Part IV',
+    label: 'Akt IV',
     title: 'GenAI, Agenten & Reinforcement Learning',
     subtitle: 'Transformer, Prompting, RAG, Diffusion, autonome Agenten und Lernen durch Belohnung',
   },

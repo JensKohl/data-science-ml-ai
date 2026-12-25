@@ -12,16 +12,16 @@ status: "ready"
 
 ## Übersicht und Relevanz
 
-Während die Vorlesungen [02](/02-grundlagen-data-science/) bis [06](/06-modell-evaluation/) und [09](/09-explainable-ai-fairness/) jedes einzelne Werkzeug (EDA, Feature Engineering, Baseline, Baum-Ensembles, Evaluation, Data Leakage, XAI) an jeweils eigenen Datensätzen vertiefen, zeigt dieser Anhang den **gesamten klassischen ML-Workflow aus einem Guß** an einem kompakten, weltbekannten historischen Datensatz: der vollständigen Passagierliste der **RMS Titanic** (`1.309` Passagiere, `14` Spalten; Dawson, 1995 [@dawson1995titanic]).
+Die Vorlesungen [02](/02-grundlagen-data-science/) bis [06](/06-modell-evaluation/) und [09](/09-explainable-ai-fairness/) vertiefen jedes einzelne Werkzeug (EDA, Feature Engineering, Baseline, Baum-Ensembles, Evaluation, Data Leakage und XAI) an jeweils eigenen Datensätzen. Dieser Anhang führt den **gesamten klassischen ML-Workflow aus einem Guß** an einem kompakten, weltbekannten historischen Datensatz zusammen: der vollständigen Passagierliste der **RMS Titanic** (`1.309` Passagiere ohne Besatzung, `14` Spalten; Dawson, 1995 [@dawson1995titanic]).
 
 Warum lohnt sich dieses klassische Fallbeispiel trotz seiner Bekanntheit? Weil auf genau diesen `1.309` Zeilen **vier zentrale Lektionen des gesamten Kurses** auf kleinstem Raum zusammenkommen:
 
-1. **Verstecktes Target Leakage erkennen (`boat` & `body`):** Im vollständigen `titanic3`-Datensatz genügen zwei unscheinbare Spalten, um eine völlig wertlose `96,6 %`-Scheingenauigkeit zu erzeugen.
+1. **Verstecktes Target Leakage erkennen (`boat` & `body`):** Im vollständigen `titanic3`-Datensatz liegen gleich zwei Post-hoc-Spalten; allein die Rettungsboot-Spalte `boat` genügt bereits, um eine völlig wertlose `96,6 %`-Scheingenauigkeit zu erzeugen.
 2. **Domänen-Feature-Engineering ohne Cross-Row-Leakage:** Die soziale Anrede (`title`) aus `name` trennt Jungen (`Master`) sauber von erwachsenen Männern (`Mr`).
 3. **Rudins Prinzip auf kleinen Tabellen [@rudin2019stop]:** Eine schlanke, voll interpretierbare Logistische Regression erreicht bereits fast die komplette Güte komplexer Baum-Ensembles.
 4. **Subgruppen-Fehleranalyse & XAI:** Hinter einer globalen Accuracy von `85,1 %` verbergen sich drastisch ungleiche Fehlerquoten zwischen den Passagiergruppen.
 
-> **Reproduzierbares `uv`- & Colab-Notebook:** Alle Schritte und Meßzahlen dieses Kapitels stammen aus dem direkt ausführbaren Begleit-Notebook ([Übung](/notebooks/exercises/e1_titanic_end_to_end.ipynb) · [Musterlösung](/notebooks/solutions/e1_titanic_end_to_end_loesung.ipynb); Datensatz lokal in `datasets/titanic3.csv`).
+> **Reproduzierbares `uv`- & Colab-Notebook:** Alle Schritte und Meßzahlen dieses Kapitels stammen aus dem direkt ausführbaren Begleit-Notebook ([Übung `.ipynb`](/notebooks/exercises/e1_titanic_end_to_end.ipynb) · [Übung in Google Colab](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/exercises/e1_titanic_end_to_end.ipynb) · [Musterlösung `.ipynb`](/notebooks/solutions/e1_titanic_end_to_end_loesung.ipynb) · [Lösung in Google Colab](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/solutions/e1_titanic_end_to_end_loesung.ipynb); Datensatz lokal in `datasets/titanic3.csv`).
 > **Quellen- & Lizenzhinweis:** Historische Passagierdaten (*Encyclopedia Titanica* / Vanderbilt Biostatistics `titanic3.csv`, dokumentiert bei Dawson [@dawson1995titanic]; historische Fakten gemeinfrei, öffentlicher Lehrdatensatz). Notebook-Code unter `GPL-3.0-or-later`.
 
 ---
@@ -34,6 +34,10 @@ Ein erster Blick (`df.shape`, `df.isna().sum()`) auf `datasets/titanic3.csv` zei
 - **`1.309` Passagiere**, davon **`500` Überlebende (`38,2 %`)** und **`809` Verstorbene (`61,8 %`)**.
 - **Fehlende Werte:** `cabin` (`1.014` fehlend, überwiegend 2./3. Klasse), `home.dest` (`564`), `age` (`263`), `embarked` (`2`), `fare` (`1`).
 - **Kritische Post-hoc-Spalten:** `boat` (`823` fehlend = Rettungsboot-Nummer) und `body` (`1.188` fehlend = Identifikationsnummer einer geborgenen Leiche).
+
+![Explorative Datenanalyse des Titanic-Datensatzes: Überlebensrate nach Geschlecht und Passagierklasse sowie Altersverteilung](/figures/anhang-e1-titanic-eda.png)
+
+*Abbildung 1: Explorative Datenanalyse auf `datasets/titanic3.csv` (`1.309` Passagiere). Links: Überlebensrate nach Geschlecht und Passagierklasse samt Fallzahlen (`Frauen 1. Klasse: 96,5 %` vs. `Männer 2./3. Klasse: ~15 %`). Rechts: Altersverteilung Überlebender und Verstorbener mit überproportionaler Rettung junger Kinder. Eigene Darstellung nach Dawson [@dawson1995titanic].*
 
 **Real ausgeführtes Leakage-Experiment:** Läßt man `has_boat = df["boat"].notna()` versehentlich als Merkmal im Modell, springt selbst eine simple Logistische Regression auf **`96,6 %` Test-Accuracy** und **`ROC-AUC = 0,988`**! Fachlich ist dieses Modell völlig wertlos: Wer eine Rettungsboot-Nummer besitzt, hat fast sicher überlebt; die Spalte entsteht erst *nach* dem Ereignis (**Target Leakage**, vgl. [Vorlesung 06](/06-modell-evaluation/) [@kaufman2012leakage; @kapoor2023leakage]). Deshalb werden `boat` und `body` sofort entfernt, ebenso freie Identifikatoren (`ticket`, `home.dest`).
 
@@ -92,14 +96,16 @@ Eine globale Accuracy von `85,1 %` (Konfusionsmatrix des Random Forest auf den `
 | Männer, 2. Klasse | `35` | `11,4 %` | `2,9 %` | `0` | `1` |
 | Männer, 3. Klasse | `93` | `11,8 %` | `11,8 %` | `2` | `9` |
 
-**Interpretation:** Allein **25 der 39 Gesamtfehler (`64,1 %`)** fallen auf zwei sozialhistorisch uneindeutige Gruppen: **Frauen in der 3. Klasse** (das Modell prognostiziert durchweg Rettung, doch der räumliche Zugang zum Bootsdeck war stark erschwert, so daß `12` fälschlich als Überlebende eingestuft werden) und **Männer in der 1. Klasse** (das Modell sagt fast allen Männern Tod voraus und übersieht `12` gerettete Erstklasse-Männer). Alle übrigen Untergruppen liegen zwischen `0 %` und `11,8 %` Fehlerquote. Hier stößt die **irreducible Error**-Grenze (*Bayes Error*, [Vorlesung 06](/06-modell-evaluation/)) der verfügbaren Spalten durch: Ohne Angaben zu exakter Kabinenlage, Sprachbarrieren oder individueller Reaktionszeit in der Unglücksnacht läßt sich dieser Restzufall nicht weiter komprimieren.
+**Interpretation:** Allein **25 der 39 Gesamtfehler (`64,1 %`)** fallen auf zwei sozialhistorisch uneindeutige Gruppen: **Frauen in der 3. Klasse** (`12` Fehler: das Modell prognostiziert durchweg Rettung, doch der räumliche Zugang zum Bootsdeck war stark erschwert, so daß `12` fälschlich als Überlebende eingestuft werden) und **Männer in der 1. Klasse** (`13` Fehler = `12` FN + `1` FP: das Modell sagt fast allen Männern Tod voraus, übersieht `12` gerettete Erstklasse-Männer und stuft `1` verstorbenen Erstklasse-Mann fälschlich als gerettet ein). Alle übrigen Untergruppen liegen zwischen `0 %` und `11,8 %` Fehlerquote. Hier stößt die **Grenze des irreduziblen Fehlers** (*Bayes Error*, [Vorlesung 06](/06-modell-evaluation/)) der verfügbaren Spalten durch: Ohne Angaben zu exakter Kabinenlage, Sprachbarrieren oder individueller Reaktionszeit in der Unglücksnacht läßt sich dieser Restzufall nicht weiter komprimieren.
 
 ### XAI-Check: Permutation Importance & Log-Odds-Koeffizienten
 
 Um den Random Forest und die Logistische Regression fachlich gegenzuprüfen ([Vorlesung 09](/09-explainable-ai-fairness/)), messen wir die **Permutation Importance** auf den `262` ungesehenen Testpassagieren (`n_repeats = 30`, Metrik `ROC-AUC` [@breiman2001randomforest; @molnar2025iml]):
 
 - **Top-Treiber im Random Forest ($\Delta\text{ROC-AUC}$):** `sex` (`+0,1279`), `title` (`+0,0331`), `pclass` (`+0,0262`), `has_cabin` (`+0,0137`), `fare` (`+0,0136`). Dagegen liefern `parch` (`-0,0009`) und `embarked` (`-0,0019`) nach Aufnahme von `family_size` und `pclass` praktisch keinen Zusatznutzen.
-- **Plausibilitäts-Check in der Logistischen Regression:** Die beiden extremsten Log-Odds-Koeffizienten bestätigen exakt den Wert unseres Feature Engineerings: **`title_Master` = `+1,101`** (Jungen mit Kindertitel wurden überproportional gerettet) gegenüber **`title_Mr` = `-0,995`** (erwachsene Männer) und **`sex_female` = `+0,783`** gegenüber **`sex_male` = `-0,765`**. Ohne `title` hätte das lineare Modell Jungen nicht sauber von erwachsenen Männern trennen können.
+- **Plausibilitäts-Check in der Logistischen Regression:** Die beiden extremsten Log-Odds-Koeffizienten bestätigen exakt den Wert unseres Feature Engineerings: **`title_Master` = `+1,101`** (Jungen mit Kindertitel wurden überproportional gerettet) gegenüber **`title_Mr` = `-0,995`** (erwachsene Männer) und **`sex_female` = `+0,783`** gegenüber **`sex_male` = `-0,765`** (da `OneHotEncoder` ohne `drop="first"` verwendet wird, verteilt die $L_2$-Regularisierung der Logistischen Regression das Geschlechtsgewicht symmetrisch auf beide Indikator-Spalten). Ohne `title` hätte das lineare Modell Jungen nicht sauber von erwachsenen Männern trennen können.
+
+> **Erweiterungen im Begleit-Notebook (Querverbindungen zu VL 05, 06 & 09):** Das ausführbare Übungs- und Lösungs-Notebook vertieft diesen Kern-Workflow um sechs weitere Bausteine: (1) den **2-Panel-EDA-Plot**, (2) einen voll interpretierbaren **Einzelbaum (`DecisionTreeClassifier(max_depth=3)` + `plot_tree`)** samt lecksicherer **`GridSearchCV`**, (3) **ROC-Kurven**, `brier_score_loss` und einen **Schwellenwert-Vergleich** ($\tau \in \{0{,}30;\; 0{,}50;\; 0{,}70\}$), (4) den direkten Nachweis des **Kardinalitäts-Bias** (`MDI feature_importances_` vs. `permutation_importance`), (5) einen **Subgruppen-Fairness-Check** (`TPR`/`FPR` nach `sex` und `pclass`) sowie (6) die **„Kate, Leo & Billy“-Überlebensprognose** (`Rose`: `93,9 %`, `Jack`: `14,6 %`, `Cal`: `32,7 %` im Random Forest) inklusive **`TreeSHAP`-Waterfall-Plots** für Jack und Rose.
 
 ---
 
@@ -122,6 +128,6 @@ Um den Random Forest und die Logistische Regression fachlich gegenzuprüfen ([Vo
 
 ### Direkt nutzbare Kurs-Dateien
 
-- **Übungs-Notebook (`uv` / Colab):** [e1_titanic_end_to_end.ipynb](/notebooks/exercises/e1_titanic_end_to_end.ipynb)
-- **Vollständige Musterlösung (`uv` / Colab):** [e1_titanic_end_to_end_loesung.ipynb](/notebooks/solutions/e1_titanic_end_to_end_loesung.ipynb)
+- **Übungs-Notebook (`uv` / Colab):** [e1_titanic_end_to_end.ipynb](/notebooks/exercises/e1_titanic_end_to_end.ipynb) ([Direkt in Google Colab öffnen](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/exercises/e1_titanic_end_to_end.ipynb))
+- **Vollständige Musterlösung (`uv` / Colab):** [e1_titanic_end_to_end_loesung.ipynb](/notebooks/solutions/e1_titanic_end_to_end_loesung.ipynb) ([Lösung in Google Colab öffnen](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/solutions/e1_titanic_end_to_end_loesung.ipynb))
 - **Weiterführendes `autoresearch`-Projekt auf Tabellen:** `examples/tabular_autoresearch/` (UCI Default of Credit Card Clients mit asymmetrischen Fehlerkosten `FN = 5 × FP` und `Hidden Test Vault`, vgl. [Vorlesung 12](/12-agentic-ai/) und [Anhang E2](/anhang-e2-productionalizing-agents/)).

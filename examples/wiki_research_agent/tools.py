@@ -65,8 +65,9 @@ def safe_path(rel_path: str, allowed_roots: tuple[str, ...] = ("raw", "wiki")) -
     if first not in allowed_roots:
         raise ValueError(f"Pfad '{rel_path}' liegt ausserhalb der erlaubten Ordner {allowed_roots}.")
     target = (BASE_DIR / clean).resolve()
-    if not str(target).startswith(str(BASE_DIR.resolve())):
-        raise ValueError(f"Sandbox-Verletzung: '{rel_path}' verlaesst den Projektordner.")
+    allowed_bases = [(BASE_DIR / r).resolve() for r in allowed_roots]
+    if not any(target.is_relative_to(b) for b in allowed_bases):
+        raise ValueError(f"Sandbox-Verletzung: '{rel_path}' verlaesst die erlaubten Ordner {allowed_roots}.")
     return target
 
 
@@ -210,6 +211,8 @@ def save_raw_source(filename: str, content: str) -> str:
     {"folder": {"type": "string", "description": "'raw', 'wiki' oder 'all' (Standard 'all')"}},
 )
 def list_files(folder: str = "all") -> str:
+    if folder not in ("raw", "wiki", "all"):
+        return f"FEHLER: Ungueltiger Ordner '{folder}'. Erlaubt sind ausschliesslich 'raw', 'wiki' oder 'all'."
     roots = ["raw", "wiki"] if folder == "all" else [folder]
     found = []
     for r in roots:

@@ -133,7 +133,11 @@ const items: GlossaryItem[] = rawGlossary
 const letters = [...new Set(items.map((i) => i.letter))].sort();
 const weekFilterOptions = [
   ...Array.from({ length: 13 }, (_, idx) => String(idx + 1).padStart(2, '0')),
+  'A',
+  'B',
   'C',
+  'D',
+  'E1',
   'E2',
   'F',
 ].filter((code) => items.some((it) => it.weekRaw.split('/').map((s) => s.trim()).includes(code)));

@@ -31,6 +31,7 @@
     body.slide-embed svg.main { max-height: 158px; width: 100%; margin: 0 auto; }
     body.slide-embed .explain-box { margin-top: 4px; padding: 4px 7px; font-size: 9.3px; line-height: 1.22; }
     body.slide-embed .explain-box .pm-row { gap: 8px; margin-top: 2px; font-size: 9.1px; line-height: 1.2; }
+    body.slide-embed .out-head { margin-top: 3px; font-size: 8.6px; }
 
     .intro { margin: 0 0 10px; color: var(--heading); font-size: 13px; }
     .tabs { display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; flex-wrap: wrap; }
@@ -54,8 +55,9 @@
     .metric-val.warn { color: var(--warn); }
     .plot-wrap { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
     svg { width: 100%; height: auto; display: block; }
-    .explain-box { margin-top: 9px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    .explain-box { margin-top: 4px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
       border-radius: 7px; padding: 8px 11px; font-size: 12.1px; color: var(--heading); }
+    .out-head { margin-top: 9px; font-size: 10.6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
     .explain-box .pm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 5px; font-size: 11.6px; color: var(--text); }
     .pm-plus { color: var(--teal); font-weight: 700; }
     .pm-minus { color: var(--amber); font-weight: 700; }
@@ -66,7 +68,7 @@
   </style>
 </head>
 <body>
-  <p class="intro"><strong>Worum geht es?</strong> Vergleichen Sie im ersten Reiter <strong>sieben Klassifikationsverfahren</strong> live auf nicht-linearen Halbmonden sowie auf echten <strong>Krankenhaus-Blutwerten</strong> (Thrombozyten vs. Leukozyten). Erkunden Sie im zweiten Reiter auf allen <strong>4.412 Patienten</strong>, warum ein tiefer Einzelbaum überpaßt, während <strong>Random Forest</strong> und <strong>Gradient Boosting</strong> stabil bleiben.</p>
+  <p class="intro"><strong>Worum geht es?</strong> Vergleichen Sie im ersten Reiter <strong>sieben Klassifikationsverfahren</strong> live auf nicht-linearen Halbmonden sowie auf echten <strong>Krankenhaus-Blutwerten</strong> (Thrombozyten vs. Leukozyten, geschichtete Stichprobe n = 195). Erkunden Sie im zweiten Reiter auf allen <strong>4.412 Patienten</strong>, warum ein tiefer Einzelbaum Zufälle auswendig lernt (Overfitting), während <strong>Random Forest</strong> und <strong>Gradient Boosting</strong> stabil bleiben.</p>
 
   <div class="tabs">
     <button id="tab-bnd" class="tab-btn active" type="button">1. Entscheidungsgrenzen (7 Modelle)</button>
@@ -115,6 +117,7 @@
       <div class="plot-wrap">
         <svg class="main" id="svg-bnd" viewBox="0 0 600 262" role="img" aria-label="Zweidimensionale Entscheidungsgrenzen der sieben Klassifikationsverfahren"></svg>
       </div>
+      <div class="out-head">Sichtbarer Output</div>
       <div id="bnd-explain" class="explain-box"></div>
     </div>
   </div>
@@ -151,6 +154,7 @@
       <div class="plot-wrap">
         <svg class="main" id="svg-ens" viewBox="0 0 600 262" role="img" aria-label="Trainings- und Testgenauigkeit von Einzelbaum, Random Forest und Gradient Boosting auf dem Krankenhaus-Datensatz"></svg>
       </div>
+      <div class="out-head">Sichtbarer Output</div>
       <div id="ens-explain" class="explain-box"></div>
     </div>
   </div>
@@ -290,6 +294,10 @@
       };
     }
 
+    // RBF-Kernel-Approximation im Browser: L2-regularisierte Kernel-Logistische-Regression auf der
+    // RBF-Gram-Matrix K_ij = exp(-gamma * ||x_i - x_j||^2). Sie bildet die glatte nicht-lineare
+    // Entscheidungsgrenze einer RBF-SVM ohne aufwendigen QP/SMO-Löser direkt interaktiv nach
+    // (im Python-/Marimo-Skript läuft die echte sklearn.svm.SVC mit RBF-Kernel).
     function fitRBF(train, gamma) {
       const sc = standardizeFit(train);
       const X = train.map(p => sc.tr(p));
@@ -392,7 +400,7 @@
         const idx = pts.map((_, i) => i).sort((a, b) => pts[a][f] - pts[b][f]);
         let sumAll = 0;
         for (const r of res) sumAll += r;
-        let sumL = 0;
+        let sumL = res[idx[0]];
         for (let i = 1; i < n - 2; i++) {
           sumL += res[idx[i]];
           if (pts[idx[i]][f] === pts[idx[i + 1]][f]) continue;
@@ -459,7 +467,7 @@
         minus: 'Zwingend auf <code>StandardScaler</code> angewiesen; bei kleinem <em>k</em> empfindlich gegen Rauschen.'
       },
       svm: {
-        head: '<strong>SVM mit RBF-Kernel:</strong> Legt über den Kernel-Trick eine glatte nicht-lineare Trennlinie mit maximalem Sicherheitsabstand (<em>Margin</em>).',
+        head: '<strong>SVM mit RBF-Kernel (Browser-Approximation):</strong> Legt über den RBF-Kernel eine glatte nicht-lineare Trennlinie (im Browser als L2-regularisierte Kernel-Logistische-Regression angenähert; im Python-Code als echte <code>SVC(kernel="rbf")</code> mit maximalem Sicherheitsabstand).',
         plus: 'Hervorragende glatte Entscheidungsgrenzen auf kleinen bis mittleren Datensätzen.',
         minus: 'Skalierungspflicht, aufwendigeres Hyperparameter-Tuning (<code>C</code>, <code>γ</code>) und langsam bei sehr großem <em>n</em>.'
       },

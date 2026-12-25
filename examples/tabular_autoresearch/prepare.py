@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SCHREIBGESCHUETZTER EVALUATOR (`prepare.py`) — Vorlesung 12: Tabular AutoResearch.
+SCHREIBGESCHUETZTER EVALUATOR (`prepare.py`): Vorlesung 12: Tabular AutoResearch.
 
 Analog zu Andrej Karpathys `prepare.py` darf diese Datei waehrend der
 Forschungsschleife NICHT veraendert werden. Sie garantiert:

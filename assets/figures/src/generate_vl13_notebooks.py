@@ -7,6 +7,7 @@ Erzeugt das Uebungs- und Loesungs-Notebook fuer Vorlesung 13 (Reinforcement Lear
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -24,6 +25,11 @@ def code_cell(code: str) -> dict:
 
 def build_notebook(solution: bool) -> dict:
     tag = "Musterlösung" if solution else "Übung"
+    nb_rel = (
+        "notebooks/solutions/13_reinforcement_learning_praxis_loesung.ipynb"
+        if solution
+        else "notebooks/exercises/13_reinforcement_learning_praxis.ipynb"
+    )
     cells = [
         md_cell(
             f"# Vorlesung 13 · Reinforcement Learning: Von Q-Learning & Reward Hacking zu GRPO / RLVR ({tag})\n\n"
@@ -31,7 +37,7 @@ def build_notebook(solution: bool) -> dict:
             "1. **Teil 1 (CPU, < 10 Sek.):** Tabellarisches Q-Learning auf einer 5×7-Gridworld inklusive absichtlich eingebautem **Reward Hacking** und dem **Anti-Farming-Fix** (*FoundNewArea*, direkte Analogie zu *Sonic 2*).\n"
             "2. **Teil 2 (CPU, < 10 Sek.):** Reproduzierbare **Model-Collapse-Simulation** über 20 Generationen nach Shumailov et al. (*Nature* 2024): ungefiltertes Selbsttraining vs. frische Realdaten vs. harter Verifier.\n"
             "3. **Teil 3 (PyTorch MPS / CUDA / Google Colab T4):** Vollständiger, lesbarer **GRPO- / RLVR-Kernloop** mit pure-PyTorch-LoRA und deterministischem Python-Verifier auf `Qwen/Qwen3-0.6B-Base` (Arithmetik + Text→JSON).\n\n"
-            "> **Start lokal mit `uv`:** `uv run jupyter lab notebooks/exercises/13_reinforcement_learning_praxis.ipynb`  \n"
+            f"> **Start lokal mit `uv`:** `uv run jupyter lab {nb_rel}`  \n"
             "> **Lizenz:** Code unter `GPL-3.0-or-later`, Texte unter `CC BY-SA 4.0`. Alle Aufgaben und Datensätze werden programmatisch im Notebook erzeugt (keine urheberrechtlich geschützten ROMs erforderlich)."
         ),
         code_cell(
@@ -53,7 +59,7 @@ def build_notebook(solution: bool) -> dict:
         ),
         md_cell(
             "---\n## Teil 1: Q-Learning & Reward Hacking in der 5×7-Gridworld (CPU)\n\n"
-            "Wir trainieren einen Q-Learning-Agenten auf derselben 5×7-Umgebung wie im interaktiven Browser-Labor 1:\n"
+            "Wir trainieren einen Q-Learning-Agenten auf einer eng verwandten 5×7-Umgebung wie im interaktiven Browser-Labor 1:\n"
             "- **Start:** `(4, 0)`, **Ziel:** `(4, 6)` (`+10`), **Klippe/Gegner:** `(4, 1..5)` (`-15`), **Wand:** `(1, 3)` und `(2, 3)`.\n"
             "- **Aufgabe 1:** Vergleichen Sie zwei Belohnungsfunktionen am Zwischenfeld `(3, 2)`:\n"
             "  - `once_only=False`: wiederholbarer `+2`-Bonus (führt zu **Reward Hacking** / Endlos-Pendeln!)\n"
@@ -151,13 +157,15 @@ def build_notebook(solution: bool) -> dict:
             "Was passiert, wenn ein generatives Modell über 20 Generationen rekursiv auf ungefilterten eigenen Ausgaben nachtrainiert wird, verglichen mit 20 % frischen Realdaten oder einem harten Verifier?"
         ),
         code_cell(
-            "def simulate_model_collapse(n_gens=20, n_samples=180, n_trials=40, seed=2026):\n"
+            "def simulate_model_collapse(n_gens=20, n_samples=180, n_trials=60, seed=2026):\n"
             "    rng = np.random.default_rng(seed)\n"
             "    v_unf = np.ones((n_trials, n_gens + 1))\n"
             "    v_mix = np.ones((n_trials, n_gens + 1))\n"
+            "    v_ver = np.ones((n_trials, n_gens + 1))\n"
             "    for t in range(n_trials):\n"
             "        mu1, sd1 = 0.0, 1.0\n"
             "        mu2, sd2 = 0.0, 1.0\n"
+            "        mu3, sd3 = 0.0, 1.0\n"
             "        for g in range(1, n_gens + 1):\n"
             "            # Modus 1: 100 % synthetisch (aeusserste 5 % durch endliches Top-p-Sampling abgeschnitten)\n"
             "            s1 = rng.normal(mu1, max(sd1, 1e-4), size=n_samples)\n"
@@ -172,24 +180,30 @@ def build_notebook(solution: bool) -> dict:
             "            s2_syn = s2_syn[(s2_syn >= lo2) & (s2_syn <= hi2)]\n"
             "            s2 = np.concatenate([s2_syn, rng.normal(0.0, 1.0, size=n_real)])\n"
             "            mu2, sd2 = float(s2.mean()), float(s2.std(ddof=1))\n"
-            "            v_mix[t, g] = sd2 ** 2\n"
-            "    return v_unf.mean(axis=0) * 100, v_mix.mean(axis=0) * 100\n\n"
-            "unf_pct, mix_pct = simulate_model_collapse()\n"
-            "print(f'Generation 10 -> Ungefiltert: {unf_pct[10]:.1f} % Varianz | Mit 20 % Realdaten: {mix_pct[10]:.1f} %')\n"
-            "print(f'Generation 20 -> Ungefiltert: {unf_pct[20]:.1f} % Varianz | Mit 20 % Realdaten: {mix_pct[20]:.1f} %')\n"
+            "            v_mix[t, g] = sd2 ** 2\n\n"
+            "            # Modus 3: Synthetische Kandidaten + externer Verifier-Anker (Grundwahrheit)\n"
+            "            s3 = rng.normal(0.5 * mu3, max(0.5 * sd3 + 0.5 * 1.0, 0.2), size=n_samples)\n"
+            "            mu3, sd3 = float(s3.mean()), float(s3.std(ddof=1))\n"
+            "            v_ver[t, g] = sd3 ** 2\n"
+            "    return v_unf.mean(axis=0) * 100, v_mix.mean(axis=0) * 100, v_ver.mean(axis=0) * 100\n\n"
+            "unf_pct, mix_pct, ver_pct = simulate_model_collapse()\n"
+            "print(f'Generation 10 -> Ungefiltert: {unf_pct[10]:.1f} % | 20 % Realdaten: {mix_pct[10]:.1f} % | Verifier-Anker: {ver_pct[10]:.1f} %')\n"
+            "print(f'Generation 20 -> Ungefiltert: {unf_pct[20]:.1f} % | 20 % Realdaten: {mix_pct[20]:.1f} % | Verifier-Anker: {ver_pct[20]:.1f} %')\n"
         ),
         md_cell(
             "---\n## Teil 3: GRPO & deterministischer Verifier (Case Study B: `Qwen3-0.6B-Base`)\n\n"
-            "Hier sehen Sie den **exakten 5-Zeilen-Python-Verifier** sowie die **GRPO-Gruppenvorteil-Berechnung** $A_i = (r_i - \\mu_r) / (\\sigma_r + \\varepsilon)$ ohne Critic-Netz. "
-            "Im letzten Block können Sie auf einer GPU / Apple Silicon MPS (oder in Google Colab) das vollständige LoRA-GRPO-Experiment aus `assets/figures/src/run_13_qwen3_rlvr.py` direkt starten."
+            "Hier sehen Sie den **exakten Python-Verifier** (inkl. `0,2` Format-Anker + `0,8` exakter Inhalt = `1,0`) sowie die **GRPO-Gruppenvorteil-Berechnung** $A_i = (r_i - \\mu_r) / (\\sigma_r + \\varepsilon)$ ohne Critic-Netz. "
+            "Im letzten Block können Sie auf einer GPU / Apple Silicon MPS (oder in Google Colab) das vollständige LoRA-GRPO-Experiment aus `examples/qwen3_lora_rlvr/train_rlvr.py` (synchronisierte Kopie in `assets/figures/src/run_13_qwen3_rlvr.py`) direkt starten."
         ),
         code_cell(
             "def verify_math_answer(completion: str, gold: int) -> float:\n"
-            "    '''Deterministischer RLVR-Verifier fuer Arithmetik (Format UND exakter Wert).'''\n"
+            "    '''Deterministischer RLVR-Verifier fuer Arithmetik: 0.2 Format-Anker + 0.8 exakter Wert = 1.0.'''\n"
             "    m = re.search(r'<answer>\\s*(-?\\d+)\\s*</answer>', completion)\n"
-            "    return 1.0 if (m and int(m.group(1)) == gold) else 0.0\n\n"
+            "    if not m:\n"
+            "        return 0.0\n"
+            "    return 1.0 if int(m.group(1)) == gold else 0.2\n\n"
             "def verify_json_extraction(completion: str, gold: dict) -> float:\n"
-            "    '''Deterministischer RLVR-Verifier fuer Text-zu-JSON (Kalender-Assistent: tag, uhrzeit, ort).'''\n"
+            "    '''Deterministischer RLVR-Verifier fuer Text-zu-JSON (Kalender-Assistent: tag, uhrzeit HH:MM, ort).'''\n"
             "    m = re.search(r'\\{[^}]+\\}', completion)\n"
             "    if not m:\n"
             "        return 0.0\n"
@@ -199,7 +213,7 @@ def build_notebook(solution: bool) -> dict:
             "        return 0.0\n"
             "    ok = (\n"
             "        str(obj.get('tag', '')).strip().lower() == gold['tag'].lower()\n"
-            "        and str(obj.get('uhrzeit', '')).strip().replace(' Uhr', '') == gold['uhrzeit']\n"
+            "        and str(obj.get('uhrzeit', '')).strip() == gold['uhrzeit']\n"
             "        and str(obj.get('ort', '')).strip().lower() == gold['ort'].lower()\n"
             "    )\n"
             "    return 1.0 if ok else 0.0\n\n"
@@ -232,11 +246,16 @@ def build_notebook(solution: bool) -> dict:
             "if RUN_FULL_QWEN3_GRPO:\n"
             "    import subprocess, sys\n"
             "    from pathlib import Path\n"
-            "    candidates = [Path('assets/figures/src/run_13_qwen3_rlvr.py'), Path('../../assets/figures/src/run_13_qwen3_rlvr.py')]\n"
+            "    candidates = [\n"
+            "        Path('examples/qwen3_lora_rlvr/train_rlvr.py'),\n"
+            "        Path('../../examples/qwen3_lora_rlvr/train_rlvr.py'),\n"
+            "        Path('assets/figures/src/run_13_qwen3_rlvr.py'),\n"
+            "        Path('../../assets/figures/src/run_13_qwen3_rlvr.py'),\n"
+            "    ]\n"
             "    script = next((p for p in candidates if p.exists()), None)\n"
             "    if script is None:\n"
-            "        raise FileNotFoundError('Skript assets/figures/src/run_13_qwen3_rlvr.py nicht gefunden (bitte aus dem Kurs-Repo starten).')\n"
-            "    subprocess.run([sys.executable, str(script)], check=True)\n"
+            "        raise FileNotFoundError('Skript examples/qwen3_lora_rlvr/train_rlvr.py nicht gefunden (bitte aus dem Kurs-Repo starten).')\n"
+            "    subprocess.run([sys.executable, str(script), '--mode', 'both'], check=True)\n"
             "else:\n"
             "    print('Hinweis: Setzen Sie RUN_FULL_QWEN3_GRPO = True auf MPS/CUDA/Colab, um das komplette Qwen3-0.6B-Base-Training live zu starten.')\n"
         ),
@@ -258,7 +277,11 @@ def main() -> None:
     SOL_PATH.parent.mkdir(parents=True, exist_ok=True)
     EX_PATH.write_text(json.dumps(build_notebook(solution=False), indent=2, ensure_ascii=False), encoding="utf-8")
     SOL_PATH.write_text(json.dumps(build_notebook(solution=True), indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Wrote {EX_PATH.name} and {SOL_PATH.name}")
+    for src, sub in [(EX_PATH, "exercises"), (SOL_PATH, "solutions")]:
+        dst = ROOT / "web" / "public" / "notebooks" / sub / src.name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+    print(f"Wrote & synced {EX_PATH.name} and {SOL_PATH.name}")
 
 
 if __name__ == "__main__":

@@ -16,15 +16,15 @@ Sie haben in diesen **dreizehn Vorlesungswochen** das gesamte Spektrum moderner 
 
 ![Das Gesamtbild des 13-Wochen-Kurses in vier Akten](/diagrams/13-kurs-gesamtbild.drawio.svg)
 
-*Abbildung 1: Die vollständige Architektur des 13-Wochen-Kurses über alle vier Akte (VL 01–13) samt typischen Fehlerfallen und dem Methoden-Fundament in den Anhängen A bis D. Eigene Darstellung.*
+*Abbildung 1: Die vollständige Architektur des 13-Wochen-Kurses über alle vier Akte (VL 01–13) samt typischen Fehlerfallen sowie den Werkzeugkästen, Fallbeispielen und Zukunftsthemen in den Anhängen A bis F. Eigene Darstellung.*
 
 Unter der Oberfläche verbindet **eine einzige gemeinsame Leitidee** alle dreizehn Wochen:
 > **Kernthese des Kurses:** Machine Learning komprimiert wiederkehrende Muster aus Daten oder Erfahrungen so, daß sie auf unbekannte Fälle generalisieren; jedes Verfahren ist dabei ein eigener Kompromiß aus Leistungsfähigkeit, Datenbedarf, Kosten, Erklärbarkeit und Risiko.
 
 - **Akt I ([VL 01](/01-einfuehrung-und-uebersicht/)–[03](/03-unueberwachtes-lernen/), Daten & Muster):** Bevor ein einziges Modell trainiert wird, entscheiden Datenqualität, visuelle Exploration (EDA), saubere Skalierung und das Erkennen von Scheinkorrelationen (*Confoundern*) über jeden Erfolg. Im Unüberwachten Lernen entdecken wir Gruppen (K-Means), Ausreißer (Isolation Forest) und Bedeutungsräume (Embeddings).
-- **Akt II ([VL 04](/04-ueberwachtes-lernen-regression/)–[06](/06-modell-evaluation/), Klassisches ML & Prüfen):** Regression, Bäume, Random Forests und Gradient Boosting (XGBoost) lösen den Großteil realer Tabellenprobleme schnell und zuverlässig. Entscheidend ist nicht der Trainingsfehler, sondern nüchterne Evaluation mit Kreuzvalidierung, Basisraten (Bayes), echten Fehlerkosten, kalibrierten Schwellenwerten $\tau$ und striktem Schutz vor *Data Leakage*.
+- **Akt II ([VL 04](/04-ueberwachtes-lernen-regression/)–[06](/06-modell-evaluation/), Klassisches ML & Prüfen):** Regression, Bäume, Random Forests und Gradient Boosting (XGBoost) lösen den Großteil realer Tabellenprobleme schnell und zuverlässig. Entscheidend ist nicht der Trainingsfehler, sondern nüchterne Evaluation mit Kreuzvalidierung, Basisraten (Bayes), echten Fehlerkosten, kalibrierten Wahrscheinlichkeiten, kostenoptimalen Schwellenwerten $\tau^*$ und striktem Schutz vor *Data Leakage*.
 - **Akt III ([VL 07](/07-neuronale-netze/)–[09](/09-explainable-ai-fairness/), Deep Learning & Verantwortung):** Mehrschichtige Netze (MLPs) und Faltungsnetze (CNNs mit Transfer Learning) erschließen unstrukturierte Bild- und Signaldaten. Gleichzeitig zeigen XAI-Verfahren (SHAP, Grad-CAM), Bias-Audits und der *EU AI Act*, warum Erklärbarkeit, Datenschutz und menschliche Aufsicht ab dem ersten Projekttag unverzichtbar sind.
-- **Akt IV ([VL 10](/10-sequenzen-transformer-llm/)–[13](/13-reinforcement-learning/), GenAI, Agenten & Reinforcement Learning):** Transformer und Attention erzeugen Sprache und Bilder; Prompting, Retrieval-Augmented Generation (RAG) und abgesicherte Agenten-Workflows machen sie im Alltag nutzbar, während **Reinforcement Learning** (von *Sonic 2* mit PPO bis zu *RLHF*, *DPO*, *STaR* und *RLVR/GRPO*) zeigt, wie Systeme durch Belohnung und harte Prüfer sogar ihre eigenen Gewichte verbessern können.
+- **Akt IV ([VL 10](/10-sequenzen-transformer-llm/)–[13](/13-reinforcement-learning/), GenAI, Agenten & Reinforcement Learning):** Transformer und Attention erzeugen Sprache und Bilder; Prompting, Retrieval-Augmented Generation (RAG) und abgesicherte Agenten-Workflows machen sie im Alltag nutzbar. **Reinforcement Learning** (von *Sonic 2* mit PPO bis zu *RLHF*, *DPO*, *STaR* und *RLVR/GRPO*) zeigt schließlich, wie Systeme durch Belohnung und harte Prüfer sogar ihre eigenen Gewichte verbessern können.
 
 ---
 
@@ -32,9 +32,9 @@ Unter der Oberfläche verbindet **eine einzige gemeinsame Leitidee** alle dreize
 
 Modelle, Frameworks und Produktnamen wechseln heute im Halbjahrestakt. Die folgenden **fünf Grundprinzipien** bleiben dagegen gültig, ganz gleich welches neue System in den nächsten Jahren erscheint:
 
-1. **Mehr Daten in guter Qualität schlagen Modellkomplexität und -tuning (VL 02, 06):** Mehr saubere, repräsentative Daten und eine leckfreie Trennung bringen in der Praxis fast immer mehr als ein noch komplexeres Modell oder langwieriges Hyperparameter-Tuning; kein noch so tiefes neuronales Netz rettet fehlerhafte Meßwerte, Scheinkorrelationen oder *Data Leakage*.
-2. **Kompression statt Auswendiglernen (VL 01–13):** Ob Ridge-Regression, begrenzte Baumtiefe, Dropout, BPE-Tokenisierung oder PPO-Policy: gutes Machine Learning trennt verallgemeinerbare Struktur von Zufallsrauschen.
-3. **Immer gegen Baselines und reale Fehlerkosten prüfen (VL 06, 12):** Eine isolierte „99 % Accuracy“ bedeutet ohne Basisrate (Prävalenz), Konfusionsmatrix, Kostenabwägung zwischen Fehlalarm und übersehenem Risiko sowie Mehrfach-Tests (`pass^k`) gar nichts.
+1. **Mehr Daten in guter Qualität schlagen Modellkomplexität und -tuning (VL 02, 06):** Mehr saubere, repräsentative Daten und eine leckfreie Trennung bringen in der Praxis fast immer mehr als ein noch komplexeres Modell oder langwieriges Hyperparameter-Tuning. Kein noch so tiefes neuronales Netz rettet fehlerhafte Meßwerte, Scheinkorrelationen oder *Data Leakage*.
+2. **Kompression statt Auswendiglernen (VL 01–13):** Ob Ridge-Regression, begrenzte Baumtiefe, Dropout, Weight Decay oder KL-Regularisierung bei RLHF/PPO: gutes Machine Learning trennt verallgemeinerbare Struktur von Zufallsrauschen.
+3. **Immer gegen Baselines und reale Fehlerkosten prüfen (VL 06, 12):** Eine isolierte „99 % Accuracy“ ist ohne Basisrate (Prävalenz), Konfusionsmatrix und Kostenabwägung zwischen Fehlalarm und übersehenem Risiko praktisch aussagelos; bei stochastischen Agenten braucht es zusätzlich Mehrfach-Tests (`pass^k`).
 4. **Verantwortung, Erklärbarkeit und der Mensch bleiben unverzichtbar (VL 09–12):** XAI (SHAP, Grad-CAM), Fairness-Prüfungen, Datenschutz (inklusive lokalem Self-Hosting), Guardrails und der *EU AI Act* sind keine lästige Bürokratie, sondern Voraussetzung für verläßliche Systeme.
 5. **Objektive Prüfung von außen schützt vor Illusionen (VL 11–13):** Ob Quellenpflicht gegen Halluzinationen (RAG), feste Berechtigungsgrenzen gegen Prompt Injection oder automatische Tests gegen Reward Hacking und Model Collapse: Erst wenn Aussagen und Ergebnisse gegen echte Fakten, Regeln oder Meßdaten geprüft werden, bleibt ein KI-System dauerhaft verläßlich.
 
@@ -63,7 +63,7 @@ Wenn Sie im Studium, im Praktikum oder im Beruf vor einer neuen Fragestellung st
 Alle Kapitel, interaktiven Browser-Labore, Diagramme und `uv`-Notebooks dieses Kurses bleiben dauerhaft offen verfügbar. Vier konkrete nächste Schritte bieten sich unmittelbar nach dem Semester an:
 
 1. **Werkzeugkästen, End-to-End-Fallbeispiele & Ausblick in den Kurs-Anhängen nutzen:**
-   - [Anhang A: Übersicht: Programmier- und Entwicklungsumgebung](/anhang-a-python-marimo/) für den schnellen praktischen Einstieg ohne Vorkenntnisse (`uv`, Colab, Jupyter, Marimo, NumPy/pandas/scikit-learn/PyTorch).
+   - [Anhang A: Programmier- und Entwicklungsumgebung (Übersicht)](/anhang-a-python-marimo/) für den schnellen praktischen Einstieg ohne Vorkenntnisse (`uv`, Colab, Jupyter, Marimo, NumPy/pandas/scikit-learn/PyTorch).
    - [Anhang B: Mathematischer Werkzeugkasten](/anhang-b-mathematik/) zum gezielten Nachschlagen von Statistik, Vektoren, Gradienten, Bayes, Informationstheorie, Attention und Bellman-Gleichungen (Wochen 2 bis 13).
    - [Anhang C: Zeitreihen & Prognosen](/anhang-c-zeitreihen/) für zeitabhängige Daten, `TimeSeriesSplit`, Schutz vor Zeit-Leakage und Modellwahl (ARIMA/ETS vs. Lag-Features).
    - [Anhang D: Projektarbeit & Semesterprojekt](/anhang-d-projektarbeit/) als Platzhalter für die konkrete Semesterend-Aufgabenstellung.
@@ -122,4 +122,10 @@ Mit den folgenden **acht interdisziplinären Fallfragen** prüfen Sie, wie siche
 
 ## Offener Kurs, Glossar & Gutes weitergeben
 
-Alle Fachbegriffe aus sämtlichen dreizehn Vorlesungen und Anhängen können Sie jederzeit im durchsuchbaren [Kurs-Glossar (Deutsch ↔ Englisch)](/glossar/) nachschlagen. Dieser gesamte Kurs steht dauerhaft kostenlos unter offenen Lizenzen (`CC BY-SA 4.0` für Inhalte, `GPL-3.0-or-later` für Code) zur Verfügung. Falls Ihnen das Webbuch oder die Folien im Studium, Beruf oder anderweitig geholfen haben, würde ich mich sehr über eine kleine Spende an eine gemeinnützige Organisation Ihrer freien Wahl sowie einen freiwilligen Eintrag auf unserer [Spenden-Seite & „Wall of Good“](/spenden/) freuen.
+Alle Fachbegriffe aus sämtlichen dreizehn Vorlesungen und Anhängen können Sie jederzeit im durchsuchbaren [Kurs-Glossar (Deutsch ↔ Englisch)](/glossar/) nachschlagen. Dieser gesamte Kurs steht dauerhaft kostenlos unter offenen Lizenzen (`CC BY-SA 4.0` für Inhalte, `GPL-3.0-or-later` für Code) zur Verfügung. Falls Ihnen das Webbook oder die Folien im Studium, Beruf oder anderweitig geholfen haben, würde ich mich sehr über eine kleine Spende an eine gemeinnützige Organisation Ihrer freien Wahl sowie einen freiwilligen Eintrag auf unserer [Spenden-Seite & „Wall of Good“](/spenden/) freuen.
+
+---
+
+## Literaturverzeichnis
+
+<!-- bibliography -->

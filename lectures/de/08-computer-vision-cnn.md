@@ -62,7 +62,7 @@ Zoomen Sie in ein beliebiges digitales Foto weit genug hinein, löst sich jedes 
   1. **Skalierung (`ToTensor`):** Teilen aller Ganzzahlen durch **`255,0`** überführt das Raster `[0..255]` verlustfrei in Fließkommazahlen aus `[0,0..1,0]`.
   2. **Kanalweise Standardisierung (`Normalize`):** Pro Farbkanal $c \in \{R, G, B\}$ ziehen wir den Kanal-Mittelwert $\mu_c$ ab und teilen durch die Kanal-Standardabweichung $\sigma_c$: $x_c^{\text{norm}} = (x_c - \mu_c) / \sigma_c$. Damit schwanken alle Eingaben ausgewogen um **`0`** (mit Streuung `1`). Beim **Transfer Learning** setzen wir hier zwingend die Original-Statistiken des Vortrainings ein (für **ImageNet** [@deng2009imagenet]: $\mu = [0{,}485;\; 0{,}456;\; 0{,}406]$ und $\sigma = [0{,}229;\; 0{,}224;\; 0{,}225]$), damit die vortrainierten Filter genau die Werteverteilung vorfinden, für die ihre Gewichte einst kalibriert wurden.
 
-![Vierstufige Bildleiste an einer echten infizierten NIH-Blutzelle: 1. Farbbild (128x128 Pixel = 49.152 Farbwerte mit gelbem Lupenrahmen auf dem Parasiten), 2. Lupe auf einen 6x6-Pixelausschnitt mit den ganzzahligen 8-Bit-Helligkeitswerten zwischen 71 und 143, 3. Zerlegung in den dreidimensionalen PyTorch-Tensor (C=3, H, W) aus drei getrennten Helligkeitsgittern R, G und B, 4. Histogramm nach Normierung (x/255 minus mu geteilt durch sigma), zentriert um 0 fuer stabile Gradienten](/figures/08-bild-als-rgb-tensor.png)
+![Vierstufige Bildleiste an einer echten infizierten NIH-Blutzelle: 1. Farbbild (128x128 Pixel = 49.152 Farbwerte mit gelbem Lupenrahmen auf dem Parasiten), 2. Lupe auf einen 6x6-Pixelausschnitt mit den ganzzahligen 8-Bit-Helligkeitswerten zwischen 71 und 143, 3. Zerlegung in den dreidimensionalen PyTorch-Tensor (C=3, H, W) aus drei getrennten Helligkeitsgittern R, G und B, 4. Histogramm nach Normierung (x/255 minus mu geteilt durch sigma), zentriert um 0 für stabile Gradienten](/figures/08-bild-als-rgb-tensor.png)
 
 *Abbildung 1: Vom digitalen Foto zum trainingsfertigen 3D-Tensor `(C = 3, H, W)` in vier Schritten: Jedes Farbbild besteht aus drei übereinanderliegenden Ganzzahl-Gittern (`0..255`), die vor dem Training auf `[0, 1]` skaliert und kanalweise um `0` standardisiert werden.*
 
@@ -153,7 +153,7 @@ Wie gelangt die Natur vom rohen Lichtreiz auf der Netzhaut zur Objekterkennung? 
 
 Genau dieses Bauprinzip übersetzten Forscher Schritt für Schritt in lernfähige künstliche Netze [@schmidhuber2022history]:
 - **1979 / 1980 (Geburt der CNN-Architektur):** Der japanische Informatiker **Kunihiko Fukushima** (der 1969 bereits `ReLU` eingeführt hatte, vgl. **Vorlesung 07**) entwarf mit dem **Neocognitron** das erste tiefe Faltungsnetz aus abwechselnden Merkmals- und Verdichtungsschichten für verschiebungsrobuste Mustererkennung [@fukushima1980neocognitron], damals noch mit unüberwachten lokalen Lernregeln.
-- **1987 bis 1998 (Gewichts-Teilung, Backpropagation & Max-Pooling):** **Alexander Waibel und Kollegen** kombinierten gleitende, geteilte Gewichte (*Weight Sharing*) erstmals in **Time-Delay Neural Networks (TDNN)** erfolgreich mit Backpropagation [@waibel1989tdnn]. **Yann LeCun und Kollegen** übertrugen das end-to-end per Backpropagation trainierte 2D-Faltungsnetz (**LeNet**) ab **1989/1998** auf handschriftliche Postleitzahlen und Bankschecks [@lecun1998lenet], während **Juyang Weng und Kollegen (1992/1993)** im **Cresceptron** das heute allgegenwärtige **Max-Pooling** einführten [@weng1993cresceptron].
+- **1987 bis 1998 (Gewichts-Teilung, Backpropagation & Max-Pooling):** **Alexander Waibel et al.** kombinierten gleitende, geteilte Gewichte (*Weight Sharing*) erstmals in **Time-Delay Neural Networks (TDNN)** erfolgreich mit Backpropagation [@waibel1989tdnn]. **Yann LeCun et al.** übertrugen das end-to-end per Backpropagation trainierte 2D-Faltungsnetz (**LeNet**) ab **1989/1998** auf handschriftliche Postleitzahlen und Bankschecks [@lecun1998lenet], während **Juyang Weng et al. (1992/1993)** im **Cresceptron** das heute allgegenwärtige **Max-Pooling** einführten [@weng1993cresceptron].
 - **2011 / 2012 (Der GPU-Durchbruch):** Lange galten tiefe CNNs für hochauflösende Alltagsfotos als zu rechenintensiv. Ab **2011** zeigten **Dan Cireșan, Ueli Meier und Jürgen Schmidhuber** am Schweizer Forschungsinstitut IDSIA, daß schnell auf Grafikkarten (*GPUs*) trainierte tiefe Max-Pooling-CNNs (**DanNet / MCDNN**) internationale Bilderkennungswettbewerbe gewinnen und bei der deutschen Verkehrszeichenerkennung (*GTSRB*) mit `99,46 %` erstmals die menschliche Fehlerrate unterbieten [@ciresan2012mcdnn; @schmidhuber2022history]. Kurz darauf (**Herbst 2012**) senkten **Alex Krizhevsky, Ilya Sutskever und Geoffrey Hinton** mit **AlexNet** (ebenfalls GPU-CNN mit ReLU und Dropout) auf der großen **ImageNet-Datenbank** (`1,28 Mio.` Fotos aus `1.000` Objektklassen [@deng2009imagenet]) die Top-5-Fehlerrate schlagartig von `26,2 %` auf `15,3 %` [@krizhevsky2012alexnet] und lösten damit den weltweiten Deep-Learning-Boom in Industrie und Wissenschaft aus.
 
 Jedes **Convolutional Neural Network (CNN)** beruht dabei auf **drei einfachen Konstruktionsprinzipien**:
@@ -282,16 +282,16 @@ Mit zwei kompakten Formeln (zusammengefaßt in **Anhang B**) können Sie jede CN
 
 ### Interaktives Experiment: Dem 3×3-Filter und Max-Pooling live bei der Arbeit zusehen
 
-Erproben Sie das Zusammenspiel aus **3×3-Filterkern**, **Stride**, **Padding**, **ReLU** und **2×2-Max-Pooling** jetzt direkt selbst an einer **echten infizierten NIH-Malariazelle** sowie am **Labrador-Originalfoto**: Wählen Sie verschiedene Filter oder ändern Sie einzelne der `9` Zahlen in der `3 × 3`-Matrix von Hand, und bewegen Sie die Maus als Lupe über das Eingabebild, um das exakte Skalarprodukt live abzulesen:
+Erproben Sie das Zusammenspiel aus **3×3-Filterkern**, **Stride**, **Padding**, **ReLU** und **2×2-Max-Pooling** jetzt direkt selbst am **Labrador-Originalfoto** sowie (als Vorschau auf die anschließende Case Study) an einer **echten infizierten NIH-Malariazelle**: Wählen Sie verschiedene Filter oder ändern Sie einzelne der `9` Zahlen in der `3 × 3`-Matrix von Hand, und bewegen Sie die Maus als Lupe über das Eingabebild, um das exakte Skalarprodukt live abzulesen:
 
-:::marimo{title="Interaktiver 3×3-Filter-, Faltungs- & Max-Pooling-Explorer" source="/notebooks/marimo/08_cnn_filter_explorer.py" description="Testen Sie 3×3-Kanten-, Umriß-, Schärfe- und Glättungsfilter (oder eigene 9 Gewichte) samt Stride, Padding, ReLU und 2×2-Max-Pooling live auf einer echten Malaria-Blutzelle und dem Labrador-Foto."}
+:::marimo{title="Interaktiver 3×3-Filter-, Faltungs- & Max-Pooling-Explorer" source="/notebooks/marimo/08_cnn_filter_explorer.py" description="Testen Sie 3×3-Kanten-, Umriß-, Schärfe- und Glättungsfilter (oder eigene 9 Gewichte) samt Stride, Padding, ReLU und 2×2-Max-Pooling live auf dem Labrador-Foto und einer echten Malaria-Blutzelle."}
 :::
 
 :::slides-only{minutes="3.5" subtitle="Interaktives Live-Experiment"}
 ### Live-Demo: Interaktiver 3×3-Filter-, Faltungs- & Max-Pooling-Explorer
-<iframe src="/marimo/08_cnn_filter_explorer/index.html?embed=slide" title="Interaktiver 3x3-Filter-, Faltungs- und Max-Pooling-Explorer auf echter Malariazelle und Labradorfoto" class="ml-demo-iframe"></iframe>
+<iframe src="/marimo/08_cnn_filter_explorer/index.html?embed=slide" title="Interaktiver 3x3-Filter-, Faltungs- und Max-Pooling-Explorer auf Labradorfoto und echter Malariazelle" class="ml-demo-iframe"></iframe>
 
-> **Im Hörsaal testen:** 1. Auf der *Malaria-Blutzelle* den **Laplace-Umrißfilter** prüfen (Zellrand + Parasiten-Fleck leuchten sofort auf!) → 2. Auf *Labrador* wechseln und **Sobel X** vs. **Sobel Y** vergleichen → 3. `ReLU` kurz ausschalten und `Stride = 2` testen!
+> **Im Hörsaal testen:** 1. Auf dem *Labrador-Foto* **Sobel X** vs. **Sobel Y** und den **Laplace-Umrißfilter** vergleichen → 2. Als Vorschau auf die Case Study auf die *Malaria-Blutzelle* wechseln (Zellrand + Parasiten-Fleck leuchten sofort auf!) → 3. `ReLU` kurz ausschalten und `Stride = 2` testen!
 <!-- notes -->
 Mit der Maus über den dunklen Parasiten-Fleck der Blutzelle fahren: Die Studierenden sehen oben links die 9 Gewichte (0, -1, 0; -1, +4, -1; 0, -1, 0), darunter live das berechnete Skalarprodukt und rechts daneben, wie selbst nach 75 % Datenreduktion durch das 2x2-Max-Pooling der helle Hotspot des Parasiten klar erhalten bleibt!
 :::
@@ -315,7 +315,7 @@ Am Ende des letzten Faltungsblocks liegt ein kompakter Merkmalswürfel vor, in u
 
 > **Praxis-Regel:** Nutzen Sie zwischen letzter Faltungsschicht und Klassifikationskopf stets **`Global Average Pooling` (`nn.AdaptiveAvgPool2d(1)`)**: Es spart Millionen überflüssiger Gewichte, schützt vor Overfitting und akzeptiert sogar wechselnde Eingabe-Bildgrößen!
 <!-- notes -->
-Der Kontrast rechts auf der Folie ist für viele ein echter Augenöffner: Im älteren Keras-Tutorial-Stil hatte ein „simples CNN" über 21 Millionen Parameter, also mehr als sieben komplette MobileNetV2-Netze zusammen! Mit Global Average Pooling schrumpft dasselbe Netz auf 93.730 Parameter, trainiert auf Ihrem Laptop viel schneller und generalisiert besser.
+Der Kontrast rechts auf der Folie ist für viele ein echter Augenöffner: Im älteren `Flatten + Dense(512)`-Stil hatte dasselbe `128×128`-CNN rund 16,9 Mio. Gewichte, also fast fünfmal so viele wie ein komplettes MobileNetV2! Mit Global Average Pooling schrumpft es um den Faktor 180 auf 93.730 Parameter, trainiert auf Ihrem Laptop viel schneller und generalisiert besser.
 :::
 
 Wie wirken sich Änderungen an den einzelnen Stellschrauben eines CNNs auf Genauigkeit, Trainingszeit und Overfitting aus? Die folgende Übersicht bündelt die wichtigsten Zusammenhänge für den Modellentwurf:
@@ -429,7 +429,7 @@ class CompactCNN(nn.Module):
             nn.AdaptiveAvgPool2d(1),  # Global Average Pooling: [B, 128, H, W] -> [B, 128, 1, 1]
             nn.Flatten(),             # -> [B, 128]
             nn.Dropout(0.3),
-            nn.Linear(128, num_classes),  # Rohscores (Logits) fuer CrossEntropyLoss
+            nn.Linear(128, num_classes),  # Rohscores (Logits) für CrossEntropyLoss
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -448,12 +448,12 @@ for epoch in range(1, 16):
     for X_batch, y_batch in train_loader:
         X_batch, y_batch = X_batch.to(device), y_batch.to(device)
         optimizer.zero_grad()                           # 1. Alte Gradienten auf 0 setzen!
-        logits = model(X_batch)                         # 2. Forward Pass durch Conv-Bloecke + GAP
+        logits = model(X_batch)                         # 2. Forward Pass durch Conv-Blöcke + GAP
         loss = criterion(logits, y_batch)               # 3. Verlust messen
         loss.backward()                                 # 4. Backpropagation (alle 3x3-Filter!)
         optimizer.step()                                # 5. Filter- und Kopfgewichte anpassen
 
-    model.eval()                                        # Pruefmodus: eingefroren (Dropout aus)
+    model.eval()                                        # Prüfmodus: eingefroren (Dropout aus)
     with torch.no_grad():
         val_loss = sum(criterion(model(xb.to(device)), yb.to(device)).item() for xb, yb in val_loader) / len(val_loader)
 ```
@@ -573,6 +573,8 @@ Die folgende Übersichtstabelle vergleicht die wichtigsten Referenz-Architekture
 | **EfficientNet-B0** (2019 [@tan2019efficientnet]) | **`77,7 %`** / **`93,5 %`** | `5,3 Mio.` | `82` *(7 MBConv-Stufen)* | `29 MB` | `~46 ms` / `~4,9 ms` | Bestes Verhältnis aus Genauigkeit & Modellgröße |
 | **ViT-Base/16** (2021 [@dosovitskiy2021vit], *Ausblick*) | `81,1 %` / `95,3 %` | `86,6 Mio.` | `12` Transformer-Blöcke | `330 MB` | `~145 ms` / `~7,5 ms` | Große Server-Modelle & komplexe globale Bildszenen |
 
+*Hinweis zu den Inferenzzeiten: Richtwerte für ein Einzelbild (`Batch = 1`, `224 × 224` Pixel) auf einer typischen Laptop-CPU bzw. einer Mittelklasse-GPU; die genauen Latenzen hängen von Hardware, Datentyp (`FP32` vs. `FP16`) und Batch-Größe ab.*
+
 ![Zweiteilige Vergleichsgrafik bekannter Bildarchitekturen: Links 1. Streudiagramm ImageNet-1K Top-1-Genauigkeit (%) gegen Gesamtanzahl Parameter in Millionen (AlexNet 2012: 61,1 Mio. / 56,5 %; VGG16 2015: 138,4 Mio. / 71,6 %; ResNet50 2016: 25,6 Mio. / 76,1 %; MobileNetV2 2018: 3,5 Mio. / 71,9 %; EfficientNet-B0 2019: 5,3 Mio. / 77,7 %; ViT-B/16 2021: 86,6 Mio. / 81,1 %); Rechts 2. Logarithmischer Balkenvergleich der im Training anzupassenden Gewichte von VGG16 komplett (138,36 Mio.) über ResNet50 (25,56 Mio.), EfficientNet-B0 Phase-2-Fine-Tuning (3,16 Mio.), MobileNetV2 Phase-2-Fine-Tuning (1,68 Mio.) und eigenes CNN (93.730) bis zu MobileNetV2 Phase 1 (nur 2.562 Kopf-Gewichte!)](/figures/08-backbone-effizienz-landkarte.png)
 
 *Abbildung 7: Links die Entwicklung vortrainierter Bildarchitekturen auf ImageNet (`torchvision.models` [@deng2009imagenet]): `MobileNetV2` [@sandler2018mobilenetv2] und `EfficientNet-B0` [@tan2019efficientnet] liegen links oben im effizienten Idealbereich (hohe Genauigkeit bei wenigen Millionen Parametern). Rechts die drastische Reduktion trainierbarer Gewichte durch Transfer Learning (logarithmische Skala!).*
@@ -606,7 +608,7 @@ Wie sehen diese vier Meilenstein-Architekturen im technischen Detail aus, und wa
    - *Endphase:* **`Global Average Pooling`** [@lin2014nin] mittelt den finalen `7 × 7 × 2.048`-Würfel auf `2.048` Zahlen, gefolgt von einer einzigen `Linear(2048, K)`-Schicht (**`25,6 Mio.` Parameter insgesamt**, über fünfmal schlanker als VGG16).
 
 :::slides-and-book{minutes="3.0" subtitle="Vom sequentiellen 3×3-Stapel zur tiefen Residual-Architektur"}
-#### Technische Architektur im Detail (1/2): `VGG16` vs. `ResNet50`
+#### Architektur im Detail (1/2): `VGG16` vs. `ResNet50`
 
 ![Zweistufiges technisches Architektur-Schaltbild mit allen Tensor-Dimensionen: Oben a) VGG16 (16 Schichten, 138,4 Mio. Parameter, 528 MB) von Input 224x224x3 über Block 1 bis Block 5 (je 2 bis 3 Conv 3x3 + ReLU + MaxPool bis auf 7x7x512, zusammen nur 14,7 Mio. Conv-Gewichte) in den schweren FC-Klassifikationskopf Flatten (25.088) -> Dense(4.096) -> Dense(4.096) mit allein 123,6 Mio. Kopf-Gewichten (89 % des Netzes); Unten b) ResNet50 (50 Schichten, 25,6 Mio. Parameter, 98 MB) von Input 224x224x3 über Stage 1 Stem (Conv 7x7 s=2 + BN + ReLU + Pool -> 56x56x64) und Stage 2 bis Stage 5 (je 3 bis 6 Bottleneck-Blöcke 1x1->3x3->1x1 mit gebogenen grünen Skip-Pfeilen +x bis auf 7x7x2048) in den schlanken Global-Average-Pooling-Kopf (2.048 Werte -> Linear)](/diagrams/08-architektur-vgg-resnet.drawio.svg)
 
@@ -626,10 +628,10 @@ Für Smartphones, tragbare Diagnosegeräte oder Echtzeit-Videos sind selbst die 
    - **Schritt 2 (`3 × 3` oder `5 × 5` Depthwise Conv):** Der entscheidende Rechentrick! Statt wie eine normale Faltung alle `240` Kanäle kreuz und quer miteinander zu verrechnen, filtert eine **kanalweise Faltung (*Depthwise Convolution*, in PyTorch `groups = 240`)** jeden der `240` Kanäle **komplett einzeln** mit genau einem eigenen `3 × 3`-Filter. Das senkt die Rechenarbeit sofort um den **Faktor `8` bis `9`**!
    - **Schritt 3 (*Squeeze-and-Excitation*, in EfficientNet):** Ein winziges Nebennetz mißt per Global Average Pooling, welche der `240` Kanäle für das aktuelle Bild besonders aussagekräftig sind, und gewichtet wichtige Kanäle hoch.
    - **Schritt 4 (`1 × 1` Linear Projection + Skip Connection):** Eine zweite `1 × 1`-Faltung mischt die Kanäle und drückt sie wieder auf die schmale Ausgangsbreite $C$ zusammen, **bewußt ohne nachgeschaltete `ReLU`**, damit in dem schmalen `40`-Kanal-Vektor keine Information auf `0` abgeschnitten wird (*Linear Bottleneck* [@sandler2018mobilenetv2]). Bleiben Größe und Kanalzahl gleich (`stride = 1`), wird außen wieder das Eingangssignal $x$ per **Skip Connection** aufaddiert.
-2. **Gesamtaufbau & Compound Scaling bei `EfficientNet-B0` (Abbildung 9a):** Nach einer einfachen `3 × 3`-Eingangsfaltung (`112 × 112 × 32`) durchläuft das Bild **sieben aufeinanderfolgende `MBConv`-Stufen** (`MBConv1` ohne Aufweitung in Block 1, danach `MBConv6` mit `3 × 3`- und größeren `5 × 5`-Fenstern in den Blöcken 2 bis 7 bis auf `7 × 7 × 320`), bevor eine `1 × 1`-Faltung auf `1.280` Kanäle, `Global Average Pooling` und `Linear(1280, K)` die Klassifikation abschließen. Will man größere Modellstufen (`B1` bis `B7`), vergrößert **Compound Scaling** [@tan2019efficientnet] Netztiefe, Kanalbreite und Bildauflösung stets gleichzeitig nach einer festen Formel statt nur eine Dimension isoliert aufzublähen.
+2. **Gesamtaufbau & Compound Scaling bei `EfficientNet-B0` (Abbildung 9a):** Nach einer einfachen `3 × 3`-Eingangsfaltung (`112 × 112 × 32`) durchläuft das Bild **sieben aufeinanderfolgende `MBConv`-Stufen** (`MBConv1` ohne Aufweitung in Block 1, danach `MBConv6` mit `3 × 3`- und `5 × 5`-Fenstern in den Blöcken 2 bis 7 bis auf `7 × 7 × 320`). Danach schließen eine `1 × 1`-Faltung auf `1.280` Kanäle, `Global Average Pooling` und `Linear(1280, K)` die Klassifikation ab. Für größere Modellstufen (`B1` bis `B7`) skaliert **Compound Scaling** [@tan2019efficientnet] Netztiefe, Kanalbreite und Bildauflösung stets gleichzeitig nach einer festen Formel, statt nur eine Dimension isoliert aufzublähen.
 
 :::slides-and-book{minutes="3.0" subtitle="Warum MobileNetV2 & EfficientNet mit 3,5 bis 5,3 Mio. Gewichten auskommen"}
-#### Technische Architektur im Detail (2/2): `EfficientNet-B0` & `MBConv`-Block
+#### Architektur im Detail (2/2): `EfficientNet-B0` & `MBConv`
 
 ![Zweigeteiltes technisches Architektur-Schaltbild: Oben a) Gesamtarchitektur EfficientNet-B0 (7 MBConv-Stufen, 5,3 Mio. Parameter, 29 MB, 77,7 % Top-1) von Input & Stem (224x224x3 -> Conv 3x3 s=2 -> 112x112x32) über Block 1 & 2 (MBConv1 3x3 und 2x MBConv6 3x3 -> 56x56x24), Block 3 & 4 (MBConv6 5x5 und 3x3 -> 14x14x80), Block 5 (3x MBConv6 5x5 -> 14x14x112) und die in Phase 2 feinjustierten Blöcke 6 & 7 (MBConv6 5x5 und 3x3 -> 7x7x320) in den 1x1-Mix- & GAP-Kopf (1.280 Werte -> Linear); Unten b) Großes Lupen-Schaltbild eines einzelnen MBConv6- / Inverted-Residual-Blocks (gemeinsames Herzstück von MobileNetV2 und EfficientNet): Schmaler Input C -> 1. Expansion Conv 1x1 (weitet auf 6*C) -> 2. Depthwise Conv 3x3/5x5 (filtert jeden Kanal einzeln, spart 8x bis 9x Rechenschritte!) -> 3. Squeeze & Excitation Kanalgewichtung -> 4. Linear Projection 1x1 zurück auf C ohne ReLU + äußere Skip Connection](/diagrams/08-architektur-mobilenet-efficientnet.drawio.svg)
 
@@ -673,7 +675,7 @@ import torch
 
 # 1. Vortrainiertes MobileNetV2 + exakt passende Vorverarbeitung laden
 weights = models.MobileNet_V2_Weights.IMAGENET1K_V1
-preprocess = weights.transforms()  # Garantiert richtige Groesse & RGB-Normierung!
+preprocess = weights.transforms()  # Garantiert richtige Größe & RGB-Normierung!
 model = models.mobilenet_v2(weights=weights)
 
 # 2. PHASE 1 (Feature Extraction): Gesamtes Backbone einfrieren & neuen Kopf setzen
@@ -688,7 +690,7 @@ opt_phase1 = torch.optim.AdamW(model.classifier.parameters(), lr=1e-3, weight_de
 
 # ... (nach wenigen Epochen Phase 1) ...
 
-# 3. PHASE 2 (Fine-Tuning): Oberste Bloecke auftauen & mit 10x kleinerer Lernrate verfeinern!
+# 3. PHASE 2 (Fine-Tuning): Oberste Blöcke auftauen & mit 10x kleinerer Lernrate verfeinern!
 for param in model.features[14:].parameters():
     param.requires_grad = True
 opt_phase2 = torch.optim.AdamW(
@@ -738,7 +740,7 @@ Zeile für Zeile zeigen, wie lesbar das ist: Kein verwirrendes `include_top=Fals
 
 **Malaria** wird durch einzellige Parasiten der Gattung *Plasmodium* (vor allem den lebensbedrohlichen Erreger *Plasmodium falciparum*) über den Stich weiblicher *Anopheles*-Mücken übertragen und verursacht weltweit jedes Jahr **über 200 Millionen Erkrankungen** sowie Hunderttausende Todesfälle [@who2016malaria]. Der klinische Goldstandard zur kostengünstigen Diagnose und Bestimmung der Parasitendichte ist bis heute die **manuelle Lichtmikroskopie Giemsa-gefärbter Blutausstriche** [@who2016malaria]: Geschulte Fachkräfte müssen dabei unter starker Vergrößerung Hunderte Gesichtsfelder mit Tausenden roter Blutkörperchen einzeln nach winzigen blau-violett angefärbten Parasiten-Ringen absuchen, eine zeitaufwendige, ermüdende Tätigkeit, für die in vielen ländlichen Endemiegebieten qualifiziertes Laborpersonal fehlt.
 
-Genau an dieser Skalierungsfrage setzt der offizielle, frei verfügbare **NIH Malaria Cell Images Dataset** von **Sivaramakrishnan Rajaraman und Kollegen (2018)** an der *U.S. National Library of Medicine* an [@rajaraman2018malaria] (Public Domain):
+Genau an dieser Skalierungsfrage setzt der offizielle, frei verfügbare **NIH Malaria Cell Images Dataset** von **Sivaramakrishnan Rajaraman et al. (2018)** an der *U.S. National Library of Medicine* an [@rajaraman2018malaria] (Public Domain):
 - **Umfang & Herkunft:** Am *Chittagong Medical College Hospital* in Bangladesch wurden dünne Giemsa-Blutausstriche von `150` mit *P. falciparum* infizierten und `50` gesunden Personen mit einem Smartphone am Mikroskop-Okular fotografiert und von Fachleuten Zelle für Zelle segmentiert und beschriftet. Insgesamt umfaßt der Datensatz exakt **`27.558` Einzelzellbilder**: **`13.779` infizierte Zellen (`Parasitized`, Klasse `1`)** und **`13.779` gesunde Zellen (`Uninfected`, Klasse `0`)** (Mehrheits-Baseline = **`50,0 %`**).
 - **Unser lecksicherer Patienten-Split (Schutz vor Falle 3):** Jede Bilddatei trägt im Namen die Kennung des Blutausstrichs bzw. Patienten (z. B. `C100P61ThinF_IMG_..._cell_163.png` für Ausstrich `C100` / Patient `P61`; insgesamt `200` eindeutige Ausstrich-Kennungen, wobei aus infizierten Ausstrichen sowohl befallene als auch unbefallene Nachbarzellen stammen). Statt alle `27.558` Dateien blind zu mischen, trennen wir **strikt nach Ausstrich-Kennung** in `70 %` Trainings-Ausstriche (`19.649` Zellen), `15 %` Validierungs-Ausstriche (`4.324` Zellen) und **`15 %` völlig ungesehene Test-Ausstriche (`3.585` Zellen)**! Kein einziger Patient aus dem Testset taucht jemals im Training auf.
 
@@ -805,7 +807,9 @@ Wir vergleichen nun auf exakt denselben **`3.585` Zellen aus `30` ungesehenen Te
 | **6. MobileNetV2 Phase 2** (Fine-Tuning obere Blöcke, $\eta = 1{,}5\cdot 10^{-4}$) | `1.683.906` / `2.226.434` | **`96,5 %`** | **`95,1 %`** | `0,992` | **Domain Shift gelöst:** Behutsames Nachtrainieren hebt Genauigkeit & Sensitivität deutlich! |
 | **7. EfficientNet-B0 Phase 2** (Fine-Tuning obere Blöcke, $\eta = 1{,}5\cdot 10^{-4}$) | `3.158.302` / `4.010.110` | **`96,5 %`** | **`94,9 %`** | `0,991` | Verbindet vortrainierte Kanten-/Texturfilter mit feinangepaßten Parasiten-Detektoren |
 
-*Zusatzbefund zum Patienten-Leakage (Falle 3):* Vergleicht man beim eigenen kompakten CNN (#5) die Validierungsprüfung, zeigt sich das Datenleck deutlich: Auf einem **naiven zufälligen Zell-Split** (Nachbarzellen desselben Patienten in Training und Validierung) täuscht das Netz **`95,5 %` Validierungs-Accuracy** bei einem Validierungsverlust von nur `0,151` vor; auf **echten neuen Patienten-Ausstrichen** liegt die beste Validierungs-Accuracy dagegen bei **`93,4 %`** (Validierungsverlust `0,208`, also ein um mehr als ein Drittel höherer realer Verlust!).
+*(Hinweis zur Gesamt-Parameterzahl von `MobileNetV2`: Durch den Austausch des ursprünglichen `1.000`-Klassen-ImageNet-Kopfes (`1.280 × 1.000 + 1.000 ≈ 1,28 Mio.` Gewichte) gegen unseren binären `2`-Klassen-Kopf (`2.562` Gewichte) sinkt die Gesamtgröße von `3,50 Mio.` auf `2,23 Mio.` Parameter; analog schrumpft `EfficientNet-B0` von `5,29 Mio.` auf `4,01 Mio.` Parameter.)*
+
+*Zusatzbefund zum Patienten-Leakage (Falle 3):* Vergleicht man beim eigenen kompakten CNN (#5) die Validierungsprüfung, zeigt sich das Datenleck deutlich. Auf einem **naiven zufälligen Zell-Split** (Nachbarzellen desselben Patienten in Training und Validierung) täuscht das Netz **`95,5 %` Validierungs-Accuracy** bei einem Validierungsverlust von nur `0,151` vor. Auf **echten neuen Patienten-Ausstrichen** liegt die beste Validierungs-Accuracy dagegen bei **`93,4 %`** und der Validierungsverlust steigt auf `0,208` (ein um mehr als ein Drittel höherer realer Verlust!).
 
 :::slides-and-book{minutes="3.0" subtitle="Sieben Experimente auf völlig ungesehenen Test-Patienten"}
 #### PyTorch-Benchmark auf NIH Malaria: MLP vs. eigenes CNN vs. 2-Phasen-Transfer-Learning
@@ -820,7 +824,7 @@ Diese eine Folie erzählt die gesamte Geschichte von Vorlesung 08 in echten Meß
 :::
 
 Fassen wir die **drei wichtigsten methodischen Lehren** aus diesem Vergleich zusammen:
-1. **Räumliche Struktur schlägt rohe Parametergröße um Längen:** Unser kleines `CompactMalariaCNN` besitzt mit `93.730` Gewichten **34-mal weniger Parameter** als das Pixel-MLP (`3.179.138` Gewichte) und **230-mal weniger Parameter** als ein altes `Flatten + Dense(512)`-CNN (`21,6 Mio.` Gewichte) und springt dennoch von `67,9 %` auf **`95,3 %`** Test-Accuracy! Gute Kompression durch lokale, geteilte `3 × 3`-Filter generalisiert, bloße Vollvernetzung nicht.
+1. **Räumliche Struktur schlägt rohe Parametergröße um Längen:** Unser kleines `CompactMalariaCNN` besitzt mit `93.730` Gewichten **34-mal weniger Parameter** als das Pixel-MLP (`3.179.138` Gewichte) und **180-mal weniger Parameter** als dasselbe `128×128`-CNN mit altem `Flatten + Dense(512)`-Kopf (`16,9 Mio.` Gewichte) und springt dennoch von `67,9 %` auf **`95,3 %`** Test-Accuracy! Gute Kompression durch lokale, geteilte `3 × 3`-Filter generalisiert, bloße Vollvernetzung nicht.
 2. **Warum eingefrorene ImageNet-Modelle auf Mikroskopbildern zunächst hinter einem Spezial-CNN liegen, und wie Phase 2 das löst:** Auf `27.558` sauberen Einzelzellen hat ein eigenes kleines CNN genug Trainingsmaterial, um seine `93.730` Gewichte zu `100 %` auf Blutzellen und violette Parasitenringe auszurichten. Ein **komplett eingefrorenes** `MobileNetV2` (`92,8 %`) oder `EfficientNet-B0` (`94,3 %`) darf seine obersten, auf Hunde, Autos und Alltagsgegenstände geeichten Filter in Phase 1 dagegen noch nicht verändern (*Domain Shift*). Sobald wir jedoch in **Phase 2** die oberen Blöcke mit kleiner Lernrate ($\eta = 1{,}5 \cdot 10^{-4}$) für nur `6` Epochen auftauen, klettert `MobileNetV2` auf **`96,5 %`** und `EfficientNet-B0` auf **`96,5 %`** (bei einem ROC-AUC von `0,992`)! Haben Sie in einem eigenen Praxisprojekt statt `27.558` Bildern nur `400` Aufnahmen zur Verfügung, fällt der Vorsprung von Transfer Learning gegenüber dem Training von Null noch weitaus deutlicher aus.
 3. **Klinische Fehlerkosten beachten (Rückblick [Vorlesung 06](/06-modell-evaluation/)):** In der Konfusionsmatrix (Abbildung 11, rechts) ist eine **übersehene Malaria-Infektion (`FN`, falsch-negativ)** medizinisch ungleich gefährlicher als ein Fehlalarm (`FP`), der von einer Fachkraft am Bildschirm in Sekunden überprüft wird. Durch Absenken des Entscheidungsschwellenwerts von $\tau = 0{,}50$ auf z. B. $\tau = 0{,}25$ (**[Vorlesung 06](/06-modell-evaluation/)**) läßt sich der Recall auf infizierten Zellen im Handumdrehen auf über `98 %` anheben.
 
@@ -842,7 +846,7 @@ Genau diese differenzierte Bewertung unterscheidet erfahrene Praktiker von Rezep
 Bedeuten über `95 %` Test-Genauigkeit auf Einzelzellen, daß unsere App morgen vollautomatisch Ärztinnen und Laborfachkräfte ersetzen kann? **Ein klares Nein**, und der Blick in aktuelle klinische Feldstudien zeigt genau, warum [@who2016malaria; @reeschanner2023malaria]:
 
 - **Kuratiertes Einzelzell-Labor vs. echter Feldausstrich:** Im NIH-Datensatz wurden die Zellen vorab sauber einzeln ausgeschnitten. Auf realen Objektträgern im Klinikalltag überlappen sich Blutkörperchen, variieren Ausstrichdicke und Wasser-pH-Wert, und vor allem hinterlassen **Farbstoffniederschläge (*Stain Precipitates*), Blutplättchen (*Thrombozyten*) oder Zellkern-Reste (Howell-Jolly-Körperchen)** exakt solche kleinen violetten Punkte, die einem Parasiten zum Verwechseln ähneln!
-- **Wo stehen zugelassene KI-Mikroskope heute?** In klinischen Evaluierungen automatisierter KI-Mikroskope (etwa der Studie von **Roxanne Rees-Channer und Kollegen, 2023** an Reiserückkehrern in Großbritannien [@reeschanner2023malaria]) erreichen Komplettsysteme auf echten Feldausstrichen eine Sensitivität von rund **`88 %` bis `90 %`**, was ungefähr der Kompetenzstufe eines **WHO-Level-2-Mikroskopikers** entspricht, bleiben aber bei sehr niedriger Parasitendichte und bei der exakten Unterscheidung verschiedener *Plasmodium*-Arten noch hinter der höchsten Expertenstufe (**WHO Level 1**: `> 90 %` Sensitivität plus präzise Art- und Dichtebestimmung [@who2016malaria]) zurück.
+- **Wo stehen zugelassene KI-Mikroskope heute?** Klinische Evaluierungen automatisierter KI-Mikroskope (etwa die Studie von **Roxanne Rees-Channer et al., 2023** an Reiserückkehrern in Großbritannien [@reeschanner2023malaria]) liefern ein differenziertes Bild. Auf echten Feldausstrichen erreichen Komplettsysteme eine Sensitivität von rund **`88 %` bis `90 %`**, was ungefähr einem **WHO-Level-2-Mikroskopiker** entspricht. Bei sehr niedriger Parasitendichte und der exakten Unterscheidung verschiedener *Plasmodium*-Arten bleiben sie jedoch noch hinter der höchsten Expertenstufe (**WHO Level 1**: `> 90 %` Sensitivität plus präzise Art- und Dichtebestimmung [@who2016malaria]) zurück.
 - **Optimale Arbeitsteilung in der Praxis: Vorscreening durch das Modell, Prüfung der Fälle durch den Menschen (*Human-in-the-Loop*):** Während eine menschliche Fachkraft pro Stunde rund `5.000` Zellen konzentriert prüfen kann und danach ermüdet, scannt ein automatisiertes KI-Mikroskop ermüdungsfrei **Hunderttausende Zellen pro Stunde**! Die praxisbewährte Lösung ist daher **kein Entweder-oder, sondern Arbeitsteilung**: Das Modell übernimmt das schnelle **Massen-Vorscreening** des gesamten Objektträgers und legt der menschlichen Fachkraft die `20` bis `50` verdächtigsten Fälle sortiert zur fachlichen Endprüfung auf den Bildschirm.
 
 **Selber ausprobieren (Lokal auf GPU / Apple Silicon `MPS` oder auf Google Colab):**
@@ -924,7 +928,7 @@ Die vier Punkte in der Takeaway-Zeile sind die kompakte Prüfungs- und Projekt-C
 
 Über drei Jahrzehnte lang galten lokale Faltungen (`Conv2d`) als unverzichtbares Grundgesetz der Computer Vision. Seit **2020/2021** hat sich das Feld in zwei spannende Richtungen weiterentwickelt:
 
-1. **Vision Transformer (ViT): Bildkacheln als „Wörter" ohne jede Faltung:** Auf der Konferenz ICLR 2021 zeigten **Alexey Dosovitskiy und Kollegen** unter dem programmatischen Titel *„An Image is Worth 16x16 Words"* [@dosovitskiy2021vit], daß dieselbe **Transformer-Architektur**, die große Sprachmodelle antreibt (**[Vorlesung 10](/10-sequenzen-transformer-llm/)**), auch Bilder mit Spitzenwerten klassifizieren kann, ganz ohne gleitende `3 × 3`-Faltungen! Dazu zerschneidet ein Vision Transformer ein `224 × 224`-Bild in ein festes Schachbrett aus **`14 × 14 = 196` quadratischen Kacheln (*Patches*) à `16 × 16` Pixel** (Abbildung 12), wandelt jede Kachel linear in einen Embedding-Vektor (**[Vorlesung 03](/03-unueberwachtes-lernen/)**) um und addiert eine **Positions-Markierung (*Positional Embedding*)**, damit das Netz weiß, welche Kachel oben links und welche in der Mitte lag. Über den Mechanismus der **Selbstaufmerksamkeit (*Self-Attention*, [Vorlesung 10](/10-sequenzen-transformer-llm/))** vergleicht anschließend **jede Kachel gleichzeitig mit allen 195 anderen Kacheln** im gesamten Bild!
+1. **Vision Transformer (ViT): Bildkacheln als „Wörter" ohne jede Faltung:** Auf der Konferenz ICLR 2021 zeigten **Alexey Dosovitskiy et al.** unter dem programmatischen Titel *„An Image is Worth 16x16 Words"* [@dosovitskiy2021vit], daß dieselbe **Transformer-Architektur**, die große Sprachmodelle antreibt (**[Vorlesung 10](/10-sequenzen-transformer-llm/)**), auch Bilder mit Spitzenwerten klassifizieren kann, ganz ohne gleitende `3 × 3`-Faltungen! Dazu zerschneidet ein Vision Transformer ein `224 × 224`-Bild in ein festes Schachbrett aus **`14 × 14 = 196` quadratischen Kacheln (*Patches*) à `16 × 16` Pixel** (Abbildung 12), wandelt jede Kachel linear in einen Embedding-Vektor (**[Vorlesung 03](/03-unueberwachtes-lernen/)**) um und addiert eine **Positions-Markierung (*Positional Embedding*)**, damit das Netz weiß, welche Kachel oben links und welche in der Mitte lag. Über den Mechanismus der **Selbstaufmerksamkeit (*Self-Attention*, [Vorlesung 10](/10-sequenzen-transformer-llm/))** vergleicht anschließend **jede Kachel gleichzeitig mit allen 195 anderen Kacheln** im gesamten Bild!
    - *Wann gewinnt CNN, wann ViT?* Weil ein ViT keine eingebaute lokale Nachbarschafts-Annahme (*Inductive Bias*) besitzt, lernt er von Null auf kleinen Datensätzen deutlich schlechter als ein CNN. Wird er jedoch auf Millionen bis Hundertmillionen Bildern vortrainiert und per **Transfer Learning** eingesetzt (wie `ViT-Tiny`, das auf unserem NIH-Malaria-Datensatz in nur `2` Fine-Tuning-Epochen über `97 %` Genauigkeit erreicht!), spielt sein globaler Blick über das gesamte Bild seine volle Stärke aus [@dosovitskiy2021vit].
 
 :::slides-and-book{minutes="3.0" subtitle="Ausblick 1: Brücke zu den Transformern in Vorlesung 10"}
@@ -1035,7 +1039,7 @@ Spannender Cliffhanger für nächste Woche: Wir nehmen in Vorlesung 09 exakt uns
 
 <!-- bibliography -->
 
-### Kommentierte Leseempfehlungen & weitere Links
+### Kommentierte Leseempfehlungen
 
 - **S. J. D. Prince (2023), *Understanding Deep Learning*, Kap. 10 (*Convolutional Networks*) [@prince2023udl] & A. Zhang et al. (2023), *Dive into Deep Learning*, Kap. 7 & 8 (*Modern CNNs*) [@zhang2023d2l]:** Beide frei im Browser verfügbaren Standardwerke erklären Faltungen, Pooling, ResNet und Transfer Learning mit hervorragenden Skizzen und direkt ausführbarem PyTorch-Code.
 - **K. Fukushima (1980), *Neocognitron* [@fukushima1980neocognitron], Y. LeCun et al. (1998), *Gradient-based learning applied to document recognition* [@lecun1998lenet] & D. Cireșan, U. Meier, J. Schmidhuber (2012), *Multi-column deep neural networks for image classification* [@ciresan2012mcdnn]:** Die drei historischen Meilensteine von der ersten tiefen Faltungshierarchie über Backprop-CNNs bis zum ersten übermenschlichen GPU-CNN-Wettbewerbssieg.

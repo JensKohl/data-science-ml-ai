@@ -26,6 +26,8 @@ Sofern nicht ausdrücklich anders vermerkt (siehe Abschnitte 3 bis 5), stehen s�
 
 Für sämtlichen **Quellcode** dieses Repositories (`web/`, `slides/`, `scripts/`, `notebooks/`, `examples/`, `assets/figures/src/`) gilt die separate Code-Lizenz **`GPL-3.0-or-later`** in [`LICENSE-CODE`](./LICENSE-CODE).
 
+*Hinweis zu Dateinamen:* Einzelne aus eigenen Vorlesungsnotebooks bzw. -folien des Autors übernommene Ausgaben und Schemata tragen das historische Präfix `*-orig-*` (`02-orig-spotify-*.png`, `03-orig-regeln-tabelle.png`, `03-orig-spotify-schritt1..4.png`); diese sind Eigenwerke des Autors und stehen regulär unter `CC BY-SA 4.0` (nur die in Abschnitt 4 gelisteten Drittmedien sind ausgenommen).
+
 ---
 
 ## 2. Zitierhinweis / Recommended Attribution
@@ -72,7 +74,6 @@ Die folgenden Dateien sind urheberrechtlich geschützte Werke Dritter bzw. Verla
 | `03-orig-xandr-segmente.png` | VL 03 | J. Keegan & J. Eastwood, *The Markup* (2023) | Reales Fallbeispiel für automatisierte Werbesegmente (Xandr) |
 | `03-orig-kmeans.gif` | VL 03 | Andrey Shabalin (`shabal.in/visuals/kmeans`) | Didaktische Visualisierung iterativer K-Means-Konvergenz |
 | `03-orig-amazon-kunden.png` | VL 03 | Amazon | Alltagsbeispiel für Co-Occurrence- und Warenkorb-Empfehlungen |
-| `05-orig-notaufnahme.png` | VL 05 | Vorlesungsmaterial / Klinik-Kontext | Einordnung medizinischer Triage-Klassifikation (Case Study) |
 | `06-orig-schwangerschaft-konfusionsmatrix.jpeg` | VL 06 | P. D. Ellis, *The Essential Guide to Effect Sizes* (2010) | Didaktische Erklärung von Fehlern 1. und 2. Art (FP vs. FN) |
 | `06-aws-referenzarchitektur-annotiert.png` (+ Basisgrafik `06-orig-aws-referenzarchitektur.png`) | VL 06 | Amazon Web Services (*Fraud Detection Using Machine Learning*, annotiert) | Architekturanalyse produktiver MLOps-Systeme (Inferenz & Drift) |
 | `13-orig-atari-dqn.gif` | VL 13 | DeepMind / Atari 2600 (Mnih et al., 2015) | Analyse von Deep Q-Networks (DQN) auf Rohpixel-Eingaben |

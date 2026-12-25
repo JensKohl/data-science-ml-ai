@@ -25,9 +25,9 @@ Ebenso zentral ist die zweite Frage unserer Leitfrage: Wann ist eine maschinelle
 4. **Einhaltung des Diskriminierungsschutzes (z. B. AGG):** Weder direkt noch indirekt über Stellvertreter-Merkmale dürfen geschützte Personengruppen unzulässig benachteiligt werden.
 
 Mit diesem neunten Kapitel schließen wir **Part III (*Deep Learning & Verantwortung*)** ab und verbinden Methodik, Domänenpraxis und Recht entlang dreier Bausteine:
-1. **Erklärbare KI (*Explainable AI*, XAI):** Wir machen die Entscheidungsgründe komplexer Modelle nachvollziehbar, untersuchen also quantitativ, **welche Eingabemerkmale oder Bildregionen eine Vorhersage wie stark getrieben haben**, sowohl für **tabellarische Daten** (**Permutation Feature Importance** [@breiman2001randomforest; @fisher2019mcr], **LIME** [@ribeiro2016lime], **SHAP** [@shapley1953value; @strumbelj2014shapley; @lundberg2017shap], **Kontrafaktische Erklärungen** [@wachter2017counterfactual]) als auch für **tiefe Bildnetze** (**Feature Maps**, **Grad-CAM** [@selvaraju2017gradcam] und **Self-Attention** [@oquab2024dinov2]).
+1. **Erklärbare KI (*Explainable AI*, XAI):** Wir machen die Entscheidungsgründe komplexer Modelle nachvollziehbar und untersuchen quantitativ, **welche Eingabemerkmale oder Bildregionen eine Vorhersage wie stark getrieben haben**. Für **tabellarische Daten** nutzen wir **Permutation Feature Importance** [@breiman2001randomforest; @fisher2019mcr], **LIME** [@ribeiro2016lime], **SHAP** [@shapley1953value; @strumbelj2014shapley; @lundberg2017shap] und **kontrafaktische Erklärungen** [@wachter2017counterfactual]; für **tiefe Bildnetze** arbeiten wir mit **Feature Maps**, **Grad-CAM** [@selvaraju2017gradcam] und **Self-Attention** [@oquab2024dinov2].
 2. **Algorithmischer Bias & Fairness:** Wir verfolgen Schritt für Schritt, wie Verzerrungen in Daten und Modelle gelangen [@suresh2021harm; @zech2018pneumonia], warum das bloße Löschen sensibler Spalten an korrelierten **Proxy-Variablen** scheitern kann und warum sich drei einleuchtende Fairness-Maße bei unterschiedlichen Basisraten mathematisch widersprechen (**Unmöglichkeitstheorem** [@chouldechova2017fair; @kleinberg2017tradeoffs]).
-3. **Rechtsrahmen & zwei vollständige Use Cases:** Wir ordnen die vier Risikostufen des **EU AI Act (Verordnung (EU) 2024/1689)** [@eu2024aiact] samt den Anpassungen durch den **Digital Omnibus on AI (Verordnung (EU) 2026/1744)** [@eu2026omnibus] sowie **Artikel 22 DSGVO** [@eu2016gdpr; @eugh2023schufa] ein, führen zwei Praxis-Audits auf unseren **NIH-Malaria-Zellen** und dem **UCI Statlog German Credit Datensatz** [@hofmann1994germancredit] durch und stellen am Ende von Use Case 2 eine direkt kopierbare Python-Funktion **`run_praxis_audit`** für eigene Projekte bereit.
+3. **Rechtsrahmen & zwei vollständige Use Cases:** Wir ordnen die vier Risikostufen des **EU AI Act (Verordnung (EU) 2024/1689)** [@eu2024aiact] samt den Anpassungen durch den **Digital Omnibus on AI (Verordnung (EU) 2026/1744)** [@eu2026omnibus] sowie **Artikel 22 DSGVO** [@eu2016gdpr; @eugh2023schufa] ein. Anschließend führen wir zwei Praxis-Audits auf unseren **NIH-Malaria-Zellen** und dem **UCI Statlog German Credit Datensatz** [@hofmann1994germancredit] durch und stellen am Ende von Use Case 2 die direkt kopierbare Python-Funktion **`run_praxis_audit`** für eigene Projekte bereit.
 
 :::slides-only{minutes="2.5" subtitle="Warum eine hohe Trefferquote allein für den Praxiseinsatz oft nicht ausreicht"}
 ### Wenn Modelle ohne Begründung entscheiden: Vier Aufgaben für XAI & Fairness
@@ -176,7 +176,7 @@ Diese 2x2-Matrix gibt den Studierenden ein klares Ordnungsraster für den gesamt
 ## Tabellarisches XAI (Permutation, LIME, SHAP) & Visuelles XAI (Grad-CAM, Attention)
 :::
 
-### Tabellarisches XAI I: Warum Baum-Gini täuscht und Permutation Feature Importance ehrlich mißt
+### Tabellarisches XAI I: Warum Baum-Gini täuscht und Permutation Feature Importance unverzerrt mißt
 
 Starten wir rechts oben in unserer XAI-Landkarte bei der **globalen Merkmalswichtigkeit**: *Welche Spalten tragen das Modell auf neuen, ungesehenen Fällen wirklich?*
 
@@ -184,7 +184,7 @@ Aus **Vorlesung 05** kennen Sie bereits die voreingestellte Eigenschaft `.featur
 1. **Sie mißt ausschließlich auf den Trainingsdaten:** Wenn ein tiefer Baum bloßes Zufallsrauschen auswendig lernt (**Overfitting**), sinkt die Trainings-Unreinheit bei jedem dieser Zufallsschnitte, und das verrauschte Merkmal wird fälschlich für wichtig erklärt!
 2. **Sie bevorzugt Spalten mit vielen verschiedenen Einzelwerten (*High-Cardinality Bias*):** Um diesen Effekt auf unserem Kreditdatensatz sichtbar zu machen, haben wir den `18` echten Kreditmerkmalen eine `19.` komplett sinnlose Spalte **`Zufällige Antrags-ID`** hinzugefügt (eine gewürfelte sechsstellige Zahl zwischen `100.000` und `999.999` ohne jeden Zusammenhang zur Rückzahlung). Weil eine sechsstellige Zahl fast an jedem Knoten passende Trennschwellen zum Auswendiglernen bietet, weist die Gini-Importance eines ungebremsten Random Forests dieser völlig wertlosen Zufallsnummer **`8,0 %` Wichtigkeit** zu, fast genauso viel wie der echten Kreditlaufzeit (`8,4 %`, Abbildung 3, roter Balken oben)!
 
-Wie mißt man globale Wichtigkeit statt dessen ehrlich und für beliebige Modelltypen? Die Lösung führte **Leo Breiman** **2001** ein [@breiman2001randomforest] und wurde von **Aaron Fisher, Cynthia Rudin und Francesca Dominici (2019)** für beliebige Modellklassen verallgemeinert [@fisher2019mcr]: **Permutation Feature Importance** auf den zurückgehaltenen **Testdaten**.
+Wie mißt man globale Wichtigkeit statt dessen unverzerrt und für beliebige Modelltypen? Die Lösung führte **Leo Breiman** **2001** ein [@breiman2001randomforest] und wurde von **Aaron Fisher, Cynthia Rudin und Francesca Dominici (2019)** für beliebige Modellklassen verallgemeinert [@fisher2019mcr]: **Permutation Feature Importance** auf den zurückgehaltenen **Testdaten**.
 
 Verfolgen wir das Prinzip Schritt für Schritt an einem konkreten **Mini-Ausschnitt von vier Testpersonen** für die Spalte **`Girokonto-Saldo`**:
 
@@ -617,7 +617,7 @@ cam = torch.relu(cam)
 
 > **Universell einsetzbar:** Für `MobileNetV2` wählen Sie `model.features[-1]`, für `ResNet50` `model.layer4[-1]`; die vollständige Funktion inklusive PyTorch-Hooks steht kopierfertig im Buch & Notebook!
 <!-- notes -->
-So aufgeräumt versteht jede und jeder im Hörsaal sofort die Eins-zu-eins-Übersetzung zwischen unserer 4-Boxen-Grafik auf Folie 16 und dem PyTorch-Code: Vorwärts -> Rückwärts -> Mittelwert -> ReLU-Summe!
+So aufgeräumt versteht jede und jeder im Hörsaal sofort die Eins-zu-eins-Übersetzung zwischen unserer 4-Boxen-Grafik auf der vorherigen Folie und dem PyTorch-Code: Vorwärts -> Rückwärts -> Mittelwert -> ReLU-Summe!
 :::
 
 ---
@@ -723,7 +723,7 @@ Warum verlangen wir von einem guten Modell nicht einfach, **alle drei** Bedingun
 > **Satz (Unvereinbarkeit bei ungleichen Basisraten [@chouldechova2017fair; @kleinberg2017tradeoffs]):** Unterscheiden sich zwei Gruppen in ihrer realen **Grundhäufigkeit (*Basisrate*)** des Zielereignisses ($\pi_A = P(Y=1 \mid A) \neq \pi_B = P(Y=1 \mid B)$, in unserem Kreditdatensatz: **`42,1 %`** reale Ausfallquote bei Berufseinsteigern `≤ 25 J.` gegenüber **`27,2 %`** bei Etablierten `> 25 J.`) und arbeitet das Modell nicht zu `100 %` fehlerfrei, dann kann **kein Algorithmus der Welt** gleichzeitig **1. Bewilligungsgleichheit (`Demographic Parity`)**, **2. Fehlerratengleichheit (`Equalized Odds`)** und **3. Maßstabsgleichheit (`Predictive Parity / Kalibrierung`)** erfüllen!
 
 Machen wir uns den Grund an einem einfachen Gedankenexperiment ohne jede Formel klar:
-- Angenommen, der Risiko-Score unseres Modells ist für beide Gruppen ehrlich **kalibriert** (Kriterium 3 erfüllt: unter den Abgelehnten beider Gruppen sind z. B. jeweils `65 %` echte Zahlungsausfälle).
+- Angenommen, der Risiko-Score unseres Modells ist für beide Gruppen sauber **kalibriert** (Kriterium 3 erfüllt: unter den Abgelehnten beider Gruppen sind z. B. jeweils `65 %` echte Zahlungsausfälle).
 - Weil in der jungen Gruppe real anteilig mehr Zahlungsausfälle vorkommen (`42,1 %` statt `27,2 %`), muß ein kalibriertes Modell in dieser Gruppe insgesamt häufiger vor hohem Risiko warnen (damit ist Kriterium 1, gleiche Bewilligungsquote, bereits verletzt!).
 - Da kein Modell perfekt zwischen guten und schlechten Zahlern trennen kann, geraten durch diese häufigeren Warnungen in der Gruppe mit höherer Basisrate zwangsläufig auch **prozentual mehr zuverlässige Zahler fälschlich über die Ablehnungsschwelle** ($\text{FPR}_{\text{Jung}} > \text{FPR}_{\text{Etabliert}}$, Kriterium 2 ist ebenfalls verletzt!).
 - Heben wir umgekehrt die Ablehnungsschwelle $\tau_{\text{Jung}}$ für junge Antragsteller an (z. B. Ablehnung erst ab $\tau_{\text{Jung}} = 0{,}65$ statt ab $\tau = 0{,}50$), bis gute junge Zahler genauso selten fälschlich abgelehnt werden wie Etablierte (Kriterium 2 erfüllt), besteht die kleinere Gruppe der abgelehnten jungen Antragsteller fast nur noch aus Höchstrisikofällen: Dadurch springt ihr `PPV` steil nach oben, und die einheitliche Kalibrierung (Kriterium 3) bricht auseinander! *Fachexperten, Ethik und Recht müssen deshalb vorab festlegen und dokumentieren, welches der drei Fairness-Ziele im jeweiligen Anwendungsfall Vorrang hat.*
@@ -773,22 +773,6 @@ Lesen Sie diese Gleichung Faktor für Faktor:
 - Unterscheiden sich die beiden Gruppen jedoch in ihrer realen Basisrate ($\pi_A \neq \pi_B$, in unserem Datensatz $\frac{0{,}421}{0{,}579} = 0{,}727$ für Berufseinsteiger gegenüber $\frac{0{,}272}{0{,}728} = 0{,}374$ für Etablierte), ist der vordere Faktor $\frac{\pi}{1-\pi}$ in der jungen Gruppe fast **doppelt so groß**! Damit **muß** auch $\text{FPR}_A$ fast doppelt so hoch sein wie $\text{FPR}_B$: $\text{FPR}_A = \text{FPR}_B$ ist mathematisch ausgeschlossen (vgl. auch **Anhang B**).
 :::
 
-### Interaktives Experiment: Proxy-Effekt & Unmöglichkeitstheorem an 250 echten Kreditanträgen prüfen
-
-Überprüfen Sie beide Effekte direkt an den **`250` echten Testanträgen unseres UCI German Credit Modells**: Die Farblegende oben im Diagramm unterscheidet **Berufseinsteiger `≤ 25 J.` (Orange)** und **Etablierte `> 25 J.` (Petrol)**; ein **grünes Badge** markiert ein ausgeglichenes Kriterium (`|Δ| ≤ 2,5 %`), ein **gelbes Badge** eine bestehende Fairness-Lücke. Schalten Sie links zwischen dem Modell **mit Spalte `Alter`** und **ohne Spalte `Alter`** um oder testen Sie die vier Fairness-Schnellwahl-Knöpfe:
-
-:::marimo{title="Interaktiver Fairness-, Proxy- & Schwellenwert-Explorer (UCI German Credit)" source="/notebooks/marimo/09_fairness_threshold_explorer.py" description="Prüfen Sie auf 250 echten Testanträgen (Orange = Berufseinsteiger <= 25 J., Petrol = Etablierte > 25 J.), warum das Löschen der Altersspalte eine 2,5-fache Fehlablehnungslücke hinterläßt und warum kein Schwellenwertpaar alle drei Fairness-Maße zugleich grün schaltet."}
-:::
-
-:::slides-only{minutes="3.5" subtitle="Empirischer Schwellenwert- und Proxy-Test auf 250 Kreditanträgen"}
-### Fairness-, Proxy- & Schwellenwert-Explorer (`UCI German Credit`)
-<iframe src="/marimo/09_fairness_threshold_explorer/index.html?embed=slide" title="Interaktiver Fairness-, Proxy- und Schwellenwert-Explorer auf 250 echten Testfällen des UCI German Credit Datensatzes" class="ml-demo-iframe"></iframe>
-
-> **Zwei Kernergebnisse im Experiment:** **(1)** Selbst nach Löschen der Spalte `Alter` werden zuverlässige Berufseinsteiger (Orange) bei Schwelle $\tau = 0{,}50$ noch **`2,5×` häufiger fälschlich abgelehnt** als Etablierte (Petrol: `22,2 %` vs. `8,8 %`). **(2)** Egal wie die Schwellen $\tau_{\text{Jung}}$ und $\tau_{\text{Etabliert}}$ verschoben werden: Es werden **nie alle `3 von 3` Fairness-Kriterien gleichzeitig grün**.
-<!-- notes -->
-Im Hörsaal in 30 Sekunden demonstrierbar: Oben in der Leiste steht direkt die Farblegende (Orange = Berufseinsteiger, Petrol = Etablierte). Klicken Sie links auf „Gleiche Fehlablehnung", werden Kriterium 1 und 2 grün, aber unten bei Kriterium 3 (PPV / Kalibrierung) springt sofort die gelbe Lücke auf!
-:::
-
 ---
 
 ### Rechtlicher Rahmen in Europa: EU AI Act & DSGVO Artikel 22
@@ -828,7 +812,7 @@ Wichtiger Praxiswert für das WS 26/27: Ältere Übersichten aus dem Jahr 2024 n
 #### 2. Was folgt technisch aus den Hochrisiko-Pflichten (Art. 9–15 AI Act) und aus Artikel 22 DSGVO?
 
 Für Entwickler und Fachabteilungen übersetzen sich die Gesetzestexte direkt in die Werkzeuge dieses Kapitels:
-- **Risikomanagement, Daten-Governance & Bias-Prüfdaten (Art. 9, Art. 10 & neuer Art. 4a EU AI Act):** Trainings-, Validierungs- und Testdaten müssen für die Zielpopulation repräsentativ sein und dokumentiert auf **systematische Verzerrungen (Biases) und Untergruppen-Fehler** geprüft werden. Damit diese Prüfung nicht am Datenschutz scheitert, schafft der durch VO `(EU) 2026/1744` neu eingefügte **`Art. 4a EU AI Act`** (anstelle des gestrichenen früheren Art. 10 Abs. 5) für Anbieter und Betreiber eine ausdrückliche Rechtsgrundlage, besondere Kategorien personenbezogener Daten zweckgebunden zur Bias-Erkennung und -Korrektur auszuwerten, sofern strikte Schutz-, Zugriffs- und Löschpflichten eingehalten werden [@eu2026omnibus].
+- **Risikomanagement, Daten-Governance & Bias-Prüfdaten (Art. 9, Art. 10 & neuer Art. 4a EU AI Act):** Trainings-, Validierungs- und Testdaten müssen für die Zielpopulation repräsentativ sein und dokumentiert auf **systematische Verzerrungen (Biases) und Untergruppen-Fehler** geprüft werden. Damit diese Prüfung nicht am Datenschutz scheitert, schafft der durch VO `(EU) 2026/1744` neu eingefügte **`Art. 4a EU AI Act`** (an Stelle des gestrichenen früheren Art. 10 Abs. 5) für Anbieter und Betreiber eine ausdrückliche Rechtsgrundlage, besondere Kategorien personenbezogener Daten zweckgebunden zur Bias-Erkennung und -Korrektur auszuwerten, sofern strikte Schutz-, Zugriffs- und Löschpflichten eingehalten werden [@eu2026omnibus].
 - **Technische Dokumentation, Logging & Gebrauchs-Transparenz (Art. 11–13 EU AI Act):** Betreiber müssen nachvollziehen können, welche Eingangsmerkmale genutzt werden, wie hoch Genauigkeit und Fehlerraten **getrennt nach relevanten Untergruppen** ausfallen und in welchen Situationen dem System nicht vertraut werden darf.
 - **Wirksame menschliche Aufsicht (*Human Oversight*, Art. 14 EU AI Act):** Hochrisiko-Systeme müssen so gestaltet sein, daß geschulte Personen Vorschläge verstehen, hinterfragen und jederzeit überstimmen können. Das Gesetz warnt dabei ausdrücklich vor dem **Automatisierungs-Bias (*Automation Bias*)**, also der psychologischen Tendenz, maschinelle Empfehlungen unter Zeitdruck unkritisch durchzuwinken: Ohne verständliche XAI-Anzeige (wie `Grad-CAM` im Mikroskopbild oder einen `TreeSHAP`-Waterfall am Kreditantrag) bleibt menschliche Aufsicht eine bloße Formalie!
 - **Artikel 22 DSGVO & EuGH-SCHUFA-Urteil (gelten bereits heute unmittelbar für jedes Personen-Scoring!) [@eu2016gdpr; @eugh2023schufa]:** Unabhängig von den Übergangsfristen des EU AI Act schützt Art. 22 DSGVO seit `2018` jede Person davor, einer **ausschließlich automatisierten Einzelentscheidung (einschließlich Profiling)** mit rechtlicher oder ähnlich erheblicher Wirkung unterworfen zu werden (etwa einer vollautomatischen Kreditablehnung, einem maßgeblichen Auskunftei-Score gemäß **EuGH-Urteil `C-634/21` (SCHUFA, 2023)** [@eugh2023schufa] oder dem unkontrollierten Werbe-Profiling im Xandr-Fall aus **Vorlesung 03** [@keegan2023xandr]). Wo das Gesetz eine automatisierte Vorprüfung ausnahmsweise zuläßt, muß der Betreiber zwingend **drei Betroffenenrechte** gewährleisten (ergänzt durch das Auskunftsrecht aus **Art. 15 Abs. 1 lit. h DSGVO**): **(1)** aussagekräftige Informationen über die involvierte Entscheidungslogik, **(2)** das Recht auf Darlegung des eigenen Standpunkts und **(3)** das Recht auf Anfechtung und echte Neuprüfung durch einen Menschen [@eu2016gdpr; @wachter2017counterfactual].
@@ -880,9 +864,9 @@ Führen wir alle Werkzeuge dieses Kapitels nun in **zwei komplementären Praxis-
 ### Use Case 1 (Computer Vision): Blickt unser `MobileNetV2` wirklich auf den Malaria-Parasiten?
 
 Lösen wir die offene Vertrauensfrage aus **Vorlesung 08** auf! Dort hatten wir ein auf ImageNet vortrainiertes **`MobileNetV2`** [@sandler2018mobilenetv2] in zwei Stufen auf den NIH-Blutzellen trainiert:
-- **Befund in Phase 1 (*Feature Extraction*, Backbone eingefroren):** Alle Faltungsfilter aus ImageNet blieben unverändert (`requires_grad = False`), lediglich der neue lineare Klassifikationskopf wurde angepaßt. Auf dem Mini-Testset erreichte schon dieses schnelle Modell **`93,3 %` Genauigkeit** und stuft die infizierte Blutzelle in Abbildung 9 (Panel 1, mit deutlichem violettem *Plasmodium*-Erreger oben bei `12 Uhr`) korrekt mit **`84,6 %` Wahrscheinlichkeit als „Infiziert"** ein.
+- **Befund in Phase 1 (*Feature Extraction*, Backbone eingefroren):** Alle Faltungsfilter aus ImageNet blieben unverändert (`requires_grad = False`), lediglich der neue lineare Klassifikationskopf wurde angepaßt. Auf dem kompakten Grad-CAM-Auswerteset (`300` Testzellen aus `nih_malaria_patients_mini.npz`; im vollen Patienten-Testsplit aus **Vorlesung 08** mit `3.585` Zellen lag Phase 2 bei `96,5 %`) erreichte schon dieses schnelle Modell **`93,3 %` Genauigkeit** und stuft die infizierte Blutzelle in Abbildung 9 (Panel 1, mit deutlichem violettem *Plasmodium*-Erreger oben bei `12 Uhr`) korrekt mit **`84,6 %` Wahrscheinlichkeit als „Infiziert"** ein.
 - **Die Überraschung unter Grad-CAM (Panel 2):** Wenden wir unsere PyTorch-Funktion `gradcam_pytorch` auf die letzte Faltungsschicht `model.features[-1]` des Phase-1-Modells an, liegt der rote Aufmerksamkeits-Hotspot **überhaupt nicht auf dem Parasiten oben**, sondern rechts außen am **äußeren Zellrand (`3 Uhr`)**! Die Erklärung leuchtet sofort ein: Die eingefrorenen ImageNet-Filter wurden auf Alltagsfotos (Hunde, Fahrzeuge, Tassen) optimiert, bei denen vor allem die äußere Objektkontur zählt, und nutzen im Ausstrich eine empfindliche Zufallskorrelation der Zellrandform als Abkürzung (*Shortcut*)!
-- **Der Umbau durch Phase-2-Fine-Tuning (Panel 3 & 4):** Erst als wir die oberen Merkmalsblöcke (`features[12:]`) mit kleiner Lernrate ($\eta = 1{,}5 \cdot 10^{-4}$) für die Mikroskopiedomäne auftauen, verschiebt sich die interne Repräsentation grundlegend: Auf dem Papier steigt die Test-Genauigkeit nur moderat um `+1,7` Prozentpunkte (`93,3 % → 95,0 %`), **doch der Grad-CAM-Fokus auf den tatsächlichen Krankheitserreger verdoppelt sich von `35,3 %` auf `74,3 %`** und wandert präzise nach oben auf den Parasiten! Ohne visuelles XAI wäre dieser Unterschied zwischen einem fragilen Rand-Shortcut und echter Erreger-Erkennung unbemerkt geblieben.
+- **Der Umbau durch Phase-2-Fine-Tuning (Panel 3 & 4):** Erst als wir die oberen Merkmalsblöcke (`features[12:]`) mit kleiner Lernrate ($\eta = 1{,}5 \cdot 10^{-4}$) für die Mikroskopiedomäne auftauen, verschiebt sich die interne Repräsentation grundlegend. Auf dem Papier steigt die Test-Genauigkeit nur moderat um `+1,7` Prozentpunkte (`93,3 % → 95,0 %`), **doch der Grad-CAM-Fokus auf den tatsächlichen Krankheitserreger verdoppelt sich von `35,3 %` auf `74,3 %`** und wandert präzise nach oben auf den Parasiten! Ohne visuelles XAI wäre dieser Unterschied zwischen einem fragilen Rand-Shortcut und echter Erreger-Erkennung unbemerkt geblieben.
 
 :::slides-and-book{minutes="3.0" subtitle="Use Case 1 (Vision): Auflösung unserer Vertrauensfrage aus Vorlesung 08"}
 #### Use Case 1: PyTorch Grad-CAM entlarvt die Zellrand-Abkürzung in `MobileNetV2`
@@ -935,7 +919,7 @@ Entscheidet sich die Bank wegen der `+2,3` AUC-Punkte für Gradient Boosting, li
 
 #### 2. Überraschender Gruppen-Befund: Was der Gesamtdurchschnitt verdeckt
 
-Teilen wir das Testset für die Pflichtprüfung nach **Art. 10, Art. 13 & Art. 4a EU AI Act** in **Berufseinsteiger (`Alter ≤ 25 Jahre`, im Gesamtdatensatz `n = 190` mit `42,1 %` realer Ausfallquote)** und **Etablierte (`Alter > 25 Jahre`, `n = 810` mit `27,2 %` realer Ausfallquote)** auf, offenbart die Konfusionsmatrix bei der einheitlichen Standardschwelle $\tau = 0{,}50$ eine drastische Schieflage (Abbildung 11, Panel 1):
+Teilen wir das Testset für die Pflichtprüfung nach **Art. 10, Art. 13 & Art. 4a EU AI Act** in **Berufseinsteiger (`Alter ≤ 25 Jahre`)** und **Etablierte (`Alter > 25 Jahre`)** auf (Ausfall-Basisraten im `250`-er Testsplit: **`42,6 %` vs. `27,1 %`**; im Gesamtdatensatz `n = 1.000`: **`42,1 %` vs. `27,2 %`**), offenbart die Konfusionsmatrix bei der einheitlichen Standardschwelle $\tau = 0{,}50$ eine drastische Schieflage (Abbildung 11, Panel 1):
 - **Bewilligungsquote (*Demographic Parity*):** Nur **`57,4 %`** der jungen Antragsteller erhalten eine Zusage, gegenüber **`85,7 %`** der Etablierten (`−28,3` Prozentpunkte).
 - **Fehlablehnung zuverlässiger Zahler (*`FPR` / Equal Opportunity*):** Unter den jungen Antragstellern, die ihren Kredit **tatsächlich pünktlich zurückzahlen (`y_true = 0`)**, werden **`37,0 %`** fälschlich als Ausfallrisiko abgelehnt, unter zuverlässigen Etablierten dagegen nur **`5,4 %`** (**fast siebenmal häufiger!**).
 - Senkt die Bank die Risikoschwelle wegen Hofmanns `5 : 1`-Kostenmatrix pauschal für alle auf $\tau = 0{,}35$, steigt die Fehlablehnung kreditwürdiger Berufseinsteiger sogar auf **`48,1 %`** (fast jeder zweite solide junge Kunde wird abgewiesen!).
@@ -972,9 +956,9 @@ Direkter Rückgriff auf Vorlesung 06: Gesamtdurchschnitte verdecken Fehlerkonzen
 
 #### 3. Proxy- und Schwellenwert-Experiment: Warum einfache Tricks nicht genügen
 
- Abbildung 11 faßt unsere beiden technischen Reparaturversuche auf dem Datensatz zusammen:
-1. **Spalte `Alter` aus dem Modell streichen (Panel 1 & 2):** Ohne `age_years` sinkt die Fehlablehnung guter junger Zahler bei $\tau = 0{,}50$ zwar von `37,0 %` auf **`22,2 %`**, bleibt aber **`2,5`-mal so hoch** wie bei Etablierten (`8,8 %`), weil `Beschäftigungsdauer`, `Wohnstatus (Miete)`, `Berufsqualifikation`, `Unterhaltspflichtige` und `Kredithöhe` das Alter mit **`ROC-AUC = 0,80`** indirekt rekonstruieren.
-2. **Gruppenschwelle $\tau_{\text{Jung}}$ verschieben (Panel 3):** Tragen wir über alle Schwellen $\tau_{\text{Jung}} \in [0{,}32;\,0{,}80]$ (bei festem $\tau_{\text{Etabliert}} = 0{,}50$) die **drei Fairness-Lücken** gleichzeitig auf, nämlich **(1) Bewilligungslücke** (`|Δ Bewilligung|`, blau), **(2) Fehlablehnungslücke guter Zahler** (`|Δ FPR|`, türkis) und **(3) Kalibrierungslücke unter Abgelehnten** (`|Δ PPV|`, bernsteinfarben), sehen wir das Unmöglichkeitstheorem in Reinform: Hebt man $\tau_{\text{Jung}}$ auf rund `0,65`, verschwinden zwar Bewilligungs- und Fehlablehnungslücke (`~0 %`), doch genau dort reißt die Kalibrierungslücke `|Δ PPV|` auf rund `15` Prozentpunkte auf!
+Abbildung 11 faßt unsere beiden technischen Reparaturversuche auf dem Datensatz zusammen:
+1. **Spalte `Alter` aus dem Modell streichen (Panel 1 & 2):** Ohne `age_years` sinkt die Fehlablehnung guter junger Zahler bei $\tau = 0{,}50$ zwar von `37,0 %` auf **`22,2 %`**, bleibt aber **`2,5`-mal so hoch** wie bei Etablierten (`8,8 %`). Der Grund: `Beschäftigungsdauer`, `Wohnstatus (Miete)`, `Berufsqualifikation`, `Unterhaltspflichtige` und `Kredithöhe` rekonstruieren das Alter mit **`ROC-AUC = 0,80`** indirekt.
+2. **Gruppenschwelle $\tau_{\text{Jung}}$ verschieben (Panel 3):** Wir tragen über alle Schwellen $\tau_{\text{Jung}} \in [0{,}32;\,0{,}80]$ (bei festem $\tau_{\text{Etabliert}} = 0{,}50$) alle **drei Fairness-Lücken** gleichzeitig auf: **(1) Bewilligungslücke** (`|Δ Bewilligung|`, blau), **(2) Fehlablehnungslücke guter Zahler** (`|Δ FPR|`, türkis) und **(3) Kalibrierungslücke unter Abgelehnten** (`|Δ PPV|`, bernsteinfarben). Dabei zeigt sich das Unmöglichkeitstheorem in Reinform: Hebt man $\tau_{\text{Jung}}$ auf rund `0,65`, verschwinden zwar Bewilligungs- und Fehlablehnungslücke (`~0 %`), doch genau dort reißt die Kalibrierungslücke `|Δ PPV|` auf rund `15` Prozentpunkte auf!
 
 :::slides-and-book{minutes="3.0" subtitle="Empirischer Nachweis von Proxy-Rekonstruktion und Unmöglichkeitssatz"}
 #### Ergebnisse des Fairness- & Proxy-Audits auf `UCI German Credit`
@@ -986,6 +970,22 @@ Direkter Rückgriff auf Vorlesung 06: Gesamtdurchschnitte verdecken Fehlerkonzen
 > **Befund:** Weder das bloße Löschen der Altersspalte (`2,5×`-Lücke bleibt über Proxys) noch ein einzelner Schwellenwert $\tau$ schließt alle drei Lücken (**Bewilligung**, **Fehlablehnung**, **Kalibrierung**) zugleich; nötig ist ein **gestufter Entscheidungsprozeß aus Modell-Score, menschlicher Prüfung in Grenzfällen und klarer Rückmeldung**.
 <!-- notes -->
 Panel 3 rechts macht alle drei Lücken auf einen Blick unterscheidbar: Blau = Unterschied in der Bewilligungsquote, Türkis = Unterschied in der Fehlablehnung zuverlässiger Zahler (FPR), Gelb = Unterschied in der Trefferquote unter Abgelehnten (PPV). Wo Blau und Türkis bei tau_Jung = 0,65 auf 0 fallen, steigt Gelb steil an!
+:::
+
+#### Interaktives Experiment: Proxy-Effekt, Unmöglichkeitstheorem & Drei-Zonen-Triage selbst prüfen
+
+Überprüfen Sie alle Effekte aus Abbildung 11 direkt an den **`250` echten Testanträgen unseres UCI German Credit Modells** (`250er-Testsplit: 42,6 % vs. 27,1 %`; `Gesamtdatensatz n = 1.000: 42,1 % vs. 27,2 %`): Die Farblegende oben im Diagramm unterscheidet **Berufseinsteiger `≤ 25 J.` (Orange)** und **Etablierte `> 25 J.` (Petrol)**; ein **grünes Badge** markiert ein ausgeglichenes Kriterium (`|Δ| ≤ 2,5 %`), ein **gelbes Badge** eine bestehende Fairness-Lücke. Schalten Sie links zwischen dem Modell **mit Spalte `Alter`** und **ohne Spalte `Alter`** um, testen Sie die vier Fairness-Schnellwahl-Knöpfe und vergleichen Sie sie direkt mit der **5. Schnellwahl „Drei-Zonen-Triage (`<0,30` / Grauzone / `≥0,65`)“**:
+
+:::marimo{title="Interaktiver Fairness-, Proxy- & Schwellenwert-Explorer (UCI German Credit)" source="/notebooks/marimo/09_fairness_threshold_explorer.py" height="640" description="Prüfen Sie auf 250 echten Testanträgen (Orange = Berufseinsteiger <= 25 J., Petrol = Etablierte > 25 J.), warum das Löschen der Altersspalte eine 2,5-fache Fehlablehnungslücke hinterläßt, warum kein Schwellenwertpaar alle drei Fairness-Maße zugleich grün schaltet und wie die Drei-Zonen-Triage (<0,30 / Grauzone / >=0,65) Grenzfälle wie Testfall #4 auffängt."}
+:::
+
+:::slides-only{minutes="3.5" subtitle="Empirischer Schwellenwert-, Proxy- und Drei-Zonen-Test auf 250 Kreditanträgen"}
+### Fairness-, Proxy- & Schwellenwert-Explorer (`UCI German Credit`)
+<iframe src="/marimo/09_fairness_threshold_explorer/index.html?embed=slide" title="Interaktiver Fairness-, Proxy- und Schwellenwert-Explorer auf 250 echten Testfällen des UCI German Credit Datensatzes" class="ml-demo-iframe"></iframe>
+
+> **Drei Kernergebnisse im Experiment:** **(1)** Selbst ohne `Alter` bleibt die Fehlablehnung guter junger Zahler bei $\tau = 0{,}50$ **`2,5×` höher** (`22,2 %` vs. `8,8 %`). **(2)** Es werden **nie alle `3 von 3` Fairness-Kriterien zugleich grün**. **(3)** Die **Drei-Zonen-Triage** fängt Grenzfälle wie `Testfall #4` in der Grauzone per `TreeSHAP` auf!
+<!-- notes -->
+Im Hörsaal in 30 Sekunden demonstrierbar: Oben in der Leiste steht direkt die Farblegende (Orange = Berufseinsteiger, Petrol = Etablierte). Klicken Sie links auf „Gleiche Fehlablehnung", werden Kriterium 1 und 2 grün, aber unten bei Kriterium 3 (PPV / Kalibrierung) springt sofort die gelbe Lücke auf! Ein Klick auf Button 5 zeigt direkt die Wirkung der Drei-Zonen-Triage auf allen 250 Fällen.
 :::
 
 #### 4. Rechts- und geschäftskonforme Praxislösung: Drei Entscheidungszonen & kontrafaktische Rückmeldung
@@ -1014,7 +1014,7 @@ from sklearn.metrics import confusion_matrix, roc_auc_score
 def run_praxis_audit(
     blackbox_pipe, glassbox_pipe, X_train, X_test, y_test, group_mask_test, tau: float = 0.50
 ) -> dict:
-    """Vollstaendiges 4-Stufen-Praxis-Audit (Rudin, Permutation, TreeSHAP, Gruppen-Fairness)."""
+    """Vollständiges 4-Stufen-Praxis-Audit (Rudin, Permutation, TreeSHAP, Gruppen-Fairness)."""
     # 1. Rudin-Check: Wie nah kommt die transparente Glass-Box an die Black-Box heran?
     p_bb = blackbox_pipe.predict_proba(X_test)[:, 1]
     p_gb = glassbox_pipe.predict_proba(X_test)[:, 1]
@@ -1033,12 +1033,20 @@ def run_praxis_audit(
     )
 
     # 3. Lokale & globale TreeSHAP-Zerlegung inkl. exakter Summenprobe
+    # Hinweis: Dense-Konvertierung & 3D-Guard für RandomForestClassifier (liefert 2 Klassen)
     prep, clf = blackbox_pipe.named_steps["prep"], blackbox_pipe.named_steps["clf"]
-    explainer = shap.TreeExplainer(
-        clf, prep.transform(X_train), model_output="probability"
-    )
-    sv = explainer.shap_values(prep.transform(X_test))
-    base_val = float(np.mean(explainer.expected_value))
+    X_tr_enc = prep.transform(X_train)
+    X_te_enc = prep.transform(X_test)
+    if hasattr(X_tr_enc, "toarray"):
+        X_tr_enc, X_te_enc = X_tr_enc.toarray(), X_te_enc.toarray()
+    explainer = shap.TreeExplainer(clf, X_tr_enc, model_output="probability")
+    sv = explainer.shap_values(X_te_enc)
+    if isinstance(sv, list):
+        sv = sv[1]
+    elif np.ndim(sv) == 3:
+        sv = sv[:, :, 1]
+    ev = explainer.expected_value
+    base_val = float(ev[1] if np.ndim(ev) > 0 and len(ev) > 1 else np.mean(ev))
     assert np.allclose(base_val + sv.sum(axis=1), p_bb, atol=1e-5)
 
     # 4. Gruppen-Fairness-Audit bei Entscheidungsschwelle tau
@@ -1046,7 +1054,7 @@ def run_praxis_audit(
     gruppen = [("Gruppe_A_Pruefgruppe", group_mask_test), ("Gruppe_B_Referenz", ~group_mask_test)]
     for name, mask in gruppen:
         y_hat = (p_bb[mask] >= tau).astype(int)  # 1 = Risiko-Warnung / Ablehnung
-        tn, fp, fn, tp = confusion_matrix(y_test[mask], y_hat).ravel()
+        tn, fp, fn, tp = confusion_matrix(y_test[mask], y_hat, labels=[0, 1]).ravel()
         fairness_rows.append({
             "gruppe": name, "n": int(mask.sum()), "basisrate": round(float(y_test[mask].mean()), 3),
             "bewilligung": round(float((y_hat == 0).mean()), 3),  # 1. Demographic Parity
@@ -1224,7 +1232,7 @@ Schöner Gesamtbogen über den Kurs: Part I (Daten & unüberwachtes Lernen), Par
 
 <!-- bibliography -->
 
-### Kommentierte Leseempfehlungen & weitere Links
+### Kommentierte Leseempfehlungen
 
 - **Christoph Molnar (2025):** *Interpretable Machine Learning: A Guide for Making Black Box Models Explainable* (3. Aufl.) [@molnar2025iml] · [Kostenfreie Online-Vollversion (`christophm.github.io/interpretable-ml-book`)](https://christophm.github.io/interpretable-ml-book/). Das klarste, durchgehend frei im Browser lesbare Standardwerk zu Glass-Box-Modellen, Permutation Importance, LIME, SHAP und kontrafaktischen Erklärungen.
 - **Cynthia Rudin (2019):** *Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead*, Nature Machine Intelligence 1(5), 206–215 [@rudin2019stop] · [Verlagslink (DOI: `10.1038/s42256-019-0048-x`)](https://doi.org/10.1038/s42256-019-0048-x) · [Kostenfreier Open-Access-Volltext auf arXiv (`1811.10154`)](https://arxiv.org/abs/1811.10154). Pointierter Grundsatzartikel, warum auf strukturierten Hochrisiko-Tabellen stets zuerst ein transparentes Modell geprüft werden muß.

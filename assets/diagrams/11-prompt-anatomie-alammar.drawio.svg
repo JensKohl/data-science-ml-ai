@@ -41,18 +41,18 @@
   <rect x="788" y="68" width="266" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
   <text x="800" y="92.0" font-size="13.4" font-weight="500" fill="#334155" text-anchor="start">Legt Fachperspektive,</text>
   <text x="800" y="111.5" font-size="13.4" font-weight="500" fill="#334155" text-anchor="start">Sprachniveau &amp; Stil fest.</text>
-  <rect x="66" y="131" width="198" height="56" rx="8" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/>
+  <rect x="66" y="131" width="198" height="56" rx="8" fill="#5b4b8a" stroke="#5b4b8a" stroke-width="0"/>
   <text x="165" y="164.0" font-size="13.8" font-weight="700" fill="#ffffff" text-anchor="middle">2 · Harte Grenzen</text>
-  <rect x="272" y="131" width="488" height="56" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <rect x="272" y="131" width="488" height="56" rx="8" fill="#f2effa" stroke="#5b4b8a" stroke-width="1.5"/>
   <text x="285" y="155.0" font-size="13.4" font-weight="600" fill="#0f172a" text-anchor="start">„Nutze nur &lt;quelle&gt;. Fehlt ein Beleg, antworte:</text>
   <text x="285" y="174.5" font-size="13.4" font-weight="600" fill="#0f172a" text-anchor="start">‚Nicht in den Quellen belegt.‘“</text>
   <line x1="762" y1="159.0" x2="786" y2="159.0" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
   <rect x="788" y="131" width="266" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
   <text x="800" y="155.0" font-size="13.4" font-weight="500" fill="#334155" text-anchor="start">Stoppt den Rate-Zwang</text>
-  <text x="800" y="174.5" font-size="13.4" font-weight="500" fill="#334155" text-anchor="start">(Boundaries).</text>
-  <rect x="66" y="194" width="198" height="56" rx="8" fill="#5b4b8a" stroke="#5b4b8a" stroke-width="0"/>
+  <text x="800" y="174.5" font-size="13.4" font-weight="500" fill="#334155" text-anchor="start">(Guardrails / Boundaries).</text>
+  <rect x="66" y="194" width="198" height="56" rx="8" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
   <text x="165" y="227.0" font-size="13.8" font-weight="700" fill="#ffffff" text-anchor="middle">3 · Beispiele (Few-Shot)</text>
-  <rect x="272" y="194" width="488" height="56" rx="8" fill="#f2effa" stroke="#5b4b8a" stroke-width="1.5"/>
+  <rect x="272" y="194" width="488" height="56" rx="8" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="1.5"/>
   <text x="285" y="218.0" font-size="13.4" font-weight="600" fill="#0f172a" text-anchor="start">„✅ GUT: ‚96,5 % Accuracy [Quelle 2]‘</text>
   <text x="285" y="237.5" font-size="13.4" font-weight="600" fill="#0f172a" text-anchor="start">❌ SCHLECHT: ‚Studien zeigen gute Werte‘“</text>
   <line x1="762" y1="222.0" x2="786" y2="222.0" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>

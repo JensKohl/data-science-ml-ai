@@ -4,10 +4,10 @@ order: 13
 act: 4
 title: "Reinforcement Learning"
 subtitle: "Von Spielen zu Reasoning-Modellen"
-leitfrage: "Wie lernen Systeme selbstständig durch Ausprobieren, Belohnung und Feedback? Wieso ist das relevant für LLMs? Was sind die Vor- und Nachteile von RL?"
+leitfrage: "Wie lernen Systeme selbständig durch Ausprobieren, Belohnung und Feedback? Wieso ist das relevant für LLMs? Was sind die Vor- und Nachteile von RL?"
 duration: "90 Min"
 hasSlides: true
-maxSlides: 42
+maxSlides: 46
 maxMinutes: 92
 status: "ready"
 ---
@@ -528,8 +528,9 @@ Erklären Sie Q-Divergenz in einem Satz: weil das Netz beim Bootstrapping seine 
 
 ### Case Study A: Reinforcement Learning mit *Sonic the Hedgehog 2* (CNN und PPO)
 
-:::slides-only{layout="section" minutes="0.5" subtitle="Klassisches Deep RL in Aktion: Von rohen Spielpixeln über NatureCNN und PPO bis zum Level-Durchlauf"}
-### Case Study A: *Sonic the Hedgehog 2* (CNN + PPO)
+:::slides-only{layout="section" minutes="0.5"}
+# 2b. Case Study A: Sonic 2
+## Klassisches Deep RL: Rohpixel, NatureCNN, PPO & Reward Shaping
 <!-- notes -->
 Wir runden klassisches Deep RL nun zuerst mit unserer großen Praxis-Fallstudie ab, bevor wir im zweiten Teil zu Reinforcement Learning für große Sprachmodelle wechseln.
 :::
@@ -547,7 +548,7 @@ Das Open-Source-Repository [`JensKohl/Sonic2_ReinforcementLearning`](https://git
 
 *Abbildung 6: Zusammenspiel von 4 gestapelten RGB-Frames, NatureCNN (Brücke zu VL 08), Actor- und Critic-Kopf, dem zentralen Rollout-Buffer (über 8 parallele Umgebungen) und dem PPO-Clipping-Update in `Sonic2_ReinforcementLearning` [@kohl2026sonic2]. Eigene Darstellung.*
 
-**So arbeitet der PPO-Algorithmus am konkreten Sonic-Beispiel:** In **Phase 1 (Spielen & Sammeln)** laufen **8 Sonic-Emulatoren parallel**. Die 8 parallele Emulatoren erhöhen den **Durchsatz** (8 Kerne sammeln Spielschritte rund 8× schneller, was bei ~10 Mio. Schritten entscheidend ist) und die  **Trainingsstabilität**: Ein einzelner Emulator liefert Dutzende fast identischer Einzelbilder hintereinander, während 8 unabhängige Spielstände gleichzeitig für deutlich vielfältigere, weniger korrelierte Erfahrungen im Trainings-Batch sorgen. Das gemeinsame **NatureCNN** (aus Vorlesung 08) komprimiert die 4 gestapelten RGB-Bilder auf wesentliche Spielmerkmale (Plattformen, Gegner, Ringe, Rampen). Darauf sitzen zwei Köpfe: Der **Actor** berechnet die Wahrscheinlichkeiten der 10 Züge und wählt eine Aktion; der **Critic** schätzt den **State Value** $V(S_t)$, also wie viel Gesamtbelohnung ab diesem Spielbild durchschnittlich noch zu erwarten ist. Für **jeden einzelnen Spielschritt und jedes Environment** legt Phase 1 ein 6er-Tupel im **Rollout-Buffer** ab: aktueller Zustand $S_t$, gewählte Aktion $A_t$, **Log-Wahrscheinlichkeit** $\log \pi_\theta(A_t \mid S_t)$ (die logarithmierte Wahrscheinlichkeit, mit der der Actor diesen Zug gewählt hat; sie dient später als Vergleichsbasis gegen zu große Politik-Sprünge), sofortiger Reward $r_t$, **State Value** $V(S_t)$ und das `Done`-Flag (ob die Episode endete). Sobald der Buffer voll ist, startet **Phase 2 (Lernen)**: Über **GAE** (*Generalized Advantage Estimation*) rechnet der Algorithmus für jeden gespeicherten Schritt zurück, ob der gewählte Zug besser oder schlechter war als vom Critic erwartet ($\hat{A}_t > 0$ oder $< 0$). Anschließend aktualisiert `PPOAlgo.update()` das Netz in 4 Mini-Batch-Epochen mit **PPO-Clipping** ($\varepsilon = 0{,}2$) und einem kleinen **Entropie-Bonus** (`ent_coef = 0.02`, der Exploration offen hält), bevor der Buffer geleert wird und die nächste Spielrunde beginnt.
+**So arbeitet der PPO-Algorithmus am konkreten Sonic-Beispiel:** In **Phase 1 (Spielen & Sammeln)** laufen **8 Sonic-Emulatoren parallel**. Die 8 parallelen Emulatoren erhöhen den **Durchsatz** (8 Kerne sammeln Spielschritte rund 8× schneller, was bei ~10 Mio. Schritten entscheidend ist) und die **Trainingsstabilität**: Ein einzelner Emulator liefert Dutzende fast identischer Einzelbilder hintereinander, während 8 unabhängige Spielstände gleichzeitig für deutlich vielfältigere, weniger korrelierte Erfahrungen im Trainings-Batch sorgen. Das gemeinsame **NatureCNN** (aus Vorlesung 08) komprimiert die 4 gestapelten RGB-Bilder auf wesentliche Spielmerkmale (Plattformen, Gegner, Ringe, Rampen). Darauf sitzen zwei Köpfe: Der **Actor** berechnet die Wahrscheinlichkeiten der 10 Züge und wählt eine Aktion; der **Critic** schätzt den **State Value** $V(S_t)$, also wie viel Gesamtbelohnung ab diesem Spielbild durchschnittlich noch zu erwarten ist. Für **jeden einzelnen Spielschritt und jedes Environment** legt Phase 1 ein 6er-Tupel im **Rollout-Buffer** ab: aktueller Zustand $S_t$, gewählte Aktion $A_t$, **Log-Wahrscheinlichkeit** $\log \pi_\theta(A_t \mid S_t)$ (die logarithmierte Wahrscheinlichkeit, mit der der Actor diesen Zug gewählt hat; sie dient später als Vergleichsbasis gegen zu große Politik-Sprünge), sofortiger Reward $r_t$, **State Value** $V(S_t)$ und das `Done`-Flag (ob die Episode endete). Sobald der Buffer voll ist, startet **Phase 2 (Lernen)**: Über **GAE** (*Generalized Advantage Estimation*) rechnet der Algorithmus für jeden gespeicherten Schritt zurück, ob der gewählte Zug besser oder schlechter war als vom Critic erwartet ($\hat{A}_t > 0$ oder $< 0$). Anschließend aktualisiert `PPOAlgo.update()` das Netz in 4 Mini-Batch-Epochen mit **PPO-Clipping** ($\varepsilon = 0{,}2$) und einem kleinen **Entropie-Bonus** (`ent_coef = 0.02`, der Exploration offen hält), bevor der Buffer geleert wird und die nächste Spielrunde beginnt.
 
 :::slides-only{minutes="2" subtitle="Problemstellung und gezielte Komplexitätsreduktion bei Sonic the Hedgehog 2"}
 ### Case Study A: Kann eine KI *Sonic 2* eigenständig spielen?
@@ -754,8 +755,9 @@ Spielen Sie das Erfolgs-Video groß und mittig ab und leiten Sie danach nahtlos 
 
 ### Weight-Level Self-Improvement: Reinforcement Learning für LLMs & Reasoning-Modelle
 
-:::slides-only{layout="section" minutes="0.5" subtitle="Wie Reinforcement Learning aus Text-Fortsetzern ausgerichtete Assistenten und Reasoning-Modelle macht"}
-### Reinforcement Learning für LLMs &amp; Weight-Level RSI
+:::slides-only{layout="section" minutes="0.5"}
+# 3. RL für LLMs & Weight-Level RSI
+## RLHF (PPO), DPO, STaR, GRPO/RLVR & Model Collapse
 <!-- notes -->
 Überleitung zum zweiten großen Schwerpunkt der Vorlesung: vom Videospiel-Agenten zum Post-Training moderner Sprachmodelle.
 :::
@@ -901,6 +903,7 @@ Was aber, wenn wir wollen, daß ein Modell **aktiv neue Denkwege ausprobiert** u
    - GRPO beantwortet die Frage *„Wie updaten wir die Gewichte ohne teures Critic-Netz?“*: Gegenüber PPO spart GRPO den größten Speicherfresser ein, nämlich das zweite vollständige Sprachmodell als Critic. Stattdessen erzeugt die Policy zu jedem Prompt eine **Gruppe aus $G$ Antworten** ($o_1, \dots, o_G$), bewertet alle $G$ per Verifier und berechnet den relativen Vorteil jeder Antwort schlicht im Vergleich zu ihrem eigenen Gruppendurchschnitt $\mu_r$ und der Gruppenstreuung $\sigma_r$:
      $$A_i = \frac{r_i - \mu_r}{\sigma_r + \varepsilon}$$
    - Richtige Antworten innerhalb der Gruppe erhalten $A_i > 0$ (ihre Token-Wahrscheinlichkeiten steigen), falsche Antworten erhalten $A_i < 0$ (ihre Wahrscheinlichkeiten sinken), gebremst durch eine KL-Strafe gegen das eingefrorene Referenzmodell $\pi_{\text{ref}}$.
+   - **Die GRPO-Null-Varianz-Falle:** Sind alle $G$ Antworten einer Gruppe gleichzeitig richtig ($r_i = 1$) oder gleichzeitig falsch ($r_i = 0$), gilt $\sigma_r = 0 \Rightarrow A_i = 0$, so daß der Prompt in diesem Schritt überhaupt kein Lernsignal liefert. Praktische Implementierungen überspringen solche Gruppen gezielt (`if float(r_std) < 1e-5: continue`), weshalb Aufgaben mittlerer Schwierigkeit den größten Lernfortschritt treiben.
    - **Der Durchbruch hinter *DeepSeek-R1*:** Kombiniert man die Belohnungsquelle **RLVR** mit dem Algorithmus **GRPO**, entdecken große Modelle ganz ohne vorgegebene menschliche Denkmuster plötzlich eigenes **Test-Time Compute**: Sie beginnen selbständig länger nachzudenken, Zwischenergebnisse zu prüfen und sich bei Fehlern mitten im Gedankengang zu korrigieren [@guo2025deepseekr1; @raschka2025reasoning].
 
 ![Ablauf von GRPO und RLVR ohne Critic-Netz](/diagrams/13-grpo-rlvr.drawio.svg)
@@ -967,22 +970,23 @@ Diese Grafik verbindet VL 12 (RSI-Landkarte) und VL 13 (RLVR) zu einer nüchtern
 
 *Stufe 2/3: Case Study B: Echtes Mini-RLVR / GRPO auf `Qwen3-0.6B-Base` (Ergänzung zu Case Study A: Sonic 2 oben)*
 
-:::slides-only{layout="section" minutes="0.5" subtitle="Weight-Level RSI live im Code: Unser eigenes Sprachmodell Qwen3-0.6B-Base lernt per GRPO und Python-Verifier"}
-### Case Study B: Mini-RLVR / GRPO auf `Qwen3-0.6B-Base`
+:::slides-only{layout="section" minutes="0.5"}
+# 4. Case Study B: Mini-RLVR / GRPO
+## Weight-Level RSI live auf Qwen3-0.6B-Base (Arithmetik & Text→JSON)
 <!-- notes -->
 Nach Case Study A (Sonic 2 auf rohen Spielpixeln) zeigen wir nun echtes Online-RLVR/GRPO auf unserem aus VL 10 bekannten Sprachmodell Qwen3-0.6B-Base.
 :::
 
 ### Case Study B: Echtes Mini-RLVR / GRPO auf `Qwen3-0.6B-Base` (Arithmetik & Text→JSON)
 
-Nachdem **Case Study A** oben klassisches Deep RL auf rohen Spielpixeln (*Sonic 2* mit CNN + PPO) gezeigt hat, erleben wir **Weight-Level Self-Improvement (Ebene 2)** nun direkt auf einem echten Sprachmodell: Wir führen ein vollständig reproduzierbares **GRPO- / RLVR-Experiment** auf genau jenem offenen Basismodell durch, das Sie bereits aus [Vorlesung 10](/10-sequenzen-transformer-llm/) kennen: **`Qwen/Qwen3-0.6B-Base`** (`596 Mio.` Parameter, Apache 2.0 [@yang2025qwen3]). Der gesamte Code steht Ihnen als eigenständiges, sofort ausführbares **`uv`-Beispielprojekt unter `examples/qwen3_lora_rlvr/`** (inkl. schnellem Offline-Selbsttest `uv run train_rlvr.py --mode selftest` und 3-stufiger Gerätewahl `cuda → mps → cpu`, ausgekoppelt aus `assets/figures/src/run_13_qwen3_rlvr.py`) zur Verfügung.
+Nachdem **Case Study A** oben klassisches Deep RL auf rohen Spielpixeln (*Sonic 2* mit CNN + PPO) gezeigt hat, erleben wir **Weight-Level Self-Improvement (Ebene 2)** nun direkt auf einem echten Sprachmodell: Wir führen ein vollständig reproduzierbares **GRPO- / RLVR-Experiment** auf genau jenem offenen Basismodell durch, das Sie bereits aus [Vorlesung 10](/10-sequenzen-transformer-llm/) kennen: **`Qwen/Qwen3-0.6B-Base`** (`596 Mio.` Parameter, Apache 2.0 [@yang2025qwen3]). Der gesamte Code steht Ihnen als eigenständiges, sofort ausführbares **`uv`-Beispielprojekt unter `examples/qwen3_lora_rlvr/train_rlvr.py`** (inkl. schnellem Offline-Selbsttest `uv run train_rlvr.py --mode selftest` und 3-stufiger Gerätewahl `cuda → mps → cpu`; synchronisierte Kopie für die Kurserzeugung unter `assets/figures/src/run_13_qwen3_rlvr.py`) zur Verfügung.
 
 Um zu zeigen, daß RLVR weit mehr kann als bloße Rechentricks, trainieren und prüfen wir das Modell gleichzeitig auf **zwei alltagsnahen, deterministisch verifizierbaren Domänen** mit streng getrenntem Train-/Test-Split (**88 Trainingsaufgaben** und **40 ungesehene Testaufgaben**, jeweils 44 Training / 20 Test pro Domäne):
 1. **Domäne 1 (Mehrstufige Arithmetik, Punkt-vor-Strich & Klammern):** Aufgaben im Stil `a + b * c`, `(a + b) * c` oder `a * b - c`, einzutragen in `<answer>ZAHL</answer>` (direkter Anschluß an das `3 + 4 · 2`-Beispiel aus Vorlesung 12).
-2. **Domäne 2 (Alltags-Kalender-Assistent, Freitext → strukturiertes JSON):** Stellen Sie sich einen digitalen Kalender-Assistenten vor (direkte Brücke zu den Agenten-Tools aus Vorlesung 12): Eine Nutzerin tippt eine freie Terminnotiz wie *„Bitte trage am Dienstag um 14:30 Uhr das Treffen in Raum 204 ein.“* Damit eine Kalender-App den Termin automatisch speichern kann, muß das Sprachmodell **Zero-Shot** exakt die drei Felder `tag`, `uhrzeit` (`HH:MM`, ohne Zusatz wie `„Uhr“`) und `ort` als maschinenlesbares JSON ausgeben: `{"tag": "Dienstag", "uhrzeit": "14:30", "ort": "Raum 204"}`. **Woher stammen diese Texte?** Sie werden in unserem Skript `run_13_qwen3_rlvr.py` gezielt aus 6 natürlichen deutschen Termin-Vorlagen, 5 Wochentagen, 8 Uhrzeiten und 10 Orten synthetisch erzeugt, damit jedes Feld eindeutig im Satz steht und ein kurzes Python-Skript (`json.loads`) zu 100 % objektiv prüfen kann, ob Format und alle drei Werte stimmen!
+2. **Domäne 2 (Alltags-Kalender-Assistent, Freitext → strukturiertes JSON):** Ein digitaler Kalender-Assistent soll freie deutsche Terminnotizen zuverlässig in strukturierte Einträge übersetzen (direkte Brücke zu den Agenten-Tools aus Vorlesung 12). Aus einer Notiz wie *„Bitte trage am Dienstag um 14:30 Uhr das Treffen in Raum 204 ein.“* extrahiert das Sprachmodell **Zero-Shot** exakt die drei Felder `tag`, `uhrzeit` (`HH:MM`, ohne Zusatz wie *„Uhr“*) und `ort` als maschinenlesbares JSON: `{"tag": "Dienstag", "uhrzeit": "14:30", "ort": "Raum 204"}`. Die Terminnotizen werden in unserem Skript `examples/qwen3_lora_rlvr/train_rlvr.py` (synchronisierte Kopie in `assets/figures/src/run_13_qwen3_rlvr.py`) programmatisch aus 6 natürlichen deutschen Vorlagen, 5 Wochentagen, 8 Uhrzeiten und 10 Orten erzeugt. So steht jedes Feld eindeutig im Satz, und ein kurzes Python-Skript (`json.loads`) prüft zu 100 % objektiv, ob Format und alle drei Werte stimmen.
 
 :::vertiefung{title="Einblick in den Datensatz: Aufbau & konkrete Beispiele der 88 Trainings- und 40 Testaufgaben"}
-Das Skript `assets/figures/src/run_13_qwen3_rlvr.py` erzeugt mit festem Zufalls-Seed (`seed = 42`) jeweils 64 eindeutige Aufgaben pro Domäne und trennt sie strikt ohne Überlappung in **44 Trainings- und 20 Testaufgaben je Domäne** (`88 Train / 40 Test`):
+Das Skript `examples/qwen3_lora_rlvr/train_rlvr.py` (synchronisierte Kopie in `assets/figures/src/run_13_qwen3_rlvr.py`) erzeugt mit festem Zufalls-Seed (`seed = 42`) jeweils 64 eindeutige Aufgaben pro Domäne und trennt sie strikt ohne Überlappung in **44 Trainings- und 20 Testaufgaben je Domäne** (`88 Train / 40 Test`):
 - **Beispiele aus den 44 Arithmetik-Trainingsaufgaben:**
   - `Berechne 10 + 6 * 7 und schreibe das Endergebnis genau im Format <answer>ZAHL</answer>.` → Soll: `52`
   - `Berechne 3 * 6 - 8 und schreibe das Endergebnis genau im Format <answer>ZAHL</answer>.` → Soll: `10`
@@ -1013,7 +1017,7 @@ kl = torch.exp(ref_lp - cur_lp) - (ref_lp - cur_lp) - 1.0
 loss = -(adv * seq_lp).mean() + kl_beta * kl.mean()  # Policy-Gradient + KL-Bremse
 ```
 
-Als **Kontroll-Experiment für Reward Hacking** starten wir exakt denselben GRPO-Lauf ein zweites Mal mit einem **schlampigen Proxy-Verifier**, der bereits den vollen Reward `1,0` für bloßes kurzes Format (`<answer>ZAHL</answer>` oder syntaktisches `{...}`) vergibt, ohne den inhaltlichen Wert zu prüfen.
+Als **Kontroll-Experiment für Reward Hacking** starten wir den GRPO-Lauf ein zweites Mal (mit leicht gelockerter KL-Bremse $\beta = 0{,}02$ statt $0{,}05$, damit der Hacking-Effekt bereits in 12 Updates voll sichtbar wird) mit einem **schlampigen Proxy-Verifier**, der bereits den vollen Reward `1,0` für bloßes kurzes Format (`<answer>ZAHL</answer>` oder syntaktisches `{...}`) vergibt, ohne den inhaltlichen Wert zu prüfen.
 
 #### Echte Meßergebnisse (Vorher vs. Nachher auf 40 ungesehenen Testaufgaben)
 
@@ -1043,7 +1047,7 @@ Besonders lehrreich ist der doppelte Befund: Beim Kalender-Assistenten beseitigt
 
 ![Echte Meßergebnisse von GRPO/RLVR auf Qwen3-0.6B-Base](/figures/13-qwen3-rlvr-ergebnisse.png)
 
-*Abbildung 10: Reale, reproduzierbare Meßwerte von `Qwen3-0.6B-Base` vor und nach LoRA-GRPO/RLVR auf 40 ungesehenen Testaufgaben (20 Arithmetik + 20 Text→JSON) im Vergleich zum Proxy-Verifier (`assets/figures/src/run_13_qwen3_rlvr.py`). Eigene Messung.*
+*Abbildung 10: Reale, reproduzierbare Meßwerte von `Qwen3-0.6B-Base` vor und nach LoRA-GRPO/RLVR auf 40 ungesehenen Testaufgaben (20 Arithmetik + 20 Text→JSON) im Vergleich zum Proxy-Verifier (`examples/qwen3_lora_rlvr/train_rlvr.py`, synchronisierte Kopie in `assets/figures/src/run_13_qwen3_rlvr.py`). Eigene Messung.*
 
 #### Nüchterne Einordnung: Was ein 0,6B-Modell real lernt und was nicht
 
@@ -1131,7 +1135,7 @@ loss.backward()
 
 > **Kernaussage:** Die gesamte Mechanik hinter modernen Reasoning-Modellen paßt in rund ein Dutzend verständliche Zeilen PyTorch [@shao2024deepseekmath; @guo2025deepseekr1]!
 <!-- notes -->
-Verweisen Sie auf `assets/figures/src/run_13_qwen3_rlvr.py` und das Übungs-Notebook: jede Zeile ist 100 % reproduzierbar und nachvollziehbar.
+Verweisen Sie auf `examples/qwen3_lora_rlvr/train_rlvr.py` (synchronisierte Kopie in `assets/figures/src/run_13_qwen3_rlvr.py`) und das Übungs-Notebook: jede Zeile ist 100 % reproduzierbar und nachvollziehbar.
 :::
 
 :::slides-only{minutes="2.5" subtitle="Reale Vorher-/Nachher-Messung auf 40 ungesehenen Testaufgaben (sauberer vs. Proxy-Verifier)"}
@@ -1278,11 +1282,18 @@ Nehmen Sie sich für diese Schlußgrafik bewußt 2 Minuten Zeit; im Webbuch hat 
 </div>
 <div class="ml-stack">
 <div class="ml-card">
+<strong>Ausblick: Drei offene Forschungsfronten</strong>
+<ul>
+<li><strong>Embodied AI:</strong> Vision-Language-Action-Modelle verbinden Sprache, Vision &amp; RL für physische Roboter.</li>
+<li><strong>Test-Time Compute:</strong> Selbstverifizierende Agenten kombinieren Werkzeuge (VL 12) mit RLVR (VL 13).</li>
+<li><strong>Scalable Oversight:</strong> Menschliche Aufsicht &amp; Verifikation für schwer prüfbare Lösungen.</li>
+</ul>
+</div>
+<div class="ml-card">
 <strong>Konkret weiterlernen</strong>
 <ul>
 <li><strong>Webbuch-Abschlußseite:</strong> 13-Wochen-Landkarte &amp; <strong>Gesamtkurs-Selbsttest (VL 01–13)</strong>.</li>
-<li><strong>Kurs-Anhänge A–D:</strong> Python/<code>uv</code>, Mathematik, Zeitreihen &amp; <strong>Semesterprojekt</strong>.</li>
-<li><strong>Standardwerke &amp; Code:</strong> Sutton &amp; Barto [@sutton2018rl], Silver [@silver2015lectures], Raschka [@raschka2025reasoning], <code>best-of-ml-python</code>.</li>
+<li><strong>Kurs-Anhänge &amp; Werke:</strong> Python/<code>uv</code>, Mathe, Zeitreihen; Sutton &amp; Barto [@sutton2018rl], Silver [@silver2015lectures], Raschka [@raschka2025reasoning].</li>
 </ul>
 </div>
 </div>
@@ -1343,7 +1354,7 @@ Runder Schlußakkord für die gesamte Vorlesungsreihe; danach folgen automatisch
 
 <!-- bibliography -->
 
-### Kommentierte Leseempfehlungen & weitere Links
+### Kommentierte Leseempfehlungen
 
 - **Standardwerke & historische Fundamente des Reinforcement Learning:**
   - Sutton & Barto (2018): *Reinforcement Learning: An Introduction* (2. Aufl., Open Access) [@sutton2018rl]: das unverzichtbare Standardlehrbuch für alle, die RL-Intuition und Mathematik sauber von Grund auf verstehen möchten.

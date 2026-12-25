@@ -45,7 +45,7 @@ def _(mo):
 
         Erkunden Sie im ersten Abschnitt auf echten Testvorhersagen unserer beiden Praxisdatensätze
         (**Notaufnahme-Triage** aus Vorlesung 05 sowie **Bank-Direktmarketing** ohne Data Leakage), wie der
-        **Entscheidungsschwellenwert $t$** die Konfusionsmatrix, Recall, Precision und die ökonomischen
+        **Entscheidungsschwellenwert $\tau$** die Konfusionsmatrix, Recall, Precision und die ökonomischen
         Gesamtkosten verändert. Prüfen Sie im zweiten Abschnitt über **natürliche Häufigkeiten**
         (Gigerenzer & Hoffrage, 1995), warum selbst ein „99 %-genauer“ Test bei seltenen Ereignissen
         überwiegend Fehlalarme auslöst (**Prävalenz-Falle**).
@@ -116,7 +116,7 @@ def _(mo):
         value="1. Notaufnahme-Triage (1.324 Patienten, 40,4 % stationär)",
         label="Praxis-Datensatz",
     )
-    thr_slider = mo.ui.slider(0.05, 0.85, value=0.50, step=0.01, label="Entscheidungsschwellenwert t")
+    thr_slider = mo.ui.slider(0.05, 0.85, value=0.50, step=0.01, label="Entscheidungsschwellenwert τ")
     cost_ratio_slider = mo.ui.slider(2, 15, value=10, step=1, label="Klinik: Mindest-Recall-Stufe | Bank: Ertrag / Anruf")
     preset_select = mo.ui.dropdown(
         options={
@@ -155,8 +155,8 @@ def _(
     is_kh = ds_select.value == "kh"
     y_cur = y_te if is_kh else yb_te
     p_cur = probs_kh if is_kh else probs_bm
-    t = thr_slider.value
-    preds = (p_cur >= t).astype(int)
+    tau = thr_slider.value
+    preds = (p_cur >= tau).astype(int)
     tn, fp, fn, tp = confusion_matrix(y_cur, preds).ravel()
     rec = tp / (tp + fn) * 100
     prec = tp / max(tp + fp, 1) * 100
@@ -167,7 +167,7 @@ def _(
 
     if is_kh:
         target_rec = 55.0 + ratio * 2.5
-        status = "erreicht" if rec >= target_rec else "noch nicht erreicht (Schwelle t senken!)"
+        status = "erreicht" if rec >= target_rec else "noch nicht erreicht (Schwelle τ senken!)"
         summary = f"Klinisches Ziel (`Recall ≥ {target_rec:.1f} %`): **{status}** · Übersehene Notfälle: **`{fn}` von `535`**"
     else:
         call_cost = 8
@@ -179,7 +179,7 @@ def _(
         mo.hstack([ds_select, thr_slider, cost_ratio_slider]),
         mo.md(
             f"""
-            **Ergebnis bei Schwelle $t = {t:.2f}$:** `TP = {tp}` | `FN = {fn}` | `FP = {fp}` | `TN = {tn}`  
+            **Ergebnis bei Schwelle $\\tau = {tau:.2f}$:** `TP = {tp}` | `FN = {fn}` | `FP = {fp}` | `TN = {tn}`  
             **Recall:** `{rec:.1f} %` · **Precision:** `{prec:.1f} %` · **Accuracy:** `{acc:.1f} %` · **ROC-AUC:** `{roc_v:.3f}` · **PR-AUC:** `{pr_v:.3f}`  
             {summary}
             """

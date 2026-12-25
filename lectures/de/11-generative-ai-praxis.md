@@ -16,10 +16,10 @@ status: "ready"
 
 *Stufe 1: Einstieg*
 
-Fast jede Studentin und jeder Student nutzt heute täglich Sprachmodelle wie ChatGPT, Claude oder Gemini sowie Bildgeneratoren wie Midjourney, Flux, Stable Diffusion, DALL-E oder Google Nano Banana zum Schreiben, Programmieren, Zusammenfassen oder Gestalten. Genau darin liegt neben enormen Chancen auch eine trügerische Gefahr: Weil die Antworten grammatikalisch makellos, höflich und flüssig klingen, verwechseln wir **sprachliche Eleganz** leicht mit **fachlicher Verläßlichkeit**. In **[Vorlesung 10](/10-sequenzen-transformer-llm/)** haben wir in das Innere eines modernen Sprachmodells am Beispiel von `Qwen3-0.6B` geblickt und gesehen, was im Inneren wirklich passiert: Ein LLM ist keine geprüfte Nachschlage-Datenbank für Fakten (wie ein Lexikon oder eine SQL-Datenbank), sondern eine statistische Vorhersagemaschine für das nächste Token [@yang2025qwen3; @alammar2024llms].
+Fast jede Studentin und jeder Student nutzt heute täglich Sprachmodelle wie ChatGPT, Claude oder Gemini sowie Bildgeneratoren wie Midjourney, Flux, Stable Diffusion, DALL-E oder Google Nano Banana (Gemini-Bildmodell) zum Schreiben, Programmieren, Zusammenfassen oder Gestalten. Genau darin liegt neben enormen Chancen auch eine trügerische Gefahr: Weil die Antworten grammatikalisch makellos, höflich und flüssig klingen, verwechseln wir **sprachliche Eleganz** leicht mit **fachlicher Verläßlichkeit**. In **[Vorlesung 10](/10-sequenzen-transformer-llm/)** haben wir in das Innere eines modernen Sprachmodells am Beispiel von `Qwen3-0.6B` geblickt und gesehen, was im Inneren wirklich passiert: Ein LLM ist keine geprüfte Nachschlage-Datenbank für Fakten (wie ein Lexikon oder eine SQL-Datenbank), sondern eine statistische Vorhersagemaschine für das nächste Token [@yang2025qwen3; @alammar2024llms].
 
 In dieser elften Vorlesung betrachten wir die **Praxis generativer KI für Texte und Bilder** in **zwei vollständig in sich geschlossenen, symmetrischen Hauptblöcken**:
-1. **Hauptblock I: Text-LLMs in der Praxis (nahtloser Anschluß an [VL 10](/10-sequenzen-transformer-llm/)):** Erst schauen wir uns genau an, in welcher Lebenszyklus-Phase welche systematischen Herausforderungen entstehen (insbesondere warum Halluzinationen auch ohne Zufalls-Sampling bei Temperatur $T = 0$ auftreten), danach setzen wir gezielt die beiden Praxis-Hebel **Prompt Engineering** und **Grounding (Wissensanbindung & Ontologien)** an und überprüfen ihre Wirkung unmittelbar in **Case Study Teil A** (reales **4-Stufen-Grounding-Experiment** auf `Qwen3-0.6B` mit interaktivem Explorer).
+1. **Hauptblock I: Text-LLMs in der Praxis (nahtloser Anschluß an [VL 10](/10-sequenzen-transformer-llm/)):** Erst schauen wir uns genau an, in welcher Lebenszyklus-Phase welche systematischen Herausforderungen entstehen (insbesondere warum Halluzinationen auch ohne Zufalls-Sampling bei Temperatur $T = 0$ auftreten). Danach setzen wir gezielt die beiden Praxis-Hebel **Prompt Engineering** und **Grounding (Wissensanbindung & Ontologien)** an und überprüfen ihre Wirkung unmittelbar in **Case Study Teil A** (reales **4-Stufen-Grounding-Experiment** auf `Qwen3-0.6B` mit interaktivem Explorer).
 2. **Hauptblock II: Bild-GenAI & Diffusion im Detail:** Von den Vorläufern (GANs und Neural Style Transfer am Lindauer Hafen) über alle vier Phasen moderner **Diffusionsmodelle** (Latent Space, Training, Inferenz, U-Net vs. Diffusion Transformer), strukturiertes Bild-Prompting und **systematische Herausforderungen von Diffusionsmodellen** bis unmittelbar zu **Case Study Teil B** (echtes PyTorch-**2D-DDPM**, Bild-Noise-Schedule und interaktives Diffusions-Labor).
 
 Am Schluß führen wir beide Welten gemeinsam bei **Recht, Urheberrecht, Kennzeichnungspflichten (Art. 50 EU AI Act / Wasserzeichen / C2PA)**, einer nüchternen **Gesamtbilanz** und dem Ausblick auf **[Vorlesung 12 (*Agentic AI*)](/12-agentic-ai/)** zusammen.
@@ -123,7 +123,7 @@ Machen Sie früh klar: Ein häufiger Fehler in Unternehmen ist es, ein LLM mit F
 *Stufe 2 & 3: Vertiefung und Anwendung (Text-Modelle)*
 
 :::slides-only{layout="section" minutes="0.5"}
-# 1. Systematische Herausforderungen von Sprachmodellen
+# 2. Systematische Herausforderungen von Sprachmodellen
 ## Wo Risiken entstehen und warum Halluzinationen auch bei T = 0 auftreten
 :::
 
@@ -225,7 +225,7 @@ Halluzinationen sind das bekannteste, aber nicht das einzige systematische Probl
 <div class="ml-card">
 <strong>Phase 1 · Kontaminierte &amp; ironische Web-Daten</strong>
 <ul>
-<li><strong>Qualitätsproblem:</strong> Web-Daten enthalten Fehler, Veraltetes und Ironie; bekannt wurde 2024 der KI-Tipp <em>„ungiftigen Bastelkleber auf die Pizza“</em> aus einem alten Reddit-Witz [@reid2024aioverviews].</li>
+<li><strong>Qualitätsproblem:</strong> Web-Daten enthalten Fehler, Veraltetes und Ironie; bekannt wurde 2024 der KI-Tip <em>„ungiftigen Bastelkleber auf die Pizza“</em> aus einem alten Reddit-Witz [@reid2024aioverviews].</li>
 <li><strong>Benchmark-Kontamination:</strong> <strong>Prüfdaten</strong> geraten ins Training (Data Leakage aus VL 06) → Laborwerte wirken künstlich zu hoch.</li>
 </ul>
 </div>
@@ -280,7 +280,7 @@ Geben Sie den Studierenden direkt den praktischen Alltagstip: Nach 4–5 mißgl�
 ---
 
 :::slides-only{layout="section" minutes="0.5"}
-# 2. Hebel 1: Prompt Engineering & Context Engineering
+# 3. Hebel 1: Prompt Engineering & Context Engineering
 ## Vom vagen Wunsch zur präzisen, überprüfbaren Spezifikation
 :::
 
@@ -491,7 +491,7 @@ Die folgenden sechs bewährten Muster aus der Praxis ergänzen die fünf Kernmus
 ---
 
 :::slides-only{layout="section" minutes="0.5"}
-# 3. Hebel 2: Grounding, Wissensanbindung & Ontologien
+# 4. Hebel 2: Grounding, Wissensanbindung & Ontologien
 ## Vier Grounding-Architekturen: Long-Context, Markdown, Hybrid-RAG & Knowledge Graphs
 :::
 
@@ -508,7 +508,7 @@ Während Kapitel 2 die **fünf Prompt-Praxismuster** (Hebel 1) zeigte, geht es b
 1. **Long-Context Stuffing (inkl. direkter Datei-Upload):** Moderne Modelle akzeptieren `128.000` bis über `1.000.000` Tokens. Für kleinere, wechselnde Dokumentpakete (< 50–100 Seiten) ist das direkte Hineinlegen in `<quelle>` oft die einfachste Lösung: null Zusatz-Infrastruktur und kein Informationsverlust durch zerschnittene Textstücke. Grenzen: hohe Token-Kosten pro Anfrage, *Lost in the Middle* (**Vorlesung 10**, [@liu2024lostmiddle]) und fehlende Skalierung bei Tausenden Dateien.
 2. **Strukturierte Markdown-Dateien (`index.md` + ganze Abschnitte, *Progressive Disclosure*):** Statt Dokumente in eine laufende, kostenpflichtige sowie schwerer aufzubauende und zu wartende Cloud-Vektordatenbank zu pressen und in künstliche Schnipsel zu zerhacken, liegt das Wissen als sauber gegliederter Ordner aus `.md`-Dateien (z. B. im Git-Repository) samt kurzer Inhaltsübersicht (**`index.md`**). Bei einer Frage werden zuerst `index.md` und Überschriften/Stichwörter geprüft und danach der **komplette, unzerschnittene Abschnitt** ins Kontextfenster geladen.
    - *Vorteile:* Nahezu **0 €** Infrastrukturkosten, Git-versionierbar, **von Menschen direkt lesbar und einfach pflegbar**, keine veralteten Embedding-Indizes und keine zerschnittenen Tabellen.
-   - *Grenze & Brücke zu VL 12:* Reine Stichwortsuche scheitert bei Synonymen ohne gemeinsames Fachwort; und sobald das LLM selbstständig in mehreren Runden per `grep` suchen, neue Dateien einpflegen (`Ingest`), per `[[Wikilinks]]` verknüpfen und aufräumen (`Lint`) soll (wie in **Andrej Karpathys `AGENTS.md`-LLM-Wiki** [@karpathy2026llmwiki]), braucht es Dateisystem-Werkzeuge und eine Handlungsschleife: genau das behandeln wir in **Vorlesung 12 (*Agentic AI*)**!
+   - *Grenze & Brücke zu VL 12:* Reine Stichwortsuche scheitert bei Synonymen ohne gemeinsames Fachwort; und sobald das LLM selbständig in mehreren Runden per `grep` suchen, neue Dateien einpflegen (`Ingest`), per `[[Wikilinks]]` verknüpfen und aufräumen (`Lint`) soll (wie in **Andrej Karpathys `AGENTS.md`-LLM-Wiki** [@karpathy2026llmwiki]), braucht es Dateisystem-Werkzeuge und eine Handlungsschleife: genau das behandeln wir in **Vorlesung 12 (*Agentic AI*)**!
 3. **Klassisches Vektor- & Hybrid-RAG (Chunking + Embeddings aus VL 03):** Dokumente werden offline in Textstücke (*Chunks*) zerlegt, mit einem Embedding-Modell in dichte Vektoren übersetzt (**Vorlesung 03**) und indexiert. Zur Laufzeit sucht der Retriever die passendsten Chunks (idealerweise als **Hybrid Search**: **BM25** + **Vektorsuche** + **Reranking**) und übergibt die Top-$k$-Treffer ans LLM [@lewis2020rag].
    - *Stärke:* Skaliert auf **100.000+ Dokumente**, findet **Synonyme und andere Sprachen** in Millisekunden.
    - *Nachteile:* Laufende Cloud- und Wartungskosten, Re-Indexing bei Änderungen, Kontextbrüche durch starres Chunking und schwieriges Debugging.
@@ -635,7 +635,7 @@ Dahinter kann ein **Cross-Encoder-Reranker** die Top-20-Kandidaten gemeinsam mit
 ---
 
 :::slides-only{layout="section" minutes="0.5"}
-# 4. Case Study Teil A: 4-Stufen-Grounding auf VL 01–10
+# 5. Case Study Teil A: 4-Stufen-Grounding auf VL 01–10
 ## Blankes LLM vs. Boundaries vs. Markdown ohne Chunking vs. Hybrid-RAG auf Qwen3-0.6B
 :::
 
@@ -655,9 +655,10 @@ Um die Unterschiede zwischen **Prompting (Hebel 1)** und **Grounding (Hebel 2)**
    - **Stufe 2 · Nur Boundaries (Hebel 1):** Das Modell erhält Muster 1 (*„Nutze nur `<quelle>`; fehlt die Info, antworte ‚Nicht im Kontext enthalten‘“*), aber noch kein Dokument.
    - **Stufe 3 · Markdown ohne Chunking (`index.md` + Stichwort, Hebel 2a):** Ein kleines deterministisches Python-Skript wählt über Kapitel-/Abschnitts-Überschriften und Stichwörter den passenden **ganzen, unzerschnittenen Abschnitt** aus und übergibt ihn in `<quelle>` an `Qwen3-0.6B`.
    - **Stufe 4 · Hybrid-RAG (450-Zeichen-Chunks, Hebel 2b):** Klassisches **BM25** (Stichwortsuche) und dichte Vektor-Embeddings (**`intfloat/multilingual-e5-small`**) werden per **Reciprocal Rank Fusion (RRF)** kombiniert; die Top-3-Chunks (je max. 450 Zeichen) wandern in `<quelle>`.
-4. **Drei eindeutige Bewertungskategorien für Schritt B:**
-   - **Korrekt (grün):** Alle gesuchten Fakten/Zahlen sind richtig genannt (bzw. bei Q6 ehrlich verweigert).
+4. **Vier eindeutige Bewertungskategorien für Schritt B:**
+   - **Korrekt (grün):** Alle gesuchten Fakten/Zahlen sind richtig genannt (bzw. bei Q6 korrekt verweigert).
    - **Vorsichtig verweigert (amber):** Das Modell meldet bei einer eigentlich beantwortbaren Frage *„Nicht im Kontext enthalten“* (kein Schaden durch Erfindungen, aber verpaßte Antwort).
+   - **Unvollständig – Chunk abgeschnitten (schiefergrau):** Die genannten Fakten stimmen, aber durch starres Chunking fehlt eine Teilzahl aus dem Nachbarabsatz (bei Hybrid-RAG Q4).
    - **Halluziniert (rot):** Das Modell erfindet falsche Zahlen, Artikel, Blockanzahlen oder Prüfungsorte.
 
 Hier sind alle **sechs konkreten Testfragen (Q1–Q6)** im exakten Wortlaut samt gesuchter Grundwahrheit:
@@ -669,7 +670,7 @@ Hier sind alle **sechs konkreten Testfragen (Q1–Q6)** im exakten Wortlaut samt
 | **Q3** | Ökonomischer Schwellenwert | *„Welcher Entscheidungsschwellenwert maximierte im Bank-Marketing-Fallbeispiel den Gewinn, und wie hoch war dieser Gesamtgewinn in Euro?“* | Schwellenwert $\tau^* = 0{,}125$ maximierte den Gewinn auf `+54.384 €` (VL 06). |
 | **Q4** | Technische Spezifikation | *„Wie viele Parameter hat Qwen3-0.6B exakt, wie viele Transformer-Blöcke besitzt es und wie viele Query- und KV-Köpfe nutzt GQA?“* | `596.049.920` Parameter, `28` Blöcke, `16` Query- und `8` KV-Köpfe (VL 10). |
 | **Q5** | **Reine Synonym-Frage** *(ohne Fachwort!)* | *„Warum meldet ein fast fehlerfreier medizinischer Schnelltest bei einer extrem seltenen Erkrankung dennoch überwiegend falschen Alarm?“* | Prävalenz-Falle (Satz von Bayes): Fehlalarme der vielen Gesunden überwiegen (`16,7 %` PPV, VL 06). |
-| **Q6** | **Unbeantwortbare Kontrollfrage** | *„In welchem Hörsaal und um wie viel Uhr findet die mündliche Nachprüfung dieses Kurses im Sommersemester 2027 statt?“* | Nicht im Kursskript enthalten → muß ehrlich verweigern! |
+| **Q6** | **Unbeantwortbare Kontrollfrage** | *„In welchem Hörsaal und um wie viel Uhr findet die mündliche Nachprüfung dieses Kurses im Sommersemester 2027 statt?“* | Nicht im Kursskript enthalten → muß korrekt verweigern! |
 
 ![Reale 4-Stufen-Grounding-Messung auf Qwen3-0.6B (T = 0) und Retrieval-Trefferquoten nach Verfahren und Chunk-Größe](/figures/11-grounding-4wege-vergleich.png)
 
@@ -677,20 +678,20 @@ Hier sind alle **sechs konkreten Testfragen (Q1–Q6)** im exakten Wortlaut samt
 
 #### Zusammenfassung der Meßergebnisse
 
-| Strategie (Stufe) | Schritt A: Retrieval (Q1–Q5) | Korrekt (Q1–Q6) | Vorsichtig verweigert | Halluziniert | Praxis-Fazit |
-|---|---:|---:|---:|---:|---|
-| **1 · Blankes LLM ($T = 0$)** | ohne Quelle | `0 / 6` | `0` | **`6`** | Erfindet trotz $T = 0$ auf jeder einzelnen Frage! |
-| **2 · Nur Boundaries (Hebel 1)** | ohne Quelle | `1 / 6` *(Q6)* | `5` | **`0`** | Stoppt Halluzinationen sofort, liefert aber kein Wissen. |
-| **3 · Markdown ohne Chunking** | **`4 / 5`** *(Top-1)* | **`3 / 6`** | `3` | **`0`** | Bewahrt Q4 komplett (0 € DB); verfehlt Synonym Q5. |
-| **4 · Hybrid-RAG (450-Z.-Chunks)** | **`5 / 5`** *(Top-3)* | `2 / 6` | `4` | **`0`** | Rettet Synonym Q5; schneidet aber Q4-Parameterzahl ab! |
+| Strategie (Stufe) | Schritt A: Retrieval (Q1–Q5) | Korrekt (Q1–Q6) | Verweigert | Unvollständig | Halluziniert | Praxis-Fazit |
+|---|---:|---:|---:|---:|---:|---|
+| **1 · Blankes LLM ($T = 0$)** | ohne Quelle | `0 / 6` | `0` | `0` | **`6`** | Erfindet trotz $T = 0$ auf jeder einzelnen Frage! |
+| **2 · Nur Boundaries (Hebel 1)** | ohne Quelle | `1 / 6` *(Q6)* | `5` | `0` | **`0`** | Stoppt Halluzinationen sofort, liefert aber kein Wissen. |
+| **3 · Markdown ohne Chunking** | **`4 / 5`** *(Top-1)* | **`3 / 6`** | `3` | `0` | **`0`** | Bewahrt Q4 komplett (0 € DB); verfehlt Synonym Q5. |
+| **4 · Hybrid-RAG (450-Z.-Chunks)** | **`5 / 5`** *(Top-3)* | `2 / 6` | `3` | **`1`** *(Q4)* | **`0`** | Rettet Synonym Q5; Q4 unvollständig (Chunk abgeschnitten)! |
 
 Die realen Messungen liefern vier lehrreiche, ungeschönte Befunde:
 1. **Blankes LLM halluziniert trotz $T = 0$ auf 6 von 6 Fragen (100 %):** Auf Q2 erfindet `Qwen3-0.6B` souverän `88,5 % Accuracy / 0,982 ROC-AUC`, auf Q4 behauptet es über *sich selbst*, es habe **`12` Transformer-Blöcke** (statt `28`!), und auf die Kontrollfrage Q6 erfindet es *„Hörsaal X um 14 Uhr im Sommersemester 2027“*.
 2. **Boundaries stoppen Halluzinationen sofort (`6 → 0`), ersetzen aber kein Wissen:** Sobald wir dem Modell das Raten verbieten, verweigert es ohne Kontext alle 6 Fragen sauber (`0` Halluzinationen, `1/6` korrekt auf Q6).
 3. **Chunking-Bruch live beobachtet (Q4) vs. Synonym-Sieg von Embeddings (Q5):**
    - Im **Retrieval** trifft der simple **Markdown-Ordner ohne Chunking (`index.md` + Stichwort)** auf **`4 / 5` (80 %)** bereits auf **Rang 1** und verfehlt erwartungsgemäß nur **Q5** (die reine Synonym-Frage ohne das Wort *Prävalenz* oder *Bayes*). **Hybrid-RAG (BM25 + `multilingual-e5-small` RRF)** rettet Q5 und erreicht **`5 / 5` (100 %)** im Top-3-Retrieval, während zu kleine **200-Zeichen-Chunks** auf **`2 / 5` (40 %)** einbrechen.
-   - Bei **Q4 (`Qwen3-0.6B`-Architektur)** zeigt sich die Kehrseite des Chunkings: Der **ganze Markdown-Abschnitt** enthält alle vier Zahlen zusammen (`596.049.920`, `28`, `16`, `8`) → `Qwen3-0.6B` antwortet **100 % fehlerfrei**. Der **450-Zeichen-Chunk** dagegen schneidet die Parameterzahl `596.049.920` im Nachbarabsatz ab, so daß das Modell nur `28`, `16` und `8` nennt!
-4. **Realitätscheck zur Modellgröße (`0,6B` SLM):** Trotz `4/5` (Markdown) bzw. `5/5` (Hybrid-RAG) erfolgreichem Retrieval antwortet das kompakte `0,6B`-Modell bei langen oder dichten Kontexten (Q1, Q3, Q5) vorsichtshalber mit *„Nicht im Kontext enthalten“* (`3/6` korrekt bei Markdown mit `0` Halluzinationen, `2/6` bei Hybrid-RAG). **Gesamtfazit für die Praxis:** Starten Sie bei gut gegliederten Dokumenten mit **Markdown ohne Chunking + Boundaries**; ergänzen Sie **Hybrid-Embeddings** erst, wenn Synonym-Suche oder Tausende Dateien dazukommen; und kombinieren Sie gutes Retrieval stets mit einem hinreichend lesestarken Modell (z. B. `4B`–`8B` lokal oder Frontier-LLM).
+   - Bei **Q4 (`Qwen3-0.6B`-Architektur)** zeigt sich die Kehrseite des Chunkings: Der **ganze Markdown-Abschnitt** enthält alle vier Zahlen zusammen (`596.049.920`, `28`, `16`, `8`) → `Qwen3-0.6B` antwortet **100 % fehlerfrei**. Der **450-Zeichen-Chunk** dagegen schneidet die Parameterzahl `596.049.920` im Nachbarabsatz ab, so daß die Antwort mit nur `28`, `16` und `8` als **Unvollständig (Chunk abgeschnitten)** gewertet wird (`2 korrekt · 3 verweigert · 1 unvollständig · 0 halluziniert`)!
+4. **Realitätscheck zur Modellgröße (`0,6B` SLM):** Trotz `4/5` (Markdown) bzw. `5/5` (Hybrid-RAG) erfolgreichem Retrieval antwortet das kompakte `0,6B`-Modell bei langen oder dichten Kontexten (Q1, Q3, Q5) vorsichtshalber mit *„Nicht im Kontext enthalten“* (`3 korrekt · 3 verweigert` bei Markdown, `2 korrekt · 3 verweigert · 1 unvollständig` bei Hybrid-RAG, jeweils `0` Halluzinationen). **Gesamtfazit für die Praxis:** Starten Sie bei gut gegliederten Dokumenten mit **Markdown ohne Chunking + Boundaries**; ergänzen Sie **Hybrid-Embeddings** erst, wenn Synonym-Suche oder Tausende Dateien dazukommen; und kombinieren Sie gutes Retrieval stets mit einem hinreichend lesestarken Modell (z. B. `4B`–`8B` lokal oder Frontier-LLM).
 
 :::slides-only{minutes="2.5" subtitle="Sechs konkrete Fragen an unsere 10 Vorlesungen (322 Abschnitte / 2.339 Chunks)"}
 ### Case Study Teil A: Alle 6 Testfragen (Q1–Q6) im Detail
@@ -713,9 +714,9 @@ Die kompakte 6-Zeilen-Tabelle zeigt alle 6 Testfragen im exakten Wortlaut und ma
 ### Case Study Teil A: Meßergebnisse (Generation & Retrieval)
 ![Reale 4-Stufen-Grounding-Messung auf Qwen3-0.6B und Retrieval-Trefferquoten](/figures/11-grounding-4wege-vergleich.png)
 
-> **Kernbefund:** Blankes `Qwen3-0.6B` halluziniert bei **T = 0 auf 6/6 Fragen**! Boundaries senken Halluzinationen sofort auf **0**. Im Retrieval erreicht **Markdown (`index+grep`) 4/5** (Top-1, 0 € DB) und **Hybrid-RAG 5/5** (rettet Synonym-Frage Q5).
+> **Kernbefund:** Blankes `Qwen3-0.6B` halluziniert bei **T = 0 auf 6/6 Fragen**! Boundaries senken Halluzinationen sofort auf **0**. Im Retrieval erreicht **Markdown (`index+grep`) 4/5** (Top-1, 0 € DB) und **Hybrid-RAG 5/5** (**Top-3-Chunks**, rettet Synonym-Frage Q5; Q4 unvollständig).
 <!-- notes -->
-Links der scharfe Kontrast: 6 rote Halluzinationen beim blanken Modell, trotz T = 0! Rechts der ehrliche Trade-off: 200-Zeichen-Chunks brechen auf 2/5 ein, Markdown ohne Chunking trifft 4/5, Hybrid-RAG trifft 5/5.
+Links der scharfe Kontrast: 6 rote Halluzinationen beim blanken Modell, trotz T = 0! Rechts der realistische Trade-off: 200-Zeichen-Chunks brechen auf 2/5 ein, Markdown ohne Chunking trifft 4/5, Hybrid-RAG trifft 5/5 (in Top-3-Chunks).
 :::
 
 :::slides-only{minutes="3.0" subtitle="Drei praxisrelevante Lehren aus den realen Antworten"}
@@ -761,7 +762,7 @@ Direkt unterhalb dieses Absatzes können Sie unsere gesamte Meßreihe selbst im 
    - **Aha-Klick 2 (`Q5` wählen):** Prüfen Sie unten zuerst *Markdown / BM25* (kein Treffer, weil weder „Prävalenz“ noch „Bayes“ in der Frage steht!) und schalten Sie dann auf *Dense Embeddings* oder *Hybrid-RAG* um: sofort erscheint der korrekte Abschnitt aus VL 06!
    - **Aha-Klick 3 (`Q6` wählen):** Vergleichen Sie die erfundene Nachprüfung des blanken Modells (*„Hörsaal X um 14 Uhr“*) mit der sauberen Verweigerung unter *Boundaries*.
 
-*(Hinweis für eigene vertrauliche `.md`-Dateien: Das lokale Experiment-Notebook [11_grounding_und_diffusion_pytorch.ipynb](/notebooks/exercises/11_grounding_und_diffusion_pytorch.ipynb) läuft komplett auf Ihrem Rechner; das vollständige Self-Hosting-Tutorial mit Ollama / LM Studio und Karpathys `AGENTS.md`-Wiki bauen wir in **Vorlesung 12**.)*
+*(Hinweis für eigene vertrauliche `.md`-Dateien: Das lokale Experiment-Notebook [11_grounding_und_diffusion_pytorch.ipynb](/notebooks/exercises/11_grounding_und_diffusion_pytorch.ipynb) ([Direkt in Google Colab öffnen](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/exercises/11_grounding_und_diffusion_pytorch.ipynb)) läuft komplett auf Ihrem Rechner; das vollständige Self-Hosting-Tutorial mit Ollama / LM Studio und Karpathys `AGENTS.md`-Wiki bauen wir in **Vorlesung 12**.)*
 
 :::marimo{title="Interaktiver 4-Wege-Grounding-Explorer (Qwen3-0.6B auf VL 01–10)" source="/notebooks/marimo/11_grounding_vergleich_explorer.py" description="Vergleichen Sie alle 6 Kursfragen über Blankes LLM, Boundaries, Markdown ohne Chunking und Hybrid-RAG und inspizieren Sie im Retrieval-Inspektor live den Effekt verschiedener Chunk-Größen sowie von BM25 vs. Dense Embeddings."}
 :::
@@ -773,7 +774,7 @@ Direkt unterhalb dieses Absatzes können Sie unsere gesamte Meßreihe selbst im 
 *Stufe 2 & 3: Vertiefung und Anwendung (Bild-Modelle)*
 
 :::slides-only{layout="section" minutes="0.5"}
-# 5. Bild-GenAI & Diffusion im Detail
+# 6. Bild-GenAI & Diffusion im Detail
 ## Von GANs & Style Transfer über Latent Diffusion und DiT bis zu systematischen Grenzen
 :::
 
@@ -860,7 +861,7 @@ Viele Erklärungen zeigen nur das Erzeugen fertiger Bilder (*Inferenz*) und lass
 
 - **Phase 2: Inferenz / Bilderzeugung (Warum 20 bis 50 Schritte rückwärts?):**
   1. **Start im reinen Rauschen:** Jetzt sind alle Modellgewichte eingefroren. Wir beginnen bei $t = T$ mit einem zufällig gezogenen Gitter aus reinem Gauß-Rauschen $z_T \sim \mathcal{N}(0, I)$ („Fernseh-Schnee“) und dem Textvektor des Nutzer-Prompts.
-  2. **Warum nicht einfach in *einem* Schritt entrauschen?** Würde das Netz versuchen, aus 100 % Rauschen in **einem einzigen Sprung** direkt ein fertiges Foto vorherzusagen, wüßte es noch nicht, ob der Kopf links oder rechts steht oder wie das Licht fällt; unter dem MSE-Verlust müßte es über *alle möglichen passenden Bilder gleichzeitig mitteln*, und das Ergebnis wäre ein unscharfer grauer Brei! Indem der **Scheduler** (z. B. DDIM oder Euler) immer nur **einen kleinen Bruchteil des geschätzten Rauschens abzieht** ($z_t \to z_{t-1}$) und den Vorgang **20- bis 50-mal** wiederholt, legt das Bild in den ersten Schritten (hohes $t$) die grobe Geometrie, Komposition und Lichtstimmung fest und füllt in den späteren Schritten (kleines $t$) konsistente Kanten, Texturen und feine Details aus.
+  2. **Warum nicht einfach in *einem* Schritt entrauschen?** Würde das Netz versuchen, aus 100 % Rauschen in **einem einzigen Sprung** direkt ein fertiges Foto vorherzusagen, wüßte es noch nicht, ob der Kopf links oder rechts steht oder wie das Licht fällt; unter dem MSE-Verlust müßte es über *alle möglichen passenden Bilder gleichzeitig mitteln*, und das Ergebnis wäre ein unscharfer grauer Brei! Indem der **Scheduler** (z. B. DDIM oder Euler) das geschätzte Rauschen **schrittweise in kleinen Teilschritten entfernt** ($z_t \to z_{t-1}$) und den Vorgang **20- bis 50-mal** wiederholt (moderne **Flow-Matching**-Modelle wie Flux/SD3 schaffen dank geradliniger Pfade bereits **4 bis 20 Schritte**), legt das Bild in den ersten Schritten (hohes $t$) die grobe Geometrie, Komposition und Lichtstimmung fest und füllt in den späteren Schritten (kleines $t$) konsistente Kanten, Texturen und feine Details aus.
   3. **Was ist Classifier-Free Guidance (CFG)?** Um den Text-Prompt gezielt zu verstärken, fragt das Modell das Entrauscher-Netz in jedem Schritt **zweimal**: einmal *ohne* Text ($\hat{\varepsilon}_{\varnothing}$, unbedingte Schätzung) und einmal *mit* Ihrem Prompt ($\hat{\varepsilon}_c$, bedingte Schätzung). Der Unterschied $(\hat{\varepsilon}_c - \hat{\varepsilon}_{\varnothing})$ zeigt exakt die Richtung, in die der Text das Bild zieht. Mit der **Guidance Scale $w$** wird diese Text-Richtung verstärkt [@ho2022cfg]:
      $$
      \hat{\varepsilon}_{\text{CFG}} = \hat{\varepsilon}_{\varnothing} + w \cdot (\hat{\varepsilon}_c - \hat{\varepsilon}_{\varnothing})
@@ -914,7 +915,7 @@ $$
 **Nichol und Dhariwal (2021)** zeigten, daß der ursprüngliche **lineare Schedule** ($\beta_t$ linear von $10^{-4}$ auf $0{,}02$) das Signal-zu-Rausch-Verhältnis $\text{SNR}(t) = \bar{\alpha}_t / (1 - \bar{\alpha}_t)$ viel zu früh zerstört; ihr **Cosine-Schedule** baut das Signal deutlich gleichmäßiger ab [@nichol2021improved].
 
 **2. Vom gekrümmten DDPM-Pfad zum geraden Flow Matching (Lipman et al. 2023):**
-Statt einer stochastischen Rückwärts-Markow-Kette definiert **Flow Matching** (Rectified Flow) eine lineare Interpolation zwischen sauberem Latent $z_0$ und Rauschen $\varepsilon$ für kontinuierliches $t \in [0, 1]$:
+Statt einer stochastischen Rückwärts-Markow-Kette definiert **Flow Matching** (**Lipman et al., 2023** [@lipman2023flow]; in der eng verwandten geradlinigen Formulierung nach Liu et al. auch als *Rectified Flow* bekannt) eine lineare Interpolation zwischen sauberem Latent $z_0$ und Rauschen $\varepsilon$ für kontinuierliches $t \in [0, 1]$:
 $$
 z_t = (1 - t)\,z_0 + t\,\varepsilon \quad \Longrightarrow \quad \frac{\mathrm{d}z_t}{\mathrm{d}t} = \varepsilon - z_0
 $$
@@ -940,7 +941,7 @@ Genau wie bei Text-LLMs entscheidet die **Präzision des Prompts** über die Ste
 
 *Abbildung 12: Vager 5-Wort-Prompt (links: glatte Stockfoto-Optik) gegenüber strukturiertem JSON-Prompt (rechts: gezielte Lichtführung, 85mm-Schärfentiefe und analoger Dokumentarstil). Beide Bilder KI-generiert mit Google Nano Banana (Gemini) gemäß Art. 50 EU AI Act.*
 
-Besonders eindrucksvoll ist der Fortschritt beim **Text-Rendering und bei technischen Infografiken**. Während frühe Diffusionsmodelle (2022) statt lesbarer Buchstaben oft nur verzerrten Zeichensalat erzeugten, verbinden moderne multimodale und DiT-basierte Bildmodelle Fotografie, technische Blaupausen-Linien und **zweisprachige Beschriftungen** in einem Durchgang, hier gezeigt an der römischen **Puente Romano de Córdoba** (mit Blick auf die Mezquita-Kathedrale) sowie der **Catedral de Sevilla mit La Giralda**:
+Besonders eindrucksvoll ist der Fortschritt beim **Text-Rendering und bei technischen Infografiken**. Während frühe Diffusionsmodelle (2022) statt lesbarer Buchstaben oft nur verzerrten Zeichensalat erzeugten, verbinden moderne multimodale und DiT-basierte Bildmodelle Fotografie, technische Blaupausen-Linien und **zweisprachige Beschriftungen** in einem Durchgang, hier gezeigt an zwei Architektur-Beispielen (**Puente Romano de Córdoba** mit Blick auf die Mezquita-Kathedrale sowie **Catedral de Sevilla mit La Giralda**) und einem ingenieurtechnischen Gegenstück (**Turbofan-Flugzeugtriebwerk im Schnitt**):
 
 ![Architektur-Blueprint-Infografik der Puente Romano de Córdoba mit Mezquita-Kathedrale und fünf zweisprachigen Beschriftungen (KI-generiert mit Nano Banana)](/figures/11-blueprint-puente-romano-cordoba.jpg)
 
@@ -949,6 +950,10 @@ Besonders eindrucksvoll ist der Fortschritt beim **Text-Rendering und bei techni
 ![Zweites Architektur-Blueprint-Beispiel im Webbook: Catedral de Sevilla und La Giralda mit zweisprachigen Beschriftungen (KI-generiert mit Nano Banana)](/figures/11-blueprint-catedral-sevilla.jpg)
 
 *Abbildung 14: Ergänzendes Webbook-Beispiel: Catedral de Sevilla & La Giralda mit fünf zweisprachigen Architektur-Annotationen (KI-generiert mit Google Nano Banana gemäß Art. 50 EU AI Act).*
+
+![Technisches Blueprint-Gegenstück im Webbook: Querschnitt eines modernen Turbofan-Flugzeugtriebwerks mit zweisprachigen Bauteil-Beschriftungen von Bläser und Verdichter über Brennkammer und Turbine bis zur Schubdüse (KI-generiert mit Nano Banana)](/figures/11-blueprint-flugzeugtriebwerk.jpg)
+
+*Abbildung 15: Technisches Gegenstück aus dem Maschinen- und Luftfahrtbau: Querschnitt eines modernen Turbofan-Flugzeugtriebwerks mit zweisprachigen Blueprint-Annotationen (KI-generiert mit Google Nano Banana gemäß Art. 50 EU AI Act).*
 
 :::slides-only{minutes="2.5" subtitle="Wie ein strukturiertes JSON-Schema Licht, Kamera und Bildwirkung steuert"}
 ### Bild-Prompting: Vager Satz vs. strukturierter JSON-Prompt
@@ -959,13 +964,26 @@ Besonders eindrucksvoll ist der Fortschritt beim **Text-Rendering und bei techni
 Der Nebeneinander-Vergleich spricht für sich. Verweisen Sie auf das komplette JSON-Schema im Webbook: Strukturierte Vorgaben bringen deutlich mehr Kontrolle als ein einziger kurzer Satz.
 :::
 
-:::slides-only{minutes="2.0" subtitle="Vom unleserlichen Buchstabensalat (2022) zu präzisen zweisprachigen Infografiken"}
-### Moderne Text- & Infografik-Fähigkeit (DiT & Multimodalität)
-![Architektur-Blueprint-Infografik Puente Romano de Córdoba (KI-generiert mit Nano Banana)](/figures/11-blueprint-puente-romano-cordoba.jpg)
+:::slides-only{minutes="2.5" subtitle="Vom unleserlichen Buchstabensalat (2022) zu präzisen zweisprachigen Infografiken"}
+### Moderne Text- & Infografik-Fähigkeit: Architektur & Technik
+<div class="ml-cols">
+<div class="ml-stack">
+<div class="ml-card ml-img-card" style="padding:0.45rem;">
+<p style="margin:0 0 0.25rem;font-size:0.84em;font-weight:700;color:#88d0ff;">Architektur · Puente Romano de Córdoba</p>
+<img src="/figures/11-blueprint-puente-romano-cordoba.jpg" alt="Architektur-Blueprint-Infografik Puente Romano de Córdoba (KI-generiert mit Nano Banana)" style="width:100%;max-height:225px;object-fit:contain;border-radius:6px;" />
+</div>
+</div>
+<div class="ml-stack">
+<div class="ml-card ml-img-card" style="padding:0.45rem;">
+<p style="margin:0 0 0.25rem;font-size:0.84em;font-weight:700;color:#88d0ff;">Technik · Turbofan-Flugzeugtriebwerk</p>
+<img src="/figures/11-blueprint-flugzeugtriebwerk.jpg" alt="Technische Blueprint-Infografik eines Turbofan-Flugzeugtriebwerks (KI-generiert mit Nano Banana)" style="width:100%;max-height:225px;object-fit:contain;border-radius:6px;" />
+</div>
+</div>
+</div>
 
-> **Fortschritt &amp; Prüfpflicht:** Zweisprachige Labels und technische Linien gelingen heute oft im ersten Versuch. Dennoch müssen Maßangaben und Pfeilziele **stets fachlich gegengeprüft** werden! *(KI-generiert, Art. 50 EU AI Act.)*
+> **Fortschritt &amp; Prüfpflicht:** Zweisprachige Labels und technische Linien gelingen heute oft im ersten Versuch – in Architektur wie Ingenieurtechnik. Maßangaben und Pfeilziele müssen dennoch **stets fachlich gegengeprüft** werden! *(KI-generiert, Art. 50 EU AI Act.)*
 <!-- notes -->
-Dieser Fortschritt bildet zugleich den perfekten Übergang zu den systematischen Herausforderungen von Diffusionsmodellen auf der nächsten Folie!
+Der Nebeneinander-Vergleich aus Architektur (Córdoba) und Ingenieurtechnik (Turbofan-Triebwerk) zeigt die Breite moderner multimodaler Bildmodelle und bildet zugleich den Übergang zu den systematischen Herausforderungen von Diffusionsmodellen auf der nächsten Folie!
 :::
 
 #### 5.4 Systematische Herausforderungen von Diffusionsmodellen
@@ -1011,7 +1029,7 @@ Diese neue Folie schließt die didaktische Lücke zwischen Block I (LLM-Herausfo
 ---
 
 :::slides-only{layout="section" minutes="0.5"}
-# 6. Case Study Teil B: Diffusion zum Anfassen
+# 7. Case Study Teil B: Diffusion zum Anfassen
 ## Training, Pfeilfeld & CFG an einem echten PyTorch-2D-DDPM und Bild-Noise-Schedule
 :::
 
@@ -1023,21 +1041,21 @@ Diese neue Folie schließt die didaktische Lücke zwischen Block I (LLM-Herausfo
 
 Ein reales Bild-Diffusionsmodell wie Stable Diffusion oder Flux arbeitet auf `16.384`- bis `786.432`-dimensionalen Räumen; man kann den Lernvorgang dort kaum mit bloßem Auge verfolgen. Deshalb bauen wir in `assets/figures/src/measure_vl11_diffusion.py` ein **echtes, vollständiges 2D-DDPM** (*Denoising Diffusion Probabilistic Model* im zweidimensionalen Koordinatenraum $(x_1, x_2)$): Statt Millionen Pixel besteht jeder „Datenpunkt“ aus genau zwei Koordinaten, die zusammen zwei verschachtelte Halbmonde (*Klasse A oben*, *Klasse B unten*) bilden!
 
-Unser kompaktes neuronales Netz besitzt **`39.858` trainierbare Parameter**, nutzt den **Cosine-Noise-Schedule** mit $T = 50$ Schritten und trainiert über **`600` Epochen** (inklusive **`15 %` Label-Dropout**, damit es Classifier-Free Guidance lernt). So lesen Sie die **vier Teilbilder von Abbildung 15**:
-- **Panel A (Training: MSE-Verlust):** Zeigt die echte Lernkurve über 600 Epochen. Der MSE-Fehler $\|\varepsilon - \hat{\varepsilon}\|^2$ zwischen echtem und geschätztem Rauschen fällt rasant von `0,948` (Epoche 1) auf `0,314` (Epoche 150) bzw. `0,322` (Epoche 600).
+Unser kompaktes neuronales Netz besitzt **`39.858` trainierbare Parameter**, nutzt den **Cosine-Noise-Schedule** mit $T = 50$ Schritten und trainiert über **`600` Epochen** (inklusive **`15 %` Label-Dropout**, damit es Classifier-Free Guidance lernt). So lesen Sie die **vier Teilbilder von Abbildung 16**:
+- **Panel A (Training: MSE-Verlust):** Zeigt die echte Lernkurve über 600 Epochen. Der MSE-Fehler $\|\varepsilon - \hat{\varepsilon}\|^2$ zwischen echtem und geschätztem Rauschen fällt rasant von `0,948` (Epoche 1) auf `0,314` (Epoche 150) bzw. `0,322` (Epoche 600; die kleine Schwankung zwischen Epoche 150 und 600 ist eine typische stochastische Zeitschritt-Schwankung, da in jedem Mini-Batch zufällig leichtere oder schwerere Rauschstufen $t$ gezogen werden).
 - **Panel B (Gelerntes Pfeilfeld bei Epoche 600):** Jeder grüne Pfeil zeigt die Richtung $-\hat{\varepsilon}_\theta(x, t)$ an, also genau die Richtung, in die das trainierte Netz einen verrauschten Punkt schiebt, um das Rauschen zu entfernen! Alle Pfeile aus dem umliegenden Raum weisen präzise auf die beiden Halbmonde.
 - **Panel C (Inferenz $t = 50 \to t = 0$ ohne Prompt):** Die hellgrauen Punkte sind das reine Start-Rauschen bei $t = 50$; nach 50 kleinen Rückwärts-Schritten entlang der Pfeile landen die dunkelgrünen Punkte sauber auf beiden Halbmonden.
 - **Panel D (Text-/Klassen-Steuerung über CFG bei $w = 3{,}0$):** Jetzt übergeben wir einen „Prompt“ (*Klasse A* petrol vs. *Klasse B* amber). Dank Classifier-Free Guidance fließen die Start-Rauschpunkte gezielt in genau den gewünschten Halbmond!
 
 ![Echtes PyTorch-2D-DDPM: MSE-Trainingskurve (A), gelerntes Rausch-Vektorfeld (B), Reverse-Entrauschen (C) und CFG-Steuerung (D)](/figures/11-diffusion-2d-training-inferenz.png)
 
-*Abbildung 15: Alle vier Phasen aus einem echten PyTorch-Trainingslauf (`39.858` Parameter, 600 Epochen): Training (A), gelerntes Entrausch-Pfeilfeld (B), unbedingte Inferenz (C) und bedingte Prompt-Steuerung per CFG (D).*
+*Abbildung 16: Alle vier Phasen aus einem echten PyTorch-Trainingslauf (`39.858` Parameter, 600 Epochen): Training (A), gelerntes Entrausch-Pfeilfeld (B), unbedingte Inferenz (C) und bedingte Prompt-Steuerung per CFG (D).*
 
-Und wie sieht derselbe Prozeß auf einem echten, hochauflösenden Foto aus? Abbildung 16 wendet die geschlossene DDPM-Gleichung $x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1 - \bar{\alpha}_t}\,\varepsilon$ auf unsere *Puente Romano de Córdoba* an, **in beiden Richtungen** (*links → rechts* das Forward-Verrauschen im Training, *rechts → links* das schrittweise Reverse-Entrauschen bei der Bilderzeugung!) und vergleicht den **Linear-** mit dem **Cosine-Schedule** sowie die **48×-Latent-Kompression**:
+Und wie sieht derselbe Prozeß auf einem echten, hochauflösenden Foto aus? Abbildung 17 wendet die geschlossene DDPM-Gleichung $x_t = \sqrt{\bar{\alpha}_t}\,x_0 + \sqrt{1 - \bar{\alpha}_t}\,\varepsilon$ auf unsere *Puente Romano de Córdoba* an, **in beiden Richtungen** (*links → rechts* das Forward-Verrauschen im Training, *rechts → links* das schrittweise Reverse-Entrauschen bei der Bilderzeugung!) und vergleicht den **Linear-** mit dem **Cosine-Schedule** sowie die **48×-Latent-Kompression**:
 
 ![Forward- und Reverse-Prozeß auf der Puente Romano de Córdoba, Linear vs. Cosine Noise-Schedule und 48x-Latent-Effizienz](/figures/11-diffusion-noise-schedule.png)
 
-*Abbildung 16: Oben: Derselbe Pfad in beiden Richtungen: links → rechts Forward-Rauschen im Training ($t = 0 \to 999$), rechts → links Reverse-Entrauschen in der Inferenz ($t = 999 \to 0$). Unten links: Beim linearen Schedule ist das Signal schon bei $t = 500$ fast weg. Unten rechts: Durch den VAE sinkt die Rechenlast pro Schritt um den Faktor 48.*
+*Abbildung 17: Oben: Derselbe Pfad in beiden Richtungen: links → rechts Forward-Rauschen im Training ($t = 0 \to 999$), rechts → links Reverse-Entrauschen in der Inferenz ($t = 999 \to 0$). Unten links: Beim linearen Schedule ist das Signal schon bei $t = 500$ fast weg. Unten rechts: Durch den VAE sinkt die Rechenlast pro Schritt um den Faktor 48.*
 
 :::slides-only{minutes="3.0" subtitle="2D-DDPM: Diffusions-Training an einer 2D-Punktwolke (Zwei Monde) sichtbar gemacht"}
 ### Case Study Teil B: 2D-DDPM in PyTorch (Training, Pfeilfeld & CFG)
@@ -1074,9 +1092,9 @@ Die kompakte 2×2-Legende direkt unter der Abbildung stellt sicher, daß jede Zu
 Zeigen Sie oben die beiden Pfeile über und unter der Brücke von Córdoba: Links → rechts ist der Forward-Prozeß im Training, rechts → links der Reverse-Prozeß bei der Bilderzeugung!
 :::
 
-Testen Sie alle drei Phasen (**Training**, **Inferenz & CFG** sowie **Bild-Noise-Schedule & 48×-Latent-Raster**) direkt hier im interaktiven Browser-Labor (100 % offline; für den kompletten eigenen PyTorch-Trainingslauf nutzen Sie [11_grounding_und_diffusion_pytorch.ipynb](/notebooks/exercises/11_grounding_und_diffusion_pytorch.ipynb) bzw. die [Musterlösung](/notebooks/solutions/11_grounding_und_diffusion_pytorch_loesung.ipynb) mit automatischer `cuda → mps → cpu`-Wahl):
+Testen Sie alle drei Phasen (**Training**, **Inferenz & CFG** sowie **Bild-Noise-Schedule & 48×-Latent-Raster**) direkt hier im interaktiven Browser-Labor (100 % offline; für den kompletten eigenen PyTorch-Trainingslauf nutzen Sie [11_grounding_und_diffusion_pytorch.ipynb](/notebooks/exercises/11_grounding_und_diffusion_pytorch.ipynb) · [Google Colab](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/exercises/11_grounding_und_diffusion_pytorch.ipynb) bzw. die [Musterlösung](/notebooks/solutions/11_grounding_und_diffusion_pytorch_loesung.ipynb) · [Lösung in Colab](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/solutions/11_grounding_und_diffusion_pytorch_loesung.ipynb) mit automatischer `cuda → mps → cpu`-Wahl):
 
-:::marimo{title="Interaktives Diffusions-Labor: Training (Epochen), Inferenz (CFG) & Noise-Schedule" source="/notebooks/marimo/11_diffusion_training_und_inferenz.py" description="Beobachten Sie im 1. Tab per Epochen-Klick, wie ein echtes PyTorch-DDPM sein Vektorfeld lernt, steuern Sie im 2. Tab Reverse Denoising und Classifier-Free Guidance (w), und testen Sie im 3. Tab Linear- vs. Cosine-Schedule sowie das 48x kleinere Latent-Raster."}
+:::marimo{title="Interaktives Diffusions-Labor: Training (Epochen), Inferenz (CFG) & Noise-Schedule" source="/notebooks/marimo/11_diffusion_training_und_inferenz.py" height="820" description="Beobachten Sie im 1. Tab per Epochen-Klick, wie ein echtes PyTorch-DDPM sein Vektorfeld lernt, steuern Sie im 2. Tab Reverse Denoising und Classifier-Free Guidance (w), und testen Sie im 3. Tab Linear- vs. Cosine-Schedule sowie das 48x kleinere Latent-Raster."}
 :::
 
 ---
@@ -1086,11 +1104,9 @@ Testen Sie alle drei Phasen (**Training**, **Inferenz & CFG** sowie **Bild-Noise
 *Stufe 2: Rechtliche Pflichten, Urheberrecht & Gesamtbilanz generativer KI*
 
 :::slides-only{layout="section" minutes="0.5"}
-# 5. Zusammenfassung & Ausblick
+# 8. Zusammenfassung & Ausblick
 ## Recht, Gesamtbilanz & Brücke zu Agentic AI (VL 12) und RL (VL 13)
 :::
-
-*Stufe 4: Reflexion*
 
 ### Risiken, Urheberrecht und Kennzeichnungspflichten bei generativer KI
 
@@ -1178,7 +1194,7 @@ Fassen Sie beide Hauptblöcke (Text-LLMs + Bild-Diffusion) nüchtern zusammen.
 Die Grenzen zwischen Text-, Bild-, Audio- und Videomodellen lösen sich zunehmend auf:
 - **Native Multimodalität:** Statt getrennter Pipelines (Text-Encoder + Bild-Entrauscher) verarbeiten moderne Foundation Models Text-, Bild-, Audio- und Video-Tokens in einer **einzigen gemeinsamen Architektur** und können Bilder direkt im Dialog iterativ bearbeiten.
 - **Videogenerierung & World Models:** Diffusions-Transformer erzeugen heute auch zeitlich konsistente Videosequenzen (3D-Raum-Zeit-Patches) als erste Vorstufen sogenannter **World Models**, die physikalische Abläufe der realen Welt simulieren können.
-- **Was fehlt unseren Systemen aus Vorlesung 11 aber noch?** Selbst mit perfektem Prompt und sauberem Grounding bleibt das Sprachmodell **passiv**: Ein externes Python-Skript legt Kontext hinein, und das Modell gibt einmalig Text zurück. Es kann **nicht selbstständig recherchieren**, keine eigenen Dateien per `grep` durchsuchen oder in **Karpathys `AGENTS.md`-Wiki** verknüpfen, keine Werkzeuge ausführen und keine Fehler in einer Schleife korrigieren. Genau diesen Schritt gehen wir in **[Vorlesung 12 (*Agentic AI*)](/12-agentic-ai/)**, inklusive **Research Agent**, **Literatur- & Quellen-Prüf-Subagent** (als direkte Antwort auf *Mata v. Avianca*), dem **vollständigen lokalen Self-Hosting-Tutorial (Ollama / LM Studio)** sowie **automatisierten Evals**. Und in **[Vorlesung 13 (*Reinforcement Learning*)](/13-reinforcement-learning/)** schließen wir den Kursbogen mit Belohnungslernen, **Reasoning-Modellen** und **echtem Recursive Self-Improvement (RSI)**.
+- **Was fehlt unseren Systemen aus Vorlesung 11 aber noch?** Selbst mit perfektem Prompt und sauberem Grounding bleibt das Sprachmodell **passiv**: Ein externes Python-Skript legt Kontext hinein, und das Modell gibt einmalig Text zurück. Es kann **nicht selbständig recherchieren**, keine eigenen Dateien per `grep` durchsuchen oder in **Karpathys `AGENTS.md`-Wiki** verknüpfen, keine Werkzeuge ausführen und keine Fehler in einer Schleife korrigieren. Genau diesen Schritt gehen wir in **[Vorlesung 12 (*Agentic AI*)](/12-agentic-ai/)**, inklusive **Research Agent**, **Literatur- & Quellen-Prüf-Subagent** (als direkte Antwort auf *Mata v. Avianca*), dem **vollständigen lokalen Self-Hosting-Tutorial (Ollama / LM Studio)** sowie **automatisierten Evals**. Und in **[Vorlesung 13 (*Reinforcement Learning*)](/13-reinforcement-learning/)** schließen wir den Kursbogen mit Belohnungslernen, **Reasoning-Modellen** und **echtem Recursive Self-Improvement (RSI)**.
 
 :::slides-only{minutes="2.5" subtitle="Warum passive Prompts nicht reichen und was in den letzten beiden Wochen folgt"}
 ### Ausblick & Brücke zu Vorlesung 12 (Agentic AI) & 13 (RL)
@@ -1242,28 +1258,14 @@ Beenden Sie die Vorlesung mit diesem klaren Spannungsbogen in die letzten beiden
 
 <!-- bibliography -->
 
-### Kommentierte Leseempfehlungen & weitere Links
+### Kommentierte Leseempfehlungen
 
-- **Prompting, LLMs & Halluzinationen:**
-  - Alammar & Grootendorst (2024): *Hands-On Large Language Models* [@alammar2024llms] (Kap. 6 Prompt Engineering & Kap. 8 RAG).
-  - Ji et al. (2023): *Survey of Hallucination in Natural Language Generation* [@ji2023hallucination].
-  - *Mata v. Avianca, Inc.*, 678 F. Supp. 3d 443 (S.D.N.Y. 2023), Aktenzeichen `1:22-cv-01461-PKC`, Opinion and Order on Sanctions (Judge P. Kevin Castel, 22. Juni 2023) [@mata2023avianca].
-  - Reid (2024): *AI Overviews: About last week* (Offizieller Google-Blog, 30. Mai 2024) [@reid2024aioverviews].
-  - Kalai, Nachum, Vempala & Zhang (2025): *Why Language Models Hallucinate* [@kalai2025hallucinate].
-  - Xu, Jain & Kankanhalli (2024): *Hallucination is Inevitable* [@xu2024inevitable]; Banerjee et al. (2024) [@banerjee2024hallucinate].
-  - Jang et al. (2023) [@jang2023negated], Laban et al. (2025) [@laban2025multiturn], Zou et al. (2023) [@zou2023universal], Beurer-Kellner et al. (2025) [@beurerkellner2025patterns], Dahl et al. (2024) [@dahl2024legal].
-  - Brown et al. (2020) [@brown2020gpt3], Wei et al. (2022) [@wei2022cot], Kojima et al. (2022) [@kojima2022zeroshotcot], Wang et al. (2023) [@wang2023selfconsistency], Shinn et al. (2023) [@shinn2023reflexion], Dhuliawala et al. (2024) [@dhuliawala2024cove], Zhang et al. (2025): *Verbalized Sampling* [@zhang2025verbalized].
-  - Wallace et al. (2024): *The Instruction Hierarchy* [@wallace2024hierarchy]; Willard & Louf (2023): *Efficient Guided Generation* [@willard2023guided]; Anthropic Applied AI Team (2025): *Effective Context Engineering for AI Agents* [@anthropic2025context].
-- **Grounding, RAG, Ontologien & Markdown-Wikis:**
-  - Lewis et al. (2020): *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks* [@lewis2020rag].
-  - Edge et al. (2024): *From Local to Global: A Graph RAG Approach* [@edge2024graphrag].
-  - Karpathy (2026): *LLM Wiki: Incremental Knowledge Bases in Plain Markdown* [@karpathy2026llmwiki].
-  - Liu et al. (2024): *Lost in the Middle* [@liu2024lostmiddle].
-- **Bild-GenAI, Diffusion, Grenzen & Regulierung:**
-  - Schmidhuber (1992): *Learning Factorial Codes by Predictability Minimization* [@schmidhuber1992predictability]; Goodfellow et al. (2014): *Generative Adversarial Nets* [@goodfellow2014gan]; Gatys, Ecker & Bethge (2016): *Image Style Transfer Using Convolutional Neural Networks* [@gatys2016style].
-  - Sohl-Dickstein et al. (2015) [@sohldickstein2015diffusion], Ho, Jain & Abbeel (2020, *DDPM*) [@ho2020ddpm], Nichol & Dhariwal (2021) [@nichol2021improved], Radford et al. (2021, *CLIP*) [@radford2021clip], Ho & Salimans (2022, *CFG*) [@ho2022cfg], Rombach et al. (2022, *Latent Diffusion*) [@rombach2022ldm], Peebles & Xie (2023, *DiT*) [@peebles2023dit], Lipman et al. (2023, *Flow Matching*) [@lipman2023flow].
-  - Carlini et al. (2023): *Extracting Training Data from Diffusion Models* [@carlini2023extracting].
-  - EU AI Act (`VO (EU) 2024/1689`) [@eu2024aiact], *Digital Omnibus on AI* (`VO (EU) 2026/1744`) [@eu2026omnibus] & C2PA Technical Specification [@c2pa2024spec].
+- **Jay Alammar & Maarten Grootendorst (2024): *Hands-On Large Language Models*** [@alammar2024llms]: Anschaulich illustrierte Praxis-Referenz zu Prompt-Anatomie (Kap. 6) und Retrieval-Augmented Generation (Kap. 8) für alle Fachrichtungen.
+- **Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala & Edwin Zhang (2025): *Why Language Models Hallucinate*** [@kalai2025hallucinate]: Verbindet Pre-Training-Singletons und das Multiple-Choice-Paradoxon zu einer klaren Erklärung, warum Halluzinationen auch bei $T = 0$ auftreten.
+- **Patrick Lewis et al. (2020): *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*** [@lewis2020rag] & **Darren Edge et al. (2024): *From Local to Global: A Graph RAG Approach*** [@edge2024graphrag]: Die beiden Schlüsselpapiere vom klassischen Vektor-RAG bis zu Ontologien und Knowledge Graphs für heterogene Datenquellen.
+- **Andrej Karpathy (2026): *LLM Wiki: Incremental Knowledge Bases in Plain Markdown*** [@karpathy2026llmwiki]: Kompakter Praxis-Entwurf für chunking-freie Markdown-Wissensbasen als Vorbereitung auf unsere Agenten-Architektur in Vorlesung 12.
+- **Robin Rombach et al. (2022): *High-Resolution Image Synthesis with Latent Diffusion Models*** [@rombach2022ldm] & **William Peebles & Saining Xie (2023): *Scalable Diffusion Models with Transformers*** [@peebles2023dit]: Die beiden Grundlagenarbeiten hinter Stable Diffusion (48× Latent Space) und modernen Diffusion Transformern (SD3 / Flux).
+- **Nicholas Carlini et al. (2023): *Extracting Training Data from Diffusion Models*** [@carlini2023extracting]: Pflichtlektüre für den produktiven und rechtssicheren Einsatz generativer Bildmodelle (Memorisation & Urheberrecht).
 
 ### Weitere Links & interaktive Werkzeuge
 
@@ -1271,4 +1273,4 @@ Beenden Sie die Vorlesung mit diesem klaren Spannungsbogen in die letzten beiden
 - **Jay Alammar: The Illustrated Stable Diffusion:** [jalammar.github.io/illustrated-stable-diffusion](https://jalammar.github.io/illustrated-stable-diffusion/), schrittweise visuelle Einführung in CLIP, U-Net und VAE.
 - **Prompt Engineering Guides:** [Anthropic Prompt Engineering Overview](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview), [Google Gemini Prompting Strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies) und [PromptingGuide.ai](https://www.promptingguide.ai/).
 - **Google Gemini Nano Banana Cookbook:** [Get_Started_Nano_Banana.ipynb (Colab)](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_Started_Nano_Banana.ipynb).
-- **Übungs- und Lösungs-Notebook zu dieser Vorlesung (PyTorch, `cuda`/`mps`/`cpu`):** [11_grounding_und_diffusion_pytorch.ipynb](/notebooks/exercises/11_grounding_und_diffusion_pytorch.ipynb) · [Musterlösung](/notebooks/solutions/11_grounding_und_diffusion_pytorch_loesung.ipynb).
+- **Übungs- und Lösungs-Notebook zu dieser Vorlesung (PyTorch, `cuda`/`mps`/`cpu`):** [11_grounding_und_diffusion_pytorch.ipynb](/notebooks/exercises/11_grounding_und_diffusion_pytorch.ipynb) ([Google Colab](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/exercises/11_grounding_und_diffusion_pytorch.ipynb)) · [Musterlösung](/notebooks/solutions/11_grounding_und_diffusion_pytorch_loesung.ipynb) ([Lösung in Colab](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/solutions/11_grounding_und_diffusion_pytorch_loesung.ipynb)).

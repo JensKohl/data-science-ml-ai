@@ -7,6 +7,7 @@ const giscusReady = isGiscusReady(GISCUS.wallCategoryId);
 const discussionsUrl = `${COURSE.repoUrl}/discussions`;
 ---
 
+{(giscusReady || GISCUS.discussionsEnabled) && (
 <section class="no-print mt-10 p-6 rounded-xl border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white dark:bg-[var(--color-dark-surface)] font-sans">
   <h2 class="text-xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-1">
     {t.donate.giscusWallTitle}
@@ -42,6 +43,7 @@ const discussionsUrl = `${COURSE.repoUrl}/discussions`;
     </div>
   )}
 </section>
+)}
 
 <script is:inline>
   (() => {

@@ -11,12 +11,12 @@ Offener, interdisziplinärer 13-Wochen-Kurs als **Webbook (ausführliches Vorles
 
 ## Kursüberblick (13 Vorlesungen + Abschluß + Anhänge)
 
-| Part | Kapitel | Fokus |
+| Akt | Kapitel | Fokus |
 |---|---|---|
-| **Part I: Grundlagen** | **VL 01–03** | Einführung & Übersicht, Data Science & EDA, Unüberwachtes Lernen (Clustering, Anomalien, Embeddings) |
-| **Part II: Klassisches ML** | **VL 04–06** | Regression (Loss, Gradient Descent, Regularisierung), Klassifikation (Bäume, Random Forest, XGBoost), Evaluation (Leakage, Bayes, Kosten-Schwellenwert $\tau$, Imbalanced Data, MLOps) |
-| **Part III: Deep Learning & Verantwortung** | **VL 07–09** | Neuronale Netze & PyTorch, Computer Vision & CNNs (Transfer Learning), Explainable AI (SHAP, Grad-CAM), Fairness & EU AI Act |
-| **Part IV: GenAI, Agenten & RL** | **VL 10–13** | Sequenzen, Transformer & LLMs, Generative AI in der Praxis (Prompting, RAG, Diffusion), Agentic AI (ReAct, Guardrails, Evals), Reinforcement Learning (PPO, RLHF, DPO, STaR, GRPO/RLVR) |
+| **Akt I: Grundlagen** | **VL 01–03** | Einführung & Übersicht, Data Science & EDA, Unüberwachtes Lernen (Clustering, Anomalien, Embeddings) |
+| **Akt II: Klassisches ML** | **VL 04–06** | Regression (Loss, Gradient Descent, Regularisierung), Klassifikation (Bäume, Random Forest, XGBoost), Evaluation (Leakage, Bayes, Kosten-Schwellenwert $\tau$, Imbalanced Data, MLOps) |
+| **Akt III: Deep Learning & Verantwortung** | **VL 07–09** | Neuronale Netze & PyTorch, Computer Vision & CNNs (Transfer Learning), Explainable AI (SHAP, Grad-CAM), Fairness & EU AI Act |
+| **Akt IV: GenAI, Agenten & RL** | **VL 10–13** | Sequenzen, Transformer & LLMs, Generative AI in der Praxis (Prompting, RAG, Diffusion), Agentic AI (ReAct, Guardrails, Evals), Reinforcement Learning (PPO, RLHF, DPO, STaR, GRPO/RLVR) |
 | **Abschluß & Anhänge** | **★, A–C, E1, E2, F** *(D Platzhalter)* | Großer Kurs-Abschluß, Programmier- & Entwicklungsumgebung (`uv`/Colab/Marimo), Mathematik-Werkzeugkasten, Zeitreihen & Prognosen, Fallbeispiel E1 (Titanic End-to-End), Fallbeispiel E2 (Productionalizing Agents), Zukunftsthemen |
 
 Die vollständigen Qualitäts-, Zitations-, Review- und Bauvorgaben sind in [`AUTHORING_GUIDE.md`](./AUTHORING_GUIDE.md) dokumentiert.
@@ -101,7 +101,7 @@ Sie möchten diesen Kurs für Ihre eigene Vorlesung, Hochschule oder Schulung fo
 
 1. **Repository forken** und in `web/src/course.config.ts` Titel, Dozentenname, Semester, `repoUrl` sowie optional die Giscus-IDs (`repoId`, `categoryId`) für Ihr eigenes Repository eintragen.
 2. **Hochschul-Logo austauschen oder entfernen (verbindlich!):**
-   - Ersetzen Sie `slides/styles/fresenius-logo.jpeg` durch Ihr eigenes Institutionslogo **oder** entfernen Sie den Block `.slidev-layout::before` in `slides/styles/index.css` (Zeilen 46–62).
+   - Ersetzen Sie `slides/styles/fresenius-logo.jpeg` durch Ihr eigenes Institutionslogo **oder** entfernen Sie den Block `.slidev-layout::before` in `slides/styles/index.css` (Zeilen 46–71).
    - Aktualisieren Sie den Hinweis auf Ihr Logo bzw. löschen Sie die alte Datei vollständig aus Ihrem Fork.
 3. **Drittmedien (§ 51 UrhG) prüfen:** Prüfen Sie anhand der Liste in [`LICENSE-CONTENT`](./LICENSE-CONTENT), welche wissenschaftlichen Bild-/Videozitate für Ihren eigenen Lehrkontext passen, und entfernen Sie alle Dateien, die Sie nicht im Zitatzweck nutzen.
 4. **Inhalte im Single-Source-Markdown anpassen:** Bearbeiten Sie die Dateien in `lectures/de/` (oder legen Sie eine neue Sprachfassung unter `lectures/en/` samt `web/src/i18n/en.ts` an) und prüfen Sie Ihre Änderungen mit `npm run check -- --strict`.
@@ -119,6 +119,6 @@ Sie möchten diesen Kurs für Ihre eigene Vorlesung, Hochschule oder Schulung fo
 
 ## Open Source & Charity-Spende
 
-Dieses gesamte Lehrbuch samt Folien, Code und Notebooks ist dauerhaft kostenlos und frei zugänglich, ohne Bezahlschranke, ohne Werbung und ohne Tracking. Falls Ihnen das Webbuch oder die Folien im Studium, Beruf oder anderweitig geholfen haben, würde ich mich sehr über eine kleine **Spende an eine gemeinnützige Organisation Ihrer freien Wahl** freuen.
+Dieses gesamte Lehrbuch samt Folien, Code und Notebooks ist dauerhaft kostenlos und frei zugänglich, ohne Bezahlschranke, ohne Werbung und ohne Tracking. Falls Ihnen das Webbook oder die Folien im Studium, Beruf oder anderweitig geholfen haben, würde ich mich sehr über eine kleine **Spende an eine gemeinnützige Organisation Ihrer freien Wahl** freuen.
 
 Alle Details (auf Deutsch und Englisch) sowie die gemeinsame **„Wall of Good“** finden Sie unter [`WALL_OF_GOOD.md`](./WALL_OF_GOOD.md) und auf der Webseite unter `/spenden/`.

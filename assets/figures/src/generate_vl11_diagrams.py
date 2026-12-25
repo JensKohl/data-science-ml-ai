@@ -170,18 +170,18 @@ def build_gan_prinzip() -> None:
     s += text_lines(794, 187, ["(„Kunstgutachter“ / CNN)"], 12.8, "600", C["ink"], anchor="middle")
     s += text_lines(794, 210, ["Prüft: Echt (1)", "oder Fälschung (0)?"], 12.8, "400", C["muted"], anchor="middle", lh=17)
 
-    s += arrow(900, 189, 938, 189, "red")
+    s += arrow(900, 189, 938, 189, "amber")
 
-    s += rect(940, 146, 114, 86, C["red_bg"], C["red"], rx=10)
-    s += text_lines(997, 178, ["Urteil &"], 14, "700", C["red"], anchor="middle")
-    s += text_lines(997, 198, ["Verlust"], 14, "700", C["red"], anchor="middle")
+    s += rect(940, 146, 114, 86, C["slate_bg"], C["slate"], rx=10)
+    s += text_lines(997, 178, ["Urteil &"], 14, "700", C["slate"], anchor="middle")
+    s += text_lines(997, 198, ["Verlust"], 14, "700", C["slate"], anchor="middle")
     s += text_lines(997, 218, ["0 ... 1"], 12.5, "600", C["ink"], anchor="middle")
 
-    # Backprop feedback loop to BOTH D and G
-    s += path_arrow("M 997 232 L 997 308 L 329 308 L 329 184", "red", 2.1, dash="6,3")
-    s += path_arrow("M 794 308 L 794 244", "red", 2.1, dash="6,3")
-    s += rect(468, 294, 344, 28, "#ffffff", C["red"], rx=7, sw=1.4)
-    s += text_lines(640, 313, ["Backpropagation trainiert G & D gegeneinander"], 12.5, "700", C["red"], anchor="middle")
+    # Backprop feedback loop to BOTH D and G (Amber/Petrol statt Rot - striktes Rot-Protokoll!)
+    s += path_arrow("M 997 232 L 997 308 L 329 308 L 329 184", "petrol", 2.1, dash="6,3")
+    s += path_arrow("M 794 308 L 794 244", "amber", 2.1, dash="6,3")
+    s += rect(468, 294, 344, 28, "#ffffff", C["petrol"], rx=7, sw=1.4)
+    s += text_lines(640, 313, ["Backpropagation trainiert G & D gegeneinander"], 12.5, "700", C["petrol"], anchor="middle")
 
     # Applications strip at bottom
     s += rect(28, 342, 1026, 78, "#f8fafc", C["slate_bd"], rx=10, sw=1.3)
@@ -296,10 +296,10 @@ def build_prompt_anatomie_alammar() -> None:
         ("1 · Rolle & Zielgruppe", C["petrol"], C["petrol_bg"],
          ["„Du bist ein wissenschaftlicher Recherche-", "Assistent für Studierende (sachlich, knapp).“"],
          ["Legt Fachperspektive,", "Sprachniveau & Stil fest."]),
-        ("2 · Harte Grenzen", C["red"], C["red_bg"],
+        ("2 · Harte Grenzen", C["violet"], C["violet_bg"],
          ["„Nutze nur <quelle>. Fehlt ein Beleg, antworte:", "‚Nicht in den Quellen belegt.‘“"],
-         ["Stoppt den Rate-Zwang", "(Boundaries)."]),
-        ("3 · Beispiele (Few-Shot)", C["violet"], C["violet_bg"],
+         ["Stoppt den Rate-Zwang", "(Guardrails / Boundaries)."]),
+        ("3 · Beispiele (Few-Shot)", C["teal"], C["teal_bg"],
          ["„✅ GUT: ‚96,5 % Accuracy [Quelle 2]‘", "❌ SCHLECHT: ‚Studien zeigen gute Werte‘“"],
          ["Zeigt Qualitätsmaßstab", "und typische Fehler."]),
         ("4 · Format & Prüfung", C["slate"], C["slate_bg"],
@@ -612,7 +612,7 @@ def build_diffusion_training_inferenz() -> None:
         (30, 124, 178, 142, "#ffffff", C["petrol"], "1 · Latent z₀", ["Foto x₀ durch", "VAE-Encoder →", "z₀ (64×64×4)"]),
         (228, 124, 196, 142, "#ffffff", C["amber"], "2 · Verrauschen", ["Ziehe t & ε ~ N(0,I).", "Direkt in 1 Schritt:", "z_t = √ᾱ·z₀+√(1-ᾱ)·ε"]),
         (444, 124, 192, 142, C["amber_bg"], C["amber"], "3 · Netz schätzt ε̂", ["U-Net/DiT erhält", "(z_t, t, CLIP(c)).", "15 % Text leer (CFG)"]),
-        (656, 124, 184, 142, C["red_bg"], C["red"], "4 · MSE-Verlust", ["Vergleiche echtes", "vs. geratenes ε̂:", "L = || ε − ε̂ ||²"]),
+        (656, 124, 184, 142, C["amber_bg"], C["amber"], "4 · MSE-Verlust", ["Vergleiche echtes", "vs. geratenes ε̂:", "L = || ε − ε̂ ||²"]),
         (860, 124, 170, 142, C["teal_bg"], C["teal"], "5 · Backprop", ["AdamW paßt θ an", "(VL 07). VAE &", "CLIP bleiben fest!"]),
     ]
     for i, (bx, by, bw, bh, fill, strk, head, lines) in enumerate(t_boxes):

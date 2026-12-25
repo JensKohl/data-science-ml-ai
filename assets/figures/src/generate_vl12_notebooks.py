@@ -44,7 +44,7 @@ def build_notebook(solution: bool) -> dict:
     title_suffix = " (Musterlösung)" if solution else " (Übung)"
     cells = [
         md_cell(
-            f"# Vorlesung 12: Agentic AI — Karpathys `AGENTS.md`-Wiki, Quellen-Prüfer & Self-Improvement{title_suffix}\n\n"
+            f"# Vorlesung 12: Agentic AI: Karpathys `AGENTS.md`-Wiki, Quellen-Prüfer & Self-Improvement{title_suffix}\n\n"
             "Dieses Notebook ersetzt das frühere Google-ADK-Notebook durch eine **anbieterunabhängige, `uv`-basierte "
             "Python-Architektur ohne externe Pflichtbibliotheken** (exakt nach dem gleichen minimalistischen Prinzip wie "
             "der [Career Coach](https://github.com/JensKohl/UseCase_LLMAgent_Teaching)).\n\n"
@@ -53,7 +53,8 @@ def build_notebook(solution: bool) -> dict:
             "2. **100 % lokal (Datenschutz & IP-Schutz):** **Ollama** (`http://localhost:11434/v1`, `OLLAMA_CONTEXT_LENGTH=32768`) oder **LM Studio** (`http://localhost:1234/v1`).\n"
             "3. **Cloud-API:** Mistral (EU), Google Gemini oder OpenAI über 3 Zeilen in `.env`.\n\n"
             "Der vollständige 5-Datei-Agent für den produktiven Einsatz im Studium liegt direkt im Kurs-Repository unter "
-            "`examples/wiki_research_agent/`."
+            "`examples/wiki_research_agent/`.\n\n"
+            "> **Lizenz:** Code unter `GPL-3.0-or-later`, Texte unter `CC BY-SA 4.0`."
         ),
         code_cell(
             "# 1. Umgebung pruefen (0 externe Abhaengigkeiten; startet direkt ueber `uv run jupyter lab`)\n"
@@ -102,6 +103,13 @@ def build_notebook(solution: bool) -> dict:
             "3. Wie **`Lint`** deterministisch alle `[[Wikilinks]]` und verwaiste Seiten (*Orphan Pages*) prüft."
         ),
         code_cell(
+            "if not AGENT_DIR.exists():\n"
+            "    raise FileNotFoundError(\n"
+            "        'Ordner `examples/wiki_research_agent` nicht gefunden (z. B. in Google Colab). '\n"
+            "        'Bitte zuerst das Kurs-Repository klonen:\\n'\n"
+            "        '  !git clone https://github.com/JensKohl/data-science-ml-ai.git\\n'\n"
+            "        '  %cd data-science-ml-ai'\n"
+            "    )\n\n"
             "if str(AGENT_DIR) not in sys.path:\n"
             "    sys.path.insert(0, str(AGENT_DIR))\n\n"
             "import agent, tools, verifier\n\n"
@@ -131,29 +139,28 @@ def build_notebook(solution: bool) -> dict:
             "mit einer **halluzinierten Quelle** (`Varghese v. China Southern Airlines` / ungültige DOI) bewertet."
         ),
         code_cell(
-            "if True:\n"
-            "    bericht_ok = answer\n"
-            "    bericht_fake = (\n"
-            "        'Laut raw/yao2022_react.md reduziert ReAct Halluzinationen. '\n"
-            "        'Auch das Urteil Varghese v. China Southern Airlines (raw/varghese_fake.md, DOI 10.9999/fake) bestaetigt dies.'\n"
-            "    )\n"
+            "bericht_ok = answer\n"
+            "bericht_fake = (\n"
+            "    'Laut raw/yao2022_react.md reduziert ReAct Halluzinationen. '\n"
+            "    'Auch das Urteil Varghese v. China Southern Airlines (raw/varghese_fake.md, DOI 10.9999/fake) bestaetigt dies.'\n"
+            ")\n"
             + (
-                "    print('=== PRUEFUNG 1: ECHTER BERICHT ===')\n"
-                "    r1 = verifier.verify_report(bericht_ok)\n"
-                "    print('Deterministischer Check:', r1['deterministic'])\n"
-                "    print(r1['report'])\n\n"
-                "    print('=== PRUEFUNG 2: BERICHT MIT HALLUZINIERTER QUELLE ===')\n"
-                "    r2 = verifier.verify_report(bericht_fake)\n"
-                "    print('Deterministischer Check:', r2['deterministic'])\n"
-                "    print(r2['report'])\n"
+                "print('=== PRUEFUNG 1: ECHTER BERICHT ===')\n"
+                "r1 = verifier.verify_report(bericht_ok)\n"
+                "print('Deterministischer Check:', r1['deterministic'])\n"
+                "print(r1['report'])\n\n"
+                "print('=== PRUEFUNG 2: BERICHT MIT HALLUZINIERTER QUELLE ===')\n"
+                "r2 = verifier.verify_report(bericht_fake)\n"
+                "print('Deterministischer Check:', r2['deterministic'])\n"
+                "print(r2['report'])\n"
                 if solution
                 else
-                "    # TODO (Aufgabe 1): Rufen Sie verifier.verify_report(...) fuer `bericht_ok` UND `bericht_fake` auf\n"
-                "    # und vergleichen Sie `deterministic['passed_deterministic']` sowie die Pruef-Ampel!\n"
-                "    r1 = verifier.verify_report(bericht_ok)\n"
-                "    print('Bericht 1 deterministisch OK?', r1['deterministic']['passed_deterministic'])\n"
-                "    # Ihre Ergaenzung fuer bericht_fake hier:\n"
-                "    # r2 = ...\n"
+                "# TODO (Aufgabe 1): Rufen Sie verifier.verify_report(...) fuer `bericht_ok` UND `bericht_fake` auf\n"
+                "# und vergleichen Sie `deterministic['passed_deterministic']` sowie die Pruef-Ampel!\n"
+                "r1 = verifier.verify_report(bericht_ok)\n"
+                "print('Bericht 1 deterministisch OK?', r1['deterministic']['passed_deterministic'])\n"
+                "# Ihre Ergaenzung fuer bericht_fake hier:\n"
+                "# r2 = ...\n"
             )
         ),
         md_cell(
@@ -211,7 +218,7 @@ def build_notebook(solution: bool) -> dict:
             "und starten Sie:\n"
             "   `uv run agent.py research \"Wie funktioniert Prompt Caching bei LLM-Agenten?\"`\n"
             "2. **Eigenes Konflikt-Management testen:** Legen Sie eine zweite Rohquelle in `raw/` ab, die einer älteren "
-            "Aussage widerspricht, und beobachten Sie, ob der Agent beide Seiten unter `## Widersprueche` dokumentiert.\n"
+            "Aussage widerspricht, und beobachten Sie, ob der Agent beide Seiten unter `## Widersprüche` dokumentiert.\n"
             "3. **Career Coach selbst hosten:** Klonen Sie [`JensKohl/UseCase_LLMAgent_Teaching`](https://github.com/JensKohl/UseCase_LLMAgent_Teaching), "
             "aktivieren Sie den Ollama-Block in `.env` mit `OLLAMA_CONTEXT_LENGTH=32768` und messen Sie Ihr lokales Modell "
             "direkt gegen alle Offline-Evals (`uv run tests/evals.py --offline --runs 3`)."

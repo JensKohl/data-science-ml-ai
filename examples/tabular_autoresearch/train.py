@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-EDITIERBARE MODELLDATEI (`train.py`) — Vorlesung 12: Tabular AutoResearch.
+EDITIERBARE MODELLDATEI (`train.py`): Vorlesung 12: Tabular AutoResearch.
 
 Dies ist die EINZIGE Datei, die Mensch oder KI-Agent waehrend der
 Forschungsschleife veraendern duerfen (siehe `program.md`).

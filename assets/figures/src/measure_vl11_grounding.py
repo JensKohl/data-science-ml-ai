@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Vorlesung 11 — Reale PyTorch-Messung fuer Case Study Teil A (4-Wege-Grounding):
+Vorlesung 11 – Reale PyTorch-Messung fuer Case Study Teil A (4-Wege-Grounding):
 Vergleicht auf unseren eigenen 10 fertigen Vorlesungsskripten (lectures/de/01..10.md)
 dasselbe lokale Sprachmodell (Qwen/Qwen3-0.6B, greedy T=0.0, enable_thinking=False) in
 vier klar getrennten Strategien:
@@ -62,7 +62,7 @@ def clean_markdown(text: str) -> str:
         parts = text.split("---", 2)
         if len(parts) == 3:
             text = parts[2]
-    text = re.sub(r":::slide-only[\s\S]*?:::", "\n", text)
+    text = re.sub(r":::slides?-only[\s\S]*?:::", "\n", text)
     text = re.sub(r":::[a-zA-Z0-9_-]+(?:\{[^}]*\})?", "\n", text)
     text = re.sub(r":::", "\n", text)
     text = re.sub(r"<!--[\s\S]*?-->", " ", text)

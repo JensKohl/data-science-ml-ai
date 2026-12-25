@@ -3,15 +3,15 @@
 > **Zielgruppe:** Interdisziplinäre Einführung für Studierende aller Fachrichtungen (z. B. Wirtschaftswissenschaften, Psychologie, Sozial-, Natur- und Ingenieurwissenschaften sowie Selbstlernende auf GitHub).
 > **Sprache:** Deutsch (`lectures/de/`; i18n-Vorbereitung in `web/src/i18n/de.ts` für die spätere englische Ausgabe `lectures/en/`).
 > **Prinzip:** **Single Source of Truth**. Jede Vorlesung und jeder Anhang liegt in genau einer Markdown-Datei.
-> - **Webbook (Skript):** Vollständiger, flüssig lesbarer Lehrtext ohne 90-Minuten-Limit, inklusive reproduzierbarer Diagramme und Abbildungen, 19 interaktiver Browser-Labore, 12 `uv`/Colab-Übungs- & Lösungs-Notebooks, 3 eigenständiger `uv`-Beispielprojekte (`examples/`), durchsuchbarem DE↔EN-Glossar (`/glossar/`), Spenden-Seite & „Wall of Good“ (`/spenden/`) sowie optionaler `:::vertiefung`-Boxen.
+> - **Webbook (Skript):** Vollständiger, flüssig lesbarer Lehrtext ohne 90-Minuten-Limit, inklusive reproduzierbarer Diagramme und Abbildungen, 18 interaktiver Browser-Labore, 13 `uv`/Colab-Notebook-Paare (je Übung & Musterlösung, 26 `.ipynb`-Dateien), 3 eigenständiger `uv`-Beispielprojekte (`examples/`), durchsuchbarem DE↔EN-Glossar (`/glossar/`), Spenden-Seite & „Wall of Good“ (`/spenden/`) sowie optionaler `:::vertiefung`-Boxen.
 > - **Slidev-Folien (90-Minuten-Vorlesung):** Kuratierte, visuelle Auswahl (~30–40 Folien je Vorlesung) aus derselben Markdown-Datei mittels Markern (`:::slides-and-book`, `:::slides-only`, `:::vertiefung`, `:::marimo`).
 > **Status:** Alle 13 Vorlesungen, der Große Kurs-Abschluß (`★`) sowie die Anhänge **A, B, C, E1, E2 und F** sind vollständig fertiggestellt (`status: "ready"`). **Anhang D** (Projektarbeit & Semesterprojekt) bleibt bewußt als geplanter Platzhalter (`status: "planned"`) für die konkrete Semesterend-Aufgabenstellung reserviert.
 
 ---
 
-## Kursarchitektur im Überblick (4 Parts + Abschluß & Anhänge A–F)
+## Kursarchitektur im Überblick (4 Akte + Abschluß & Anhänge A–F)
 
-| Part | Nr. | Titel (`lectures/de/...`) | Status | Leitfrage |
+| Akt | Nr. | Titel (`lectures/de/...`) | Status | Leitfrage |
 |---|---|---|---|---|
 | **I. Grundlagen: Daten & Muster** | 01 | Einführung & Übersicht (`01-einfuehrung-und-uebersicht.md`) | `[x]` Ready | Warum verändern Daten, ML & KI heute fast jede Disziplin, und wie kam es zu diesem Durchbruch? |
 | | 02 | Grundlagen Data Science (`02-grundlagen-data-science.md`) | `[x]` Ready | Wie entdecken *Menschen* systematisch Muster und Hypothesen in Daten, und wie lassen sich diese verifizieren? |
@@ -53,7 +53,7 @@ Jede der 13 Vorlesungen folgt derselben einheitlichen Struktur (geprüft durch `
 
 ## Die 13 Vorlesungen im Überblick
 
-### Part I: Grundlagen: Daten & Muster
+### Akt I: Grundlagen: Daten & Muster
 
 - [x] **Vorlesung 01: Einführung & Übersicht** (`01-einfuehrung-und-uebersicht.md`)
   - **Kerninhalte:** Abgrenzung Data Science vs. ML vs. Deep Learning vs. GenAI & Agenten; Regeln vs. Lernen; KI-Historie (Turing, Dartmouth, KI-Winter, Deep Blue, GPU-CNNs & AlexNet 2011/2012, AlphaGo „Move 37“, Transformer 2017, GenAI & Agenten); 4 Voraussetzungen (Algorithmen, Hardware/Moore's Law/GPUs, Daten, Menschen); 3 ML-Paradigmen; Cloud-Skalierung.
@@ -68,9 +68,9 @@ Jede der 13 Vorlesungen folgt derselben einheitlichen Struktur (geprüft durch `
 - [x] **Vorlesung 03: Unüberwachtes Lernen** (`03-unueberwachtes-lernen.md`)
   - **Kerninhalte:** Unsupervised Learning ohne Zielvariable $y$; K-Means Schritt für Schritt, Skalierungspflicht (`StandardScaler`), Ellbogen-Methode & Silhouette-Score; Anomalieerkennung mit Isolation Forest; Datenschutz-Realitätscheck (Xandr-Segmente); Embeddings & Kosinus-Ähnlichkeit; Warenkorbanalyse (Support, Confidence, Lift), DBSCAN & PCA.
   - **Case Study:** Kundensegmentierung (Isolation Forest + K-Means) & Spotify-Musikempfehlungen at Scale (Playlists → Embeddings → K-Means → ANN).
-  - **Labor:** `03_clustering_skalierung`.
+  - **Labor & Notebook:** `03_clustering_skalierung`; `03_online_retail_unsupervised.ipynb` (+ Lösung).
 
-### Part II: Klassisches Machine Learning
+### Akt II: Klassisches Machine Learning
 
 - [x] **Vorlesung 04: Überwachtes Lernen I: Regression** (`04-ueberwachtes-lernen-regression.md`)
   - **Kerninhalte:** Supervised Learning ($X \to y$), Regression vs. Klassifikation; Lineare Regression, Verlustfunktionen (MAE, MSE, RMSE, $R^2$); Gradient Descent & Lernrate $\eta$; Modellvergleich an verrauschter Sinuskurve (Linear, Polynom/Ridge, k-NN, SVR, Entscheidungsbaum); Feature-Skalierung, Encoding & Regularisierung (Ridge/L2 vs. Lasso/L1).
@@ -87,7 +87,7 @@ Jede der 13 Vorlesungen folgt derselben einheitlichen Struktur (geprüft durch `
   - **Case Study:** Direktmarketing-Kampagne (UCI Bank Marketing) mit Kostenmatrix & Leakage-Diagnose.
   - **Labor & Notebook:** `06_evaluation_schwelle_bayes`; `06_direktmarketing_evaluation.ipynb` (+ Lösung).
 
-### Part III: Deep Learning & Verantwortung
+### Akt III: Deep Learning & Verantwortung
 
 - [x] **Vorlesung 07: Neuronale Netze & Deep Learning Grundlagen** (`07-neuronale-netze.md`)
   - **Kerninhalte:** Künstliches Neuron, Aktivierungsfunktionen (ReLU, GELU, Sigmoid, Tanh, Softmax), Multi-Layer Perceptron (MLP); 4-Schritte-Trainingszyklus (Forward Pass → Loss → Backpropagation / Kettenregel → Optimizer SGD/Adam); Hyperparameter (Epochen, Batch Size, Learning Rate); Regularisierung (Dropout, Early Stopping, Weight Decay); PyTorch `nn.Module` mit 3-stufiger Gerätewahl (`cuda -> mps -> cpu`).
@@ -104,7 +104,7 @@ Jede der 13 Vorlesungen folgt derselben einheitlichen Struktur (geprüft durch `
   - **Case Study:** Zweifacher Detektiv-Fall: Malaria Grad-CAM (Phase 1 vs. Phase 2 Fine-Tuning) & SHAP-/Proxy-Fairness-Audit auf UCI German Credit.
   - **Labor & Notebook:** `09_fairness_threshold_explorer`; `09_xai_gradcam_shap_fairness.ipynb` (+ Lösung).
 
-### Part IV: GenAI, Agenten & Reinforcement Learning
+### Akt IV: GenAI, Agenten & Reinforcement Learning
 
 - [x] **Vorlesung 10: Sequentielle Daten, Transformer & wie LLMs entstehen** (`10-sequenzen-transformer-llm.md`)
   - **Kerninhalte:** Sequentielle Daten & Next-Token Prediction; Kontrast RNNs/LSTMs (Hochreiter & Schmidhuber 1997) vs. Transformer (Vaswani et al. 2017); BPE-Tokenisierung über Sprachen & Weltliteratur; Token-Embeddings & Positional Encoding (RoPE); Scaled Dot-Product & Multi-Head Self-Attention; Pre-Training → Post-Training (SFT/RLHF) → Autoregressive Inferenz & Sampling (Temperatur, Top-$k$, Top-$p$); Ausblick auf Mamba/xLSTM, MoE sowie **Recursive / Looped Transformers & latentes Test-Time Compute** (Dehghani et al. 2019, Giannou et al. 2023, Geiping et al. 2025).
@@ -119,7 +119,7 @@ Jede der 13 Vorlesungen folgt derselben einheitlichen Struktur (geprüft durch `
 - [x] **Vorlesung 12: Agentic AI** (`12-agentic-ai.md`)
   - **Kerninhalte:** Vom Chatbot zum autonomen Agenten (**ReAct-Loop**); Anatomie (Brain, Memory, Tools/Function Calling/MCP, Skills, Multi-Agent-Delegation); deterministische Workflows vs. offene Agenten; Sicherheitsrisiken (**Lethal Trifecta**, indirekte Prompt Injection), Guardrails & systematische **Evals** (`pass@k` vs. `pass^k`); **Agentic AI at Scale** (8-Stufen-Stack nach Chip Huyen); autonomes Experimentieren (`tabular_autoresearch`).
   - **Case Study:** Lehr-Agenten *Wiki Research Agent* (`examples/wiki_research_agent/`), *Career Coach* sowie das autonome 3-Dateien-Experimentierprojekt `examples/tabular_autoresearch/` (UCI Default of Credit Card Clients, 10 Episoden + Hidden Test Vault).
-  - **Labore, Notebook & Projekte:** `12_agenten_trace_und_guardrail_labor`, `12_career_coach_labor`, `12_huyen_architektur_stepper`, `12_wiki_research_labor`; `12_wiki_research_agent.ipynb` (+ Lösung); `examples/wiki_research_agent/` & `examples/tabular_autoresearch/`.
+  - **Labore, Notebook & Projekte:** `12_career_coach_labor`, `12_huyen_architektur_stepper`, `12_wiki_research_labor`; `12_wiki_research_agent.ipynb` (+ Lösung); `examples/wiki_research_agent/` & `examples/tabular_autoresearch/`.
 
 - [x] **Vorlesung 13: Reinforcement Learning** (`13-reinforcement-learning.md`)
   - **Kerninhalte:** Agent–Environment–Reward-Schleife, MDP, Diskontierung $\gamma$, Exploration vs. Exploitation ($\varepsilon$-Greedy); Value-based (Q-Learning, DQN) vs. Policy-based / Actor-Critic (**PPO**); **Reward Shaping & Reward Hacking**; **RL für LLMs**: RLHF (PPO), **DPO**, **STaR** und **RLVR / GRPO** (DeepSeek-R1); Risiko **Model Collapse** (Shumailov et al. 2024) & Schutz durch harte Verifier; Vor- und Nachteile von RL.

@@ -2,13 +2,14 @@
 """Reproduzierbares Grafik- und PyTorch-Experiment-Skript für Vorlesung 07
 (Neuronale Netze & Deep Learning Grundlagen mit PyTorch).
 
-Erzeugt alle 6 Konzept- und Echtdaten-Grafiken für Kapitel 07:
+Erzeugt alle 7 Konzept- und Echtdaten-Grafiken für Kapitel 07:
 1. 07-xor-und-raumfaltung.png (XOR & Aktivierungsfunktionen: Ohne Aktivierung/Linear vs. Sigmoid vs. Tanh vs. ReLU)
 2. 07-aktivierungsfunktionen-hidden.png (Zwei große Panels: Klassisch Sigmoid/Tanh inkl. Vanishing-Gradient-Zone vs. Modern ReLU/GELU)
 3. 07-softmax-ausgabeschicht.png (Zwei große Panels: Rohscores/Logits z_k vs. Softmax-Klassenwahrscheinlichkeiten mit Summe 100 %)
 4. 07-optimizer-und-batchsize.png (Echte PyTorch-Läufe auf UCI HAR Rohsignalen: SGD vs. Momentum vs. AdamW & Batch-Größen)
-5. 07-har-lernkurven-dropout.png (PyTorch-MLP auf 1.152 Smartphone-Rohsignalen: Overfitting vs. Dropout + AdamW + Early Stopping)
-6. 07-har-modellvergleich-konfusion.png (Modellvergleich & 6x6-Konfusionsmatrix auf 9 ungesehenen Testpersonen)
+5. 07-har-rohsignale-streifen.png (3-Streifen-Grafik der Rohsignale total_acc_{x,y,z} für Gehen, Sitzen, Liegen)
+6. 07-har-lernkurven-dropout.png (PyTorch-MLP auf 1.152 Smartphone-Rohsignalen: Overfitting vs. Dropout + AdamW + Early Stopping)
+7. 07-har-modellvergleich-konfusion.png (Modellvergleich & 6x6-Konfusionsmatrix auf 9 ungesehenen Testpersonen)
 
 Aufruf: MPLCONFIGDIR=/tmp/mpl .venv/bin/python assets/figures/src/07_generate_figures.py
 """
@@ -123,6 +124,7 @@ def build_xor_figure() -> None:
         (m_relu, "4. MLP mit ReLU", "Scharfe Knick-Kanten"),
     ]
 
+    xor_cmap = LinearSegmentedColormap.from_list("petrol_amber", ["#1f485b", "#1b2028", "#8f5920"])
     for ax, (mod, title, sub) in zip(axes, specs):
         style_ax(ax)
         with torch.no_grad():
@@ -130,12 +132,12 @@ def build_xor_figure() -> None:
             preds = (torch.sigmoid(mod(xt)).numpy().ravel() >= 0.5).astype(int)
         acc = accuracy_score(y.astype(int), preds) * 100.0
 
-        ax.contourf(gx, gy, probs, levels=np.linspace(0, 1, 25), cmap="RdBu_r", alpha=0.28)
-        ax.contour(gx, gy, probs, levels=[0.5], colors=[C_AMBER], linewidths=2.2)
+        ax.contourf(gx, gy, probs, levels=np.linspace(0, 1, 25), cmap=xor_cmap, alpha=0.58)
+        ax.contour(gx, gy, probs, levels=[0.5], colors=["#f0f3f6"], linewidths=2.0)
         m0 = y == 0
         m1 = y == 1
-        ax.scatter(X[m0, 0], X[m0, 1], c=C_BLUE, s=22, edgecolors="#0f1318", linewidths=0.45, label="Klasse 0 (gleich)")
-        ax.scatter(X[m1, 0], X[m1, 1], c=C_WARN, s=24, marker="^", edgecolors="#0f1318", linewidths=0.45, label="Klasse 1 (XOR)")
+        ax.scatter(X[m0, 0], X[m0, 1], c=C_BLUE, s=24, edgecolors="#1f485b", linewidths=0.7, label="Klasse 0 (gleich)")
+        ax.scatter(X[m1, 0], X[m1, 1], c="#b8732a", s=30, marker="^", edgecolors="#1f485b", linewidths=0.7, label="Klasse 1 (XOR)")
         ax.set_xlim(-1.85, 1.85)
         ax.set_ylim(-1.85, 1.85)
         ax.set_xlabel("Merkmal $x_1$", color=TEXT_MUTED, fontsize=9.0)
@@ -585,15 +587,79 @@ def build_har_case_study_figures(X_tr, y_tr, X_va, y_va, X_te, y_te, act_de) -> 
     return metrics
 
 
+# ---------------------------------------------------------------------------
+# 3b. Rohsignale (total_acc_{x,y,z}, 0-2,54 s) für Gehen, Sitzen, Liegen
+# ---------------------------------------------------------------------------
+def build_har_raw_signals_figure() -> None:
+    d = np.load(DATA_DIR / "uci_har_smartphones.npz", allow_pickle=True)
+    X_raw = d["X_train"].astype(np.float32)  # (7352, 1152) = 9 Kanäle * 128 Punkte
+    y_raw = d["y_train"].astype(np.int64)
+    # Kanäle 6, 7, 8 sind total_acc_x, total_acc_y, total_acc_z (50 Hz -> 0 bis 2,54 s)
+    t_sec = np.arange(128) / 50.0
+
+    # Repräsentative Fenster wählen: Gehen (0), Sitzen (3), Liegen (5)
+    def pick_window(cls_id: int) -> np.ndarray:
+        idxs = np.where(y_raw == cls_id)[0]
+        if cls_id == 0:
+            # Gehen: deutliche rhythmische Schwingung
+            stds = [X_raw[i].reshape(9, 128)[6].std() for i in idxs[:80]]
+            chosen = idxs[int(np.argsort(stds)[len(stds) // 2])]
+        elif cls_id == 3:
+            # Sitzen: ruhig, Schwerkraft überwiegend auf x-Achse (ähnlich Stehen)
+            cand = [i for i in idxs[:120] if X_raw[i].reshape(9, 128)[6].mean() > 0.85 and X_raw[i].reshape(9, 128)[6].std() < 0.03]
+            chosen = cand[0] if cand else idxs[5]
+        else:
+            # Liegen: ruhig, Schwerkraft um ~90 Grad auf y/z-Achse gekippt
+            cand = [i for i in idxs[:120] if abs(X_raw[i].reshape(9, 128)[6].mean()) < 0.25 and X_raw[i].reshape(9, 128)[7].mean() > 0.75]
+            chosen = cand[0] if cand else idxs[5]
+        return X_raw[chosen].reshape(9, 128)[6:9]
+
+    panels = [
+        ("1. Gehen (dynamische Schrittschwingung)", pick_window(0),
+         "Starke rhythmische Auslenkung\n→ ReLU lernt Bewegungsenergie", C_TEAL, (1.27, 1.76)),
+        ("2. Sitzen (ruhig, aufrecht am Hüftgurt)", pick_window(3),
+         "Schwerkraft auf x ≈ +0,9 g\n→ fast identisch zu Stehen!", C_AMBER, (1.27, -0.32)),
+        ("3. Liegen (ruhig, um ~90° gekippt)", pick_window(5),
+         "Schwerkraft kippt von x auf y/z\n→ 100 % eindeutig trennbar!", C_BLUE, (1.27, -0.32)),
+    ]
+
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.85), dpi=160, sharey=True)
+    fig.patch.set_facecolor(BG_OUTER)
+
+    for ax, (title, sig3, callout, c_box, xy_txt) in zip(axes, panels):
+        style_ax(ax)
+        ax.axhline(0.0, color="#495668", lw=0.9, ls=":")
+        ax.plot(t_sec, sig3[0], color=C_BLUE, lw=2.1, label="total_acc_x (vertikal)")
+        ax.plot(t_sec, sig3[1], color=C_TEAL, lw=2.0, label="total_acc_y (seitlich)")
+        ax.plot(t_sec, sig3[2], color=C_AMBER, lw=1.9, ls="--", label="total_acc_z (vor/zurück)")
+        ax.set_xlim(0.0, 2.54)
+        ax.set_ylim(-0.82, 2.08)
+        ax.set_title(title, color=TEXT_MAIN, fontsize=9.8, fontweight="bold", pad=8)
+        ax.set_xlabel("Zeit im Fenster (s, 50 Hz)", color=TEXT_MUTED, fontsize=9.0)
+        ax.text(xy_txt[0], xy_txt[1], callout, ha="center", va="center",
+                color=TEXT_MAIN, fontsize=8.0, fontweight="bold",
+                bbox=dict(boxstyle="round,pad=0.30", facecolor="#12161ce8", edgecolor=c_box, lw=1.15))
+
+    axes[0].set_ylabel("Gesamtbeschleunigung (g)", color=TEXT_MUTED, fontsize=9.3)
+    style_legend(axes[1], loc="upper right", fontsize=7.8)
+    fig.suptitle("UCI-HAR-Rohsignale (total_acc_x/y/z, 0–2,54 s): Warum Bewegung & Körperhaltung im Sensor sichtbar sind",
+                 color=TEXT_MAIN, fontsize=10.8, fontweight="bold", y=0.98)
+    fig.tight_layout(rect=[0, 0, 1, 0.93], pad=1.0)
+    fig.savefig(FIG_DIR / "07-har-rohsignale-streifen.png", facecolor=BG_OUTER)
+    plt.close(fig)
+
+
 def main() -> None:
-    print("1/4 Generating 07-xor-und-raumfaltung.png (4-panel XOR activations) ...")
+    print("1/5 Generating 07-xor-und-raumfaltung.png (4-panel XOR activations) ...")
     build_xor_figure()
-    print("2/4 Generating 07-aktivierungsfunktionen-hidden.png & 07-softmax-ausgabeschicht.png ...")
+    print("2/5 Generating 07-aktivierungsfunktionen-hidden.png & 07-softmax-ausgabeschicht.png ...")
     build_activations_figure()
-    print("3/4 Loading UCI HAR 1.152 raw signals & generating 07-optimizer-und-batchsize.png ...")
+    print("3/5 Generating 07-har-rohsignale-streifen.png (3-strip raw sensor signals) ...")
+    build_har_raw_signals_figure()
+    print("4/5 Loading UCI HAR 1.152 raw signals & generating 07-optimizer-und-batchsize.png ...")
     X_tr, y_tr, X_va, y_va, X_te, y_te, act_de = load_har_splits()
     build_optimizer_batch_figure(X_tr, y_tr, X_va, y_va)
-    print("4/4 Generating UCI HAR raw-signal learning curves & benchmark figures ...")
+    print("5/5 Generating UCI HAR raw-signal learning curves & benchmark figures ...")
     metrics = build_har_case_study_figures(X_tr, y_tr, X_va, y_va, X_te, y_te, act_de)
     print("EXACT PYTORCH METRICS (1.152 RAW SIGNALS):")
     print(json.dumps(metrics, indent=2))

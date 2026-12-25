@@ -133,14 +133,14 @@ In der Praxis wie in der Wissenschaft droht ein häufiger Fehler: Teams sammeln 
 Beispiele bewußt allgemein (E-Commerce & Psychologie/Studium) halten, bevor wir später in die Spotify-Case-Study einsteigen.
 :::
 
-Genau diese Denkweise verbindet **Eric Ries** in *The Lean Startup* (2011) im sogenannten **Build–Measure–Learn-Feedback-Zyklus** mit datengetriebener Produktentwicklung. **Hintergrund und Erklärung der Grafik:** Statt ein fertiges Produkt oder ein komplexes KI-System über Monate im stillen Kämmerlein zu entwickeln, übersetzt man eine konkrete **Idee / Hypothese** in ein minimales, gerade eben testbares Produkt (**Minimum Viable Product, MVP**), sammelt im Schritt **Measure** reale Nutzungsdaten (idealerweise im kontrollierten A/B-Test) und entscheidet im Schritt **Learn** datenbasiert, ob man die Idee weiterverfolgt (*Persevere*) oder die Richtung ändert (*Pivot*). Ziel ist es, die **Gesamtdurchlaufzeit durch den Zyklus zu minimieren**.
+Genau diese Denkweise verbindet **Eric Ries** in *The Lean Startup* (2011) im sogenannten **Build–Measure–Learn-Feedback-Zyklus** mit datengetriebener Produktentwicklung. **Hintergrund und Erklärung der Grafik:** Statt ein fertiges Produkt oder ein komplexes KI-System monatelang im stillen Kämmerlein zu entwickeln, übersetzen Sie eine konkrete **Idee / Hypothese** zunächst in ein minimales, gerade eben testbares Produkt (**Minimum Viable Product, MVP**). Im Schritt **Measure** erfassen Sie reale Nutzungsdaten, idealerweise in einem kontrollierten A/B-Test. Auf dieser Grundlage entscheiden Sie im Schritt **Learn** datenbasiert, ob Sie die Idee weiterverfolgen (*Persevere*) oder die Richtung ändern (*Pivot*); das übergeordnete Ziel ist es, die **Gesamtdurchlaufzeit durch den Zyklus zu minimieren**.
 
 :::slides-and-book{minutes="3" subtitle="Iteratives Lernen aus Daten"}
 #### Der Build–Measure–Learn-Zyklus (Eric Ries, 2011)
 <div class="ml-cols">
 <div class="ml-img-card">
 <img src="/figures/02-orig-build-measure-learn.png" alt="Originalgrafik Build-Measure-Learn Feedback Loop nach Eric Ries The Lean Startup 2011 mit den Stationen Ideas, Build, Product, Measure, Data, Learn" style="background:#ffffff;padding:6px;" />
-<span><strong>Quelle:</strong> E. Ries, „The Lean Start-up“, 2011 (Bildzitat nach § 51 UrhG).</span>
+<span><strong>Quelle:</strong> E. Ries, „The Lean Startup“, 2011 (Bildzitat nach § 51 UrhG).</span>
 </div>
 <div class="ml-card">
 <strong>Anwendung auf eine Data-Science-Frage:</strong>
@@ -261,16 +261,16 @@ Selbst wenn eine Grafik technisch sauber skaliert ist, lauert die klassische Kau
 1. **Reine Scheinkorrelation (*Spurious Correlation*):** Wenn Sie tausende unabhängige Zeitreihen miteinander vergleichen, finden sich rein durch Zufall Paare mit extrem hohem Korrelationskoeffizienten. Ein berühmtes Beispiel aus **Tyler Vigens** Sammlung (*Spurious Correlations*, 2015, auf Basis realer USDA- und CDC-Daten 2000–2009 [@vigen2015spurious]): *„Per capita cheese consumption“* (US-Käsekonsum pro Kopf) und *„Number of people who died by becoming tangled in their bedsheets“* (Todesfälle durch Verheddern in Bettlaken) verlaufen fast deckungsgleich (Korrelationskoeffizient $r = 0{,}947$), obwohl jedem sofort klar ist, daß beide Phänomene keinerlei ursächliche Verbindung besitzen.
 2. **Verdeckte Störvariable (*Confounder*):** Ein **Confounder** ist eine versteckte **dritte Variable**, die zwei beobachtete Größen gleichzeitig antreibt und so eine scheinbare direkte Verbindung zwischen ihnen erzeugt. In der Statista-Grafik *„Drowning Deaths and Ice Cream Consumption by Month in Spain (2018)“* (Statista, 2020) verlaufen **Speiseeiskonsum** und **Ertrinkungstodesfälle** Monat für Monat fast parallel. Hier gibt es tatsächlich einen gemeinsamen Hintergrund: Die **sommerliche Außentemperatur** (der Confounder) läßt Menschen sowohl mehr Eis essen als auch häufiger baden gehen.
 
-:::slides-and-book{minutes="3" subtitle="Visualisierung · Kausalitätsfalle"}
-#### Scheinkorrelation vs. Confounder: Korrelation ≠ Kausalität
+:::slides-and-book{minutes="3" subtitle="Visualisierung · Korrelation ≠ Kausalität"}
+#### Scheinkorrelation vs. Confounder
 <div class="ml-cols">
 <div class="ml-img-card">
-<img src="/diagrams/02-scheinkorrelation-vigen.drawio.svg" alt="Plot einer reinen Scheinkorrelation nach Tyler Vigen: US-Käsekonsum pro Kopf gegen Todesfälle durch Verheddern in Bettlaken mit Korrelationskoeffizient r = 0,947" />
-<span><strong>Reine Scheinkorrelation (<em>r</em> = 0,947):</strong> „Per capita cheese consumption“ vs. „Deaths by becoming tangled in bedsheets“. <strong>Quelle:</strong> T. Vigen, <em>Spurious Correlations</em> (2015, <a href="https://www.tylervigen.com/spurious-correlations" target="_blank" rel="noopener noreferrer">tylervigen.com</a>; Rohdaten: USDA &amp; CDC, 2000–2009) [@vigen2015spurious].</span>
+<img src="/diagrams/02-scheinkorrelation-vigen.drawio.svg" alt="Plot einer reinen Scheinkorrelation nach Tyler Vigen: US-Käsekonsum pro Kopf gegen Todesfälle durch Verheddern in Bettlaken mit Korrelationskoeffizient r = 0,947" style="max-height:220px;" />
+<span style="font-size:0.72rem;line-height:1.22;"><strong>Reine Scheinkorrelation (<em>r</em> = 0,947):</strong> „Per capita cheese consumption“ vs. „Deaths by becoming tangled in bedsheets“. <strong>Quelle:</strong> T. Vigen, <em>Spurious Correlations</em> (2015, <a href="https://www.tylervigen.com/spurious-correlations" target="_blank" rel="noopener noreferrer">tylervigen.com</a>; Rohdaten: USDA &amp; CDC, 2000–2009) [@vigen2015spurious].</span>
 </div>
 <div class="ml-img-card">
-<img src="/figures/02-orig-icecream-drowning.jpeg" alt="Statista-Liniendiagramm 2020 zu Ertrinkungstodesfällen und Speiseeiskonsum pro Monat in Spanien 2018" />
-<span><strong>Confounder (Sommer-Temperatur):</strong> „Drowning Deaths and Ice Cream Consumption by Month in Spain (2018)“. <strong>Quelle:</strong> Grafik nach <a href="https://www.statista.com/" target="_blank" rel="noopener noreferrer">Statista</a> (2020; § 51 UrhG); Lehrbuch-Konzept Confounder [@spiegelhalter2019art].</span>
+<img src="/figures/02-orig-icecream-drowning.jpeg" alt="Statista-Liniendiagramm 2020 zu Ertrinkungstodesfällen und Speiseeiskonsum pro Monat in Spanien 2018" style="max-height:220px;" />
+<span style="font-size:0.72rem;line-height:1.22;"><strong>Confounder (Sommer-Temperatur):</strong> „Drowning Deaths and Ice Cream Consumption by Month in Spain (2018)“. <strong>Quelle:</strong> Grafik nach <a href="https://www.statista.com/" target="_blank" rel="noopener noreferrer">Statista</a> (2020; § 51 UrhG); Lehrbuch-Konzept Confounder [@spiegelhalter2019art].</span>
 </div>
 </div>
 
@@ -281,7 +281,7 @@ Links ein echter Plot, bei dem sofort klar ist, daß beide Kurven gar nichts mit
 
 #### Zwei historische Meisterwerke guter Visualisierung
 
-Wie kraftvoll eine ehrliche, klug gestaltete Grafik sein kann, belegen zwei Klassiker aus dem 19. Jahrhundert, die bis heute als Maßstab der Datenvisualisierung gelten:
+Wie kraftvoll eine redliche, klug gestaltete Grafik sein kann, belegen zwei Klassiker aus dem 19. Jahrhundert, die bis heute als Maßstab der Datenvisualisierung gelten:
 
 **1. John Snows Cholera-Karte (London, 1855):**
 *Hintergrund:* Im Spätsommer 1854 brach im Londoner Stadtteil Soho eine verheerende Cholera-Epidemie aus, die binnen weniger Tage hunderte Menschen tötete. Damals glaubte die herrschende Medizin an die sogenannte *Miasma-Theorie*, wonach „schlechte Luft“ die Krankheit übertrage. Der Arzt **John Snow** vermutete stattdessen verunreinigtes Trinkwasser als Ursache und sammelte systematisch die Wohnadressen der Verstorbenen.
@@ -311,7 +311,7 @@ Der Kontrast zur Miasma-Theorie macht den Wert von Data Science greifbar: Noch b
 
 **2. Charles Joseph Minards Karte von Napoleons Rußlandfeldzug (1869):**
 *Hintergrund:* Der französische Bauingenieur **Charles Joseph Minard** veröffentlichte 1869 im Alter von 88 Jahren eine Grafik über den katastrophalen Rußlandfeldzug Napoleons in den Jahren 1812 bis 1813 (*Carte figurative des pertes successives en hommes de l'Armée Française dans la campagne de Russie*). Der Visualisierungs-Pionier Edward Tufte bezeichnete sie später als möglicherweise beste statistische Grafik, die je gezeichnet wurde.
-*Was im Bild zu sehen ist:* Minard verdichtet **sechs verschiedene Daten-Dimensionen** in einer einzigen, sofort lesbaren zweidimensionalen Darstellung: (1) die **Truppenstärke** über die Breite des Bandes (links beim Überschreiten des Njemen noch 422.000 Soldaten, am Ende nur noch 10.000), (2) die **Marschrichtung** über die Farbe (hellbeige für den Hinmarsch nach Moskau rechts, schwarz für den Rückzug), (3–4) die **geografische Position** (Längen- und Breitengrad samt Flüssen wie der Beresina), sowie im unteren Teil (5) das **Datum** und (6) die gnadenlos fallende **Temperatur** (bis hinab zu $-30^\circ\text{R}$, etwa $-37{,}5^\circ\text{C}$), jeweils per senkrechter Linie direkt mit den Verlusten auf dem Rückzug verknüpft.
+*Was im Bild zu sehen ist:* Minard verdichtet **sechs verschiedene Daten-Dimensionen** in einer einzigen, sofort lesbaren zweidimensionalen Darstellung: die **Truppenstärke** über die Breite des Bandes vom Überschreiten des Njemen mit 422.000 Soldaten bis zu nur noch 10.000 Soldaten am Ende. Die **Farbe** zeigt die Marschrichtung mit hellbeige für den Hinmarsch nach Moskau und schwarz für den Rückzug. Zudem werden die **geografische Position** (Längen- und Breitengrad samt Flüssen wie der Beresina) sowie im unteren Teil das **Datum** und die fallende **Temperatur** (bis hinab zu $-30^\circ\text{R}$, etwa $-37{,}5^\circ\text{C}$) mitsamt den Verlusten auf dem Rückzug gezeigt.
 
 :::slides-and-book{minutes="3" subtitle="Visualisierung · Klassiker II"}
 #### Sechs Dimensionen in einem Bild: Minards Karte (1869)
@@ -336,7 +336,7 @@ Um tausende oder Millionen Datenzeilen schnell zu überblicken, komprimiert die 
 
 ![Annotierte rechtsschiefe Altersverteilung mit eingezeichnetem Min, Q25, Modus, Median, Mean, Q75, Max, IQR und Spannweite](/diagrams/02-deskriptive-statistik-annotiert.drawio.svg)
 
-*Abbildung: Lage- und Streuungsmaße direkt an einer rechtsschiefen Verteilung (Mittelwert = 29,7, Median = 28,0, Modus ≈ 24, IQR = 18, Spannweite = 79,7).*
+*Abbildung 2: Lage- und Streuungsmaße direkt an einer rechtsschiefen Verteilung (Mittelwert = 29,7, Median = 28,0, Modus ≈ 24, IQR = 18, Spannweite = 79,7).*
 
 | Kategorie | Kennzahl | Standard-Erklärung (Was sie mißt) | Empfindlich gegen Ausreißer? |
 |---|---|---|---|
@@ -384,7 +384,7 @@ Können wir uns nach `df.describe()` und einem Korrelationskoeffizienten einfach
 
 ![Anscombe's Quartet von 1973: Vier völlig unterschiedliche Streudiagramme mit identischem Mittelwert, identischer Standardabweichung und identischer Korrelation r = 0,816](/diagrams/02-anscombe-quartet.drawio.svg)
 
-*Abbildung 2: Anscombe's Quartet (eigene Darstellung mit den exakten Originaldaten aus F. J. Anscombe, 1973 [@anscombe1973graphs]).*
+*Abbildung 3: Anscombe's Quartet (eigene Darstellung mit den exakten Originaldaten aus F. J. Anscombe, 1973 [@anscombe1973graphs]).*
 
 > **Konsequenz für Ihre Praxis:** Visualisieren zeigt oft einfacher und schneller, was sich hinter den Daten verbirgt [@anscombe1973graphs].
 <!-- notes -->
@@ -416,7 +416,7 @@ In der **Explorativen Datenanalyse (EDA)** untersuchen wir Daten systematisch in
 
 ![Plot-Auswahl-Kompaß für numerische, kategorische, zeitliche und multivariate Daten in der Explorativen Datenanalyse](/diagrams/02-plot-auswahl.drawio.svg)
 
-*Abbildung 3: Entscheidungsübersicht für die wichtigsten Diagrammtypen in Matplotlib und Seaborn.*
+*Abbildung 4: Entscheidungsübersicht für die wichtigsten Diagrammtypen in Matplotlib und Seaborn.*
 
 > **Merksatz:** Die Wahl des Diagramms folgt immer dem Datentyp und der Fragestellung, nicht dem persönlichen Geschmack.
 <!-- notes -->
@@ -428,7 +428,7 @@ Die sechs Kacheln als Überblick vorstellen und auf den nächsten beiden Folien 
 
 ![Beispielgrafiken für Histogramm links und gruppierten Boxplot rechts mit Erklärung, wofür sie verwendet werden und was man darin erkennt](/diagrams/02-plot-beispiele-1.drawio.svg)
 
-*Abbildung 4: Histogramm (links) für einzelne Verteilungen und gruppierter Boxplot (rechts) für faire Gruppenvergleiche.*
+*Abbildung 5: Histogramm (links) für einzelne Verteilungen und gruppierter Boxplot (rechts) für faire Gruppenvergleiche.*
 
 > **Praxis-Nutzen:** Ein Histogramm enthüllt Form und Gipfel; ein Boxplot komprimiert Median, IQR und Ausreißer ideal für den Vergleich mehrerer Gruppen.
 <!-- notes -->
@@ -440,7 +440,7 @@ Anhand beider Beispiel-Plots konkret zeigen, wie man die Box (Q25 bis Q75), die 
 
 ![Beispielgrafiken für ein Streudiagramm links und eine Korrelations-Heatmap rechts mit Erklärung, wofür sie verwendet werden und was man darin erkennt](/diagrams/02-plot-beispiele-2.drawio.svg)
 
-*Abbildung 5: Streudiagramm (links) für Beziehungen zwischen zwei Zahlen und Korrelations-Heatmap (rechts) für viele Merkmale gleichzeitig.*
+*Abbildung 6: Streudiagramm (links) für Beziehungen zwischen zwei Zahlen und Korrelations-Heatmap (rechts) für viele Merkmale gleichzeitig.*
 
 > **Wichtige Ergänzung:** Die Heatmap zeigt nur *lineare* Zusammenhänge; für gekrümmte Muster oder Ausreißer prüfen Sie wichtige Paare immer zusätzlich im Streudiagramm!
 <!-- notes -->
@@ -453,7 +453,7 @@ Um alle sechs Kategorien unseres Plot-Auswahl-Kompasses vollständig abzudecken,
 
 ![Beispielgrafiken für Balkendiagramm, Liniendiagramm und Violinplot mit Erklärung, wofür sie verwendet werden und was man darin erkennt](/diagrams/02-plot-beispiele-3.drawio.svg)
 
-*Abbildung 6: Balkendiagramm (links), Liniendiagramm (Mitte) und Violinplot (rechts) vervollständigen alle sechs Kategorien des Plot-Auswahl-Kompasses.*
+*Abbildung 7: Balkendiagramm (links), Liniendiagramm (Mitte) und Violinplot (rechts) vervollständigen alle sechs Kategorien des Plot-Auswahl-Kompasses.*
 
 :::slides-only{layout="section" minutes="0.5"}
 # Data Cleaning & Biases
@@ -491,7 +491,7 @@ Die realen Beispiele aus dem Loan-Notebook („Siebzig“, „Zu viel“, Einkom
 
 ![Gesamtübersicht über 20 statistische und kognitive Biases in vier Phasen des Data-Science-Workflows: Erhebung, Messung, Analyse und Interpretation](/diagrams/02-bias-landschaft.drawio.svg)
 
-*Abbildung 7: Breite Landkarte typischer Biases entlang des Data-Science-Workflows (eigene Synthese nach H. Suresh & J. V. Guttag, EAAMO 2021 [@suresh2021harm], und dem Oxford Catalog of Bias, `catalogofbias.org`; grün markiert: unsere 6 Detailbeispiele).*
+*Abbildung 8: Breite Landkarte typischer Biases entlang des Data-Science-Workflows (eigene Synthese nach H. Suresh & J. V. Guttag, EAAMO 2021 [@suresh2021harm], und dem Oxford Catalog of Bias, `catalogofbias.org`; grün markiert: unsere 6 Detailbeispiele).*
 
 > **Einordnung:** Es gibt dutzende dokumentierte Biases [@suresh2021harm]; entscheidend ist, in *jeder* Projektphase bewußt nach blinden Flecken zu suchen.
 <!-- notes -->
@@ -503,7 +503,7 @@ Bewußt zuerst die Breite der Bias-Landschaft mit klarer Primärquelle zeigen (S
 
 ![Graphische Übersicht über sechs ausgewählte Daten- und Analyse-Fallen: Survivorship Bias, Selection Bias, Measurement Bias, Confounding, Simpson's Paradox und Confirmation Bias bzw. p-Hacking](/diagrams/02-bias-uebersicht.drawio.svg)
 
-*Abbildung 8: Sechs zentrale Daten- und Analyse-Fallen im Detail (Auswahl für diesen Kurs; Basis: Suresh & Guttag [@suresh2021harm] und Bickel et al. [@bickel1975sex]).*
+*Abbildung 9: Sechs zentrale Daten- und Analyse-Fallen im Detail (Auswahl für diesen Kurs; Basis: Suresh & Guttag [@suresh2021harm] und Bickel et al. [@bickel1975sex]).*
 
 > **Zentrale Erkenntnis:** Die gefährlichsten Fehler einer Datenanalyse werfen keine Python-Fehlermeldung, sondern stecken in fehlenden Daten, Stichprobenfehlern und falschen Aggregationen.
 <!-- notes -->
@@ -519,7 +519,7 @@ In kleinen Übungsprojekten liegen Daten als einzelne `.csv`-Datei vor. In Unter
 
 ![Datenmanagement at Scale: Von SQL, App-Logs und NoSQL über eine ETL-Pipeline ins Data Warehouse mit Star Schema (Faktentabelle und Dimensionstabellen) zu EDA und ML](/diagrams/02-etl-star-schema.drawio.svg)
 
-*Abbildung 9: Zusammenspiel von operativen Quellen, ETL-Pipeline und Data Warehouse im Star Schema.*
+*Abbildung 10: Zusammenspiel von operativen Quellen, ETL-Pipeline und Data Warehouse im Star Schema.*
 
 1. **Relationale Datenbanken (SQL, z. B. PostgreSQL):** Speichern streng strukturierte Tabellen mit festen Beziehungen über Primär- und Fremdschlüssel (z. B. `Studierende` ↔ `Vorlesungen`). Ideal für konsistente Transaktionen (Bankbuchungen, Bestellungen).
 2. **Data Warehouses & Star Schema (z. B. BigQuery, Snowflake, Redshift):** Optimiert für analytische Großabfragen über Jahre hinweg. Im **Star Schema** steht in der Mitte eine sehr große **Faktentabelle** (z. B. jede einzelne Verkaufstransaktion mit Betrag und Menge), umgeben von kleineren **Dimensionstabellen** (Zeit, Produkt, Filiale, Kunde).
@@ -531,7 +531,7 @@ Viele statistische Verfahren und ML-Verlustfunktionen bauen auf wenigen Grundver
 
 ![Visueller Vergleich von Normalverteilung, diskreter Poisson-Verteilung und rechtsschiefer Exponentialverteilung](/diagrams/02-verteilungen.drawio.svg)
 
-*Abbildung 10: Normal-, Poisson- und Exponentialverteilung im direkten visuellen Vergleich.*
+*Abbildung 11: Normal-, Poisson- und Exponentialverteilung im direkten visuellen Vergleich.*
 
 - **Normalverteilung (Gauß-Glockenkurve):** Entsteht häufig, wenn sich viele kleine, unabhängige Einflüsse addieren (z. B. Körpergröße, Meßfehler). Symmetrisch um den Mittelwert $\mu$; rund 68 % aller Werte liegen innerhalb von $\mu \pm 1\sigma$, rund 95 % innerhalb von $\mu \pm 2\sigma$.
 - **Poisson-Verteilung:** Modelliert die Anzahl seltener, unabhängiger Ereignisse in einem festen Zeit- oder Raumintervall (z. B. Anrufe pro Minute in einer Hotline, Serverausfälle pro Woche).
@@ -615,7 +615,7 @@ df["duration_min"] = df["duration_ms"] / 60_000
 
 ![Originalausgabe von df_spotify.describe(include='all') aus dem Spotify-Notebook mit 114.000 Zeilen, fehlendem Wert bei artists, Unnamed: 0, popularity min=0 und duration_ms max=5,237 Millionen](/figures/02-orig-spotify-describe.png)
 
-*Abbildung 11: Reale Ausgabe von `df_spotify.describe(include="all")` aus dem Spotify-Notebook.*
+*Abbildung 12: Reale Ausgabe von `df_spotify.describe(include="all")` aus dem Spotify-Notebook.*
 
 > **Vier sofortige Funde:** (1) Überflüssige Spalte `Unnamed: 0`; (2) `artists` hat `113.999` statt `114.000` (fehlender Wert); (3) 24.259 Genre-Duplikate; (4) `duration_ms` reicht von `0` ms bis `5,24 Mio.` ms (87 Minuten!).
 <!-- notes -->
@@ -628,9 +628,9 @@ Wie prüft und widerlegt man eine Hypothese sauber? Gehen wir **Hypothese 3 & 4*
 
 1. **Hypothesen formal aufstellen:**
    - Nullhypothese $H_0$: Zwischen `instrumentalness` und `popularity` besteht kein linearer Zusammenhang (Korrelationskoeffizient $\rho = 0$).
-   - Alternativhypothese $H_1$: Es besteht ein substanzieller linearer Zusammenhang (für unsere praktische Frage setzen wir vorab eine Mindest-Effektstärke von $|r| \ge 0{,}30$ als „deutlich“ fest).
+   - Alternativhypothese $H_1$: Es besteht ein substantieller linearer Zusammenhang. Für unsere praktische Frage legen wir vorab eine Mindest-Effektstärke von $|r| \ge 0{,}30$ als „deutlich“ fest.
 2. **Visuell untersuchen (Plot):** Das folgende Balkendiagramm aus dem Spotify-Notebook zeigt die zehn am stärksten mit `popularity` korrelierten numerischen Merkmale (fünf positive links, fünf negative rechts). Kein einziges Merkmal erreicht auch nur $|r| = 0{,}10$!
-3. **Statistisch testen & einordnen:** Für `instrumentalness` ergibt sich ein Korrelationskoeffizient von **$r = -0{,}0951$** (Bestimmtheitsmaß $r^2 \approx 0{,}009$, also erklärt `instrumentalness` weniger als **1 %** der Streuung in der Popularität!). Führt man zusätzlich einen klassischen Signifikanztest für den Korrelationskoeffizienten durch ($t = r \sqrt{\frac{n-2}{1-r^2}}$ mit $n = 89.741$), erhält man einen riesigen $t$-Wert ($t \approx -28{,}6$) und $p < 0{,}0001$.
+3. **Statistisch testen & einordnen:** Für `instrumentalness` ergibt sich ein Korrelationskoeffizient von **$r = -0{,}0951$**. Das Bestimmtheitsmaß beträgt lediglich $r^2 \approx 0{,}009$; `instrumentalness` erklärt also weniger als **1 %** der Streuung in der Popularität. Ein klassischer Signifikanztest für den Korrelationskoeffizienten ($t = r \sqrt{\frac{n-2}{1-r^2}}$ bei $n = 89.741$) liefert dennoch $t \approx -28{,}6$ und $p < 0{,}0001$. **Ergebnis:** Hypothese 4 ist klar widerlegt, denn der Zusammenhang ist zwar wegen der riesigen Stichprobe ($n = 89.741$) hochsignifikant, mit $r^2 < 1\,\%$ jedoch praktisch bedeutungslos.
 4. **Entscheidender Lerneffekt:** Der winzige $p$-Wert zeigt zwar, daß die sehr schwache negative Tendenz kein bloßer Stichprobenzufall ist; **praktisch ist die Effektstärke ($r = -0{,}0951$, $r^2 < 1\,\%$) jedoch winzig.** Unsere Ausgangshypothese eines *starken* Zusammenhangs ist damit klar **widerlegt**!
 
 :::slides-and-book{minutes="4" subtitle="Case Study Spotify · Schritt 4 (Hypothesenprüfung)"}
@@ -704,7 +704,7 @@ Die vier Hypothesen knapp zusammenfassen und direkt auf die nächste Folie über
 
 ![Vergleich der Erklärungskraft bei Spotify: 1 einzelnes Attribut linear unter 1 Prozent, alle ~15 Attribute linear etwa 5 bis 10 Prozent, nichtlineare Kombinationen Audio mal Genre deutlich höher, rechts zwei konkrete Muster A und B](/diagrams/02-spotify-kombination.drawio.svg)
 
-*Abbildung 12: Warum Einzelkorrelationen scheitern und erst nichtlineare Kombinationen aus Audio-Features und Genre aussagekräftige Muster im Spotify-Datensatz liefern.*
+*Abbildung 13: Warum Einzelkorrelationen scheitern und erst nichtlineare Kombinationen aus Audio-Features und Genre aussagekräftige Muster im Spotify-Datensatz liefern.*
 
 > **Brücke zu Part II & III:** Wo einfache lineare Statistik an ihre Grenzen stößt, lernen Entscheidungsbäume (VL 5) und neuronale Netze (VL 7) gezielt solche mehrdimensionalen Kombinationen.
 <!-- notes -->
@@ -717,20 +717,22 @@ Die folgende Detailgrafik zerlegt diesen zentralen Befund noch einmal anschaulic
 
 ![Detailanalyse Spotify: Links Vorzeichen-Aufhebung zwischen Acoustic/Folk (negativer Trend) und EDM/Dance (positiver Trend) bei Energy gegen Popularität mit globaler Gerade nahe Null; rechts vierstufiger Zuwachs der erklärten Varianz R² von 1 Attribut über 5 und 15 lineare Attribute bis zu nichtlinearen Audio-mal-Genre-Interaktionen](/diagrams/02-spotify-muster-analyse.drawio.svg)
 
-*Abbildung 13: Vertiefende Detailanalyse der Spotify-Merkmalskombinationen: Vorzeichen-Aufhebung über Genres (links) und stufenweiser Zuwachs der erklärten Varianz $R^2$ (rechts).*
+*Abbildung 14: Vertiefende Detailanalyse der Spotify-Merkmalskombinationen: Vorzeichen-Aufhebung über Genres (links) und stufenweiser Zuwachs der erklärten Varianz $R^2$ (rechts).*
 
 Die vier Analysestufen lassen sich systematisch gegenüberstellen:
 
-| Analysestufe | Eingesetzte Attribute | Modelltyp & Kurs-Kapitel | Typische Erklärungskraft ($R^2$) | Was das Modell erfaßt (und was nicht) |
+| Analysestufe | Eingesetzte Attribute | Modelltyp & Kurs-Kapitel | Erklärungskraft ($R^2$, grobe Größenordnung zur Illustration) | Was das Modell erfaßt (und was nicht) |
 |---|---|---|---|---|
-| **Stufe 1** | 1 einzelnes Audio-Merkmal (z. B. `instrumentalness`) | Einfache lineare Korrelation (VL 2) | **< 1 %** ($r^2 \le 0{,}009$) | Nur ein isolierter globaler Trend; blind für alle anderen Eigenschaften. |
-| **Stufe 2** | Top-5 Audio-Merkmale (ohne `track_genre`) | Multiple lineare Regression (VL 4) | **~3 %** | Summiert einzelne lineare Effekte, übersieht aber jede Wechselwirkung. |
-| **Stufe 3** | Alle ~15 Audio-Attribute gemeinsam | Multiple lineare Regression (VL 4) | **~5–10 %** | Kombiniert alle numerischen Spalten additiv, scheitert aber an gegensätzlichen Genre-Trends (links). |
-| **Stufe 4** | Audio-Attribute **×** `track_genre` (Wechselwirkungen) | Entscheidungsbäume / Ensembles (VL 5) & Neuronale Netze (VL 7) | **Deutlich höher** | Lernt kontextabhängige Wenn-Dann-Kombinationen (z. B. *Muster A* & *Muster B*); ein unvorhersagbarer Rest (Zufall / Musikgeschmack) bleibt dennoch bestehen. |
+| **Stufe 1** | 1 einzelnes Audio-Merkmal (z. B. `instrumentalness`) | Einfache lineare Korrelation (VL 2) | **< 1 %** ($r^2 \le 0{,}009$, gemessen) | Nur ein isolierter globaler Trend; blind für alle anderen Eigenschaften. |
+| **Stufe 2** | Top-5 Audio-Merkmale (ohne `track_genre`) | Multiple lineare Regression (VL 4) | **~3 %** *(zur Illustration)* | Summiert einzelne lineare Effekte, übersieht aber jede Wechselwirkung. |
+| **Stufe 3** | Alle ~15 Audio-Attribute gemeinsam | Multiple lineare Regression (VL 4) | **~5–10 %** *(zur Illustration)* | Kombiniert alle numerischen Spalten additiv, scheitert aber an gegensätzlichen Genre-Trends (links). |
+| **Stufe 4** | Audio-Attribute **×** `track_genre` (Wechselwirkungen) | Entscheidungsbäume / Ensembles (VL 5) & Neuronale Netze (VL 7) | **Deutlich höher** *(zur Illustration)* | Lernt kontextabhängige Wenn-Dann-Kombinationen (z. B. *Muster A* & *Muster B*); ein unvorhersagbarer Rest (Zufall / Musikgeschmack) bleibt dennoch bestehen. |
+
+*Hinweis: Die Angaben in den Stufen 2 bis 4 dienen als grobe Größenordnung zur Illustration; die gemessenen Einzelkorrelationen in Stufe 1 stammen direkt aus der Spotify-Auswertung oben.*
 
 > **Begleitendes `uv`- & Colab-Notebook (Hands-on EDA):** Reproduzieren Sie die gesamte Data-Cleaning-, Korrelations- und Hypothesenprüfung der Spotify-Case-Study selbständig im Übungs-Notebook ([`02_spotify_eda.ipynb`](/notebooks/exercises/02_spotify_eda.ipynb) · [In Google Colab öffnen](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/exercises/02_spotify_eda.ipynb)) und vergleichen Sie Ihre Ergebnisse mit der Musterlösung ([`02_spotify_eda_loesung.ipynb`](/notebooks/solutions/02_spotify_eda_loesung.ipynb) · [Lösung in Colab](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/solutions/02_spotify_eda_loesung.ipynb)). Lokal genügt im Projektverzeichnis `uv sync && uv run jupyter lab`.
 
-*(Hinweis für das Selbststudium: Ein zweites, durchgängiges Referenz-Fallbeispiel auf dem **Titanic-Datensatz**, das den gesamten Bogen von multivariater Data-Science-Exploration über Feature Engineering bis zu den Machine-Learning-Modellen aus Part II schlägt, stellen wir gesondert im Anhang bereit.)*
+*(Hinweis für das Selbststudium: Ein zweites, durchgängiges Referenz-Fallbeispiel auf dem **Titanic-Datensatz**, das den gesamten Bogen von multivariater Data-Science-Exploration über Feature Engineering bis zu den Machine-Learning-Modellen aus Part II schlägt, finden Sie direkt in [Anhang E1: Fallbeispiel Titanic End-to-End](/anhang-e1-titanic-end-to-end/).)*
 
 ---
 
@@ -782,7 +784,7 @@ In [Vorlesung 03 (Unüberwachtes Lernen: Muster, Anomalien & Embeddings)](/03-un
 <ul>
 <li><strong>Kausale Inferenz:</strong> Randomisierte A/B-Tests &amp; Kausalgraphen (DAGs) trennen echte Ursachen von Confoundern.</li>
 <li><strong>Moderne Data-Tools:</strong> DuckDB, Polars &amp; Lakehouse-Architekturen beschleunigen Analysen drastisch.</li>
-<li><strong>Referenz-Anhang:</strong> Durchgängiges Titanic-Fallbeispiel &amp; Python-Einstieg in <em>Anhang A</em>.</li>
+<li><strong>Referenz-Anhänge:</strong> Python-Einstieg in <em>Anhang A</em> &amp; durchgängiges Titanic-Fallbeispiel in <em>Anhang E1</em>.</li>
 </ul>
 </div>
 <div class="ml-card">
@@ -823,7 +825,7 @@ Prüfen Sie Ihr Verständnis entlang der drei Schwierigkeitsstufen:
 1. **Danger Zone (Drew Conway):** Sie liegt im Schnittbereich aus Programmierkenntnissen und Domänenwissen *ohne* statistisches Verständnis. Da LLMs heute in Sekunden lauffähigen Code erzeugen, ist die Hürde für technisch funktionierende, aber statistisch falsche Analysen (Scheinkorrelationen, p-Hacking, übersehene Biases) niedriger als je zuvor.
 2. **Scheinkorrelation vs. Confounder:** Bei einer reinen Scheinkorrelation laufen zwei völlig unabhängige Größen rein zufällig parallel. Bei einem Confounder existiert eine versteckte dritte Variable (z. B. Sommer-Temperatur), die beide Größen real beeinflußt, ohne daß sie sich gegenseitig verursachen.
 3. **Median vs. Mean:** Einkommen und Immobilienpreise sind stark rechtsschief; wenige Extremwerte ziehen den Mittelwert nach oben, während der Median exakt die Mitte markiert und robust bleibt.
-4. **Marimo-Experiment:** In Tab 1 springt der Mittelwert bei `45.000 €` von ca. `3.520 €` auf etwa `4.880 €` (+1.360 €), während der Median bei ca. `3.480 €` stabil bleibt. In Tab 2 (Anscombe III) steigt der Korrelationskoeffizient $r$ beim Herunterziehen des Ausreißers um ca. `−4,0` von `0,816` auf fast `1,000`!
+4. **Marimo-Experiment:** In Tab 1 springt der Mittelwert bei `45.000 €` von `3.510 €` auf `4.870 €` (`+1.360 €`), während der Median bei `3.480 €` stabil bleibt. In Tab 2 (Anscombe III) steigt der Korrelationskoeffizient $r$ beim Herunterziehen des Ausreißers um ca. `−4,0` von `0,816` auf fast `1,000`!
 5. **Plot-Auswahl & Notebook:** (a) Histogramm oder Boxplot, (b) Streudiagramm (Scatterplot), (c) gruppierter Boxplot oder Violinplot; die ausgeführten Kennzahlen und Plots der Spotify-EDA finden Sie in [`02_spotify_eda_loesung.ipynb`](/notebooks/solutions/02_spotify_eda_loesung.ipynb).
 6. **Online-Shop-Szenario:** (1) *Selbstselektion / umgekehrte Kausalität* (Vielkäufer buchen den Premium-Versand, der Versand *verursacht* nicht den hohen Warenkorb) und (2) *Confounder* (z. B. Haushaltseinkommen). *MVP-Prüfung:* Randomisierter A/B-Test (kleine Zufallsstichprobe erhält Gratis-Premium-Versand vs. Kontrollgruppe) und Vergleich von Nettoumsatz minus Versandkosten.
 :::
@@ -836,7 +838,7 @@ Prüfen Sie Ihr Verständnis entlang der drei Schwierigkeitsstufen:
 
 <!-- bibliography -->
 
-### Kommentierte Leseempfehlungen & weitere Links
+### Kommentierte Leseempfehlungen
 - **Grundlagen & Leitbild:** *Donoho (2017)* [@donoho2017fifty] liefert den klarsten historischen und methodischen Gesamtüberblick, was Data Science als Wissenschaft ausmacht; *Tukey (1977)* [@tukey1977eda] begründete die Explorative Datenanalyse als eigenständige Disziplin; *Spiegelhalter (2019)* [@spiegelhalter2019art] erklärt statistisches Denken, Unsicherheit und Hypothesenprüfung ohne unnötigen Formelballast für alle Fachrichtungen.
 - **Lehrbuch-Anker für Data Science & Klassisches Machine Learning:** *James, Witten, Hastie, Tibshirani & Taylor (2023, ISLP)* [@james2023islp] ist als kostenloses PDF auf `statlearning.com` verfügbar und deckt **Data Science, Statistik sowie klassisches Machine Learning (inkl. Clustering und Grundlagen Deep Learning)** hervorragend mit Python-Beispielen ab; für moderne Generative AI, LLMs und Agentic AI (Part IV) nutzen wir ab Woche 10 aktuelle Primärpublikationen.
 - **Visualisierung, Datenqualität, Biases & Kausalitäts-Klassiker:** *Wang & Strong (1996)* [@wang1996dataquality] (das grundlegende MIT-TDQM-Paper zu Datenqualitätsdimensionen), *Anscombe (1973)* [@anscombe1973graphs] (nur fünf Seiten lang, Pflichtlektüre zur Bedeutung von Grafiken), *Cleveland & McGill (1984)* [@cleveland1984graphical] (warum Balken Kreisen überlegen sind), *Huff (1954)* [@huff1954lie] (der zeitlose Klassiker *How to Lie with Statistics*), *Bickel, Hammel & O'Connell (1975)* [@bickel1975sex] (das klassische *Science*-Paper zu Simpson's Paradox in Berkeley), *Suresh & Guttag (2021)* [@suresh2021harm] (systematische Bias-Taxonomie entlang des gesamten ML-Lebenszyklus) sowie *Vigen (2015)* [@vigen2015spurious] zu Scheinkorrelationen. Ergänzend zu iterativem Hypothesentesten: Eric Ries, *The Lean Startup* (2011).

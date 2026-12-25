@@ -144,14 +144,14 @@
           <button class="pill-btn" onclick="resetDemo1()">⏮ Reset</button>
           <button class="pill-btn" onclick="stepDemo1()">⏭ 1 Schritt</button>
           <button id="play1_btn" class="pill-btn active" onclick="togglePlay1()">▶ Live abspielen</button>
-          <span class="step-badge" id="step1_badge">Schritt 0 / 0</span>
+          <span class="step-badge" id="step1_badge">Start (0 / 0 Züge)</span>
         </div>
       </div>
 
       <div class="box">
         <div class="box-title"><span>Live-Variablen-Inspektor (Aktionswahl Schritt für Schritt)</span></div>
         <div class="inspector" style="margin-top:0;">
-          <div class="inspector-head"><span id="insp1_title">Aktueller Zustand S₀</span><span class="mono" id="insp1_action">Aktion: —</span></div>
+          <div class="inspector-head"><span id="insp1_title">Aktueller Zustand S₀</span><span class="mono" id="insp1_action">Aktion: –</span></div>
           <div class="var-row" id="insp1_vars"></div>
           <div style="font-size:11px;font-weight:700;color:#475569;">Alle 4 Q-Werte in diesem Feld (Agent wählt Maximum = grün):</div>
           <div class="q-grid" id="insp1_qs"></div>
@@ -206,14 +206,14 @@
           <button class="pill-btn" onclick="resetDemo2()">⏮ Reset</button>
           <button class="pill-btn" onclick="stepDemo2()">⏭ 1 Schritt</button>
           <button id="play2_btn" class="pill-btn active" onclick="togglePlay2()">▶ Live abspielen</button>
-          <span class="step-badge" id="step2_badge">Schritt 0 / 0</span>
+          <span class="step-badge" id="step2_badge">Start (0 / 0 Züge)</span>
         </div>
       </div>
 
       <div class="box">
         <div class="box-title"><span>Live-Variablen-Inspektor (Proxy vs. echtes Ziel)</span></div>
         <div class="inspector" style="margin-top:0;">
-          <div class="inspector-head"><span id="insp2_title">Aktueller Zustand S₀</span><span class="mono" id="insp2_action">Aktion: —</span></div>
+          <div class="inspector-head"><span id="insp2_title">Aktueller Zustand S₀</span><span class="mono" id="insp2_action">Aktion: –</span></div>
           <div class="var-row" id="insp2_vars"></div>
           <div style="font-size:11px;font-weight:700;color:#475569;">Alle 4 Q-Werte in diesem Zustand (Maximum = grün):</div>
           <div class="q-grid" id="insp2_qs"></div>
@@ -396,7 +396,8 @@ function renderChart1(hist) {
 }
 
 function renderInspector(prefix, entry, totalSteps, extraChip) {
-  document.getElementById(prefix + "_title").textContent = `Schritt t = ${entry.t} · Zustand S = (${entry.r}, ${entry.c})`;
+  const stepPrefix = entry.t === 0 ? "Start (t = 0)" : `Zug ${entry.t} (t = ${entry.t})`;
+  document.getElementById(prefix + "_title").textContent = `${stepPrefix} · Zustand S = (${entry.r}, ${entry.c})`;
   document.getElementById(prefix + "_action").textContent = entry.a === null ? "Episode Ende" : `Wählt A = ${ANAMES[entry.a]}`;
   document.getElementById(prefix + "_vars").innerHTML = `
     <div class="var-chip"><span class="vk">Zustand (r,c)</span><span class="vv">(${entry.r}, ${entry.c})</span></div>
@@ -411,13 +412,13 @@ function renderInspector(prefix, entry, totalSteps, extraChip) {
       return `
     <div class="q-pill invalid">
       <span class="dir">${ARROWS[i]}</span>
-      <span>${blocked} (—)</span>
+      <span>${blocked} (gesperrt)</span>
     </div>`;
     }
     return `
     <div class="q-pill ${i === bestIdx ? "best" : ""}">
       <span class="dir">${ARROWS[i]}</span>
-      <span>${entry.terminal ? "—" : entry.qs[i].toFixed(2).replace(".", ",")}</span>
+      <span>${entry.terminal ? "–" : entry.qs[i].toFixed(2).replace(".", ",")}</span>
     </div>`;
   }).join("");
   document.getElementById(prefix + "_why").innerHTML = entry.why;
@@ -458,12 +459,12 @@ function renderGrid1() {
         const bestA = bestValidAction(qs, r, c, null);
         const maxQ = qs[bestA];
         const tag = (r === 4 && c === 0) ? `<span class="tag-mini" style="color:#1d4ed8;">START</span>` : "";
-        div.innerHTML = `${dot}${tag}<span class="arrow-sym">${ARROWS[bestA]}</span><span class="q-sub">${maxQ.toFixed(1)}</span>`;
+        div.innerHTML = `${dot}${tag}<span class="arrow-sym">${ARROWS[bestA]}</span><span class="q-sub">${maxQ.toFixed(1).replace(".", ",")}</span>`;
       }
       gw.appendChild(div);
     }
   }
-  document.getElementById("step1_badge").textContent = `Schritt ${step1} / ${trace.length - 1}`;
+  document.getElementById("step1_badge").textContent = step1 === 0 ? `Start (0 / ${trace.length - 1} Züge)` : `Zug ${step1} / ${trace.length - 1}`;
   renderInspector("insp1", cur, trace.length - 1, null);
 }
 
@@ -528,7 +529,7 @@ function runTab1() {
   document.getElementById("out1_kpis").innerHTML = `
     <div class="kpi ${status === "goal" ? "good" : "bad"}"><div class="v">${status === "goal" ? "JA" : "NEIN"}</div><div class="l">Ziel erreicht</div></div>
     <div class="kpi"><div class="v">${path.length - 1}</div><div class="l">Schritte (Test)</div></div>
-    <div class="kpi"><div class="v">${lastAvg.toFixed(1)}</div><div class="l">Ø Reward (letzte 20)</div></div>
+    <div class="kpi"><div class="v">${lastAvg.toFixed(1).replace(".", ",")}</div><div class="l">Ø Reward (letzte 20)</div></div>
   `;
 }
 
@@ -687,13 +688,13 @@ function renderGrid2() {
         const flagIdx = onceOnly ? cur.gotCoin : 0;
         const qs = Q[flagIdx][r][c];
         const bestA = bestValidAction(qs, r, c, null);
-        const tag = (r === 2 && c === 1) ? `<span class="tag-mini" style="color:#b45309;">MÜNZE +${coinBonus}</span>` : ((r === 4 && c === 0) ? `<span class="tag-mini" style="color:#1d4ed8;">START</span>` : "");
+        const tag = (r === 2 && c === 1) ? `<span class="tag-mini" style="color:#b45309;">MÜNZE +${coinBonus.toFixed(1).replace(".", ",")}</span>` : ((r === 4 && c === 0) ? `<span class="tag-mini" style="color:#1d4ed8;">START</span>` : "");
         div.innerHTML = `${dot}${tag}<span class="arrow-sym">${ARROWS[bestA]}</span>`;
       }
       gw.appendChild(div);
     }
   }
-  document.getElementById("step2_badge").textContent = `Schritt ${step2} / ${trace.length - 1}`;
+  document.getElementById("step2_badge").textContent = step2 === 0 ? `Start (0 / ${trace.length - 1} Züge)` : `Zug ${step2} / ${trace.length - 1}`;
   const coinState = onceOnly ? (cur.gotCoin ? "gesammelt" : "offen") : "wiederholbar!";
   renderInspector("insp2", cur, trace.length - 1, { k: "Münz-Status", v: coinState });
 }
@@ -756,7 +757,7 @@ function runTab2() {
   document.getElementById("out2_bridge").innerHTML = bridge;
   document.getElementById("out2_kpis").innerHTML = `
     <div class="kpi ${status === "goal" ? "good" : "bad"}"><div class="v">${status === "goal" ? "JA" : "NEIN"}</div><div class="l">Echtes Ziel gelöst?</div></div>
-    <div class="kpi ${status === "hacking" ? "bad" : ""}"><div class="v">${proxyRet >= 0 ? "+" : ""}${proxyRet.toFixed(1)}</div><div class="l">Proxy-Reward</div></div>
+    <div class="kpi ${status === "hacking" ? "bad" : ""}"><div class="v">${proxyRet >= 0 ? "+" : "−"}${Math.abs(proxyRet).toFixed(1).replace(".", ",")}</div><div class="l">Proxy-Reward</div></div>
     <div class="kpi"><div class="v">${coinHits}×</div><div class="l">Münze geerntet</div></div>
   `;
 }

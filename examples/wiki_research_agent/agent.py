@@ -15,6 +15,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -272,7 +273,78 @@ def _mock_main_llm(mode: str) -> Any:
                 "_usage": {"prompt_tokens": 710, "completion_tokens": 70},
             }
 
-        # Default: query / ingest
+        if mode == "ingest":
+            user_msg = messages[1]["content"] if len(messages) > 1 else ""
+            m_raw = re.search(r"raw/([^\s`]+)", user_msg)
+            raw_name = m_raw.group(1) if m_raw else "kalai2025_hallucinations.md"
+            if not raw_name.endswith(".md"):
+                raw_name += ".md"
+            slug = Path(raw_name).stem
+            if tool_steps == 0:
+                return {
+                    "role": "assistant",
+                    "content": f"Ich lese zuerst wiki/index.md und die neue Rohquelle raw/{raw_name}.",
+                    "tool_calls": [
+                        {
+                            "id": "i1",
+                            "type": "function",
+                            "function": {"name": "read_file", "arguments": json.dumps({"path": "wiki/index.md"})},
+                        },
+                        {
+                            "id": "i2",
+                            "type": "function",
+                            "function": {"name": "read_file", "arguments": json.dumps({"path": f"raw/{raw_name}"})},
+                        },
+                    ],
+                    "_usage": {"prompt_tokens": 540, "completion_tokens": 45},
+                }
+            if tool_steps <= 2:
+                src_md = (
+                    f"# Quelle: {slug}\n"
+                    f"- Rohdatei: `raw/{raw_name}`\n"
+                    f"- Verknuepfte Konzepte: [[halluzinationen]], [[grounding]]\n\n"
+                    f"Zusammenfassung der lokal eingepflegten Rohquelle `raw/{raw_name}`.\n"
+                )
+                return {
+                    "role": "assistant",
+                    "content": f"Ich lege wiki/sources/{slug}.md an und protokolliere den Ingest in wiki/log.md.",
+                    "tool_calls": [
+                        {
+                            "id": "i3",
+                            "type": "function",
+                            "function": {
+                                "name": "write_wiki_file",
+                                "arguments": json.dumps({"path": f"wiki/sources/{slug}.md", "content": src_md}),
+                            },
+                        },
+                        {
+                            "id": "i4",
+                            "type": "function",
+                            "function": {
+                                "name": "append_log",
+                                "arguments": json.dumps(
+                                    {
+                                        "operation": "ingest",
+                                        "title": f"Lokale Quelle {raw_name} eingepflegt",
+                                        "details": f"- Neu: wiki/sources/{slug}.md (Rohquelle: raw/{raw_name})",
+                                    }
+                                ),
+                            },
+                        },
+                    ],
+                    "_usage": {"prompt_tokens": 920, "completion_tokens": 115},
+                }
+            return {
+                "role": "assistant",
+                "content": (
+                    f"### Ingest abgeschlossen (`raw/{raw_name}`)\n"
+                    f"- Quellenseite angelegt: `wiki/sources/{slug}.md` (verknuepft mit [[halluzinationen]] und [[grounding]]).\n"
+                    f"- Protokolleintrag an `wiki/log.md` angehaengt; `raw/{raw_name}` bleibt unveraendert."
+                ),
+                "_usage": {"prompt_tokens": 1140, "completion_tokens": 75},
+            }
+
+        # Default: query
         if tool_steps == 0:
             return {
                 "role": "assistant",
@@ -306,6 +378,7 @@ def run_loop(
 ) -> tuple[str, list[dict[str, Any]]]:
     """Die eigentliche ReAct-Schleife (mit festem max_steps-Sicherheitslimit)."""
     schemas = tools.get_schemas(MAIN_TOOLS)
+    _, active_model, _, _, _ = llm.get_settings()
     trace: list[dict[str, Any]] = []
     total_tokens = 0
 
@@ -313,17 +386,25 @@ def run_loop(
         reply = llm.chat(messages, tools=schemas, mock_handler=_mock_main_llm(mode))
         messages.append(reply)
         usage = reply.get("_usage") or {}
-        step_tokens = int(usage.get("prompt_tokens", 0)) + int(usage.get("completion_tokens", 0))
+        prompt_tokens = int(usage.get("prompt_tokens", 0))
+        completion_tokens = int(usage.get("completion_tokens", 0))
+        step_tokens = prompt_tokens + completion_tokens
         total_tokens += step_tokens
 
         tool_calls = reply.get("tool_calls") or []
+        finish_reason = "tool_calls" if tool_calls else "stop"
         trace.append(
             {
                 "step": step,
                 "kind": "llm",
+                "mode": mode,
+                "model": active_model,
                 "thought": (reply.get("content") or "")[:200],
                 "tool_calls": [c["function"]["name"] for c in tool_calls],
+                "prompt_tokens": prompt_tokens,
+                "completion_tokens": completion_tokens,
                 "tokens": step_tokens,
+                "finish_reason": finish_reason,
                 "context_messages": len(messages),
             }
         )
@@ -333,15 +414,42 @@ def run_loop(
                 print(f"   Thought: {reply['content'][:160]}")
 
         if not tool_calls:
-            trace.append({"step": step, "kind": "done", "total_tokens": total_tokens})
+            trace.append(
+                {
+                    "step": step,
+                    "kind": "done",
+                    "mode": mode,
+                    "model": active_model,
+                    "finish_reason": "stop",
+                    "total_tokens": total_tokens,
+                }
+            )
             return reply.get("content") or "", trace
 
         for call in tool_calls:
             fn_name = call["function"]["name"]
             raw_args = call["function"].get("arguments", "{}")
-            args = json.loads(raw_args) if isinstance(raw_args, str) else (raw_args or {})
-            result = tools.run_tool(fn_name, args, allowed=MAIN_TOOLS)
-            trace.append({"step": step, "kind": "tool", "name": fn_name, "result_preview": result[:160]})
+            try:
+                args = json.loads(raw_args) if isinstance(raw_args, str) else (raw_args or {})
+                if not isinstance(args, dict):
+                    raise json.JSONDecodeError("Argumente muessen ein JSON-Objekt sein", str(raw_args), 0)
+            except json.JSONDecodeError as e:
+                args = {}
+                result = f"FEHLER: Ungueltige JSON-Argumente fuer Tool '{fn_name}': {e}. Bitte valides JSON-Objekt senden."
+            else:
+                result = tools.run_tool(fn_name, args, allowed=MAIN_TOOLS)
+            trace.append(
+                {
+                    "step": step,
+                    "kind": "tool",
+                    "mode": mode,
+                    "model": active_model,
+                    "tool_name": fn_name,
+                    "name": fn_name,
+                    "args": args,
+                    "result_preview": result[:160],
+                }
+            )
             if verbose:
                 print(f"   Tool: {fn_name} -> {result[:120]}")
             messages.append(
@@ -352,6 +460,16 @@ def run_loop(
                 }
             )
 
+    trace.append(
+        {
+            "step": max_steps,
+            "kind": "done",
+            "mode": mode,
+            "model": active_model,
+            "finish_reason": "max_steps",
+            "total_tokens": total_tokens,
+        }
+    )
     return "(Abgebrochen: max_steps erreicht.)", trace
 
 
@@ -374,7 +492,7 @@ def main() -> None:
     p_res = sub.add_parser("research", help="Online recherchieren, in raw/ ablegen, Wiki per Ingest aktualisieren & pruefen")
     p_res.add_argument("question", help="Forschungsfrage")
 
-    p_ing = sub.add_parser("ingest", help="Lokale Markdown-/Textdatei in raw/ + wiki/ einpflegen (100 % offline moeglich)")
+    p_ing = sub.add_parser("ingest", help="Lokale Markdown-/Textdatei in raw/ + wiki/ einpflegen (100 %% offline moeglich)")
     p_ing.add_argument("file", help="Pfad zur lokalen Datei")
 
     p_qry = sub.add_parser("query", help="Frage aus wiki/ beantworten (ohne Vektor-DB)")
@@ -426,8 +544,25 @@ def main() -> None:
 
     if args.cmd in ("research", "query") and not args.no_verify:
         print("\n=== ISOLIERTER LITERATUR-PRUEF-SUBAGENT ===\n")
-        ver = verifier.verify_report(answer, trace_cb=lambda k, t: trace.append({"kind": k, "text": t}))
+        ver = verifier.verify_report(
+            answer,
+            trace_cb=lambda k, t: trace.append({"kind": k, "mode": args.cmd, "text": t}),
+        )
         print(ver["report"])
+        trace.append(
+            {
+                "kind": "verifier_done",
+                "mode": args.cmd,
+                "verifier": {
+                    "passed_deterministic": ver["deterministic"]["passed_deterministic"],
+                    "raw_refs": ver["deterministic"]["raw_refs"],
+                    "missing_raw": ver["deterministic"]["missing_raw"],
+                    "missing_links": ver["deterministic"]["missing_links"],
+                    "dois": ver["deterministic"]["dois"],
+                    "steps": ver["steps"],
+                },
+            }
+        )
 
     trace_path = save_trace(args.cmd, trace)
     print(f"\nTrace gespeichert unter: {trace_path.relative_to(BASE_DIR)}")

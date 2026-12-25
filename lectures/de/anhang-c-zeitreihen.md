@@ -12,7 +12,7 @@ status: "ready"
 
 ## Übersicht und Relevanz
 
-Stromverbrauch pro Stunde, wöchentliche Supermarkt-Nachfrage, tägliche Notaufnahme-Zahlen, Website-Traffic oder Lieferketten-Bestände: In unzähligen Praxisproblemen sind Beobachtungen keine unabhängigen Tabellenzeilen, sondern **geordnete Messungen entlang der Zeit** $y_1, y_2, \dots, y_T$ (wie in [Vorlesung 10](/10-sequenzen-transformer-llm/) als Spezialfall sequentieller Daten eingeführt; das Symbol $t$ bezeichnet im gesamten Kurs den Zeitschritt).
+Stromverbrauch pro Stunde, wöchentliche Supermarkt-Nachfrage, tägliche Notaufnahme-Zahlen, Website-Traffic oder Lieferketten-Bestände: In unzähligen Praxisproblemen sind Beobachtungen keine unabhängigen Tabellenzeilen, sondern **geordnete Messungen entlang der Zeit** $y_1, y_2, \dots, y_N$. Sie bilden einen wichtigen Spezialfall sequentieller Daten aus [Vorlesung 10](/10-sequenzen-transformer-llm/), wobei das Symbol $t$ im gesamten Kurs einheitlich den Schritt bei Sequenzen und Zeitreihen bezeichnet.
 
 Wer eine Zeitreihe blind wie eine normale Tabelle aus [Vorlesung 04](/04-ueberwachtes-lernen-regression/) oder [05](/05-ueberwachtes-lernen-klassifikation/) behandelt, tappt fast garantiert in zwei gravierende Fallen: **zeitliches Data Leakage** durch zufälliges Mischen beim Split und **blinde Extrapolation** bei Baummodellen. Dieses kompakte Referenzkapitel (~10 Minuten Lesedauer) faßt die wichtigsten Grundlagen und Praxisregeln zusammen [@hyndman2021fpp3].
 
@@ -26,7 +26,7 @@ Vor jedem Modell lohnt es sich, eine Zeitreihe $y_t$ visuell in drei (bzw. vier)
 2. **Saisonalität ($S_t$):** Regelmäßig wiederkehrende Muster mit **fester Periode** $m$ (z. B. $m = 7$ Tage für Wochenenden im Einzelhandel, $m = 12$ Monate für Heizölverbrauch, $m = 24$ Stunden für Tagesprofile). Oft überlagern sich mehrere Saisonalitäten gleichzeitig (Tag, Woche, Jahr).
 3. **Zyklus & Rest / Rauschen ($R_t$):** Nicht streng periodische Schwankungen (z. B. Konjunktur) sowie kurzfristiges, oft zeitlich korreliertes Rauschen (*Autokorrelation*: Ist es heute ungewöhnlich heiß, ist es morgen meist ebenfalls warm).
 
-Je nachdem, ob die saisonale Amplitude konstant bleibt oder mit dem Niveau mitwächst, unterscheidet man eine **additive** ($y_t = T_t + S_t + R_t$) von einer **multiplikativen** Zerlegung ($y_t = T_t \cdot S_t \cdot R_t$, nach Logarithmierung wieder additiv).
+Je nachdem, ob die saisonale Amplitude konstant bleibt oder mit dem Niveau mitwächst, unterscheidet man eine **additive** ($y_t = T_t + S_t + R_t$) von einer **multiplikativen** Zerlegung ($y_t = T_t \cdot S_t \cdot R_t$, nach Logarithmierung wieder additiv, vorausgesetzt $y_t > 0$).
 
 ### Stationarität: Warum klassische Verfahren Differenzen bilden
 
@@ -78,10 +78,13 @@ Zur Illustration erzeugen wir in Python (`uv`) eine vollständig reproduzierbare
 ```python
 import numpy as np
 import pandas as pd
+from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, root_mean_squared_error
-from sklearn.model_selection import TimeSeriesSplit
+from sklearn.model_selection import TimeSeriesSplit, train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder
 
 # Reproduzierbare synthetische 3-Jahres-Tagesreihe (zur Illustration)
 rng = np.random.default_rng(42)
@@ -91,7 +94,10 @@ t = np.arange(n_days)
 eps = np.zeros(n_days)
 for i in range(1, n_days):
     eps[i] = 0.65 * eps[i - 1] + rng.normal(0, 4.0)
-y = 100.0 + 0.035 * t + 18.0 * np.cos(2 * np.pi * (t - 15) / 365.25) + np.where(dates.day_of_week >= 5, -14.0, 4.0) + eps
+y = (
+    100.0 + 0.035 * t + 18.0 * np.cos(2 * np.pi * (t - 15) / 365.25)
+    + np.where(dates.day_of_week >= 5, -14.0, 4.0) + eps
+)
 
 # Strikte Lag- und Kalender-Features (immer mit .shift(1) vor .rolling()!)
 df = pd.DataFrame({"date": dates, "demand": y})
@@ -101,32 +107,55 @@ df["lag_14"] = df["demand"].shift(14)
 df["roll_mean_7"] = df["demand"].shift(1).rolling(7).mean()
 df["roll_std_7"] = df["demand"].shift(1).rolling(7).std()
 df["dow"] = df["date"].dt.day_of_week
+df["is_weekend"] = (df["date"].dt.day_of_week >= 5).astype(int)
 df["sin_year"] = np.sin(2 * np.pi * df["date"].dt.day_of_year / 365.25)
 df["cos_year"] = np.cos(2 * np.pi * df["date"].dt.day_of_year / 365.25)
 df = df.dropna().reset_index(drop=True)
 
-feat_cols = ["lag_1", "lag_7", "lag_14", "roll_mean_7", "roll_std_7", "dow", "sin_year", "cos_year"]
-split_idx = int(len(df) * 0.80)  # Letzte 20 % als strikte Zukunft (kein Shuffle!)
+num_cols = ["lag_1", "lag_7", "lag_14", "roll_mean_7", "roll_std_7", "is_weekend", "sin_year", "cos_year"]
+feat_cols = num_cols + ["dow"]
+pre = ColumnTransformer([
+    ("num", "passthrough", num_cols),
+    ("dow", OneHotEncoder(handle_unknown="ignore", sparse_output=False), ["dow"]),
+])
+make_ridge = lambda: Pipeline([("pre", pre), ("reg", Ridge(alpha=1.0))])
+make_hgb = lambda: Pipeline([("pre", pre), ("reg", HistGradientBoostingRegressor(max_depth=4, learning_rate=0.05, max_iter=150, random_state=42))])
+
+# 1. FALSCH: Zufälliger 80/20-Split (Zeit-Leakage!)
+Xr_tr, Xr_te, yr_tr, yr_te = train_test_split(df[feat_cols], df["demand"], test_size=0.20, shuffle=True, random_state=42)
+pred_wrong = make_hgb().fit(Xr_tr, yr_tr).predict(Xr_te)
+print(f"FALSCH Zufalls-Split HGB : MAE={mean_absolute_error(yr_te, pred_wrong):.2f}, RMSE={root_mean_squared_error(yr_te, pred_wrong):.2f}")
+
+# 2. KORREKT: Zeitlicher 80/20-Holdout (letzte 20 % als strikte Zukunft)
+split_idx = int(len(df) * 0.80)
 X_train, X_test = df[feat_cols].iloc[:split_idx], df[feat_cols].iloc[split_idx:]
 y_train, y_test = df["demand"].iloc[:split_idx], df["demand"].iloc[split_idx:]
+for name, model in [("Ridge", make_ridge()), ("HGB", make_hgb())]:
+    pred = model.fit(X_train, y_train).predict(X_test)
+    print(f"Holdout {name:<5}: MAE={mean_absolute_error(y_test, pred):.2f}, RMSE={root_mean_squared_error(y_test, pred):.2f}")
 
-ridge = Ridge(alpha=1.0).fit(X_train, y_train)
-hgb = HistGradientBoostingRegressor(max_depth=4, learning_rate=0.05, max_iter=150, random_state=42).fit(X_train, y_train)
-print("Holdout MAE Ridge:", round(mean_absolute_error(y_test, ridge.predict(X_test)), 2))
-print("Holdout MAE HGB  :", round(mean_absolute_error(y_test, hgb.predict(X_test)), 2))
+# 3. 5-Fold TimeSeriesSplit über wachsende Zeitfenster
+tscv = TimeSeriesSplit(n_splits=5)
+ridge_maes, hgb_maes = [], []
+for tr_idx, val_idx in tscv.split(df):
+    X_tr, X_val = df[feat_cols].iloc[tr_idx], df[feat_cols].iloc[val_idx]
+    y_tr, y_val = df["demand"].iloc[tr_idx], df["demand"].iloc[val_idx]
+    ridge_maes.append(mean_absolute_error(y_val, make_ridge().fit(X_tr, y_tr).predict(X_val)))
+    hgb_maes.append(mean_absolute_error(y_val, make_hgb().fit(X_tr, y_tr).predict(X_val)))
+print(f"5-Fold TSS Ø MAE -> Ridge: {np.mean(ridge_maes):.2f}, HGB: {np.mean(hgb_maes):.2f}")
 ```
 
 | Auswertung & Modell | MAE | RMSE | Was wir daraus lernen |
 |---|---:|---:|---|
-| **FALSCH: Zufälliger 80/20-Split (`HistGradientBoosting`)** | **`3,65`** | **`4,68`** | **Illusion durch Zeit-Leakage!** Täuscht `16 %` niedrigeren Fehler vor, weil Nachbartage aus der Zukunft im Training liegen. |
+| **FALSCH: Zufälliger 80/20-Split (`HistGradientBoosting`)** | **`3,61`** | **`4,61`** | **Illusion durch Zeit-Leakage!** Täuscht `15,7 %` niedrigeren Fehler vor als im zeitlichen Holdout (`4,28`), weil Nachbartage aus der Zukunft im Training liegen. |
 | Zeitlicher Holdout: **Naïve** ($\hat{y}_t = y_{t-1}$) | `7,39` | `10,26` | Scheitert an starken Wochenend-Sprüngen. |
 | Zeitlicher Holdout: **Seasonal Naïve** ($\hat{y}_t = y_{t-7}$) | `6,41` | `8,18` | Erfaßt die Wochensaisonalität mit `0` Trainingsaufwand. |
-| Zeitlicher Holdout: **Ridge** (Lag + Kalender) | `4,45` | **`5,52`** | Extrapoliert den linearen Aufwärtstrend sauber in die Zukunft. |
-| Zeitlicher Holdout: **HistGradientBoosting** (Lag + Kalender) | **`4,35`** | `5,55` | Stark bei nichtlinearem Wochenmuster, aber anfällig bei starkem Trend. |
+| Zeitlicher Holdout: **Ridge** (Lag + Kalender, inkl. `is_weekend` & `OneHotEncoder`) | **`3,13`** | **`4,04`** | **Klarer Sieger!** Erfaßt die Wochenend-Stufe sauber und extrapoliert den linearen Aufwärtstrend exakt in die Zukunft. |
+| Zeitlicher Holdout: **HistGradientBoosting** (Lag + Kalender) | `4,28` | `5,47` | Bleibt hinter Ridge zurück, weil Bäume den steigenden Trend am oberen Rand deckeln. |
 | **5-Fold `TimeSeriesSplit` (Ø über alle 5 Zukunfts-Folds):** | | | |
-| Seasonal Naïve (5-Fold `TimeSeriesSplit`) | `6,22` | `–` | Robuste Vergleichsmarke über frühe wie späte Perioden. |
-| **Ridge (Lag + Kalender, 5-Fold `TimeSeriesSplit`)** | **`4,77`** | `–` | **Deutlicher Sieger über wachsende Zeitfenster**, weil frühe Folds den künftigen Trend linear fortschreiben können! |
-| HistGradientBoosting (Lag + Kalender, 5-Fold `TimeSeriesSplit`) | `5,40` | `–` | Bäume können im frühen Fold nicht über das bisher gesehene Maximum hinaus extrapolieren (*Trend-Deckelung*). |
+| Seasonal Naïve (5-Fold `TimeSeriesSplit`) | `6,22` | `7,77` | Robuste Vergleichsmarke über frühe wie späte Perioden. |
+| **Ridge (Lag + Kalender, 5-Fold `TimeSeriesSplit`)** | **`3,62`** | **`4,51`** | **Deutlicher Sieger über wachsende Zeitfenster**, weil frühe Folds den künftigen Trend linear fortschreiben können! |
+| HistGradientBoosting (Lag + Kalender, 5-Fold `TimeSeriesSplit`) | `5,29` | `6,63` | Bäume können im frühen Fold nicht über das bisher gesehene Maximum hinaus extrapolieren (*Trend-Deckelung*). |
 
 :::vertiefung{title="Mehrstufige Prognosen (Horizont h > 1) & Prognose-Metriken"}
 In dem Beispiel oben haben wir genau **einen Tag voraus** ($h = 1$) geschätzt. Für längere Horizonte (z. B. $h = 14$ Tage) existieren zwei Strategien:

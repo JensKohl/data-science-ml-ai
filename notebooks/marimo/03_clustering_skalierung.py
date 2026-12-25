@@ -6,6 +6,7 @@ app = marimo.App(width="medium")
 
 @app.cell
 def _():
+    from pathlib import Path
     import marimo as mo
     import numpy as np
     import pandas as pd
@@ -18,6 +19,7 @@ def _():
     return (
         IsolationForest,
         KMeans,
+        Path,
         StandardScaler,
         mo,
         np,
@@ -56,6 +58,7 @@ def _(mo):
 def _(
     IsolationForest,
     KMeans,
+    Path,
     StandardScaler,
     cont_slider,
     k_slider,
@@ -66,8 +69,31 @@ def _(
     scale_switch,
     silhouette_score,
 ):
-    url = "https://raw.githubusercontent.com/JensKohl/Lecture-Technical_Applications_Data_Management-Slides_and_Notebooks/main/Datasets/Loan_Data.csv"
-    df = pd.read_csv(url)[["ApplicantIncome", "LoanAmount"]].copy()
+    local_candidates = [
+        Path("datasets/Loan_Data.csv"),
+        Path("../../datasets/Loan_Data.csv"),
+        Path(__file__).resolve().parents[2] / "datasets" / "Loan_Data.csv",
+    ]
+    local_csv = next((p for p in local_candidates if p.exists()), None)
+    if local_csv is not None:
+        df = pd.read_csv(local_csv)[["ApplicantIncome", "LoanAmount"]].copy()
+        data_source = f"Lokal geladen (`{local_csv.name}`)"
+    else:
+        url = "https://raw.githubusercontent.com/JensKohl/data-science-ml-ai/main/datasets/Loan_Data.csv"
+        try:
+            df = pd.read_csv(url)[["ApplicantIncome", "LoanAmount"]].copy()
+            data_source = "Online geladen (`Loan_Data.csv`)"
+        except Exception:
+            # Synthetischer Offline-Fallback mit gleicher Größenordnung (nur bei fehlender Datei & ohne Netz)
+            rng_fb = np.random.default_rng(42)
+            inc = np.concatenate([rng_fb.lognormal(8.35, 0.45, 583), rng_fb.uniform(18000, 65000, 31)])
+            loan = np.concatenate([
+                np.clip(35 + 0.022 * inc[:583] + rng_fb.normal(0, 32, 583), 15, 330),
+                rng_fb.uniform(360, 680, 31),
+            ])
+            df = pd.DataFrame({"ApplicantIncome": np.round(inc, 0), "LoanAmount": np.round(loan, 0)})
+            data_source = "Offline-Demo-Fallback (synthetisch zur Illustration)"
+
     df["LoanAmount"] = df["LoanAmount"].fillna(df["LoanAmount"].median())
 
     iso = IsolationForest(
@@ -136,6 +162,8 @@ def _(
 
     info = mo.md(
         f"""
+        *Datenquelle:* {data_source}
+
         | Metrik | Aktueller Wert | Hinweis |
         |---|---|---|
         | **SSE (`inertia_`)** | `{sse:,.1f}` | Nur im jeweils gleichen Merkmalsraum vergleichbar |

@@ -33,16 +33,25 @@ def _(mo):
 
 @app.cell
 def _(mo, np, temp, top_p):
-    # Echte Top-Logits aus Qwen/Qwen3-0.6B-Base fuer den offenen deutschen Kontrollsatz
-    tokens = [' T', ' K', ' Sch', ' gan', ' St', ' Kop', ' Bod', ' Weg']
-    logits = np.array([19.1136, 16.8451, 16.5294, 16.5017, 16.1867, 15.9894, 15.9753, 15.9016], dtype=float)
-    scaled = logits / max(temp.value, 0.01)
-    scaled = scaled - np.max(scaled)
-    probs = np.exp(scaled) / np.sum(np.exp(scaled))
+    # Echte Top-12-Logits + Tail-Masse aus Qwen/Qwen3-0.6B-Base für den offenen deutschen Kontrollsatz
+    tokens = [' T', ' K', ' Sch', ' gan', ' St', ' Kop', ' Bod', ' Weg', ' Fl', ' Sp', ' Be', ' Arm']
+    logits = np.array(
+        [19.1136, 16.8451, 16.5294, 16.5017, 16.1867, 15.9894, 15.9753, 15.9016, 15.8356, 15.7155, 15.6124, 15.5354],
+        dtype=float,
+    )
+    tail_logit = 13.199
+    m_tail = 500
+    t_val = max(temp.value, 0.01)
+    scaled = logits / t_val
+    sc_tail = tail_logit / t_val
+    m_max = max(float(np.max(scaled)), sc_tail)
+    e_top = np.exp(scaled - m_max)
+    e_tail = m_tail * np.exp(sc_tail - m_max)
+    probs = e_top / (np.sum(e_top) + e_tail)
     order = np.argsort(-probs)
     cum = 0.0
     rows = []
-    for idx in order:
+    for idx in order[:8]:
         p = float(probs[idx])
         keep = (len(rows) == 0) or (cum < top_p.value)
         cum += p

@@ -95,7 +95,7 @@ Diese Übersicht strukturiert die gesamte Vorlesung: Phase 1 ist aus Vorlesung 0
 
 ### Generalisierung: Das Zielscheiben-Modell und die Bias-Varianz-Kurve
 
-Knüpfen wir an unsere **Kernthese des Kurses** aus [Vorlesung 01](/01-einfuehrung-und-uebersicht/) an: *Machine Learning bedeutet, Muster in Daten so zu komprimieren, daß sie auf unbekannte Fälle generalisieren [@schmidhuber2009compression; @domingos2012].* Wenn ein Modell auf neuen Daten danebenliegt, setzt sich sein Gesamtfehler (neben unvermeidbarem Zufallsrauschen in den Daten selbst) aus zwei grundverschiedenen Fehlerarten zusammen, die sich am bekannten **Zielscheiben-Modell** nach **Scott Fortmann-Roe (2012)** [@fortmannroe2012biasvariance] sofort unterscheiden lassen (Abbildung 3):
+Knüpfen wir an unsere **Kernthese des Kurses** aus [Vorlesung 01](/01-einfuehrung-und-uebersicht/) an: *Machine Learning bedeutet, Muster in Daten so zu komprimieren, daß sie auf unbekannte Fälle generalisieren [@schmidhuber2009compression; @domingos2012].* Wenn ein Modell auf neuen Daten danebenliegt, setzt sich sein Gesamtfehler (neben unvermeidbarem Zufallsrauschen) aus zwei grundverschiedenen Anteilen zusammen. Das bekannte **Zielscheiben-Modell** nach **Scott Fortmann-Roe (2012)** [@fortmannroe2012biasvariance] macht diese beiden Fehlerarten sofort sichtbar (Abbildung 3):
 
 - **Bias (*systematische Verzerrung*):** Wie weit liegt das Modell *im Durchschnitt* neben dem wahren Muster im Zentrum der Zielscheibe? Ein **hoher Bias** entsteht, wenn das Modell zu einfach und zu starr gebaut ist (**Underfitting**, z. B. eine Gerade auf einer Kurve): Selbst wenn wir es zehnmal auf frischen Stichproben neu trainieren, treffen alle Schüsse eng gebündelt denselben falschen Fleck abseits der Mitte (Abbildung 3, unten links).
 - **Varianz (*Stichproben-Empfindlichkeit / Streuung*):** Wie stark springen die Vorhersagen hin und her, wenn man das Modell auf einer leicht veränderten Trainingsstichprobe neu trainiert? Eine **hohe Varianz** entsteht, wenn ein Modell zu komplex gewählt wird (**Overfitting**, z. B. ein sehr tiefer Einzelbaum ohne Tiefenbegrenzung): Es paßt sich jedem zufälligen Ausreißer seiner jeweiligen Trainingsdaten an, so daß die Treffer weit über die gesamte Scheibe verstreut liegen (Abbildung 3, oben rechts) [@fortmannroe2012biasvariance; @james2023islp].
@@ -233,8 +233,8 @@ Unter **Data Leakage (*Datenleck*)** versteht man jedes unbeabsichtigte Einflie�
 3. **Zeitliches, Gruppen- oder Duplikat-Leck (*Temporal / Group / Duplicate Leakage*):** Doppelte Zeilen oder mehrere Messungen derselben Person landen gleichzeitig in `X_train` und `X_test`, oder zukünftige Marktdaten (etwa das Zinsniveau von 2010) stehen durch einen Zufalls-Split schon beim Training für das Jahr 2008 bereit.
 
 :::slides-only{minutes="3" subtitle="Typische Fehlerquelle in Phase 2"}
-### Data Leakage: Die drei häufigsten Datenlecks in Projekten
-<div class="ml-cols">
+### Data Leakage: Drei häufige Datenlecks
+<div class="ml-cols-compact">
 <div class="ml-card">
 <strong>1. Vorverarbeitungs-Leck (Preprocessing)</strong>
 <p><code>StandardScaler</code>, Imputation oder Spaltenauswahl auf dem <strong>gesamten Datensatz vor dem Split</strong> (oder vor der Kreuzvalidierung) berechnet [@kapoor2023leakage].</p>
@@ -336,7 +336,7 @@ Stellt man Vorhersage (`0` oder `1`) und tatsächliche Klasse (`0` oder `1`) in 
 - **False Negative ($\text{FN}$, falsch negativ / *Fehler 2. Art / übersehener Fall*):** Realität `1`, Vorhersage `0` (Ärztin sagt einer hochschwangeren Frau: *„Sie sind nicht schwanger!"*; stationärer Notfall wird nach Hause geschickt; unentdeckter Betrug).
 
 :::slides-and-book{minutes="2.5" subtitle="Vierfeldertafel der Entscheidungen"}
-#### Zwei grundverschiedene Fehlerarten: False Positive vs. False Negative
+#### False Positive (FP) vs. False Negative (FN)
 
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
@@ -590,7 +590,7 @@ Ein häufiger Irrtum in der Praxis lautet: „Bei 10 % Minderheitsklasse muß ma
 
 ### Satz von Bayes: Mengendiagramm, 3-Schritt-Rechenweg und Corona-Schnelltests
 
-Betrachten wir nun die **Prävalenz-Falle (*Base-Rate Fallacy*)**, die **Thomas Bayes (1763)** [@bayes1763essay] mathematisch begründete und **David M. Eddy (1982)** [@eddy1982clinical] in der Medizin berühmt machte: In Eddys Untersuchung zur Brustkrebs-Diagnostik (`1 %` Grundquote / Prävalenz, rund `80 %` Sensitivität und `90 %` Spezifität) lag die tatsächliche Erkrankungswahrscheinlichkeit bei einem positiven Befund nur bei **`7,7 %`**; dennoch schätzten **95 von 100 befragten Ärzten** sie auf rund **`75 %`**, weil sie `Pr(Test + | Krank)` (Sensitivität) mit der umgekehrten Frage `Pr(Krank | Test +)` verwechselten! Selbst bei unserem noch genaueren Eingangs-Beispiel (`1 %` Prävalenz, `99 %` Sensitivität, `95 %` Spezifität) beträgt die wahre Trefferquote nur **`16,7 %`**.
+Betrachten wir nun die **Prävalenz-Falle (*Base-Rate Fallacy*)**, die **Thomas Bayes (1763)** [@bayes1763essay] mathematisch begründete und **David M. Eddy (1982)** [@eddy1982clinical] in der Medizin berühmt machte: In Eddys Untersuchung zur Brustkrebs-Diagnostik (`1 %` Grundquote / Prävalenz, rund `80 %` Sensitivität und `90 %` Spezifität; exakt `79,2 %` Sensitivität und `90,4 %` Spezifität $\rightarrow$ `7,7 %`) lag die tatsächliche Erkrankungswahrscheinlichkeit bei einem positiven Befund nur bei **`7,7 %`**; dennoch schätzten **95 von 100 befragten Ärzten** sie auf rund **`75 %`**, weil sie `Pr(Test + | Krank)` (Sensitivität) mit der umgekehrten Frage `Pr(Krank | Test +)` verwechselten! Selbst bei unserem noch genaueren Eingangs-Beispiel (`1 %` Prävalenz, `99 %` Sensitivität, `95 %` Spezifität) beträgt die wahre Trefferquote nur **`16,7 %`**.
 
 :::slides-only{minutes="2.5" subtitle="Grundproblem bedingter Wahrscheinlichkeiten"}
 ### Das Screening-Problem (nach Eddy, 1982): Zwei Richtungen nicht verwechseln
@@ -606,7 +606,7 @@ Betrachten wir nun die **Prävalenz-Falle (*Base-Rate Fallacy*)**, die **Thomas 
 <div class="ml-card">
 <strong>Gesuchte Größe im Alltag: <code>Pr(Krank | Test +)</code></strong>
 <ul>
-<li><strong>Befund von Eddy (1982) [@eddy1982clinical]:</strong> Bei <code>1 %</code> Prävalenz (<code>~80 %</code> Sens. / <code>~90 %</code> Spez.) schätzten <strong>95 von 100 Ärzten ~75 %</strong>; der wahre Wert betrug nur <strong>7,7 %</strong>.</li>
+<li><strong>Befund von Eddy (1982) [@eddy1982clinical]:</strong> Bei <code>1 %</code> Prävalenz (exakt <code>79,2 %</code> Sens. und <code>90,4 %</code> Spez. → <code>7,7 %</code>) schätzten <strong>95 von 100 Ärzten ~75 %</strong>; der wahre Wert betrug nur <strong>7,7 %</strong>.</li>
 <li><strong>Auch bei <code>99 % / 95 %</code> [@bayes1763essay]:</strong> Wahrer Wert nur <strong>16,7 %</strong> (5 von 6 Alarmen sind Fehlalarme).</li>
 <li><strong>Ursache:</strong> Die <code>5 %</code> Fehlalarme treffen auf die <strong>99-mal größere Gruppe der Gesunden</strong>!</li>
 </ul>
@@ -634,10 +634,10 @@ Warum das passiert und wie man `Pr(Krank | Test +)` sowie die Fehlalarmquote `Pr
 
 > **Praxiseinsicht am Corona-Schnelltest:** Die Zuverlässigkeit eines positiven Tests ist keine feste Gerätekonstante, sondern steigt und fällt drastisch mit der aktuellen **Grundhäufigkeit (Prävalenz)**!
 <!-- notes -->
-Diese Folie verbindet Ihre ursprünglichen Bayes-Folien (Mengendiagramm + 3 Rechenschritte + Corona-Werte 80 % / 97 %) in einem klaren Gesamtbild: Links versteht man visuell über die Flächengrößen sofort, warum das rote FP-Rechteck dominiert; rechts sieht man an Sommer (0,5 % -> 11,8 %) gegen Winter/Symptome (15 % -> 82,5 %), warum derselbe Test im Sommer immer per PCR bestätigt werden mußte!
+Diese Folie verbindet Mengendiagramm, 3-Schritt-Schema und die Corona-Werte (80 % / 97 %) in einem Gesamtbild. Links zeigen die Flächengrößen sofort, warum das rote FP-Rechteck dominiert. Rechts beweist der Vergleich Sommer (0,5 % -> 11,8 %) gegen Winter (15 % -> 82,5 %), warum derselbe Test im Sommer per PCR bestätigt werden mußte.
 :::
 
-Noch schneller gelingt dieselbe Rechnung ganz ohne Dezimalbrüche über **natürliche Häufigkeiten (*Natural Frequencies*)** an `1.000` Personen nach **Gerd Gigerenzer und Ulrich Hoffrage (1995)** [@gigerenzer1995frequencies] (Abbildung 10). Gleichzeitig zeigt Abbildung 10 rechts die praktische Lösung bei niedriger Grundquote: Schickt man nur die `~60` positiv Getesteten aus unserem `1-%`-Screening (`99 %` Sensitivität / `95 %` Spezifität) zu einem **bedingt unabhängigen zweiten Bestätigungstest**, starten diese `60` Personen bereits mit **`16,7 %` neuer Grundquote**; der zweite Test siebt `95 %` der `50` Fehlalarme aus (nur noch `~2,5` Fehlalarme auf `~10` Kranke) und hebt die Trefferquote auf **`79,8 %`** (bzw. mit einem hochspezifischen PCR-Test auf über `98 %`):
+Noch schneller gelingt dieselbe Rechnung ganz ohne Dezimalbrüche über **natürliche Häufigkeiten (*Natural Frequencies*)** an `1.000` Personen nach **Gerd Gigerenzer und Ulrich Hoffrage (1995)** [@gigerenzer1995frequencies] (Abbildung 10). Gleichzeitig zeigt Abbildung 10 rechts die praktische Lösung bei niedriger Grundquote. Schickt man die `~60` positiv Getesteten aus unserem `1-%`-Screening (`99 %` Sensitivität / `95 %` Spezifität) zu einem **bedingt unabhängigen zweiten Bestätigungstest**, starten diese Personen bereits mit **`16,7 %` neuer Grundquote**. Der zweite Test siebt `95 %` der `50` Fehlalarme aus (nur noch `~2,5` Fehlalarme auf `~10` Kranke) und hebt die Trefferquote auf **`79,8 %`** (bzw. mit einem hochspezifischen PCR-Test auf über `98 %`):
 
 :::slides-and-book{minutes="3" subtitle="Natürliche Häufigkeiten & Zweittest"}
 #### Der 1.000-Personen-Häufigkeitsbaum & Rettung durch den 2. Bestätigungstest
@@ -665,22 +665,6 @@ Beim **fortlaufenden Bayes'schen Updating** wird dieser *Posterior* $P_1(K) = \f
 $$P(K \mid +_1, +_2) = \frac{0{,}99 \cdot \frac{1}{6}}{0{,}99 \cdot \frac{1}{6} + 0{,}05 \cdot \frac{5}{6}} = \frac{0{,}99}{0{,}99 + 0{,}25} = \frac{0{,}99}{1{,}24} \approx \mathbf{0{,}7984\;(79{,}8\,\%)}$$
 
 Dasselbe Prinzip nutzt auch der **Naive-Bayes-Klassifikator** aus [Vorlesung 05](/05-ueberwachtes-lernen-klassifikation/) [@hand2001naivebayes]: Er startet mit der Klassenhäufigkeit $P(y = 1)$ im Trainingsdatensatz und multipliziert schrittweise die Einzel-Evidenzen $P(x_1 \mid y=1) \cdots P(x_p \mid y=1)$ auf. *(Grundlagen der Wahrscheinlichkeitsrechnung finden Sie in [Anhang B](/anhang-b-mathematik/).)*
-:::
-
-### Interaktives Experiment: Schwellenwert-, Kosten- und Corona-/Bayes-Simulator
-
-Im folgenden Simulator erproben Sie beide Konzepte an unseren Echtdaten. Im **ersten Reiter** sehen Sie auf der **Notaufnahme (`1.324` Patienten)** rechts die echten **Recall-, Precision- und Accuracy-Kurven** über dem Schwellenwert $\tau$ samt einstellbarem klinischem Mindest-Recall; schalten Sie auf **Bank-Direktmarketing (`12.357` Kunden)** um, erscheint rechts die betriebswirtschaftliche **Gewinnkurve in Euro**. Im **zweiten Reiter** können Sie direkt zwischen dem `1-%`-Screening und dem **Corona-Schnelltest im Sommer (`0,5 %`) vs. Winter (`15 %`)** umschalten:
-
-:::marimo{title="Schwellenwert-, Fehlerkosten- & Corona-/Bayes-Simulator" source="/notebooks/marimo/06_evaluation_schwelle_bayes.py" description="Tab 1: Steuern Sie auf Notaufnahme-Daten (1.324 Patienten) Recall, Precision und übersehene Notfälle und auf Bank-Direktmarketing-Daten (12.357 Kunden) die Gewinnkurve in Euro. Tab 2: Vergleichen Sie medizinisches Screening und Corona-Schnelltests bei Sommer- und Winter-Inzidenz an 10.000 Personen."}
-:::
-
-:::slides-only{minutes="3.5" subtitle="Live-Experiment"}
-### Live-Demo: Schwellenwert, Gewinnkurve & Corona-/Bayes-Simulator
-<iframe src="/marimo/06_evaluation_schwelle_bayes/index.html?embed=slide" title="Interaktiver Simulator für Konfusionsmatrix, klinische Recall-Steuerung, Euro-Gewinnkurve sowie Satz von Bayes am Corona-Schnelltest" class="ml-demo-iframe"></iframe>
-
-> **Zum Ausprobieren:** In **Tab 1** auf *Notaufnahme* die Schwelle auf `0,30` senken (Recall/Precision-Kurve) und danach auf *Bank-Direktmarketing* wechseln (Euro-Gewinnkurve mit Maximum bei `τ* ≈ 0,12`)! In **Tab 2** zwischen *Corona-Schnelltest Sommer (`11,8 %`)* und *Winter (`82,5 %`)* umschalten.
-<!-- notes -->
-Kurz beide Modi demonstrieren: In Tab 1 sieht man bei Notaufnahme rechts Recall, Precision und Accuracy in Prozent; beim Wechsel auf Bank-Direktmarketing schaltet das rechte Diagramm auf die Gewinnkurve in Euro um! Danach in Tab 2 per Dropdown Corona Sommer (0,5 %) gegen Corona Winter (15 %) anklicken.
 :::
 
 ---
@@ -719,7 +703,7 @@ Die Verteilung der Zielvariable zeigt unmittelbar das **Accuracy-Paradoxon**:
 <strong>Ausgangspunkt: Das Accuracy-Paradoxon</strong>
 <ul>
 <li><strong>88,73 %</strong> lehnen ab (<code>36.548</code>), nur <strong>11,27 %</strong> schließen ab (<code>4.640</code>).</li>
-<li>Ein <code>DummyClassifier</code> (*„niemanden anrufen"*) erreicht sofort <strong>88,73 % Accuracy</strong> bei <strong>0 % Recall</strong> und <strong>0 € Gewinn</strong>.</li>
+<li>Ein <code>DummyClassifier</code> (<em>„niemanden anrufen“</em>) erreicht sofort <strong>88,73 % Accuracy</strong> bei <strong>0 % Recall</strong> und <strong>0 € Gewinn</strong>.</li>
 <li><strong>Auftrag:</strong> Datenlecks prüfen, Zeitverlauf analysieren und den <strong>Euro-Gewinn</strong> optimieren.</li>
 </ul>
 </div>
@@ -768,7 +752,7 @@ Ohne `duration` erreicht der `PR-AUC` innerhalb derselben Marktphase `0,488` (me
 :::slides-and-book{minutes="3.5" subtitle="Target Leakage & Drift auf Echtdaten"}
 #### Direktmarketing-Analyse: Target Leakage (`duration`) & Finanzkrisen-Drift
 
-![Gruppiertes Balkendiagramm von ROC-AUC (blau) und PR-AUC (grün) über drei Szenarien auf dem Bank-Marketing-Datensatz: 1. Mit Spalte duration (Target Leakage, rote Warnbox Scheingenauigkeit): ROC-AUC = 0,950, PR-AUC = 0,675; 2. Ohne duration auf sauberem Zufalls-Split (grüne Box Ehrliche Modellgüte vor dem Telefonat): ROC-AUC = 0,812, PR-AUC = 0,488; 3. Ohne duration auf zeitlichem Split 2008/09 auf 2010 (gelbe Box Euribor fällt von 4,69 % auf 1,14 %, Retraining nötig): ROC-AUC = 0,565, PR-AUC = 0,294](/figures/06-bank-leakage-und-drift.png)
+![Gruppiertes Balkendiagramm von ROC-AUC (blau) und PR-AUC (grün) über drei Szenarien auf dem Bank-Marketing-Datensatz: 1. Mit Spalte duration (Target Leakage, rote Warnbox Scheingenauigkeit): ROC-AUC = 0,950, PR-AUC = 0,675; 2. Ohne duration auf sauberem Zufalls-Split (grüne Box Reale Modellgüte vor dem Telefonat): ROC-AUC = 0,812, PR-AUC = 0,488; 3. Ohne duration auf zeitlichem Split 2008/09 auf 2010 (gelbe Box Euribor fällt von 4,69 % auf 1,14 %, Retraining nötig): ROC-AUC = 0,565, PR-AUC = 0,294](/figures/06-bank-leakage-und-drift.png)
 
 *Abbildung 11: Drei Auswertungen desselben Datensatzes: Mit `duration` entsteht eine unbrauchbare Scheingenauigkeit (`ROC-AUC = 0,950`, links); ohne `duration` erreicht das Modell `0,812` / `PR-AUC = 0,488` (Mitte), verliert aber ohne Retraining nach dem Zinsrutsch der Finanzkrise stark an Trennschärfe (`0,565`, rechts) [@moro2014bank; @kapoor2023leakage].*
 
@@ -785,16 +769,16 @@ Bewerten wir unser lecksicheres Modell nun innerhalb einer aktuellen Marktphase 
 
 Setzen wir diese Beträge in unsere Schwellenwert-Formel ein, lohnt sich ein Anruf bereits ab einer geschätzten Abschlußwahrscheinlichkeit von:
 $$\tau_{\text{theor}}^* = \frac{C_{\text{FP}}}{C_{\text{FP}} + C_{\text{FN}}} = \frac{8\,\text{EUR}}{8\,\text{EUR} + 72\,\text{EUR}} = \frac{8\,\text{EUR}}{80\,\text{EUR}} = \mathbf{0{,}10\;(10\,\%)}$$
-weil ab `10 %` Erfolgschance der erwartete Ertrag ($0{,}10 \times 80\,\text{EUR} = 8\,\text{EUR}$) die Anrufkosten deckt. Werten wir $\text{Gewinn}(\tau) = \text{TP}(\tau)\cdot 72\,\text{EUR} - \text{FP}(\tau)\cdot 8\,\text{EUR}$ über alle Schwellenwerte aus (Abbildung 12), erzielt die Standardschwelle $\tau = 0{,}50$ nur `+22.984 €`, während der Bereich um $\tau = 0{,}10$ (`+53.648 €`) bis **$\tau^* = 0{,}125$** mit **`+54.384 €`** bei `2.292` gezielten Anrufen den höchsten Gewinn erreicht *(in Produktivprojekten legt man $\tau^*$ über die Kostenformel `0,10` oder per Cross-Validation auf `X_train` fest, bevor `X_test` ausgewertet wird)*:
+Ab `10 %` Erfolgschance deckt der erwartete Ertrag ($0{,}10 \times 80\,\text{EUR} = 8\,\text{EUR}$) bereits die Anrufkosten. Werten wir $\text{Gewinn}(\tau) = \text{TP}(\tau)\cdot 72\,\text{EUR} - \text{FP}(\tau)\cdot 8\,\text{EUR}$ über alle Schwellenwerte aus (Abbildung 12), erzielt die Standardschwelle $\tau = 0{,}50$ nur `+22.984 €`. Im Bereich um $\tau = 0{,}10$ (`+53.648 €`) bis **$\tau^* = 0{,}125$** erreicht die Kampagne dagegen mit **`+54.384 €`** bei `2.292` gezielten Anrufen den höchsten Gewinn. *(In Produktivprojekten legt man $\tau^*$ über die Kostenformel `0,10` oder per Cross-Validation auf `X_train` fest, bevor `X_test` ausgewertet wird.)*
 
 :::slides-and-book{minutes="3.5" subtitle="Geschäftsentscheidung unter Fehlerkosten"}
-#### Gewinnkurve auf 12.357 Bankkunden: Kostenoptimum nahe 0,12 statt Standardschwelle 0,50
+#### Gewinnkurve auf 12.357 Bankkunden: Kostenoptimum nahe 0,125 statt Standardschwelle 0,50
 
-![Gewinnkurve in Tausend Euro über dem Entscheidungsschwellenwert τ von 0,00 bis 0,80 auf 12.357 Testkunden bei 8 Euro Kosten je Anruf und 80 Euro Ertrag je Abschluß: Waagerecht bei 0 Euro liegt der Mehrheits-Dummy (0 Anrufe, 88,7 % Accuracy); links bei τ = 0,00 (alle 12.357 blind anrufen) bleiben nur +12.504 Euro; die grüne Kurve steigt steil auf ihr Maximum beim Kostenoptimum τ* = 0,12 mit +54.384 Euro Gewinn bei 2.292 gezielten Anrufen und fällt rechts zur Standardschwelle τ = 0,50 auf nur +22.984 Euro ab](/figures/06-bank-gewinnkurve.png)
+![Gewinnkurve in Tausend Euro über dem Entscheidungsschwellenwert τ von 0,00 bis 0,80 auf 12.357 Testkunden bei 8 Euro Kosten je Anruf und 80 Euro Ertrag je Abschluß: Waagerecht bei 0 Euro liegt der Mehrheits-Dummy (0 Anrufe, 88,7 % Accuracy); links bei τ = 0,00 (alle 12.357 blind anrufen) bleiben nur +12.504 Euro; die grüne Kurve steigt steil auf ihr Maximum beim Kostenoptimum τ* = 0,125 mit +54.384 Euro Gewinn bei 2.292 gezielten Anrufen und fällt rechts zur Standardschwelle τ = 0,50 auf nur +22.984 Euro ab](/figures/06-bank-gewinnkurve.png)
 
 *Abbildung 12: Wirtschaftliche Auswertung auf `12.357` Testkunden (`8 €` Anrufkosten, `80 €` Ertrag je Abschluß): Ein Schwellenwert nahe $8/80 = 0{,}10$ ($\tau^* = 0{,}125$) mehr als verdoppelt den Gewinn gegenüber der Standardschwelle `0,50` [@moro2014bank].*
 
-> **Ökonomisches Fazit:** Bei `8 €` Anrufkosten und `80 €` Ertrag liegt die optimale Schwelle nahe **`8 / 80 = 0,10` (`τ* = 0,12`)**: Mit nur **`18,5 %` der Anrufe** erzielt die Kampagne **`+54.384 €` Gewinn** gegenüber `+22.984 €` bei `τ = 0,50` und `+12.504 €` bei ungezielten Anrufen.
+> **Ökonomisches Fazit:** Bei `8 €` Anrufkosten und `80 €` Ertrag liegt die optimale Schwelle nahe **`8 / 80 = 0,10` (`τ* = 0,125`)**: Mit nur **`18,5 %` der Anrufe** erzielt die Kampagne **`+54.384 €` Gewinn** gegenüber `+22.984 €` bei `τ = 0,50` und `+12.504 €` bei ungezielten Anrufen.
 <!-- notes -->
 Die Kurve zeigt direkt, wie `Gewinn(τ) = TP(τ) * 72 € - FP(τ) * 8 €` arbeitet: Rechts bei τ = 0,50 ist die Accuracy am höchsten (90,17 %), aber es werden viel zu wenige Interessenten angerufen; links bei τ = 0,125 erreicht der Euro-Gewinn sein Maximum.
 :::
@@ -826,6 +810,22 @@ Wichtiger Praxisschluß: Würde man ein Team ausschließlich auf maximale Accura
 :::
 
 *Zum eigenständigen Nachprogrammieren stehen Ihnen die geprüften Begleit-Notebooks unter [`06_direktmarketing_evaluation.ipynb`](/notebooks/exercises/06_direktmarketing_evaluation.ipynb) (Übung) sowie [`06_direktmarketing_evaluation_loesung.ipynb`](/notebooks/solutions/06_direktmarketing_evaluation_loesung.ipynb) (vollständige Musterlösung) zur Verfügung.*
+
+### Interaktives Experiment: Schwellenwert-, Kosten- und Corona-/Bayes-Simulator
+
+Im folgenden Simulator erproben Sie beide Kernkonzepte direkt auf den Echtdaten unserer beiden Fallstudien. Im **ersten Reiter** sehen Sie auf der **Notaufnahme (`1.324` Patienten)** rechts die echten **Recall-, Precision- und Accuracy-Kurven** über dem Schwellenwert $\tau$ samt einstellbarem klinischem Mindest-Recall; schalten Sie auf **Bank-Direktmarketing (`12.357` Kunden)** um, erscheint rechts die betriebswirtschaftliche **Gewinnkurve in Euro**. Im **zweiten Reiter** können Sie direkt zwischen dem `1-%`-Screening und dem **Corona-Schnelltest im Sommer (`0,5 %`) vs. Winter (`15 %`)** umschalten:
+
+:::marimo{title="Schwellenwert-, Fehlerkosten- & Corona-/Bayes-Simulator" source="/notebooks/marimo/06_evaluation_schwelle_bayes.py" description="Tab 1: Steuern Sie auf Notaufnahme-Daten (1.324 Patienten) Recall, Precision und übersehene Notfälle und auf Bank-Direktmarketing-Daten (12.357 Kunden) die Gewinnkurve in Euro. Tab 2: Vergleichen Sie medizinisches Screening und Corona-Schnelltests bei Sommer- und Winter-Inzidenz an 10.000 Personen."}
+:::
+
+:::slides-only{minutes="3.5" subtitle="Live-Experiment"}
+### Live-Demo: Schwellenwert, Gewinnkurve & Corona-/Bayes-Simulator
+<iframe src="/marimo/06_evaluation_schwelle_bayes/index.html?embed=slide" title="Interaktiver Simulator für Konfusionsmatrix, klinische Recall-Steuerung, Euro-Gewinnkurve sowie Satz von Bayes am Corona-Schnelltest" class="ml-demo-iframe"></iframe>
+
+> **Zum Ausprobieren:** In **Tab 1** auf *Notaufnahme* die Schwelle auf `0,30` senken (Recall/Precision-Kurve) und danach auf *Bank-Direktmarketing* wechseln (Euro-Gewinnkurve mit Maximum bei `τ* ≈ 0,12–0,13`)! In **Tab 2** zwischen *Corona-Schnelltest Sommer (`11,8 %`)* und *Winter (`82,5 %`)* umschalten.
+<!-- notes -->
+Kurz beide Modi demonstrieren: In Tab 1 sieht man bei Notaufnahme rechts Recall, Precision und Accuracy in Prozent; beim Wechsel auf Bank-Direktmarketing schaltet das rechte Diagramm auf die Gewinnkurve in Euro um! Danach in Tab 2 per Dropdown Corona Sommer (0,5 %) gegen Corona Winter (15 %) anklicken.
+:::
 
 ---
 
@@ -885,7 +885,7 @@ Diese sieben Fragen eignen sich direkt als Checkliste für die Abgabe des eigene
 
 Was ist nötig, damit ein fertig evaluiertes Modell wie unsere **Systembeispiele aus [Vorlesung 01](/01-einfuehrung-und-uebersicht/)** zuverlässig im laufenden Cloud-Betrieb (Amazon Web Services, Google Cloud oder Microsoft Azure) arbeitet?
 
-**D. Sculley und Kollegen (Google Research, 2015)** zeigten in *Hidden Technical Debt in Machine Learning Systems*, daß der eigentliche ML-Modellcode in einem produktiven Gesamtsystem oft nur rund **`5 %`** des Aufwands ausmacht [@sculley2015debt]. Die übrigen Bausteine werden unter **MLOps (*Machine Learning Operations*)** zusammengefaßt. Abbildung 13 zeigt eine reale Cloud-Referenzarchitektur zur Betrugserkennung mit drei farbig eingerahmten Funktionsbereichen:
+**D. Sculley et al. (Google Research, 2015)** zeigten in *Hidden Technical Debt in Machine Learning Systems*, daß der eigentliche ML-Modellcode in einem produktiven Gesamtsystem oft nur rund **`5 %`** des Aufwands ausmacht [@sculley2015debt]. Die übrigen Bausteine werden unter **MLOps (*Machine Learning Operations*)** zusammengefaßt. Abbildung 13 zeigt eine reale Cloud-Referenzarchitektur zur Betrugserkennung mit drei farbig eingerahmten Funktionsbereichen:
 
 1. **Bereich 1: Echtzeit-Schnittstelle & Steuerung (*Amazon API Gateway + AWS Lambda*):** Prüft Berechtigungen und Authentifizierung eingehender Anfragen (z. B. einer Kartenzahlung an der Kasse), ruft über eine leichtgewichtige Funktion die Modelle auf und gibt das Ergebnis in wenigen Millisekunden zurück, ohne daß rund um die Uhr teure Trainingsrechner laufen müssen.
 2. **Bereich 2: Modell-Inferenz & Modell-/Datenspeicher (*Amazon SageMaker + Amazon S3*):** Im Objektspeicher (*S3*) liegen historische Trainingsdaten sowie **versionierte Modellstände (*Model Registry*)**. Bemerkenswert für unseren Kurs: In dieser Referenzarchitektur arbeiten ein **unüberwachter Anomaliedetektor** (*Random Cut Forest* für neuartige Ausreißer, vgl. [Vorlesung 03](/03-unueberwachtes-lernen/)) und ein **überwachtes Baum-Ensemble** (*XGBoost* für bekannte Betrugsmuster, [Vorlesung 05](/05-ueberwachtes-lernen-klassifikation/)) parallel zusammen!
@@ -985,7 +985,7 @@ Ruhiger Brückenschlag in die nächste Woche: Das einzelne künstliche Neuron in
 
 <!-- bibliography -->
 
-### Kommentierte Leseempfehlungen & weitere Links
+### Kommentierte Leseempfehlungen
 
 - **A. Ng (2018), *Machine Learning Yearning* [@ng2018yearning] & G. James et al. (2023), *An Introduction to Statistical Learning (ISLP)*, Kapitel 5 (*Resampling Methods*) [@james2023islp]:** Beide Werke erklären kompakt und praxisnah, wie man Baselines, Train/Validation/Test-Splits und Kreuzvalidierung in Projekten aufsetzt (ISLP ist kostenlos als PDF mit Python-Code verfügbar).
 - **S. Kapoor & A. Narayanan (2023), *Leakage and the reproducibility crisis in machine-learning-based science* [@kapoor2023leakage]:** Gut lesbarer Open-Access-Übersichtsartikel aus *Patterns*, der wiederkehrende Data-Leakage-Muster in wissenschaftlichen Studien systematisiert und eine Prüfcheckliste bereitstellt.

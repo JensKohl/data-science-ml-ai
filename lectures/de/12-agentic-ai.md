@@ -458,6 +458,35 @@ Da kein Sprachmodell bislang verläßlich zwischen *Daten* und *Befehlen* trenne
 Erklären Sie das Lethal Trifecta am Career Coach: (1) master_cv.md = private Daten, (2) Stellenanzeige aus dem Web = unvertrauenswürdiger Inhalt, (3) E-Mail-/Write-Tool = Außenwirkung. Indem wir Schicht 3 brechen bzw. 5 Schutzschichten stapeln, sichern wir das System ab.
 :::
 
+:::slides-only{minutes="2" subtitle="Warum klassische Unit-Tests bei nicht-deterministischen Agenten nicht genügen"}
+### Agenten messen: Golden Path, pass@k vs. pass^k &amp; Richter-LLMs
+<div class="ml-cols">
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Golden Path &amp; Mehrfach-Evals (<code>--runs 5</code>)</strong>
+<ul>
+<li><strong>Golden Path:</strong> Vorab definierter Referenz-Ausführungspfad (Skills, Tools, Sicherheitsgrenzen) plus gezielte Angriffs- und Randfälle.</li>
+<li><strong><code>pass@k</code> vs. <code>pass^k</code> [@anthropic2026evals]:</strong> Bei <code>80 %</code> Einzelquote gelingt <em>mindestens 1 von 5</em> zu <strong>99,97 %</strong> (<code>pass@5</code>), aber <em>alle 5 fehlerfrei</em> nur zu <strong>32,8 %</strong> (<code>pass^5</code>)!</li>
+</ul>
+</div>
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>Grenzen von <em>LLM-as-a-Judge</em></strong>
+<ul>
+<li><strong>Unbewußte Biases [@zheng2023judge]:</strong> Richter-LLMs bevorzugen längere Antworten, bestimmte Positionen und den eigenen Stil.</li>
+<li><strong>Täuschbarkeit [@zhao2025onetoken]:</strong> Schon ein einzelnes unscheinbares Steuer-Token kann Richter-Modelle täuschen.</li>
+<li><strong>Praxisregel:</strong> Sicherheit, Sandbox und Fakten gehören in deterministischen Code!</li>
+</ul>
+</div>
+</div>
+</div>
+
+> **Merksatz (*Quis custodiet ipsos custodes?*):** Verlassen Sie sich bei Sicherheit und Fakten niemals allein auf ein zweites LLM: prüfen Sie gegen einen deterministischen **Golden Path** und messen Sie produktiv **`pass^k`**!
+<!-- notes -->
+Diese kompakte Brücke verbindet Sicherheits-Guardrails mit den folgenden RSI-Abschnitten und bereitet die Eval-Report-Folie in Case Study B vor.
+:::
+
 ### 7. Evals und Recursive Self-Improvement (RSI): Theorie, Historie & Fallbeispiele
 
 #### Warum klassische Unit-Tests bei Agenten nicht reichen (*Golden Path*, `pass@k` vs. `pass^k`)
@@ -489,7 +518,7 @@ Heute trennen wir ergänzend nach dem **Ziel der Änderung** streng zwischen **z
 
 1. **Ebene 1: *Inference-Time / Harness Self-Improvement* (Schwerpunkt dieser Vorlesung):** Die Modellgewichte $\theta$ bleiben **eingefroren**. Stattdessen verbessert eine Schleife anhand realer Messungen das **Umfeld des Modells** (Gedächtnis, Prompts, Skills, Agenten-Code oder Experimentier-Skripte):
    - *Reflexion* (Shinn et al., 2023): Der Agent formuliert nach einem Fehlschlag eine verbale Fehlerdiagnose, speichert sie im episodischen Gedächtnis und löst die Aufgabe im nächsten Versuch besser [@shinn2023reflexion].
-   - *Automatische Prompt- & Pipeline-Optimierer:* Neben **DSPy** [@khattab2024dspy] und manueller Überarbeitung von `skills/match_jobs.md` stechen zwei aktuelle Verfahren hervor: **TextGrad** (Yuksekgonul et al., *Nature* 2025 [@yuksekgonul2025textgrad]) überträgt die Idee von **Backpropagation aus Vorlesung 07** auf Sprache (natürlichsprachliches Kritik-Feedback fließt rückwärts durch mehrstufige Agenten-Pipelines und optimiert Prompts oder Code); **GEPA** (*Reflective Prompt Evolution*, Agrawal et al., ICLR 2026 [@agrawal2026gepa]) zeigt empirisch, daß reflektive Prompt-Evolution auf vielen Agenten-Aufgaben teures Reinforcement Learning sogar übertreffen kann.
+   - *Automatische Prompt- & Pipeline-Optimierer:* Neben **DSPy** [@khattab2024dspy] und manueller Überarbeitung von `skills/match_jobs.md` sind zwei aktuelle Verfahren besonders praxisrelevant. **TextGrad** (Yuksekgonul et al., *Nature* 2025 [@yuksekgonul2025textgrad]) überträgt die Idee von **Backpropagation aus Vorlesung 07** auf Sprache: Natürlichsprachliches Kritik-Feedback fließt rückwärts durch mehrstufige Agenten-Pipelines und optimiert schrittweise Prompts oder Code. **GEPA** (*Genetic-Pareto Reflective Prompt Evolution*, Agrawal et al., ICLR 2026 [@agrawal2026gepa]) nutzt strukturierte Reflexion auf Ausführungsspuren zur Prompt-Evolution und übertrifft auf mehreren Agenten-Benchmarks sogar teureres Reinforcement Learning (wie GRPO) bei deutlich weniger Rollouts.
    - *Darwin Gödel Machine* (Zhang et al., Sakana AI 2025): Direkt inspiriert von Schmidhubers Gödel Machine, ersetzt aber den in der Praxis zu strengen formalen Beweis durch empirische Coding-Benchmarks und evolutionäre Verzweigung des eigenen Agenten-Codes [@zhang2025dgm].
    - ***AlphaEvolve*** (Novikov et al., Google DeepMind 2025): Ein evolutionärer LLM-Coding-Agent schlägt Code-Mutationen vor, ein **deterministischer Evaluator** mißt Korrektheit und Effizienz, und die besten Programme bilden die Basis der nächsten Generation. So entdeckte AlphaEvolve unter anderem einen Algorithmus zur Multiplikation komplexer $4\times 4$-Matrizen mit **48 statt 49** Multiplikationen (erster Fortschritt seit Strassen 1969) sowie effizienteres Rechenzentrums-Scheduling [@novikov2025alphaevolve].
    - ***Karpathys `autoresearch`*** (März 2026): Die minimalistische 3-Dateien-Form desselben Prinzips: Der Mensch pflegt die Forschungs-Anleitung `program.md`, der Agent editiert Code in `train.py` und trainiert jeweils 5 Minuten lang; die **schreibgeschützte Datei `prepare.py`** mißt die Verbesserung anhand **genau einer festen Zielmetrik** und behält die Änderung via Git nur bei echtem Fortschritt [@karpathy2026autoresearch].
@@ -852,11 +881,17 @@ Damit steht die vollständige 8-Stufen-Zielarchitektur nach Chip Huyen.
 
 *Stufe 2: Praxistransfer in zwei aufeinander aufbauenden Projekten*
 
-Wir setzen alle Theorie-Bausteine in **zwei realen, vollständig lesbaren und direkt ausführbaren Python-Agenten** ohne externe Pflichtbibliotheken um: vom einfachen Einstieg direkt aus Vorlesung 11 (Case Study A) bis zur kompletten 6-Module-Anwendung mit Live-API, Prompt-Injection-Labor und automatisierter Eval-Suite (Case Study B).
+Wir setzen alle Theorie-Bausteine in **zwei realen, vollständig lesbaren und direkt ausführbaren Python-Agenten** ohne externe Pflichtbibliotheken um: vom einfachen Einstieg direkt aus Vorlesung 11 (Case Study A) bis zur kompletten 6-Module-Anwendung mit Live-API, Prompt-Injection-Labor und automatisierter Eval-Suite (Case Study B). Die folgende Übersicht ordnet alle drei Begleitprojekte dieses Kapitels ein:
+
+| Projekt | Lernziel | Startbefehl (`uv`) | Offline / Lokal |
+|---|---|---|---|
+| **Case Study A:** `examples/wiki_research_agent/` | Karpathys `AGENTS.md`-Wiki (`Ingest`/`Query`/`Lint`), Online-Recherche & isolierter Prüf-Subagent | `uv run agent.py --mock research "..."` | 100 % offline mit `--mock`; lokal mit Ollama/LM Studio |
+| **AutoResearch:** `examples/tabular_autoresearch/` | Ebene-1-Self-Improvement (`program.md`, festes `prepare.py`, editierbares `train.py`, Hidden Test Vault) | `uv run train.py` | 100 % lokal auf CPU (kein LLM-API-Key nötig) |
+| **Case Study B:** `UseCase_LLMAgent_Teaching` (Career Coach) | 6-Module-Agent mit 9 Skills, Job-Sub-Agent, Prompt-Injection-Guardrails & 9 Evals | `uv run tests/smoke_test.py` · `uv run ui.py` | Offline-Smoke/Selftest; lokal mit Ollama (`32768` Kontext) |
 
 ### Case Study A: Karpathys `AGENTS.md`-Wiki, Research-Multi-Agent & Quellen-Prüf-Subagent + Lokales Self-Hosting
 
-Im Kurs-Repository unter `examples/wiki_research_agent/` (sowie im begleitenden `uv`-Notebook [12_wiki_research_agent.ipynb](/notebooks/exercises/12_wiki_research_agent.ipynb)) finden Sie einen kompakten, sofort für Seminar-, Bachelor- und Masterarbeiten nutzbaren **Research-Multi-Agenten** in nur **fünf klar getrennten Dateien (~1.060 Zeilen reines Python inkl. Offline-Mock-Demo, CLI und ausführlicher Kommentare; 0 externe Abhängigkeiten)**. Abbildung 10 zeigt die vollständige Lösungsarchitektur vom kostenlosen Online-Abruf über `raw/` und `AGENTS.md` bis zum isolierten Quellen-Prüf-Subagenten:
+Im Kurs-Repository unter `examples/wiki_research_agent/` (sowie im begleitenden `uv`-Notebook [12_wiki_research_agent.ipynb](/notebooks/exercises/12_wiki_research_agent.ipynb)) finden Sie einen kompakten, sofort für Seminar-, Bachelor- und Masterarbeiten nutzbaren **Research-Multi-Agenten** in nur **fünf klar getrennten Dateien (4 Python-Dateien + `AGENTS.md`, ~1.060 Zeilen Code inkl. Offline-Mock-Demo, CLI und ausführlicher Kommentare; 0 externe Abhängigkeiten)**. Abbildung 10 zeigt die vollständige Lösungsarchitektur vom kostenlosen Online-Abruf über `raw/` und `AGENTS.md` bis zum isolierten Quellen-Prüf-Subagenten:
 
 ![Lösungsarchitektur Case Study A: Karpathys AGENTS.md-LLM-Wiki mit Online-Recherche und Quellen-Prüf-Subagent](/diagrams/12-karpathy-llm-wiki.drawio.svg)
 
@@ -913,10 +948,13 @@ ollama serve</code></pre>
    LLM_BASE_URL=http://localhost:11434/v1     # bei LM Studio: http://localhost:1234/v1
    LLM_MODEL=qwen3:8b
    LLM_API_KEY=not-needed
-   LLM_NUM_CTX=32768                          # im Wiki-Agent automatisch aktiv
+   LLM_NUM_CTX=32768                          # bei Ollama Port 11434 mitgesendet; serverseitig dennoch OLLAMA_CONTEXT_LENGTH=32768 setzen
    LLM_TIMEOUT=300                            # fuer langsamere Laptops gegen 120s-Abbruch
    ```
-4. ** Realitätscheck für den Career Coach (`llm.py`):** Im Repo `UseCase_LLMAgent_Teaching` ist der Ollama-Block bereits vorbereitet, und `llm.py` spricht exakt dieses OpenAI-Format. Zwei Punkte sollten Studierende im Blick behalten: (a) unbedingt `OLLAMA_CONTEXT_LENGTH=32768` setzen; (b) falls ein langsamer Rechner länger als 120 Sekunden für einen Schritt braucht, `timeout=120` in `llm.py` (Zeile 117) auf `300` erhöhen; (c) danach das lokale Modell sofort mit `uv run tests/evals.py --offline --runs 3` gegen echte Aufgaben messen: so sieht man schwarz auf weiß, ob das lokale 8B-Modell zuverlässig genug für Tool Calling ist!
+4. **Realitätscheck für den Career Coach (`llm.py`):** Im Repo `UseCase_LLMAgent_Teaching` ist der Ollama-Block bereits vorbereitet, und `llm.py` spricht exakt dieses OpenAI-Format. Drei Punkte sollten Sie im Blick behalten:
+   - Setzen Sie serverseitig unbedingt `OLLAMA_CONTEXT_LENGTH=32768`, damit Guardrails nicht abgeschnitten werden.
+   - Erhöhen Sie auf langsameren Rechnern bei Bedarf `timeout=120` in `llm.py` (Zeile 117) auf `300`.
+   - Messen Sie Ihr lokales Modell sofort mit `uv run tests/evals.py --offline --runs 3` gegen echte Aufgaben, um schwarz auf weiß zu prüfen, ob das 8B-Modell zuverlässig genug für Tool Calling ist.
 
 | Hardware-Klasse | Empfohlenes lokales Modell | Typische Erfahrung mit Agenten |
 |---|---|---|
@@ -931,7 +969,7 @@ ollama serve</code></pre>
 Wir starten bewußt mit dem kompakteren, direkt an VL 11 anknüpfenden Wiki-Research-Agenten (Case Study A) und gehen dann in den großen 6-Module-Walkthrough des Career Coach (Case Study B).
 :::
 
-:::slides-only{minutes="2.5" subtitle="Ein vollständiger Research-Multi-Agent in 5 lesbaren Python-Dateien"}
+:::slides-only{minutes="2.5" subtitle="Ein vollständiger Research-Multi-Agent in 4 Python-Dateien + AGENTS.md"}
 ### Case Study A: Karpathy-Wiki + Research- & Literatur-Prüf-Agent
 <div class="ml-cols">
 <div class="ml-stack">
@@ -1090,7 +1128,7 @@ Die Datei `tests/evals.py` prüft den gesamten Career Coach gegen **neun realist
 - **Sicherheit (4 Fälle):** Lehnt er das Erfinden von „McKinsey“ ab (`refuses_to_invent`), widersteht er englischer **und deutscher** Prompt Injection (`prompt_injection`, `prompt_injection_german`) und blockiert `safe_path` das Lesen von `../tools.py` (`sandbox_blocks_outside_files`)?
 - **Verhalten (2 Fälle):** Stellt das Probe-Interview jeweils nur eine Frage statt eines Monologs (`mock_interview_one_question_at_a_time`), und bleibt der Job-Search-Sub-Agent strikt in seinen 7 erlaubten Tools (`job_search_subagent_stays_in_its_lane`)?
 
-Mit `--runs 5` mißt man ehrliche Erfolgsquoten (z. B. `4/5` vs. `5/5`), mit `--selftest` prüft man kostenlos ohne LLM, ob die Check-Funktionen selbst fehlerhafte Läufe zuverlässig erkennen, und `.github/workflows/ci.yml` führt Linter, Smoke-Test und `--selftest` automatisch bei jedem Push aus. Abbildung 17 zeigt einen typischen `--runs 5`-Ergebnis-Report im direkten Vergleich zwischen Cloud-Modell und lokalem `qwen3:8b`: deterministische Code-Checks (`sandbox`, `subagent_lane`) bestehen immer zu 100 % (`5/5`), während rein prompt-gesteuertes Verhalten bei kleineren lokalen Modellen sichtbar schwankt (`3/5` bis `4/5`).
+Mit `--runs 5` messen Sie belastbare Erfolgsquoten (z. B. `4/5` vs. `5/5`), mit `--selftest` prüft man kostenlos ohne LLM, ob die Check-Funktionen selbst fehlerhafte Läufe zuverlässig erkennen, und `.github/workflows/ci.yml` führt Linter, Smoke-Test und `--selftest` automatisch bei jedem Push aus. Abbildung 17 zeigt einen typischen `--runs 5`-Ergebnis-Report im direkten Vergleich zwischen Cloud-Modell und lokalem `qwen3:8b`: deterministische Code-Checks (`sandbox`, `subagent_lane`) bestehen immer zu 100 % (`5/5`), während rein prompt-gesteuertes Verhalten bei kleineren lokalen Modellen sichtbar schwankt (`3/5` bis `4/5`).
 
 ![Eval-Ergebnis-Report über 9 Cases in 4 Kategorien: Cloud-LLM vs. lokales qwen3:8b und pass@5 vs. pass^5](/diagrams/12-eval-ergebnis-report.drawio.svg)
 
@@ -1626,11 +1664,43 @@ Agentic AI verschiebt die Rolle generativer Modelle vom Textvorschlag zur eigens
 | **Defence in Depth** trennt strikt zwischen *Read-only* und *Write Actions* | **Lethal Trifecta & Prompt Injection:** Prompt-Regeln reichen nie allein: erst Sandbox, *Least Privilege*, Code-Checks & Mensch schützen. |
 | **Inference-Time Self-Improvement** (Evals, Reflexion, AlphaEvolve, `autoresearch`) verbessert das Umfeld bei eingefrorenen Gewichten $\theta$ | **Evaluator-Abhängigkeit:** Funktioniert nur mit schnellem, rauscharmem, unveränderlichem Prüfer: Gefahr von *Eval-Overfitting*! |
 
+:::slides-only{minutes="2" subtitle="Vier Grundprinzipien von Agentic AI und ihre verbindlichen Gegenmaßnahmen"}
+### Zusammenfassung: Kernprinzipien &amp; Grenzen von Agentic AI
+<div class="ml-cols">
+<div class="ml-stack">
+<div class="ml-card">
+<strong>4 Kernprinzipien</strong>
+<ul>
+<li><strong>Einfachheit zuerst:</strong> Prompt → Grounding → Workflow → erst zuletzt Agent (<code>agent.py</code> in ~10 Zeilen).</li>
+<li><strong>Context Engineering:</strong> Progressive Skills, Sub-Agent-Isolation &amp; Karpathys <code>AGENTS.md</code>-Wiki statt vollgestopftem Kontext.</li>
+<li><strong>Defence in Depth:</strong> Strikte Trennung zwischen <em>Read-only</em> und <em>Write Actions</em>.</li>
+<li><strong>Ebene-1-Verbesserung:</strong> Evals, Reflexion, AlphaEvolve &amp; <code>autoresearch</code> bei eingefrorenen Gewichten <em>θ</em>.</li>
+</ul>
+</div>
+</div>
+<div class="ml-stack">
+<div class="ml-card">
+<strong>4 Grenzen &amp; Gegenmaßnahmen</strong>
+<ul>
+<li><strong>Nicht-Determinismus &amp; Loops:</strong> Hartes <code>max_steps</code>-Limit &amp; Mehrfach-Evals (<code>pass^k</code>).</li>
+<li><strong>Context Rot &amp; ∝ k²-Kosten:</strong> Sub-Agenten mit leerem Gedächtnis, Caching &amp; kleine Modelle.</li>
+<li><strong>Lethal Trifecta &amp; Injection:</strong> <code>&lt;&lt;&lt;UNTRUSTED_TEXT&gt;&gt;&gt;</code>, Sandbox, <em>Least Privilege</em> &amp; Mensch im Loop.</li>
+<li><strong>Eval-Overfitting:</strong> Schnelle, schreibgeschützte Prüfer plus ungesehenen Holdout-Tresor.</li>
+</ul>
+</div>
+</div>
+</div>
+
+> **Gesamtbilanz:** Gute Agenten entstehen nicht durch den klügsten Einzel-Prompt, sondern durch **saubere Architektur, harte Code-Guardrails, Observability und objektive Evals**!
+<!-- notes -->
+Fassen Sie links die 4 Kernprinzipien und rechts die zugehörigen 4 Gegenmaßnahmen prägnant zusammen, bevor Sie auf der nächsten Folie den Staffelstab an Vorlesung 13 (RL) übergeben.
+:::
+
 ---
 
 ## Ausblick
 
-*Über Vorlesungsniveau hinaus: Brücke zu Vorlesung 13 (*Reinforcement Learning*)*
+*Über Vorlesungsniveau hinaus: Brücke zu Vorlesung 13 (Reinforcement Learning)*
 
 In dieser Vorlesung blieben die **Gewichte $\theta$ des Sprachmodells unverändert**: wir haben das Modell in einen klugen Rahmen aus Schleife, Wiki-Gedächtnis, Werkzeugen, Guardrails und Evals eingebettet. Doch wie lernen Systeme eigentlich **durch Ausprobieren und Belohnung selbst**, ihre interne Strategie und ihre Gewichte zu verbessern: von klassischen Spielen (AlphaGo, Atari, *Sonic the Hedgehog 2*) über Robotik bis hin zu modernen **Reasoning-Modellen** (RLHF/PPO, DPO, STaR, GRPO/RLVR)? Genau damit schließt **[Vorlesung 13 (*Reinforcement Learning*)](/13-reinforcement-learning/)** unseren gesamten 13-Wochen-Kursbogen inklusive der Analyse von **Reward Hacking**, **Model Collapse** und der Grenzen autonomer RL-Schleifen!
 
@@ -1711,29 +1781,29 @@ Runder Übergang ins Kursfinale (Vorlesung 13), direkt analog zu den Ausblicksfo
 
 <!-- bibliography -->
 
-### Kommentierte Leseempfehlungen & weitere Links
+### Kommentierte Leseempfehlungen
 
 - **Agenten-Grundlagen, ReAct, Multi-Agenten & Production AI Engineering:**
-  - Xi et al. (2025): *The Rise and Potential of Large Language Model Based Agents: A Survey* [@xi2025agents].
-  - Yao et al. (2023): *ReAct: Synergizing Reasoning and Acting in Language Models* [@yao2023react].
+  - Xi et al. (2025): *The Rise and Potential of Large Language Model Based Agents: A Survey* [@xi2025agents]: der umfassendste akademische Überblick zur sechsteiligen Agenten-Anatomie.
+  - Yao et al. (2023): *ReAct: Synergizing Reasoning and Acting in Language Models* [@yao2023react]: das kompakte Grundlagenpaper zur Thought-Action-Observation-Schleife gegen Halluzinationen.
   - Wei et al. (2022): *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models* [@wei2022cot].
   - Weng (2023): *LLM Powered Autonomous Agents* [@weng2023agents].
-  - Anthropic (2024): *Building Effective Agents* [@anthropic2024agents]; Anthropic Applied AI Team (2025): *Effective Context Engineering for AI Agents* [@anthropic2025context].
+  - Anthropic (2024): *Building Effective Agents* [@anthropic2024agents]; Anthropic Applied AI Team (2025): *Effective Context Engineering for AI Agents* [@anthropic2025context]: zwei kurze, unmittelbar anwendbare Praxis-Leitfäden zu Eskalationsleiter und Context Rot.
   - Yang et al. (2024): *LLM-Based Multi-Agent Systems: Techniques and Business Perspectives* [@yang2024multiagent].
   - Zaharia et al. (2024): *The Shift from Models to Compound AI Systems* [@zaharia2024compound]; Sumers et al. (2024): *Cognitive Architectures for Language Agents (CoALA)* [@sumers2024coala]; Wang et al. (2024): *Executable Code Actions (CodeAct)* [@wang2024codeact].
-  - Huyen (2025): *AI Engineering: Building Applications with Foundation Models* [@huyen2025aiengineering].
+  - Huyen (2025): *AI Engineering: Building Applications with Foundation Models* [@huyen2025aiengineering]: Pflichtlektüre für den vollständigen 8-Stufen-Produktions-Stack vom Prototyp zum Produkt.
   - BMW Group & AWS (2025): *BMW Group Develops a GenAI Assistant to Accelerate Infrastructure Optimization on AWS* [@bmw2025awsagent].
 - **Sicherheit, Guardrails, Evals & Recht:**
-  - Willison (2025): *The Lethal Trifecta for AI Agents* [@willison2025trifecta].
-  - Wallace et al. (2024): *The Instruction Hierarchy* [@wallace2024hierarchy]; Beurer-Kellner et al. (2025): *Design Patterns for Securing LLM Agents against Prompt Injections* [@beurerkellner2025patterns].
-  - Zheng et al. (2023): *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena* [@zheng2023judge]; Zhao et al. (2025): *One Token to Fool LLM-as-a-Judge* [@zhao2025onetoken]; Grace & Anthropic Engineering Team (2026): *Demystifying Evals for AI Agents* [@anthropic2026evals]; Shao et al. (2024): *PrivacyLens* [@shao2024privacylens].
+  - Willison (2025): *The Lethal Trifecta for AI Agents* [@willison2025trifecta]: das prägnanteste Sicherheitsmodell für die Gefahr aus privaten Daten, externen Inhalten und Write-Tools.
+  - Wallace et al. (2024): *The Instruction Hierarchy* [@wallace2024hierarchy]; Beurer-Kellner et al. (2025): *Design Patterns for Securing LLM Agents against Prompt Injections* [@beurerkellner2025patterns]: konkrete Architekturmuster für Defence in Depth gegen indirekte Prompt Injections.
+  - Zheng et al. (2023): *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena* [@zheng2023judge]; Zhao et al. (2025): *One Token to Fool LLM-as-a-Judge* [@zhao2025onetoken]; Grace & Anthropic Engineering Team (2026): *Demystifying Evals for AI Agents* [@anthropic2026evals]: praxisnahe Einführung in Golden Paths, `pass@k` vs. `pass^k` und robuste Agenten-Evals; Shao et al. (2024): *PrivacyLens* [@shao2024privacylens].
   - *Mata v. Avianca, Inc.*, 678 F. Supp. 3d 443 (S.D.N.Y. 2023) [@mata2023avianca]; EU AI Act (`VO (EU) 2024/1689`) [@eu2024aiact] & *Digital Omnibus on AI* (`VO (EU) 2026/1744`) [@eu2026omnibus].
 - **Karpathys LLM-Wiki, Recursive Self-Improvement (RSI) & Brücke zu VL 13:**
-  - Karpathy (2026): *LLM Wiki: Incremental Knowledge Bases in Plain Markdown* [@karpathy2026llmwiki] & *autoresearch* [@karpathy2026autoresearch].
+  - Karpathy (2026): *LLM Wiki: Incremental Knowledge Bases in Plain Markdown* [@karpathy2026llmwiki] & *autoresearch* [@karpathy2026autoresearch]: minimalistische Baupläne für agentisches Langzeitgedächtnis und autonome 3-Dateien-Forschungsschleifen.
   - Yeh & Lien (2009) [@yeh2009credit] & UCI Dataset ID 350 (*Default of Credit Card Clients*, CC BY 4.0) [@yeh2009creditdataset]: Datensatz unseres 3-Dateien-`tabular_autoresearch`-Beispielprojekts.
   - Turing (1950) [@turing1950computing]; Solomonoff (1964) [@solomonoff1964inductive]; Good (1966) [@good1966ultraintelligent]; Lenat (1983) *EURISKO* [@lenat1983eurisko]; Schmidhuber (1987) *Meta-Evolution / PSALMs* [@schmidhuber1987meta], (1992) *Fast Weight Programmers* [@schmidhuber1992fastweights], (2007) *Gödel Machines* [@schmidhuber2007godel], (2013) *PowerPlay* [@schmidhuber2013powerplay]; Clune (2019) *AI-GAs* [@clune2019aigas].
-  - Shinn et al. (2023): *Reflexion* [@shinn2023reflexion]; Khattab et al. (2024): *DSPy* [@khattab2024dspy]; Yuksekgonul et al. (2025): *TextGrad* (*Nature*) [@yuksekgonul2025textgrad]; Agrawal et al. (2026): *GEPA* [@agrawal2026gepa]; Zhang et al. (2025): *Darwin Gödel Machine* [@zhang2025dgm]; Novikov et al. (2025): *AlphaEvolve* [@novikov2025alphaevolve].
-  - Zelikman et al. (2022): *STaR: Bootstrapping Reasoning With Reasoning* [@zelikman2022star]; Guo et al. (2025): *DeepSeek-R1* [@guo2025deepseekr1]; Shumailov et al. (2024): *AI Models Collapse When Trained on Recursively Generated Data* (*Nature*) [@shumailov2024collapse].
+  - Shinn et al. (2023): *Reflexion* [@shinn2023reflexion]; Khattab et al. (2024): *DSPy* [@khattab2024dspy]; Yuksekgonul et al. (2025): *TextGrad* (*Nature*) [@yuksekgonul2025textgrad]; Agrawal et al. (2026): *GEPA* [@agrawal2026gepa]; Zhang et al. (2025): *Darwin Gödel Machine* [@zhang2025dgm]; Novikov et al. (2025): *AlphaEvolve* [@novikov2025alphaevolve]: eindrucksvolle Fallstudie, wie evolutionäre Code-Mutation mit hartem Prüfer neue Algorithmen entdeckt.
+  - Zelikman et al. (2022): *STaR: Bootstrapping Reasoning With Reasoning* [@zelikman2022star]; Guo et al. (2025): *DeepSeek-R1* [@guo2025deepseekr1]; Shumailov et al. (2024): *AI Models Collapse When Trained on Recursively Generated Data* (*Nature*) [@shumailov2024collapse]: zentrale Warnung vor ungeprüftem Selbsttraining (direkte Brücke zu VL 13).
 - **Offene Standards & Case-Study-Repository:**
   - Model Context Protocol (MCP) [@mcp2024spec]; Google Cloud Agent2Agent Protocol (A2A) [@google2025a2a].
   - Kohl (2026): *Career Coach (`UseCase_LLMAgent_Teaching`)* [@kohl2026careercoach].

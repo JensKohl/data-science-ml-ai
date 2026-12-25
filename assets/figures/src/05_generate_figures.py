@@ -8,6 +8,7 @@ Erzeugt alle Konzept- und Echtdaten-Grafiken für Kapitel 05:
 4. 05-baum-gini-reinheit.png (Folie 18a: Gini-Unreinheit mit visuellen Punkte-Boxen bei 0 %, 50 %, 100 %)
 5. 05-baum-tiefe-overfitting.png (Folie 18b: Overfitting eines einzelnen Entscheidungsbaums über max_depth)
 6. 05-krankenhaus-case-study.png (Modell-Vergleich & Feature Importance auf 4.412 Patienten)
+7. 05-thrombozyten-u-kurve.png (U-förmige stationäre Einweisungsquote nach Thrombozyten-Intervallen)
 
 Aufruf: MPLCONFIGDIR=/tmp/mpl .venv/bin/python assets/figures/src/05_generate_figures.py
 """
@@ -453,6 +454,87 @@ def build_krankenhaus_case_study() -> None:
     plt.close(fig)
 
 
+def build_thrombozyten_u_kurve() -> None:
+    df = pd.read_csv(DATA_DIR / "krankenhaus.csv")
+    y = (df["SOURCE"] == "in").astype(int)
+    overall_pct = float(y.mean()) * 100.0
+
+    bins = [-np.inf, 100, 150, 200, 350, 450, 600, np.inf]
+    labels = ["<100", "100–149", "150–199", "200–349", "350–449", "450–599", "≥600"]
+    df_plot = pd.DataFrame({"throm": df["THROMBOCYTE"], "y": y})
+    df_plot["bin"] = pd.cut(df_plot["throm"], bins=bins, labels=labels, right=False)
+    stats = df_plot.groupby("bin", observed=False)["y"].agg(["count", "mean"])
+    counts = stats["count"].to_numpy()
+    rates = stats["mean"].to_numpy() * 100.0
+
+    # 1D-Logistische Regression auf Thrombozyten zur schematischen Gegenüberstellung
+    clf_1d = LogisticRegression().fit(df[["THROMBOCYTE"]], y)
+    bin_centers = pd.DataFrame({"THROMBOCYTE": [70.0, 125.0, 175.0, 275.0, 400.0, 525.0, 660.0]})
+    lr_probs = clf_1d.predict_proba(bin_centers)[:, 1] * 100.0
+
+    fig, ax = plt.subplots(figsize=(8.0, 4.7), dpi=160)
+    fig.patch.set_facecolor(BG_OUTER)
+    style_ax(ax)
+
+    x_pos = np.arange(len(labels))
+    # Farben: Normalbereich in Petrol/Teal, erhöhte Rand-Risiken in Amber (Rot nur für Fehler/Versagen)
+    bar_cols = [C_AMBER, C_AMBER, C_BLUE, C_TEAL, C_TEAL, C_BLUE, C_AMBER]
+    bars = ax.bar(x_pos, rates, width=0.58, color=bar_cols, edgecolor="#101419", linewidth=0.9, zorder=3)
+
+    # Waagerechte Gesamtquote
+    ax.axhline(overall_pct, color=TEXT_MUTED, linestyle="--", linewidth=1.3, zorder=2,
+               label=f"Gesamtquote im Datensatz ({fmt_pct(overall_pct)}, n = 4.412)")
+
+    # U-Verbindungslinie über Balkenspitzen
+    ax.plot(x_pos, rates, color=TEXT_MAIN, marker="o", markersize=5.2, linewidth=2.1, zorder=5,
+            label="Beobachtete U-Form (beide Ränder erhöht)")
+
+    # Gestrichelte schematische Gerade / monotone Tendenz der Logistischen Regression (Rot = verfehlt U-Form)
+    ax.plot(x_pos, lr_probs, color=C_WARN, linestyle="--", linewidth=2.2, zorder=4,
+            label="Logistische Regression (nur monoton fallend)")
+
+    # Prozentwerte sauber platziert (ohne Linien-Überlappung)
+    for i, (bar, r_val) in enumerate(zip(bars, rates)):
+        bx = bar.get_x() + bar.get_width() / 2
+        if i in (3, 4, 5):
+            # Sauber innerhalb des Balkens platzieren, fern von Gesamtquote (40,4 %) und Pfeilen
+            ax.text(bx, r_val - 4.2, fmt_pct(r_val),
+                    ha="center", va="top", color="#0f1318", fontsize=8.6, fontweight="bold", zorder=6)
+        else:
+            ax.text(bx, r_val + 3.0, fmt_pct(r_val),
+                    ha="center", va="bottom", color=TEXT_MAIN, fontsize=8.6, fontweight="bold",
+                    bbox=dict(boxstyle="round,pad=0.16", facecolor=BG_PANEL, edgecolor="none", alpha=0.82),
+                    zorder=6)
+
+    ax.annotate("Normalbereich:\nniedrigstes Risiko",
+                xy=(3, rates[3] + 1.5), xytext=(3.1, 61.5),
+                ha="center", color=TEXT_MAIN, fontsize=8.3, fontweight="bold",
+                arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.5),
+                bbox=dict(boxstyle="round,pad=0.28", facecolor="#14221f", edgecolor=C_TEAL, lw=1.1),
+                zorder=7)
+
+    ax.annotate("Verfehlt rechten\nAnstieg (≥600)!",
+                xy=(6, lr_probs[6] + 0.8), xytext=(4.55, 11.5),
+                ha="center", color=TEXT_MAIN, fontsize=8.1, fontweight="bold",
+                arrowprops=dict(arrowstyle="->", color=C_WARN, lw=1.5),
+                bbox=dict(boxstyle="round,pad=0.28", facecolor="#24181a", edgecolor=C_WARN, lw=1.1),
+                zorder=7)
+
+    tick_labels = [f"{lbl}\n(n = {n_val:,})".replace(",", ".") for lbl, n_val in zip(labels, counts)]
+    ax.set_xticks(x_pos)
+    ax.set_xticklabels(tick_labels, color=TEXT_MAIN, fontsize=8.4)
+    ax.set_ylim(0, 106)
+    ax.set_title("Stationäre Aufnahmequote nach Thrombozyten-Intervallen (n = 4.412)",
+                 color=TEXT_MAIN, fontsize=11.0, fontweight="bold", pad=9)
+    ax.set_xlabel("Thrombozyten / Blutplättchen (Tsd./µl) mit Fallzahl n", color=TEXT_MUTED, fontsize=9.6)
+    ax.set_ylabel("Stationäre Aufnahmequote (%)", color=TEXT_MUTED, fontsize=9.6)
+    style_legend(ax, "upper right", fontsize=8.0)
+
+    plt.tight_layout(pad=1.05)
+    fig.savefig(FIG_DIR / "05-thrombozyten-u-kurve.png", facecolor=BG_OUTER)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     build_line_vs_sigmoid()
@@ -461,4 +543,5 @@ if __name__ == "__main__":
     build_tree_gini_purity()
     build_tree_depth_overfitting()
     build_krankenhaus_case_study()
-    print("Generated all 6 figures for Vorlesung 05 successfully.")
+    build_thrombozyten_u_kurve()
+    print("Generated all 7 figures for Vorlesung 05 successfully.")

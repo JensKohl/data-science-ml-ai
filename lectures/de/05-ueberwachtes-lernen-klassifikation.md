@@ -91,7 +91,7 @@ Nach diesem fünften Kapitel können Sie:
 
 In der Klassifikation nimmt die Zielvariable $y$ endlich viele diskrete Werte an. Bei genau zwei Ausprägungen sprechen wir von **binärer Klassifikation** ($y \in \{0, 1\}$, etwa `0 = ambulant`, `1 = stationär`), bei drei oder mehr Kategorien von **Mehrklassen-Klassifikation** (*Multiclass Classification*, etwa zehn Handschriftziffern `0` bis `9` oder drei Pflanzenarten).
 
-Ein zentraler Grundgedanke gleich zu Beginn: **Moderne Klassifikatoren geben intern nicht sofort eine nackte Klassenzahl `0` oder `1` aus, sondern schätzen zuerst eine Wahrscheinlichkeit** $\hat{p}_i = P(y_i = 1 \mid x_i)$ zwischen `0` (`0 %`) und `1` (`100 %`). Erst im zweiten Schritt ordnet ein **Entscheidungsschwellenwert (*Decision Threshold*)**, standardmäßig `0,50`, den Fall einer konkreten Klasse zu (`Klasse 1`, falls $\hat{p}_i \ge 0{,}50$, sonst `Klasse 0`). Dieser Zwischenschritt ist in der Praxis enorm hilfreich: Eine Notaufnahme bewertet eine geschätzte Einweisungswahrscheinlichkeit von `0,96` anders als einen Grenzfall mit `0,51`, und in [Vorlesung 06](/06-modell-evaluation/) werden wir diesen Schwellenwert gezielt anpassen, sobald ein übersehener Krankheitsfall schwerer wiegt als eine vorsorgliche Nachuntersuchung.
+Ein zentraler Grundgedanke gleich zu Beginn: **Moderne Klassifikatoren geben intern nicht sofort eine nackte Klassenzahl `0` oder `1` aus, sondern schätzen zuerst eine Wahrscheinlichkeit** $\hat{p}_i = P(y_i = 1 \mid x_i)$ zwischen `0` (`0 %`) und `1` (`100 %`). Erst im zweiten Schritt ordnet ein **Entscheidungsschwellenwert $\tau$ (*Decision Threshold*, Standard $\tau = 0{,}50$)** den Fall einer konkreten Klasse zu (`Klasse 1`, falls $\hat{p}_i \ge \tau$, sonst `Klasse 0`). Dieser Zwischenschritt ist in der Praxis enorm hilfreich: Eine Notaufnahme bewertet eine geschätzte Einweisungswahrscheinlichkeit von `0,96` anders als einen Grenzfall mit `0,51`, und in [Vorlesung 06](/06-modell-evaluation/) werden wir diesen Schwellenwert $\tau$ gezielt anpassen, sobald ein übersehener Krankheitsfall schwerer wiegt als eine vorsorgliche Nachuntersuchung.
 
 Vor jedem Training gelten zwei methodische Grundlagen für die Datenaufteilung und den Vergleichsmaßstab:
 
@@ -118,7 +118,7 @@ Vor jedem Training gelten zwei methodische Grundlagen für die Datenaufteilung u
 <strong>Aufteilung &amp; Vergleichsmaßstab</strong>
 <ul>
 <li><strong>Stratifizierter Split (<code>stratify=y</code>):</strong> Gleiche Klassenanteile in Train &amp; Test (bei ~4.000 Zeilen typisch <code>70:30</code> oder <code>80:20</code>).</li>
-<li><strong>Münzwurf vs. Mehrheits-Baseline:</strong> Blindes Münzwerfen trifft <code>50 %</code>; sind aber <code>59,6 %</code> ambulant, schafft stures <em>„immer Klasse 0"</em> (`DummyClassifier`) schon <strong>59,6 % Genauigkeit</strong>!</li>
+<li><strong>Münzwurf vs. Mehrheits-Baseline:</strong> Blindes Münzwerfen trifft <code>50 %</code>; sind aber <code>59,6 %</code> ambulant, schafft stures <em>„immer Klasse 0"</em> (<code>DummyClassifier</code>) schon <strong>59,6 % Genauigkeit</strong>!</li>
 </ul>
 </div>
 </div>
@@ -298,9 +298,9 @@ Das Temperatur- und Blutplättchen-Beispiel macht sofort klar, warum wir gleich 
 
 Wie gelingt es nun anderen Verfahren, gebogene oder mehrteilige Entscheidungsbereiche zu lernen? Im folgenden interaktiven Experiment vergleichen Sie **sieben Klassifikationsalgorithmen** live auf zwei umschaltbaren Datensätzen:
 1. **Verrauschte Halbmonde (*Two Moons*):** Zwei ineinandergreifende gebogene Punktwolken mit künstlichem Meßrauschen, an denen man die typische Form der Trennlinie jedes Algorithmus sofort erkennt.
-2. **Krankenhaus-Daten 2D (*Thrombozyten vs. Leukozyten*):** Eine repräsentative Auswahl von 195 Patienten aus unserem Krankenhaus-Datensatz [@sadikin2020ehr] (mit demselben Anteil ambulanter und stationärer Fälle wie im Gesamtdatensatz), an der Sie sehen, wie stark sich echte Laborwerte überlappen.
+2. **Vorschau auf die Case Study (Krankenhaus-Daten 2D, *Thrombozyten vs. Leukozyten*):** Eine geschichtete Auswahl von 195 Patienten aus dem Krankenhaus-Datensatz [@sadikin2020ehr] der anschließenden Case Study (mit demselben Anteil ambulanter und stationärer Fälle wie im Gesamtdatensatz), an der Sie bereits vorab sehen, wie stark sich echte Laborwerte überlappen.
 
-Im zweiten Reiter können Sie auf den Kennzahlen aller **4.412 Patienten** live verfolgen, wie ein einzelner Entscheidungsbaum ab Tiefe `5` in das Auswendiglernen kippt, während **Random Forest** und **Gradient Boosting** stabil bleiben:
+Ebenfalls als **Vorschau auf die Case Study** zeigt der zweite Reiter die Kennzahlen aller **4.412 Patienten**: Dort verfolgen Sie live, wie ein einzelner Entscheidungsbaum ab Tiefe `5` in das Auswendiglernen kippt, während **Random Forest** und **Gradient Boosting** stabil bleiben:
 
 :::marimo{title="Entscheidungsgrenzen (7 Klassifikatoren) & Ensemble-Explorer" source="/notebooks/marimo/05_klassifikation_grenzen_baeume.py" description="Tab 1: Vergleichen Sie Logistische Regression, Naive Bayes, k-NN, SVM (RBF), Entscheidungsbaum, Random Forest und Gradient Boosting auf Halbmonden sowie Krankenhaus-Blutwerten. Tab 2: Steuern Sie Baumtiefe max_depth und Anzahl Bäume B auf 4.412 Patienten."}
 :::
@@ -556,8 +556,8 @@ Damit eine Abstimmung über 200 Entscheidungsbäume überhaupt einen Mehrwert br
 
 Am Schluß geben alle $B$ Bäume (z. B. `200` Bäume) **gleichgewichtet** ihre Stimme ab. Weil die einzelnen Bäume ihre Ausreißer-Fehler nun an völlig verschiedenen Stellen machen, gleichen sich diese Zufallsfehler im Durchschnitt gegenseitig aus (**starke Reduktion der Varianz**): Mehr Bäume im Random Forest führen **nicht** zu neuem Overfitting, sondern stabilisieren die Vorhersage!
 
-:::slides-only{minutes="3" subtitle="Ensemble-Methode 1"}
-### Wie ein Random Forest funktioniert: Vielfalt durch doppelte Zufälligkeit
+:::slides-only{minutes="3" subtitle="Ensemble-Methode 1 · Vielfalt gegen Overfitting"}
+### Random Forest: Doppelte Zufälligkeit
 <div class="ml-cols-wide">
 <div class="ml-img-card">
 <img src="/diagrams/05-random-forest-prinzip.drawio.svg" alt="Schaubild zum Random Forest: Aus der Original-Tabelle mit 10 Spalten erhalten Baum 1, Baum 2 bis Baum 200 jeweils eigene Zufalls-Zeilen (Bootstrap) und an jedem Knoten nur 3 zufällig ausgeloste Spalten (Wurzel aus 10); am Ende werden alle 200 Einzelurteile gleichgewichtet zu p = 0,74 für Klasse 1 gemittelt" style="max-height:218px;width:auto;" />
@@ -597,7 +597,7 @@ Drei eng verwandte Implementierungen prägen heute die Praxis auf tabellarischen
 Wichtiger Unterschied zum Random Forest: Weil Boosting Fehler aktiv nachkorrigiert, können **zu viele Bäume bei zu großer Lernrate $\eta$** am Ende doch Zufallsrauschen auswendig lernen. Deshalb kombiniert man beim Boosting stets eine kleine Lernrate (`learning_rate = 0.05`), flache Bäume (`max_depth = 3..6`) und **Early Stopping** (automatischer Trainingsstopp, sobald sich die Güte auf Validierungsdaten nicht mehr verbessert).
 
 :::slides-only{minutes="3" subtitle="Ensemble-Methode 2"}
-### Wie Gradient Boosting funktioniert: Schrittweise Fehlerkorrektur
+### Gradient Boosting: Schrittweise Fehlerkorrektur
 <div class="ml-cols-wide">
 <div class="ml-img-card">
 <img src="/diagrams/05-gradient-boosting-prinzip.drawio.svg" alt="Schaubild zum Gradient Boosting an einem kranken Patienten mit wahrem Ziel y = 1,00: Schritt 0 startet bei Grundquote p0 = 0,40 (Fehler +0,60 fehlt); Flacher Baum 1 korrigiert gedämpft mit Lernrate eta um +0,25 auf p1 = 0,65 (Restfehler +0,35); Flache Bäume 2 bis M korrigieren weiter auf pm = 0,88 (Treffer Klasse 1)" style="max-height:216px;width:auto;" />
@@ -720,7 +720,7 @@ Die Trennung auf eine eigene Folie zahlt sich gleich in der Case Study direkt au
 
 ### Ausgangslage: Ersteinschätzung anhand eines Blutbilds
 
-Versetzen wir uns in die Aufnahme eines Krankenhauses (Abbildung 9): Täglich werden zahlreiche Patientinnen und Patienten untersucht, denen routinemäßig ein kleines Blutbild abgenommen wird. Stationäre Betten sind knapp; gleichzeitig darf kein ernsthaft kranker Mensch unbehandelt nach Hause geschickt werden. Unsere Fragestellung lautet: **Wie genau läßt sich allein aus acht Standard-Blutwerten, dem Alter und dem Geschlecht vorhersagen, ob eine stationäre Aufnahme (`in = 1`) entschieden wurde oder eine ambulante Behandlung (`out = 0`) ausreichte?**
+Versetzen wir uns in die Aufnahme eines Krankenhauses: Täglich werden zahlreiche Patientinnen und Patienten untersucht, denen routinemäßig ein kleines Blutbild abgenommen wird. Stationäre Betten sind knapp; gleichzeitig darf kein ernsthaft kranker Mensch unbehandelt nach Hause geschickt werden. Bereits ein erster Blick auf die Blutplättchen (Thrombozyten) in Abbildung 9 zeigt das typische nicht-lineare Risiko in den Rohdaten. Unsere Fragestellung lautet: **Wie genau läßt sich allein aus acht Standard-Blutwerten, dem Alter und dem Geschlecht vorhersagen, ob eine stationäre Aufnahme (`in = 1`) entschieden wurde oder eine ambulante Behandlung (`out = 0`) ausreichte?**
 
 Wir nutzen dafür den unter **CC BY 4.0** veröffentlichten, anonymisierten Krankenhaus-Datensatz (*EHR Dataset for Patient Treatment Classification*) von **Mujiono Sadikin (2020)** [@sadikin2020ehr] (`datasets/krankenhaus.csv`) mit **4.412 Patientenakten** ohne fehlende Einträge:
 - **Rotes Blutbild & Sauerstofftransport (6 Spalten):** `HAEMATOCRIT` (Zellanteil am Blutvolumen in %), `HAEMOGLOBINS` (roter Blutfarbstoff in g/dl), `ERYTHROCYTE` (rote Blutkörperchen in Mio./µl) sowie die drei eng verwandten Kennwerte `MCV` (mittleres Zellvolumen), `MCH` (Hämoglobin je Zelle) und `MCHC` (Hämoglobinkonzentration). *Wichtiger EDA-Befund:* Diese sechs Werte beschreiben dasselbe Transportsystem und korrelieren biologisch stark miteinander.
@@ -731,8 +731,8 @@ Wir nutzen dafür den unter **CC BY 4.0** veröffentlichten, anonymisierten Kran
 #### Case Study Notaufnahme: Ambulant oder stationär behandeln?
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
-<img src="/figures/05-orig-notaufnahme.png" class="ml-book-tall" alt="Blick durch die geöffnete Tür einer Krankenhaus-Notaufnahme mit Schild Notaufnahme Behandlung 1 bis 10, Sanitätern mit Krankentrage und Pflegepersonal auf dem Flur" style="max-height:214px;width:auto;border-radius:6px;" />
-<span style="font-size:0.72rem;line-height:1.22;"><strong>Abbildung 9:</strong> Abb. aus Vorlesungsmaterial (§ 51 UrhG) · Datensatz: M. Sadikin (2020), 4.412 Patientenakten (CC BY 4.0) [@sadikin2020ehr].</span>
+<img src="/figures/05-thrombozyten-u-kurve.png" class="ml-book-tall" alt="Balkendiagramm der stationären Einweisungsquote nach sieben Thrombozyten-Intervallen auf 4.412 Patientenakten: Bei unter 100 Tsd./µl liegt die Quote bei 86,6 %, fällt im Normalbereich 200 bis 349 Tsd./µl auf 30,6 % ab und steigt ab 600 Tsd./µl wieder auf 50,0 % an (U-Form); eine gestrichelte Linie zeigt die Gesamtquote von 40,4 % und eine rot gestrichelte Kurve zeigt schematisch, warum die Logistische Regression diese U-Form verfehlt" style="max-height:214px;width:auto;border-radius:6px;" />
+<span style="font-size:0.72rem;line-height:1.22;"><strong>Abbildung 9:</strong> Eigene Darstellung auf Basis von <code>krankenhaus.csv</code> (n = 4.412, CC BY 4.0) [@sadikin2020ehr].</span>
 </div>
 <div class="ml-stack">
 <div class="ml-card">
@@ -863,7 +863,7 @@ Die drei Baum-Zeilen miteinander verbinden: Einzelbaum ohne Grenze = 66,1 % → 
 
 Abbildung 10 faßt das Modell-Ranking (links) und die **Feature Importance** unseres Random Forest (rechts) visuell zusammen. Mit klarem Abstand wichtigstes Merkmal im Modell sind die **Thrombozyten (`21,6 %`)**, gefolgt von **Leukozyten (`12,3 %`)**, **Hämatokrit (`11,7 %`)**, **Erythrozyten (`10,2 %`)** und dem **Alter (`9,8 %`)**, während das **Geschlecht (`1,8 %`)** kaum Einfluß auf die Einweisung hat.
 
-Ein Blick in die Rohdaten bestätigt dabei exakt unsere Begründung aus Abschnitt 3.1, warum nicht-lineare Baum-Ensembles die Logistische Regression hier deutlich übertreffen: Bei niedrigen Thrombozyten (`< 150 Tsd./µl`) müssen **`78,2 %`** der Patienten stationär aufgenommen werden; im mittleren Normalbereich (`200–350 Tsd./µl`) fällt die stationäre Quote auf **`30,6 %`**, steigt bei stark erhöhten Werten (`> 450 Tsd./µl`: **`38,9 %`**, ab `600 Tsd./µl` sogar **`50,0 %`**) aber wieder spürbar an! Ebenso sehen wir den Korrelations-Effekt der Feature Importance bestätigt: Die sechs biologisch eng gekoppelten Spalten des roten Blutbilds teilen ihren großen gemeinsamen Beitrag von rund `55 %` gleichmäßig auf sechs Einzelbalken zwischen `7,7 %` und `11,7 %` auf.
+Ein Blick in die Rohdaten bestätigt exakt unsere Beobachtung aus der Logistischen Regression, warum nicht-lineare Baum-Ensembles hier deutlich überlegen sind. Bei niedrigen Thrombozyten (`< 150 Tsd./µl`) müssen **`78,2 %`** der Patienten stationär aufgenommen werden; im mittleren Normalbereich (`200–350 Tsd./µl`) fällt die stationäre Quote auf **`30,6 %`**, steigt bei stark erhöhten Werten (`> 450 Tsd./µl`: **`38,9 %`**, ab `600 Tsd./µl` sogar **`50,0 %`**) aber wieder spürbar an (vgl. Abbildung 9). Ebenso sehen wir den Korrelations-Effekt der Feature Importance bestätigt: Die sechs biologisch eng gekoppelten Spalten des roten Blutbilds teilen ihren großen gemeinsamen Beitrag von rund `55 %` auf sechs Einzelbalken zwischen `7,7 %` und `11,7 %` auf.
 
 :::slides-and-book{minutes="3.5" subtitle="Modell-Ranking & wichtigste Merkmale"}
 #### Vergleich der Test-Genauigkeit & wichtigste Blutwerte im Random Forest
@@ -900,10 +900,10 @@ Damit schließt unsere Case Study mit einer wichtigen Warnung für den verantwor
 
 > **Überleitung zu Vorlesung 06:** Unsere Baum-Ensembles liefern starke Wahrscheinlichkeiten (`ROC-AUC = 0,815`); nächste Woche lernen Sie, wie man daraus unter realen **Fehlerkosten** sichere Entscheidungen ableitet!
 <!-- notes -->
-Direkter Brückenschlag zu Woche 6: Heute ging es darum, wie Modelle aus Tabellendaten möglichst gute Wahrscheinlichkeiten lernen. Nächste Woche geht es darum, wie man Modelle ehrlich prüft, Datenlecks verhindert und den Schwellenwert nach realen Fehlerkosten einstellt!
+Direkter Brückenschlag zu Woche 6: Heute ging es darum, wie Modelle aus Tabellendaten möglichst gute Wahrscheinlichkeiten lernen. Nächste Woche geht es darum, wie man Modelle verläßlich prüft, Datenlecks verhindert und den Schwellenwert nach realen Fehlerkosten einstellt!
 :::
 
-*Zum eigenständigen Nachprogrammieren stehen Ihnen die Begleit-Notebooks unter [`05_krankenhaus_klassifikation.ipynb`](/notebooks/exercises/05_krankenhaus_klassifikation.ipynb) (Übung) sowie [`05_krankenhaus_klassifikation_loesung.ipynb`](/notebooks/solutions/05_krankenhaus_klassifikation_loesung.ipynb) (Lösung) zur Verfügung.*
+*Die 2D-Entscheidungsgrenzen auf den Krankenhaus-Blutwerten sowie die vollständigen Baumtiefen- und Ensemble-Kurven auf allen 4.412 Patienten können Sie direkt im interaktiven Explorer oben (Abschnitt „Modelle im Vergleich“) erkunden. Zum eigenständigen Nachprogrammieren stehen Ihnen zudem die Begleit-Notebooks unter [`05_krankenhaus_klassifikation.ipynb`](/notebooks/exercises/05_krankenhaus_klassifikation.ipynb) (Übung) sowie [`05_krankenhaus_klassifikation_loesung.ipynb`](/notebooks/solutions/05_krankenhaus_klassifikation_loesung.ipynb) (Lösung) zur Verfügung.*
 
 ---
 
@@ -952,9 +952,9 @@ Mit dieser kompakten Tabelle haben die Studierenden einen klaren Fahrplan für i
 *Über Vorlesungsniveau hinaus & Vorschau auf Vorlesung 06*
 
 Zwei aktuelle Entwicklungen führen direkt über unsere heutigen Baum-Ensembles hinaus:
-- **Tabular Foundation Models (`TabPFN`, Noah Hollmann, Frank Hutter et al., *Nature* 2025 [@hollmann2025tabpfn]):** Während herkömmliche neuronale Netze auf jeder neuen kleinen Tabelle bei null starten und an Rauschen oder irrelevanten Spalten verlieren [@grinsztajn2022tabular], ging ein Forschungsteam um die Universität Freiburg einen neuen Weg: Es trainierte einen großen **Transformer** (die Architektur hinter modernen Sprachmodellen, [Vorlesung 10](/10-sequenzen-transformer-llm/)) einmalig vorab auf **Millionen künstlich erzeugter Tabellendatensätze** mit verschiedensten Schwellenwerten, Ausreißern und fehlenden Einträgen. Übergibt man diesem vortrainierten Modell (`TabPFN v2`) anschließend eine neue Tabelle mit bis zu `10.000` Zeilen, liefert es **in rund einer Sekunde ohne klassisches Nachtrainieren** Vorhersagen, die auf kleinen Tabellen oft sogar aufwendig getunte `XGBoost`-Ensembles übertreffen. Auf sehr großen Tabellen mit hunderttausenden Zeilen oder strengen Echtzeit-Vorgaben bleiben `LightGBM` und `XGBoost` dagegen weiterhin führend.
+- **Tabular Foundation Models (`TabPFN`, Noah Hollmann, Frank Hutter et al., *Nature* 2025 [@hollmann2025tabpfn]):** Herkömmliche neuronale Netze starten auf jeder neuen kleinen Tabelle bei null und verlieren dort oft an Rauschen oder irrelevanten Spalten [@grinsztajn2022tabular]. Ein Forschungsteam um die Universität Freiburg ging deshalb einen neuen Weg: Es trainierte einen **Transformer** (die Architektur hinter modernen Sprachmodellen, [Vorlesung 10](/10-sequenzen-transformer-llm/)) einmalig vorab auf **Millionen künstlich erzeugter Tabellendatensätze** mit verschiedensten Schwellenwerten, Ausreißern und fehlenden Einträgen. Übergibt man diesem vortrainierten Modell (`TabPFN v2`) eine neue Tabelle mit bis zu `10.000` Zeilen, liefert es **in rund einer Sekunde ohne klassisches Nachtrainieren** Vorhersagen, die auf kleinen Tabellen oft sogar aufwendig getunte `XGBoost`-Ensembles übertreffen. Auf sehr großen Tabellen mit hunderttausenden Zeilen oder strengen Echtzeit-Vorgaben bleiben `LightGBM` und `XGBoost` dagegen weiterhin führend.
 - **Automatisierte Modellkombination (*AutoML*, z. B. `AutoGluon` / `FLAML`):** In Produktivsystemen kombiniert man heute häufig automatisch ein `LightGBM`-, ein `XGBoost`-, ein `RandomForest`- und ein lineares Modell in einer übergeordneten Abstimmung (*Stacking*).
-- **Vorschau auf [Vorlesung 06 (Modell-Evaluation, Generalisierung & Fallstricke in der Praxis)](/06-modell-evaluation/):** Nächste Woche lösen wir genau das Dilemma aus unserer Notaufnahme-Studie auf: Sie lernen, Fehlerarten in der **Konfusionsmatrix** (*Precision, Recall, Spezifität, F1, ROC-AUC*) sauber zu trennen, den **Entscheidungsschwellenwert** nach realen **Fehlerkosten** einzustellen, Modelle per **k-Fold Cross-Validation** abzusichern, **Data Leakage** zu verhindern und mit dem **Satz von Bayes** (*Prävalenz-Falle*) zu berechnen, warum selbst ein Test mit „99 % Genauigkeit" bei seltenen Ereignissen überwiegend Fehlalarme liefern kann.
+- **Vorschau auf [Vorlesung 06 (Modell-Evaluation, Generalisierung & Fallstricke in der Praxis)](/06-modell-evaluation/):** Nächste Woche lösen wir genau das Dilemma aus unserer Notaufnahme-Studie auf. Sie lernen, Fehlerarten in der **Konfusionsmatrix** (*Precision, Recall, Spezifität, F1, ROC-AUC*) sauber zu trennen und den **Entscheidungsschwellenwert $\tau$** gezielt nach realen **Fehlerkosten** einzustellen. Zudem sichern Sie Modelle per **k-Fold Cross-Validation** gegen **Data Leakage** ab und berechnen mit dem **Satz von Bayes** (*Prävalenz-Falle*), warum selbst ein Test mit „99 % Genauigkeit" bei seltenen Ereignissen überwiegend Fehlalarme liefern kann.
 
 :::slides-only{minutes="3" subtitle="Forschung & Vorschau VL 06"}
 ### Ausblick: Tabular Foundation Models (`TabPFN`) & Vorlesung 06
@@ -1022,7 +1022,7 @@ Runder Abschluß: Von Cox (1958) und Vapnik/Chervonenkis (1974) über Breiman (1
 
 <!-- bibliography -->
 
-### Kommentierte Leseempfehlungen & weitere Links
+### Kommentierte Leseempfehlungen
 
 - **G. James, D. Witten, T. Hastie, R. Tibshirani & J. Taylor (2023), *An Introduction to Statistical Learning with Applications in Python (ISLP)*, Kapitel 4 (*Classification*) & Kapitel 8 (*Tree-Based Methods*) [@james2023islp]:** Kostenlos als PDF auf `statlearning.com` verfügbar; erklärt Logistische Regression, Naive Bayes, Entscheidungsbäume, Bagging, Random Forests und Boosting anschaulich und mit direkt ausführbarem Python-Code.
 - **L. Breiman (2001), *Random Forests* [@breiman2001randomforest] & T. Chen, C. Guestrin (2016), *XGBoost: A Scalable Tree Boosting System* [@chen2016xgboost]:** Zwei der einflußreichsten Originalarbeiten des maschinellen Lernens; Breimans Artikel liest sich gut zugänglich und zeigt klar, wie Varianz und Unabhängigkeit zwischen Bäumen zusammenspielen.

@@ -11,14 +11,13 @@ def _():
     import matplotlib.pyplot as plt
     import torch
     import torch.nn as nn
-    from sklearn.datasets import make_circles, make_moons
+    from sklearn.datasets import make_circles
     from sklearn.model_selection import train_test_split
     from sklearn.metrics import accuracy_score
 
     return (
         accuracy_score,
         make_circles,
-        make_moons,
         mo,
         nn,
         np,
@@ -124,12 +123,18 @@ def _(
             nn.Linear(h, 1),
         )
 
+    device = torch.device(
+        "cuda" if torch.cuda.is_available()
+        else "mps" if hasattr(torch.backends, "mps") and torch.backends.mps.is_available()
+        else "cpu"
+    )
+    model = model.to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=0.02, weight_decay=1e-2)
     crit = nn.BCEWithLogitsLoss()
-    xt_tr = torch.from_numpy(X_tr)
-    yt_tr = torch.from_numpy(y_tr).unsqueeze(1)
-    xt_va = torch.from_numpy(X_va)
-    yt_va = torch.from_numpy(y_va).unsqueeze(1)
+    xt_tr = torch.from_numpy(X_tr).to(device)
+    yt_tr = torch.from_numpy(y_tr).unsqueeze(1).to(device)
+    xt_va = torch.from_numpy(X_va).to(device)
+    yt_va = torch.from_numpy(y_va).unsqueeze(1).to(device)
 
     tr_losses, va_losses = [], []
     for _ in range(int(epochs_ui.value)):
@@ -145,17 +150,17 @@ def _(
 
     model.eval()
     with torch.no_grad():
-        va_preds = (torch.sigmoid(model(xt_va)).numpy().ravel() >= 0.5).astype(int)
+        va_preds = (torch.sigmoid(model(xt_va)).cpu().numpy().ravel() >= 0.5).astype(int)
         va_acc = accuracy_score(y_va.astype(int), va_preds) * 100.0
         gx, gy = np.meshgrid(np.linspace(-1.8, 1.8, 140), np.linspace(-1.8, 1.8, 140))
-        grid = torch.from_numpy(np.c_[gx.ravel(), gy.ravel()].astype(np.float32))
-        probs = torch.sigmoid(model(grid)).numpy().reshape(gx.shape)
+        grid = torch.from_numpy(np.c_[gx.ravel(), gy.ravel()].astype(np.float32)).to(device)
+        probs = torch.sigmoid(model(grid)).cpu().numpy().reshape(gx.shape)
 
     fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.8))
-    axes[0].contourf(gx, gy, probs, levels=np.linspace(0, 1, 21), cmap="RdBu_r", alpha=0.30)
-    axes[0].contour(gx, gy, probs, levels=[0.5], colors=["#b8732a"], linewidths=2.0)
-    axes[0].scatter(X_va[y_va == 0, 0], X_va[y_va == 0, 1], c="#2c5f76", label="Klasse 0")
-    axes[0].scatter(X_va[y_va == 1, 0], X_va[y_va == 1, 1], c="#c0483a", marker="^", label="Klasse 1")
+    axes[0].contourf(gx, gy, probs, levels=np.linspace(0, 1, 21), cmap="YlGnBu_r", alpha=0.25)
+    axes[0].contour(gx, gy, probs, levels=[0.5], colors=["#1f485b"], linewidths=2.0)
+    axes[0].scatter(X_va[y_va == 0, 0], X_va[y_va == 0, 1], c="#2c5f76", edgecolors="#1f485b", label="Klasse 0")
+    axes[0].scatter(X_va[y_va == 1, 0], X_va[y_va == 1, 1], c="#b8732a", edgecolors="#1f485b", marker="^", label="Klasse 1")
     axes[0].set_title(f"Entscheidungsgrenze (Val-Accuracy: {va_acc:.1f} %)")
     axes[0].legend(loc="lower left")
 

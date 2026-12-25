@@ -27,7 +27,6 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Machine Learning Operations (MLOps) | Machine Learning Operations (MLOps) | 06 | Betrieb, Überwachung und Aktualisierung produktiver ML-Modelle |
 | Modelldestillation | Model Distillation | 01 / 11 | Kleines Modell lernt das Verhalten eines großen Modells nachzuahmen |
 | Verzerrung (Bias) | Bias | 06 / 09 | Systematischer Fehler (statistisch oder gesellschaftlich) |
-| Erklärbare KI (Explainable AI, XAI) | Explainable AI (XAI) | 09 | Verfahren zur Nachvollziehbarkeit von Modellentscheidungen |
 | Halluzination | Hallucination | 11 | Plausibel klingende, faktisch falsche Modellausgabe |
 | Belohnungsfunktion (Reward Function) | Reward Function | 13 | Rückmeldungssignal im Reinforcement Learning |
 | Clusteranalyse (Clustering) | Clustering | 03 | Einteilen ungelabelter Daten in Gruppen ähnlicher Objekte |
@@ -131,8 +130,20 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | KV-Cache | Key-Value Cache (KV Cache) | 10 | Zwischenspeicher bereits berechneter Key- und Value-Vektoren vergangener Tokens zur Beschleunigung der Inferenz |
 | Zustandsraummodell (Mamba / xLSTM) | State Space Model (Mamba / xLSTM) | 10 | Sub-quadratische Sequenzarchitekturen mit linearer Laufzeitkomplexität $\mathcal{O}(n)$ für sehr lange Kontexte |
 | Rekursiver / Looped Transformer | Recursive / Looped Transformer (Recurrent Depth) | 10 | Transformer-Variante, die denselben Gewichtsblock wiederholt durchläuft, um latente Rechenzeit zur Inferenz dynamisch zu skalieren |
+| Prompt Engineering | Prompt Engineering | 11 | Systematische Gestaltung von Rollen, Kontext, Beispielen, Ausgabe-Schemata und klaren Grenzen für LLMs |
+| Retrieval-Augmented Generation (RAG) | Retrieval-Augmented Generation (RAG) | 11 | Anbindung externer Wissensquellen per Suche (BM25/Vektoren/Hybrid) vor der Antwortgenerierung gegen Halluzinationen |
+| Grounding (Wissensanbindung) | Grounding | 11 | Bindung von Modell-Antworten an überprüfbare Quellen (Datei-Upload, Markdown-Wiki, RAG oder Knowledge Graph) |
+| Latente Diffusion | Latent Diffusion Model (LDM) | 11 | Schrittweises Entrauschen im komprimierten VAE-Latent-Space zur effizienten Bildgenerierung |
+| Sycophancy (Zustimmungs-Tendenz) | Sycophancy | 11 | Neigung von Sprachmodellen, fehlerhaften Nutzerannahmen höflich zuzustimmen statt sachlich zu widersprechen |
+| ReAct-Schleife | ReAct Loop (Reason + Act) | 12 | Iterativer Agenten-Zyklus aus Nachdenken, Werkzeugaufruf, Beobachten des Ergebnisses und nächstem Schritt |
+| Prompt Injection | Prompt Injection | 11 / 12 | Einschleusen versteckter Anweisungen über Nutzer- oder Fremddaten zur Umgehung der System-Regeln |
+| Leitplanken (Guardrails) | Guardrails | 12 / E2 | Deterministische oder modellbasierte Eingabe- und Ausgabefilter zur Absicherung von LLMs und Agenten |
+| Werkzeugnutzung & MCP | Tool Use / Function Calling & Model Context Protocol (MCP) | 12 | Strukturierter Aufruf externer Funktionen sowie offener Standard zur Anbindung von Datenquellen und Tools an Agenten |
+| Kontext-Verfall | Context Rot | 12 | Qualitätsverlust eines Agenten, wenn lange rohe Tool-Ausgaben das Kontextfenster überladen |
+| Agenten-Evaluation (`pass@k` / `pass^k`) | Agent Evaluation (`pass@k` / `pass^k`) | 12 / E2 | Stochastische Zuverlässigkeitsmessung: mindestens ein Erfolg (`pass@k`) vs. alle $k$ Läufe fehlerfrei (`pass^k`) |
+| Observability & OpenTelemetry | Observability & OpenTelemetry (Traces / Spans) | 12 / E2 | Strukturierte Protokollierung von Agenten-Schritten, Latenzen, Token-Kosten und Tool-Aufrufen im Produktivbetrieb |
 | Strategie (Policy) | Policy ($\pi$) | 13 | Entscheidungsregel $\pi(a \mid s)$ eines RL-Agenten, die jedem Zustand eine Aktion oder Aktionsverteilung zuordnet |
-| Markow-Entscheidungsprozeß (MDP) | Markov Decision Process (MDP) | 13 | Formales Grundmodell des RL aus Zuständen $S$, Aktionen $A$, Übergängen $P$, Belohnung $R$ und Diskontierungsfaktor $\gamma$ |
+| Markov-Entscheidungsprozeß (MDP) | Markov Decision Process (MDP) | 13 | Formales Grundmodell des RL aus Zuständen $S$, Aktionen $A$, Übergängen $P$, Belohnung $R$ und Diskontierungsfaktor $\gamma$ |
 | Diskontierungsfaktor | Discount Factor ($\gamma$) | 13 | Gewichtungsfaktor $\gamma \in [0, 1]$, der bestimmt, wie stark zukünftige Belohnungen gegenüber sofortigen zählen |
 | Exploration vs. Exploitation | Exploration vs. Exploitation | 13 | Kernkonflikt zwischen dem Ausprobieren neuer Aktionen (Exploration) und dem Ausnutzen der bislang besten Strategie (Exploitation) |
 | Q-Learning & DQN | Q-Learning & Deep Q-Network (DQN) | 13 | Wertbasiertes RL-Verfahren, das den erwarteten Nutzen $Q(s, a)$ jeder Aktion schätzt (bei DQN durch ein tiefes Netz) |

@@ -339,6 +339,11 @@ html.dark ::-webkit-scrollbar-thumb {
   margin: 0.75rem 0;
 }
 
+html.dark .ml-video-card {
+  background: var(--color-dark-surface, #1e2124);
+  border-color: var(--color-dark-border, #31363b);
+}
+
 .ml-video-card video.ml-retro-video {
   width: 100%;
   max-width: 560px;
@@ -355,6 +360,14 @@ html.dark ::-webkit-scrollbar-thumb {
   line-height: 1.45;
   color: var(--color-secondary);
   text-align: center;
+}
+
+html.dark .ml-video-card .ml-video-cap {
+  color: #cfd5da;
+}
+
+html.dark .ml-video-card .ml-video-cap strong {
+  color: #eef1f3;
 }
 
 /* Clean PDF / Browser Print Stylesheet */
@@ -513,6 +526,32 @@ html.dark ::-webkit-scrollbar-thumb {
 
   .chapter-prose .ml-video-card video {
     display: none !important;
+  }
+
+  .chapter-prose .os-tabs {
+    background: #ffffff !important;
+    border-color: #cbd2d9 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .chapter-prose .os-tabs > div:first-child {
+    display: none !important;
+  }
+
+  .chapter-prose .os-tabs pre[data-os] {
+    display: block !important;
+    background: #f6f8fa !important;
+    color: #1f2328 !important;
+    border-top: 1px solid #d0d7de !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    font-size: 8.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  .chapter-prose .os-tabs pre[data-os="unix"] {
+    border-top: none !important;
   }
 
   .site-footer {

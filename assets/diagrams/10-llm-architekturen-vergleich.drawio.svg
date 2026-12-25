@@ -139,7 +139,7 @@
   <line x1="340" y1="168" x2="340" y2="157" stroke="#1e293b" stroke-width="1.1" marker-end="url(#ar-dark)"/>
   <path d="M 374 176 L 421 176 L 421 157" fill="none" stroke="#1e293b" stroke-width="1.1" marker-end="url(#ar-dark)"/>
 
-  <!-- SwiGLU Dim, Attention Heads & Emb Dim Callouts (Dense right — zero line crossings!) -->
+  <!-- SwiGLU Dim, Attention Heads & Emb Dim Callouts (Dense right - zero line crossings!) -->
   <line x1="340" y1="198" x2="340" y2="213" stroke="#475569" stroke-width="1.1" stroke-dasharray="3,2"/>
   <rect x="296" y="214" width="166" height="46" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.1"/>
   <text x="379" y="226" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1e293b">SwiGLU-Zwischenbreite</text>

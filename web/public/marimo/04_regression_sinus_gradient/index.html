@@ -73,6 +73,13 @@
     .code-wrap { background: #1c1f23; color: #e6edf3; border-radius: 8px; padding: 14px; max-height: 460px; overflow: auto;
       font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.55; white-space: pre; }
     .code-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+    .copy-btn { padding: 4px 10px; border: 1px solid var(--border); border-radius: 5px; background: #fff; color: var(--heading); cursor: pointer; font-size: 12px; font-weight: 600; }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .presets { display: flex; gap: 5px; flex-wrap: wrap; margin: 4px 0 8px; }
+    .preset-btn { padding: 3px 7px; font-size: 11px; border: 1px solid var(--border); border-radius: 5px; background: #fff; color: var(--heading); cursor: pointer; font-weight: 600; }
+    .preset-btn:hover { border-color: var(--accent); background: #e8f1f5; color: var(--accent-dark); }
+    body.slide-embed .presets { gap: 3px; margin: 2px 0 4px; }
+    body.slide-embed .preset-btn { padding: 2px 5px; font-size: 9.2px; }
   </style>
 </head>
 <body>
@@ -162,8 +169,13 @@
   <div id="view-gd" class="grid hidden">
     <div class="panel">
       <div class="control">
-        <label for="eta"><span>Lernrate η (Schrittgröße)</span><span id="eta-val">0,25</span></label>
-        <input id="eta" type="range" min="0.03" max="1.07" step="0.04" value="0.27" />
+        <label for="eta"><span>Lernrate η (Schrittgröße)</span><span id="eta-val">0,27</span></label>
+        <input id="eta" type="range" min="0.01" max="1.07" step="0.02" value="0.27" />
+        <div class="presets">
+          <button class="preset-btn" type="button" data-eta="0.05">Zu klein (0,05)</button>
+          <button class="preset-btn" type="button" data-eta="0.25">Optimal (0,25)</button>
+          <button class="preset-btn" type="button" data-eta="1.07">Explosion (1,07)</button>
+        </div>
       </div>
       <div class="control">
         <label for="loss-fn"><span>Verlustfunktion (Loss)</span></label>
@@ -200,7 +212,10 @@
 
   <!-- TAB 3: PYTHON / MARIMO CODE -->
   <div id="view-code" class="hidden">
-    <div class="code-bar"><span>Vollständige Marimo-Datei: <code>notebooks/marimo/04_regression_sinus_gradient.py</code></span></div>
+    <div class="code-bar">
+      <span>Vollständige Marimo-Datei: <code>notebooks/marimo/04_regression_sinus_gradient.py</code></span>
+      <button id="copy-btn" class="copy-btn" type="button">Code kopieren</button>
+    </div>
     <div id="code-box" class="code-wrap">Lade Python-Code...</div>
   </div>
 
@@ -525,30 +540,34 @@
       const y = pts.map(p => p[1]);
       const lossKind = document.getElementById('loss-fn').value;
 
-      // Optimal intercept for display slice
-      const sortedY = y.slice().sort((a, b) => a - b);
-      const medY = sortedY[Math.floor(n / 2)];
+      // Exakter Median-Helfer für MAE (auch bei gerader Anzahl n exakt gemittelt)
+      const exactMedian = arr => {
+        const s = arr.slice().sort((a, b) => a - b);
+        const m = s.length;
+        return m % 2 === 1 ? s[(m - 1) / 2] : 0.5 * (s[m / 2 - 1] + s[m / 2]);
+      };
       const meanY = y.reduce((a, b) => a + b, 0) / n;
-      const b0 = lossKind === 'mse' ? meanY : medY + 45;
+      let b0 = meanY;
+      let wOpt = z.reduce((s, zi, i) => s + zi * (y[i] - meanY), 0) / n;
+
+      if (lossKind === 'mae') {
+        let bestL = Infinity;
+        for (let w = 100; w <= 650; w += 1) {
+          const bw = exactMedian(y.map((yi, i) => yi - w * z[i]));
+          const L = y.reduce((s, yi, i) => s + Math.abs(yi - (bw + w * z[i])), 0) / n;
+          if (L < bestL) { bestL = L; wOpt = w; b0 = bw; }
+        }
+      }
 
       const lossAt = w => {
         if (lossKind === 'mse') return y.reduce((s, yi, i) => s + (yi - (b0 + w * z[i])) ** 2, 0) / n;
         return y.reduce((s, yi, i) => s + Math.abs(yi - (b0 + w * z[i])), 0) / n;
       };
-      // Find wOpt numerically on fine grid for MAE, exact for MSE
-      let wOpt = z.reduce((s, zi, i) => s + zi * (y[i] - meanY), 0) / n;
-      if (lossKind === 'mae') {
-        let bestL = Infinity;
-        for (let w = 100; w <= 650; w += 2) {
-          const L = lossAt(w);
-          if (L < bestL) { bestL = L; wOpt = w; }
-        }
-      }
       const stepFrom = (w, eta) => {
         if (lossKind === 'mse') {
-          // Normalized MSE gradient: d/dw MSE = -2 * mean(z * err); stability boundary exactly at eta = 1.0
+          // Exakte Ableitung d/dw MSE(w) = -2 * mean(z * err); Stabilitätsgrenze exakt bei eta = 1,00
           const grad = -2 * y.reduce((s, yi, i) => s + z[i] * (yi - (b0 + w * z[i])), 0) / n;
-          return w - eta * 0.5 * grad;
+          return w - eta * grad;
         } else {
           const grad = -y.reduce((s, yi, i) => {
             const err = yi - (b0 + w * z[i]);
@@ -666,8 +685,22 @@
     document.getElementById('gd-run').addEventListener('click', () => stepGD(20));
     document.getElementById('gd-reset').addEventListener('click', resetGD);
     document.getElementById('eta').addEventListener('input', drawGD);
+    document.querySelectorAll('#view-gd .preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('eta').value = btn.dataset.eta;
+        resetGD();
+      });
+    });
     document.getElementById('loss-fn').addEventListener('change', resetGD);
     document.getElementById('gd-out').addEventListener('change', resetGD);
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('code-box').textContent);
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = 'Kopiert!';
+        setTimeout(() => { btn.textContent = 'Code kopieren'; }, 1500);
+      } catch {}
+    });
 
     // ---------- Tabs ----------
     const tabs = [['tab-sin', 'view-sin'], ['tab-gd', 'view-gd'], ['tab-code', 'view-code']];

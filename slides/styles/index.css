@@ -429,6 +429,32 @@
   margin-bottom: 0.22rem;
 }
 
+.ml-stack .ml-card p {
+  font-size: 0.81rem;
+  line-height: 1.32;
+  margin: 0.22rem 0 0 0;
+}
+
+.ml-cols-compact {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem;
+  margin: 0.1rem 0;
+  align-items: stretch;
+}
+
+.ml-cols-compact .ml-card {
+  padding: 0.56rem 0.85rem;
+  font-size: 0.83rem;
+  line-height: 1.32;
+}
+
+.ml-cols-compact .ml-card li {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  margin-bottom: 0.18rem;
+}
+
 .ml-pm-list {
   list-style: none !important;
   padding-left: 0 !important;
@@ -492,6 +518,12 @@
   font-size: 0.92rem;
   line-height: 1.42;
   margin-bottom: 0.42rem;
+}
+
+.ml-card p {
+  font-size: 0.88rem;
+  line-height: 1.38;
+  margin: 0.24rem 0 0 0;
 }
 
 .ml-stack .ml-card ul,

@@ -178,7 +178,7 @@
           <span>30. Person (Einkommen / Tippfehler)</span>
           <span id="outlier-val">4.200 €</span>
         </label>
-        <input id="outlier" type="range" min="2500" max="250000" step="500" value="4200" />
+        <input id="outlier" type="range" min="2000" max="250000" step="100" value="4200" />
       </div>
       <div class="presets">
         <button class="preset-btn" type="button" data-val="4200">Normal (4.200 €)</button>
@@ -346,10 +346,14 @@
     const ansShift = document.getElementById('ans-shift');
     const ansShiftVal = document.getElementById('ans-shift-val');
 
+    const fmtDe = (v, d = 2) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+
     function renderAnscombe() {
       const ds = ansData[curAns];
       const delta = parseFloat(ansShift.value);
-      ansShiftVal.textContent = delta === 0 ? 'Original (0,0)' : `${delta > 0 ? '+' : ''}${delta.toFixed(1)} auf y`;
+      ansShiftVal.textContent = delta === 0
+        ? 'Original (0,0)'
+        : `${delta > 0 ? '+' : '−'}${fmtDe(Math.abs(delta), 1)} auf y`;
       ansDesc.textContent = ds.desc;
 
       const pts = ds.pts.map(([x, y], i) => (i === ds.hi ? [x, Math.max(2.2, Math.min(14.5, y + delta))] : [x, y]));
@@ -364,10 +368,12 @@
       const slope = cov / vx;
       const intercept = my - slope * mx;
 
-      document.getElementById('a-mean').textContent = `${mx.toFixed(1)} / ${my.toFixed(2)}`;
-      document.getElementById('a-std').textContent = `${sxVal.toFixed(2)} / ${syVal.toFixed(2)}`;
-      document.getElementById('a-corr').textContent = r.toFixed(3).replace('.', ',');
-      document.getElementById('a-line').textContent = `y = ${intercept.toFixed(1)} + ${slope.toFixed(2)}x`;
+      const signStr = slope < 0 ? '−' : '+';
+      const intStr = (intercept < 0 ? '−' : '') + fmtDe(Math.abs(intercept), 1);
+      document.getElementById('a-mean').textContent = `${fmtDe(mx, 1)} / ${fmtDe(my, 2)}`;
+      document.getElementById('a-std').textContent = `${fmtDe(sxVal, 2)} / ${fmtDe(syVal, 2)}`;
+      document.getElementById('a-corr').textContent = (r < 0 ? '−' : '') + fmtDe(Math.abs(r), 3);
+      document.getElementById('a-line').textContent = `y = ${intStr} ${signStr} ${fmtDe(Math.abs(slope), 2)}x`;
 
       const padL = 46, padR = 22, padT = 30, padB = 42;
       const pw = 600 - padL - padR, ph = 320 - padT - padB;
@@ -387,14 +393,20 @@
         const rad = i === ds.hi ? 7 : 5.2;
         return `<circle cx="${sx(x)}" cy="${sy(y)}" r="${rad}" fill="${fill}" stroke="#fff" stroke-width="1.5"/>`;
       }).join('');
-      const y3 = intercept + slope * 3;
-      const y19 = intercept + slope * 19;
+      const y3 = intercept + slope * 2;
+      const y19 = intercept + slope * 20;
+      const rTitle = (r < 0 ? '−' : '') + fmtDe(Math.abs(r), 3);
       svgAns.innerHTML = `
-        <text x="${padL}" y="19" font-size="12.5" font-weight="700" fill="#333537">${ds.name} · r = ${r.toFixed(3).replace('.', ',')}</text>
+        <defs>
+          <clipPath id="ans-clip"><rect x="${padL}" y="${padT}" width="${pw}" height="${ph}"/></clipPath>
+        </defs>
+        <text x="${padL}" y="19" font-size="12.5" font-weight="700" fill="#333537">${ds.name} · r = ${rTitle}</text>
         ${grid}
         <rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="none" stroke="#c8cdd2"/>
-        <line x1="${sx(3)}" y1="${sy(y3)}" x2="${sx(19)}" y2="${sy(y19)}" stroke="#2c5f76" stroke-width="2.4" stroke-dasharray="6 4"/>
-        ${dots}
+        <g clip-path="url(#ans-clip)">
+          <line x1="${sx(2)}" y1="${sy(y3)}" x2="${sx(20)}" y2="${sy(y19)}" stroke="#2c5f76" stroke-width="2.4" stroke-dasharray="6 4"/>
+          ${dots}
+        </g>
         <text x="${padL+pw/2}" y="311" text-anchor="middle" font-size="12" font-weight="700" fill="#333537">x</text>
         <text x="15" y="${padT+ph/2}" text-anchor="middle" font-size="12" font-weight="700" fill="#333537" transform="rotate(-90 15 ${padT+ph/2})">y</text>
       `;

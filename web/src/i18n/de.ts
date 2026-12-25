@@ -52,7 +52,7 @@ export const de = {
       {
         eyebrow: 'Optionale Vertiefung',
         title: 'Tiefe auf Wunsch zum Aufklappen',
-        body: 'Jedes Kapitel enthält klar markierte Vertiefung (optional) Boxen sowie die Anhänge zu Python und Mathematik für alle, die Formeln und technische Details nachvollziehen möchten.',
+        body: 'Jedes Kapitel enthält klar markierte „Vertiefung (optional)“-Boxen sowie die Anhänge zu Python, Mathematik, Zeitreihen, Fallbeispielen und Zukunftsthemen für alle, die Hintergründe vertiefen möchten.',
       },
       {
         eyebrow: 'Single Source',
@@ -69,7 +69,7 @@ export const de = {
       eyebrow: 'Open Source & Pay It Forward',
       title: 'Kostenlos lernen, Gutes weitergeben',
       deLead:
-        'Dieses gesamte Lehrbuch samt Slidev-Folien, Code und Notebooks steht dauerhaft frei und ohne Bezahlschranke unter offener Lizenz (CC BY-SA 4.0 & GPL-3.0). Falls Ihnen das Webbuch oder die Folien im Studium, Beruf oder anderweitig geholfen haben, würde ich mich sehr über eine kleine Spende an eine gemeinnützige Organisation Ihrer freien Wahl freuen.',
+        'Dieses gesamte Lehrbuch samt Slidev-Folien, Code und Notebooks steht dauerhaft frei und ohne Bezahlschranke unter offener Lizenz (CC BY-SA 4.0 & GPL-3.0-or-later). Falls Ihnen das Webbook oder die Folien im Studium, Beruf oder anderweitig geholfen haben, würde ich mich sehr über eine kleine Spende an eine gemeinnützige Organisation Ihrer freien Wahl freuen.',
       enLead:
         'This entire open textbook, including slides, interactive labs, and notebooks, is free forever with no paywall or tracking. If this webbook or the slides helped you in your studies, at work, or elsewhere, consider making a small donation to a charitable organization of your choice.',
       cta: 'Mehr erfahren & Wall of Good',

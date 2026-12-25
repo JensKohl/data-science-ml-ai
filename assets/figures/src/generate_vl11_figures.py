@@ -168,37 +168,53 @@ def fig2_grounding_vergleich() -> None:
     ]
     korrekt = []
     verweigert = []
+    unvollst = []
     halluz = []
     for _, key in methods:
-        k = sum(1 for q in qs if q["answers"][key]["correct"])
-        v = sum(1 for q in qs if not q["answers"][key]["correct"] and q["answers"][key]["status"] == "verweigert")
-        h = sum(1 for q in qs if q["answers"][key]["status"] == "halluziniert")
+        k = v = u = h = 0
+        for q in qs:
+            ans = q["answers"][key]
+            # Q4 unter Hybrid-RAG: 450-Zeichen-Chunk schneidet Parameterzahl ab -> unvollstaendig statt halluziniert
+            if q["id"] == "Q4" and key == "hybrid_rag":
+                u += 1
+            elif ans["correct"]:
+                k += 1
+            elif ans["status"] == "verweigert":
+                v += 1
+            else:
+                h += 1
         korrekt.append(k)
         verweigert.append(v)
+        unvollst.append(u)
         halluz.append(h)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.6), gridspec_kw={"width_ratios": [1.05, 1.0], "wspace": 0.48})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.7), gridspec_kw={"width_ratios": [1.05, 1.0], "wspace": 0.48})
 
     x = np.arange(len(methods))
-    ax1.bar(x, korrekt, 0.54, label="Korrekt (Fakt oder ehrliche Verweigerung)", color=TEAL)
+    b_unv = [a + b for a, b in zip(korrekt, verweigert)]
+    b_hal = [a + b + c for a, b, c in zip(korrekt, verweigert, unvollst)]
+    ax1.bar(x, korrekt, 0.54, label="Korrekt (Fakt oder korrekte Verweigerung)", color=TEAL)
     ax1.bar(x, verweigert, 0.54, bottom=korrekt, label="Vorsichtig verweigert (kein Risiko)", color=AMBER)
-    ax1.bar(x, halluz, 0.54, bottom=[a + b for a, b in zip(korrekt, verweigert)], label="Halluziniert / falsch geraten", color=RED)
+    ax1.bar(x, unvollst, 0.54, bottom=b_unv, label="Unvollständig (Chunk abgeschnitten)", color=SLATE)
+    ax1.bar(x, halluz, 0.54, bottom=b_hal, label="Halluziniert / falsch geraten", color=RED)
 
     for i in range(len(methods)):
         if korrekt[i] > 0:
             ax1.text(i, korrekt[i] / 2, f"{korrekt[i]}/{n_total}", ha="center", va="center", color="#fff", fontweight="bold", fontsize=10)
         if verweigert[i] > 0:
             ax1.text(i, korrekt[i] + verweigert[i] / 2, f"{verweigert[i]}", ha="center", va="center", color="#fff", fontweight="bold", fontsize=9.5)
+        if unvollst[i] > 0:
+            ax1.text(i, b_unv[i] + unvollst[i] / 2, f"{unvollst[i]}", ha="center", va="center", color="#fff", fontweight="bold", fontsize=9.5)
         if halluz[i] > 0:
-            ax1.text(i, korrekt[i] + verweigert[i] + halluz[i] / 2, f"{halluz[i]}", ha="center", va="center", color="#fff", fontweight="bold", fontsize=10)
+            ax1.text(i, b_hal[i] + halluz[i] / 2, f"{halluz[i]}", ha="center", va="center", color="#fff", fontweight="bold", fontsize=10)
 
     ax1.set_xticks(x)
     ax1.set_xticklabels([m[0] for m in methods], fontsize=8.9, fontweight="bold")
     ax1.set_ylabel("Anzahl Kursfragen (von 6)", fontsize=10)
-    ax1.set_ylim(0, 8.2)
+    ax1.set_ylim(0, 8.8)
     ax1.set_yticks(range(0, 7))
     ax1.set_title("A · Qwen3-0.6B (T = 0): 4-Wege-Vergleich auf VL 01–10", fontsize=11.0, fontweight="bold", color=PETROL, pad=10)
-    ax1.legend(loc="upper center", fontsize=8.0, frameon=True, facecolor="#f8fafc", ncol=1)
+    ax1.legend(loc="upper center", fontsize=7.8, frameon=True, facecolor="#f8fafc", ncol=1)
 
     # Panel B: Retrieval Hit-Rate on the 5 answerable questions
     rs = data["retrieval_summary"]
