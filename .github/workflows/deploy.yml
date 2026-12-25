@@ -1,7 +1,7 @@
 name: Deploy Lecture Webpage & Slidev Decks to GitHub Pages
 
 on:
-  # Temporarily manual while repository is private (re-enable push on main once repo goes public after VL 02/03)
+  # Temporarily manual while repository is private (re-enable push on main once repo goes public)
   # push:
   #   branches: [main]
   workflow_dispatch:
@@ -24,16 +24,45 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Install dependencies (root, slides, web)
+
+      - name: Restore cached Slidev decks (skip full Slidev rebuild on web/docs-only edits)
+        id: slidev-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            web/public/slides
+            web/public/diagrams
+            web/public/figures
+            web/public/notebooks
+          key: slidev-v1-${{ hashFiles('lectures/de/[0-1][0-9]-*.md', 'slides/styles/**', 'slides/package-lock.json', 'scripts/build-slides.mjs', 'scripts/lib/**', 'references.bib', 'assets/diagrams/**', 'assets/figures/**') }}
+          restore-keys: |
+            slidev-v1-
+
+      - name: Install root & web dependencies
         run: |
           npm ci
-          npm --prefix slides ci
           npm --prefix web ci
-      - name: Build single-source Slidev HTML decks & Astro webpage
+
+      - name: Run automated quality audit (strict)
+        run: node scripts/check.mjs --strict
+
+      - name: Install Slidev dependencies (only when slide inputs changed)
+        if: steps.slidev-cache.outputs.cache-hit != 'true'
+        run: npm --prefix slides ci
+
+      - name: Build only changed Slidev HTML decks (incremental)
+        if: steps.slidev-cache.outputs.cache-hit != 'true'
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io
           BASE_PATH: /${{ github.event.repository.name }}
-        run: npm run build
+        run: node scripts/build-slides.mjs --build --incremental
+
+      - name: Build Astro Webbook
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}
+        run: npm --prefix web run build
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist

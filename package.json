@@ -5,7 +5,8 @@
   "description": "Einführung in Machine Learning & Künstliche Intelligenz: Single-Source Markdown für Astro-Webseite (Skript) und Slidev-Vorlesungsfolien.",
   "scripts": {
     "dev": "npm run slides:build -- 01 && npm --prefix web run dev",
-    "build": "npm run slides:build && npm --prefix web run build",
+    "build": "node scripts/build-slides.mjs --build --incremental && npm --prefix web run build",
+    "build:full": "node scripts/build-slides.mjs --build --force && npm --prefix web run build",
     "preview": "npm --prefix web run preview",
     "slides:md": "node scripts/build-slides.mjs --md-only",
     "slides:dev": "node scripts/build-slides.mjs --dev",

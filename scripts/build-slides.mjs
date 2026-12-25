@@ -9,6 +9,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import matter from 'gray-matter';
 import {
@@ -32,7 +33,38 @@ const WEB_PUBLIC_DIAGRAMS = path.join(ROOT, 'web', 'public', 'diagrams');
 const WEB_PUBLIC_FIGURES = path.join(ROOT, 'web', 'public', 'figures');
 
 const args = process.argv.slice(2);
+const incremental = args.includes('--incremental');
+const forceRebuild = args.includes('--force');
 const REPO_URL = 'https://github.com/JensKohl/data-science-ml-ai';
+
+function computeDeckHash(deckContent, slideBase) {
+  const hash = crypto.createHash('sha256');
+  hash.update('slidev-deck-v1\n');
+  hash.update(slideBase + '\n');
+  hash.update(deckContent);
+  for (const extra of [
+    path.join(SLIDES_DIR, 'styles', 'index.css'),
+    path.join(SLIDES_DIR, 'package-lock.json'),
+  ]) {
+    if (fs.existsSync(extra)) {
+      hash.update(fs.readFileSync(extra));
+    }
+  }
+  // Include referenced figures/diagrams so regenerated charts invalidate only affected decks
+  const assetRe = /\/(figures|diagrams)\/([^)"'\s>]+)/g;
+  const seen = new Set();
+  let m;
+  while ((m = assetRe.exec(deckContent)) !== null) {
+    const rel = path.join(ROOT, 'assets', m[1], m[2]);
+    if (seen.has(rel)) continue;
+    seen.add(rel);
+    if (fs.existsSync(rel) && fs.statSync(rel).isFile()) {
+      hash.update(rel);
+      hash.update(fs.readFileSync(rel));
+    }
+  }
+  return hash.digest('hex').slice(0, 20);
+}
 
 function buildSlideFooter(footerText, pageNum, totalPages, lecMeta) {
   let feedbackHtml = '';
@@ -409,7 +441,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
     const deckFile = `${lec.slug}.slides.md`;
     const deckPath = path.join(SLIDES_DIR, deckFile);
     fs.writeFileSync(deckPath, deckContent, 'utf8');
-    generated.push({ lec, deckPath, relDeck: deckFile, totalPages, totalMinutes });
+    generated.push({ lec, deckPath, relDeck: deckFile, deckContent, totalPages, totalMinutes });
   }
 
   console.log(
@@ -456,9 +488,26 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
       });
     }
   } else {
+    let builtCount = 0;
+    let skippedCount = 0;
     for (const t of targets) {
       const outDir = path.join(WEB_PUBLIC_SLIDES, t.lec.slug);
       const slideBase = `${basePrefix}/slides/${t.lec.slug}/`;
+      const hashFile = path.join(outDir, '.deck-hash');
+      const deckHash = computeDeckHash(t.deckContent, slideBase);
+
+      if (
+        incremental &&
+        !forceRebuild &&
+        fs.existsSync(path.join(outDir, 'index.html')) &&
+        fs.existsSync(hashFile) &&
+        fs.readFileSync(hashFile, 'utf8').trim() === deckHash
+      ) {
+        skippedCount++;
+        console.log(`[slidev] Cached (unchanged): ${t.lec.slug}`);
+        continue;
+      }
+
       console.log(
         `[slidev] Building ${t.lec.slug} (${t.totalPages} slides, ${t.totalMinutes} min) -> ${outDir}`
       );
@@ -470,6 +519,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
           stdio: 'inherit',
         }
       );
+      fs.writeFileSync(hashFile, deckHash + '\n', 'utf8');
+      builtCount++;
     }
+    console.log(`[slidev] Summary: ${builtCount} deck(s) built, ${skippedCount} cached.`);
   }
 }

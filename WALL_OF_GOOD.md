@@ -1,6 +1,8 @@
 # Wall of Good
 
-Wenn dieser offene Kurs für Sie hilfreich war und Sie statt eines Buchkaufs eine gemeinnützige Organisation Ihrer Wahl unterstützt haben (Bildung, Kinderhilfe, Medizin & Humanitäres, Umwelt, Tierschutz oder lokale Hilfe), tragen Sie sich hier gerne ein! Ein kleiner Eintrag inspiriert andere Leserinnen und Leser, es Ihnen gleichzutun.
+Jeder Eintrag inspiriert andere Leser, ebenfalls Gutes weiterzugeben. Tragen Sie gerne Ihre unterstützte Organisation hier ein (auch anonym oder mit Pseudonym, ohne Betragsangabe).
+
+*Every entry here inspires fellow readers to pay it forward too. Feel free to add the organization you supported (anonymously or with a pseudonym, no amount needed).*
 
 **So tragen Sie sich ein (1 Klick über GitHub):**
 1. Klicken Sie auf **„Edit this file“** (Stift-Symbol oben rechts auf GitHub) oder nutzen Sie den Button auf der Webseite `/spenden/`.

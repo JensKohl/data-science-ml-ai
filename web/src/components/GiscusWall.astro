@@ -28,14 +28,14 @@ const discussionsUrl = `${COURSE.repoUrl}/discussions`;
     </div>
   ) : (
     <div class="p-4 rounded-lg bg-[var(--color-cream)] dark:bg-[#24282c] border border-[var(--color-border)] dark:border-[var(--color-dark-border)] text-xs md:text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
-      <p class="mb-2">
-        Sobald GitHub Discussions im Repository aktiviert und <code>repoId</code> sowie <code>wallCategoryId</code> in <code>web/src/course.config.ts</code> eingetragen sind, erscheint das interaktive Giscus-Kommentarfeld direkt an dieser Stelle.
+      <p class="mb-3">
+        Teilen Sie Ihren Gruß, Ihre unterstützte Organisation oder Feedback zum Kurs direkt mit Ihrem GitHub-Konto in unseren GitHub Discussions.
       </p>
       <a
         href={discussionsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--color-terracotta)] hover:bg-[var(--color-terracotta-dark)] text-white transition-colors"
       >
         {t.feedback.openDiscussions}
       </a>

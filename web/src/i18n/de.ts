@@ -137,9 +137,9 @@ export const de = {
     giscusSummary: 'In-Page-Feedback & Fragen zu diesem Kapitel (Giscus / Diskussion)',
     giscusBadge: 'Optional',
     giscusLoading: 'Diskussionsbereich wird geladen…',
-    giscusNotConfiguredTitle: 'GitHub Discussions noch nicht direkt eingebettet',
+    giscusNotConfiguredTitle: 'Diskussion & Fragen auf GitHub Discussions',
     giscusNotConfiguredBody:
-      'Sobald GitHub Discussions für dieses Repository aktiviert und die Giscus-IDs in web/src/course.config.ts hinterlegt sind, erscheinen Kommentare direkt hier im Kapitel. Bis dahin können Sie Fragen und Anmerkungen jederzeit direkt auf GitHub teilen:',
+      'Stellen Sie Fragen zu diesem Kapitel, teilen Sie Praxisbeispiele oder diskutieren Sie Verbesserungsideen direkt in unseren GitHub Discussions:',
     openDiscussions: 'GitHub Discussions öffnen ↗',
   },
   glossary: {
@@ -163,7 +163,9 @@ export const de = {
     enBadge: 'English',
     wallTitle: 'Wall of Good',
     wallSubtitle:
-      'Haben Sie statt eines Buchkaufs für einen guten Zweck gespendet? Tragen Sie sich gerne (auch anonym oder mit Pseudonym, ohne Betragsangabe) in unsere gemeinsame Liste ein.',
+      'Jeder Eintrag inspiriert andere Leser, ebenfalls Gutes weiterzugeben. Tragen Sie gerne Ihre unterstützte Organisation hier ein (auch anonym oder mit Pseudonym, ohne Betragsangabe).',
+    wallSubtitleEn:
+      'Every entry here inspires fellow readers to pay it forward too. Feel free to add the organization you supported (anonymously or with a pseudonym, no amount needed).',
     wallAddButton: 'Eintrag auf der Wall of Good hinzufügen (GitHub PR) ↗',
     wallEmpty:
       'Die Wall of Good ist noch ganz frisch! Seien Sie die erste Person, die einen Eintrag per 1-Klick-Pull-Request ergänzt.',
