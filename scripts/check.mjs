@@ -325,19 +325,25 @@ if (!lectureFilter) {
   }
 }
 
-// 9. Check external links only when --check-links is passed
+// 11. Check external links only when --check-links is passed
 if (checkLinks) {
   const urls = new Set();
   for (const lec of targets) {
-    const urlRe = /https?:\/\/[^\s)>\]]+/g;
+    const urlRe = /https?:\/\/[^\s)>\],"'`]+/g;
     let um;
     while ((um = urlRe.exec(lec.content)) !== null) {
-      urls.add(um[0].replace(/[.,;]+$/, ''));
+      const cleaned = um[0].replace(/[.,;:!?]+$/, '');
+      if (/^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)\b/i.test(cleaned)) continue;
+      urls.add(cleaned);
     }
   }
   for (const url of urls) {
     try {
-      const res = await fetch(url, { method: 'HEAD', redirect: 'follow' });
+      const res = await fetch(url, {
+        method: 'HEAD',
+        redirect: 'follow',
+        signal: AbortSignal.timeout(10000),
+      });
       if (!res.ok && res.status !== 405 && res.status !== 403) {
         errors.push(`[links] Unreachable (${res.status}): ${url}`);
       }

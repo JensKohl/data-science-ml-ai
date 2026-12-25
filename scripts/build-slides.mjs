@@ -107,7 +107,15 @@ function copyDir(src, dest) {
   if (!fs.existsSync(src)) return;
   ensureDir(dest);
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
-    if (entry.name === 'src') continue; // skip figure python source scripts from public assets
+    if (
+      entry.name === 'src' ||
+      entry.name === '__pycache__' ||
+      entry.name === '.DS_Store' ||
+      entry.name === 'wikimedia_cache' ||
+      entry.name.endsWith('.pyc')
+    ) {
+      continue;
+    }
     const s = path.join(src, entry.name);
     const d = path.join(dest, entry.name);
     if (entry.isDirectory()) copyDir(s, d);

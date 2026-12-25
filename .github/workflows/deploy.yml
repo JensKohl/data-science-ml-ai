@@ -34,7 +34,7 @@ jobs:
             web/public/diagrams
             web/public/figures
             web/public/notebooks
-          key: slidev-v1-${{ hashFiles('lectures/de/[0-1][0-9]-*.md', 'slides/styles/**', 'slides/package-lock.json', 'scripts/build-slides.mjs', 'scripts/lib/**', 'references.bib', 'assets/diagrams/**', 'assets/figures/**') }}
+          key: slidev-v1-${{ hashFiles('lectures/de/[0-1][0-9]-*.md', 'slides/styles/**', 'slides/package-lock.json', 'scripts/build-slides.mjs', 'scripts/lib/**', 'references.bib', 'assets/diagrams/**', 'assets/figures/**', 'notebooks/**') }}
           restore-keys: |
             slidev-v1-
 

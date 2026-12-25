@@ -74,7 +74,7 @@ Die folgenden Dateien sind urheberrechtlich geschützte Werke Dritter bzw. Verla
 | `03-orig-amazon-kunden.png` | VL 03 | Amazon | Alltagsbeispiel für Co-Occurrence- und Warenkorb-Empfehlungen |
 | `05-orig-notaufnahme.png` | VL 05 | Vorlesungsmaterial / Klinik-Kontext | Einordnung medizinischer Triage-Klassifikation (Case Study) |
 | `06-orig-schwangerschaft-konfusionsmatrix.jpeg` | VL 06 | P. D. Ellis, *The Essential Guide to Effect Sizes* (2010) | Didaktische Erklärung von Fehlern 1. und 2. Art (FP vs. FN) |
-| `06-aws-referenzarchitektur-annotiert.png` | VL 06 | Amazon Web Services (*Fraud Detection Using Machine Learning*, annotiert) | Architekturanalyse produktiver MLOps-Systeme (Inferenz & Drift) |
+| `06-aws-referenzarchitektur-annotiert.png` (+ Basisgrafik `06-orig-aws-referenzarchitektur.png`) | VL 06 | Amazon Web Services (*Fraud Detection Using Machine Learning*, annotiert) | Architekturanalyse produktiver MLOps-Systeme (Inferenz & Drift) |
 | `13-orig-atari-dqn.gif` | VL 13 | DeepMind / Atari 2600 (Mnih et al., 2015) | Analyse von Deep Q-Networks (DQN) auf Rohpixel-Eingaben |
 | `13-orig-alphago.jpg` | VL 13 | DeepMind (Silver et al., 2016/2017) | Analyse von Selbstspiel und Monte-Carlo-Baumsuche (AlphaGo) |
 | `13-orig-wayve-drive.png` | VL 13 | Wayve | Anwendungsbeispiel für autonomes Fahren / Embodied RL |
@@ -95,7 +95,7 @@ Folgende Drittmaterialien stehen unter eigenen offenen, mit `CC BY-SA 4.0` kompa
 - `01-orig-moores-law-owid.png`: Our World in Data (`CC BY 4.0`).
 - `02-orig-john-snow.png`: John Snow, Cholera-Karte Soho (1855, Public Domain).
 - `02-orig-minard.png`: Charles Joseph Minard, Rußlandfeldzug-Karte (1869, Public Domain).
-- `08-malaria-zellraster-original.png` & `08-malaria-blutausstrich-original.jpg`: National Institutes of Health (NIH) / National Library of Medicine, Malaria Cell Images Dataset (Public Domain / CC0).
+- `08-malaria-zellraster-original.png`: National Institutes of Health (NIH) / National Library of Medicine, Malaria Cell Images Dataset (Public Domain / CC0).
 - `11-style-transfer-lindau.jpg` & `11-style-transfer-lindau-book.jpg`: Foto Hafen Lindau von Julian Herzog (Wikimedia Commons, `CC BY 4.0`), kombiniert mit Vincent van Gogh *Sternennacht* (1889, Public Domain).
 - Sämtliche im Kurs verwendeten Datensätze (`datasets/`, `notebooks/`, `examples/`) stehen unter offenen, `CC BY-SA 4.0`-kompatiblen Lizenzen (`Public Domain / CC0`, `CC BY 4.0`, `MIT / Apache-2.0`); es werden **keine `NC`- (Non-Commercial) oder `ND`- (NoDerivatives) Materialien** verwendet.
 

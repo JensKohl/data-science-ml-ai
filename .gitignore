@@ -1,10 +1,17 @@
 .DS_Store
 
-# Raw original materials and temporary extractions (private / large binaries)
+# Raw original materials, private PPTX slide inventories & internal reports
 original_material/
 assets/original/
 research/extracted/
+research/inventory/
+research/pptx-fehler-und-diff-report.md
+research/phase5-1-audit-report.md
 datasets/
+
+# Local secrets & environment files
+.env
+.env.local
 
 # Dependencies
 node_modules/
@@ -22,7 +29,9 @@ web/public/diagrams/
 web/public/figures/
 web/public/notebooks/
 
-# Python caches & virtual environments
+# Python caches, download caches & virtual environments
 __pycache__/
 *.pyc
+*.pyo
 .venv/
+wikimedia_cache/
