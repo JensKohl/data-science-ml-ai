@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 530" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 518" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
   <!-- Background card -->
-  <rect width="920" height="530" rx="12" fill="#f8fafb" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="920" height="518" rx="12" fill="#f8fafb" stroke="#cbd5e1" stroke-width="1.5"/>
 
   <!-- Arrowhead definition -->
   <defs>
@@ -139,7 +139,4 @@
   <text x="66" y="465" font-size="11" font-weight="600" fill="#1e293b">Unüberwachtes Lernen</text>
   <rect x="40" y="478" width="18" height="14" rx="3" fill="#eef6fa" stroke="#156082" stroke-width="1.4"/>
   <text x="66" y="489" font-size="11" font-weight="600" fill="#1e293b">Überwachtes Lernen</text>
-
-  <!-- Footer attribution -->
-  <text x="900" y="522" text-anchor="end" font-size="10" fill="#64748b">Eigene Darstellung nach S. Gröner &amp; S. Heinecke, Kollege KI (2019) · CC BY-SA 4.0</text>
 </svg>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Klassifikation: Entscheidungsgrenzen, Bäume &amp; Ensembles</title>
+  <title>Klassifikation: Entscheidungsgrenzen der sieben Verfahren</title>
   <style>
     :root {
       --bg: #ffffff; --surface: #f4f5f6; --border: #d8dce0; --heading: #333537; --text: #585c60;
@@ -13,7 +13,6 @@
     body { margin: 0; padding: 12px 16px; font-family: system-ui, -apple-system, 'DM Sans', sans-serif;
       background: var(--bg); color: var(--text); font-size: 13.5px; line-height: 1.45; }
 
-    /* Compact Slidev embed mode (fits 336px iframe cleanly with 0px clipping) */
     body.slide-embed { padding: 4px 9px; font-size: 10.6px; overflow: hidden; }
     body.slide-embed .tabs { margin-bottom: 4px; padding-bottom: 3px; gap: 6px; }
     body.slide-embed .tab-btn { padding: 2px 8px; font-size: 10.3px; }
@@ -68,15 +67,13 @@
   </style>
 </head>
 <body>
-  <p class="intro"><strong>Worum geht es?</strong> Vergleichen Sie im ersten Reiter <strong>sieben Klassifikationsverfahren</strong> live auf nicht-linearen Halbmonden sowie auf echten <strong>Krankenhaus-Blutwerten</strong> (Thrombozyten vs. Leukozyten, geschichtete Stichprobe n = 195). Erkunden Sie im zweiten Reiter auf allen <strong>4.412 Patienten</strong>, warum ein tiefer Einzelbaum Zufälle auswendig lernt (Overfitting), während <strong>Random Forest</strong> und <strong>Gradient Boosting</strong> stabil bleiben.</p>
+  <p class="intro"><strong>Worum geht es?</strong> Vergleichen Sie alle <strong>sieben Klassifikationsverfahren</strong> direkt auf nicht-linearen Halbmonden sowie auf echten <strong>Krankenhaus-Blutwerten</strong> (Thrombozyten vs. Leukozyten, geschichtete Stichprobe n = 195). Bei Random Forest und Gradient Boosting läßt sich die Anzahl der Bäume bis auf <strong>1</strong> herunterregeln (Einzelbaum-Baseline).</p>
 
   <div class="tabs">
-    <button id="tab-bnd" class="tab-btn active" type="button">1. Entscheidungsgrenzen (7 Modelle)</button>
-    <button id="tab-ens" class="tab-btn" type="button">2. Baumtiefe &amp; Ensemble-Effekt</button>
+    <button id="tab-bnd" class="tab-btn active" type="button">Entscheidungsgrenzen (7 Modelle)</button>
     <button id="tab-code" class="tab-btn" type="button">Python- / Marimo-Code</button>
   </div>
 
-  <!-- TAB 1: 2D DECISION BOUNDARIES -->
   <div id="view-bnd" class="grid">
     <div class="panel">
       <div class="control">
@@ -101,7 +98,7 @@
 
       <div id="ctrl-param" class="control">
         <label for="p-slider"><span id="p-lbl">Maximale Baumtiefe</span><span id="p-val">4</span></label>
-        <input id="p-slider" type="range" min="1" max="12" step="1" value="4" />
+        <input id="p-slider" type="range" min="1" max="14" step="1" value="4" />
       </div>
 
       <div class="metrics">
@@ -110,56 +107,18 @@
         <div class="metric"><div class="metric-lbl">Test-Log-Loss</div><div id="m-ll" class="metric-val">–</div></div>
         <div class="metric"><div class="metric-lbl">Diagnose</div><div id="m-dg" class="metric-val" style="font-size:11.8px;">–</div></div>
       </div>
-      <p class="note"><strong>Tipp:</strong> Schieben Sie beim <em>Entscheidungsbaum</em> die Tiefe auf <code>12</code> (eckige Rausch-Inseln!) und wechseln Sie danach auf <em>Random Forest</em> oder <em>Krankenhaus 2D</em>!</p>
+      <p class="note"><strong>Tipp:</strong> Schieben Sie beim <em>Entscheidungsbaum</em> die Tiefe auf 12 (eckige Rausch-Inseln!), vergleichen Sie beim <em>Random Forest</em> B = 1 gegen B = 35 und wechseln Sie auf <em>Krankenhaus 2D</em>!</p>
     </div>
 
     <div>
       <div class="plot-wrap">
         <svg class="main" id="svg-bnd" viewBox="0 0 600 262" role="img" aria-label="Zweidimensionale Entscheidungsgrenzen der sieben Klassifikationsverfahren"></svg>
       </div>
-      <div class="out-head">Sichtbarer Output</div>
+      <div class="out-head">Einordnung des gewählten Verfahrens</div>
       <div id="bnd-explain" class="explain-box"></div>
     </div>
   </div>
 
-  <!-- TAB 2: TREE DEPTH & ENSEMBLE CURVES ON REAL 4,412 PATIENTS -->
-  <div id="view-ens" class="grid hidden">
-    <div class="panel">
-      <div class="control">
-        <label for="ens-mode"><span>Experiment auf 4.412 Patienten</span></label>
-        <select id="ens-mode">
-          <option value="depth" selected>A. Baumtiefe max_depth (1 bis 18)</option>
-          <option value="ntrees">B. Anzahl Bäume B (1 bis 200)</option>
-        </select>
-      </div>
-      <div id="ctrl-edepth" class="control">
-        <label for="e-depth"><span>Gewählte Baumtiefe</span><span id="e-depth-val">5</span></label>
-        <input id="e-depth" type="range" min="1" max="18" step="1" value="5" />
-      </div>
-      <div id="ctrl-entrees" class="control hidden">
-        <label for="e-ntrees"><span>Anzahl Bäume im Ensemble</span><span id="e-ntrees-val">50</span></label>
-        <input id="e-ntrees" type="range" min="0" max="12" step="1" value="8" />
-      </div>
-
-      <div class="metrics">
-        <div class="metric"><div class="metric-lbl" id="e-l1">Einzelbaum Train</div><div id="e-v1" class="metric-val">–</div></div>
-        <div class="metric"><div class="metric-lbl" id="e-l2">Einzelbaum Test</div><div id="e-v2" class="metric-val amber">–</div></div>
-        <div class="metric"><div class="metric-lbl" id="e-l3">Random Forest Test</div><div id="e-v3" class="metric-val teal">–</div></div>
-        <div class="metric"><div class="metric-lbl">Mehrheits-Baseline</div><div class="metric-val" style="font-size:12.5px;color:#7c8288;">59,6 %</div></div>
-      </div>
-      <p class="note"><strong>Echtdaten-Befund:</strong> Auf <code>krankenhaus.csv</code> erreicht der Einzelbaum bei Tiefe 18 fast <code>100 %</code> Trainingsgenauigkeit, stürzt im Test aber auf <code>66,1 %</code> ab.</p>
-    </div>
-
-    <div>
-      <div class="plot-wrap">
-        <svg class="main" id="svg-ens" viewBox="0 0 600 262" role="img" aria-label="Trainings- und Testgenauigkeit von Einzelbaum, Random Forest und Gradient Boosting auf dem Krankenhaus-Datensatz"></svg>
-      </div>
-      <div class="out-head">Sichtbarer Output</div>
-      <div id="ens-explain" class="explain-box"></div>
-    </div>
-  </div>
-
-  <!-- TAB 3: CODE -->
   <div id="view-code" class="hidden">
     <div id="code-box" class="code-wrap">Lade Python-/Marimo-Skript …</div>
   </div>
@@ -195,7 +154,6 @@
       return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
     }
 
-    // Dataset 1: Noisy Moons (130 Train, 90 Test)
     const moonsData = (() => {
       const rng = mulberry32(42);
       const pts = [];
@@ -214,7 +172,6 @@
       };
     })();
 
-    // Dataset 2: Real Krankenhaus 2D stratified subsample (Thrombozyten vs. Leukozyten)
     const hospRaw = [[150.0, 4.1, 1], [270.0, 12.5, 1], [262.0, 4.9, 0], [301.0, 7.3, 0], [252.0, 10.6, 0], [152.0, 5.9, 0], [132.0, 5.3, 1], [180.0, 19.2, 1], [244.0, 7.2, 0], [320.0, 10.9, 0], [296.0, 13.8, 0], [486.0, 6.1, 1], [364.0, 8.7, 0], [334.0, 8.7, 1], [324.0, 8.8, 1], [424.0, 17.1, 1], [80.0, 5.7, 1], [54.0, 5.0, 1], [163.0, 9.8, 1], [205.0, 7.0, 0], [154.0, 5.6, 0], [280.0, 18.0, 0], [348.0, 9.5, 0], [470.0, 11.5, 0], [186.0, 9.6, 1], [294.0, 9.1, 0], [115.0, 1.8, 1], [427.0, 9.7, 0], [120.0, 4.0, 1], [106.0, 10.5, 1], [232.0, 5.7, 0], [124.0, 9.0, 1], [251.0, 5.4, 0], [346.0, 13.8, 0], [157.0, 3.3, 0], [288.0, 7.1, 0], [206.0, 19.3, 1], [188.0, 3.2, 1], [140.0, 3.9, 0], [287.0, 8.9, 1], [216.0, 6.1, 0], [224.0, 12.7, 0], [330.0, 7.8, 0], [52.0, 5.5, 1], [122.0, 2.1, 0], [137.0, 1.8, 1], [457.0, 6.1, 1], [253.0, 24.9, 0], [390.0, 5.0, 0], [306.0, 7.0, 0], [130.0, 3.9, 1], [175.0, 11.4, 0], [158.0, 1.6, 0], [302.0, 5.0, 0], [450.0, 10.8, 1], [273.0, 6.0, 0], [310.0, 7.6, 1], [86.0, 4.9, 1], [272.0, 7.0, 0], [402.0, 10.4, 1], [210.0, 6.6, 0], [234.0, 8.2, 0], [216.0, 6.0, 0], [336.0, 7.9, 1], [183.0, 4.9, 0], [572.0, 10.8, 1], [225.0, 6.3, 0], [120.0, 8.4, 0], [259.0, 9.1, 0], [169.0, 8.2, 1], [284.0, 12.7, 1], [31.0, 16.5, 1], [263.0, 5.7, 0], [238.0, 7.1, 0], [227.0, 7.8, 0], [229.0, 8.3, 0], [152.0, 5.1, 0], [159.0, 16.1, 1], [229.0, 8.0, 0], [342.0, 6.2, 0], [329.0, 10.5, 0], [118.0, 6.1, 1], [305.0, 13.2, 0], [441.0, 15.4, 1], [397.0, 17.3, 1], [238.0, 9.2, 1], [287.0, 8.3, 0], [50.0, 5.5, 1], [159.0, 8.9, 0], [258.0, 18.4, 1], [253.0, 8.0, 0], [366.0, 5.2, 0], [228.0, 5.5, 0], [236.0, 8.9, 0], [230.0, 5.7, 0], [414.0, 16.1, 1], [309.0, 15.3, 1], [320.0, 14.6, 0], [249.0, 6.7, 1], [65.0, 6.1, 1], [316.0, 8.5, 1], [109.0, 4.3, 0], [472.0, 5.0, 0], [73.0, 11.5, 0], [50.0, 2.5, 1], [349.0, 5.4, 1], [495.0, 10.3, 0], [395.0, 6.8, 0], [64.0, 6.0, 1], [250.0, 7.2, 0], [145.0, 7.4, 0], [207.0, 12.0, 1], [249.0, 14.0, 1], [370.0, 5.7, 0], [103.0, 4.0, 0], [186.0, 7.9, 0], [176.0, 6.1, 0], [90.0, 7.4, 1], [402.0, 7.0, 0], [219.0, 9.7, 1], [309.0, 5.1, 0], [214.0, 3.2, 0], [236.0, 17.1, 0], [150.0, 21.4, 1], [320.0, 7.3, 0], [273.0, 10.3, 1], [219.0, 6.4, 0], [117.0, 21.4, 1], [200.0, 11.8, 1], [44.0, 6.3, 0], [122.0, 6.5, 0], [383.0, 11.8, 0], [169.0, 8.1, 0], [314.0, 8.2, 0], [226.0, 7.3, 1], [63.0, 7.5, 1], [284.0, 6.7, 0], [123.0, 5.0, 0], [277.0, 4.3, 0], [258.0, 6.1, 0], [408.0, 10.7, 1], [488.0, 10.9, 0], [434.0, 12.5, 0], [210.0, 5.0, 1], [15.0, 4.4, 1], [90.0, 1.7, 0], [41.0, 5.5, 1], [303.0, 17.6, 0], [328.0, 10.3, 0], [288.0, 4.3, 0], [292.0, 11.1, 0], [134.0, 10.2, 0], [90.0, 5.4, 1], [221.0, 12.1, 1], [145.0, 11.3, 1], [433.0, 9.1, 1], [321.0, 5.1, 1], [92.0, 3.0, 1], [33.0, 3.5, 1], [216.0, 10.5, 1], [212.0, 6.1, 0], [131.0, 2.8, 1], [284.0, 7.0, 0], [400.0, 15.7, 0], [345.0, 6.0, 0], [301.0, 11.3, 0], [169.0, 2.8, 0], [278.0, 5.9, 0], [286.0, 10.1, 0], [284.0, 15.5, 0], [392.0, 7.1, 0], [238.0, 12.7, 1], [315.0, 9.7, 0], [196.0, 5.9, 0], [208.0, 4.7, 1], [291.0, 9.8, 0], [392.0, 4.6, 0], [211.0, 13.7, 1], [279.0, 8.3, 0], [315.0, 8.4, 0], [254.0, 5.8, 0], [182.0, 11.1, 1], [38.0, 1.1, 1], [434.0, 8.5, 0], [218.0, 5.8, 1], [257.0, 9.3, 0], [153.0, 7.3, 1], [372.0, 15.5, 0], [171.0, 4.2, 0], [224.0, 6.9, 0], [280.0, 5.4, 0], [215.0, 9.7, 0], [247.0, 12.5, 1], [297.0, 7.2, 1], [303.0, 6.4, 0]];
     const hospData = {
       train: hospRaw.slice(0, 125),
@@ -294,10 +251,6 @@
       };
     }
 
-    // RBF-Kernel-Approximation im Browser: L2-regularisierte Kernel-Logistische-Regression auf der
-    // RBF-Gram-Matrix K_ij = exp(-gamma * ||x_i - x_j||^2). Sie bildet die glatte nicht-lineare
-    // Entscheidungsgrenze einer RBF-SVM ohne aufwendigen QP/SMO-Löser direkt interaktiv nach
-    // (im Python-/Marimo-Skript läuft die echte sklearn.svm.SVC mit RBF-Kernel).
     function fitRBF(train, gamma) {
       const sc = standardizeFit(train);
       const X = train.map(p => sc.tr(p));
@@ -380,7 +333,7 @@
       const trees = [];
       for (let t = 0; t < nTrees; t++) {
         const boot = Array.from({ length: train.length }, () => train[Math.floor(rng() * train.length)]);
-        trees.push(buildCART(boot, 0, 4, rng, true));
+        trees.push(buildCART(boot, 0, 5, rng, true));
       }
       return pt => {
         let s = 0;
@@ -452,34 +405,34 @@
 
     const EXPLAIN = {
       logreg: {
-        head: '<strong>Logistische Regression:</strong> Schickt die lineare Summe <code>z = w₁x₁ + w₂x₂ + b</code> durch die Sigmoid-Kurve <code>σ(z)</code> → gerade Trennlinie bei <code>p = 0,5</code>.',
-        plus: 'Sehr schnell, liefert gut kalibrierte Wahrscheinlichkeiten und direkt lesbare Gewichte.',
+        head: '<strong>Logistische Regression:</strong> Schickt die lineare Summe z = w₁x₁ + w₂x₂ + b durch die Sigmoid-Kurve σ(z) → gerade Trennlinie bei p = 0,50.',
+        plus: 'Sehr schnell, liefert gut kalibrierte Wahrscheinlichkeiten und direkt ablesbare Wirkrichtungen.',
         minus: 'Kann nur eine <strong>einzige Gerade</strong> ziehen (Underfitting bei Bögen oder U-förmigen Blutwerten).'
       },
       gnb: {
-        head: '<strong>Gaussian Naive Bayes:</strong> Schätzt pro Klasse Mittelwert und Streuung jedes Merkmals unabhängig voneinander (Satz von Bayes).',
-        plus: 'Extrem schnell, kommt mit sehr kleinen Trainingsmengen und vielen Spalten zurecht.',
-        minus: 'Nimmt an, daß Merkmale unabhängig sind; korrelierte Blutwerte verschlechtern die Schätzung.'
+        head: '<strong>Gaussian Naive Bayes:</strong> Schätzt pro Klasse Mittelwert und Streuung jeder Spalte getrennt nach dem Satz von Bayes.',
+        plus: 'Sehr schnell, keine Skalierung nötig, stark bei wenig Trainingsdaten und Textklassifikation.',
+        minus: 'Rechnet Spalten als unabhängig; korrelierte Blutwerte verschlechtern die Schätzung.'
       },
       knn: {
         head: '<strong>k-NN-Klassifikator:</strong> Fragt die <em>k</em> nächstgelegenen Trainingspunkte im standardisierten Raum per Mehrheitswahl ab.',
-        plus: 'Keinerlei Annahme über die Form der Grenze; paßt sich lokalen Kurven sofort an.',
+        plus: 'Keine feste Kurvenform nötig; paßt sich lokalen Gruppen flexibel an.',
         minus: 'Zwingend auf <code>StandardScaler</code> angewiesen; bei kleinem <em>k</em> empfindlich gegen Rauschen.'
       },
       svm: {
-        head: '<strong>SVM mit RBF-Kernel (Browser-Approximation):</strong> Legt über den RBF-Kernel eine glatte nicht-lineare Trennlinie (im Browser als L2-regularisierte Kernel-Logistische-Regression angenähert; im Python-Code als echte <code>SVC(kernel="rbf")</code> mit maximalem Sicherheitsabstand).',
-        plus: 'Hervorragende glatte Entscheidungsgrenzen auf kleinen bis mittleren Datensätzen.',
-        minus: 'Skalierungspflicht, aufwendigeres Hyperparameter-Tuning (<code>C</code>, <code>γ</code>) und langsam bei sehr großem <em>n</em>.'
+        head: '<strong>SVM mit RBF-Kernel (Browser-Approximation):</strong> Legt über den RBF-Kernel eine glatte nicht-lineare Trennlinie (im Browser als L2-regularisierte Kernel-Logistische-Regression angenähert; im Python-Skript echte <code>SVC(kernel="rbf")</code>).',
+        plus: 'Sehr präzise, glatte Entscheidungsgrenzen auf kleinen bis mittelgroßen Datensätzen.',
+        minus: 'Skalierungspflicht, Tuning von C und γ nötig, langsam bei sehr vielen Zeilen.'
       },
       tree: {
         head: '<strong>Entscheidungsbaum (CART):</strong> Teilt den Raum durch achsenparallele <em>Wenn-Dann</em>-Fragen (Gini-Reinheit) in rechteckige Regionen.',
-        plus: 'Keine Skalierung nötig, leicht als Regelbaum lesbar, erkennt Schwellenwerte automatisch.',
+        plus: 'Keine Skalierung nötig, als Regelbaum leicht lesbar, erkennt Schwellenwerte automatisch.',
         minus: 'Große Tiefe zerschneidet Rauschpunkte in winzige Rechteck-Inseln (starkes <strong>Overfitting</strong>!).'
       },
       rf: {
-        head: '<strong>Random Forest (Bagging):</strong> Viele unabhängige Bäume auf Bootstrap-Stichproben + Zufalls-Merkmalen stimmen demokratisch ab.',
+        head: '<strong>Random Forest (Bagging):</strong> Viele unabhängige Bäume auf Bootstrap-Stichproben und Zufalls-Merkmalen stimmen gleichgewichtet ab.',
         plus: 'Glättet die Rausch-Inseln des Einzelbaums weg (senkt Varianz), kaum Tuning nötig, sehr robust.',
-        minus: 'Nicht mehr als ein einzelner kleiner Baum ablesbar (Erklärung über Feature Importance / SHAP).'
+        minus: 'Nicht mehr als einzelner kleiner Regelbaum ablesbar (Interpretation über Feature Importance / SHAP).'
       },
       gb: {
         head: '<strong>Gradient Boosting (XGBoost / HistGradientBoosting):</strong> Flache Bäume lernen <em>nacheinander</em> gezielt die Restfehler ihrer Vorgänger.',
@@ -491,11 +444,11 @@
     const PARAM_SPEC = {
       logreg: { lbl: 'Regularisierung C (Invers)', min: 0.2, max: 5.0, step: 0.2, val: 1.4, hide: false },
       gnb:    { lbl: 'Keine Hyperparameter nötig', min: 1, max: 1, step: 1, val: 1, hide: true },
-      knn:    { lbl: 'Anzahl Nachbarn k', min: 1, max: 21, step: 2, val: 7, hide: false },
-      svm:    { lbl: 'Kernel-Schärfe γ (RBF)', min: 0.3, max: 4.0, step: 0.1, val: 1.3, hide: false },
-      tree:   { lbl: 'Maximale Baumtiefe', min: 1, max: 12, step: 1, val: 4, hide: false },
-      rf:     { lbl: 'Anzahl Bäume im Wald B', min: 3, max: 45, step: 2, val: 25, hide: false },
-      gb:     { lbl: 'Anzahl Boosting-Schritte M', min: 2, max: 40, step: 2, val: 18, hide: false }
+      knn:    { lbl: 'Anzahl Nachbarn k', min: 1, max: 25, step: 2, val: 7, hide: false },
+      svm:    { lbl: 'Kernel-Schärfe γ (RBF)', min: 0.2, max: 4.0, step: 0.2, val: 1.2, hide: false },
+      tree:   { lbl: 'Maximale Baumtiefe', min: 1, max: 14, step: 1, val: 4, hide: false },
+      rf:     { lbl: 'Anzahl Bäume im Wald B', min: 1, max: 50, step: 1, val: 25, hide: false },
+      gb:     { lbl: 'Anzahl Boosting-Schritte M', min: 1, max: 50, step: 1, val: 18, hide: false }
     };
 
     const dsSel = document.getElementById('ds-sel');
@@ -641,123 +594,16 @@
     dsSel.addEventListener('change', updateBoundary);
     pSlider.addEventListener('input', updateBoundary);
 
-    // ---------- TAB 2: REAL 4,412-PATIENT DEPTH & ENSEMBLE CURVES ----------
-    const DEPTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
-    const DT_TR = [68.8, 71.7, 73.3, 74.7, 75.6, 77.7, 80.2, 82.7, 85.9, 88.2, 90.4, 92.8, 94.9, 96.4, 98.0, 99.0, 99.6, 99.8];
-    const DT_TE = [69.2, 71.0, 73.0, 73.0, 73.9, 72.9, 72.2, 72.2, 70.1, 69.6, 68.4, 68.4, 66.7, 67.3, 66.9, 66.5, 66.3, 66.1];
-    const RF_D_TE = [66.8, 72.4, 73.3, 73.9, 74.5, 75.3, 75.4, 75.1, 75.0, 76.1, 76.5, 76.4, 75.9, 76.7, 76.0, 76.6, 76.8, 76.7];
-    const N_LIST = [1, 2, 3, 5, 8, 12, 20, 35, 50, 75, 100, 150, 200];
-    const RF_N_TE = [63.9, 66.7, 68.4, 70.5, 72.6, 73.9, 74.7, 74.5, 75.9, 76.0, 76.2, 76.2, 76.0];
-    const GB_N_TE = [59.6, 59.6, 59.6, 69.6, 71.6, 73.6, 73.8, 74.4, 75.4, 75.7, 75.4, 75.5, 75.5];
-
-    const ensMode = document.getElementById('ens-mode');
-    const eDepth = document.getElementById('e-depth');
-    const eNtrees = document.getElementById('e-ntrees');
-
-    function drawEnsembleTab() {
-      const mode = ensMode.value;
-      document.getElementById('ctrl-edepth').classList.toggle('hidden', mode !== 'depth');
-      document.getElementById('ctrl-entrees').classList.toggle('hidden', mode === 'depth');
-
-      const svg = document.getElementById('svg-ens');
-      svg.innerHTML = '';
-      const X0 = 52, X1 = 582, Y0 = 20, Y1 = 228;
-      const YMIN = 56, YMAX = 102;
-      const sy = v => Y1 - ((v - YMIN) / (YMAX - YMIN)) * (Y1 - Y0);
-
-      for (const yv of [60, 70, 80, 90, 100]) {
-        el('line', { x1: X0, x2: X1, y1: sy(yv), y2: sy(yv), stroke: '#eaedf0' }, svg);
-        el('text', { x: X0 - 7, y: sy(yv) + 3.5, 'text-anchor': 'end', 'font-size': 9.5, fill: '#7c8288' }, svg, yv + ' %');
-      }
-      el('line', { x1: X0, x2: X1, y1: sy(59.6), y2: sy(59.6), stroke: '#9aa1a9', 'stroke-dasharray': '4,3' }, svg);
-
-      if (mode === 'depth') {
-        const idx = parseInt(eDepth.value, 10) - 1;
-        const dCur = DEPTHS[idx];
-        document.getElementById('e-depth-val').textContent = dCur;
-        document.getElementById('e-l1').textContent = 'Einzelbaum Train';
-        document.getElementById('e-l2').textContent = 'Einzelbaum Test';
-        document.getElementById('e-l3').textContent = 'Random Forest Test';
-        document.getElementById('e-v1').textContent = fmt(DT_TR[idx]) + ' %';
-        document.getElementById('e-v2').textContent = fmt(DT_TE[idx]) + ' %';
-        document.getElementById('e-v3').textContent = fmt(RF_D_TE[idx]) + ' %';
-
-        const sx = i => X0 + (i / (DEPTHS.length - 1)) * (X1 - X0);
-        const poly = (arr, col, dash) => el('polyline', {
-          points: arr.map((v, i) => `${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' '),
-          fill: 'none', stroke: col, 'stroke-width': 2.4, ...(dash ? { 'stroke-dasharray': dash } : {})
-        }, svg);
-        poly(DT_TR, '#c0483a');
-        poly(DT_TE, '#2c5f76');
-        poly(RF_D_TE, '#2c7a6b', '5,3');
-
-        el('line', { x1: sx(idx), x2: sx(idx), y1: Y0, y2: Y1, stroke: '#b8732a', 'stroke-dasharray': '3,2' }, svg);
-        el('circle', { cx: sx(idx), cy: sy(DT_TR[idx]), r: 5, fill: '#c0483a', stroke: '#fff', 'stroke-width': 1.3 }, svg);
-        el('circle', { cx: sx(idx), cy: sy(DT_TE[idx]), r: 5, fill: '#2c5f76', stroke: '#fff', 'stroke-width': 1.3 }, svg);
-        el('circle', { cx: sx(idx), cy: sy(RF_D_TE[idx]), r: 5, fill: '#2c7a6b', stroke: '#fff', 'stroke-width': 1.3 }, svg);
-
-        [1, 3, 5, 8, 11, 14, 18].forEach(d => {
-          el('text', { x: sx(d - 1), y: Y1 + 14, 'text-anchor': 'middle', 'font-size': 9.5, fill: '#585c60' }, svg, d);
-        });
-        el('text', { x: (X0 + X1) / 2, y: 254, 'text-anchor': 'middle', 'font-size': 10.6, 'font-weight': '600', fill: '#333537' }, svg,
-          'Maximale Baumtiefe max_depth (echter Krankenhaus-Datensatz, n = 4.412)');
-
-        document.getElementById('ens-explain').innerHTML =
-          `<div><strong>Tiefe ${dCur} auf 4.412 Patienten:</strong> Ab Tiefe 5 öffnet sich die Overfitting-Schere beim Einzelbaum weit (Rot = Training, Blau = Test), während der <strong>Random Forest (Grün)</strong> auch mit tiefen Bäumen stabil bei ~76,5 % bleibt!</div>` +
-          `<div class="pm-row"><div><span class="pm-plus">+</span> <strong>Optimum Einzelbaum (Tiefe 5):</strong> 73,9 % Test-Genauigkeit statt 66,1 % ungebremst.</div>` +
-          `<div><span class="pm-minus">−</span> <strong>Tiefe ≥ 12:</strong> Der Einzelbaum lernt einzelne Labor-Zufälle auswendig.</div></div>`;
-      } else {
-        const idx = parseInt(eNtrees.value, 10);
-        const bCur = N_LIST[idx];
-        document.getElementById('e-ntrees-val').textContent = bCur;
-        document.getElementById('e-l1').textContent = 'Random Forest Test';
-        document.getElementById('e-l2').textContent = 'Gradient Boost Test';
-        document.getElementById('e-l3').textContent = 'Gewinn ggü. 1 Baum';
-        document.getElementById('e-v1').textContent = fmt(RF_N_TE[idx]) + ' %';
-        document.getElementById('e-v2').textContent = fmt(GB_N_TE[idx]) + ' %';
-        document.getElementById('e-v3').textContent = '+' + fmt(RF_N_TE[idx] - RF_N_TE[0]) + ' %-Pkt.';
-
-        const sx = i => X0 + (i / (N_LIST.length - 1)) * (X1 - X0);
-        const poly = (arr, col, dash) => el('polyline', {
-          points: arr.map((v, i) => `${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' '),
-          fill: 'none', stroke: col, 'stroke-width': 2.5, ...(dash ? { 'stroke-dasharray': dash } : {})
-        }, svg);
-        poly(RF_N_TE, '#2c7a6b');
-        poly(GB_N_TE, '#2c5f76', '5,3');
-
-        el('line', { x1: sx(idx), x2: sx(idx), y1: Y0, y2: Y1, stroke: '#b8732a', 'stroke-dasharray': '3,2' }, svg);
-        el('circle', { cx: sx(idx), cy: sy(RF_N_TE[idx]), r: 5.2, fill: '#2c7a6b', stroke: '#fff', 'stroke-width': 1.3 }, svg);
-        el('circle', { cx: sx(idx), cy: sy(GB_N_TE[idx]), r: 5.2, fill: '#2c5f76', stroke: '#fff', 'stroke-width': 1.3 }, svg);
-
-        N_LIST.forEach((n, i) => {
-          if (i % 2 === 0 || i === N_LIST.length - 1)
-            el('text', { x: sx(i), y: Y1 + 14, 'text-anchor': 'middle', 'font-size': 9.4, fill: '#585c60' }, svg, n);
-        });
-        el('text', { x: (X0 + X1) / 2, y: 254, 'text-anchor': 'middle', 'font-size': 10.6, 'font-weight': '600', fill: '#333537' }, svg,
-          'Anzahl Bäume B im Ensemble (Grün = Random Forest Test, Blau = Gradient Boosting Test)');
-
-        document.getElementById('ens-explain').innerHTML =
-          `<div><strong>Weisheit der Vielen (${bCur} Bäume):</strong> Ein einzelner Zufallsbaum startet bei nur <code>63,9 %</code> Test-Genauigkeit; schon 50 bis 100 abgestimmte Bäume heben den Testwert auf <strong>76,0 %</strong>!</div>` +
-          `<div class="pm-row"><div><span class="pm-plus">+</span> <strong>Random Forest:</strong> Mehr Bäume erzeugen kein Overfitting, sondern glätten die Varianz.</div>` +
-          `<div><span class="pm-minus">−</span> <strong>Abnehmender Grenznutzen:</strong> Ab ca. 100 Bäumen flacht der Genauigkeitsgewinn ab.</div></div>`;
-      }
-    }
-
-    ensMode.addEventListener('change', drawEnsembleTab);
-    eDepth.addEventListener('input', drawEnsembleTab);
-    eNtrees.addEventListener('input', drawEnsembleTab);
-
-    const tabs = [['tab-bnd', 'view-bnd'], ['tab-ens', 'view-ens'], ['tab-code', 'view-code']];
-    let codeLoaded = false, ensReady = false;
+    const tabs = [['tab-bnd', 'view-bnd'], ['tab-code', 'view-code']];
+    let codeLoaded = false;
     tabs.forEach(([tid, vid]) => document.getElementById(tid).addEventListener('click', async () => {
       tabs.forEach(([t, v]) => {
         document.getElementById(t).classList.toggle('active', t === tid);
         document.getElementById(v).classList.toggle('hidden', v !== vid);
       });
-      if (tid === 'tab-ens' && !ensReady) { ensReady = true; drawEnsembleTab(); }
       if (tid === 'tab-code' && !codeLoaded) {
         try {
-          const res = await fetch('../../notebooks/marimo/05_klassifikation_grenzen_baeume.py');
+          const res = await fetch('../../notebooks/marimo/05_klassifikation_entscheidungsgrenzen.py');
           document.getElementById('code-box').textContent = res.ok ? await res.text() : '# Python-Datei nicht gefunden.';
           codeLoaded = true;
         } catch {

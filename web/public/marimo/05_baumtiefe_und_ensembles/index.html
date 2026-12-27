@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baumtiefe &amp; Ensemble-Effekt auf 4.412 Krankenhaus-Patienten</title>
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f4f5f6; --border: #d8dce0; --heading: #333537; --text: #585c60;
+      --muted: #7c8288; --accent: #2c5f76; --teal: #2c7a6b; --amber: #b8732a; --warn: #c0483a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px 16px; font-family: system-ui, -apple-system, 'DM Sans', sans-serif;
+      background: var(--bg); color: var(--text); font-size: 13.5px; line-height: 1.45; }
+
+    body.slide-embed { padding: 4px 9px; font-size: 10.6px; overflow: hidden; }
+    body.slide-embed .tabs { margin-bottom: 4px; padding-bottom: 3px; gap: 6px; }
+    body.slide-embed .tab-btn { padding: 2px 8px; font-size: 10.3px; }
+    body.slide-embed #tab-code, body.slide-embed .intro, body.slide-embed .note { display: none; }
+    body.slide-embed .grid { grid-template-columns: 268px 1fr; gap: 9px; align-items: start; }
+    body.slide-embed .panel { padding: 5px 7px; }
+    body.slide-embed .control { margin-bottom: 3px; }
+    body.slide-embed .control label { font-size: 9.9px; margin-bottom: 1px; }
+    body.slide-embed select { padding: 2px 5px; font-size: 10.1px; }
+    body.slide-embed .metrics { grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 3px; }
+    body.slide-embed .metric { padding: 2px 5px; }
+    body.slide-embed .metric-lbl { font-size: 8.1px; }
+    body.slide-embed .metric-val { font-size: 10.8px !important; line-height: 1.16; }
+    body.slide-embed .plot-wrap { padding: 3px 6px; }
+    body.slide-embed svg.main { max-height: 158px; width: 100%; margin: 0 auto; }
+    body.slide-embed .explain-box { margin-top: 4px; padding: 4px 7px; font-size: 9.3px; line-height: 1.22; }
+    body.slide-embed .explain-box .pm-row { gap: 8px; margin-top: 2px; font-size: 9.1px; line-height: 1.2; }
+    body.slide-embed .out-head { margin-top: 3px; font-size: 8.6px; }
+
+    .intro { margin: 0 0 10px; color: var(--heading); font-size: 13px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; flex-wrap: wrap; }
+    .tab-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface);
+      color: var(--heading); font-weight: 600; font-size: 12.5px; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .grid { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 740px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .control { margin-bottom: 8px; }
+    .control label { display: flex; justify-content: space-between; font-size: 12.1px; font-weight: 600; color: var(--heading); margin-bottom: 3px; }
+    select { width: 100%; padding: 5px 7px; border: 1px solid var(--border); border-radius: 5px; background: #fff;
+      color: var(--heading); font-size: 12.2px; font-weight: 600; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .metric { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+    .metric-lbl { font-size: 9.8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric-val { font-size: 14.5px; font-weight: 700; color: var(--heading); }
+    .metric-val.amber { color: var(--amber); }
+    .metric-val.teal { color: var(--teal); }
+    .plot-wrap { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+    svg { width: 100%; height: auto; display: block; }
+    .explain-box { margin-top: 4px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 7px; padding: 8px 11px; font-size: 12.1px; color: var(--heading); }
+    .out-head { margin-top: 9px; font-size: 10.6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+    .explain-box .pm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 5px; font-size: 11.6px; color: var(--text); }
+    .pm-plus { color: var(--teal); font-weight: 700; }
+    .pm-minus { color: var(--amber); font-weight: 700; }
+    .note { margin-top: 8px; font-size: 11.3px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .code-wrap { background: #1c1f23; color: #e6edf3; border-radius: 8px; padding: 14px; max-height: 460px; overflow: auto;
+      font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.55; white-space: pre; }
+  </style>
+</head>
+<body>
+  <p class="intro"><strong>Worum geht es?</strong> Erkunden Sie auf allen <strong>4.412 Patienten</strong> von <code>krankenhaus.csv</code>, wie ein einzelner tiefer Entscheidungsbaum ins Overfitting kippt (<strong>Modus A</strong>) und wie <strong>Random Forest</strong> sowie <strong>Gradient Boosting</strong> ab B = 1 Einzelbaum durch die Kombination vieler Bäume stabil generalisieren (<strong>Modus B</strong>).</p>
+
+  <div class="tabs">
+    <button id="tab-ens" class="tab-btn active" type="button">Baumtiefe &amp; Ensemble-Effekt</button>
+    <button id="tab-code" class="tab-btn" type="button">Python- / Marimo-Code</button>
+  </div>
+
+  <div id="view-ens" class="grid">
+    <div class="panel">
+      <div class="control">
+        <label for="ens-mode"><span>Experiment auf 4.412 Patienten</span></label>
+        <select id="ens-mode">
+          <option value="depth" selected>A. Baumtiefe max_depth (1 bis 20)</option>
+          <option value="ntrees">B. Anzahl Bäume B (1 bis 200)</option>
+        </select>
+      </div>
+      <div id="ctrl-edepth" class="control">
+        <label for="e-depth"><span>Gewählte Baumtiefe</span><span id="e-depth-val">5</span></label>
+        <input id="e-depth" type="range" min="1" max="20" step="1" value="5" />
+      </div>
+      <div id="ctrl-entrees" class="control hidden">
+        <label for="e-ntrees"><span>Anzahl Bäume im Ensemble</span><span id="e-ntrees-val">50</span></label>
+        <input id="e-ntrees" type="range" min="0" max="12" step="1" value="8" />
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="metric-lbl" id="e-l1">Einzelbaum Train</div><div id="e-v1" class="metric-val">–</div></div>
+        <div class="metric"><div class="metric-lbl" id="e-l2">Einzelbaum Test</div><div id="e-v2" class="metric-val amber">–</div></div>
+        <div class="metric"><div class="metric-lbl" id="e-l3">Random Forest Test</div><div id="e-v3" class="metric-val teal">–</div></div>
+        <div class="metric"><div class="metric-lbl">Mehrheits-Baseline</div><div class="metric-val" style="font-size:12.5px;color:#7c8288;">59,6 %</div></div>
+      </div>
+      <p class="note"><strong>Echtdaten-Befund:</strong> Auf <code>krankenhaus.csv</code> erreicht der Einzelbaum bei Tiefe 20 exakt 100,0 % Trainingsgenauigkeit, stürzt im Test aber auf 66,1 % ab.</p>
+    </div>
+
+    <div>
+      <div class="plot-wrap">
+        <svg class="main" id="svg-ens" viewBox="0 0 600 266" role="img" aria-label="Trainings- und Testgenauigkeit von Einzelbaum, Random Forest und Gradient Boosting auf dem Krankenhaus-Datensatz"></svg>
+      </div>
+      <div class="out-head">Befund auf den 1.324 Testpatienten</div>
+      <div id="ens-explain" class="explain-box"></div>
+    </div>
+  </div>
+
+  <div id="view-code" class="hidden">
+    <div id="code-box" class="code-wrap">Lade Python-/Marimo-Skript …</div>
+  </div>
+
+  <script>
+    if (window.location.search.includes('embed=slide')) {
+      document.body.classList.add('slide-embed');
+    }
+
+    const NS = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs, parent, text) {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+      if (text !== undefined) n.textContent = text;
+      if (parent) parent.appendChild(n);
+      return n;
+    }
+    const fmt = (v, d = 1) => Number(v).toFixed(d).replace('.', ',');
+
+    // Exakt reproduzierte Kurven auf datasets/krankenhaus.csv (70/30, stratify=y, random_state=42)
+    const DEPTHS  = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+    const DT_TR   = [68.8, 71.7, 73.3, 74.7, 75.6, 77.7, 80.2, 82.7, 85.9, 88.2, 90.4, 92.8, 94.9, 96.4, 98.0, 99.0, 99.6, 99.8, 99.9, 100.0];
+    const DT_TE   = [69.2, 71.0, 73.0, 73.0, 73.9, 72.9, 72.2, 72.2, 70.1, 69.6, 68.4, 68.4, 66.7, 67.3, 66.9, 66.5, 66.3, 66.1, 66.2, 66.1];
+    const RF_D_TE = [66.8, 72.4, 73.3, 73.9, 74.5, 75.3, 75.4, 75.1, 75.0, 76.1, 76.5, 76.4, 75.9, 76.7, 76.0, 76.6, 76.8, 76.7, 76.4, 76.4];
+
+    const N_LIST  = [1, 2, 3, 5, 8, 12, 20, 35, 50, 75, 100, 150, 200];
+    const RF_N_TE = [63.9, 66.7, 68.4, 70.5, 72.6, 73.9, 74.7, 74.5, 75.9, 76.0, 76.2, 76.2, 76.0];
+    const GB_N_TE = [59.6, 59.6, 59.6, 68.0, 71.3, 73.5, 73.5, 74.2, 75.0, 75.4, 75.8, 75.8, 75.8];
+
+    const ensMode = document.getElementById('ens-mode');
+    const eDepth = document.getElementById('e-depth');
+    const eNtrees = document.getElementById('e-ntrees');
+
+    function drawLegend(svg, items, xRight, yTop) {
+      const h = items.length * 15 + 8;
+      const w = 166;
+      const x0 = xRight - w;
+      el('rect', { x: x0, y: yTop, width: w, height: h, rx: 5, fill: 'rgba(255,255,255,0.93)', stroke: '#d8dce0' }, svg);
+      items.forEach((it, i) => {
+        const y = yTop + 12 + i * 15;
+        el('line', {
+          x1: x0 + 8, x2: x0 + 26, y1: y - 3, y2: y - 3,
+          stroke: it.col, 'stroke-width': 2.4, ...(it.dash ? { 'stroke-dasharray': it.dash } : {})
+        }, svg);
+        el('text', { x: x0 + 32, y: y, 'font-size': 9.2, 'font-weight': '600', fill: '#333537' }, svg, it.lbl);
+      });
+    }
+
+    function drawEnsembleTab() {
+      const mode = ensMode.value;
+      document.getElementById('ctrl-edepth').classList.toggle('hidden', mode !== 'depth');
+      document.getElementById('ctrl-entrees').classList.toggle('hidden', mode === 'depth');
+
+      const svg = document.getElementById('svg-ens');
+      svg.innerHTML = '';
+      const X0 = 52, X1 = 582, Y0 = 18, Y1 = 230;
+      const YMIN = mode === 'depth' ? 56 : 56;
+      const YMAX = mode === 'depth' ? 103 : 80;
+      const sy = v => Y1 - ((v - YMIN) / (YMAX - YMIN)) * (Y1 - Y0);
+
+      const yTicks = mode === 'depth' ? [60, 70, 80, 90, 100] : [60, 65, 70, 75, 80];
+      for (const yv of yTicks) {
+        el('line', { x1: X0, x2: X1, y1: sy(yv), y2: sy(yv), stroke: '#eaedf0' }, svg);
+        el('text', { x: X0 - 7, y: sy(yv) + 3.5, 'text-anchor': 'end', 'font-size': 9.5, fill: '#7c8288' }, svg, yv + ' %');
+      }
+      el('line', { x1: X0, x2: X1, y1: sy(59.6), y2: sy(59.6), stroke: '#9aa1a9', 'stroke-dasharray': '4,3' }, svg);
+
+      if (mode === 'depth') {
+        const idx = parseInt(eDepth.value, 10) - 1;
+        const dCur = DEPTHS[idx];
+        document.getElementById('e-depth-val').textContent = dCur;
+        document.getElementById('e-l1').textContent = 'Einzelbaum Train';
+        document.getElementById('e-l2').textContent = 'Einzelbaum Test';
+        document.getElementById('e-l3').textContent = 'Random Forest Test';
+        document.getElementById('e-v1').textContent = fmt(DT_TR[idx]) + ' %';
+        document.getElementById('e-v2').textContent = fmt(DT_TE[idx]) + ' %';
+        document.getElementById('e-v3').textContent = fmt(RF_D_TE[idx]) + ' %';
+
+        const sx = i => X0 + (i / (DEPTHS.length - 1)) * (X1 - X0);
+        const poly = (arr, col, dash) => el('polyline', {
+          points: arr.map((v, i) => `${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' '),
+          fill: 'none', stroke: col, 'stroke-width': 2.4, ...(dash ? { 'stroke-dasharray': dash } : {})
+        }, svg);
+        poly(DT_TR, '#c0483a');
+        poly(DT_TE, '#2c5f76');
+        poly(RF_D_TE, '#2c7a6b', '5,3');
+
+        el('line', { x1: sx(idx), x2: sx(idx), y1: Y0, y2: Y1, stroke: '#b8732a', 'stroke-dasharray': '3,2' }, svg);
+        el('circle', { cx: sx(idx), cy: sy(DT_TR[idx]), r: 5, fill: '#c0483a', stroke: '#fff', 'stroke-width': 1.3 }, svg);
+        el('circle', { cx: sx(idx), cy: sy(DT_TE[idx]), r: 5, fill: '#2c5f76', stroke: '#fff', 'stroke-width': 1.3 }, svg);
+        el('circle', { cx: sx(idx), cy: sy(RF_D_TE[idx]), r: 5, fill: '#2c7a6b', stroke: '#fff', 'stroke-width': 1.3 }, svg);
+
+        [1, 3, 5, 8, 11, 14, 17, 20].forEach(d => {
+          el('text', { x: sx(d - 1), y: Y1 + 14, 'text-anchor': 'middle', 'font-size': 9.5, fill: '#585c60' }, svg, d);
+        });
+        el('text', { x: (X0 + X1) / 2, y: 258, 'text-anchor': 'middle', 'font-size': 10.6, 'font-weight': '600', fill: '#333537' }, svg,
+          'Maximale Baumtiefe max_depth (echter Krankenhaus-Datensatz, n = 4.412)');
+
+        drawLegend(svg, [
+          { col: '#c0483a', lbl: 'Einzelbaum Train' },
+          { col: '#2c5f76', lbl: 'Einzelbaum Test' },
+          { col: '#2c7a6b', dash: '5,3', lbl: 'Random Forest Test' },
+          { col: '#9aa1a9', dash: '4,3', lbl: 'Baseline (59,6 %)' }
+        ], X0 + 174, Y0 + 6);
+
+        document.getElementById('ens-explain').innerHTML =
+          `<div><strong>Tiefe ${dCur} auf 4.412 Patienten:</strong> Ab Tiefe 5 öffnet sich die Overfitting-Schere beim Einzelbaum weit (Rot = Training, Blau = Test), während der <strong>Random Forest (Grün)</strong> auch mit tiefen Bäumen stabil bei ~76,5 % bleibt!</div>` +
+          `<div class="pm-row"><div><span class="pm-plus">+</span> <strong>Optimum Einzelbaum (Tiefe 5):</strong> 73,9 % Test-Genauigkeit statt 66,1 % ungebremst.</div>` +
+          `<div><span class="pm-minus">−</span> <strong>Tiefe ≥ 12:</strong> Der Einzelbaum lernt einzelne Labor-Zufälle auswendig.</div></div>`;
+      } else {
+        const idx = parseInt(eNtrees.value, 10);
+        const bCur = N_LIST[idx];
+        document.getElementById('e-ntrees-val').textContent = bCur;
+        document.getElementById('e-l1').textContent = 'Random Forest Test';
+        document.getElementById('e-l2').textContent = 'Gradient Boost Test';
+        document.getElementById('e-l3').textContent = 'Gewinn ggü. 1 Baum';
+        document.getElementById('e-v1').textContent = fmt(RF_N_TE[idx]) + ' %';
+        document.getElementById('e-v2').textContent = fmt(GB_N_TE[idx]) + ' %';
+        document.getElementById('e-v3').textContent = '+' + fmt(RF_N_TE[idx] - RF_N_TE[0]) + ' %-Pkt.';
+
+        const sx = i => X0 + (i / (N_LIST.length - 1)) * (X1 - X0);
+        const poly = (arr, col, dash) => el('polyline', {
+          points: arr.map((v, i) => `${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' '),
+          fill: 'none', stroke: col, 'stroke-width': 2.5, ...(dash ? { 'stroke-dasharray': dash } : {})
+        }, svg);
+        poly(RF_N_TE, '#2c7a6b');
+        poly(GB_N_TE, '#2c5f76', '5,3');
+
+        el('line', { x1: sx(idx), x2: sx(idx), y1: Y0, y2: Y1, stroke: '#b8732a', 'stroke-dasharray': '3,2' }, svg);
+        el('circle', { cx: sx(idx), cy: sy(RF_N_TE[idx]), r: 5.2, fill: '#2c7a6b', stroke: '#fff', 'stroke-width': 1.3 }, svg);
+        el('circle', { cx: sx(idx), cy: sy(GB_N_TE[idx]), r: 5.2, fill: '#2c5f76', stroke: '#fff', 'stroke-width': 1.3 }, svg);
+
+        N_LIST.forEach((n, i) => {
+          if (i % 2 === 0 || i === N_LIST.length - 1)
+            el('text', { x: sx(i), y: Y1 + 14, 'text-anchor': 'middle', 'font-size': 9.4, fill: '#585c60' }, svg, n);
+        });
+        el('text', { x: (X0 + X1) / 2, y: 258, 'text-anchor': 'middle', 'font-size': 10.6, 'font-weight': '600', fill: '#333537' }, svg,
+          'Anzahl Bäume B im Ensemble (ab Einzelbaum B = 1)');
+
+        drawLegend(svg, [
+          { col: '#2c7a6b', lbl: 'Random Forest Test' },
+          { col: '#2c5f76', dash: '5,3', lbl: 'Gradient Boosting Test' },
+          { col: '#9aa1a9', dash: '4,3', lbl: 'Baseline (59,6 %)' }
+        ], X1 - 6, Y1 - 62);
+
+        document.getElementById('ens-explain').innerHTML =
+          `<div><strong>Weisheit der Vielen (${bCur} Bäume):</strong> Ein einzelner Zufallsbaum startet bei nur 63,9 % Test-Genauigkeit; schon 50 bis 100 abgestimmte Bäume heben den Testwert auf rund <strong>76,0 %</strong> (Gradient Boosting: <strong>75,8 %</strong>)!</div>` +
+          `<div class="pm-row"><div><span class="pm-plus">+</span> <strong>Random Forest:</strong> Mehr Bäume erzeugen kein Overfitting, sondern glätten die Varianz.</div>` +
+          `<div><span class="pm-minus">−</span> <strong>Abnehmender Grenznutzen:</strong> Ab ca. 100 Bäumen flacht der Genauigkeitsgewinn ab.</div></div>`;
+      }
+    }
+
+    ensMode.addEventListener('change', drawEnsembleTab);
+    eDepth.addEventListener('input', drawEnsembleTab);
+    eNtrees.addEventListener('input', drawEnsembleTab);
+
+    const tabs = [['tab-ens', 'view-ens'], ['tab-code', 'view-code']];
+    let codeLoaded = false;
+    tabs.forEach(([tid, vid]) => document.getElementById(tid).addEventListener('click', async () => {
+      tabs.forEach(([t, v]) => {
+        document.getElementById(t).classList.toggle('active', t === tid);
+        document.getElementById(v).classList.toggle('hidden', v !== vid);
+      });
+      if (tid === 'tab-code' && !codeLoaded) {
+        try {
+          const res = await fetch('../../notebooks/marimo/05_baumtiefe_und_ensembles.py');
+          document.getElementById('code-box').textContent = res.ok ? await res.text() : '# Python-Datei nicht gefunden.';
+          codeLoaded = true;
+        } catch {
+          document.getElementById('code-box').textContent = '# Fehler beim Laden der Marimo-Datei.';
+        }
+      }
+    }));
+
+    drawEnsembleTab();
+  </script>
+</body>
+</html>

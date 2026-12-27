@@ -27,7 +27,7 @@
   <text x="270" y="139" text-anchor="middle" font-size="9.5" fill="#334155">1. Andere Zufalls-Zeilen</text>
   <rect x="203" y="147" width="134" height="32" rx="5" fill="#ffffff" stroke="#bdd0db"/>
   <text x="270" y="161" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1c5348">2. Andere 3 Spalten:</text>
-  <text x="270" y="173" text-anchor="middle" font-size="9.2" fill="#475569">{Leuko., Hämatokrit, Sex}</text>
+  <text x="270" y="173" text-anchor="middle" font-size="9.2" fill="#475569">{Leuko., Hämatokrit, Geschl.}</text>
   <text x="270" y="199" text-anchor="middle" font-size="10.2" font-weight="700" fill="#8f5416">Urteil 2: „Stationär (1)“</text>
 
   <!-- Tree B -->

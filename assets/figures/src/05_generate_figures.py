@@ -76,8 +76,22 @@ def build_line_vs_sigmoid() -> None:
 
     ols = LinearRegression().fit(X_1d, y_1d)
     clf = LogisticRegression().fit(X_1d, y_1d)
-    xg = np.linspace(-5.0, 5.6, 300).reshape(-1, 1)
-    x_bound = -clf.intercept_[0] / clf.coef_[0, 0]
+    # Plot directly over z = w*x + b so that sigma(z) = 1 / (1 + exp(-z)) is exact everywhere
+    z0 = clf.decision_function(x0.reshape(-1, 1))
+    z1 = clf.decision_function(x1.reshape(-1, 1))
+    z_all = np.concatenate([z0, z1]).reshape(-1, 1)
+    ols_z = LinearRegression().fit(z_all, y_1d)
+    zg = np.linspace(-5.6, 5.8, 320).reshape(-1, 1)
+    sig_zg = 1.0 / (1.0 + np.exp(-zg.ravel()))
+    # Keep scatter dots cleanly inside [-5.2, 5.4] by scaling raw x slightly before fit
+    x0_s = x0 * 0.55
+    x1_s = x1 * 0.55
+    X_1d_s = np.concatenate([x0_s, x1_s]).reshape(-1, 1)
+    clf_s = LogisticRegression(C=0.45).fit(X_1d_s, y_1d)
+    z0 = clf_s.decision_function(x0_s.reshape(-1, 1))
+    z1 = clf_s.decision_function(x1_s.reshape(-1, 1))
+    z_all = np.concatenate([z0, z1]).reshape(-1, 1)
+    ols_z = LinearRegression().fit(z_all, y_1d)
 
     fig, ax = plt.subplots(figsize=(7.6, 4.55), dpi=160)
     fig.patch.set_facecolor(BG_OUTER)
@@ -89,38 +103,40 @@ def build_line_vs_sigmoid() -> None:
     ax.axhline(0.0, color="#495668", linewidth=1.3)
     ax.axhline(1.0, color="#495668", linewidth=1.3)
     ax.axhline(0.5, color=C_AMBER, linewidth=1.3, linestyle=":", label="Schwelle p = 0,50 (Grenze Klasse 0 / Klasse 1)")
-    ax.axvline(x_bound, color=C_AMBER, linewidth=1.2, alpha=0.75)
+    ax.axvline(0.0, color=C_AMBER, linewidth=1.2, alpha=0.75)
 
-    ax.plot(xg.ravel(), ols.predict(xg), color=C_WARN, linewidth=2.3, linestyle="--",
+    ax.plot(zg.ravel(), ols_z.predict(zg), color=C_WARN, linewidth=2.3, linestyle="--",
             label="Lineare Regression (Gerade)")
-    ax.plot(xg.ravel(), clf.predict_proba(xg)[:, 1], color=C_TEAL, linewidth=3.0,
-            label="Sigmoid-Kurve σ(z) ∈ (0, 1)")
-    ax.scatter(x0, np.zeros_like(x0), s=52, color=C_BLUE, edgecolors="#ffffff", linewidths=0.85,
+    ax.plot(zg.ravel(), sig_zg, color=C_TEAL, linewidth=3.0,
+            label="Sigmoid-Kurve σ(z) = 1 / (1 + e⁻ᶻ)")
+    ax.scatter(z0, np.zeros_like(z0), s=52, color=C_BLUE, edgecolors="#ffffff", linewidths=0.85,
                zorder=5, label="Klasse 0: ambulant (y = 0)")
-    ax.scatter(x1, np.ones_like(x1), s=52, color=C_AMBER, edgecolors="#ffffff", linewidths=0.85,
+    ax.scatter(z1, np.ones_like(z1), s=52, color=C_AMBER, edgecolors="#ffffff", linewidths=0.85,
                zorder=5, label="Klasse 1: stationär (y = 1)")
 
     # Direct problem annotations on the red line
-    y_left_bad = float(ols.predict(np.array([[-3.85]]))[0])
-    ax.scatter([-3.85], [y_left_bad], s=65, color=C_WARN, edgecolors="#ffffff", zorder=6)
+    z_left_pt = -4.25
+    y_left_bad = float(ols_z.predict(np.array([[z_left_pt]]))[0])
+    ax.scatter([z_left_pt], [y_left_bad], s=65, color=C_WARN, edgecolors="#ffffff", zorder=6)
     ax.annotate("Unmöglich: p < 0\n(unter 0 %!)",
-                xy=(-3.85, y_left_bad), xytext=(-2.35, -0.28),
+                xy=(z_left_pt, y_left_bad), xytext=(-2.55, -0.28),
                 color=TEXT_MAIN, fontsize=8.7, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=C_WARN, lw=1.4),
                 bbox=dict(boxstyle="round,pad=0.28", facecolor="#24181a", edgecolor=C_WARN, lw=1.1))
 
-    y_right_bad = float(ols.predict(np.array([[3.95]]))[0])
-    ax.scatter([3.95], [y_right_bad], s=65, color=C_WARN, edgecolors="#ffffff", zorder=6)
+    z_right_pt = 4.35
+    y_right_bad = float(ols_z.predict(np.array([[z_right_pt]]))[0])
+    ax.scatter([z_right_pt], [y_right_bad], s=65, color=C_WARN, edgecolors="#ffffff", zorder=6)
     ax.annotate("Unmöglich: p > 1\n(über 100 %!)",
-                xy=(3.95, y_right_bad), xytext=(1.15, 1.19),
+                xy=(z_right_pt, y_right_bad), xytext=(1.20, 1.19),
                 color=TEXT_MAIN, fontsize=8.7, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=C_WARN, lw=1.4),
                 bbox=dict(boxstyle="round,pad=0.28", facecolor="#24181a", edgecolor=C_WARN, lw=1.1))
 
-    ax.text(-3.2, 0.54, "← Vorhersage: Klasse 0", color=C_BLUE, fontsize=9.0, fontweight="bold")
+    ax.text(-3.55, 0.54, "← Vorhersage: Klasse 0", color=C_BLUE, fontsize=9.0, fontweight="bold")
     ax.text(0.45, 0.41, "Vorhersage: Klasse 1 →", color=C_AMBER, fontsize=9.0, fontweight="bold")
 
-    ax.set_xlim(-5.0, 5.6)
+    ax.set_xlim(-5.6, 5.8)
     ax.set_ylim(-0.36, 1.42)
     ax.set_yticks([0.0, 0.25, 0.5, 0.75, 1.0])
     ax.set_title("Gerade vs. Sigmoid-Kurve auf 0/1-Klassen", color=TEXT_MAIN,
@@ -327,13 +343,13 @@ def build_tree_depth_overfitting() -> None:
     style_ax(ax)
 
     # 3 pedagogical zones
-    ax.axvspan(1.0, 2.5, color="#64748b", alpha=0.10)
+    ax.axvspan(0.6, 2.5, color="#64748b", alpha=0.10)
     ax.axvspan(2.5, 6.5, color=C_TEAL, alpha=0.09)
-    ax.axvspan(6.5, 20.0, color=C_WARN, alpha=0.09)
+    ax.axvspan(6.5, 20.5, color=C_WARN, alpha=0.09)
 
-    ax.text(1.75, 101.2, "Zu flach", ha="center", color=TEXT_MUTED, fontsize=8.4, fontweight="bold")
+    ax.text(1.55, 101.2, "Zu flach", ha="center", color=TEXT_MUTED, fontsize=8.2, fontweight="bold")
     ax.text(4.5, 101.2, "Gute Balance", ha="center", color=C_TEAL, fontsize=8.8, fontweight="bold")
-    ax.text(13.3, 101.2, "Zu tief: Auswendiglernen (Overfitting)", ha="center", color=C_WARN,
+    ax.text(13.5, 101.2, "Zu tief: Auswendiglernen (Overfitting)", ha="center", color=C_WARN,
             fontsize=8.9, fontweight="bold")
 
     ax.plot(depths, tr_scores, color=C_WARN, linewidth=2.6, marker="o", markersize=4.4,
@@ -350,14 +366,14 @@ def build_tree_depth_overfitting() -> None:
                 arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.5),
                 bbox=dict(boxstyle="round,pad=0.32", facecolor="#14221f", edgecolor=C_TEAL, lw=1.2))
 
-    # Overfitting gap arrow at depth 18
-    ax.annotate("", xy=(18, te_scores[17] + 0.8), xytext=(18, tr_scores[17] - 0.8),
+    # Overfitting gap arrow at depth 20 (tr = 100.0 %, te = 66.1 %)
+    ax.annotate("", xy=(20, te_scores[19] + 0.8), xytext=(20, tr_scores[19] - 0.8),
                 arrowprops=dict(arrowstyle="<->", color=C_WARN, lw=1.6))
-    ax.text(17.5, 83.0, "Große Lücke:\n100 % Train vs.\n66,1 % Test!", ha="right", va="center",
+    ax.text(19.4, 83.0, "Große Lücke:\n100,0 % Train vs.\n66,1 % Test!", ha="right", va="center",
             color=TEXT_MAIN, fontsize=8.5, fontweight="bold",
             bbox=dict(boxstyle="round,pad=0.3", facecolor="#24181a", edgecolor=C_WARN, lw=1.1))
 
-    ax.set_xlim(1, 20)
+    ax.set_xlim(0.6, 20.5)
     ax.set_ylim(58, 104)
     ax.set_xticks([1, 3, 5, 8, 11, 14, 17, 20])
     ax.set_title("Einzelner Entscheidungsbaum: Mehr Fragen ≠ besseres Modell",
@@ -383,6 +399,7 @@ def build_krankenhaus_case_study() -> None:
         ("Einzelbaum (unbegrenzt)", DecisionTreeClassifier(random_state=42), C_WARN),
         ("Gaussian Naive Bayes", GaussianNB(), "#7c99b4"),
         ("Logistische Regression", make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)), C_BLUE),
+        ("k-NN (k = 11, skaliert)", make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=11)), "#6ba6c4"),
         ("Einzelbaum (max_depth=5)", DecisionTreeClassifier(max_depth=5, random_state=42), C_AMBER),
         ("SVM (RBF-Kernel)", make_pipeline(StandardScaler(), SVC()), "#5c9ead"),
         ("HistGradientBoosting", HistGradientBoostingClassifier(max_iter=200, max_depth=5, learning_rate=0.05, random_state=42), C_TEAL),
@@ -500,6 +517,12 @@ def build_thrombozyten_u_kurve() -> None:
             # Sauber innerhalb des Balkens platzieren, fern von Gesamtquote (40,4 %) und Pfeilen
             ax.text(bx, r_val - 4.2, fmt_pct(r_val),
                     ha="center", va="top", color="#0f1318", fontsize=8.6, fontweight="bold", zorder=6)
+        elif i == 2:
+            # Über der rot gestrichelten Linie platzieren, ohne Überlappung
+            ax.text(bx, r_val + 6.4, fmt_pct(r_val),
+                    ha="center", va="bottom", color=TEXT_MAIN, fontsize=8.6, fontweight="bold",
+                    bbox=dict(boxstyle="round,pad=0.16", facecolor=BG_PANEL, edgecolor="none", alpha=0.86),
+                    zorder=6)
         else:
             ax.text(bx, r_val + 3.0, fmt_pct(r_val),
                     ha="center", va="bottom", color=TEXT_MAIN, fontsize=8.6, fontweight="bold",
@@ -507,14 +530,14 @@ def build_thrombozyten_u_kurve() -> None:
                     zorder=6)
 
     ax.annotate("Normalbereich:\nniedrigstes Risiko",
-                xy=(3, rates[3] + 1.5), xytext=(3.1, 61.5),
+                xy=(3, rates[3] + 1.5), xytext=(3.0, 62.5),
                 ha="center", color=TEXT_MAIN, fontsize=8.3, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.5),
                 bbox=dict(boxstyle="round,pad=0.28", facecolor="#14221f", edgecolor=C_TEAL, lw=1.1),
                 zorder=7)
 
     ax.annotate("Verfehlt rechten\nAnstieg (≥600)!",
-                xy=(6, lr_probs[6] + 0.8), xytext=(4.55, 11.5),
+                xy=(6, lr_probs[6] + 1.0), xytext=(5.0, 70.5),
                 ha="center", color=TEXT_MAIN, fontsize=8.1, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=C_WARN, lw=1.5),
                 bbox=dict(boxstyle="round,pad=0.28", facecolor="#24181a", edgecolor=C_WARN, lw=1.1),
