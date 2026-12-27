@@ -69,7 +69,7 @@ uv sync
 uv run jupyter lab
 
 # 3. Oder ein interaktives Marimo-Labor lokal öffnen (ohne globale Installation)
-uvx marimo edit notebooks/marimo/06_evaluation_schwelle_bayes.py
+uvx marimo edit notebooks/marimo/06_schwellenwert_gewinnkurve.py
 
 # 4. Eigenständige Beispielprojekte (z. B. Research-Agent oder Tabular AutoResearch)
 cd examples/wiki_research_agent

@@ -85,9 +85,9 @@ def build_bias_variance_curve() -> None:
     ax.axvspan(6.2, 10.0, color=C_WARN, alpha=0.09)
 
     ax.axhline(baseline_err, color="#8a94a0", linestyle="--", linewidth=1.4,
-               label="Simpelste Baseline (z. B. Mehrheitsklasse / Mittelwert)")
-    ax.plot(x, train_err, color=C_BLUE, linewidth=2.5, label="Trainingsfehler (sinkt mit Komplexität stetig)")
-    ax.plot(x, val_err, color=C_WARN, linewidth=2.7, label="Validierungs- / Testfehler (U-Kurve auf neuen Daten)")
+               label="Baseline (Dummy)")
+    ax.plot(x, train_err, color=C_BLUE, linewidth=2.5, label="Trainingsfehler")
+    ax.plot(x, val_err, color=C_WARN, linewidth=2.7, label="Validierungs- / Testfehler (U-Kurve)")
     ax.axvline(x_opt, color=C_TEAL, linestyle=":", linewidth=1.6)
     ax.scatter([x_opt], [y_opt], color=C_TEAL, s=85, zorder=7, edgecolor="#ffffff", linewidth=1.3)
 
@@ -115,14 +115,19 @@ def build_bias_variance_curve() -> None:
                 arrowprops=dict(arrowstyle="->", color=C_WARN, lw=1.2))
 
     ax.set_xlim(1.0, 10.0)
-    ax.set_ylim(0.0, 0.53)
+    ax.set_ylim(0.0, 0.54)
     ax.set_xticks([1.5, 4.75, 8.8])
     ax.set_xticklabels(["Sehr einfach\n(Gerade / Tiefe 1)", "Ausgewogen\n(Flacher Wald / Ridge)", "Sehr komplex\n(Tiefer Einzelbaum)"],
                        color=TEXT_MAIN, fontsize=8.9)
     ax.set_ylabel("Vorhersagefehler (Loss / Fehlerrate)", color=TEXT_MUTED, fontsize=9.6)
     ax.set_title("Der Bias-Varianz-Kompromiß: Warum Trainingsfehler allein täuschen",
-                 color=TEXT_MAIN, fontsize=10.8, fontweight="bold", pad=9)
-    style_legend(ax, loc="lower left", fontsize=8.3)
+                 color=TEXT_MAIN, fontsize=10.8, fontweight="bold", pad=28)
+    leg = ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.115), ncol=3,
+                    frameon=True, fontsize=8.3, columnspacing=1.4, handlelength=1.9)
+    leg.get_frame().set_facecolor("#12161c")
+    leg.get_frame().set_edgecolor("#334050")
+    for t in leg.get_texts():
+        t.set_color(TEXT_MAIN)
 
     plt.tight_layout(pad=1.1)
     fig.savefig(FIG_DIR / "06-bias-varianz-kurve.png", facecolor=BG_OUTER)
@@ -211,12 +216,12 @@ def build_krankenhaus_confusion_and_threshold() -> None:
                  arrowprops=dict(arrowstyle="->", color=C_WARN, lw=1.2))
 
     ax2.set_xlim(0.10, 0.85)
-    ax2.set_ylim(32, 101)
+    ax2.set_ylim(24, 101)
     ax2.set_xlabel("Entscheidungsschwellenwert τ (stationär ab p ≥ τ)", color=TEXT_MUTED, fontsize=9.4)
     ax2.set_ylabel("Kennzahl auf Testdaten (%)", color=TEXT_MUTED, fontsize=9.4)
-    ax2.set_title("Schwellenwert-Steuerung: Mehr Notfälle retten durch niedrigeres τ",
-                  color=TEXT_MAIN, fontsize=10.3, fontweight="bold", pad=10)
-    style_legend(ax2, loc="lower left", fontsize=8.1)
+    ax2.set_title("Schwellenwert-Steuerung: Mehr Notfälle durch kleineres τ",
+                  color=TEXT_MAIN, fontsize=10.1, fontweight="bold", pad=10)
+    style_legend(ax2, loc="lower left", fontsize=8.0)
 
     plt.tight_layout(pad=1.2)
     fig.savefig(FIG_DIR / "06-krankenhaus-konfusionsmatrix-schwelle.png", facecolor=BG_OUTER)
@@ -418,8 +423,13 @@ def build_bank_leakage_and_drift(clean_pair, leak_pair, chr_pair) -> None:
     ax.set_ylim(0.0, 1.24)
     ax.set_ylabel("Bewertungsmetrik (0,00 bis 1,00)", color=TEXT_MUTED, fontsize=9.4)
     ax.set_title("Direktmarketing-Detektivfall: Wie Data Leakage schönt und Finanzkrisen-Drift einbricht",
-                 color=TEXT_MAIN, fontsize=10.5, fontweight="bold", pad=10)
-    style_legend(ax, loc="lower left", fontsize=8.3)
+                 color=TEXT_MAIN, fontsize=10.5, fontweight="bold", pad=26)
+    leg = ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.105), ncol=2,
+                    frameon=True, fontsize=8.3, columnspacing=1.6)
+    leg.get_frame().set_facecolor("#12161c")
+    leg.get_frame().set_edgecolor("#334050")
+    for t in leg.get_texts():
+        t.set_color(TEXT_MAIN)
 
     plt.tight_layout(pad=1.1)
     fig.savefig(FIG_DIR / "06-bank-leakage-und-drift.png", facecolor=BG_OUTER)
@@ -467,7 +477,7 @@ def build_bank_profit_curve(clean_pair) -> None:
     p_all_s = f"{p_all*1000:,.0f}".replace(",", ".")
 
     box_kw = dict(boxstyle="round,pad=0.30", facecolor="#12161c", linewidth=1.1)
-    ax.annotate(f"Kostenoptimum τ* = {fmt_dec(t_best, 2)} (nahe 8 € / 80 € = 0,10):\n+{p_best_s} € Gewinn ({calls_best_s} gezielte Anrufe)",
+    ax.annotate(f"Kostenoptimum τ* = {fmt_dec(t_best, 3)} (nahe 8 € / 80 € = 0,10):\n+{p_best_s} € Gewinn ({calls_best_s} gezielte Anrufe)",
                 xy=(t_best, p_best), xytext=(0.24, 52.5),
                 color=C_TEAL, fontsize=8.7, fontweight="bold",
                 bbox=dict(**box_kw, edgecolor=C_TEAL),

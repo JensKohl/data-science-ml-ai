@@ -12,11 +12,11 @@
 
   <!-- LEVEL 1: SICK vs HEALTHY -->
   <rect x="65" y="100" width="180" height="40" rx="7" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.6"/>
-  <text x="155" y="118" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1c5348">10 wirklich krank (1 %)</text>
+  <text x="155" y="118" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1c5348">10 tatsächlich krank (1 %)</text>
   <text x="155" y="132" text-anchor="middle" font-size="8.8" fill="#334155">Sensitivität (Recall) = 99 %</text>
 
   <rect x="395" y="100" width="185" height="40" rx="7" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.6"/>
-  <text x="487" y="118" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1f485b">990 wirklich gesund (99 %)</text>
+  <text x="487" y="118" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1f485b">990 tatsächlich gesund (99 %)</text>
   <text x="487" y="132" text-anchor="middle" font-size="8.8" fill="#334155">Spezifität = 95 % (5 % Fehlalarm)</text>
 
   <!-- BRANCHES LEVEL 2 -->

@@ -75,8 +75,9 @@
   <text x="485" y="180" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">c) Gewichte anpassen</text>
   <text x="485" y="194" text-anchor="middle" font-size="8.5" fill="#e2eff5">Offene Parameter (w, b, Splits)</text>
 
-  <text x="485" y="222" text-anchor="middle" font-size="9.1" font-weight="700" fill="#1c5348">+ Hyperparameter-Tuning:</text>
-  <text x="485" y="236" text-anchor="middle" font-size="8.4" fill="#334155">Tiefe, Lernrate η, α auf Validierung</text>
+  <rect x="404" y="210" width="162" height="34" rx="6" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="485" y="224" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1c5348">+ Hyperparameter-Tuning</text>
+  <text x="485" y="237" text-anchor="middle" font-size="8.3" fill="#334155">Tiefe, Lernrate η, α (Validierung)</text>
   <text x="485" y="260" text-anchor="middle" font-size="8.5" font-weight="600" fill="#1f485b">Kern von VL 04 &amp; VL 05</text>
 
   <!-- ARROW 3->4 -->

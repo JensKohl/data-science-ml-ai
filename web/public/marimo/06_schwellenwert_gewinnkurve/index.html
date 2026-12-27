@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Modell-Evaluation: Schwellenwert, Fehlerkosten &amp; Satz von Bayes</title>
+  <title>Labor 2: Konfusionsmatrix, Schwellenwert &amp; Gewinnkurve</title>
   <style>
     :root {
       --bg: #ffffff; --surface: #f4f5f6; --border: #d8dce0; --heading: #333537; --text: #585c60;
-      --muted: #7c8288; --accent: #2c5f76; --accent-dark: #1f485b; --teal: #2c7a6b; --amber: #b8732a; --warn: #c0483a;
+      --muted: #7c8288; --accent: #2c5f76; --teal: #2c7a6b; --amber: #b8732a; --warn: #c0483a;
     }
     * { box-sizing: border-box; }
     body { margin: 0; padding: 12px 16px; font-family: system-ui, -apple-system, 'DM Sans', sans-serif;
       background: var(--bg); color: var(--text); font-size: 13.5px; line-height: 1.45; }
 
-    /* Compact Slidev embed mode (fits 336px iframe cleanly with 0px clipping) */
     body.slide-embed { padding: 4px 9px; font-size: 10.6px; overflow: hidden; }
     body.slide-embed .tabs { margin-bottom: 4px; padding-bottom: 3px; gap: 6px; }
     body.slide-embed .tab-btn { padding: 2px 8px; font-size: 10.3px; }
@@ -28,7 +27,7 @@
     body.slide-embed .metric-lbl { font-size: 7.9px; }
     body.slide-embed .metric-val { font-size: 10.5px !important; line-height: 1.15; }
     body.slide-embed .plot-wrap { padding: 3px 6px; }
-    body.slide-embed svg.main { max-height: 160px; width: 100%; margin: 0 auto; }
+    body.slide-embed svg.main { max-height: 168px; width: 100%; margin: 0 auto; }
     body.slide-embed .explain-box { margin-top: 4px; padding: 4px 7px; font-size: 9.2px; line-height: 1.22; }
     body.slide-embed .out-head { margin-top: 3px; font-size: 8.4px; }
 
@@ -64,15 +63,13 @@
   </style>
 </head>
 <body>
-  <p class="intro"><strong>Worum geht es?</strong> Steuern Sie im ersten Reiter live den <strong>Entscheidungsschwellenwert τ</strong>: Auf den echten Daten der <strong>Notaufnahme (1.324 Patienten)</strong> sehen Sie den klinischen Zielkonflikt zwischen <strong>Recall, Precision und übersehenen Notfällen</strong>; beim Umschalten auf das <strong>Bank-Direktmarketing (12.357 Kunden)</strong> sehen Sie die betriebswirtschaftliche <strong>Gewinnkurve in Euro</strong>. Im zweiten Reiter vergleichen Sie über <strong>natürliche Häufigkeiten (10.000 Personen)</strong> medizinische Screenings und <strong>Corona-Schnelltests</strong> bei niedriger und hoher Inzidenz.</p>
+  <p class="intro"><strong>Worum geht es?</strong> Steuern Sie den <strong>Entscheidungsschwellenwert τ von 0,00 bis 1,00</strong> auf beiden Echtdaten-Fallstudien: In der <strong>Notaufnahme (1.324 Patienten)</strong> sehen Sie Recall, Precision, Accuracy und übersehene Notfälle; im <strong>Bank-Direktmarketing (12.357 Kunden)</strong> sehen Sie die betriebswirtschaftliche <strong>Gewinnkurve in Euro</strong>.</p>
 
   <div class="tabs">
     <button id="tab-thr" class="tab-btn active" type="button">1. Konfusionsmatrix &amp; Schwellenwert</button>
-    <button id="tab-bay" class="tab-btn" type="button">2. Satz von Bayes &amp; Corona-Schnelltest</button>
     <button id="tab-code" class="tab-btn" type="button">Python- / Marimo-Code</button>
   </div>
 
-  <!-- TAB 1: THRESHOLD & CONFUSION MATRIX (Option 8A) -->
   <div id="view-thr" class="grid">
     <div class="panel">
       <div class="control">
@@ -84,10 +81,10 @@
       </div>
       <div class="control">
         <label for="thr-rng"><span>Schwellenwert τ (positiv ab p ≥ τ)</span><span id="thr-val">0,50</span></label>
-        <input id="thr-rng" type="range" min="5" max="85" step="1" value="50" />
+        <input id="thr-rng" type="range" min="0" max="100" step="1" value="50" />
       </div>
       <div class="control">
-        <label for="goal-rng"><span id="goal-lbl">Klinisches Mindest-Recall-Ziel</span><span id="goal-val">≥ 80 %</span></label>
+        <label for="goal-rng"><span id="goal-lbl">Klinisches Mindest-Recall-Ziel</span><span id="goal-val">≥ 80,0 %</span></label>
         <input id="goal-rng" type="range" min="2" max="15" step="1" value="10" />
       </div>
       <div class="metrics">
@@ -106,50 +103,9 @@
     </div>
   </div>
 
-  <!-- TAB 2: BAYES & CORONA PRESETS -->
-  <div id="view-bay" class="grid hidden">
-    <div class="panel">
-      <div class="control">
-        <label for="preset-sel"><span>Praxis-Szenario (Schnellwahl)</span></label>
-        <select id="preset-sel">
-          <option value="screen" selected>1. Seltene Diagnose (1 % · 99 % / 95 %)</option>
-          <option value="c_low">2. Corona-Schnelltest Sommer (0,5 % · 80 % / 97 %)</option>
-          <option value="c_high">3. Corona-Schnelltest Winter (15 % · 80 % / 97 %)</option>
-          <option value="custom">Eigene Einstellung (frei wählbar)</option>
-        </select>
-      </div>
-      <div class="control">
-        <label for="prev-rng"><span>Grundquote / Prävalenz</span><span id="prev-val">1,0 %</span></label>
-        <input id="prev-rng" type="range" min="1" max="300" step="1" value="10" />
-      </div>
-      <div class="control">
-        <label for="sens-rng"><span>Sensitivität (Recall bei Kranken)</span><span id="sens-val">99,0 %</span></label>
-        <input id="sens-rng" type="range" min="600" max="999" step="5" value="990" />
-      </div>
-      <div class="control">
-        <label for="spec-rng"><span>Spezifität (Korrekt bei Gesunden)</span><span id="spec-val">95,0 %</span></label>
-        <input id="spec-rng" type="range" min="600" max="999" step="5" value="950" />
-      </div>
-      <div class="metrics">
-        <div class="metric"><div class="metric-lbl">Echte Treffer (TP)</div><div id="b-tp" class="metric-val teal">99</div></div>
-        <div class="metric"><div class="metric-lbl">Fehlalarme (FP)</div><div id="b-fp" class="metric-val warn">495</div></div>
-        <div class="metric"><div class="metric-lbl">Wahre Trefferquote (1. Test)</div><div id="b-ppv1" class="metric-val amber">16,7 %</div></div>
-        <div class="metric"><div class="metric-lbl">Nach 2. Bestätigungstest</div><div id="b-ppv2" class="metric-val teal">79,8 %</div></div>
-      </div>
-    </div>
-    <div>
-      <div class="plot-wrap">
-        <svg id="svg-bay" class="main" viewBox="0 0 600 225" aria-label="Häufigkeitsbaum für 10.000 untersuchte Personen"></svg>
-      </div>
-      <div class="out-head">Sichtbarer Output</div>
-      <div id="exp-bay" class="explain-box"></div>
-    </div>
-  </div>
-
-  <!-- TAB 3: CODE -->
   <div id="view-code" class="hidden">
     <pre id="code-box" class="code-wrap">Lade Marimo-Quellcode …</pre>
-    <p class="note">Ausführbar lokal mit <code>uvx marimo edit notebooks/marimo/06_evaluation_schwelle_bayes.py</code>.</p>
+    <p class="note">Ausführbar lokal mit <code>uvx marimo edit notebooks/marimo/06_schwellenwert_gewinnkurve.py</code>.</p>
   </div>
 
   <script>
@@ -178,10 +134,10 @@
       return { tp, fn, fp, tn, total: tp + fn + fp + tn };
     }
 
-    function renderTab1() {
+    function renderThreshold() {
       const ds = document.getElementById('ds-sel').value;
       const tIdx = parseInt(document.getElementById('thr-rng').value, 10);
-      const sliderVal = parseInt(document.getElementById('goal-rng').value, 10); // 2..15
+      const sliderVal = parseInt(document.getElementById('goal-rng').value, 10);
 
       document.getElementById('thr-val').textContent = (tIdx / 100).toFixed(2).replace('.', ',');
       const c = countsAt(ds, tIdx);
@@ -196,7 +152,7 @@
 
       const posLabel = ds === 'kh' ? 'stationär (1)' : 'Abschluß (1)';
       const negLabel = ds === 'kh' ? 'ambulant (0)' : 'kein Kauf (0)';
-      const xOf = (ti) => 318 + ((ti - 5) / 80) * 260;
+      const xOf = (ti) => 318 + (ti / 100) * 260;
 
       const leftMatrixSvg = `
         <text x="138" y="16" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1e293b">Konfusionsmatrix bei τ = ${(tIdx/100).toFixed(2).replace('.', ',')}</text>
@@ -230,8 +186,7 @@
       const econEl = document.getElementById('m-econ');
 
       if (ds === 'kh') {
-        // Option 8A Part 1: Clinical Dataset -> Recall / Precision / Accuracy curves + Target Recall Goal (60%..92.5%)
-        const targetRec = 55 + sliderVal * 2.5; // 60% .. 92.5%
+        const targetRec = 55 + sliderVal * 2.5;
         document.getElementById('goal-lbl').textContent = 'Klinisches Mindest-Recall-Ziel';
         document.getElementById('goal-val').textContent = '≥ ' + fmtPct(targetRec, 1);
         document.getElementById('m-econ-lbl').textContent = 'Übersehene Notfälle (FN)';
@@ -239,19 +194,18 @@
         econEl.className = 'metric-val ' + (rec >= targetRec ? 'teal' : 'warn');
 
         const recPts = [], precPts = [], accPts = [];
-        let goalTi = 5;
-        for (let ti = 5; ti <= 85; ti++) {
+        let goalTi = 0;
+        const yPct = (v) => 190 - (Math.max(0, Math.min(100, v)) / 100) * 146;
+        for (let ti = 0; ti <= 100; ti++) {
           const ct = countsAt('kh', ti);
           const r = (ct.tp / (ct.tp + ct.fn)) * 100;
           const p = ct.tp + ct.fp > 0 ? (ct.tp / (ct.tp + ct.fp)) * 100 : 0;
           const a = ((ct.tp + ct.tn) / ct.total) * 100;
           if (r >= targetRec) goalTi = ti;
-          const yPct = (v) => 190 - ((v - 25) / 75) * 144;
-          recPts.push(`${xOf(ti).toFixed(1)},${yPct(Math.max(25, r)).toFixed(1)}`);
-          precPts.push(`${xOf(ti).toFixed(1)},${yPct(Math.max(25, p)).toFixed(1)}`);
-          accPts.push(`${xOf(ti).toFixed(1)},${yPct(Math.max(25, a)).toFixed(1)}`);
+          recPts.push(`${xOf(ti).toFixed(1)},${yPct(r).toFixed(1)}`);
+          precPts.push(`${xOf(ti).toFixed(1)},${yPct(p).toFixed(1)}`);
+          accPts.push(`${xOf(ti).toFixed(1)},${yPct(a).toFixed(1)}`);
         }
-        const yPct = (v) => 190 - ((Math.max(25, v) - 25) / 75) * 144;
         const cxCur = xOf(tIdx), cxGoal = xOf(goalTi);
         const curColKh = rec >= targetRec ? '#2c7a6b' : '#c0483a';
 
@@ -265,24 +219,23 @@
           <polyline fill="none" stroke="#b8732a" stroke-width="2.1" points="${precPts.join(' ')}"/>
           <polyline fill="none" stroke="#2c7a6b" stroke-width="2.5" points="${recPts.join(' ')}"/>
           <circle cx="${cxCur.toFixed(1)}" cy="${yPct(rec).toFixed(1)}" r="5.2" fill="${curColKh}" stroke="#fff" stroke-width="1.4"/>
-          <text x="314" y="213" font-size="8.4" fill="#585c60">τ = 0,05</text>
+          <text x="314" y="213" font-size="8.4" fill="#585c60">τ = 0,00</text>
           <text x="448" y="213" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2c7a6b">Ziel-Schwelle τ ≤ ${(goalTi/100).toFixed(2).replace('.', ',')}</text>
-          <text x="582" y="213" text-anchor="end" font-size="8.4" fill="#585c60">τ = 0,85</text>
+          <text x="582" y="213" text-anchor="end" font-size="8.4" fill="#585c60">τ = 1,00</text>
         `;
 
         document.getElementById('exp-thr').innerHTML =
-          `<strong>Klinische Steuerung (Notaufnahme):</strong> Um mindestens <strong>${fmtPct(targetRec, 1)} aller stationären Notfälle</strong> zu erkennen, darf die Schwelle höchstens <strong>τ = ${(goalTi/100).toFixed(2).replace('.', ',')}</strong> betragen. Bei Ihrer aktuellen Wahl <code>τ = ${(tIdx/100).toFixed(2).replace('.', ',')}</code> werden <strong>${fmtInt(c.tp)} von 535 Notfällen erkannt (${fmtPct(rec)})</strong> und <strong>${fmtInt(c.fn)}</strong> übersehen (Precision: ${fmtPct(prec)}).`;
+          `<strong>Klinische Steuerung (Notaufnahme):</strong> Um mindestens <strong>${fmtPct(targetRec, 1)} aller stationären Notfälle</strong> zu erkennen, darf die Schwelle höchstens <strong>τ = ${(goalTi/100).toFixed(2).replace('.', ',')}</strong> betragen. Bei Ihrer aktuellen Wahl τ = ${(tIdx/100).toFixed(2).replace('.', ',')} werden <strong>${fmtInt(c.tp)} von 535 Notfällen erkannt (${fmtPct(rec)})</strong> und <strong>${fmtInt(c.fn)}</strong> übersehen (Precision: ${fmtPct(prec)}).`;
       } else {
-        // Option 8A Part 2: Bank Direct Marketing -> Real Profit Curve in EUR!
         const callCost = 8;
-        const margin = callCost * sliderVal; // 16..120 EUR
+        const margin = callCost * sliderVal;
         document.getElementById('goal-lbl').textContent = 'Ertrag je Abschluß (bei 8 € Anrufkosten)';
         document.getElementById('goal-val').textContent = margin + ' € (' + sliderVal + '×)';
         document.getElementById('m-econ-lbl').textContent = 'Kampagnengewinn';
 
         const pts = [];
         let bestIdx = 50, bestVal = -Infinity;
-        for (let ti = 5; ti <= 85; ti++) {
+        for (let ti = 0; ti <= 100; ti++) {
           const ct = countsAt('bm', ti);
           const val = ct.tp * (margin - callCost) - ct.fp * callCost;
           pts.push({ ti, val });
@@ -309,132 +262,37 @@
           <polyline fill="none" stroke="#2c7a6b" stroke-width="2.5" points="${poly}"/>
           <circle cx="${cxOpt.toFixed(1)}" cy="${cyOpt.toFixed(1)}" r="4.8" fill="#2c7a6b" stroke="#fff" stroke-width="1.3"/>
           <circle cx="${cxCur.toFixed(1)}" cy="${cyCur.toFixed(1)}" r="5.5" fill="${curColBm}" stroke="#fff" stroke-width="1.5"/>
-          <text x="314" y="213" font-size="8.4" fill="#585c60">τ = 0,05</text>
+          <text x="314" y="213" font-size="8.4" fill="#585c60">τ = 0,00</text>
           <text x="448" y="213" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2c7a6b">Optimum τ* = ${(bestIdx/100).toFixed(2).replace('.', ',')}</text>
-          <text x="582" y="213" text-anchor="end" font-size="8.4" fill="#585c60">τ = 0,85</text>
+          <text x="582" y="213" text-anchor="end" font-size="8.4" fill="#585c60">τ = 1,00</text>
         `;
 
         document.getElementById('exp-thr').innerHTML =
-          `<strong>Ökonomische Steuerung (Direktmarketing):</strong> Bei <strong>8 € Anrufkosten</strong> und <strong>${margin} € Ertrag je Abschluß</strong> liegt die theoretische Gewinnschwelle bei <code>8 / ${margin} = ${(1/sliderVal).toFixed(2).replace('.', ',')}</code>. Bei <code>τ = ${(tIdx/100).toFixed(2).replace('.', ',')}</code> tätigt die Bank <strong>${fmtInt(c.tp + c.fp)} Anrufe</strong>, gewinnt <strong>${fmtInt(c.tp)} Verträge</strong> und erzielt <strong>${curVal >= 0 ? '+' : ''}${fmtInt(curVal)} €</strong> (Optimum <strong>τ* = ${(bestIdx/100).toFixed(2).replace('.', ',')}: +${fmtInt(bestVal)} €</strong>).`;
+          `<strong>Ökonomische Steuerung (Direktmarketing):</strong> Bei <strong>8 € Anrufkosten</strong> und <strong>${margin} € Ertrag je Abschluß</strong> liegt die theoretische Gewinnschwelle bei 8 / ${margin} = ${(1/sliderVal).toFixed(2).replace('.', ',')}. Bei τ = ${(tIdx/100).toFixed(2).replace('.', ',')} tätigt die Bank <strong>${fmtInt(c.tp + c.fp)} Anrufe</strong>, gewinnt <strong>${fmtInt(c.tp)} Verträge</strong> und erzielt <strong>${curVal >= 0 ? '+' : ''}${fmtInt(curVal)} €</strong> (Optimum <strong>τ* = ${(bestIdx/100).toFixed(2).replace('.', ',')}: +${fmtInt(bestVal)} €</strong>).`;
       }
-    }
-
-    const PRESETS = {
-      screen: { prev: 10, sens: 990, spec: 950 },
-      c_low:  { prev: 5,  sens: 800, spec: 970 },
-      c_high: { prev: 150, sens: 800, spec: 970 }
-    };
-
-    document.getElementById('preset-sel').addEventListener('change', (e) => {
-      const p = PRESETS[e.target.value];
-      if (p) {
-        document.getElementById('prev-rng').value = p.prev;
-        document.getElementById('sens-rng').value = p.sens;
-        document.getElementById('spec-rng').value = p.spec;
-        renderTab2();
-      }
-    });
-
-    function renderTab2() {
-      const prev = parseInt(document.getElementById('prev-rng').value, 10) / 10; // 0.1 .. 30.0 %
-      const sens = parseInt(document.getElementById('sens-rng').value, 10) / 10; // 60.0 .. 99.9 %
-      const spec = parseInt(document.getElementById('spec-rng').value, 10) / 10;
-
-      document.getElementById('prev-val').textContent = fmtPct(prev);
-      document.getElementById('sens-val').textContent = fmtPct(sens);
-      document.getElementById('spec-val').textContent = fmtPct(spec);
-
-      const N = 10000;
-      const sick = N * (prev / 100);
-      const healthy = N - sick;
-      const tp = sick * (sens / 100);
-      const fn = sick - tp;
-      const fp = healthy * (1 - spec / 100);
-      const tn = healthy - fp;
-      const totPos = tp + fp;
-      const ppv1 = totPos > 0 ? (tp / totPos) * 100 : 0;
-
-      const tp2 = tp * (sens / 100);
-      const fp2 = fp * (1 - spec / 100);
-      const ppv2 = (tp2 + fp2) > 0 ? (tp2 / (tp2 + fp2)) * 100 : 0;
-
-      document.getElementById('b-tp').textContent = fmtInt(tp);
-      document.getElementById('b-fp').textContent = fmtInt(fp);
-      document.getElementById('b-ppv1').textContent = fmtPct(ppv1);
-      document.getElementById('b-ppv2').textContent = fmtPct(ppv2);
-
-      const barW = 460;
-      const tpW = totPos > 0 ? (tp / totPos) * barW : 0;
-      const fpW = barW - tpW;
-
-      document.getElementById('svg-bay').innerHTML = `
-        <rect x="195" y="10" width="210" height="32" rx="6" fill="#2c5f76"/>
-        <text x="300" y="30" text-anchor="middle" font-size="10.6" font-weight="700" fill="#ffffff">10.000 Personen (Prävalenz ${fmtPct(prev)})</text>
-
-        <line x1="250" y1="42" x2="150" y2="66" stroke="#2c7a6b" stroke-width="1.7"/>
-        <line x1="350" y1="42" x2="450" y2="66" stroke="#2c5f76" stroke-width="1.7"/>
-
-        <rect x="60" y="66" width="180" height="34" rx="6" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.5"/>
-        <text x="150" y="87" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1c5348">${fmtInt(sick)} wirklich krank</text>
-
-        <rect x="360" y="66" width="180" height="34" rx="6" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.5"/>
-        <text x="450" y="87" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1f485b">${fmtInt(healthy)} wirklich gesund</text>
-
-        <line x1="120" y1="100" x2="88" y2="122" stroke="#2c7a6b" stroke-width="1.7"/>
-        <line x1="180" y1="100" x2="212" y2="122" stroke="#94a3b8" stroke-width="1.3"/>
-        <line x1="420" y1="100" x2="375" y2="122" stroke="#c0483a" stroke-width="1.9"/>
-        <line x1="480" y1="100" x2="518" y2="122" stroke="#2c5f76" stroke-width="1.5"/>
-
-        <rect x="20" y="122" width="135" height="36" rx="6" fill="#2c7a6b"/>
-        <text x="87" y="144" text-anchor="middle" font-size="10.0" font-weight="700" fill="#ffffff">${fmtInt(tp)} Test + (TP)</text>
-
-        <rect x="163" y="122" width="110" height="36" rx="6" fill="#ffffff" stroke="#94a3b8"/>
-        <text x="218" y="144" text-anchor="middle" font-size="9.4" fill="#475569">${fmtInt(fn)} übersehen</text>
-
-        <rect x="302" y="122" width="146" height="36" rx="6" fill="#fdf3f2" stroke="#c0483a" stroke-width="1.7"/>
-        <text x="375" y="144" text-anchor="middle" font-size="10.0" font-weight="700" fill="#a8382b">${fmtInt(fp)} Fehlalarme (FP)</text>
-
-        <rect x="458" y="122" width="124" height="36" rx="6" fill="#ffffff" stroke="#2c5f76"/>
-        <text x="520" y="144" text-anchor="middle" font-size="9.4" fill="#1f485b">${fmtInt(tn)} Test − (TN)</text>
-
-        <text x="300" y="177" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e293b">Alle ${fmtInt(totPos)} positiven Tests: ${fmtPct(ppv1)} echt krank vs. ${fmtPct(100 - ppv1)} Fehlalarm</text>
-        <rect x="70" y="185" width="${tpW.toFixed(1)}" height="24" rx="4" fill="#2c7a6b"/>
-        <rect x="${(70 + tpW).toFixed(1)}" y="185" width="${fpW.toFixed(1)}" height="24" rx="4" fill="#c0483a"/>
-      `;
-
-      document.getElementById('exp-bay').innerHTML =
-        `<strong>3-Schritt-Rechnung an 10.000 Personen:</strong> (1) <strong>${fmtInt(tp)}</strong> echte Treffer vs. <strong>${fmtInt(fp)}</strong> Fehlalarme aus ${fmtInt(healthy)} Gesunden → (2) Summe = <strong>${fmtInt(totPos)} positive Tests</strong> → (3) Anteil echter Fälle = <code>${fmtInt(tp)} / ${fmtInt(totPos)}</code> = <strong>${fmtPct(ppv1)}</strong> (steigt nach bedingt unabhängigem 2. Test auf <strong>${fmtPct(ppv2)}</strong>).`;
     }
 
     ['ds-sel', 'thr-rng', 'goal-rng'].forEach(id => {
-      document.getElementById(id).addEventListener('input', renderTab1);
-      document.getElementById(id).addEventListener('change', renderTab1);
-    });
-    ['prev-rng', 'sens-rng', 'spec-rng'].forEach(id => {
-      document.getElementById(id).addEventListener('input', () => {
-        document.getElementById('preset-sel').value = 'custom';
-        renderTab2();
-      });
+      document.getElementById(id).addEventListener('input', renderThreshold);
+      document.getElementById(id).addEventListener('change', renderThreshold);
     });
 
     function switchTab(which) {
-      ['thr', 'bay', 'code'].forEach(k => {
+      ['thr', 'code'].forEach(k => {
         document.getElementById('tab-' + k).classList.toggle('active', k === which);
         document.getElementById('view-' + k).classList.toggle('hidden', k !== which);
       });
       if (which === 'code' && !window.__codeLoaded) {
-        fetch('../../notebooks/marimo/06_evaluation_schwelle_bayes.py')
+        fetch('../../notebooks/marimo/06_schwellenwert_gewinnkurve.py')
           .then(r => r.ok ? r.text() : Promise.reject())
           .then(t => { document.getElementById('code-box').textContent = t; window.__codeLoaded = true; })
-          .catch(() => { document.getElementById('code-box').textContent = '# Siehe notebooks/marimo/06_evaluation_schwelle_bayes.py im Kurs-Repository'; });
+          .catch(() => { document.getElementById('code-box').textContent = '# Siehe notebooks/marimo/06_schwellenwert_gewinnkurve.py im Kurs-Repository'; });
       }
     }
     document.getElementById('tab-thr').addEventListener('click', () => switchTab('thr'));
-    document.getElementById('tab-bay').addEventListener('click', () => switchTab('bay'));
     document.getElementById('tab-code').addEventListener('click', () => switchTab('code'));
 
-    renderTab1();
-    renderTab2();
+    renderThreshold();
   </script>
 </body>
 </html>
