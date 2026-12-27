@@ -19,7 +19,7 @@
   <!-- Cell (Global, Intrinsic) -->
   <rect x="150" y="74" width="345" height="100" rx="8" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.6"/>
   <text x="166" y="94" font-size="10.1" font-weight="700" fill="#14532d">Direkt aus der Modellstruktur ablesbar</text>
-  <text x="166" y="112" font-size="8.9" fill="#1e293b">• Lineare &amp; Logistische Regression: Gewichte w_j zeigen Richtung</text>
+  <text x="166" y="112" font-size="8.9" fill="#1e293b">• Lineare &amp; Logistische Regression: Gewichte <tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="6.6" font-style="italic">j</tspan> zeigen Richtung</text>
   <text x="166" y="127" font-size="8.9" fill="#1e293b">• Flacher Entscheidungsbaum (Tiefe ≤ 3): komplette Wenn-Dann-Kette</text>
   <text x="166" y="142" font-size="8.9" fill="#1e293b">• Kurze Regellisten / GAMs (Generalized Additive Models)</text>
   <text x="166" y="160" font-size="8.5" font-weight="700" fill="#1c5348">Vorteil: 100 % modelltreu, kein zweites Näherungsverfahren nötig</text>
@@ -41,8 +41,8 @@
 
   <!-- Cell (Local, Intrinsic) -->
   <rect x="150" y="186" width="345" height="104" rx="8" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.6"/>
-  <text x="166" y="206" font-size="10.1" font-weight="700" fill="#14532d">Exakte Einzelrechnung für Person x_i</text>
-  <text x="166" y="224" font-size="8.9" fill="#1e293b">• Einzelbeitrag w_j · x_{i,j} in der Logit-Summe</text>
+  <text x="166" y="206" font-size="10.1" font-weight="700" fill="#14532d">Exakte Einzelrechnung für Person <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="7.2" font-style="italic">i</tspan></text>
+  <text x="166" y="224" font-size="8.9" fill="#1e293b">• Einzelbeitrag <tspan font-style="italic">w</tspan><tspan baseline-shift="sub" font-size="6.6" font-style="italic">j</tspan> · <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="6.6" font-style="italic">i,j</tspan> in der Logit-Summe</text>
   <text x="166" y="239" font-size="8.9" fill="#1e293b">• Konkreter Wurzel-zu-Blatt-Pfad im kleinen Baum</text>
   <text x="166" y="254" font-size="8.9" fill="#1e293b">• k-NN: Anzeige der k ähnlichsten Referenzfälle</text>
   <text x="166" y="274" font-size="8.5" font-weight="700" fill="#1c5348">Grenze: bricht ein, sobald Baum tief (Tiefe &gt; 5) oder p &gt; 50 wird</text>
@@ -57,6 +57,6 @@
 
   <!-- Bottom Rudin Principle Bar -->
   <rect x="16" y="295" width="848" height="29" rx="6" fill="#e6f2f6" stroke="#2c5f76" stroke-width="1.2"/>
-  <text x="440" y="308" text-anchor="middle" font-size="8.4" fill="#1e293b"><tspan font-weight="700" fill="#1f485b">Prüfregel nach Rudin (2019):</tspan> Auf strukturierten Tabellen im Hochrisiko-Bereich zuerst ein Glass-Box-Modell als Referenz testen;</text>
+  <text x="440" y="308" text-anchor="middle" font-size="8.4" fill="#1e293b"><tspan font-weight="700" fill="#1f485b">Prüfregel für Hochrisiko-Tabellen:</tspan> Zuerst immer ein transparentes Glass-Box-Modell als Referenz testen;</text>
   <text x="440" y="319" text-anchor="middle" font-size="8.4" fill="#1e293b">Black-Box + Post-hoc-XAI erst dann einsetzen, wenn der Genauigkeitsgewinn auf Testdaten nachweislich relevant ist!</text>
 </svg>
