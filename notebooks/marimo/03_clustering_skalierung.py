@@ -33,11 +33,11 @@ def _():
 def _(mo):
     mo.md(
         """
-        # Vorlesung 03: K-Means, Skalierung & Isolation Forest
+        # Vorlesung 03: K-Means & Merkmalsskalierung
 
-        Untersuchen Sie an den Kreditantragsdaten (`ApplicantIncome` vs. `LoanAmount`),
-        wie stark die **Standardisierung (z-Score)** das Ergebnis von **K-Means** verändert
-        und wie **Isolation Forest** auffällige Ausreißer über Zufallsschnitte isoliert.
+        Untersuchen Sie an den 583 bereinigten Kreditanträgen (`ApplicantIncome` vs. `LoanAmount`),
+        wie stark die **Standardisierung (z-Score)** das Ergebnis von **K-Means**, den Einkommensanteil
+        am euklidischen Abstand und die **Ellbogenkurve (SSE)** verändert.
         """
     )
     return
@@ -46,12 +46,10 @@ def _(mo):
 @app.cell
 def _(mo):
     k_slider = mo.ui.slider(start=2, stop=6, step=1, value=3, label="Anzahl Cluster k")
-    scale_switch = mo.ui.checkbox(value=True, label="Merkmale skalieren (StandardScaler)")
-    cont_slider = mo.ui.slider(
-        start=1, stop=15, step=1, value=5, label="Erwarteter Anomalie-Anteil (%)"
-    )
-    mo.hstack([k_slider, scale_switch, cont_slider])
-    return cont_slider, k_slider, scale_switch
+    scale_switch = mo.ui.checkbox(value=False, label="Merkmale skalieren (StandardScaler)")
+    seed_slider = mo.ui.slider(start=1, stop=20, step=1, value=1, label="Zufallsstart (Seed)")
+    mo.hstack([k_slider, scale_switch, seed_slider])
+    return k_slider, scale_switch, seed_slider
 
 
 @app.cell
@@ -60,13 +58,13 @@ def _(
     KMeans,
     Path,
     StandardScaler,
-    cont_slider,
     k_slider,
     mo,
     np,
     pd,
     plt,
     scale_switch,
+    seed_slider,
     silhouette_score,
 ):
     local_candidates = [
@@ -84,7 +82,6 @@ def _(
             df = pd.read_csv(url)[["ApplicantIncome", "LoanAmount"]].copy()
             data_source = "Online geladen (`Loan_Data.csv`)"
         except Exception:
-            # Synthetischer Offline-Fallback mit gleicher Größenordnung (nur bei fehlender Datei & ohne Netz)
             rng_fb = np.random.default_rng(42)
             inc = np.concatenate([rng_fb.lognormal(8.35, 0.45, 583), rng_fb.uniform(18000, 65000, 31)])
             loan = np.concatenate([
@@ -96,26 +93,46 @@ def _(
 
     df["LoanAmount"] = df["LoanAmount"].fillna(df["LoanAmount"].median())
 
-    iso = IsolationForest(
-        n_estimators=100, contamination=cont_slider.value / 100.0, random_state=0
-    )
-    inlier_mask = iso.fit_predict(df) == 1
-    clean = df.loc[inlier_mask].reset_index(drop=True)
+    # 31 extreme Randfälle vorab ausfiltern (wie in VL 03 beschrieben)
+    iso = IsolationForest(n_estimators=100, contamination=0.05, random_state=0)
+    clean = df.loc[iso.fit_predict(df) == 1].reset_index(drop=True)
 
     X_mat = clean.values.astype(float)
     scaler = StandardScaler()
     X_used = scaler.fit_transform(X_mat) if scale_switch.value else X_mat
 
-    km = KMeans(n_clusters=k_slider.value, random_state=42, n_init=10).fit(X_used)
+    # Medianer Anteil des Einkommens am quadrierten paarweisen Abstand
+    rng_pair = np.random.default_rng(5)
+    idx_a = rng_pair.integers(0, len(X_used), size=3000)
+    idx_b = rng_pair.integers(0, len(X_used), size=3000)
+    dx2 = (X_used[idx_a, 0] - X_used[idx_b, 0]) ** 2
+    dy2 = (X_used[idx_a, 1] - X_used[idx_b, 1]) ** 2
+    valid_pairs = (dx2 + dy2) > 0
+    income_share = float(np.median(dx2[valid_pairs] / (dx2[valid_pairs] + dy2[valid_pairs])) * 100.0)
+
+    km = KMeans(
+        n_clusters=k_slider.value,
+        init="k-means++",
+        n_init=10,
+        random_state=seed_slider.value,
+    ).fit(X_used)
     sil = float(silhouette_score(X_used, km.labels_))
     sse = float(km.inertia_)
+    sizes = [int((km.labels_ == c).sum()) for c in range(k_slider.value)]
     centers = (
         scaler.inverse_transform(km.cluster_centers_)
         if scale_switch.value
         else km.cluster_centers_
     )
 
-    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.1))
+    # Ellbogenkurve (k = 2..8) im aktuell gewählten Raum
+    ks = list(range(2, 9))
+    elbow_sse = [
+        float(KMeans(n_clusters=kk, init="k-means++", n_init=10, random_state=42).fit(X_used).inertia_)
+        for kk in ks
+    ]
+
+    fig, axes = plt.subplots(1, 2, figsize=(10.4, 4.2), gridspec_kw={"width_ratios": [1.45, 1.0]})
     axes[0].scatter(
         clean["ApplicantIncome"],
         clean["LoanAmount"],
@@ -134,41 +151,31 @@ def _(
         linewidths=1.4,
     )
     axes[0].set_title(
-        f"K-Means (k={k_slider.value}, {'skaliert' if scale_switch.value else 'unskaliert'})"
+        f"K-Means (k = {k_slider.value}, {'skaliert' if scale_switch.value else 'unskaliert'})"
     )
     axes[0].set_xlabel("Monatliches Einkommen")
     axes[0].set_ylabel("Kreditsumme (in Tsd.)")
 
-    axes[1].scatter(
-        df.loc[inlier_mask, "ApplicantIncome"],
-        df.loc[inlier_mask, "LoanAmount"],
-        s=18,
-        c="#2c5f76",
-        alpha=0.65,
-        label=f"Unauffällig ({int(inlier_mask.sum())})",
-    )
-    axes[1].scatter(
-        df.loc[~inlier_mask, "ApplicantIncome"],
-        df.loc[~inlier_mask, "LoanAmount"],
-        s=36,
-        c="#b8732a",
-        alpha=0.95,
-        label=f"Anomalie ({int((~inlier_mask).sum())})",
-    )
-    axes[1].set_title(f"Isolation Forest ({cont_slider.value} % Contamination)")
-    axes[1].set_xlabel("Monatliches Einkommen")
-    axes[1].legend()
+    axes[1].plot(ks, elbow_sse, marker="o", color="#2c5f76", linewidth=2)
+    cur_idx = ks.index(k_slider.value)
+    axes[1].scatter([k_slider.value], [elbow_sse[cur_idx]], s=95, color="#b8732a", zorder=5)
+    axes[1].set_title(f"Ellbogenkurve ({'skaliert' if scale_switch.value else 'unskaliert'})")
+    axes[1].set_xlabel("Anzahl Cluster k")
+    axes[1].set_ylabel("SSE (inertia_)")
+    axes[1].set_xticks(ks)
     plt.tight_layout()
 
+    sizes_str = " · ".join(str(s) for s in sizes)
     info = mo.md(
         f"""
-        *Datenquelle:* {data_source}
+        *Datenquelle:* {data_source} (n = {len(clean)} bereinigte Kreditanträge)
 
         | Metrik | Aktueller Wert | Hinweis |
         |---|---|---|
-        | **SSE (`inertia_`)** | `{sse:,.1f}` | Nur im jeweils gleichen Merkmalsraum vergleichbar |
-        | **Mittlere Silhouette** | `{sil:.3f}` | Wertebereich −1 bis +1 (höher = klarere Trennung) |
-        | **Gefilterte Anomalien** | `{int((~inlier_mask).sum())} von {len(df)}` | Basierend auf Ihrer Annahme `contamination={cont_slider.value/100:.2f}` |
+        | **Einkommen im Abstand** | **{income_share:.1f} %** | Anteil am quadrierten Abstand (Median über 3.000 Paare) |
+        | **SSE (`inertia_`)** | {sse:,.1f} | Nur innerhalb desselben Merkmalsraums vergleichbar |
+        | **Mittlere Silhouette** | {sil:.3f} | Wertebereich −1 bis +1 (höher = klarere Trennung) |
+        | **Clustergrößen** | {sizes_str} | Verteilung der {len(clean)} Anträge auf {k_slider.value} Gruppen |
         """
     )
     mo.vstack([info, fig])

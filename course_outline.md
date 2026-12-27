@@ -68,7 +68,7 @@ Jede der 13 Vorlesungen folgt derselben einheitlichen Struktur (geprüft durch `
 - [x] **Vorlesung 03: Unüberwachtes Lernen** (`03-unueberwachtes-lernen.md`)
   - **Kerninhalte:** Unsupervised Learning ohne Zielvariable $y$; K-Means Schritt für Schritt, Skalierungspflicht (`StandardScaler`), Ellbogen-Methode & Silhouette-Score; Anomalieerkennung mit Isolation Forest; Datenschutz-Realitätscheck (Xandr-Segmente); Embeddings & Kosinus-Ähnlichkeit; Warenkorbanalyse (Support, Confidence, Lift), DBSCAN & PCA.
   - **Case Study:** Kundensegmentierung (Isolation Forest + K-Means) & Spotify-Musikempfehlungen at Scale (Playlists → Embeddings → K-Means → ANN).
-  - **Labor & Notebook:** `03_clustering_skalierung`; `03_online_retail_unsupervised.ipynb` (+ Lösung).
+  - **Labore & Notebook:** `03_clustering_skalierung`, `03_isolation_forest`; `03_online_retail_unsupervised.ipynb` (+ Lösung).
 
 ### Akt II: Klassisches Machine Learning
 

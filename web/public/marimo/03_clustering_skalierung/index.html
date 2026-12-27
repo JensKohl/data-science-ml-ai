@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>K-Means, Skalierung &amp; Isolation Forest (interaktives Experiment)</title>
+  <title>K-Means &amp; Skalierung (interaktives Experiment)</title>
   <style>
     :root {
       --bg: #ffffff; --surface: #f4f5f6; --border: #d8dce0; --heading: #333537; --text: #585c60;
@@ -13,9 +13,7 @@
     body { margin: 0; padding: 12px 16px; font-family: system-ui, -apple-system, 'DM Sans', sans-serif;
       background: var(--bg); color: var(--text); font-size: 13.5px; line-height: 1.45; }
     body.slide-embed { padding: 6px 10px; font-size: 11.5px; overflow: hidden; }
-    body.slide-embed .tabs { margin-bottom: 6px; padding-bottom: 4px; gap: 6px; }
-    body.slide-embed .tab-btn { padding: 3px 9px; font-size: 11px; }
-    body.slide-embed #tab-code, body.slide-embed .intro, body.slide-embed .note, body.slide-embed #elbow-wrap { display: none; }
+    body.slide-embed .tabs, body.slide-embed #tab-code, body.slide-embed .intro, body.slide-embed .note, body.slide-embed #elbow-wrap { display: none; }
     body.slide-embed .grid { grid-template-columns: 270px 1fr; gap: 10px; align-items: start; }
     body.slide-embed .panel { padding: 6px 8px; }
     body.slide-embed .control { margin-bottom: 4px; }
@@ -29,7 +27,7 @@
     body.slide-embed .metric-lbl { font-size: 8.8px; }
     body.slide-embed .metric-val { font-size: 11.5px !important; line-height: 1.2; }
     body.slide-embed .plot-wrap { padding: 4px 8px; }
-    body.slide-embed svg.main { max-height: 252px; width: auto; margin: 0 auto; }
+    body.slide-embed svg.main { max-height: 275px; width: auto; margin: 0 auto; }
 
     .intro { margin: 0 0 10px; color: var(--heading); font-size: 13px; }
     .tabs { display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; flex-wrap: wrap; }
@@ -66,12 +64,10 @@
   </style>
 </head>
 <body>
-  <p class="intro"><strong>Worum geht es?</strong> Die Punkte sind 583 reale Kreditanträge (Einkommen und Kreditsumme, nach Entfernen von 31 Anomalien).
-  K-Means soll sie ohne Vorgabe in Gruppen einteilen. Schalten Sie die <strong>Skalierung</strong> an und aus und beobachten Sie,
-  wie sich die Gruppen verändern. Im zweiten Reiter finden Sie die Anomalien selbst.</p>
+  <p class="intro"><strong>Worum geht es?</strong> Die Punkte sind 583 reale Kreditanträge (Einkommen und Kreditsumme, nach Entfernen von 31 Randfällen).
+  Steuern Sie K-Means Schritt für Schritt, schalten Sie die <strong>Skalierung</strong> an und aus und beobachten Sie den Einfluß auf Cluster und Ellbogenkurve.</p>
   <div class="tabs">
-    <button id="tab-km" class="tab-btn active" type="button">1. K-Means &amp; Skalierung</button>
-    <button id="tab-if" class="tab-btn" type="button">2. Anomalien (Isolation Forest)</button>
+    <button id="tab-km" class="tab-btn active" type="button">K-Means &amp; Skalierung</button>
     <button id="tab-code" class="tab-btn" type="button">Python- / Marimo-Code</button>
   </div>
 
@@ -102,24 +98,8 @@
     </div>
     <div>
       <div class="plot-wrap"><svg class="main" id="chart-km" viewBox="0 0 600 320" role="img" aria-label="Streudiagramm der Kreditanträge, nach K-Means-Cluster eingefärbt"></svg></div>
-      <div class="plot-wrap" id="elbow-wrap" style="margin-top:10px;"><svg id="chart-elbow" viewBox="0 0 600 150" role="img" aria-label="Elbow-Kurve: SSE gegen Anzahl der Cluster"></svg></div>
+      <div class="plot-wrap" id="elbow-wrap" style="margin-top:10px;"><svg id="chart-elbow" viewBox="0 0 600 150" role="img" aria-label="Ellbogen-Kurve: SSE gegen Anzahl der Cluster"></svg></div>
     </div>
-  </div>
-
-  <div id="view-if" class="grid hidden">
-    <div class="panel">
-      <div class="control">
-        <label for="cont"><span>Erwarteter Anteil Anomalien</span><span id="cont-val">5 %</span></label>
-        <input id="cont" type="range" min="1" max="15" step="1" value="5" />
-      </div>
-      <div class="btns"><button class="btn" id="btn-forest" type="button">Neuer Wald (andere Zufallsschnitte)</button></div>
-      <div class="metrics">
-        <div class="metric"><div class="metric-lbl">Markiert</div><div id="i-n" class="metric-val amber">–</div></div>
-        <div class="metric"><div class="metric-lbl">Schwelle (Score)</div><div id="i-thr" class="metric-val">–</div></div>
-      </div>
-      <p class="note">Der Anomalie-Score liegt zwischen 0 und 1: Je weniger Zufallsschnitte ein Punkt bis zur Isolierung braucht, desto höher steigt sein Score (nahe 1 = auffällig). Alle Punkte ab der angezeigten Schwelle werden markiert; der eingestellte Anteil ist Ihre Annahme, nicht das Ergebnis des Verfahrens.</p>
-    </div>
-    <div class="plot-wrap"><svg class="main" id="chart-if" viewBox="0 0 600 320" role="img" aria-label="Streudiagramm aller 614 Kreditanträge mit markierten Anomalien"></svg></div>
   </div>
 
   <div id="view-code" class="hidden">
@@ -135,7 +115,6 @@
 
     // Reale Daten: [Einkommen, Kreditsumme (Tsd.), Anomalie-Flag laut scikit-learn IsolationForest(contamination=0.05, random_state=0)]
     const PTS = [[5849,128,0],[4583,128,0],[3000,66,0],[2583,120,0],[6000,141,0],[5417,267,0],[2333,95,0],[3036,158,0],[4006,168,0],[12841,349,1],[3200,70,0],[2500,109,0],[3073,200,0],[1853,114,0],[1299,17,1],[4950,125,0],[3596,100,0],[3510,76,0],[4887,133,0],[2600,115,0],[7660,104,0],[5955,315,0],[2600,116,0],[3365,112,0],[3717,151,0],[9560,191,0],[2799,122,0],[4226,110,0],[1442,35,0],[3750,120,0],[4166,201,0],[3167,74,0],[4692,106,0],[3500,114,0],[12500,320,0],[2275,128,0],[1828,100,0],[3667,144,0],[4166,184,0],[3748,110,0],[3600,80,0],[1800,47,0],[2400,75,0],[3941,134,0],[4695,96,0],[3410,88,0],[5649,44,0],[5821,144,0],[2645,120,0],[4000,144,0],[1928,100,0],[3086,120,0],[4230,112,0],[4616,134,0],[11500,286,0],[2708,97,0],[2132,96,0],[3366,135,0],[8080,180,0],[3357,144,0],[2500,120,0],[3029,99,0],[2609,165,0],[4945,128,0],[4166,116,0],[5726,258,0],[3200,126,0],[10750,312,0],[7100,125,0],[4300,136,0],[3208,172,0],[1875,97,0],[3500,81,0],[4755,95,0],[5266,187,0],[3750,113,0],[3750,176,0],[1000,110,0],[3167,180,0],[3333,130,0],[3846,111,0],[2395,128,0],[1378,167,0],[6000,265,0],[3988,50,0],[2366,136,0],[3333,99,0],[2500,104,0],[8566,210,0],[5695,175,0],[2958,131,0],[6250,188,0],[3273,81,0],[4133,122,0],[3620,25,0],[6782,128,0],[2484,137,0],[1977,50,0],[4188,115,0],[1759,131,0],[4288,133,0],[4843,151,0],[13650,128,0],[4652,128,0],[3816,160,0],[3052,100,0],[11417,225,0],[7333,120,0],[3800,216,0],[2071,94,0],[5316,136,0],[2929,139,0],[3572,152,0],[7451,128,0],[5050,118,0],[14583,185,0],[3167,154,0],[2214,85,0],[5568,175,0],[10408,259,0],[5667,180,0],[4166,44,0],[2137,137,0],[2957,81,0],[4300,194,0],[3692,93,0],[23803,370,1],[3865,128,0],[10513,160,0],[6080,182,0],[20166,650,1],[2014,74,0],[2718,70,0],[3459,25,0],[4895,102,0],[4000,290,0],[4583,84,0],[3316,88,0],[14999,242,0],[4200,129,0],[5042,185,0],[5417,168,0],[6950,175,0],[2698,122,0],[11757,187,0],[2330,100,0],[14866,70,1],[1538,30,0],[10000,225,0],[4860,125,0],[6277,118,0],[2577,152,0],[9166,244,0],[2281,113,0],[3254,50,0],[39999,600,1],[6000,160,0],[9538,187,0],[2980,120,0],[4583,255,0],[1863,98,0],[7933,275,0],[3089,121,0],[4167,158,0],[9323,75,0],[3707,182,0],[4583,112,0],[2439,129,0],[2237,63,0],[8000,200,0],[1820,95,0],[51763,700,1],[3522,81,0],[5708,187,0],[4344,87,0],[3497,116,0],[2045,101,0],[5516,495,1],[3750,116,0],[2333,102,0],[6400,180,0],[1916,67,0],[4600,73,0],[33846,260,1],[3625,108,0],[39147,120,1],[2178,66,0],[2383,58,0],[674,168,0],[9328,188,0],[4885,48,0],[12000,164,0],[6033,160,0],[3858,76,0],[4191,120,0],[3125,170,0],[8333,187,0],[1907,120,0],[3416,113,0],[11000,83,0],[2600,90,0],[4923,166,0],[3992,128,0],[3500,135,0],[3917,124,0],[4408,120,0],[3244,80,0],[3975,55,0],[2479,59,0],[3418,127,0],[10000,214,0],[3430,128,0],[7787,240,0],[5703,130,0],[3173,137,0],[3850,100,0],[150,135,0],[3727,131,0],[5000,72,0],[4283,127,0],[2221,60,0],[4009,116,0],[2971,144,0],[7578,175,0],[6250,128,0],[3250,170,0],[4735,138,0],[6250,210,0],[4758,158,0],[6400,200,0],[2491,104,0],[3716,42,0],[3189,120,0],[8333,280,0],[3155,140,0],[5500,170,0],[5746,255,0],[3463,122,0],[3812,112,0],[3315,96,0],[5819,120,0],[2510,140,0],[2965,155,0],[6250,108,0],[3406,123,0],[6050,120,0],[9703,112,0],[6608,137,0],[2882,123,0],[1809,90,0],[1668,201,0],[3427,138,0],[2583,104,0],[2661,279,0],[16250,192,0],[3083,255,0],[6045,115,0],[5250,94,0],[14683,304,0],[4931,128,0],[6083,330,0],[2060,134,0],[3481,155,0],[7200,120,0],[5166,128,0],[4095,151,0],[4708,150,0],[4333,160,0],[3418,135,0],[2876,90,0],[3237,30,0],[11146,136,0],[2833,126,0],[2620,150,0],[3900,90,0],[2750,115,0],[3993,207,0],[3103,80,0],[14583,436,1],[4100,124,0],[4053,158,0],[3927,112,0],[2301,78,0],[1811,54,0],[20667,128,1],[3158,89,0],[2600,99,0],[3704,120,0],[4124,115,0],[9508,187,0],[3075,139,0],[4400,127,0],[3153,134,0],[5417,143,0],[2383,172,0],[4416,110,0],[6875,200,0],[4666,135,0],[5000,151,0],[2014,113,0],[1800,93,0],[2875,105,0],[5000,132,0],[1625,96,0],[4000,140,0],[2000,128,0],[3762,135,0],[2400,104,0],[20233,480,1],[7667,185,0],[2917,84,0],[2927,111,0],[2507,56,0],[5746,144,0],[2473,159,0],[3399,111,0],[3717,120,0],[2058,88,0],[3541,112,0],[10000,155,0],[2400,115,0],[4342,124,0],[3601,128,0],[3166,132,0],[15000,300,0],[8666,376,1],[4917,130,0],[5818,184,0],[4333,110,0],[2500,67,0],[4384,117,0],[2935,98,0],[2833,71,0],[63337,490,1],[9833,182,0],[5503,70,0],[5250,160,0],[2500,176,0],[1830,128,0],[4160,71,0],[2647,173,0],[2378,46,0],[4554,158,0],[3173,74,0],[2583,125,0],[2499,160,0],[3523,152,0],[3083,126,0],[6333,259,0],[2625,187,0],[9083,228,0],[8750,308,0],[2666,95,0],[5500,105,0],[2423,130,0],[3813,116,0],[8333,165,0],[3875,67,0],[3000,100,0],[5167,200,0],[4723,81,0],[5000,236,0],[4750,130,0],[3013,95,0],[6822,141,0],[6216,133,0],[2500,96,0],[5124,124,0],[6325,175,0],[19730,570,1],[15759,55,1],[5185,155,0],[9323,380,1],[3062,111,0],[2764,110,0],[4817,120,0],[8750,130,0],[4310,130,0],[3069,71,0],[5391,130,0],[3333,128,0],[5941,296,0],[6000,156,0],[7167,128,0],[4566,100,0],[3667,113,0],[2346,132,0],[3010,128,0],[2333,136,0],[5488,125,0],[9167,185,0],[9504,275,0],[2583,120,0],[1993,113,0],[3100,113,0],[3276,135,0],[3180,71,0],[3033,95,0],[3902,109,0],[1500,103,0],[2889,45,0],[2755,65,0],[2500,103,0],[1963,53,0],[7441,194,0],[4547,115,0],[2167,115,0],[2213,66,0],[8300,152,0],[81000,360,1],[3867,62,0],[6256,160,0],[6096,218,0],[2253,110,0],[2149,178,0],[2995,60,0],[2600,160,0],[1600,239,0],[1025,112,0],[3246,138,0],[5829,138,0],[2720,80,0],[1820,100,0],[7250,110,0],[14880,96,0],[2666,121,0],[4606,81,0],[5935,133,0],[2920,87,0],[2717,60,0],[8624,150,0],[6500,105,0],[12876,405,1],[2425,143,0],[3750,100,0],[10047,128,0],[1926,50,0],[2213,128,0],[10416,187,0],[7142,138,0],[3660,187,0],[7901,180,0],[4707,148,0],[37719,152,1],[7333,175,0],[3466,130,0],[4652,110,0],[3539,55,0],[3340,150,0],[2769,190,0],[2309,125,0],[1958,60,0],[3948,149,0],[2483,90,0],[7085,84,0],[3859,96,0],[4301,118,0],[3708,173,0],[4354,136,0],[8334,160,0],[2083,160,0],[7740,128,0],[3015,153,0],[5191,132,0],[4166,98,0],[6000,140,0],[2947,70,0],[16692,110,0],[210,98,0],[4333,110,0],[3450,162,0],[2653,113,0],[4691,100,0],[2500,93,0],[5532,162,0],[16525,150,0],[6700,230,0],[2873,132,0],[16667,86,1],[2947,128,0],[4350,154,0],[3095,113,0],[2083,128,0],[10833,234,0],[8333,246,0],[1958,131,0],[3547,80,0],[18333,500,1],[4583,160,0],[2435,75,0],[2699,96,0],[5333,186,0],[3691,110,0],[17263,225,0],[3597,119,0],[3326,105,0],[2600,107,0],[4625,111,0],[2895,95,0],[6283,209,0],[645,113,0],[3159,100,0],[4865,208,0],[4050,138,0],[3814,124,0],[3510,243,0],[20833,480,1],[3583,96,0],[2479,188,0],[13262,40,1],[3598,100,0],[6065,250,0],[3283,148,0],[2130,70,0],[5815,311,0],[3466,150,0],[2031,113,0],[3074,123,0],[4683,185,0],[3400,95,0],[2192,45,0],[2500,55,0],[5677,100,0],[7948,480,1],[4680,128,0],[17500,400,1],[3775,110,0],[5285,161,0],[2679,94,0],[6783,130,0],[1025,216,0],[4281,100,0],[3588,110,0],[11250,196,0],[18165,125,1],[2550,126,0],[6133,324,0],[3617,107,0],[2917,66,0],[6417,157,0],[4608,140,0],[2138,99,0],[3652,95,0],[2239,128,0],[3017,102,0],[2768,155,0],[3358,80,0],[2526,145,0],[5000,103,0],[2785,110,0],[6633,128,0],[2492,128,0],[3333,158,0],[2454,181,0],[3593,132,0],[5468,26,0],[2667,84,0],[10139,260,0],[3887,162,0],[4180,182,0],[3675,108,0],[19484,600,1],[5923,211,0],[5800,132,0],[8799,258,0],[4467,120,0],[3333,70,0],[3400,123,0],[2378,9,0],[3166,104,0],[3417,186,0],[5116,165,0],[16666,275,0],[6125,187,0],[6406,150,0],[3159,108,0],[3087,136,0],[3229,110,0],[1782,107,0],[3182,161,0],[6540,205,0],[1836,90,0],[3166,36,0],[1880,61,0],[2787,146,0],[4283,172,0],[2297,104,0],[2165,70,0],[4750,94,0],[2726,106,0],[3000,56,0],[6000,205,0],[9357,292,0],[3859,142,0],[16120,260,0],[3833,110,0],[6383,187,0],[2987,88,0],[9963,180,0],[5780,192,0],[416,350,1],[2894,155,0],[5703,128,0],[3676,172,0],[12000,496,1],[2400,128,0],[3400,173,0],[3987,157,0],[3232,108,0],[2900,71,0],[4106,40,0],[8072,253,0],[7583,187,0],[4583,133,0]];
-    const ALL = PTS.map(p => [p[0], p[1]]);
     const CLEAN = PTS.filter(p => !p[2]).map(p => [p[0], p[1]]);
     const COL = ['#2c5f76', '#2c7a6b', '#b8732a', '#7b5ea7', '#6f8f3a', '#b05c7a'];
     const NS = 'http://www.w3.org/2000/svg';
@@ -143,7 +122,6 @@
     function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
     function el(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.appendChild(e); return e; }
 
-    // ---------- Tab 1: K-Means ----------
     const mean = i => CLEAN.reduce((s, p) => s + p[i], 0) / CLEAN.length;
     const MU = [mean(0), mean(1)];
     const SD = [0, 1].map(i => Math.sqrt(CLEAN.reduce((s, p) => s + (p[i] - MU[i]) ** 2, 0) / CLEAN.length));
@@ -192,7 +170,7 @@
         const nl = assign(st.Z, st.C);
         if (st.lab && nl.every((l, i) => l === st.lab[i])) { st.done = true; document.getElementById('status').textContent = 'Fertig: keine Zuordnung ändert sich mehr (Konvergenz).'; }
         else { st.lab = nl; st.phase = 'assign'; st.it++; document.getElementById('status').textContent = 'Schritt ' + st.it + ': Jeder Punkt wählt das nächste Zentrum.'; }
-      } else { st.phase = 'update'; st.C = update(st.Z, st.lab, st.C); document.getElementById('status').textContent = 'Schritt ' + st.it + ': Zentren wandern in die Mitte ihrer Gruppe.'; st.phase = 'update'; }
+      } else { st.phase = 'update'; st.C = update(st.Z, st.lab, st.C); document.getElementById('status').textContent = 'Schritt ' + st.it + ': Zentren wandern in die Mitte ihrer Gruppe.'; }
       drawKM();
     }
     function run() { let g = 0; while (!st.done && g++ < 300) { if (st.phase === 'assign') { st.C = update(st.Z, st.lab, st.C); st.phase = 'update'; } step(); } drawKM(); }
@@ -214,7 +192,6 @@
         el('path', { d: `M${x - 6},${y - 6}L${x + 6},${y + 6}M${x - 6},${y + 6}L${x + 6},${y - 6}`, stroke: '#1c1f23', 'stroke-width': 3.2 }, svg);
         el('path', { d: `M${x - 6},${y - 6}L${x + 6},${y + 6}M${x - 6},${y + 6}L${x + 6},${y - 6}`, stroke: '#fff', 'stroke-width': 1.4 }, svg);
       });
-      // Kompakte SVG-Legende oben rechts
       const legW = 148, legX = X1 - legW - 4, legY = Y0 + 4;
       el('rect', { x: legX, y: legY, width: legW, height: 34, rx: 5, fill: '#ffffff', 'fill-opacity': 0.92, stroke: '#d8dce0' }, svg);
       for (let c = 0; c < st.k; c++) {
@@ -225,7 +202,7 @@
       el('text', { x: legX + 21, y: legY + 28, 'font-size': 9.5, fill: '#333537' }, svg, 'Clusterzentrum (×)');
       document.getElementById('m-it').textContent = st.it;
       if (st.lab) {
-        document.getElementById('m-sse').textContent = fmt(sse(st.Z, st.lab, st.C), scEl.checked ? 0 : 0);
+        document.getElementById('m-sse').textContent = fmt(sse(st.Z, st.lab, st.C), 0);
         const s = silhouette(st.Z, st.lab, st.k); document.getElementById('m-sil').textContent = isNaN(s) ? '–' : fmt(s, 2);
         const sizes = Array(st.k).fill(0); st.lab.forEach(l => sizes[l]++);
         document.getElementById('m-sizes').textContent = sizes.join(' · ');
@@ -240,71 +217,18 @@
       const px = i => W0 + i / 6 * (W1 - W0), py = s => H1 - s / mx * (H1 - H0);
       el('polyline', { points: v.map((s, i) => `${px(i)},${py(s)}`).join(' '), fill: 'none', stroke: '#2c5f76', 'stroke-width': 2 }, svg);
       v.forEach((s, i) => { const cur = i + 2 === st.k; el('circle', { cx: px(i), cy: py(s), r: cur ? 6 : 3.5, fill: cur ? '#b8732a' : '#2c5f76' }, svg); el('text', { x: px(i), y: H1 + 14, 'text-anchor': 'middle', 'font-size': 10, fill: '#7c8288' }, svg, i + 2); });
-      el('text', { x: (W0 + W1) / 2, y: 145, 'text-anchor': 'middle', 'font-size': 11, fill: '#585c60' }, svg, 'Elbow: SSE je Anzahl Cluster k (' + (sc ? 'skaliert' : 'unskaliert') + ')');
+      el('text', { x: (W0 + W1) / 2, y: 145, 'text-anchor': 'middle', 'font-size': 11, fill: '#585c60' }, svg, 'Ellbogenkurve: SSE je Anzahl Cluster k (' + (sc ? 'skaliert' : 'unskaliert') + ')');
     }
-    kEl.addEventListener('input', () => { seed = seed; reset(); });
+    kEl.addEventListener('input', reset);
     scEl.addEventListener('change', reset);
     document.getElementById('btn-step').addEventListener('click', () => { if (st.phase === 'assign') { st.C = update(st.Z, st.lab, st.C); st.phase = 'update'; document.getElementById('status').textContent = 'Schritt ' + st.it + ': Zentren wandern in die Mitte ihrer Gruppe.'; drawKM(); } else step(); });
     document.getElementById('btn-run').addEventListener('click', () => { run(); });
     document.getElementById('btn-new').addEventListener('click', () => { seed++; reset(); });
 
-    // ---------- Tab 2: Isolation Forest ----------
-    const H = n => Math.log(n) + 0.5772156649, cfn = n => n > 2 ? 2 * H(n - 1) - 2 * (n - 1) / n : (n === 2 ? 1 : 0);
-    function buildTree(pts, depth, limit, r) {
-      if (depth >= limit || pts.length <= 1) return { size: pts.length };
-      const f = r() < 0.5 ? 0 : 1; let lo = Infinity, hi = -Infinity; pts.forEach(p => { lo = Math.min(lo, p[f]); hi = Math.max(hi, p[f]); });
-      if (lo === hi) return { size: pts.length };
-      const cut = lo + r() * (hi - lo);
-      return { f, cut, l: buildTree(pts.filter(p => p[f] < cut), depth + 1, limit, r), rr: buildTree(pts.filter(p => p[f] >= cut), depth + 1, limit, r) };
-    }
-    function pathLen(t, p, d = 0) { if (t.size !== undefined) return d + cfn(t.size); return pathLen(p[t.f] < t.cut ? t.l : t.rr, p, d + 1); }
-    let scores = null, fseed = 1;
-    function sampleWithoutReplacement(arr, k, r) {
-      // Unverzerrter Fisher-Yates-Shuffle für gleichwahrscheinliche Teilmengen
-      const copy = arr.slice();
-      const lim = Math.min(k, copy.length);
-      for (let i = 0; i < lim; i++) {
-        const j = i + Math.floor(r() * (copy.length - i));
-        const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
-      }
-      return copy.slice(0, lim);
-    }
-    function forest() {
-      const r = rng(fseed * 31337), n = 100, sub = 256, lim = Math.ceil(Math.log2(sub)), trees = [];
-      for (let i = 0; i < n; i++) { const s = sampleWithoutReplacement(ALL, sub, r); trees.push(buildTree(s, 0, lim, r)); }
-      scores = ALL.map(p => Math.pow(2, -(trees.reduce((s, t) => s + pathLen(t, p), 0) / n) / cfn(sub)));
-      drawIF();
-    }
-    function drawIF() {
-      const cont = +document.getElementById('cont').value; document.getElementById('cont-val').textContent = cont + ' %';
-      const sorted = scores.slice().sort((a, b) => b - a), thr = sorted[Math.max(0, Math.round(sorted.length * cont / 100) - 1)];
-      const svg = document.getElementById('chart-if');
-      const XMX = 82000, YMX = 720, ax = v => X0 + v / XMX * (X1 - X0), ay = v => Y1 - v / YMX * (Y1 - Y0);
-      svg.innerHTML = '';
-      [0, 20000, 40000, 60000, 80000].forEach(v => { el('line', { x1: ax(v), x2: ax(v), y1: Y0, y2: Y1, stroke: '#e6e9ec' }, svg); el('text', { x: ax(v), y: Y1 + 15, 'text-anchor': 'middle', 'font-size': 10, fill: '#7c8288' }, svg, fmt(v)); });
-      [0, 200, 400, 600].forEach(v => { el('line', { x1: X0, x2: X1, y1: ay(v), y2: ay(v), stroke: '#e6e9ec' }, svg); el('text', { x: X0 - 6, y: ay(v) + 3, 'text-anchor': 'end', 'font-size': 10, fill: '#7c8288' }, svg, v); });
-      el('text', { x: (X0 + X1) / 2, y: 312, 'text-anchor': 'middle', 'font-size': 11, fill: '#585c60' }, svg, 'Einkommen des Antragstellers (monatlich)');
-      el('text', { x: 12, y: 145, 'text-anchor': 'middle', 'font-size': 11, fill: '#585c60', transform: 'rotate(-90 12 145)' }, svg, 'Kreditsumme (Tsd.)');
-      let n = 0;
-      ALL.forEach((p, i) => { const a = scores[i] >= thr; if (a) n++; el('circle', { cx: ax(p[0]), cy: ay(p[1]), r: a ? 4.6 : 3, fill: a ? '#b8732a' : '#2c5f76', 'fill-opacity': a ? 0.95 : 0.55, stroke: a ? '#fff' : 'none' }, svg); });
-      // Kompakte SVG-Legende oben rechts
-      el('rect', { x: X1 - 156, y: Y0 + 4, width: 152, height: 34, rx: 5, fill: '#ffffff', 'fill-opacity': 0.92, stroke: '#d8dce0' }, svg);
-      el('circle', { cx: X1 - 144, cy: Y0 + 16, r: 3.4, fill: '#2c5f76', 'fill-opacity': 0.7 }, svg);
-      el('text', { x: X1 - 135, y: Y0 + 19, 'font-size': 9.5, fill: '#333537' }, svg, `Unauffällig (${ALL.length - n})`);
-      el('circle', { cx: X1 - 144, cy: Y0 + 29, r: 4.2, fill: '#b8732a', stroke: '#fff', 'stroke-width': 0.8 }, svg);
-      el('text', { x: X1 - 135, y: Y0 + 32, 'font-size': 9.5, fill: '#b8732a', 'font-weight': '600' }, svg, `Markierte Anomalie (${n})`);
-      document.getElementById('i-n').textContent = n + ' von ' + ALL.length;
-      document.getElementById('i-thr').textContent = fmt(thr, 2);
-    }
-    document.getElementById('cont').addEventListener('input', () => { if (scores) drawIF(); });
-    document.getElementById('btn-forest').addEventListener('click', () => { fseed++; forest(); });
-
-    // ---------- Tabs ----------
-    const tabs = [['tab-km', 'view-km'], ['tab-if', 'view-if'], ['tab-code', 'view-code']];
-    let codeLoaded = false, ifBuilt = false;
+    const tabs = [['tab-km', 'view-km'], ['tab-code', 'view-code']];
+    let codeLoaded = false;
     tabs.forEach(([tid, vid]) => document.getElementById(tid).addEventListener('click', async () => {
       tabs.forEach(([t, v]) => { document.getElementById(t).classList.toggle('active', t === tid); document.getElementById(v).classList.toggle('hidden', v !== vid); });
-      if (tid === 'tab-if' && !ifBuilt) { ifBuilt = true; forest(); }
       if (tid === 'tab-code' && !codeLoaded) {
         try { const res = await fetch('../../notebooks/marimo/03_clustering_skalierung.py'); document.getElementById('code-box').textContent = res.ok ? await res.text() : '# Python-Datei nicht gefunden.'; codeLoaded = true; }
         catch { document.getElementById('code-box').textContent = '# Fehler beim Laden der Marimo-Datei.'; }
