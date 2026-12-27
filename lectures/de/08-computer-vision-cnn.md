@@ -7,8 +7,8 @@ subtitle: "Wie Maschinen Bilder verstehen und mit vortrainiertem Wissen effizien
 leitfrage: "Wie „sehen“ Maschinen Bilder? Wie nutzen wir vortrainiertes Wissen und was bringt das?"
 duration: "90 Min"
 hasSlides: true
-maxSlides: 35
-maxMinutes: 90
+maxSlides: 36
+maxMinutes: 95
 status: "ready"
 ---
 
@@ -834,7 +834,7 @@ Wie gelingt es unserem kleinen **`CompactMalariaCNN`** (Modell 5, 93.730 Paramet
 ### Live-Demo: Eine Malariazelle reist durch alle Schichten unseres CNNs
 <iframe src="/marimo/08_cnn_layer_xray/index.html?embed=slide" title="Interaktiver Schicht-für-Schicht-Durchlauf durch CompactMalariaCNN auf sechs echten ungesehenen NIH-Malariazellen" class="ml-demo-iframe"></iframe>
 
-> **Im Hörsaal testen:** 1. **▶ Durch das Netz** bei einer klaren Infektion (Kanten → Bögen → Hotspot auf dem Parasiten → GAP → Softmax) · 2. **Rand-Parasit** wählen (Verschiebungsrobustheit!) · 3. **Stark violette gesunde Zelle** &amp; **Grenzfall** vergleichen (Übergang zu *Human-in-the-Loop* &amp; XAI in VL 09)!
+> **Vom Pixel zur Diagnose:** Die Fläche schrumpft (128 → 64 → 32 → 16), aus Kanten werden Parasiten-Hotspots; `GAP` und `Softmax` bündeln alle 128 Stimmen.
 <!-- notes -->
 Diese Live-Demo zeigt echte PyTorch-Aktivierungen unseres 93.730-Parameter-CompactMalariaCNN auf völlig ungesehenen Testzellen. Besonders wirkungsvoll im Hörsaal: Erst einmal auf „▶ Durch das Netz“ klicken und beobachten, wie die Bildgröße von 128×128 auf 64×64, 32×32 und 16×16 schrumpft, während aus allgemeinen Kanten in Block 1 ein präziser Parasiten-Hotspot in Block 3 wird. Danach auf die stark violett gefärbte gesunde Zelle wechseln: Trotz der täuschenden Grundfarbe bleiben die roten Infiziert-Kanäle in Block 3 stumm und die grünen Gesund-Stimmen im GAP-Diagramm gewinnen! Zum Schluß den unsicheren Grenzfall zeigen als direkten Übergang zur nächsten Folie (Human-in-the-Loop).
 :::
@@ -946,6 +946,29 @@ Verfolgen wir die exakten Tensor-Dimensionen eines Standard-**Vision Transformer
 2. **Lineare Patch-Einbettung (*Patch Embedding*):** Jede Kachel enthält $3 \times 16 \times 16 = \mathbf{768}$ Farbwerte und wird durch eine lernbare Matrix $E \in \mathbb{R}^{768 \times D}$ (bei `ViT-Base`: $D = 768$, bei `ViT-Tiny`: $D = 192$) in einen Token-Vektor projiziert. *(Technischer Trick in PyTorch: Das ist mathematisch exakt identisch zu einer einzigen Faltungsschicht `nn.Conv2d(3, D, kernel_size=16, stride=16)`!)*
 3. **`[CLS]`-Sammeltoken & Positions-Vektoren:** Vor die 196 Bildkacheln wird ein künstlicher lernbarer Klassifikations-Vektor $x_{\text{cls}} \in \mathbb{R}^D$ gestellt (Gesamtlänge der Sequenz: **197 Tokens**). Da eine Menge aus Kacheln ohne Gitter ihre Ortsinformation verlöre, wird auf jede Position $i \in \{0, \dots, 196\}$ ein eigener lernbarer **Positions-Vektor (*Positional Embedding*)** $p_i \in \mathbb{R}^D$ addiert.
 4. **Globale Self-Attention vs. quadratische Kosten $\mathcal{O}(N^2)$:** In jeder Transformer-Schicht befragt jedes der 197 Tokens sämtliche 197 Tokens ($197 \times 197 = 38.809$ Paarvergleiche). Steigt die Bildauflösung auf z. B. 1.024 × 1.024 Pixel (4.096 Patches), wächst diese Paar-Matrix quadratisch auf **16,8 Millionen Vergleiche pro Schicht** an, einer der Hauptgründe, warum auf hochauflösenden Mikroskopie- oder Echtzeit-Edge-Bildern CNNs und hybride Fenster-Architekturen weiterhin eine zentrale Rolle spielen.
+:::
+
+### Was geschieht Schicht für Schicht im Vision Transformer?
+
+Anders als ein CNN, das die Bildfläche über `MaxPool2d` schrittweise halbiert (128 → 64 → 32 → 16) und erst in tiefen Schichten ein großes Blickfeld erreicht, behält ein Vision Transformer das **14 × 14-Kachelgitter über sämtliche 12 Blöcke unverändert** bei. Jeder einzelne Transformer-Block kombiniert dabei zwei Schritte mit Residual-Verbindung: Zuerst tauscht **Multi-Head Self-Attention** Informationen *zwischen* allen 197 Tokens über mehrere parallele „Blickwinkel“ (Köpfe) aus, danach verarbeitet ein kleines **MLP** jedes Token einzeln weiter. Über die Tiefe unseres `ViT-Tiny` (12 Blöcke, 3 Köpfe, $D = 192$) ergibt sich so eine klare Arbeitsteilung:
+
+- **Station 0–1 (Patch-Embedding & Positions-Vektoren):** Jede 16 × 16-Kachel wird linear in einen 192-dimensionalen Vektor übersetzt und mit ihrem gelernten **Positions-Embedding** addiert. Erst durch diese Positionsvektoren erwirbt der Transformer überhaupt ein 2D-Raumgefühl: Nachbarkacheln weisen eine stark ähnliche Kodierung auf, ohne daß jemals eine feste Faltungsnachbarschaft programmiert wurde.
+- **Station 2 (Frühe Blöcke, Block 1–4):** In den ersten Schichten arbeiten die drei Attention-Köpfe teils noch lokal an Zellrändern und Hell-Dunkel-Kontrasten, knüpfen aber gleichzeitig bereits erste **globale Querverbindungen** über das gesamte Bild. Eine Kachel am linken Zellrand kann schon in Block 2 direkt mit einer gegenüberliegenden Kachel kommunizieren – wofür ein CNN erst mehrere gestapelte Faltungs- und Pooling-Blöcke benötigt.
+- **Station 3 (Mittlere Blöcke, Block 5–8):** In der Mitte des Netzes spezialisieren sich die Köpfe zunehmend auf semantische Bildbereiche: Ein Kopf trennt den dunklen Mikroskop-Hintergrund vom Zellkörper, ein weiterer verfolgt die Zellkontur, und ein dritter vergleicht verdächtige Farb- oder Texturabweichungen direkt mit der übrigen gesunden Zellfläche. Genau dieser globale Abgleich schützt vor Farb-Täuschungen: Färbt die Giemsa-Lösung eine gesunde Zelle insgesamt kräftig violett, ähneln sich alle inneren Kacheln gegenseitig, und das lokale Ausreißer-Signal bleibt aus.
+- **Station 4–5 (Späte Blöcke, Rollout & `[CLS]`-Diagnose, Block 9–12):** In den obersten Schichten bündelt das vorangestellte **`[CLS]`-Sammeltoken** sämtliche diagnostischen Hinweise aus den 196 Kacheln. Der **12-Block-Attention-Rollout** verfolgt diesen Informationsfluß über alle Schichten zurück und hebt präzise die 2 bis 4 ausschlaggebenden Parasiten-Kacheln hervor. Zum Abschluß wertet ein einziger linearer Kopf (`Linear(192, 2)` + `Softmax`) diesen 192-dimensionalen `[CLS]`-Vektor aus – das direkte Gegenstück zum 128-Kanal-`GAP` unseres CNNs.
+
+Wie „sieht“ der Vision Transformer damit exakt **dieselben sechs ungesehenen Malariazellen** wie unser CNN in der Case Study? In der folgenden interaktiven Live-Demo verfolgen Sie die echten PyTorch-Aktivierungen unseres feinangepaßten **`ViT-Tiny`** (96,6 % Test-Accuracy) Schritt für Schritt im Direktvergleich zum CNN – einschließlich aufschlußreicher Fälle, in denen der globale Blick schwache Parasiten deutlich sicherer erkennt (99,7 % gegenüber 83,0 %), am schwierigen Grenzfall aber auch überkonfident irren kann. Klicken Sie direkt auf beliebige 16 × 16-Kacheln im Zellbild, um deren Positions-Nachbarschaft oder globale Patch-zu-Patch-Attention live aufleuchten zu lassen:
+
+:::marimo{title="Röntgenblick in den Vision Transformer: ViT-Tiny Schicht für Schicht auf echten Malariazellen" source="/notebooks/marimo/08_vit_layer_xray.py" description="Vergleichen Sie exakt dieselben 6 ungesehenen NIH-Malariazellen im Vision Transformer (ViT-Tiny): 14×14-Kacheln, gelernte Positions-Ähnlichkeit, Multi-Head Self-Attention in Block 2/6/12 (inkl. Klick auf jede Kachel!), 12-Block-Rollout und [CLS]-Diagnose im Direktvergleich zum CNN."}
+:::
+
+:::slides-only{minutes="3.5" subtitle="Ausblick Live-Demo: Dieselben 6 Malariazellen im Vision Transformer (ViT-Tiny)"}
+### Live-Demo: Eine Malariazelle reist durch den Vision Transformer (ViT)
+<iframe src="/marimo/08_vit_layer_xray/index.html?embed=slide" title="Interaktiver Schicht-für-Schicht-Durchlauf durch ViT-Tiny mit Multi-Head Self-Attention auf denselben sechs NIH-Malariazellen" class="ml-demo-iframe"></iframe>
+
+> **Ohne Faltung zum Ziel:** Anders als beim CNN bleibt das 14 × 14-Kachelgitter durch alle 12 Blöcke konstant – Self-Attention verknüpft Kacheln ab Schicht 1 global und bündelt die Diagnose im `[CLS]`-Token.
+<!-- notes -->
+Direktvergleich zur CNN-Live-Demo auf Folie 33 mit exakt denselben sechs ungesehenen Malariazellen! Drei besonders eindrucksvolle Klicks im Hörsaal: (1) In Station 1 „Embed + Pos“ verschiedene Kacheln links anklicken: Sofort leuchtet rechts die gelernte 2D-Nachbarschaft der Positional Embeddings rot auf. (2) In Station 2 oder 4 direkt auf den Parasiten im Zellbild klicken: Patch-zu-Patch Self-Attention zeigt, mit welchen anderen Kacheln der gesamte Bildraum kommuniziert. (3) In Station 4 den „12-Block Rollout“ und in Station 5 den Direktvergleich CNN vs. ViT-Tiny (besonders beim schwachen Parasiten und beim Grenzfall) zeigen – optimale Brücke zu DINOv2-Attention in Vorlesung 09 und Self-Attention in Vorlesung 10!
 :::
 
 2. **Über die Einzelbild-Klassifikation hinaus: Objekterkennung (`YOLO`) & Segmentierung (`SAM`):** Unsere heutige Fallstudie beantwortete für ein bereits ausgeschnittenes Zellbild die Frage *„Was ist auf diesem Bild?“* (**Bildklassifikation**, Abbildung 13, links). Auf einem vollständigen Mikroskop-Blutausstrich mit 300 Zellen oder im Kamerabild eines Fahrzeugs im Stadtverkehr müssen jedoch zuerst alle Objekte überhaupt **gefunden und abgegrenzt** werden:
