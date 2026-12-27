@@ -135,13 +135,14 @@ Bevor ein einziger Algorithmus trainiert wird, liefert oft schon eine gute Visua
 :::slides-and-book{minutes="3" subtitle="Data Science im Alltag"}
 #### Muster auf einen Blick: Was Data Science leistet
 
-![Infografik Leo's Law: Alter von Leonardo DiCaprio im Zeitverlauf im Vergleich zum Alter seiner Partnerinnen mit Obergrenze bei 25 Jahren](/figures/01-orig-dicaprio.jpeg)
+<div class="ml-diagram-lg ml-diagram-with-caption ml-diagram-xl">
+<img src="/figures/01-orig-dicaprio.jpeg" alt="Infografik Leo's Law: Alter von Leonardo DiCaprio im Zeitverlauf im Vergleich zum Alter seiner Partnerinnen mit Obergrenze bei 25 Jahren" />
+<span class="ml-caption">Abbildung 3: „Leo's Law“ (Quelle: r/popculturechat / u/TrustLittleBrother, nach r/dataisbeautiful; Bildzitat nach § 51 UrhG).</span>
+</div>
 
-*Abbildung 3: „Leo's Law“ (Quelle: r/popculturechat / u/TrustLittleBrother, nach r/dataisbeautiful; Bildzitat nach § 51 UrhG).*
-
-> **Kernidee Data Science:** Eine präzise Grafik macht Strukturen sichtbar, die in Rohdaten verborgen bleiben (mehr dazu in Vorlesung 2).
+> **Kernidee Data Science:** Eine präzise Grafik macht verborgene Strukturen in Rohdaten sofort sichtbar.
 <!-- notes -->
-Humorvoller Eisbrecher aus den bestehenden Folien: Zeigt ohne jede Formel, was Data Science bedeutet (der Mensch entdeckt das Muster durch geschickte Darstellung).
+Humorvoller Eisbrecher aus den bestehenden Folien: Zeigt ohne jede Formel, was Data Science bedeutet (der Mensch entdeckt das Muster durch geschickte Darstellung; vertiefen wir in Vorlesung 2).
 :::
 
 Dasselbe Prinzip trägt weit über Popkultur hinaus: Städteplaner und Ökonomen kartieren Immobilienpreise nach geografischer Lage und Bevölkerungsdichte (wie im berühmten *California-Housing*-Datensatz nach Pace & Barry [@pace1997california], Abbildung 4, der uns in [Vorlesung 04](/04-ueberwachtes-lernen-regression/) wieder begegnet), und Sportanalysten zerlegen mit räumlichen Zonen-Heatmaps den Spielstil legendärer Fußballer wie Diego Maradona bei der Weltmeisterschaft 1986 (Abbildung 5). Genau hier verläuft die Grenze zu Machine Learning: Solange wenige Variablen betrachtet werden, erkennt das menschliche Auge Muster brillant. Sobald jedoch tausende Merkmale, Millionen Pixel oder Milliarden Texte zusammenkommen, stößt manuelle Analyse an harte Grenzen.
@@ -461,13 +462,13 @@ Dieser strukturierte Ablauf verhindert teure Fehlentscheidungen und schafft eine
 
 :::slides-only{minutes="3" subtitle="Case Study · Methodik"}
 ### Was ist System Design? Das 6-Schritte-Vorgehen
-- **Wozu System Design?** Vor Code und Modelltraining rechnerisch klären, ob Datenfluß, Latenz, Kosten und Skalierung zusammenpassen [@xu2020systemdesign; @kleppmann2017].
-- **Die 6 Schritte (nach A. Xu [@xu2020systemdesign]):**
-  1. Anforderungen klären · **2.** Kapazitätsabschätzung · **3.** Schnittstellen (API)
-  4. Datenmodell &amp; Speicherung · **5.** Grobarchitektur · **6.** Detailanalyse &amp; Engpässe lösen
+- **Wozu System Design?** Systematischer Entwurf großer Software- und Datensysteme: Architektur, Skalierung, Latenz und Kosten klären, bevor gebaut wird [@xu2020systemdesign; @kleppmann2017].
+- **Die 6 Schritte des System Designs (nach A. Xu [@xu2020systemdesign]):**
+  - **1.** Anforderungen klären · **2.** Kapazitätsabschätzung · **3.** Schnittstellen (API) definieren
+  - **4.** Datenmodell &amp; Speicherung · **5.** Grobarchitektur · **6.** Detailanalyse &amp; Engpässe lösen
 - **Wo greift ML ein?** Anforderungen &amp; Latenz (1–2), Feedback-Signale (3), Feature-/Embedding-Speicher (4) und mehrstufige ML-Pipeline als Engpaß-Lösung (6).
 
-> **Leitprinzip:** Jeder Architektur- und ML-Baustein muß einen zuvor nachgerechneten Engpaß lösen, nicht bloß schick aussehen.
+> **Leitprinzip:** Gute Systemarchitektur begründet jede Komponente aus konkreten Anforderungen, Lastzahlen und Trade-offs.
 <!-- notes -->
 Das Standardvorgehen nach Alex Xu (System Design Interview) klar von Kleppmann (Grundlagen verteilter Datensysteme) trennen. Betonen: ML ist kein nachträglich angeklebter Schritt, sondern greift in Anforderungen, APIs, Datenmodell und vor allem als eigener Engpaß-Deep-Dive in Schritt 6.
 :::
@@ -561,9 +562,10 @@ Kurz im Hörsaal fragen: Welche weiteren Signale (z. B. Verweildauer, Gerät, Uh
 Ein erster Architekturentwurf verbindet die Nutzer-App mit einem zentralen Webserver, der Bilder in einem Bildspeicher ablegt und Metadaten in einer einzelnen Datenbank speichert (Abbildung 9). Bei geringer Last funktioniert diese Grobarchitektur problemlos. Bei globaler Nutzung erzeugt sie jedoch drei gravierende **Flaschenhälse** (in Abbildung 9 bewußt rot hervorgehoben): Ein einzelner Webserver wird zum Ausfallpunkt (*Single Point of Failure*), weltweite Bildabrufe aus einem Rechenzentrum verursachen hohe Latenz, und parallele Schreib- und Lesezugriffe blockieren sich gegenseitig in derselben Datenbank; zudem bliebe der Feed ohne ML-Schicht eine ungeordnete chronologische Liste.
 
 :::slides-and-book{minutes="3" subtitle="Case Study Instagram · Schritt 5" title="Schritt 5: Grobarchitektur (High-Level Design) und ihre Flaschenhälse"}
-![Instagram Schritt 5: Grobarchitektur mit Smartphone-Nutzern, einem zentralen Server, einem Bildspeicher und einer Datenbank sowie drei rot markierten Flaschenhälsen](/diagrams/01-instagram-step4-grob.drawio.svg)
-
-*Abbildung 9: Grobarchitektur im Einzelserver-Start mit den drei zentralen Flaschenhälsen (eigene Darstellung nach Xu [@xu2020systemdesign] und Kleppmann [@kleppmann2017]).*
+<div class="ml-diagram-lg ml-diagram-with-caption">
+<img src="/diagrams/01-instagram-step4-grob.drawio.svg" alt="Instagram Schritt 5: Grobarchitektur mit Smartphone-Nutzern, einem zentralen Server, einem Bildspeicher und einer Datenbank sowie drei rot markierten Flaschenhälsen" />
+<span class="ml-caption">Abbildung 9: Grobarchitektur im Einzelserver-Start mit den drei zentralen Flaschenhälsen (eigene Darstellung nach Xu [@xu2020systemdesign] und Kleppmann [@kleppmann2017]).</span>
+</div>
 
 > **Warum wir weiterdenken müssen:** Die Grobarchitektur erklärt den Datenfluß, bricht aber bei 3 PB/Tag Leselast sofort zusammen.
 <!-- notes -->
@@ -581,9 +583,10 @@ Im sechsten Schritt vertiefen wir gezielt die kritischen Engpässe aus der Groba
 - **Datenbank-Sharding, Lesekopien (Read Replicas) & Cache:** Trennen schreiboptimierte Speicherung (NoSQL/Sharding) von extrem schnellen Lesezugriffen über Zwischenspeicher und Replikate.
 
 :::slides-and-book{minutes="3" subtitle="Case Study Instagram · Schritt 6 (Deep Dive A)" title="Schritt 6 (Deep Dive A): Skalierbares Cloud-Design"}
-![Instagram Schritt 6 Deep Dive A: Skalierbare Cloud-Architektur mit Load Balancer, getrennten Schreib- und Lesepfaden, Queue, CDN, NoSQL, Read Replicas und Cache](/diagrams/01-instagram-step5-skalierbar.drawio.svg)
-
-*Abbildung 10: Skalierbares Cloud-Design mit sauber getrennten Schreib- und Lesepfaden (eigene Darstellung nach Xu [@xu2020systemdesign] und Kleppmann [@kleppmann2017]).*
+<div class="ml-diagram-lg ml-diagram-with-caption">
+<img src="/diagrams/01-instagram-step5-skalierbar.drawio.svg" alt="Instagram Schritt 6 Deep Dive A: Skalierbare Cloud-Architektur mit Load Balancer, getrennten Schreib- und Lesepfaden, Queue, CDN, NoSQL, Read Replicas und Cache" />
+<span class="ml-caption">Abbildung 10: Skalierbares Cloud-Design mit sauber getrennten Schreib- und Lesepfaden (eigene Darstellung).</span>
+</div>
 
 > **Zwischenstand:** Jetzt skaliert die Infrastruktur auf Milliarden Nutzer. Aber ohne ML wäre der Feed nur eine ungeordnete chronologische Liste!
 <!-- notes -->
@@ -594,10 +597,11 @@ Jeden neuen Baustein direkt als Antwort auf einen der drei Flaschenhälse aus Sc
 
 Warum wendet Instagram dabei nicht einfach ein einziges, extrem genaues neuronales Netz auf alle Milliarden Beiträge an? Weil die Rechenzeit linear mit der Anzahl geprüfter Beiträge wächst und jede Anfrage Minuten statt Millisekunden dauern würde. Meta Engineering löst diesen Trade-off über einen **vierstufigen Trichter** [@meta2023instagram]:
 
-:::slides-and-book{minutes="3" subtitle="Case Study Instagram · Schritt 6 (Deep Dive B)" title="Schritt 6 (Deep Dive B): Cloud-System + 4-Stufen-ML-Schicht"}
-![Instagram Schritt 6 Deep Dive B: Verteilte Cloud-Infrastruktur kombiniert mit Metas 4-Stufen-ML-Empfehlungsarchitektur](/diagrams/01-instagram-ml-architektur.drawio.svg)
-
-*Abbildung 11: Gesamtsystem aus Cloud-Datenpfad (Blau) und 4-Stufen-ML-Schicht (Smaragd; eigene Darstellung nach Vorotilov & Shugaepov [@meta2023instagram] und Kleppmann [@kleppmann2017]).*
+:::slides-and-book{minutes="3" subtitle="Case Study Instagram · Schritt 6 (Deep Dive B)" title="Schritt 6 (Deep Dive B): Cloud-System + ML-Schicht"}
+<div class="ml-diagram-lg ml-diagram-with-caption">
+<img src="/diagrams/01-instagram-ml-architektur.drawio.svg" alt="Instagram Schritt 6 Deep Dive B: Verteilte Cloud-Infrastruktur kombiniert mit Metas 4-Stufen-ML-Empfehlungsarchitektur" />
+<span class="ml-caption">Abbildung 11: Gesamtsystem aus Cloud-Datenpfad (Blau) und 4-Stufen-ML-Schicht (Smaragd; eigene Darstellung nach Vorotilov &amp; Shugaepov [@meta2023instagram]).</span>
+</div>
 
 > **Vorschau auf das gesamte Semester:** Bildklassifikation/Moderation (VL 08), Embeddings & Retrieval (VL 03/11), Ranking (VL 05/07) und Fairness/Safety (VL 09) greifen hier ineinander [@meta2023instagram].
 <!-- notes -->
@@ -655,10 +659,11 @@ Ein einfacher zentraler Server scheitert hier noch schneller als bei Fotos: Eine
 - **Deep Dive A (Video-Infrastruktur):** Im Schreibpfad zerlegt eine asynchrone **Transkodierungs-Pipeline** (entkoppelt über Warteschlangen) jedes hochgeladene Video automatisch in kurze Zeitsegmente und mehrere Auflösungen (von 360p bis 4K), so daß der Player die Qualität live an die Internetverbindung anpaßt. Im Lesepfad liegen beliebte Videos auf weltweiten **Edge-Servern eines Video-CDN** direkt bei den Internetanbietern nahe den Nutzenden.
 - **Deep Dive B (ML-Schicht nach Covington et al. [@covington2016youtube]):** Schon beim Upload prüfen ML-Modelle Urheberrechte (*Content ID*), erstellen automatische Untertitel und filtern Regelverstöße. Für personalisierte Videoempfehlungen löst Google den Latenz-Engpaß über eine **zweistufige Deep-Learning-Architektur** (Abbildung 12): *Stufe 1 (Deep Candidate Generation)* verdichtet Millionen bis Milliarden Videos anhand von Seh- und Suchhistorie auf wenige Hundert Kandidaten (hoher *Recall* in Millisekunden); *Stufe 2 (Deep Ranking)* bewertet diese Kandidaten fein und optimiert statt bloßer Klicks (Clickbait-Risiko) auf die **erwartete Wiedergabedauer (*Expected Watch Time*)** [@covington2016youtube].
 
-:::slides-and-book{minutes="4" subtitle="Case Study YouTube · Schrittweise Herleitung" title="Case Study YouTube: Video-Infrastruktur & 2-Stufen-ML"}
-![YouTube System-Design und zweistufige Deep-Learning-Empfehlungsarchitektur](/diagrams/01-youtube-ml-architektur.drawio.svg)
-
-*Abbildung 12: YouTube-Gesamtsystem aus Video-Transkodierung, Edge-CDN und zweistufiger ML-Empfehlung (eigene Darstellung nach Covington, Adams & Sargin [@covington2016youtube]).*
+:::slides-and-book{minutes="4" subtitle="Case Study YouTube · Schrittweise Herleitung" title="Case Study YouTube: Video-Infrastruktur & ML"}
+<div class="ml-diagram-lg ml-diagram-with-caption">
+<img src="/diagrams/01-youtube-ml-architektur.drawio.svg" alt="YouTube System-Design und zweistufige Deep-Learning-Empfehlungsarchitektur" />
+<span class="ml-caption">Abbildung 12: YouTube-Gesamtsystem aus Video-Transkodierung, Edge-CDN und zweistufiger ML-Empfehlung (eigene Darstellung nach Covington, Adams &amp; Sargin [@covington2016youtube]).</span>
+</div>
 
 > **Vergleich Instagram vs. YouTube:** Videos erfordern Transkodierung & Edge-Streaming, aber das ML-Kernmuster (*Grober Filter → Präzises Ranking*) ist identisch [@covington2016youtube; @meta2023instagram].
 <!-- notes -->

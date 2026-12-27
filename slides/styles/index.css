@@ -638,6 +638,10 @@
   max-height: 298px !important;
 }
 
+.ml-diagram-lg.ml-diagram-xl img {
+  max-height: 348px !important;
+}
+
 .ml-diagram-lg.ml-diagram-tall-bq img {
   max-height: 256px !important;
 }

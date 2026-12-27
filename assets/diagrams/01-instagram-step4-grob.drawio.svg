@@ -60,7 +60,7 @@
 </g>
   <text x="822" y="96" text-anchor="middle" class="title">Einzelner Bildspeicher</text>
   <text x="822" y="116" text-anchor="middle" class="sub">30 TB/Tag Uploads + 3 PB/Tag Abrufe</text>
-  <text x="822" y="136" text-anchor="middle" class="warn-lbl">Keine weltweite Nähe (kein CDN)</text>
+  <text x="822" y="136" text-anchor="middle" class="warn-lbl">Hohe Latenz durch zentrale Bereitstellung</text>
 
   <!-- Single Database (Bottleneck 3) with original PPTX DB Icon -->
   <rect x="634" y="176" width="318" height="90" class="box-warn"/>
