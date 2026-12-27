@@ -18,7 +18,7 @@ def _(mo):
         """
         # Vorlesung 02: Ausreißer vs. Mean & Median & Anscombe's Quartet
 
-        1. **Tab 1 (Ausreißer):** Verändern Sie das 30. Gehalt (z. B. einen Eingabefehler von 45.000 €)
+        1. **Tab 1 (Ausreißer):** Verändern Sie das 30. Gehalt (z. B. 0 € oder einen Eingabefehler von 45.000 €)
            und beobachten Sie, wie stark **Mittelwert (Mean)** und **Standardabweichung** reagieren,
            während **Median** und **Interquartilsabstand (IQR)** stabil bleiben.
         2. **Tab 2 (Anscombe's Quartet):** Wählen Sie einen der vier Originaldatensätze (1973) und
@@ -32,9 +32,9 @@ def _(mo):
 @app.cell
 def _(mo):
     outlier_slider = mo.ui.slider(
-        start=2000,
+        start=0,
         stop=250000,
-        step=100,
+        step=200,
         value=4200,
         label="Tab 1: Wert des 30. Gehalts / Ausreißers (€)",
     )
@@ -70,7 +70,8 @@ def _(mo, np, outlier_slider, plt):
         ],
         dtype=float,
     )
-    data = np.append(base, float(outlier_slider.value))
+    ov = float(outlier_slider.value)
+    data = np.append(base, ov)
 
     mean_val = float(np.mean(data))
     median_val = float(np.median(data))
@@ -85,11 +86,26 @@ def _(mo, np, outlier_slider, plt):
     ax1.hist(base, bins=np.arange(2000, 5600, 500), color="#5fa89b", alpha=0.82, edgecolor="white", label="29 reguläre Gehälter")
     ax1.axvline(median_val, color="#1f4d63", linewidth=2.6, label=f"Median = {fmt_eur(median_val)}")
     ax1.axvline(min(mean_val, 12000), color="#b8732a", linewidth=2.6, linestyle="--", label=f"Mean = {fmt_eur(mean_val)}")
-    ax1.set_xlim(1500, 12000)
-    ax1.set_xlabel("Monatseinkommen (€, Ausschnitt 1.500–12.000 €)")
+    if ov <= 12000:
+        ax1.scatter([ov], [0.35], s=90, color="#b8732a", edgecolors="white", linewidths=1.3, zorder=6, label=f"30. Person ({fmt_eur(ov)})")
+    else:
+        ax1.text(
+            11800,
+            6.6,
+            f"Ausreißer: {fmt_eur(ov)} →",
+            ha="right",
+            va="top",
+            fontsize=9.5,
+            fontweight="bold",
+            color="#8f5314",
+            bbox=dict(boxstyle="round,pad=0.35", facecolor="#fff6eb", edgecolor="#b8732a"),
+        )
+    ax1.set_xlim(-200, 12000)
+    ax1.set_ylim(0, 8)
+    ax1.set_xlabel("Monatseinkommen (€, Ausschnitt 0–12.000 €)")
     ax1.set_ylabel("Anzahl Personen")
     ax1.set_title("Tab 1: Einfluß eines einzelnen Ausreißers auf Mean vs. Median")
-    ax1.legend()
+    ax1.legend(loc="upper right" if ov <= 12000 else "center right")
     plt.tight_layout()
 
     summary1 = mo.md(
@@ -98,10 +114,10 @@ def _(mo, np, outlier_slider, plt):
 
         | Kennzahl | Wert | Verhalten bei Ausreißer |
         |---|---|---|
-        | **Mittelwert (Mean)** | `{fmt_eur(mean_val)}` | Sehr empfindlich |
-        | **Median (50 %-Quantil)** | `{fmt_eur(median_val)}` | Stabil (robust) |
-        | **Standardabweichung** | `{fmt_eur(std_val)}` | Explodiert bei Extremwerten |
-        | **IQR (Q75 − Q25)** | `{fmt_eur(iqr_val)}` | Stabil (robust) |
+        | **Mittelwert (Mean)** | {fmt_eur(mean_val)} | Sehr empfindlich |
+        | **Median (50 %-Quantil)** | {fmt_eur(median_val)} | Stabil (robust) |
+        | **Standardabweichung** | {fmt_eur(std_val)} | Explodiert bei Extremwerten |
+        | **IQR (Q75 − Q25)** | {fmt_eur(iqr_val)} | Stabil (robust) |
         """
     )
     mo.vstack([summary1, fig1])
@@ -172,10 +188,10 @@ def _(ans_select, ans_shift, mo, np, plt):
 
         | Kennzahl | Wert |
         |---|---|
-        | **Mean(x) / Mean(y)** | `{fmt_de(mx, 1)} / {fmt_de(my, 2)}` |
-        | **Std(x) / Std(y)** | `{fmt_de(sx, 2)} / {fmt_de(sy, 2)}` |
-        | **Korrelation $r$** | `{fmt_de(r_val, 3)}` |
-        | **Regressionsgerade** | `{line_eq}` |
+        | **Mean(x) / Mean(y)** | {fmt_de(mx, 1)} / {fmt_de(my, 2)} |
+        | **Std(x) / Std(y)** | {fmt_de(sx, 2)} / {fmt_de(sy, 2)} |
+        | **Korrelation $r$** | {fmt_de(r_val, 3)} |
+        | **Regressionsgerade** | {line_eq} |
         """
     )
     mo.vstack([summary2, fig2])

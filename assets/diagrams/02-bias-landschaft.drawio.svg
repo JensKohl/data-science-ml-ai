@@ -16,7 +16,7 @@
   </style>
   <rect width="1020" height="315" rx="14" class="bg"/>
   <text x="24" y="30" class="hdr">Die gesamte Bias-Landschaft: Wo Verzerrungen im Data-Science-Prozeß entstehen</text>
-  <text x="24" y="49" class="sub">Eigene Synthese nach Suresh &amp; Guttag (EAAMO 2021, arXiv:1901.10002) &amp; Oxford Catalog of Bias; grün: unsere 6 Kern-Beispiele.</text>
+  <text x="24" y="49" class="sub">20 typische Verzerrungen in vier Phasen · grün markiert: unsere 6 Kern-Beispiele.</text>
 
   <!-- Column 1: Datenerhebung -->
   <rect x="24" y="64" width="232" height="232" class="col1"/>

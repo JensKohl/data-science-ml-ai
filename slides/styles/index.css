@@ -654,6 +654,46 @@
   line-height: 1.2;
 }
 
+/* Stacked large figure above a compact explanation card (e.g. John Snow map) */
+.ml-fig-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin: 0;
+}
+
+.ml-fig-stack .ml-img-card {
+  width: 100%;
+  padding: 0.38rem 0.65rem;
+}
+
+.ml-fig-stack .ml-img-card img {
+  max-height: 222px !important;
+  width: auto !important;
+  margin-bottom: 0.22rem;
+}
+
+.ml-fig-stack .ml-card {
+  width: 100%;
+  padding: 0.48rem 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.32;
+}
+
+.ml-fig-stack .ml-card ul {
+  margin-top: 0.22rem;
+  margin-bottom: 0;
+  padding-left: 1.15rem;
+}
+
+.ml-fig-stack .ml-card li {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  margin-bottom: 0.14rem;
+}
+
 /* Two-column architecture animation grid (e.g. Chip Huyen 1/8..8/8) */
 /* Lock header height, top alignment & left SVG coordinates identically across all 8 slides! */
 .slidev-layout:has(.ml-huyen-grid) h1 {
