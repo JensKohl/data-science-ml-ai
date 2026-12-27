@@ -33,9 +33,10 @@ def _(mo):
         # Vorlesung 08: Interaktiver 3×3-Filter-, Faltungs- & Max-Pooling-Explorer (PyTorch)
 
         Erproben Sie live, wie eine **2D-Faltungsschicht (`nn.Conv2d`)** mit einem nur **9 Gewichte** großen
-        `3×3`-Filter (**Kernel**) Kanten, Konturen und Punktstrukturen unabhängig von ihrer Position im Bild erkennt,
-        welche Rolle **Padding**, **Stride** und **ReLU** spielen und wie **Max-Pooling (`2×2, Stride = 2`)** die
-        Datenmenge um `75 %` verdichtet.
+        3×3-Filter (**Kernel**) Kanten, Konturen und Punktstrukturen unabhängig von ihrer Position im Bild erkennt,
+        welche Rolle **Padding**, **Stride** und **`ReLU`** spielen und wie **Max-Pooling (2×2, Stride = 2)** die
+        Datenmenge um 75 % verdichtet. Ohne `ReLU` zeigt die zentrierte Farbskala **`RdBu_r`** negative Werte in Blau,
+        Null in Weiß und positive Werte in Rot.
         """
     )
     return
@@ -50,18 +51,19 @@ def _(mo):
             "3. Geometrisches Testmuster (Kanten, Kreuz & Kreis)": "geom",
         },
         value="1. Labrador im Gras (Originalfoto)",
-        label="Eingabebild",
+        label="Eingabebild (96×96)",
     )
     kernel_ui = mo.ui.dropdown(
         options={
-            "Umriß & Punkt-Detektor (Laplace)": "0, -1, 0; -1, 4, -1; 0, -1, 0",
+            "Umriß & Fleck-Detektor (Laplace)": "0, -1, 0; -1, 4, -1; 0, -1, 0",
             "Vertikale Kanten (Sobel X)": "1, 0, -1; 2, 0, -2; 1, 0, -1",
             "Horizontale Kanten (Sobel Y)": "-1, -2, -1; 0, 0, 0; 1, 2, 1",
             "Diagonale Kanten (Selbsttest #5)": "2, 1, 0; 1, 0, -1; 0, -1, -2",
-            "Bild schärfen": "0, -1, 0; -1, 5, -1; 0, -1, 0",
-            "Weichzeichnen (3×3 Mittelwert)": "0.11, 0.11, 0.11; 0.11, 0.11, 0.11; 0.11, 0.11, 0.11",
+            "Kontrast & Kanten schärfen": "0, -1, 0; -1, 5, -1; 0, -1, 0",
+            "Weichzeichnen (Mittelwert 1/9)": "0.111, 0.111, 0.111; 0.111, 0.111, 0.111; 0.111, 0.111, 0.111",
+            "Original unverändert (Identität)": "0, 0, 0; 0, 1, 0; 0, 0, 0",
         },
-        value="Umriß & Punkt-Detektor (Laplace)",
+        value="Umriß & Fleck-Detektor (Laplace)",
         label="Vorlage für 3×3-Filter",
     )
     relu_ui = mo.ui.checkbox(value=True, label="ReLU max(0, z) aktivieren")
@@ -83,8 +85,8 @@ def _(kernel_ui, mo):
 
 
 @app.cell
-def _(Image, Path, base64, custom_k_ui, device, img_ui, io, nn, np, pad_ui, plt, relu_ui, stride_ui, torch):
-    size = 64
+def _(Image, Path, base64, custom_k_ui, device, img_ui, io, mo, nn, np, pad_ui, plt, relu_ui, stride_ui, torch):
+    size = 96
     yy, xx = np.mgrid[0:size, 0:size]
     npz_candidates = [Path("datasets/nih_malaria_patients_mini.npz"), Path("../../datasets/nih_malaria_patients_mini.npz")]
     npz_p = next((p for p in npz_candidates if p.exists()), None)
@@ -107,8 +109,8 @@ def _(Image, Path, base64, custom_k_ui, device, img_ui, io, nn, np, pad_ui, plt,
         "le2TWily7IFTjsdI2o2Mi/Na27r/tIP8ACqNz4f0bVkYLD9nc87ozx+R4rgbrxcse5QT17Cuk0S8uZ4UkKlQ44yeaTqKWjRUqCSubnhDwtJoOoMz3geFh8oG"
         "RzWf8SbKC31O3uBhWuEO7Hdh3/I1qfaphYyqjHzo13JjuRXFalq1xrUiPcsXKZCZHT6VVScVS5Dkq6Mh0f5vtEKgBjH5oGe6n/wCua5nxRps9y8UiB286YqQ"
         "MjHHFammSvbajFK20oRgtu6g9a6TUrq1miEMQLTQclQvXt1rOh70LMdCVuhyvh62g0IKY0+dzt3Eck128Q+06eVcHPcE8k1hWNtHO5Z9u+NuMdjW0C1vGxI7"
-        "rnn3rS1/Q6W/vJrLUE03S5LYnG3IrEXUYVc4cEnPeovEBuI7mdUUmN8P9K5qIssrIyseeDUy3S7FwtZvudiuolmUrL06D1pmovJfopcCID1rnINQKBWAPmKt"
-        "u3+9W2ZrWzshe61MsUSciHPU+/wDhQlfREuSWpn3OkC+iP2WLOP4yOuPSuv8ADVuDbRszAsRz7Vxcvxc0SCZFit5WQfL8q9vat3S/EFpcCO/02VjDIf3sTja"
+        "rnn3rS1/Q6W/vJrLUE03S5LYnG3IrEXUYVc4cEnPeovEBuI7mdUUmN8P9K5qIssrIyseeDUy3S7FwtZvudiuolmUrL06D1pmovJfopcCID1rnINQKBWAPmKdu"
+        "3+9W2ZrWzshe61MsUSciHPU+/wDhQlfREuSWpn3OkC+iP2WLOP4yOuPSuv8ADVuDbRszAsRz7Vxcvxc0SCZFit5WQfL8q9vat3S/EFpcCO/02VjDIf3sTja"
         "yH1q40ox969yJVXJctrHdtbpbSpNxjvXB67arp2r3UMfK7tyqOwIyB+tdxGslzacqwI557iuN8Xq66yzEAb44yCeh4xmpxS9xNHLU1MG3hgwCIwFxnn+oqp4"
         "mkudNWDU7PeyyttmUZxx3qckht21ZC3Qrxj860LhEfR42mQlQsr7W59h/Ws8P78nEVNuMhuh3EWo2y3Fs/mKRksnAU9x9a2hDdCKSaRCIkTefU4Fc38N7f7H"
         "b3ZdWAuCZcAcDBAFbXiGW+uJbR/P22qhw0S8FjxjPtXReKjzGrnuZl5qz3JeaVY42IwFL9B9Kymt767bMWVXrkjgVoqiJk+Wqt0ye1MkMaMGkyW5GB6VzVMS"
@@ -133,24 +135,28 @@ def _(Image, Path, base64, custom_k_ui, device, img_ui, io, nn, np, pad_ui, plt,
     elif img_ui.value == "cell" and npz_p is not None:
         d = np.load(npz_p, allow_pickle=True)
         inf_idx = int(np.where(d["y_test"] == 1)[0][0])
-        rgb = d["X_test"][inf_idx].astype(np.float32) / 255.0  # [3, 64, 64]
-        img = (0.25 * rgb[0] + 0.60 * rgb[1] + 0.15 * rgb[2]).astype(np.float32)
+        rgb_u8 = np.transpose(d["X_test"][inf_idx], (1, 2, 0))
+        im_cell = Image.fromarray(rgb_u8).resize((size, size), Image.BILINEAR)
+        rgb = np.asarray(im_cell, dtype=np.float32) / 255.0
+        img = (0.25 * rgb[:, :, 0] + 0.60 * rgb[:, :, 1] + 0.15 * rgb[:, :, 2]).astype(np.float32)
     elif img_ui.value == "cell":
-        dist_cell = np.sqrt((xx - 32) ** 2 + (yy - 31) ** 2)
-        img = np.where(dist_cell <= 24, 0.78 - 0.12 * np.exp(-((dist_cell) / 10) ** 2), 0.06).astype(np.float32)
-        p1 = np.exp(-(((xx - 39) ** 2 + (yy - 36) ** 2) / (2 * 2.3 ** 2)))
+        dist_cell = np.sqrt((xx - 48) ** 2 + (yy - 46) ** 2)
+        img = np.where(dist_cell <= 36, 0.78 - 0.12 * np.exp(-((dist_cell) / 15) ** 2), 0.06).astype(np.float32)
+        p1 = np.exp(-(((xx - 58) ** 2 + (yy - 54) ** 2) / (2 * 3.5 ** 2)))
         img = np.clip(img - 0.55 * p1, 0.0, 1.0).astype(np.float32)
     else:
-        img = np.full((size, size), 0.12, dtype=np.float32)
-        img[10:54, 10:28] = 0.85
-        dist_c = np.sqrt((xx - 44) ** 2 + (yy - 22) ** 2)
-        img[dist_c <= 10] = 0.92
-        img[42:46, 34:56] = 0.88
-        img[34:56, 43:47] = 0.88
+        img = np.full((size, size), 0.10, dtype=np.float32)
+        img[16:80, 14:42] = 0.86
+        dist_c = np.sqrt((xx - 67) ** 2 + (yy - 31) ** 2)
+        img[dist_c <= 15] = 0.92
+        img[62:68, 52:84] = 0.90
+        img[50:82, 65:71] = 0.90
 
     try:
         vals = [float(v.strip()) for row in custom_k_ui.value.split(";") for v in row.split(",") if v.strip()]
-        K = np.array(vals[:9], dtype=np.float32).reshape(3, 3)
+        if len(vals) != 9:
+            raise ValueError("9 Werte erforderlich")
+        K = np.array(vals, dtype=np.float32).reshape(3, 3)
     except Exception:
         K = np.array([[0, -1, 0], [-1, 4, -1], [0, -1, 0]], dtype=np.float32)
 
@@ -166,17 +172,38 @@ def _(Image, Path, base64, custom_k_ui, device, img_ui, io, nn, np, pad_ui, plt,
     fmap = fmap_t.squeeze().cpu().numpy()
     pooled = pool_t.squeeze().cpu().numpy()
 
-    fig, axes = plt.subplots(1, 3, figsize=(11.0, 3.5), dpi=130)
-    axes[0].imshow(img, cmap="gray", vmin=0, vmax=1)
+    if relu_ui.value:
+        cmap = "viridis"
+        vmin = 0.0
+        vmax = max(float(fmap.max()), 1e-6)
+        conv_title = f"2. Feature Map + ReLU ({fmap.shape[0]}×{fmap.shape[1]})"
+    else:
+        cmap = "RdBu_r"
+        abs_max = max(float(np.abs(fmap).max()), 1e-6)
+        vmin, vmax = -abs_max, abs_max
+        conv_title = f"2. Roh-Faltung ohne ReLU ({fmap.shape[0]}×{fmap.shape[1]})"
+
+    fig, axes = plt.subplots(1, 3, figsize=(11.6, 3.65), dpi=130)
+    axes[0].imshow(img, cmap="gray", vmin=0.0, vmax=1.0)
     axes[0].set_title(f"1. Eingabe ({size}×{size})")
-    axes[1].imshow(fmap, cmap="viridis")
-    axes[1].set_title(f"2. Feature Map ({fmap.shape[0]}×{fmap.shape[1]})")
-    axes[2].imshow(pooled, cmap="viridis")
+
+    im1 = axes[1].imshow(fmap, cmap=cmap, vmin=vmin, vmax=vmax)
+    axes[1].set_title(conv_title)
+    fig.colorbar(im1, ax=axes[1], fraction=0.046, pad=0.04)
+
+    im2 = axes[2].imshow(pooled, cmap=cmap, vmin=vmin, vmax=vmax)
     axes[2].set_title(f"3. Nach 2×2 Max-Pooling ({pooled.shape[0]}×{pooled.shape[1]})")
+    fig.colorbar(im2, ax=axes[2], fraction=0.046, pad=0.04)
+
     for ax in axes:
         ax.axis("off")
     plt.tight_layout()
-    fig
+
+    stats = mo.md(
+        f"**Wertebereich Feature Map:** min = `{fmap.min():+.3f}`, max = `{fmap.max():+.3f}` · "
+        f"**Farbskala:** {'`viridis` ab 0 (ReLU aktiv)' if relu_ui.value else '`RdBu_r` zentriert um 0 (Blau = negativ, Weiß = 0, Rot = positiv)'}"
+    )
+    mo.vstack([fig, stats])
     return
 
 

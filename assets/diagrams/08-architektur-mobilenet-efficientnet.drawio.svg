@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 336" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
   <rect width="920" height="336" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
-  <text x="460" y="22" text-anchor="middle" font-size="13.1" font-weight="700" fill="#1e293b">Technische Architektur im Detail (2/2): EfficientNet-B0 (2019) &amp; MobileNetV2-Engpaßblock (MBConv)</text>
+  <text x="460" y="22" text-anchor="middle" font-size="13.1" font-weight="700" fill="#1e293b">Technische Architektur im Detail (2/2): EfficientNet-B0 &amp; MobileNetV2-Engpaßblock (MBConv)</text>
 
   <!-- ==================== TOP HALF: EFFICIENTNET-B0 PIPELINE ==================== -->
   <rect x="14" y="33" width="892" height="126" rx="9" fill="#eef4f8" stroke="#2c5f76" stroke-width="1.6"/>
-  <text x="26" y="51" font-size="9.9" font-weight="700" fill="#1f485b">a) EfficientNet-B0 (Tan &amp; Le 2019): 7 MBConv-Stufen · 5,3 Mio. Parameter (29 MB, 77,7 % Top-1)</text>
+  <text x="26" y="51" font-size="9.9" font-weight="700" fill="#1f485b">a) EfficientNet-B0: 7 MBConv-Stufen · 5,3 Mio. Parameter (20,5 MB, 77,7 % Top-1)</text>
   <text x="894" y="51" text-anchor="end" font-size="8.7" font-weight="700" fill="#2c7a6b">Compound Scaling: Tiefe × Breite × Auflösung</text>
 
   <!-- Input + Stem -->

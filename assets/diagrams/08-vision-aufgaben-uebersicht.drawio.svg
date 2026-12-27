@@ -35,7 +35,7 @@
 
   <text x="440" y="181" text-anchor="middle" font-size="9.3" font-weight="700" fill="#9a5b13">Ausgabe: Rahmen [x, y, b, h] + Klasse</text>
   <text x="440" y="197" text-anchor="middle" font-size="8.7" fill="#334155">Findet Dutzende Objekte gleichzeitig in Echtzeit</text>
-  <text x="440" y="214" text-anchor="middle" font-size="8.4" fill="#64748b">Typisch: YOLO (Redmon et al. 2016), DETR</text>
+  <text x="440" y="214" text-anchor="middle" font-size="8.4" fill="#64748b">Typisch: YOLO, DETR</text>
   <text x="440" y="228" text-anchor="middle" font-size="8.4" fill="#64748b">(Blutausstriche, Straßenverkehr, Logistik)</text>
 
   <!-- CARD 3: SEGMENTATION -->
@@ -50,7 +50,7 @@
 
   <text x="728" y="181" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1c5348">Ausgabe: Exakte Pixel-Maske je Objekt</text>
   <text x="728" y="197" text-anchor="middle" font-size="8.7" fill="#334155">Mißt exakte Fläche, Form &amp; Grenzen</text>
-  <text x="728" y="214" text-anchor="middle" font-size="8.4" fill="#64748b">Typisch: U-Net, Segment Anything (SAM 2023)</text>
+  <text x="728" y="214" text-anchor="middle" font-size="8.4" fill="#64748b">Typisch: U-Net, Segment Anything (SAM)</text>
   <text x="728" y="228" text-anchor="middle" font-size="8.4" fill="#64748b">(Tumorgrenzen, Chirurgie, Satellitenbilder)</text>
 
   <!-- BOTTOM BAR -->

@@ -2,13 +2,14 @@
 """Reproduzierbares Grafik-Skript für Vorlesung 08
 (Computer Vision: CNNs, Data Augmentation & Transfer Learning mit PyTorch).
 
-Erzeugt alle 6 Konzept- und Echtdaten-Grafiken für Kapitel 08:
-1. 08-bild-invarianz-und-sobel.png (Originale Labrador-Fotos + echte PyTorch-Conv2d Sobel-Kantenfilterung X & Y)
-2. 08-malaria-zellraster-original.png (Echte NIH-Malaria-Zellbilder: 4x Gesund vs. 4x Infiziert mit Originalauflösung)
-3. 08-data-augmentation-malaria.png (Sinnvolle Trainings-Augmentierungen auf echter Blutzelle vs. schädliche Verzerrung)
-4. 08-backbone-effizienz-landkarte.png (Offizielle ImageNet-Backbones: Top-1-Genauigkeit vs. Mio. Parameter & Trainingsaufwand)
-5. 08-malaria-modellvergleich.png (Echter PyTorch-MPS-Benchmark auf allen 27.558 NIH-Zellen mit striktem Patienten-Split + 2x2-Konfusionsmatrix)
-6. 08-vit-patches-vergleich.png (Ausblick Vision Transformer: 14x14-Patch-Zerlegung à 16x16 Pixel an gesunder vs. infizierter Zelle)
+Erzeugt alle 7 Konzept- und Echtdaten-Grafiken für Kapitel 08:
+1. 08-bild-als-rgb-tensor.png (4-stufige Leiste: Farbbild -> 6x6-Lupe -> RGB-Kanäle -> normiertes Histogramm)
+2. 08-bild-invarianz-und-sobel.png (Originale Labrador-Fotos + echte PyTorch-Conv2d Sobel-Kantenfilterung X & Y)
+3. 08-malaria-zellraster-original.png (Echte NIH-Malaria-Zellbilder: 4x Gesund vs. 4x Infiziert mit Originalauflösung)
+4. 08-data-augmentation-malaria.png (Sinnvolle Trainings-Augmentierungen auf echter Blutzelle vs. schädliche Verzerrung)
+5. 08-backbone-effizienz-landkarte.png (Offizielle ImageNet-Backbones: Top-1-Genauigkeit vs. Mio. Parameter & Trainingsaufwand)
+6. 08-malaria-modellvergleich.png (Echter PyTorch-MPS-Benchmark auf allen 27.558 NIH-Zellen mit striktem Patienten-Split + 2x2-Konfusionsmatrix)
+7. 08-vit-patches-vergleich.png (Ausblick Vision Transformer: 14x14-Patch-Zerlegung à 16x16 Pixel an gesunder vs. infizierter Zelle)
 
 Aufruf: MPLCONFIGDIR=/tmp/mpl .venv/bin/python assets/figures/src/08_generate_figures.py
 """
@@ -132,9 +133,9 @@ def build_labrador_sobel_figure() -> None:
 # ---------------------------------------------------------------------------
 def build_malaria_grid_figure() -> None:
     nih_root = Path("/tmp/nih_malaria/cell_images")
-    if (nih_root / "Parasitized").exists():
-        all_h = sorted((nih_root / "Uninfected").glob("*.png"))
-        all_i = sorted((nih_root / "Parasitized").glob("*.png"))
+    all_h = sorted((nih_root / "Uninfected").glob("*.png")) if (nih_root / "Uninfected").exists() else []
+    all_i = sorted((nih_root / "Parasitized").glob("*.png")) if (nih_root / "Parasitized").exists() else []
+    if len(all_h) > 11900 and len(all_i) > 12100:
         hlt_files = [all_h[120], all_h[3400], all_h[7800], all_h[11900]]
         inf_files = [all_i[250], all_i[4100], all_i[8300], all_i[12100]]
     else:
@@ -165,7 +166,7 @@ def build_malaria_grid_figure() -> None:
             ax.set_xlabel(f"Original: {w}×{h} px · Ausstrich {pid}", color=TEXT_MUTED, fontsize=8.4, labelpad=4)
 
     fig.suptitle(
-        "Echte Mikroskop-Zellbilder (NIH National Library of Medicine): Verschiedene Größen, Formen & Parasiten-Positionen",
+        "Echte Mikroskop-Zellbilder: Verschiedene Größen, Formen & Parasiten-Positionen",
         color=TEXT_MAIN, fontsize=11.3, fontweight="bold", y=0.98
     )
     plt.tight_layout(rect=[0.0, 0.0, 1.0, 0.93])
@@ -183,10 +184,10 @@ def build_augmentation_figure() -> None:
     flip_h = orig.transpose(Image.FLIP_LEFT_RIGHT)
     rot_35 = orig.rotate(35, resample=Image.BILINEAR, fillcolor=(0, 0, 0))
     bright = ImageEnhance.Brightness(orig).enhance(1.16)
-    # Harmful example: extreme crop cutting away the outer region / parasite + extreme color distortion
-    bad_crop = orig.crop((4, 4, 84, 84)).resize((160, 160), Image.BILINEAR)
+    # Harmful example: extreme crop into healthy right half of cell (parasite on left edge is completely cut off!)
+    bad_crop = orig.crop((62, 34, 152, 124)).resize((160, 160), Image.BILINEAR)
     bad_arr = np.asarray(bad_crop, dtype=np.float32) / 255.0
-    # Strip purple contrast by flattening green/red channels
+    # Strip purple/pink color contrast to illustrate destructive color distortion alongside bad cropping
     bad_arr = np.stack([bad_arr[:, :, 1], bad_arr[:, :, 1], bad_arr[:, :, 1]], axis=-1)
 
     fig, axes = plt.subplots(1, 5, figsize=(12.8, 3.45), dpi=160)
@@ -324,7 +325,7 @@ def build_malaria_benchmark_figure() -> None:
     ax1.set_title("1. PyTorch-Benchmark auf NIH Malaria (strikter Patienten-Split)", color=TEXT_MAIN, fontsize=10.2, fontweight="bold", pad=8)
 
     for idx, (a, r) in enumerate(zip(accs, recs)):
-        ax1.text(max(a, r) + 0.7, idx, f"Acc {fmt_dec(a, 1)}% | Rec {fmt_dec(r, 1)}%", va="center", color=TEXT_MAIN, fontsize=7.9, fontweight="bold")
+        ax1.text(max(a, r) + 0.7, idx, f"Acc {fmt_dec(a, 1)} % | Rec {fmt_dec(r, 1)} %", va="center", color=TEXT_MAIN, fontsize=7.8, fontweight="bold")
 
     leg = ax1.legend(loc="upper right", frameon=True, fontsize=8.0)
     leg.get_frame().set_facecolor("#12161c")
@@ -391,7 +392,7 @@ def build_vit_patches_figure() -> None:
 
     for ax, arr, title, sub, col in [
         (axes[0], make_patch_canvas(im_h), "1. Gesunde Zelle in 14×14 = 196 Patches (je 16×16 px)", "Gleichmäßige Kacheln ohne lokalen Kontrastbruch", C_TEAL),
-        (axes[1], make_patch_canvas(im_i), "2. Infizierte Zelle in 14×14 = 196 Patches (je 16×16 px)", "Wenige Kacheln tragen den violetten Parasiten -> Self-Attention!", C_AMBER),
+        (axes[1], make_patch_canvas(im_i), "2. Infizierte Zelle in 14×14 = 196 Patches (je 16×16 px)", "Wenige Kacheln tragen den violetten Parasiten → Self-Attention!", C_AMBER),
     ]:
         ax.set_facecolor(BG_PANEL)
         ax.imshow(arr)
@@ -404,7 +405,7 @@ def build_vit_patches_figure() -> None:
         ax.set_xlabel(sub, color=TEXT_MUTED, fontsize=9.0, labelpad=6)
 
     fig.suptitle(
-        "Ausblick Vision Transformer (Dosovitskiy et al. 2021): Bildkacheln als „Wörter“ statt gleitender 3×3-Faltungen",
+        "Ausblick Vision Transformer (ViT): Bildkacheln als „Wörter“ statt gleitender 3×3-Faltungen",
         color=TEXT_MAIN, fontsize=11.2, fontweight="bold", y=0.98
     )
     plt.tight_layout(rect=[0.0, 0.0, 1.0, 0.92])
@@ -462,7 +463,7 @@ def build_rgb_tensor_strip_figure() -> None:
     for sp in ax.spines.values():
         sp.set_color(C_AMBER)
     ax.set_title("2. Lupe: 6×6 Pixel (0..255)", color=C_AMBER, fontsize=9.4, fontweight="bold", pad=5)
-    ax.set_xlabel("8-Bit Ganzzahlen je Kanal", color=TEXT_MUTED, fontsize=8.3, labelpad=4)
+    ax.set_xlabel("8-Bit-Werte (Grünkanal)", color=TEXT_MUTED, fontsize=8.3, labelpad=4)
 
     # Panel 3: 3 stacked RGB channel maps side by side
     ax = axes[2]
@@ -516,7 +517,7 @@ def main() -> None:
     build_backbone_map_figure()
     build_malaria_benchmark_figure()
     build_vit_patches_figure()
-    print("Generated all 6 figures for Lecture 08 successfully.")
+    print("Generated all 7 figures for Lecture 08 successfully.")
 
 
 if __name__ == "__main__":

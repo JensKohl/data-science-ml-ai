@@ -175,8 +175,11 @@ html.dark .chapter-prose blockquote {
 }
 
 .chapter-prose th[align="right"],
+.chapter-prose th[style*="text-align:right"] {
+  text-align: right;
+}
+
 .chapter-prose td[align="right"],
-.chapter-prose th[style*="text-align:right"],
 .chapter-prose td[style*="text-align:right"] {
   text-align: right;
   white-space: nowrap;

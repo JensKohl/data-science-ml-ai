@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 336" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
   <rect width="920" height="336" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
-  <text x="460" y="22" text-anchor="middle" font-size="13.2" font-weight="700" fill="#1e293b">Technische Architektur im Detail (1/2): VGG16 (2015) vs. ResNet50 (2016)</text>
+  <text x="460" y="22" text-anchor="middle" font-size="13.2" font-weight="700" fill="#1e293b">Technische Architektur im Detail (1/2): VGG16 vs. ResNet50</text>
 
   <!-- ==================== ROW 1: VGG16 ==================== -->
   <rect x="14" y="34" width="892" height="122" rx="9" fill="#f3f5f8" stroke="#8b97a6" stroke-width="1.5"/>
-  <text x="26" y="52" font-size="10.4" font-weight="700" fill="#334155">a) VGG16 (Simonyan &amp; Zisserman 2015): 16 Gewichtsschichten · 138,4 Mio. Parameter (528 MB)</text>
+  <text x="26" y="52" font-size="10.4" font-weight="700" fill="#334155">a) VGG16: 16 Gewichtsschichten · 138,4 Mio. Parameter (528 MB)</text>
   <text x="894" y="52" text-anchor="end" font-size="9.0" font-weight="700" fill="#8b6520">Kein Skip-Pfad · 89 % aller Gewichte im FC-Kopf!</text>
 
   <!-- Input -->
@@ -66,7 +66,7 @@
 
   <!-- ==================== ROW 2: RESNET50 ==================== -->
   <rect x="14" y="166" width="892" height="158" rx="9" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.7"/>
-  <text x="26" y="185" font-size="10.4" font-weight="700" fill="#174c41">b) ResNet50 (He u. a. 2016): 50 Gewichtsschichten · nur 25,6 Mio. Parameter (98 MB, 5× kleiner als VGG16!)</text>
+  <text x="26" y="185" font-size="10.4" font-weight="700" fill="#174c41">b) ResNet50: 50 Gewichtsschichten · nur 25,6 Mio. Parameter (98 MB, 5× kleiner als VGG16!)</text>
   <text x="894" y="185" text-anchor="end" font-size="9.0" font-weight="700" fill="#1c5348">Skip Connections y = F(x) + x &amp; Global Avg Pool</text>
 
   <!-- Input -->

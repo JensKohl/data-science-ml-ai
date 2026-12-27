@@ -60,7 +60,7 @@
   <!-- Block 3 -->
   <rect x="422" y="72" width="106" height="174" rx="7" fill="#ffffff" stroke="#2c5f76" stroke-width="1.5"/>
   <text x="475" y="90" text-anchor="middle" font-size="10.1" font-weight="700" fill="#1f485b">Conv-Block 3</text>
-  <text x="475" y="107" text-anchor="middle" font-size="8.5" fill="#334155">Conv2d (64→128)</text>
+  <text x="475" y="107" text-anchor="middle" font-size="8.5" fill="#334155">Conv2d (64→128, 3×3)</text>
   <text x="475" y="121" text-anchor="middle" font-size="8.5" fill="#334155">BatchNorm + ReLU</text>
   <text x="475" y="135" text-anchor="middle" font-size="8.5" fill="#334155">MaxPool (2×2)</text>
   <rect x="433" y="148" width="84" height="36" rx="5" fill="#f1f7fa" stroke="#94a3b8"/>

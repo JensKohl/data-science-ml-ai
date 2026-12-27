@@ -31,11 +31,13 @@
     body.slide-embed .metric-val { font-size: 9.2px !important; line-height: 1.1; }
     body.slide-embed .plot-wrap { padding: 4px 6px; }
     body.slide-embed .cv-grid { gap: 7px; }
-    body.slide-embed canvas.stage-cv { width: 152px; max-width: 152px; height: 152px; }
+    body.slide-embed canvas.stage-cv { width: 146px; max-width: 146px; height: 146px; }
     body.slide-embed .cv-title { font-size: 9.0px; margin-bottom: 2px; }
     body.slide-embed .cv-sub { font-size: 8.0px; margin-top: 2px; }
-    body.slide-embed .explain-box { margin-top: 3px; padding: 3px 6px; font-size: 8.7px; line-height: 1.2; }
-    body.slide-embed .out-head { margin-top: 3px; font-size: 8.1px; }
+    body.slide-embed .cbar-wrap { margin-top: 2px; font-size: 7.5px; }
+    body.slide-embed .cbar-bar { height: 6px; }
+    body.slide-embed .explain-box { margin-top: 3px; padding: 3px 6px; font-size: 8.5px; line-height: 1.18; }
+    body.slide-embed .out-head { margin-top: 2px; font-size: 8.0px; }
 
     .intro { margin: 0 0 9px; color: var(--heading); font-size: 13px; }
     .tabs { display: flex; gap: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 7px; flex-wrap: wrap; }
@@ -68,6 +70,8 @@
     canvas.stage-cv { width: 100%; max-width: 150px; aspect-ratio: 1 / 1; height: auto; border-radius: 6px; border: 1px solid var(--border);
       image-rendering: pixelated; cursor: crosshair; background: #111; display: block; }
     .cv-sub { font-size: 10.3px; color: var(--muted); margin-top: 4px; }
+    .cbar-wrap { margin-top: 5px; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 10.0px; color: var(--heading); }
+    .cbar-bar { width: 168px; height: 8px; border-radius: 4px; border: 1px solid var(--border); flex-shrink: 0; }
     .explain-box { margin-top: 4px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
       border-radius: 7px; padding: 7px 10px; font-size: 11.6px; color: var(--heading); }
     .out-head { margin-top: 8px; font-size: 10.4px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
@@ -78,7 +82,7 @@
   </style>
 </head>
 <body>
-  <p class="intro"><strong>Worum geht es?</strong> Beobachten Sie live, wie eine <strong>Faltungsschicht (<code>nn.Conv2d</code>)</strong> mit nur <strong>9 Gewichten</strong> eines <code>3×3</code>-Filters Kanten, Umrisse oder den Malaria-Einschluß im ganzen Bild aufspürt und wie <strong>Max-Pooling (<code>2×2, Stride = 2</code>)</strong> die Datenmenge um <code>75 %</code> komprimiert. Fahren Sie mit der Maus über das Eingabebild, um die exakte Skalarprodukt-Rechnung an jeder Stelle zu prüfen!</p>
+  <p class="intro"><strong>Worum geht es?</strong> Beobachten Sie live, wie eine <strong>Faltungsschicht (<code>nn.Conv2d</code>)</strong> mit nur <strong>9 Gewichten</strong> eines 3×3-Filters Kanten, Umrisse oder den Malaria-Einschluß im ganzen Bild aufspürt und wie <strong>Max-Pooling (2×2, Stride = 2)</strong> die Datenmenge um 75 % komprimiert. Fahren Sie mit der Maus über das Eingabebild, um die exakte Skalarprodukt-Rechnung an jeder Stelle zu prüfen!</p>
 
   <div class="tabs">
     <button id="tab-sim" class="tab-btn active" type="button">1. Interaktiver 3×3-Filter- &amp; Pooling-Explorer</button>
@@ -102,20 +106,21 @@
           <option value="laplace" selected>Umriß &amp; Fleck-Detektor (Laplace)</option>
           <option value="sobel_x">Vertikale Kanten (Sobel X)</option>
           <option value="sobel_y">Horizontale Kanten (Sobel Y)</option>
+          <option value="diag">Diagonale Kanten (Selbsttest #5)</option>
           <option value="sharpen">Kontrast &amp; Kanten schärfen</option>
           <option value="blur">Weichzeichnen (Mittelwert 1/9)</option>
           <option value="identity">Original unverändert (Identität)</option>
         </select>
         <div class="k-grid" id="k-grid">
-          <input type="number" step="0.5" value="0" data-idx="0" aria-label="Kernel 0,0" />
-          <input type="number" step="0.5" value="-1" data-idx="1" aria-label="Kernel 0,1" />
-          <input type="number" step="0.5" value="0" data-idx="2" aria-label="Kernel 0,2" />
-          <input type="number" step="0.5" value="-1" data-idx="3" aria-label="Kernel 1,0" />
-          <input type="number" step="0.5" value="4" data-idx="4" aria-label="Kernel 1,1" />
-          <input type="number" step="0.5" value="-1" data-idx="5" aria-label="Kernel 1,2" />
-          <input type="number" step="0.5" value="0" data-idx="6" aria-label="Kernel 2,0" />
-          <input type="number" step="0.5" value="-1" data-idx="7" aria-label="Kernel 2,1" />
-          <input type="number" step="0.5" value="0" data-idx="8" aria-label="Kernel 2,2" />
+          <input type="number" step="any" value="0" data-idx="0" aria-label="Kernel 0,0" />
+          <input type="number" step="any" value="-1" data-idx="1" aria-label="Kernel 0,1" />
+          <input type="number" step="any" value="0" data-idx="2" aria-label="Kernel 0,2" />
+          <input type="number" step="any" value="-1" data-idx="3" aria-label="Kernel 1,0" />
+          <input type="number" step="any" value="4" data-idx="4" aria-label="Kernel 1,1" />
+          <input type="number" step="any" value="-1" data-idx="5" aria-label="Kernel 1,2" />
+          <input type="number" step="any" value="0" data-idx="6" aria-label="Kernel 2,0" />
+          <input type="number" step="any" value="-1" data-idx="7" aria-label="Kernel 2,1" />
+          <input type="number" step="any" value="0" data-idx="8" aria-label="Kernel 2,2" />
         </div>
       </div>
 
@@ -179,6 +184,12 @@
           <div class="cv-sub" id="s-pool">Stärkste Signale bleiben bei 1/4 Datenmenge</div>
         </div>
       </div>
+      <div class="cbar-wrap" id="cbar-wrap">
+        <span id="cbar-min">0,00</span>
+        <div class="cbar-bar" id="cbar-bar"></div>
+        <span id="cbar-max">+1,00</span>
+        <span id="cbar-lbl" style="color: var(--muted);">Farbskala (ReLU aktiv: ab 0)</span>
+      </div>
       <div class="out-head">Sichtbarer Output</div>
       <div class="explain-box" id="explain-box"></div>
       <div class="note">Hinweis: Im echten CNN tippt niemand diese 9 Zahlen von Hand ein: PyTorch lernt Dutzende solcher 3×3-Filter gleichzeitig per Backpropagation direkt aus den Trainingsbildern!</div>
@@ -221,8 +232,9 @@ print("Eingabe:", x.shape, "-> Nach Block 1:", out.shape)  # [8, 32, 64, 64]</di
       laplace:  { k: [0, -1, 0, -1, 4, -1, 0, -1, 0], name: "Laplace (Umriß- & Fleck-Detektor)" },
       sobel_x:  { k: [1, 0, -1, 2, 0, -2, 1, 0, -1],  name: "Sobel X (Vertikale Kanten)" },
       sobel_y:  { k: [-1, -2, -1, 0, 0, 0, 1, 2, 1],  name: "Sobel Y (Horizontale Kanten)" },
+      diag:     { k: [2, 1, 0, 1, 0, -1, 0, -1, -2],  name: "Diagonale Kanten (Selbsttest #5)" },
       sharpen:  { k: [0, -1, 0, -1, 5, -1, 0, -1, 0], name: "Schärfen (Kontrast + Original)" },
-      blur:     { k: [0.11, 0.11, 0.11, 0.11, 0.11, 0.11, 0.11, 0.11, 0.11], name: "Weichzeichnen (Mittelwert 1/9)" },
+      blur:     { k: [0.111, 0.111, 0.111, 0.111, 0.111, 0.111, 0.111, 0.111, 0.111], name: "Weichzeichnen (Mittelwert 1/9)" },
       identity: { k: [0, 0, 0, 0, 1, 0, 0, 0, 0],     name: "Identität (unverändert)" }
     };
     const IMG_CONTEXT = {
@@ -230,6 +242,7 @@ print("Eingabe:", x.shape, "-> Nach Block 1:", out.shape)  # [8, 32, 64, 64]</di
         laplace:  "Auf dem Labrador-Foto werden glatte Fell- und Rasenflächen zu 0 (dunkel), während Kopf-, Rücken- und Beinumrisse scharf hervortreten.",
         sobel_x:  "Auf dem Labrador-Foto hebt Sobel X senkrechte Kanten (Beine, Brust, Schnauze) klar hervor; waagerechte Linien verschwinden.",
         sobel_y:  "Auf dem Labrador-Foto treten exakt die waagerechten Kanten (Rückenlinie, Bauch, Pfoten) unabhängig von der Bildposition hervor.",
+        diag:     "Auf dem Labrador-Foto hebt der Diagonalfilter schräge Konturen (Ohren, Nacken, Beinlinien) je nach Helligkeitsrichtung hervor.",
         sharpen:  "Schärfen addiert das Originalzentrum (+1) zum Laplace-Filter (+4): Felltextur und Hundekonturen wirken deutlich kontrastreicher.",
         blur:     "Der Mittelwertfilter glättet feine Grashalme und Fellrauschen im Labrador-Foto; scharfe Umrisse verschwimmen leicht.",
         identity: "Nur das mittlere Gewicht ist 1, alle Nachbarn 0: Die Feature Map gibt das Labrador-Graustufenbild unverändert weiter."
@@ -238,6 +251,7 @@ print("Eingabe:", x.shape, "-> Nach Block 1:", out.shape)  # [8, 32, 64, 64]</di
         laplace:  "Auf der Malaria-Blutzelle (Vorschau Case Study) stechen sowohl der äußere Zellrand als auch der kleine dunkle Parasiten-Einschluß unabhängig von seiner Position hervor.",
         sobel_x:  "Auf der Malaria-Blutzelle markiert Sobel X linke und rechte Zellränder sowie die vertikalen Kontraste des Parasiten-Rings.",
         sobel_y:  "Auf der Malaria-Blutzelle leuchten obere und untere Zellkonturen sowie horizontale Übergänge am Parasiten-Einschluß auf.",
+        diag:     "Auf der Malaria-Blutzelle (Selbsttest #5) trennt der Diagonalfilter hell→dunkel (rot/positiv) von dunkel→hell (blau/negativ) entlang der Zellwand und am Parasiten.",
         sharpen:  "Schärfen hebt den Kontrast zwischen Zellplasma und dem dunklen Parasiten-Einschluß in der Blutzelle deutlich hervor.",
         blur:     "Weichzeichnen dämpft feines Mikroskop-Rauschen in der Blutzelle, macht aber auch kleine Parasiten-Ringe unschärfer.",
         identity: "Identitätsfilter: Die Feature Map reicht die Malaria-Blutzelle unverändert an das 2×2-Max-Pooling weiter."
@@ -246,6 +260,7 @@ print("Eingabe:", x.shape, "-> Nach Block 1:", out.shape)  # [8, 32, 64, 64]</di
         laplace:  "Auf dem geometrischen Testmuster verschwinden alle einheitlichen Flächen (Wert 0), während Rechteck-, Kreis- und Kreuzränder scharf aufleuchten.",
         sobel_x:  "Auf dem Testmuster leuchten ausschließlich die senkrechten Balken und seitlichen Kreisränder auf; der waagerechte Kreuzbalken bleibt dunkel.",
         sobel_y:  "Auf dem Testmuster werden nur die waagerechten Kanten von Balken, Kreis und Kreuz aktiviert; vertikale Linien verschwinden.",
+        diag:     "Auf dem Testmuster reagieren besonders schräge Kreisränder und Ecken stark auf die Diagonale (+ positiv, − negativ).",
         sharpen:  "Schärfen verstärkt die Kantenübergänge an Rechteck, Kreis und Kreuz bei erhaltener Grundhelligkeit.",
         blur:     "Der Mittelwertfilter weicht die harten Hell-Dunkel-Sprünge des Testmusters an allen Rändern sichtbar auf.",
         identity: "Identitätsfilter: Das geometrische Testmuster bleibt vor dem 2×2-Max-Pooling exakt erhalten."
@@ -342,6 +357,24 @@ print("Eingabe:", x.shape, "-> Nach Block 1:", out.shape)  # [8, 32, 64, 64]</di
       return [r, g, b];
     }
 
+    function rdBuRevRGB(t) {
+      // Diverging RdBu_r: 0 -> deep blue (#2166ac), 0.5 -> neutral white (#f7f7f7), 1 -> deep red (#b2182b)
+      const c = Math.max(0, Math.min(1, t));
+      if (c < 0.5) {
+        const u = c / 0.5;
+        const r = Math.round(33 + (247 - 33) * u);
+        const g = Math.round(102 + (247 - 102) * u);
+        const b = Math.round(172 + (247 - 172) * u);
+        return [r, g, b];
+      } else {
+        const u = (c - 0.5) / 0.5;
+        const r = Math.round(247 + (178 - 247) * u);
+        const g = Math.round(247 + (24 - 247) * u);
+        const b = Math.round(247 + (43 - 247) * u);
+        return [r, g, b];
+      }
+    }
+
     function drawGray(canvas, arr, w, h, highlightBox) {
       canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext("2d");
@@ -361,18 +394,15 @@ print("Eingabe:", x.shape, "-> Nach Block 1:", out.shape)  # [8, 32, 64, 64]</di
       }
     }
 
-    function drawHeatmap(canvas, arr, w, h) {
+    function drawHeatmap(canvas, arr, w, h, useRelu, sharedScale) {
       canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext("2d");
       const imgData = ctx.createImageData(w, h);
-      let mn = Infinity, mx = -Infinity;
+      const { vmin, vmax } = sharedScale;
+      const span = Math.max(vmax - vmin, 1e-6);
       for (let i = 0; i < w * h; i++) {
-        if (arr[i] < mn) mn = arr[i];
-        if (arr[i] > mx) mx = arr[i];
-      }
-      const span = (mx - mn) > 1e-6 ? (mx - mn) : 1.0;
-      for (let i = 0; i < w * h; i++) {
-        const [r, g, b] = viridisRGB((arr[i] - mn) / span);
+        const norm = (arr[i] - vmin) / span;
+        const [r, g, b] = useRelu ? viridisRGB(norm) : rdBuRevRGB(norm);
         imgData.data[4 * i] = r;
         imgData.data[4 * i + 1] = g;
         imgData.data[4 * i + 2] = b;
@@ -426,9 +456,34 @@ print("Eingabe:", x.shape, "-> Nach Block 1:", out.shape)  # [8, 32, 64, 64]</di
         }
       }
 
+      let mn = Infinity, mx = -Infinity;
+      for (let i = 0; i < fmap.length; i++) {
+        if (fmap[i] < mn) mn = fmap[i];
+        if (fmap[i] > mx) mx = fmap[i];
+      }
+      const scale = useRelu
+        ? { vmin: 0.0, vmax: Math.max(mx, 1e-6) }
+        : (() => { const m = Math.max(Math.abs(mn), Math.abs(mx), 1e-6); return { vmin: -m, vmax: m }; })();
+
       drawGray(document.getElementById("cv-in"), currentGray, N, N, probePos);
-      drawHeatmap(document.getElementById("cv-conv"), fmap, outW, outH);
-      drawHeatmap(document.getElementById("cv-pool"), pooled, poolW, poolH);
+      drawHeatmap(document.getElementById("cv-conv"), fmap, outW, outH, useRelu, scale);
+      drawHeatmap(document.getElementById("cv-pool"), pooled, poolW, poolH, useRelu, scale);
+
+      const cbarBar = document.getElementById("cbar-bar");
+      const fmtVal = (v) => (v > 0 ? "+" : "") + v.toFixed(2).replace(".", ",");
+      if (useRelu) {
+        cbarBar.style.background = "linear-gradient(90deg, #440154 0%, #31688e 38%, #35b779 72%, #fde725 100%)";
+        document.getElementById("cbar-min").textContent = "0,00";
+        document.getElementById("cbar-max").textContent = fmtVal(scale.vmax);
+        document.getElementById("cbar-lbl").textContent = "ReLU aktiv (0 = dunkel, positiv = hell)";
+        document.getElementById("s-conv").textContent = "Helle Pixel = hohe positive Filter-Übereinstimmung";
+      } else {
+        cbarBar.style.background = "linear-gradient(90deg, #2166ac 0%, #f7f7f7 50%, #b2182b 100%)";
+        document.getElementById("cbar-min").textContent = fmtVal(scale.vmin);
+        document.getElementById("cbar-max").textContent = fmtVal(scale.vmax);
+        document.getElementById("cbar-lbl").textContent = "Ohne ReLU (Blau = negativ, Weiß = 0, Rot = positiv)";
+        document.getElementById("s-conv").textContent = "Blau = negative Gegenkante · Weiß = 0 · Rot = positiv";
+      }
 
       document.getElementById("m-fmap").textContent = outH + " × " + outW;
       document.getElementById("m-pool").textContent = poolH + " × " + poolW + " (-75 %)";
