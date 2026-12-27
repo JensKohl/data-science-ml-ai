@@ -325,6 +325,14 @@ if (!lectureFilter) {
   }
 }
 
+// 10b. Verify every cited BibTeX entry has a valid 4-digit publication year (for hover tooltips & IEEE refs)
+for (const key of citedAcrossReady) {
+  const entry = bibEntries.get(key);
+  if (entry && !/^\d{4}$/.test(String(entry.year || '').trim())) {
+    errors.push(`[references.bib] Entry "@${key}" is missing a valid 4-digit year (got: "${entry.year || ''}").`);
+  }
+}
+
 // 11. Check external links only when --check-links is passed
 if (checkLinks) {
   const urls = new Set();

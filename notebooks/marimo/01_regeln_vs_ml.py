@@ -31,7 +31,7 @@ def _(mo):
 @app.cell
 def _(mo):
     slope_slider = mo.ui.slider(-2.0, 0.5, step=0.05, value=-0.5, label="Eigene Regel: Steigung (m)")
-    intercept_slider = mo.ui.slider(4.0, 14.0, step=0.2, value=9.0, label="Eigene Regel: Achsenabschnitt (b)")
+    intercept_slider = mo.ui.slider(0.0, 14.0, step=0.2, value=9.0, label="Eigene Regel: Achsenabschnitt (b)")
     show_ml = mo.ui.switch(value=False, label="ML-Modell automatisch lernen & anzeigen")
     show_test = mo.ui.switch(value=False, label="Auf 20 neuen Prüfungsfällen testen")
     mo.vstack([slope_slider, intercept_slider, show_ml, show_test])

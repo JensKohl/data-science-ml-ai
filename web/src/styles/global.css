@@ -234,6 +234,31 @@ html.dark .ml-img-full {
   line-height: 1.4;
 }
 
+.ml-diagram-lg {
+  margin: 1.25rem 0;
+  text-align: center;
+}
+
+.ml-diagram-lg img {
+  display: block;
+  margin: 0 auto 0.5rem auto !important;
+  max-width: 100%;
+  height: auto;
+}
+
+.ml-diagram-lg .ml-caption {
+  display: block;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--color-secondary);
+  text-align: center;
+  line-height: 1.5;
+}
+
+html.dark .ml-diagram-lg .ml-caption {
+  color: #c8d0d6;
+}
+
 html.dark .ml-img-full > span {
   color: #c8d0d6;
 }

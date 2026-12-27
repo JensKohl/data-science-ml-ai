@@ -238,7 +238,7 @@ export function replaceCitationsWithIEEE(
       const inner = nums
         .map(({ key, num, tooltip }) => {
           const tip = escapeAttr(tooltip);
-          return `<a href="#ref-${key}" class="ieee-cite-link" data-tooltip="${tip}" title="${tip}">${num}</a>`;
+          return `<a href="#ref-${key}" class="ieee-cite-link" data-tooltip="${tip}" aria-label="${tip}">${num}</a>`;
         })
         .join(', ');
       return `<span class="ieee-cite">[${inner}]</span>`;
@@ -248,9 +248,9 @@ export function replaceCitationsWithIEEE(
         .map(({ num, tooltip, url }) => {
           const tip = escapeAttr(tooltip);
           if (url) {
-            return `<a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer" class="ieee-cite-link" data-tooltip="${tip}" title="${tip}">${num}</a>`;
+            return `<a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer" class="ieee-cite-link" data-tooltip="${tip}" aria-label="${tip}">${num}</a>`;
           }
-          return `<span class="ieee-cite-link" data-tooltip="${tip}" title="${tip}">${num}</span>`;
+          return `<span class="ieee-cite-link" data-tooltip="${tip}" aria-label="${tip}">${num}</span>`;
         })
         .join(', ');
       return `<span class="ieee-cite">&#91;${inner}&#93;</span>`;

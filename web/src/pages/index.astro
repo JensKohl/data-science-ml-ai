@@ -141,11 +141,7 @@ const grouped = ACTS.map((act) => ({
                         <div>
                           <div class="font-sans font-semibold text-base text-[var(--color-charcoal)] dark:text-[var(--color-cream)] group-hover:text-[var(--color-terracotta)] dark:group-hover:text-[#7ab7d1] transition-colors">
                             {item.data.title}
-                            {item.data.status === 'ready' ? (
-                              <span class="ml-2 align-middle text-[0.65rem] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#2a7b4f]/15 text-[#2a7b4f] dark:text-[#6ee7a8]">
-                                {t.common.readyBadge}
-                              </span>
-                            ) : (
+                            {item.data.status !== 'ready' && (
                               <span class="ml-2 align-middle text-[0.65rem] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--color-border)]/60 dark:bg-[#31363b] text-[var(--color-muted)]">
                                 {t.common.plannedBadge}
                               </span>

@@ -36,6 +36,14 @@ const slidesHref =
     ? `${base}/slides/${lecture.id}/`
     : undefined;
 const chapterKey = lecture.data.id;
+const chapterLabel =
+  lecture.data.act === 5
+    ? lecture.data.id === '★'
+      ? 'Kurs-Abschluß'
+      : lecture.data.id.startsWith('E')
+        ? `Fallbeispiel ${lecture.data.id}`
+        : `Anhang ${lecture.data.id}`
+    : `${t.lecture.chapterPrefix} ${lecture.data.id}`;
 ---
 
 <BaseLayout title={`${lecture.data.id}: ${lecture.data.title}`} description={lecture.data.leitfrage}>
@@ -53,7 +61,7 @@ const chapterKey = lecture.data.id;
               {actMeta.label} · {actMeta.title}
             </span>
             <span class="font-mono text-xs text-[var(--color-muted)]">
-              {t.lecture.chapterPrefix} {lecture.data.id} · {lecture.data.duration}
+              {chapterLabel} · {lecture.data.duration}
             </span>
           </div>
 

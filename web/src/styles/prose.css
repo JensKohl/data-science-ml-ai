@@ -190,9 +190,14 @@ html.dark .chapter-prose th {
   background-color: var(--color-dark-surface);
 }
 
-/* Inline code & inline KaTeX line-wrap protection */
+/* Inline code & inline KaTeX line-wrap protection and balanced sizing */
 .chapter-prose .katex {
   white-space: nowrap;
+  font-size: 1.04em;
+}
+
+.chapter-prose .katex-display {
+  margin: 0.75em 0;
 }
 
 .chapter-prose :not(pre) > code {
@@ -200,7 +205,7 @@ html.dark .chapter-prose th {
   font-size: 0.86em;
   background-color: var(--color-beige);
   color: var(--color-charcoal);
-  padding: 0.125rem 0.375rem;
+  padding: 0.1rem 0.22rem;
   border-radius: 0.25rem;
 }
 
@@ -405,6 +410,13 @@ html.dark .vertiefung-body {
   fill: transparent !important;
   background-color: transparent !important;
   opacity: 0 !important;
+}
+
+.chapter-prose .diagram-card .mermaid p {
+  margin: 0;
+  text-align: center;
+  hyphens: none;
+  -webkit-hyphens: none;
 }
 
 html.dark .diagram-card {

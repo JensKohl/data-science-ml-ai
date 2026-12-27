@@ -23,7 +23,7 @@ export const COURSE = {
   title: 'Einführung in Machine Learning',
   shortTitle: 'Machine Learning',
   subtitle:
-    'Ein offener, interdisziplinärer 13-Wochen-Kurs von Data Science und klassischem Machine Learning über Deep Learning und XAI bis zu LLMs, Agentic AI und Reinforcement Learning.',
+    'Ein offener, interdisziplinärer Kurs in 13 Vorlesungen von Data Science und klassischem Machine Learning über Deep Learning und XAI bis zu Transformern, Agentic AI und Reinforcement Learning.',
   author: 'Dr. Jens Kohl',
   semester: 'WS 26/27',
   language: 'de',
@@ -84,27 +84,27 @@ export function buildGitHubIssueUrl(opts: {
 export const ACTS: ActMeta[] = [
   {
     id: 1,
-    label: 'Akt I',
+    label: 'Teil I',
     title: 'Grundlagen: Daten & Muster',
-    subtitle: 'Vom menschlichen Entdecken in Daten zu ersten selbstlernenden Algorithmen',
+    subtitle: 'Vom menschlichen Entdecken in Daten zu ersten datengetriebenen Lernalgorithmen',
   },
   {
     id: 2,
-    label: 'Akt II',
+    label: 'Teil II',
     title: 'Klassisches Machine Learning',
     subtitle: 'Wie Modelle aus Fehlern lernen, tabellarische Daten meistern und kritisch evaluiert werden',
   },
   {
     id: 3,
-    label: 'Akt III',
+    label: 'Teil III',
     title: 'Deep Learning & Verantwortung',
     subtitle: 'Neuronale Netze, Computer Vision mit PyTorch sowie Erklärbarkeit, Fairness und Regulierung',
   },
   {
     id: 4,
-    label: 'Akt IV',
+    label: 'Teil IV',
     title: 'GenAI, Agenten & Reinforcement Learning',
-    subtitle: 'Transformer, Prompting, RAG, Diffusion, autonome Agenten und Lernen durch Belohnung',
+    subtitle: 'Transformer, Prompting, Grounding, Diffusion, autonome Agenten und Lernen durch Belohnung',
   },
   {
     id: 5,

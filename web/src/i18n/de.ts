@@ -37,7 +37,7 @@ export const de = {
     heroSummaryLead: 'In',
     heroSummaryWeeks: '13 Vorlesungen',
     heroSummaryRest:
-      'von Data Science und klassischem Machine Learning über Deep Learning und XAI bis zu Transformern, RAG, Agentic AI und Reinforcement Learning.',
+      'von Data Science und klassischem Machine Learning über Deep Learning und XAI bis zu Transformern, Agentic AI und Reinforcement Learning.',
     startLecture1: 'Mit Vorlesung 1 starten',
     tableOfContents: 'Inhaltsverzeichnis',
     openGlossary: 'Glossar (DE ↔ EN)',
@@ -45,7 +45,7 @@ export const de = {
     whatToExpect: 'Was Sie erwartet',
     cards: [
       {
-        eyebrow: 'Intuition zuerst',
+        eyebrow: 'Fokus auf Intuition',
         title: 'Verständlich für alle Fachrichtungen',
         body: 'Gedacht für Studierende aus Wirtschaft, Psychologie, Sozial-, Natur- und Ingenieurwissenschaften. Jedes Kapitel beginnt mit Alltagsrelevanz und klarem Verständnis statt Formelwänden.',
       },
@@ -57,12 +57,12 @@ export const de = {
       {
         eyebrow: 'Single Source',
         title: 'Webbook & 90-Minuten-Folien aus einer Quelle',
-        body: 'Diese Webseite dient als ausführliches Skript ohne Zeitlimit. Die dunklen 90-Minuten-Präsentationsfolien (Slidev) entstehen automatisch aus denselben Markdown-Quelldateien.',
+        body: 'Diese Webseite dient als ausführliches Skript ohne Zeitlimit. Die 90-Minuten-Präsentationsfolien (Slidev) entstehen automatisch aus denselben Markdown-Quelldateien.',
       },
       {
         eyebrow: 'Interaktiv & reproduzierbar',
         title: 'Diagramme, Marimo & Colab-Notebooks',
-        body: 'Mit interaktiven Browser-Laboren, reproduzierbaren Beispielprojekten (uv), Fallstudien in Google Colab (PyTorch & scikit-learn) und verifizierten Primärquellen im IEEE-Stil.',
+        body: 'Mit interaktiven Browser-Laboren, reproduzierbaren Beispielprojekten (uv), Fallstudien in Google Colab (PyTorch & scikit-learn) und einem Literaturverzeichnis für Detaillierung.',
       },
     ],
     charityBox: {
@@ -79,7 +79,7 @@ export const de = {
       title: 'Transparenz zur Entstehung & Acknowledgements',
       aiTransparencyHeading: 'Transparenz zur Entstehung',
       aiTransparencyBody1:
-        'Struktur, Beispiele, Fallstudien, Umfang und didaktische Progression dieses Kurses beruhen auf eigenen, über mehrere Semester gewachsenen Hochschulunterlagen und Notebooks von Jens Kohl.',
+        'Struktur, Beispiele, Fallstudien, Umfang und didaktische Progression dieses Kurses beruhen auf eigenen, über mehrere Semester gewachsenen Hochschulunterlagen und Notebooks.',
       aiTransparencyBody2:
         'Die ausführliche Ausarbeitung als Single-Source-Webbook, Diagramm-Entwürfe, interaktive Browser-Labore, Code-Beispiele und automatisierte Qualitätschecks entstanden im Tandem mit Google Gemini entlang des vollständig offenen',
       aiTransparencyBody3:
@@ -111,14 +111,14 @@ export const de = {
     eyebrow: 'Kurs-Konzeptkarte',
     description:
       'Fahren Sie über ein Kapitel oder einen Anhang, um fachliche Verbindungen hervorzuheben, oder klicken Sie direkt hinein.',
-    defaultHint: '13 Wochen · 4 Akte · Abschluß & Anhänge',
-    ariaLabel: 'Interaktive Konzeptkarte der 13 Vorlesungswochen, des Kurs-Abschlusses und der Anhänge',
+    defaultHint: '13 Vorlesungen · 4 Teile · Abschluß & Anhänge',
+    ariaLabel: 'Interaktive Konzeptkarte der 13 Vorlesungen, des Kurs-Abschlusses und der Anhänge',
     actLabels: {
-      1: 'AKT I · GRUNDLAGEN',
-      2: 'AKT II · KLASSISCHES ML',
-      3: 'AKT III · DEEP LEARNING & VERANTWORTUNG',
-      4: 'AKT IV · GENAI, AGENTEN & RL',
-      5: 'SYNTHESE & ANHÄNGE',
+      1: 'TEIL I · GRUNDLAGEN',
+      2: 'TEIL II · KLASSISCHES ML',
+      3: 'TEIL III · DEEP LEARNING & VERANTWORTUNG',
+      4: 'TEIL IV · GENAI, AGENTEN & RL',
+      5: 'ANHÄNGE & KURS-ABSCHLUSS',
     },
   },
   search: {

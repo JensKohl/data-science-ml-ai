@@ -105,5 +105,5 @@
   <circle cx="42" cy="493" r="6" fill="#45b0e1" />
   <text x="56" y="497" fill="#9ba6b2" font-family="DM Sans, system-ui, sans-serif" font-size="12">Skalierbare Cloud- &amp; Daten-Infrastruktur</text>
   <circle cx="324" cy="493" r="6" fill="#5fa89b" />
-  <text x="338" y="497" fill="#9ba6b2" font-family="DM Sans, system-ui, sans-serif" font-size="12">Machine-Learning-Stufen (Eigene Darstellung nach Vorotilov &amp; Shugaepov, Engineering at Meta 2023)</text>
+  <text x="338" y="497" fill="#9ba6b2" font-family="DM Sans, system-ui, sans-serif" font-size="12">Machine-Learning-Stufen</text>
 </svg>

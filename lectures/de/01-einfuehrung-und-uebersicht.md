@@ -60,12 +60,15 @@ Nach diesem ersten Kapitel können Sie:
 
 In Medien und Unternehmenspräsentationen werden die Begriffe **Data Science**, **Künstliche Intelligenz (Artificial Intelligence, KI)**, **Machine Learning (ML)**, **Deep Learning** und **Generative AI** häufig synonym verwendet. Für ein klares technisches Urteilsvermögen lohnt sich eine saubere Trennung.
 
-In der **Data Science** stehen zunächst *Menschen* im Mittelpunkt: Sie formulieren eine konkrete Frage, beschaffen Daten, prüfen deren Qualität, visualisieren Zusammenhänge und ziehen belastbare Schlüsse. **Künstliche Intelligenz (Artificial Intelligence, KI)** bildet den übergeordneten Sammelbegriff für Computersysteme, die Aufgaben lösen, für die üblicherweise menschliche Intelligenz nötig ist, von festen Regelwerken bis zu lernenden Verfahren. Im **Machine Learning** (dem heute dominierenden Teilbereich der KI) übergeben wir den Schritt der Mustererkennung an einen Algorithmus, der aus Beispielen eigenständig eine mathematische Beschreibung (ein Modell) lernt. **Deep Learning** ist ein besonders leistungsfähiger Teilbereich des Machine Learning, der mehrschichtige neuronale Netze einsetzt, um komplexe Signale wie Bilder, Sprache oder Audio zu verarbeiten. **Generative AI (GenAI)** und **KI-Agenten (AI Agents)** bauen wiederum auf solchen tiefen Netzen auf, um neue Texte, Bilder oder Code zu erzeugen und über Werkzeuge selbständig Aufgaben auszuführen.
+In der **Data Science** stehen zunächst *Menschen* im Mittelpunkt: Sie formulieren eine konkrete Frage, beschaffen Daten, prüfen deren Qualität, visualisieren Zusammenhänge und ziehen belastbare Schlüsse. **Künstliche Intelligenz (Artificial Intelligence, KI)** bildet den übergeordneten Sammelbegriff für Computersysteme, die Aufgaben lösen, für die üblicherweise menschliche Intelligenz nötig ist, von festen Regelwerken bis zu lernenden Verfahren. Im **Machine Learning** (dem heute dominierenden Teilbereich der KI) übergeben wir den Schritt der Mustererkennung an einen Algorithmus, der aus Beispielen eigenständig eine mathematische Beschreibung (ein Modell) lernt. **Deep Learning** ist ein besonders leistungsfähiger Teilbereich des Machine Learning, der mehrschichtige neuronale Netze einsetzt, um komplexe Signale wie Bilder, Sprache oder Audio zu verarbeiten. **Generative AI (GenAI)** und **KI-Agenten (AI Agents)** bauen wiederum auf solchen tiefen Netzen auf, um neue Texte, Bilder oder Code zu erzeugen und über Werkzeuge selbständig Aufgaben auszuführen (Abbildung 1).
 
 :::slides-and-book{minutes="3" subtitle="Begriffsklärung"}
 #### Wie Data Science, KI, ML, Deep Learning und GenAI zusammenhängen
 
-<!-- include: assets/diagrams/01-taxonomie.mmd -->
+<div class="ml-diagram-lg ml-diagram-with-caption">
+<img src="/diagrams/01-taxonomie.drawio.svg" alt="Begriffsabgrenzung zwischen Data Science links und den ineinander verschachtelten Teilgebieten Künstliche Intelligenz, Machine Learning, Deep Learning sowie Generative AI und KI-Agenten rechts" />
+<span class="ml-caption">Abbildung 1: Zusammenhang von Data Science, Künstlicher Intelligenz, Machine Learning, Deep Learning und Generative AI (eigene Darstellung).</span>
+</div>
 
 > **Roter Faden:** In Data Science entdecken *Menschen* Muster von Hand; im Machine Learning lernt die *Maschine* diese Muster selbständig aus Daten.
 <!-- notes -->
@@ -74,7 +77,7 @@ Die Grafik Schritt für Schritt von außen nach innen erklären: Data Science li
 
 ### Klassische Regeln vs. Lernen aus Daten
 
-Der grundlegende Paradigmenwechsel läßt sich an einer einfachen Gegenüberstellung festmachen. In der klassischen Softwareentwicklung programmiert ein Mensch explizite Wenn-Dann-Regeln. Für eine Lohnabrechnung, einen Zinsrechner oder die Umsatzsteuer ist das ideal: Die Gesetze sind exakt bekannt, eindeutig und unveränderlich. Dieselbe Eingabe liefert immer exakt dasselbe, eindeutige Ergebnis (ein solches Programm arbeitet *deterministisch*).
+Der grundlegende Paradigmenwechsel läßt sich an einer einfachen Gegenüberstellung festmachen (Abbildung 2). In der klassischen Softwareentwicklung programmiert ein Mensch explizite Wenn-Dann-Regeln. Für eine Lohnabrechnung, einen Zinsrechner oder die Umsatzsteuer ist das ideal: Die Gesetze sind exakt bekannt, eindeutig und unveränderlich. Dieselbe Eingabe liefert immer exakt dasselbe, eindeutige Ergebnis (ein solches Programm arbeitet *deterministisch*).
 
 Sobald Sie jedoch eine E-Mail verläßlich als Spam erkennen, auf einem Mikroskopbild Malariaparasiten identifizieren oder einen deutschen Satz natürlich ins Englische übersetzen möchten, scheitern handgeschriebene Regeln. Jeder neue Spam-Trick und jede leicht veränderte Beleuchtung bricht starre Wenn-Dann-Bedingungen. Machine Learning dreht den Spieß um: Statt Regeln zu kodieren, liefern Sie dem Computer viele Beispiele (oft samt gewünschtem Ergebnis), und der Lernalgorithmus komprimiert die zugrunde liegenden Zusammenhänge in ein statistisches Modell.
 
@@ -82,6 +85,8 @@ Sobald Sie jedoch eine E-Mail verläßlich als Spam erkennen, auf einem Mikrosko
 #### Klassische Programmierung vs. Machine Learning
 
 ![Gegenüberstellung von klassischer Programmierung links und Machine Learning rechts](/diagrams/01-regeln-vs-lernen.drawio.svg)
+
+*Abbildung 2: Gegenüberstellung von klassischer Programmierung und Machine Learning (eigene Darstellung).*
 
 > **Wichtige Abgrenzung:** ML liefert keine deterministische Garantie und kein menschliches Verstehen, sondern datengetriebene Musterkompression.
 <!-- notes -->
@@ -125,38 +130,46 @@ Direkt hier auf der Folie die Schieberegler bewegen! Studierende rufen Werte fü
 
 ### Data Science im Alltag: Warum der Mensch zuerst auf die Daten schaut
 
-Bevor ein einziger Algorithmus trainiert wird, liefert oft schon eine gute Visualisierung erstaunliche Einsichten. Ein bekanntes und augenzwinkerndes Beispiel aus der Daten-Community (*r/dataisbeautiful* bzw. *r/popculturechat*) ist das sogenannte „Leo's Law“: Trägt man das Alter des Schauspielers Leonardo DiCaprio über die Jahre gegen das Alter seiner Partnerinnen auf, springt jedem Betrachter in weniger als zwei Sekunden eine scharfe Obergrenze bei 25 Jahren ins Auge. In einer trockenen Tabelle wäre dieses Muster leicht zu übersehen.
+Bevor ein einziger Algorithmus trainiert wird, liefert oft schon eine gute Visualisierung erstaunliche Einsichten. Ein bekanntes und augenzwinkerndes Beispiel aus der Daten-Community (*r/dataisbeautiful* bzw. *r/popculturechat*) ist das sogenannte „Leo's Law“ (Abbildung 3): Trägt man das Alter des Schauspielers Leonardo DiCaprio über die Jahre gegen das Alter seiner Partnerinnen auf, springt jedem Betrachter in weniger als zwei Sekunden eine scharfe Obergrenze bei 25 Jahren ins Auge. In einer trockenen Tabelle wäre dieses Muster leicht zu übersehen.
 
 :::slides-and-book{minutes="3" subtitle="Data Science im Alltag"}
 #### Muster auf einen Blick: Was Data Science leistet
 
 ![Infografik Leo's Law: Alter von Leonardo DiCaprio im Zeitverlauf im Vergleich zum Alter seiner Partnerinnen mit Obergrenze bei 25 Jahren](/figures/01-orig-dicaprio.jpeg)
 
-*Abbildung 1: „Leo's Law“ (Quelle: r/popculturechat / u/TrustLittleBrother, nach r/dataisbeautiful; Bildzitat nach § 51 UrhG).*
+*Abbildung 3: „Leo's Law“ (Quelle: r/popculturechat / u/TrustLittleBrother, nach r/dataisbeautiful; Bildzitat nach § 51 UrhG).*
 
 > **Kernidee Data Science:** Eine präzise Grafik macht Strukturen sichtbar, die in Rohdaten verborgen bleiben (mehr dazu in Vorlesung 2).
 <!-- notes -->
 Humorvoller Eisbrecher aus den bestehenden Folien: Zeigt ohne jede Formel, was Data Science bedeutet (der Mensch entdeckt das Muster durch geschickte Darstellung).
 :::
 
-Dasselbe Prinzip trägt weit über Popkultur hinaus: Städteplaner und Ökonomen kartieren Immobilienpreise nach geografischer Lage und Bevölkerungsdichte (wie im berühmten *California-Housing*-Datensatz, der uns in [Vorlesung 04](/04-ueberwachtes-lernen-regression/) wieder begegnet), und Sportanalysten zerlegen mit räumlichen Zonen-Heatmaps den Spielstil legendärer Fußballer wie Diego Maradona bei der Weltmeisterschaft 1986. Genau hier verläuft die Grenze zu Machine Learning: Solange wenige Variablen betrachtet werden, erkennt das menschliche Auge Muster brillant. Sobald jedoch tausende Merkmale, Millionen Pixel oder Milliarden Texte zusammenkommen, stößt manuelle Analyse an harte Grenzen.
+Dasselbe Prinzip trägt weit über Popkultur hinaus: Städteplaner und Ökonomen kartieren Immobilienpreise nach geografischer Lage und Bevölkerungsdichte (wie im berühmten *California-Housing*-Datensatz nach Pace & Barry [@pace1997california], Abbildung 4, der uns in [Vorlesung 04](/04-ueberwachtes-lernen-regression/) wieder begegnet), und Sportanalysten zerlegen mit räumlichen Zonen-Heatmaps den Spielstil legendärer Fußballer wie Diego Maradona bei der Weltmeisterschaft 1986 (Abbildung 5). Genau hier verläuft die Grenze zu Machine Learning: Solange wenige Variablen betrachtet werden, erkennt das menschliche Auge Muster brillant. Sobald jedoch tausende Merkmale, Millionen Pixel oder Milliarden Texte zusammenkommen, stößt manuelle Analyse an harte Grenzen.
 
-:::slides-and-book{minutes="2" subtitle="Data Science in der Praxis"}
-#### Data Science in Wirtschaft, Planung & Sport
-<div class="ml-cols">
-<div class="ml-img-card">
-<img src="/figures/01-california-housing-karte.png" alt="Kalifornien-Karte mit 20.640 Zensus-Bezirken: Punktgröße zeigt die Bevölkerung, Farbskala viridis den Median-Hauswert in US-Dollar entlang von Längen- und Breitengrad" style="background:#ffffff;padding:4px;border-radius:6px;" />
-<span><strong>California Housing:</strong> Lage, Küstennähe und Bevölkerungsdichte erklären Immobilienpreise auf einen Blick (Eigene Darstellung auf Basis von Pace &amp; Barry, 1997).</span>
+:::slides-and-book{minutes="1.5" subtitle="Data Science in Wirtschaft & Planung"}
+#### Data Science in der Praxis: California Housing
+
+<div class="ml-diagram-lg ml-diagram-with-caption">
+<img src="/figures/01-california-housing-karte.png" alt="Kalifornien-Karte mit 20.640 Zensus-Bezirken: Punktgröße zeigt die Bevölkerung, Farbskala viridis den Median-Hauswert in US-Dollar entlang von Längen- und Breitengrad" style="background:#ffffff;padding:6px;border-radius:8px;" />
+<span class="ml-caption">Abbildung 4: California Housing – Lage, Küstennähe und Bevölkerungsdichte erklären Immobilienpreise auf einen Blick (eigene Darstellung auf Basis von Pace &amp; Barry [@pace1997california]).</span>
 </div>
-<div class="ml-img-card">
+
+> **Räumliche Struktur auf einen Blick:** Küstennähe und Bevölkerungsdichte erklären einen Großteil der Preisunterschiede (in Vorlesung 04 modellieren wir diesen Datensatz mit Regression).
+<!-- notes -->
+Vollbild-Ansicht der Kalifornien-Karte: Küstennähe (San Francisco Bay Area, Los Angeles, San Diego) und Bevölkerungsdichte springen sofort ins Auge. Der Datensatz begleitet uns in Vorlesung 4 als Regressions-Fallstudie.
+:::
+
+:::slides-and-book{minutes="1.5" subtitle="Data Science im Sport"}
+#### Data Science in der Praxis: Taktische Sportanalyse
+
+<div class="ml-diagram-lg ml-diagram-with-caption">
 <img src="/figures/01-orig-maradona.png" alt="StatsBomb Heatmap der Paßannahmen von Diego Maradona nach Spielfeldzonen bei der WM 1986 gegen England, Belgien und Deutschland" />
-<span><strong>Sportanalyse (StatsBomb; § 51 UrhG):</strong> Paßannahmen von Diego Maradona (WM 1986) zeigen taktische Spielräume.</span>
-</div>
+<span class="ml-caption">Abbildung 5: Sportanalyse – Paßannahmen von Diego Maradona bei der WM 1986 gegen England, Belgien und Deutschland (Quelle: StatsBomb; Bildzitat nach § 51 UrhG).</span>
 </div>
 
 > **Übergang zu ML:** Bei 2–3 Variablen genügt der menschliche Blick; bei Millionen Pixeln oder Milliarden Texten übernimmt Machine Learning.
 <!-- notes -->
-Kurz auf beide echten Praxisbeispiele eingehen: California Housing taucht in Vorlesung 4 als Regressionsdatensatz wieder auf; StatsBomb zeigt, wie datengetriebene Analytik längst im Spitzensport Standard ist.
+Vollbild-Ansicht der StatsBomb-Heatmap: Zeigt anschaulich, wie datengetriebene Analytik längst im Spitzensport Standard ist, und schlägt die Brücke vom menschlichen Entdecken zu Machine Learning bei hochdimensionalen Daten.
 :::
 
 ### Ihr erstes gelerntes Modell in zehn Zeilen Python
@@ -190,7 +203,7 @@ Künstliche Intelligenz wirkt in der öffentlichen Debatte oft wie eine Erfindun
 :::slides-and-book{minutes="3" subtitle="Historischer Überblick"}
 #### Meilensteine der Künstlichen Intelligenz (1950 bis heute)
 - **1950–1990er:** Turing-Test (1950) &amp; Dartmouth-Konferenz (1956), gefolgt von Jahrzehnten mit zwei „KI-Wintern“ mangels Rechenleistung und Daten.
-- **1997 (Deep Blue):** Klassische Baumsuche &amp; handcodierte Schachregeln schlagen Kasparow (*kein* modernes ML).
+- **1997 (Deep Blue):** Klassische Baumsuche &amp; handcodierte Schachregeln schlagen Kasparow (*kein* modernes ML) [@campbell2002deepblue].
 - **2011/2012 (GPU-CNNs &amp; AlexNet):** Tiefe Netze auf GPUs [@ciresan2012mcdnn; @krizhevsky2012alexnet] bringen den Durchbruch in der Bilderkennung.
 - **2016–2017 (AlphaGo &amp; Transformer):** Deep RL meistert Go [@silver2016alphago]; die Transformer-Architektur [@vaswani2017attention] begründet moderne LLMs.
 - **2021 → heute (AI for Science &amp; Agenten):** Proteinfaltung [@jumper2021alphafold], Wetterprognose [@lam2023graphcast] und Forschungsagenten [@novikov2025alphaevolve].
@@ -202,8 +215,8 @@ Chronologie sauber betonen: Zwischen 1956 und 2012 lagen über fünf Jahrzehnte 
 
 Kaum ein Kontrast macht den Unterschied zwischen klassischer KI und modernem Machine Learning greifbarer als der Vergleich zwischen **Deep Blue (1997)** und **AlphaGo (2016)**:
 
-- **Deep Blue (Schach, 1997):** Deep Blue war kein lernendes System im modernen Sinne, sondern ein hochspezialisierter Suchcomputer. Ingenieure und Schachgroßmeister programmierten von Hand eine **Bewertungsfunktion** (Bewertungslogik), die jeder Schachstellung auf Grund fester Kriterien wie Figurenwert, Bauernstruktur, Feldbeherrschung und Königssicherheit eine Punktzahl zuwies. Auf dieser Basis durchforstete eine extrem schnelle **Baumsuche** (*Alpha-Beta-Suche* auf Spezialhardware) hunderte Millionen möglicher Zugfolgen pro Sekunde, um den rechnerisch besten Zug zu finden. Der **Vorteil** dieses Ansatzes liegt in seiner hohen Verläßlichkeit und Nachvollziehbarkeit bei klar formalisierbaren Regeln; der entscheidende **Nachteil** ist, daß das System nicht selbständig dazulernt und sofort versagt, sobald sich eine Aufgabe nicht mehr in explizite Bewertungsregeln fassen läßt.
-- **AlphaGo (Go, 2016):** Im Brettspiel Go stößt genau diese klassische Herangehensweise an eine harte Grenze. Auf einem 19×19-Brett gibt es mehr mögliche Spielstellungen als Atome im beobachtbaren Universum, und selbst Weltmeister können ihr strategisches Gespür für Einfluß und Gebiet nicht in starre Bewertungsformeln übersetzen. Das Team um David Silver kombinierte deshalb zwei tiefe neuronale Netze mit einer gezielten **Monte-Carlo-Baumsuche** (*Monte-Carlo Tree Search*) und **Bestärkendem Lernen (Reinforcement Learning)** [@silver2016alphago]: Ein *Policy Network* schlug vielversprechende nächste Züge vor und verengte so den riesigen Suchbaum drastisch, während ein *Value Network* ganze Brettstellungen ohne handcodierte Regeln nach Gewinnwahrscheinlichkeit bewertete. Durch Millionen Trainingspartien gegen sich selbst entwickelte AlphaGo eine eigenständige Spielstärke und spielte im legendären **Zug 37** (*Move 37*) gegen Weltmeister Lee Sedol einen Stein, den Kommentatoren live zunächst für einen groben Fehler hielten, der jedoch jahrhundertealte Go-Lehrmeinung widerlegte und die Partie entschied.
+- **Deep Blue (Schach, 1997):** Deep Blue war kein lernendes System im modernen Sinne, sondern ein hochspezialisierter Suchcomputer [@campbell2002deepblue]. Ingenieure und Schachgroßmeister programmierten von Hand eine **Bewertungsfunktion** (Bewertungslogik), die jeder Schachstellung auf Grund fester Kriterien wie Figurenwert, Bauernstruktur, Feldbeherrschung und Königssicherheit eine Punktzahl zuwies. Auf dieser Basis durchforstete eine extrem schnelle **Baumsuche** (*Alpha-Beta-Suche* [@knuth1975alphabeta] auf Spezialhardware) hunderte Millionen möglicher Zugfolgen pro Sekunde, um den rechnerisch besten Zug zu finden. Der **Vorteil** dieses Ansatzes liegt in seiner hohen Verläßlichkeit und Nachvollziehbarkeit bei klar formalisierbaren Regeln; der entscheidende **Nachteil** ist, daß das System nicht selbständig dazulernt und sofort versagt, sobald sich eine Aufgabe nicht mehr in explizite Bewertungsregeln fassen läßt.
+- **AlphaGo (Go, 2016):** Im Brettspiel Go stößt genau diese klassische Herangehensweise an eine harte Grenze. Auf einem 19×19-Brett gibt es mehr mögliche Spielstellungen als Atome im beobachtbaren Universum, und selbst Weltmeister können ihr strategisches Gespür für Einfluß und Gebiet nicht in starre Bewertungsformeln übersetzen. Das Team um David Silver kombinierte deshalb zwei tiefe neuronale Netze mit einer gezielten **Monte-Carlo-Baumsuche** (*Monte-Carlo Tree Search*, ursprünglich eingeführt von Coulom [@coulom2006mcts] und mit dem UCT-Verfahren von Kocsis & Szepesvári [@kocsis2006uct]) und **Bestärkendem Lernen (Reinforcement Learning)** [@silver2016alphago]: Ein *Policy Network* schlug vielversprechende nächste Züge vor und verengte so den riesigen Suchbaum drastisch, während ein *Value Network* ganze Brettstellungen ohne handcodierte Regeln nach Gewinnwahrscheinlichkeit bewertete. Durch Millionen Trainingspartien gegen sich selbst entwickelte AlphaGo eine eigenständige Spielstärke und spielte im legendären **Zug 37** (*Move 37*, Abbildung 6) gegen Weltmeister Lee Sedol einen Stein, den Kommentatoren live zunächst für einen groben Fehler hielten, der jedoch jahrhundertealte Go-Lehrmeinung widerlegte und die Partie entschied.
 
 Noch bedeutsamer für Wissenschaft und Gesellschaft sind Durchbrüche jenseits von Spielen:
 
@@ -211,27 +224,27 @@ Noch bedeutsamer für Wissenschaft und Gesellschaft sind Durchbrüche jenseits v
 - **Wettervorhersage statt klassischer Strömungsgleichungen (GraphCast):** Klassische Wettermodelle lösen auf Supercomputern stundenlang numerische Annäherungen der atmosphärischen Strömungsmechanik (der Navier-Stokes-Gleichungen). **GraphCast** trainiert stattdessen ein neuronales Netz direkt auf jahrzehntelangen globalen Wetterdaten, prognostiziert hunderte Wettervariablen für zehn Tage im Voraus in **unter einer Minute** und übertrifft dabei die genauesten klassischen operationellen Systeme bei 90 % von 1.380 Prüfgrößen [@lam2023graphcast]. Maschinelles Lernen ersetzt hier nicht die zugrunde liegende Physik, beschleunigt aber hochkomplexe numerische Simulationen in der Praxis dramatisch.
 - **Algorithmische und Software-Agenten (Ausblick):** Neuere Systeme wie **AlphaEvolve** koppeln große Sprachmodelle mit automatischen Bewertungsprogrammen, um selbständig Rechenzentrums-Scheduling, Hardware-Schaltkreise und offene algorithmische Verfahren (etwa effizientere Matrixmultiplikationen oder kombinatorische Schranken) iterativ zu verbessern [@novikov2025alphaevolve]. Gerade hier entsteht eine spannende Perspektive für Informatik und Mathematik: Während die ganz großen formalen Millennium-Probleme (wie die Riemannsche Vermutung oder der allgemeine Existenz- und Glattheitsbeweis der Navier-Stokes-Gleichungen) weiterhin ungelöst sind, unterstützen solche algorithmischen Agenten Forschende zunehmend dabei, neue Konstruktionen, schnellere Algorithmen und Gegenbeispiele systematisch zu entdecken.
 
-:::slides-and-book{minutes="3" subtitle="Paradigmenwechsel in der Praxis"}
-#### AlphaGo „Move 37“ (2016) & Durchbrüche in der Wissenschaft
-<div class="ml-cols">
-<div class="ml-img-card">
+:::slides-and-book{minutes="1.5" subtitle="Paradigmenwechsel in der Praxis" title="AlphaGo „Move 37“ (2016)"}
+<div class="ml-diagram-lg ml-diagram-with-caption">
 <img src="/figures/01-orig-alphago-move37.png" alt="Live-Übertragung des Google DeepMind AlphaGo Challenge Match 2016 bei Zug 37 mit den verblüfften Kommentatoren" />
-<span><strong>AlphaGo „Move 37“ (2016; § 51 UrhG):</strong> Live-Kommentatoren halten den Zug zunächst für einen Fehler; er erweist sich als spielentscheidend [@silver2016alphago].</span>
+<span class="ml-caption">Abbildung 6: AlphaGo „Move 37“ – Screenshot der Live-Übertragung (Google DeepMind Challenge Match, Partie 2, 10. März 2016; Kommentatoren: Michael Redmond &amp; Chris Garlock; Bildzitat nach § 51 UrhG); Architektur [@silver2016alphago].</span>
 </div>
-<div class="ml-card">
-<strong>Von Spielen zu AI for Science:</strong>
-<ul>
-<li><strong>Deep Blue (1997):</strong> Handcodierte Bewertungslogik + Baumsuche (kein Lernen).</li>
-<li><strong>AlphaGo (2016):</strong> Policy/Value-Netze + MCTS + RL meistern Go [@silver2016alphago].</li>
-<li><strong>Proteinfaltung:</strong> Vorarbeiten durch Golkov/Cremers (2016) [@golkov2016protein]; Durchbruch auf Laborniveau mit <strong>AlphaFold</strong> (2021) [@jumper2021alphafold].</li>
-<li><strong>GraphCast (2023):</strong> 10-Tage-Wetterprognose in &lt; 1 Minute statt klassischer Supercomputer [@lam2023graphcast].</li>
-</ul>
-</div>
-</div>
+
+> **Schlüsselmoment:** Live-Kommentatoren halten Zug 37 zunächst für einen Fehler; er widerlegt jahrhundertealte Lehrmeinung und entscheidet die Partie [@silver2016alphago].
+<!-- notes -->
+Move 37 groß im Vollbild zeigen und die Reaktion der Kommentatoren schildern: Hier wird unmittelbar sichtbar, daß ein lernendes System Strategien jenseits menschlicher Heuristiken entdecken kann.
+:::
+
+:::slides-only{minutes="1.5" subtitle="Paradigmenwechsel in der Praxis"}
+### Von Spielen zu AI for Science
+- **Deep Blue (1997):** Handcodierte Bewertungslogik + Alpha-Beta-Suche [@knuth1975alphabeta; @campbell2002deepblue] (kein Lernen).
+- **AlphaGo (2016):** Policy/Value-Netze + MCTS [@coulom2006mcts; @kocsis2006uct] + RL meistern Go [@silver2016alphago].
+- **Proteinfaltung:** Vorarbeiten durch Golkov/Cremers (2016) [@golkov2016protein]; Durchbruch auf Laborniveau mit **AlphaFold** (2021) [@jumper2021alphafold].
+- **GraphCast (2023):** 10-Tage-Wetterprognose in &lt; 1 Minute statt klassischer Supercomputer [@lam2023graphcast].
 
 > **Nüchtern bleiben:** ML beschleunigt komplexe Simulationen und Entdeckungen aus Daten, ersetzt aber keine formalen mathematischen Beweise.
 <!-- notes -->
-Move 37 anhand des echten Live-Screenshots erzählen. Bei Proteinfaltung ausdrücklich erwähnen, daß bereits 2016 die Münchner Gruppe um Daniel Cremers (Golkov et al., NIPS 2016) Deep Learning auf Ko-Evolutionsdaten einsetzte und AlphaFold 2021 dies mit Transformer-Bausteinen (VL 10) auf Laborniveau brachte.
+Bei Proteinfaltung ausdrücklich erwähnen, daß bereits 2016 die Münchner Gruppe um Daniel Cremers (Golkov et al., NIPS 2016) Deep Learning auf Ko-Evolutionsdaten einsetzte und AlphaFold 2021 dies mit Transformer-Bausteinen (VL 10) auf Laborniveau brachte.
 :::
 
 ### Die drei Paradigmen des Machine Learning
@@ -289,7 +302,7 @@ Die 4 Säulen kurz einführen und danach Rechenleistung, Daten und Menschen einz
 
 #### Säule 1 & 2: Algorithmen treffen auf exponentielle Rechenleistung
 
-Die Geschichte moderner Computerhardware beginnt nicht erst 1947: Bereits **1925/1926 erfand Julius Edgar Lilienfeld** das Prinzip des Feldeffekttransistors und meldete es zum Patent an, konnte es jedoch mit den damaligen Halbleitermaterialien noch nicht praktisch fertigen. Erst **1947/48** gelang in den Bell Labs (John Bardeen, Walter Brattain und William Shockley) der erste experimentell funktionsfähige Spitzentransistor (*Point-Contact Transistor*). Von diesem einzelnen Schalter bis zu heutigen Chips entfaltete sich ein Wachstum, das unsere menschliche Intuition regelmäßig überfordert: Gemäß **Moore's Law** verdoppelte sich die Anzahl der Transistoren pro Mikrochip über Jahrzehnte hinweg ungefähr alle zwei Jahre. Während ein Intel 4004 im Jahr 1971 rund 2.300 Transistoren zählte, vereint ein aktueller Laptop-Prozessor wie der Apple M4 rund 28 Milliarden Transistoren, und spezialisierte KI-Beschleuniger wie NVIDIA Blackwell packen über 200 Milliarden Transistoren auf ein Dual-Die-Modul (zwei gekoppelte Siliziumchips).
+Die Geschichte moderner Computerhardware beginnt nicht erst 1947: Bereits **1925/1926 erfand Julius Edgar Lilienfeld** das Prinzip des Feldeffekttransistors und meldete es zum Patent an, konnte es jedoch mit den damaligen Halbleitermaterialien noch nicht praktisch fertigen. Erst **1947/48** gelang in den Bell Labs (John Bardeen, Walter Brattain und William Shockley) der erste experimentell funktionsfähige Spitzentransistor (*Point-Contact Transistor*). Von diesem einzelnen Schalter bis zu heutigen Chips entfaltete sich ein Wachstum, das unsere menschliche Intuition regelmäßig überfordert (Abbildung 7): Gemäß **Moore's Law** verdoppelte sich die Anzahl der Transistoren pro Mikrochip über Jahrzehnte hinweg ungefähr alle zwei Jahre. Während ein Intel 4004 im Jahr 1971 rund 2.300 Transistoren zählte, vereint ein Laptop-Prozessor wie der Apple M4 rund 28 Milliarden Transistoren (zum Vergleich: Apple M5 ~28 Mrd., Apple M6 ~46 Mrd. Transistoren), und spezialisierte KI-Beschleuniger wie NVIDIA Blackwell packen über 200 Milliarden Transistoren auf ein Dual-Die-Modul (zwei gekoppelte Siliziumchips).
 
 :::slides-and-book{minutes="3" subtitle="Grundvoraussetzung Rechenleistung"}
 #### Von Lilienfeld (1925) & 1 Transistor (1947) zu 208 Mrd. (2024)
@@ -308,26 +321,28 @@ Die Geschichte moderner Computerhardware beginnt nicht erst 1947: Bereits **1925
 </div>
 </div>
 
+*Abbildung 7: Entwicklung der Rechenleistung vom ersten Spitzentransistor (Bell Labs) über moderne Laptop-Chips (Apple M4) bis zu KI-Beschleunigern (NVIDIA Blackwell).*
+
 > **Warum GPUs statt CPUs?** CPUs lösen wenige komplexe Aufgaben nacheinander; GPUs berechnen tausende Matrixmultiplikationen gleichzeitig.
 <!-- notes -->
 Ausdrücklich Julius Edgar Lilienfeld (1925/26) als eigentlichen Erfinder des Transistor-Prinzips würdigen und 1947 (Bell Labs) als ersten funktionsfähigen Spitzentransistor einordnen. Danach den Unterschied CPU vs. GPU über das Bild „wenige komplexe Allrounder vs. tausende parallele Rechenkerne“ greifbar machen.
 :::
 
-**Warum GPUs statt normaler CPUs?** Eine klassische Hauptrecheneinheit (**CPU**, *Central Processing Unit*) besteht aus vergleichsweise wenigen, aber sehr komplexen Rechenkernen (oft 8 bis 16 im Laptop). Sie ist darauf optimiert, sehr unterschiedliche, stark verzweigte Aufgaben nacheinander extrem schnell abzuarbeiten, etwa Betriebssystem, Browser, Datenbankabfragen und Office-Programme (bildlich wie einige wenige hochspezialisierte Spitzenköche, die jedes komplizierte Rezept beherrschen). Eine **Grafikkarte (GPU**, *Graphics Processing Unit*) verfolgt das gegenteilige Konstruktionsprinzip: Sie besitzt **tausende einfachere Rechenkerne**, die gleichzeitig exakt dieselbe einfache Rechenoperation auf tausenden Zahlen parallel ausführen können (bildlich wie eine Großküche mit tausend Helfern, die gleichzeitig Kartoffeln schälen). Ursprünglich entstand diese Architektur für Millionen Pixel in 3D-Computerspielen. Zufälligerweise besteht das Training tiefer neuronaler Netze im Kern genau aus massenhaften, identischen Multiplikationen und Additionen großer Zahlentabellen (**Matrixmultiplikationen**). Deshalb trainiert eine moderne GPU ein neuronales Netz oft zehn- bis hundertmal schneller als eine normale CPU.
+**Warum GPUs statt normaler CPUs?** Eine klassische Hauptrecheneinheit (**CPU**, *Central Processing Unit*) besteht aus vergleichsweise wenigen, aber sehr komplexen Rechenkernen (oft 8 bis 16 im Laptop). Sie ist darauf optimiert, sehr unterschiedliche, stark verzweigte Aufgaben nacheinander extrem schnell abzuarbeiten, etwa Betriebssystem, Browser, Datenbankabfragen und Office-Programme (bildlich wie einige wenige hochspezialisierte Spitzenköche, die jedes komplizierte Rezept beherrschen). Eine **Grafikkarte (GPU**, *Graphics Processing Unit*) verfolgt das gegenteilige Konstruktionsprinzip: Sie besitzt **tausende einfachere Rechenkerne**, die gleichzeitig exakt dieselbe einfache Rechenoperation auf tausenden Zahlen parallel ausführen können (bildlich wie eine Großküche mit tausend Helfern, die gleichzeitig Kartoffeln schälen). Ursprünglich entstand diese Architektur für Millionen Pixel in 3D-Computerspielen. Mathematisch beruhen sowohl 3D-Grafikberechnungen (Koordinatentransformationen und Schattierungen) als auch das Training tiefer neuronaler Netze im Kern auf denselben massenhaft parallelen Multiplikationen und Additionen großer Zahlentabellen (**Matrixmultiplikationen**). Deshalb trainiert eine moderne GPU ein neuronales Netz oft zehn- bis hundertmal schneller als eine normale CPU.
 
 :::slides-and-book{minutes="3" subtitle="Exponentielles Wachstum"}
 #### Moore's Law: Verdopplung alle zwei Jahre
 
 ![Our World in Data Grafik zu Moore's Law: Logarithmischer Anstieg der Transistoranzahl auf Mikrochips von 1970 bis 2020](/figures/01-orig-moores-law-owid.png)
 
-*Abbildung 2: Moore's Law (Quelle: Hannah Ritchie & Max Roser, Our World in Data, Lizenz CC-BY).*
+*Abbildung 8: Moore's Law (Quelle: Hannah Ritchie & Max Roser, Our World in Data, Lizenz CC-BY).*
 
 > **Logarithmische Skala beachten:** Jeder Schritt um Faktor 10 verzehnfacht die Rechenfähigkeit und drückt den Preis je Rechenoperation dramatisch.
 <!-- notes -->
 Unbedingt die logarithmische Y-Achse erklären! Jeder große Schritt bedeutet Faktor 10 mehr Transistoren auf demselben Chip: sowohl ein Sprung in der Fähigkeit (Modelle, die früher Jahre brauchten, laufen in Minuten) als auch ein massiver Preisverfall je Rechenoperation.
 :::
 
-**Was die logarithmische Skala für Fähigkeit und Preis bedeutet:** Auf einer normalen (linearen) Achse wären die Chips der 1970er Jahre neben heutigen Prozessoren nicht einmal einen Pixel hoch. Auf der **logarithmischen Y-Achse** von Abbildung 2 bedeutet jeder große vertikale Schritt **Faktor 10** (von 1.000 auf 10.000, auf 100.000, auf 1 Million usw.). Praktisch hat das zwei enorme Folgen. Erstens explodiert die **Rechenfähigkeit**: Ein neuronales Netz, das 1990 auf damaligen Großrechnern Jahre gerechnet hätte, trainiert heute in Minuten, so daß völlig neue Modellklassen überhaupt erst praktisch testbar wurden. Zweitens fällt der **Preis pro Rechenoperation** über die Jahrzehnte um viele Größenordnungen: Ein heutiges Mittelklasse-Smartphone besitzt ein Vielfaches der Rechenleistung von Millionen-Dollar-Supercomputern der 1980er Jahre, bei einem winzigen Bruchteil von Anschaffungspreis, Baugröße und Stromverbrauch.
+**Was die logarithmische Skala für Fähigkeit und Preis bedeutet:** Auf einer normalen (linearen) Achse wären die Chips der 1970er Jahre neben heutigen Prozessoren nicht einmal einen Pixel hoch. Auf der **logarithmischen Y-Achse** von Abbildung 8 bedeutet jeder große vertikale Schritt **Faktor 10** (von 1.000 auf 10.000, auf 100.000, auf 1 Million usw.). Praktisch hat das zwei enorme Folgen. Erstens explodiert die **Rechenfähigkeit**: Ein neuronales Netz, das 1990 auf damaligen Großrechnern Jahre gerechnet hätte, trainiert heute in Minuten, so daß völlig neue Modellklassen überhaupt erst praktisch testbar wurden. Zweitens fällt der **Preis pro Rechenoperation** über die Jahrzehnte um viele Größenordnungen: Ein heutiges Mittelklasse-Smartphone besitzt ein Vielfaches der Rechenleistung von Millionen-Dollar-Supercomputern der 1980er Jahre, bei einem winzigen Bruchteil von Anschaffungspreis, Baugröße und Stromverbrauch.
 
 #### Säule 3: Daten und warum Menge allein nicht reicht
 
@@ -408,12 +423,14 @@ Bevor Sie Ihr erstes eigenes Modell trainieren, sollten Sie vier systematische S
 Diese 4 Punkte spannen die Brücke zu den wichtigsten kritischen Kapiteln des Semesters (VL 2, 6, 9, 12). Wichtig bei Punkt 3: Selbst XAI zeigt nur Modell-Korrelationen, keine Kausalität; für Ursache-Wirkung braucht es Experimente und Fachwissen.
 :::
 
-:::vertiefung{title="Skalierungsgesetze (Chinchilla) & Kompression als Lernprinzip"}
+:::vertiefung{title="Skalierungsgesetze (Chinchilla & Falcon) & Kompression als Lernprinzip"}
 Die Beobachtung von Banko & Brill [@banko2001] und Domingos [@domingos2012], daß Datenmenge und Rechenleistung über den Erfolg entscheiden, wurde für moderne neuronale Sprachmodelle systematisch vermessen. In der vielzitierten *Chinchilla*-Studie trainierten Hoffmann et al. über 400 Sprachmodelle von 70 Millionen bis über 16 Milliarden Parametern auf 5 bis 500 Milliarden Tokens [@hoffmann2022chinchilla].
 
 Das zentrale Ergebnis widerlegte den damals verbreiteten Trend, Modelle immer größer zu machen, ohne die Datenmenge mitwachsen zu lassen: Für ein festes Rechenbudget $C$ sollten die Anzahl der Modellparameter $N$ und die Anzahl der Trainingstokens $D$ **gleichmäßig skalieren** (verdoppelt man die Modellgröße $N$, sollte man auch die Datenmenge $D$ verdoppeln) [@hoffmann2022chinchilla]. Ein rechenoptimal trainiertes 70-Milliarden-Modell (*Chinchilla*), trainiert mit **demselben Trainingsbudget wie Gopher (280 Mrd. Parameter)**, aber auf viermal so vielen Tokens, übertraf dadurch sowohl Gopher als auch GPT-3 (175 Mrd.) und deutlich größere Modelle, bei erheblich geringeren Inferenzkosten [@hoffmann2022chinchilla].
 
-Das bestätigt direkt unsere Kurs-Kernthese: Ein zu großes Modell auf zu wenigen Daten hat zu viel freie Kapazität (schwache Kompression, hohes Overfitting-Risiko); erst das richtige Gleichgewicht aus Modellkapazität und Datenmenge erzwingt generalisierende Kompression. Jürgen Schmidhuber formulierte dieses Kompressionsprinzip im Original noch grundsätzlicher für Lernen, Wissenschaft und Entdeckung („In particular, we reject the traditional Boltzmann / Shannon notion of surprise, and demonstrate that both science and art can be regarded as by-products of the desire to create / discover more data that is compressible in hitherto unknown ways“, J. Schmidhuber, 2009, S. 4 [@schmidhuber2009compression]).
+**Datenqualität schlägt bloße Masse (Falcon & RefinedWeb):** Kurz darauf zeigten Penedo et al. und Almazrouei et al. mit der **Falcon**-Modellfamilie, daß nicht nur das Verhältnis aus Modellgröße und Token-Menge, sondern vor allem **strenge Filterung, Deduplizierung und Datenkuratierung** entscheidend sind [@penedo2023refinedweb; @almazrouei2023falcon]. Auf dem sorgfältig bereinigten Web-Korpus **RefinedWeb** (kombiniert mit einem kleinen Anteil kurierter Daten) erreichte bzw. übertraf das deutlich kleinere **Falcon-40B** (trainiert auf 1 Billion Tokens) größere Modelle wie **LLaMA-65B**, **PaLM-62B**, **Chinchilla (70B)** und **GPT-3 (175B)**, und zwar bei nur rund **75 % des Trainings-Budgets von GPT-3**, **40 % von Chinchilla** und **80 % von PaLM-62B** [@penedo2023refinedweb; @almazrouei2023falcon].
+
+Beide Befunde bestätigen direkt unsere Kurs-Kernthese: Ein zu großes Modell auf zu wenigen oder verrauschten Daten hat zu viel freie Kapazität (schwache Kompression, hohes Overfitting-Risiko); erst das richtige Gleichgewicht aus Modellkapazität, Datenmenge und hoher Datenqualität erzwingt generalisierende Kompression. Jürgen Schmidhuber formulierte dieses Kompressionsprinzip im Original noch grundsätzlicher für Lernen, Wissenschaft und Entdeckung: „In particular, we reject the traditional Boltzmann / Shannon notion of surprise, and demonstrate that both science and art can be regarded as by-products of the desire to create / discover more data that is compressible in hitherto unknown ways“ (J. Schmidhuber, 2009, S. 4 [@schmidhuber2009compression]).
 :::
 
 ---
@@ -429,45 +446,48 @@ Das bestätigt direkt unsere Kurs-Kernthese: Ein zu großes Modell auf zu wenige
 
 ### Was ist System Design, und warum gehen wir in sechs Schritten vor?
 
-In den kommenden Wochen arbeiten wir meist mit überschaubaren, bereits vorliegenden Datensätzen. Um jedoch zu verstehen, **woher** reale Milliarden-Datensätze stammen, warum Cloud-Infrastruktur unverzichtbar ist und **wie** fast alle Themen dieses Kurses in einer einzigen Alltags-App zusammenspielen, nutzen wir die Methode des **System Design** für **datenintensive verteilte Systeme** (*Data-Intensive Distributed Systems*) [@kleppmann2017].
+In den kommenden Wochen arbeiten wir meist mit überschaubaren, bereits vorliegenden Datensätzen. Um jedoch zu verstehen, **woher** reale Milliarden-Datensätze stammen, warum Cloud-Infrastruktur unverzichtbar ist und **wie** fast alle Themen dieses Kurses in einer einzigen Alltags-App zusammenspielen, nutzen wir die Methode des **System Design** für **datenintensive verteilte Systeme** (*Data-Intensive Distributed Systems*, vgl. Kleppmann [@kleppmann2017]).
 
-Große Tech-Unternehmen entwerfen komplexe Plattformen nicht aus dem Bauch heraus, sondern nach einem bewährten **Sechs-Schritte-Vorgehen**, das sich in der Softwarearchitektur und Fachliteratur (unter anderem nach Kleppmann [@kleppmann2017]) etabliert hat:
+In der Praxis großer Tech-Unternehmen hat sich für den Entwurf solcher Plattformen ein strukturiertes **Sechs-Schritte-Vorgehen** etabliert (etwa nach Alex Xu, *System Design Interview – An Insider's Guide* [@xu2020systemdesign]):
 
-1. **Betrachtungsumfang & Anforderungen:** Klärt präzise, *was* das System können muß (funktional) und wie schnell bzw. ausfallsicher es sein soll (nicht-funktional), damit nicht am eigentlichen Problem vorbei gebaut wird.
-2. **Lastabschätzung (*Back-of-the-Envelope*):** Überschlägt Datenmengen und Bandbreiten mit einfachen Zehnerpotenzen, so daß sofort sichtbar wird, ob ein Rechner genügt oder weltweite Rechenzentren nötig sind.
-3. **Schnittstellen (APIs) & Datenstruktur:** Definiert den Vertrag zwischen App, Datenbank und späteren ML-Modellen (welche Signale überhaupt gespeichert werden).
-4. **Naives Grob-Design & Flaschenhälse:** Skizziert bewußt zuerst die einfachste Lösung, um genau die Engpässe sichtbar zu machen, die später gelöst werden müssen.
-5. **Skalierbares Cloud-Design:** Behebt jeden identifizierten Engpaß gezielt mit Standardbausteinen (Load Balancer, Warteschlange, CDN, Cache, Lesekopien).
-6. **ML-Schicht einbetten:** Zeigt, an welchen Stellen des Datenflusses konkrete Machine-Learning-Modelle unter strengen Latenz- und Kostenlimits arbeiten.
+1. **Anforderungen klären (*Requirements Clarification*):** Funktionale Anforderungen (Was soll das System tun, inklusive personalisierter Empfehlungen?) und nicht-funktionale Anforderungen (Skalierbarkeit, Verfügbarkeit, Latenz, Konsistenz) sauber abgrenzen.
+2. **Kapazitätsabschätzung (*Back-of-the-Envelope Estimation*):** Grobe Überschlagsrechnung zu Nutzerzahlen, Anfragen pro Sekunde (QPS), Speicherbedarf und Netzwerkbandbreite; sie zeigt sofort, ob ein einzelner Server genügt oder weltweite Rechenzentren und mehrstufige ML-Filter nötig sind.
+3. **Schnittstellen definieren (*System Interface / API Design*):** Festlegen der zentralen Endpunkte (z. B. REST oder GraphQL) inklusive Ein- und Ausgabeparametern. Bei datengetriebenen Produkten legen genau diese Interaktions-APIs fest, welche Nutzungssignale (Klicks, Likes, Verweildauer) später als Trainingsdaten für ML-Modelle entstehen.
+4. **Datenmodell und Speicherung (*Data Model & Storage*):** Entitäten und Zugriffsmuster definieren sowie die passende Speichertechnologie (SQL vs. NoSQL, Object Storage sowie für ML zusätzlich Feature- und Embedding-Speicher) auswählen.
+5. **Grobarchitektur entwerfen (*High-Level Design*):** Ein Architekturdiagramm mit den Hauptkomponenten (Clients, Server, Bild-/Datenspeicher, Datenbanken) und dem Datenfluß zeichnen, um die Kernlogik sichtbar zu machen und Engpässe offenzulegen.
+6. **Detailanalyse & Engpässe lösen (*Deep Dive & Bottlenecks*):** Kritische Systemteile vertiefen (z. B. Sharding, Replikation, Caching-Strategien, Asynchronität via Message Queues, CDN) und Architekturentscheidungen (Trade-offs) begründen [@kleppmann2017]. Bei KI-Plattformen umfaßt diese Detailanalyse zwei eng verzahnte Engpässe: **Deep Dive A** löst die Infrastruktur- und Skalierungs-Engpässe in der Cloud, **Deep Dive B** bettet die mehrstufige **ML-Schicht** unter harten Latenzgrenzen ein.
 
 Dieser strukturierte Ablauf verhindert teure Fehlentscheidungen und schafft eine gemeinsame Sprache zwischen Fachbereich, Engineering und Data Science. Wir wenden genau diese sechs Schritte nun zuerst auf **Instagram** [@meta2023instagram] und anschließend analog auf **YouTube** [@covington2016youtube] an.
 
 :::slides-only{minutes="3" subtitle="Case Study · Methodik"}
-### Was ist System Design? Warum und in welchen 6 Schritten?
-- **Wozu System Design?** Bevor programmiert oder trainiert wird, klären wir rechnerisch, ob Datenfluß, Latenz, Kosten und Skalierung überhaupt zusammenpassen [@kleppmann2017].
-- **Woher stammt das Vorgehen?** Etablierter Architektur-Standard aus der Praxis großer Plattformen und verteilter Datensysteme.
-- **Die 6 Schritte:** **1.** Anforderungen → **2.** Lastabschätzung → **3.** APIs & Datenstruktur → **4.** Grob-Design & Flaschenhälse → **5.** Skalierbares Cloud-Design → **6.** ML-Schicht einbetten.
-- **Nutzen für Sie:** Gemeinsame Sprache zwischen Fachbereich, Software-Engineering und Data Science.
+### Was ist System Design? Das 6-Schritte-Vorgehen
+- **Wozu System Design?** Vor Code und Modelltraining rechnerisch klären, ob Datenfluß, Latenz, Kosten und Skalierung zusammenpassen [@xu2020systemdesign; @kleppmann2017].
+- **Die 6 Schritte (nach A. Xu [@xu2020systemdesign]):**
+  1. Anforderungen klären · **2.** Kapazitätsabschätzung · **3.** Schnittstellen (API)
+  4. Datenmodell &amp; Speicherung · **5.** Grobarchitektur · **6.** Detailanalyse &amp; Engpässe lösen
+- **Wo greift ML ein?** Anforderungen &amp; Latenz (1–2), Feedback-Signale (3), Feature-/Embedding-Speicher (4) und mehrstufige ML-Pipeline als Engpaß-Lösung (6).
 
-> **Leitprinzip:** Jeder Architektur-Baustein muß einen zuvor nachgerechneten Engpaß lösen, nicht bloß schick aussehen.
+> **Leitprinzip:** Jeder Architektur- und ML-Baustein muß einen zuvor nachgerechneten Engpaß lösen, nicht bloß schick aussehen.
 <!-- notes -->
-Diese Methodik-Folie beantwortet die „Warum“-Frage vor den Details: Warum zeichnen wir gleich zuerst ein kaputtes Grob-Design? Weil man erst an den konkreten Engpässen versteht, wozu Queue, CDN, Cache und mehrstufiges ML wirklich da sind.
+Das Standardvorgehen nach Alex Xu (System Design Interview) klar von Kleppmann (Grundlagen verteilter Datensysteme) trennen. Betonen: ML ist kein nachträglich angeklebter Schritt, sondern greift in Anforderungen, APIs, Datenmodell und vor allem als eigener Engpaß-Deep-Dive in Schritt 6.
 :::
 
 ### Teil A: Instagram Schritt für Schritt
 
-#### Schritt 1 & 2: Betrachtungsumfang und Lastabschätzung
+#### Schritt 1: Anforderungen klären
 
-Funktional läßt sich der Kern von Instagram in wenigen Anforderungen beschreiben: Fotos und Videos hochladen, Inhalte ansehen, liken und kommentieren, Profilen folgen sowie einen personalisierten Feed und Explore-Bereich ausspielen. Entscheidend für die Systemarchitektur sind die **nicht-funktionalen Anforderungen**: hohe Verfügbarkeit weltweit, sehr geringe Wartezeit (Latenz unter einigen hundert Millisekunden) und hohe Verläßlichkeit, damit hochgeladene Inhalte nicht verloren gehen [@kleppmann2017].
+Funktional läßt sich der Kern von Instagram in wenigen Anforderungen beschreiben: Fotos und Videos hochladen, Inhalte ansehen, liken und kommentieren, Profilen folgen sowie einen **personalisierten Feed und Explore-Bereich** ausspielen (genau hier entsteht die zentrale ML-Anforderung). Entscheidend für die Systemarchitektur sind die **nicht-funktionalen Anforderungen**: hohe Verfügbarkeit weltweit, sehr geringe Wartezeit (Latenz unter einigen hundert Millisekunden, auch für das ML-Ranking!) und hohe Verläßlichkeit, damit hochgeladene Inhalte nicht verloren gehen [@xu2020systemdesign; @kleppmann2017].
 
-Eine grobe Lastabschätzung (Schritt 2) macht sofort klar, warum ein einzelner Server in Sekunden zusammenbrechen würde:
+#### Schritt 2: Kapazitätsabschätzung
+
+Eine grobe Kapazitätsabschätzung macht sofort klar, warum ein einzelner Server in Sekunden zusammenbrechen würde und warum kein einzelnes großes neuronales Netz alle Milliarden Beiträge live durchrechnen kann:
 - **Schreiblast (Uploads):** Angenommen, auf einer globalen Plattform mit über einer Milliarde aktiver Nutzerinnen und Nutzer werden täglich rund **100 Millionen** Bilder mit durchschnittlich **300 KB** hochgeladen. Das ergibt bereits **30 Terabyte (TB) pro Tag** (rund **350 MB pro Sekunde** im Tagesmittel, zu Spitzenzeiten ein Vielfaches) und über **10 Petabyte pro Jahr** allein an neuen Bilddaten.
 - **Leselast (Feed-Abrufe):** Inhalte werden weit häufiger betrachtet als erstellt. Bei **1 Milliarde** aktiven Nutzerinnen und Nutzern, die im Schnitt **10 Bilder pro Tag** à **300 KB** abrufen, entstehen **3 Petabyte (PB) pro Tag** bzw. rund **35 Gigabyte pro Sekunde** reine Bild-Auslieferung.
 
 :::slides-only{minutes="3" subtitle="Case Study Instagram · Schritt 1 & 2"}
-### Betrachtungsumfang & Lastabschätzung (Instagram)
-- **Funktional:** Bilder/Videos hochladen, ansehen, liken, kommentieren, folgen, Newsfeed
-- **Nicht-funktional:** Hohe Verfügbarkeit, geringe Latenz (&lt; 200 ms), kein Datenverlust [@kleppmann2017]
+### Anforderungen & Kapazitätsabschätzung (Instagram)
+- **Funktional:** Bilder/Videos hochladen, ansehen, liken, kommentieren, folgen, **personalisierter Newsfeed (ML)**
+- **Nicht-funktional:** Hohe Verfügbarkeit, geringe Latenz (&lt; 200 ms inkl. ML-Ranking), kein Datenverlust [@xu2020systemdesign; @kleppmann2017]
 - **Schreiblast (Uploads):** 100 Mio./Tag × 300 KB = **30 TB/Tag** (~350 MB/s, &gt; 10 PB/Jahr)
 - **Leselast (Feed-Abrufe):** 1 Mrd. Nutzer × 10 Bilder/Tag × 300 KB = **3 PB/Tag** (~35 GB/s)
 
@@ -476,8 +496,8 @@ Eine grobe Lastabschätzung (Schritt 2) macht sofort klar, warum ein einzelner S
 Die Überschlagsrechnung bewußt kurz nachrechnen lassen! Betonen, daß solche Annahmen initial getroffen und laufend überprüft werden, aber sofort die Größenordnung (TB vs. PB) klar machen.
 :::
 
-:::vertiefung{title="Back-of-the-Envelope-Lastabschätzung nachgerechnet"}
-Solche Überschlagsrechnungen (*Back-of-the-Envelope Estimations*) gehören zum Standard-Handwerkszeug beim Entwurf datenintensiver Systeme. Entscheidend ist sauberes Rechnen mit Zehnerpotenzen (1 Tag hat $86.400 \approx 8{,}64 \cdot 10^4$ Sekunden; $1\,\text{KB} \approx 10^3\,\text{B}$, $1\,\text{TB} = 10^{12}\,\text{B}$, $1\,\text{PB} = 10^{15}\,\text{B}$):
+:::vertiefung{title="Back-of-the-Envelope-Kapazitätsabschätzung nachgerechnet"}
+Solche Überschlagsrechnungen (*Back-of-the-Envelope Estimations*) gehören zum Standard-Handwerkszeug beim Entwurf datenintensiver Systeme [@xu2020systemdesign]. Entscheidend ist sauberes Rechnen mit Zehnerpotenzen (1 Tag hat $86.400 \approx 8{,}64 \cdot 10^4$ Sekunden; $1\,\text{KB} \approx 10^3\,\text{B}$, $1\,\text{TB} = 10^{12}\,\text{B}$, $1\,\text{PB} = 10^{15}\,\text{B}$):
 
 $$
 \begin{aligned}
@@ -493,93 +513,95 @@ $$
 \end{aligned}
 $$
 
-Beachten Sie das Verhältnis von **1 : 100** zwischen Schreiben und Lesen. Genau dieses Mißverhältnis erzwingt architektonisch getrennte Schreib- und Lesepfade, aggressive Zwischenspeicher (*Caches*), weltweite Content Delivery Networks (CDNs) und schreiboptimierte Datenbanken mit dedizierten Lesekopien (*Read Replicas*).
+Beachten Sie das Verhältnis von **1 : 100** zwischen Schreiben und Lesen. Genau dieses Mißverhältnis erzwingt architektonisch getrennte Schreib- und Lesepfade, aggressive Zwischenspeicher (*Caches*), weltweite Content Delivery Networks (CDNs) und schreiboptimierte Datenbanken mit dedizierten Lesekopien (*Read Replicas*) [@kleppmann2017].
 :::
 
-#### Schritt 3: Schnittstellen (APIs) und Datenstruktur
+#### Schritt 3: Schnittstellen definieren
 
-Bevor Server gezeichnet werden, klärt Schritt 3, **welche Daten** gespeichert werden und über welche Programmierschnittstellen (**APIs**) die App mit dem Backend spricht:
-- **Schreib-Schnittstellen (`POST API`):** `UploadImage(userID, image, caption, location, tags)`, `LikeImage(userID, photoID)`, `Comment(userID, photoID, text)` und `FollowUser(userID, otherUserID)`.
-- **Lese-Schnittstellen (`GET API`):** `ViewImage(userID, photoID)`, `GetFeed(userID)` und `GetAdverts(userID)`.
-- **Grundlegende Datentabellen:** Eine `User`-Tabelle (ID, Name, Standort, zuletzt aktiv), eine `Photos`-Tabelle (PhotoID, UserID, Speicherpfad, Beschreibung, Tags) und eine `Follower`-Verknüpfungstabelle (wer folgt wem).
+Bevor Server und Netzwerke gezeichnet werden, legt Schritt 3 die Programmierschnittstellen (**APIs**) zwischen App und Backend fest [@xu2020systemdesign]:
+- **Schreib-Endpunkte (`POST`):** `UploadImage(userID, image, caption, location, tags)`, `LikeImage(userID, photoID)`, `Comment(userID, photoID, text)` und `FollowUser(userID, otherUserID)`.
+- **Lese-Endpunkte (`GET`):** `ViewImage(userID, photoID)`, `GetFeed(userID)` und `GetAdverts(userID)`.
+- **ML-Perspektive:** Genau diese Interaktions-APIs (Klicks, Likes, Verweildauer, „Weniger anzeigen“) liefern die Trainings- und Feedback-Signale für spätere Empfehlungsmodelle.
 
-:::slides-only{minutes="3" subtitle="Case Study Instagram · Schritt 3"}
-### Programmierschnittstellen (APIs) & Datenstruktur
+#### Schritt 4: Datenmodell und Speicherung
+
+Aufbauend auf den Schnittstellen definiert Schritt 4 die zentralen Entitäten und wählt passende Speichertechnologien aus [@xu2020systemdesign; @kleppmann2017]:
+- **Entitäten:** `User` (UserID, Name, Standort, LastActive), `Photos` (PhotoID, UserID, Speicherpfad, Caption, Tags), `Follower` (Graph wer wem folgt) sowie Interaktions-Logs.
+- **Speicherwahl:** Große, unstrukturierte Bild- und Videodateien gehören in einen **Object Storage** (z. B. S3/GCS); Metadaten und Social Graph liegen je nach Konsistenz- und Skalierungsbedarf in **SQL- oder NoSQL-Datenbanken**.
+- **ML-Speicher:** Ergänzend halten **Feature Stores** und **Embedding-Indizes** kompakte Zahlenvektoren für Beiträge und Nutzerprofile für die schnelle Ähnlichkeitssuche bereit.
+
+:::slides-only{minutes="3" subtitle="Case Study Instagram · Schritt 3 & 4"}
+### Schnittstellen (APIs), Datenmodell & Speicherung
 <div class="ml-cols">
 <div class="ml-card">
-<strong>Schreib- &amp; Lese-APIs</strong>
+<strong>Schritt 3: Schnittstellen (APIs)</strong>
 <ul>
 <li><strong>POST (Schreiben):</strong> <code>UploadImage</code>, <code>LikeImage</code>, <code>Comment</code>, <code>FollowUser</code></li>
 <li><strong>GET (Lesen):</strong> <code>ViewImage</code>, <code>GetFeed</code>, <code>GetAdverts</code></li>
+<li><strong>ML-Signale:</strong> Interaktionen (Likes, Verweildauer, „Weniger anzeigen“) erzeugen Trainingslabels.</li>
 </ul>
 </div>
 <div class="ml-card">
-<strong>Kernelemente der Datenstruktur</strong>
+<strong>Schritt 4: Datenmodell &amp; Speicherung</strong>
 <ul>
-<li><strong>User:</strong> UserID, Name, Standort, LastActive</li>
-<li><strong>Photos:</strong> PhotoID, UserID, Dateipfad, Caption, Tags</li>
-<li><strong>Follower:</strong> Verknüpfung UserID → FollowerID</li>
+<li><strong>Entitäten:</strong> <code>User</code>, <code>Photos</code>, <code>Follower</code>, Interaktions-Logs</li>
+<li><strong>Speicherwahl:</strong> Object Storage (Medien) + SQL/NoSQL (Metadaten &amp; Graph) [@kleppmann2017]</li>
+<li><strong>ML-Speicher:</strong> Feature Store &amp; Embedding-Index für schnelle Vektorsuche.</li>
 </ul>
 </div>
 </div>
 
-> **Praxishinweis:** Schnittstellen und Datenschemata sind nie statisch, sondern wachsen mit neuen Produktfunktionen und ML-Signalen mit.
+> **Praxishinweis:** APIs und Datenmodell sind kein reines Backend-Detail: Ohne sauber geloggte Interaktionen fehlen später die ML-Trainingsdaten.
 <!-- notes -->
-Kurz im Hörsaal fragen: Welche weiteren Daten (z. B. Verweildauer, Gerät, Uhrzeit, „Weniger anzeigen“) wären interessant, um Feeds und Werbung per ML zu verbessern?
+Kurz im Hörsaal fragen: Welche weiteren Signale (z. B. Verweildauer, Gerät, Uhrzeit, „Weniger anzeigen“) sollte die API direkt mitloggen, um Feeds und Werbung per ML zu verbessern?
 :::
 
-#### Schritt 4: High-Level- / Grob-Design (und warum es scheitert)
+#### Schritt 5: Grobarchitektur entwerfen
 
-Ein naiver erster Architekturentwurf verbindet die Nutzer-App mit einem zentralen Webserver, der Bilder in einem Bildspeicher ablegt und Metadaten in einer einzelnen Datenbank speichert. Bei geringer Last funktioniert dieses Grob-Design problemlos. Bei globaler Nutzung erzeugt es jedoch drei gravierende **Flaschenhälse** (in Abbildung 3 bewußt rot als Engpässe hervorgehoben): Ein einzelner Webserver wird zum Ausfallpunkt (*Single Point of Failure*), weltweite Bildabrufe aus einem Rechenzentrum verursachen hohe Latenz, und parallele Schreib- und Lesezugriffe blockieren sich gegenseitig in derselben Datenbank.
+Ein erster Architekturentwurf verbindet die Nutzer-App mit einem zentralen Webserver, der Bilder in einem Bildspeicher ablegt und Metadaten in einer einzelnen Datenbank speichert (Abbildung 9). Bei geringer Last funktioniert diese Grobarchitektur problemlos. Bei globaler Nutzung erzeugt sie jedoch drei gravierende **Flaschenhälse** (in Abbildung 9 bewußt rot hervorgehoben): Ein einzelner Webserver wird zum Ausfallpunkt (*Single Point of Failure*), weltweite Bildabrufe aus einem Rechenzentrum verursachen hohe Latenz, und parallele Schreib- und Lesezugriffe blockieren sich gegenseitig in derselben Datenbank; zudem bliebe der Feed ohne ML-Schicht eine ungeordnete chronologische Liste.
 
-:::slides-and-book{minutes="3" subtitle="Case Study Instagram · Schritt 4"}
-#### Schritt 4: Naives Grob-Design und seine Flaschenhälse
+:::slides-and-book{minutes="3" subtitle="Case Study Instagram · Schritt 5" title="Schritt 5: Grobarchitektur (High-Level Design) und ihre Flaschenhälse"}
+![Instagram Schritt 5: Grobarchitektur mit Smartphone-Nutzern, einem zentralen Server, einem Bildspeicher und einer Datenbank sowie drei rot markierten Flaschenhälsen](/diagrams/01-instagram-step4-grob.drawio.svg)
 
-![Instagram Schritt 4: Naives Grob-Design mit Smartphone-Nutzern, einem zentralen Serverfoto, einem Bildspeicher und einer Datenbank sowie drei rot markierten Flaschenhälsen](/diagrams/01-instagram-step4-grob.drawio.svg)
+*Abbildung 9: Grobarchitektur im Einzelserver-Start mit den drei zentralen Flaschenhälsen (eigene Darstellung nach Xu [@xu2020systemdesign] und Kleppmann [@kleppmann2017]).*
 
-*Abbildung 3: Naives Einzelserver-Design mit den drei zentralen Flaschenhälsen (eigene Darstellung nach Kleppmann [@kleppmann2017]).*
-
-> **Warum wir weiterdenken müssen:** Das Grob-Design erklärt die Logik, bricht aber bei 3 PB/Tag Leselast sofort zusammen.
+> **Warum wir weiterdenken müssen:** Die Grobarchitektur erklärt den Datenfluß, bricht aber bei 3 PB/Tag Leselast sofort zusammen.
 <!-- notes -->
-Die drei roten Flaschenhälse explizit benennen: (1) ein einzelner Server als Ausfallpunkt, (2) kein CDN für globale Medienauslieferung, (3) Schreib- und Lesesperren in derselben Datenbank. Erst so verstehen Studierende, warum Schritt 5 all diese Bausteine braucht!
+Die drei roten Flaschenhälse explizit benennen: (1) ein einzelner Server als Ausfallpunkt, (2) kein CDN für globale Medienauslieferung, (3) Schreib- und Lesesperren in derselben Datenbank. Erst so verstehen Studierende, warum Schritt 6 all diese Bausteine braucht!
 :::
 
-#### Schritt 5: Skalierbares Cloud-Design
+#### Schritt 6: Detailanalyse & Engpässe lösen
 
-Um alle drei Flaschenhälse aufzulösen, trennt das skalierbare Cloud-Design **Schreib- und Lesepfad** konsequent voneinander und verteilt die Last weltweit [@kleppmann2017]:
+Im sechsten Schritt vertiefen wir gezielt die kritischen Engpässe aus der Grobarchitektur und begründen die Architekturentscheidungen (Trade-offs) [@xu2020systemdesign; @kleppmann2017]. Bei einer modernen KI-Plattform wie Instagram besteht dieser Deep Dive aus zwei eng verzahnten Ebenen:
+
+**Deep Dive A (Infrastruktur- und Skalierungs-Engpässe lösen – Cloud-Design):** Um alle drei Infrastruktur-Flaschenhälse aufzulösen, trennt das skalierbare Cloud-Design **Schreib- und Lesepfad** konsequent voneinander und verteilt die Last weltweit (Abbildung 10) [@kleppmann2017]:
 - **Load Balancer & weltweit verteilte Server:** Verteilen eingehende Anfragen gleichmäßig und skalieren bei Lastspitzen automatisch mit.
 - **Warteschlange (Message Queue):** Entkoppelt den Schreibpfad. Wenn Millionen Nutzer gleichzeitig posten, werden Upload-Nachbearbeitung und Speicherung asynchron (zeitversetzt im Hintergrund) abgearbeitet, ohne die App auszubremsen.
 - **Object Storage & CDN (Content Delivery Network):** Speichern die großen Mediendateien und halten beliebte Bilder geografisch nah an den Nutzenden bereit.
-- **NoSQL-Datenbank (hochskalierbare, nicht-tabellarische Datenbank) + Lesekopien (Read Replicas) & Cache (extrem schneller Zwischenspeicher):** Trennen schreiboptimierte Speicherung von extrem schnellen Lesezugriffen.
+- **Datenbank-Sharding, Lesekopien (Read Replicas) & Cache:** Trennen schreiboptimierte Speicherung (NoSQL/Sharding) von extrem schnellen Lesezugriffen über Zwischenspeicher und Replikate.
 
-:::slides-and-book{minutes="3" subtitle="Case Study Instagram · Schritt 5"}
-#### Schritt 5: Skalierbares Cloud-Datensystem
+:::slides-and-book{minutes="3" subtitle="Case Study Instagram · Schritt 6 (Deep Dive A)" title="Schritt 6 (Deep Dive A): Skalierbares Cloud-Design"}
+![Instagram Schritt 6 Deep Dive A: Skalierbare Cloud-Architektur mit Load Balancer, getrennten Schreib- und Lesepfaden, Queue, CDN, NoSQL, Read Replicas und Cache](/diagrams/01-instagram-step5-skalierbar.drawio.svg)
 
-![Instagram Schritt 5: Skalierbare Cloud-Architektur mit Load Balancer, getrennten Schreib- und Lesepfaden, Queue, CDN, NoSQL, Read Replicas und Cache](/diagrams/01-instagram-step5-skalierbar.drawio.svg)
-
-*Abbildung 4: Skalierbares Cloud-Design mit sauber getrennten Schreib- und Lesepfaden (eigene Darstellung nach Kleppmann [@kleppmann2017]).*
+*Abbildung 10: Skalierbares Cloud-Design mit sauber getrennten Schreib- und Lesepfaden (eigene Darstellung nach Xu [@xu2020systemdesign] und Kleppmann [@kleppmann2017]).*
 
 > **Zwischenstand:** Jetzt skaliert die Infrastruktur auf Milliarden Nutzer. Aber ohne ML wäre der Feed nur eine ungeordnete chronologische Liste!
 <!-- notes -->
-Jeden neuen Baustein direkt als Antwort auf einen der drei Flaschenhälse aus Schritt 4 erklären. Danach die zentrale Brücke schlagen: Infrastruktur allein entscheidet noch nicht, WELCHE 20 Posts ein Nutzer sieht.
+Jeden neuen Baustein direkt als Antwort auf einen der drei Flaschenhälse aus Schritt 5 erklären. Danach die zentrale Brücke zu Deep Dive B schlagen: Infrastruktur allein entscheidet noch nicht, WELCHE 20 Posts ein Nutzer sieht.
 :::
 
-#### Schritt 6: Die 4-Stufen-ML-Schicht im Produktivbetrieb
+**Deep Dive B (Personalisierungs- und Latenz-Engpaß durch ML lösen – 4-Stufen-ML-Schicht):** Genau auf diesem skalierbaren Cloud-Fundament sitzt die eigentliche Intelligenz moderner Plattformen (Abbildung 11). Schon beim Hochladen prüfen Computer-Vision-Modelle jedes Bild automatisch auf Regelverstöße (Moderation) und erzeugen kompakte Zahlenvektoren (**Embeddings**), die den Bildinhalt beschreiben. Im Lesepfad sorgt anschließend eine mehrstufige Empfehlungspipeline dafür, daß aus Milliarden Beiträgen in Millisekunden ein persönlicher Feed entsteht (und parallel ein separates Werbe-Ranking passende Anzeigen auswählt).
 
-Genau auf diesem skalierbaren Cloud-Fundament sitzt die eigentliche Intelligenz moderner Plattformen. Bei Instagram greifen gleich mehrere **Machine-Learning-Anwendungen** ineinander: Schon beim Hochladen prüfen Computer-Vision-Modelle jedes Bild automatisch auf Regelverstöße (Moderation) und erzeugen kompakte Zahlenvektoren (**Embeddings**), die den Bildinhalt beschreiben. Im Lesepfad sorgt anschließend eine mehrstufige Empfehlungspipeline dafür, daß aus Milliarden Beiträgen in Millisekunden ein persönlicher Feed entsteht (und parallel ein separates Werbe-Ranking passende Anzeigen auswählt).
+Warum wendet Instagram dabei nicht einfach ein einziges, extrem genaues neuronales Netz auf alle Milliarden Beiträge an? Weil die Rechenzeit linear mit der Anzahl geprüfter Beiträge wächst und jede Anfrage Minuten statt Millisekunden dauern würde. Meta Engineering löst diesen Trade-off über einen **vierstufigen Trichter** [@meta2023instagram]:
 
-Warum wendet Instagram dabei nicht einfach ein einziges, extrem genaues neuronales Netz auf alle Milliarden Beiträge an? Weil die Rechenzeit linear mit der Anzahl geprüfter Beiträge wächst und jede Anfrage Minuten statt Millisekunden dauern würde. Meta Engineering löst dieses Trade-off-Problem über einen **vierstufigen Trichter** [@meta2023instagram]:
+:::slides-and-book{minutes="3" subtitle="Case Study Instagram · Schritt 6 (Deep Dive B)" title="Schritt 6 (Deep Dive B): Cloud-System + 4-Stufen-ML-Schicht"}
+![Instagram Schritt 6 Deep Dive B: Verteilte Cloud-Infrastruktur kombiniert mit Metas 4-Stufen-ML-Empfehlungsarchitektur](/diagrams/01-instagram-ml-architektur.drawio.svg)
 
-:::slides-and-book{minutes="3" subtitle="Case Study Instagram · Schritt 6"}
-#### Schritt 6: Cloud-System + 4-Stufen-ML-Schicht
-
-![Instagram Schritt 6: Verteilte Cloud-Infrastruktur kombiniert mit Metas 4-Stufen-ML-Empfehlungsarchitektur](/diagrams/01-instagram-ml-architektur.drawio.svg)
-
-*Abbildung 5: Gesamtsystem aus Cloud-Datenpfad (Blau) und 4-Stufen-ML-Schicht (Smaragd; eigene Darstellung nach Vorotilov & Shugaepov, Engineering at Meta [@meta2023instagram] und Kleppmann [@kleppmann2017]).*
+*Abbildung 11: Gesamtsystem aus Cloud-Datenpfad (Blau) und 4-Stufen-ML-Schicht (Smaragd; eigene Darstellung nach Vorotilov & Shugaepov [@meta2023instagram] und Kleppmann [@kleppmann2017]).*
 
 > **Vorschau auf das gesamte Semester:** Bildklassifikation/Moderation (VL 08), Embeddings & Retrieval (VL 03/11), Ranking (VL 05/07) und Fairness/Safety (VL 09) greifen hier ineinander [@meta2023instagram].
 <!-- notes -->
-Jetzt sieht man das große Ganze: Blau ist unser skalierbares Datensystem aus Schritt 5, Smaragdgrün zeigt genau, wo ML-Modelle im Upload- und Lesepfad greifen. Auf der nächsten Folie schlüsseln wir die konkreten ML-Anwendungen einzeln auf.
+Jetzt sieht man das große Ganze: Blau ist unser skalierbares Datensystem aus Deep Dive A, Smaragdgrün zeigt genau, wo ML-Modelle im Upload- und Lesepfad greifen. Auf der nächsten Folie schlüsseln wir die konkreten ML-Anwendungen einzeln auf.
 :::
 
 Im Detail arbeiten die vier Stufen wie ein immer feinerer Filter [@meta2023instagram]:
@@ -606,27 +628,41 @@ Die Formel des Expected Value Models kurz diskutieren: Hier sieht man direkt, wi
 
 ### Teil B: YouTube Schritt für Schritt hergeleitet
 
-Daß unsere sechs System-Design-Schritte kein Einzelfall für Instagram sind, sondern ein universelles Entwurfsmuster moderner Plattformen darstellen, läßt sich eindrücklich an **YouTube** nachvollziehen (auf Basis von Googles klassischer Architektur-Publikation von Paul Covington, Jay Adams und Emre Sargin [@covington2016youtube]):
+Als zweites Fallbeispiel schauen wir uns YouTube an (Abbildung 12, auf Basis von Googles klassischer Architektur-Publikation von Paul Covington, Jay Adams und Emre Sargin [@covington2016youtube]).
 
-1. **Schritt 1 (Betrachtungsumfang & Anforderungen):** Funktional laden Creator Videos hoch, während Nutzer Videos suchen, flüssig streamen, abonnieren und personalisierte Startseiten- sowie „Nächstes Video“-Empfehlungen erhalten. Nicht-funktional sind ruckelfreies weltweites Streaming selbst bei schwankender Mobilfunkverbindung und eine Empfehlungslatenz unter hundert Millisekunden entscheidend.
-2. **Schritt 2 (Lastabschätzung):** Der wesentliche Unterschied zu Instagram liegt in der **Dateigröße**: Statt 300 KB pro Foto umfaßt ein einziges Video oft **100 MB bis mehrere Gigabyte** (Faktor 300 bis über 3.000 größer). Bei hunderten Stunden neu hochgeladenem Videomaterial pro Minute und über einer Milliarde wiedergegebener Videostunden pro Tag entstehen im Lesepfad enorme Streaming-Bandbreiten im zweistelligen bis dreistelligen Terabit-pro-Sekunde-Bereich.
-3. **Schritt 3 (APIs & Datenstruktur):** Neben `UploadVideo` und `StreamSegment` erfaßt YouTube besonders reichhaltige **Nutzungssignale**: nicht nur bloße Klicks, sondern vor allem die tatsächliche **Wiedergabedauer (Watch Time)**, Suchanfragen, Kanalabonnements, Gerätetyp und Abbruchzeitpunkte.
-4. **Schritt 4 (Grob-Design & spezifische Engpässe):** Ein einfacher zentraler Server scheitert hier noch schneller als bei Fotos: Eine rohe 4K-Videodatei läßt sich auf einem Smartphone im Zug gar nicht abspielen, und ein zentrales Rechenzentrum würde unter globalen Videoströmen sofort zusammenbrechen.
-5. **Schritt 5 (Skalierbares Video-Cloud-Design):** Im Schreibpfad zerlegt eine asynchrone **Transkodierungs-Pipeline** (entkoppelt über Warteschlangen) jedes hochgeladene Video automatisch in kurze Zeitsegmente und mehrere Auflösungen (von 360p bis 4K), so daß der Player die Qualität live an die Internetverbindung anpaßt. Im Lesepfad liegen beliebte Videos auf weltweiten **Edge-Servern eines Video-CDN** direkt bei den Internetanbietern nahe den Nutzenden.
-6. **Schritt 6 (ML-Schicht nach Covington et al., 2016):** Schon beim Upload prüfen ML-Modelle Urheberrechte (*Content ID*), erstellen automatische Untertitel und filtern Regelverstöße. Für personalisierte Videoempfehlungen beschreibt Google genau die **zweistufige Deep-Learning-Architektur** [@covington2016youtube]:
-   - **Stufe 1 (*Deep Candidate Generation*):** Ein neuronales Netz verdichtet den gesamten Videokorpus aus Millionen bis Milliarden Videos anhand von Seh- und Suchhistorie auf wenige Hundert relevante Kandidaten (Optimierungsziel: hohe Trefferbreite / *Recall* in wenigen Millisekunden).
-   - **Stufe 2 (*Deep Ranking*):** Erst auf diesen wenigen Hundert Kandidaten wertet ein deutlich detaillierteres neuronales Netz hunderte feine Merkmale aus (Aktualität, Kanalbindung, bisherige Abbrüche). Der entscheidende Design-Kniff von YouTube: Statt nur die Klickwahrscheinlichkeit zu maximieren (was massiven Clickbait erzeugen würde), schätzt das Ranking-Modell die **erwartete Wiedergabedauer (*Expected Watch Time*)** [@covington2016youtube].
+#### Schritt 1: Anforderungen klären
 
-:::slides-and-book{minutes="4" subtitle="Case Study YouTube · Schrittweise Herleitung"}
-#### Case Study YouTube: Video-Infrastruktur & 2-Stufen-ML
+Funktional laden Creator Videos hoch, während Nutzer Videos suchen, flüssig streamen, abonnieren und personalisierte Startseiten- sowie „Nächstes Video“-Empfehlungen erhalten. Nicht-funktional sind ruckelfreies weltweites Streaming selbst bei schwankender Mobilfunkverbindung und eine Empfehlungslatenz unter hundert Millisekunden entscheidend.
 
-![YouTube System-Design und zweistufige Deep-Learning-Empfehlungsarchitektur nach Covington et al. 2016](/diagrams/01-youtube-ml-architektur.drawio.svg)
+#### Schritt 2: Kapazitätsabschätzung
 
-*Abbildung 6: YouTube-Gesamtsystem aus Video-Transkodierung, Edge-CDN und zweistufiger ML-Empfehlung (eigene Darstellung nach Covington, Adams & Sargin [@covington2016youtube]).*
+Der wesentliche Unterschied zu Instagram liegt in der **Dateigröße**: Statt 300 KB pro Foto umfaßt ein einziges Video oft **100 MB bis mehrere Gigabyte** (Faktor 300 bis über 3.000 größer). Bei hunderten Stunden neu hochgeladenem Videomaterial pro Minute und über einer Milliarde wiedergegebener Videostunden pro Tag entstehen im Lesepfad enorme Streaming-Bandbreiten im zweistelligen bis dreistelligen Terabit-pro-Sekunde-Bereich.
+
+#### Schritt 3: Schnittstellen definieren
+
+Neben `UploadVideo` und `StreamSegment` erfaßt YouTube besonders reichhaltige **Nutzungssignale** als künftige ML-Trainingsdaten: nicht nur bloße Klicks, sondern vor allem die tatsächliche **Wiedergabedauer (Watch Time)**, Suchanfragen, Kanalabonnements, Gerätetyp und Abbruchzeitpunkte.
+
+#### Schritt 4: Datenmodell und Speicherung
+
+Rohe und transkodierte Videosegmente liegen in hochverfügbarem **Object Storage**, Video-Metadaten, Kanal-Abos und Watch-Time-Logs in verteilten SQL-/NoSQL-Datenbanken, ergänzt um Vektor-Embeddings für den Videokorpus.
+
+#### Schritt 5: Grobarchitektur entwerfen
+
+Ein einfacher zentraler Server scheitert hier noch schneller als bei Fotos: Eine rohe 4K-Videodatei läßt sich auf einem Smartphone im Zug gar nicht abspielen, und ein zentrales Rechenzentrum würde unter globalen Videoströmen sofort zusammenbrechen.
+
+#### Schritt 6: Detailanalyse & Engpässe lösen
+
+- **Deep Dive A (Video-Infrastruktur):** Im Schreibpfad zerlegt eine asynchrone **Transkodierungs-Pipeline** (entkoppelt über Warteschlangen) jedes hochgeladene Video automatisch in kurze Zeitsegmente und mehrere Auflösungen (von 360p bis 4K), so daß der Player die Qualität live an die Internetverbindung anpaßt. Im Lesepfad liegen beliebte Videos auf weltweiten **Edge-Servern eines Video-CDN** direkt bei den Internetanbietern nahe den Nutzenden.
+- **Deep Dive B (ML-Schicht nach Covington et al. [@covington2016youtube]):** Schon beim Upload prüfen ML-Modelle Urheberrechte (*Content ID*), erstellen automatische Untertitel und filtern Regelverstöße. Für personalisierte Videoempfehlungen löst Google den Latenz-Engpaß über eine **zweistufige Deep-Learning-Architektur** (Abbildung 12): *Stufe 1 (Deep Candidate Generation)* verdichtet Millionen bis Milliarden Videos anhand von Seh- und Suchhistorie auf wenige Hundert Kandidaten (hoher *Recall* in Millisekunden); *Stufe 2 (Deep Ranking)* bewertet diese Kandidaten fein und optimiert statt bloßer Klicks (Clickbait-Risiko) auf die **erwartete Wiedergabedauer (*Expected Watch Time*)** [@covington2016youtube].
+
+:::slides-and-book{minutes="4" subtitle="Case Study YouTube · Schrittweise Herleitung" title="Case Study YouTube: Video-Infrastruktur & 2-Stufen-ML"}
+![YouTube System-Design und zweistufige Deep-Learning-Empfehlungsarchitektur](/diagrams/01-youtube-ml-architektur.drawio.svg)
+
+*Abbildung 12: YouTube-Gesamtsystem aus Video-Transkodierung, Edge-CDN und zweistufiger ML-Empfehlung (eigene Darstellung nach Covington, Adams & Sargin [@covington2016youtube]).*
 
 > **Vergleich Instagram vs. YouTube:** Videos erfordern Transkodierung & Edge-Streaming, aber das ML-Kernmuster (*Grober Filter → Präzises Ranking*) ist identisch [@covington2016youtube; @meta2023instagram].
 <!-- notes -->
-Die Analogie zu Instagram klar herausarbeiten: Gleiche 6 System-Design-Schritte, aber zwei spannende Unterschiede bei YouTube: (1) Faktor 100–1.000 größere Mediendateien erzwingen Transkodierung in 360p–4K; (2) das Ranking optimiert auf erwartete Wiedergabedauer (Watch Time) statt bloßer Klicks, um Clickbait zu dämpfen.
+Die Analogie zu Instagram klar herausarbeiten: Gleiche 6 System-Design-Schritte nach Alex Xu, aber zwei spannende Unterschiede bei YouTube: (1) Faktor 100–1.000 größere Mediendateien erzwingen Transkodierung in 360p–4K; (2) das Ranking optimiert auf erwartete Wiedergabedauer (Watch Time) statt bloßer Klicks, um Clickbait zu dämpfen.
 :::
 
 ---
@@ -710,15 +746,20 @@ Sauberen Abschlußbogen schlagen und konkret Lust auf Vorlesung 2 machen: nächs
 
 Prüfen Sie Ihr Verständnis entlang der drei Schwierigkeitsstufen:
 
-- **Stufe 1 (Verständnis):**
-  1. Erklären Sie in zwei bis drei eigenen Sätzen, warum **Deep Blue (1997)** kein Beispiel für modernes Machine Learning war und was der grundlegende Unterschied zu **AlphaGo (2016)** ist.
-  2. Nennen Sie ein Problem aus Ihrem eigenen Studienfach, für das klassische Programmierregeln besser geeignet sind als Machine Learning, und ein zweites, bei dem ML im Vorteil ist.
-  3. Warum reicht ein genialer Algorithmus allein laut Domingos [@domingos2012] und Banko & Brill [@banko2001] oft nicht aus?
-- **Stufe 2 (Anwendung):**
-  4. Öffnen Sie das interaktive Marimo-Experiment (`01_regeln_vs_ml.py`) im Abschnitt *Kurze Einführung*. Wie hoch ist die beste Trefferquote, die Sie per Hand erreichen, und wie nahe kommt das gelernte Modell? Warum erreicht selbst das ML-Modell keine 100 %?
-  5. Führen Sie eine eigene *Back-of-the-Envelope*-Abschätzung für eine Audio-Streaming-App mit 50 Millionen täglichen Nutzenden durch, die im Schnitt 20 Songs à 4 MB pro Tag streamen. Wie viel Datenvolumen (in TB/Tag und GB/s) muß das CDN ausliefern?
-- **Stufe 3 (Vertiefung & kritische Analyse):**
-  6. Vergleichen Sie Metas *Expected Value Model* (Instagram) mit YouTubes Optimierung auf *Expected Watch Time* [@covington2016youtube; @meta2023instagram]: Welche unerwünschten Effekte entstehen, wenn eine Plattform ausschließlich Klicks maximiert, und welche neuen Risiken können selbst bei einer reinen Watch-Time-Optimierung auftreten? Schlagen Sie zwei konkrete Gegenmaßnahmen für die Reranking-Stufe vor.
+**Stufe 1 (Verständnis):**
+
+1. Erklären Sie in zwei bis drei eigenen Sätzen, warum **Deep Blue (1997)** kein Beispiel für modernes Machine Learning war und was der grundlegende Unterschied zu **AlphaGo (2016)** ist.
+2. Nennen Sie ein Problem aus Ihrem eigenen Studienfach, für das klassische Programmierregeln besser geeignet sind als Machine Learning, und ein zweites, bei dem ML im Vorteil ist.
+3. Warum reicht ein genialer Algorithmus allein laut Domingos [@domingos2012] und Banko & Brill [@banko2001] oft nicht aus?
+
+**Stufe 2 (Anwendung):**
+
+4. Öffnen Sie das interaktive Marimo-Experiment (`01_regeln_vs_ml.py`) im Abschnitt *Kurze Einführung*. Wie hoch ist die beste Trefferquote, die Sie per Hand erreichen, und wie nahe kommt das gelernte Modell? Warum erreicht selbst das ML-Modell keine 100 %?
+5. Führen Sie eine eigene *Back-of-the-Envelope*-Abschätzung für eine Audio-Streaming-App mit 50 Millionen täglichen Nutzenden durch, die im Schnitt 20 Songs à 4 MB pro Tag streamen. Wie viel Datenvolumen (in TB/Tag und GB/s) muß das CDN ausliefern?
+
+**Stufe 3 (Vertiefung & kritische Analyse):**
+
+6. Vergleichen Sie Metas *Expected Value Model* (Instagram) mit YouTubes Optimierung auf *Expected Watch Time* [@covington2016youtube; @meta2023instagram]: Welche unerwünschten Effekte entstehen, wenn eine Plattform ausschließlich Klicks maximiert, und welche neuen Risiken können selbst bei einer reinen Watch-Time-Optimierung auftreten? Schlagen Sie zwei konkrete Gegenmaßnahmen für die Reranking-Stufe vor.
 
 :::vertiefung{title="Lösungshinweise zum Selbsttest (alle 6 Aufgaben)"}
 1. **Deep Blue vs. AlphaGo:** Deep Blue bewertete Schachstellungen mit einer von Menschen programmierten Bewertungsfunktion und massiver Alpha-Beta-Baumsuche, lernte also nicht aus Daten. AlphaGo hingegen erlernte seine Spielstärke über tiefe neuronale Netze (*Policy-* und *Value-Network*), *Monte-Carlo Tree Search* und Bestärkendes Lernen (Reinforcement Learning) und entdeckte Strategien jenseits menschlicher Lehrmeinung [@silver2016alphago].
@@ -741,8 +782,8 @@ Prüfen Sie Ihr Verständnis entlang der drei Schwierigkeitsstufen:
 
 ### Kommentierte Leseempfehlungen
 - **Für alle Fachrichtungen (Pflicht-Leseempfehlung):** *Domingos (2012)* [@domingos2012] faßt auf zehn gut lesbaren Seiten die wichtigsten praktischen Lehren des Machine Learning zusammen, die den gesamten Kurs begleiten; *Banko & Brill (2001)* [@banko2001] liefert dazu die klassische empirische Studie zum Effekt großer Trainingsdatenmengen, und *Schmidhuber (2009)* [@schmidhuber2009compression] vertieft die Leitidee von Lernen als Kompression.
-- **Für System- und Praxisinteressierte:** *Kleppmann (2017, Kapitel 1)* [@kleppmann2017] erklärt klar, was verläßliche und skalierbare Datensysteme ausmacht; *Vorotilov & Shugaepov (2023)* [@meta2023instagram] und *Covington et al. (2016)* [@covington2016youtube] zeigen echte Produktionsarchitekturen aus erster Hand.
-- **Für wissenschaftliche Meilensteine & Vertiefung:** *Silver et al. (2016)* [@silver2016alphago] (AlphaGo), *Golkov, Cremers et al. (2016)* [@golkov2016protein] (frühe tiefe Netze für Proteinkontakte), *Jumper et al. (2021)* [@jumper2021alphafold] (AlphaFold), *Lam et al. (2023)* [@lam2023graphcast] (GraphCast), *Hoffmann et al. (2022)* [@hoffmann2022chinchilla] (Chinchilla-Skalierungsgesetze) und *Novikov et al. (2025)* [@novikov2025alphaevolve] (AlphaEvolve als moderner Forschungsagent) sind frei oder per arXiv/Nature/NeurIPS einsehbare Schlüsselpublikationen.
+- **Für System- und Praxisinteressierte:** *Xu (2020)* [@xu2020systemdesign] führt praxisnah in das schrittweise System-Design-Vorgehen ein; *Kleppmann (2017, Kapitel 1)* [@kleppmann2017] erklärt fundiert die technischen Grundlagen verläßlicher und skalierbarer Datensysteme, und *Vorotilov & Shugaepov (2023)* [@meta2023instagram] sowie *Covington et al. (2016)* [@covington2016youtube] zeigen echte ML-Produktionsarchitekturen aus erster Hand.
+- **Für wissenschaftliche Meilensteine & Vertiefung:** *Knuth & Moore (1975)* [@knuth1975alphabeta] & *Campbell et al. (2002)* [@campbell2002deepblue] (Alpha-Beta-Suche & Deep Blue), *Coulom (2006)* [@coulom2006mcts] & *Kocsis & Szepesvári (2006)* [@kocsis2006uct] (MCTS / UCT), *Silver et al. (2016)* [@silver2016alphago] (AlphaGo), *Golkov, Cremers et al. (2016)* [@golkov2016protein] (frühe tiefe Netze für Proteinkontakte), *Jumper et al. (2021)* [@jumper2021alphafold] (AlphaFold), *Lam et al. (2023)* [@lam2023graphcast] (GraphCast), *Hoffmann et al. (2022)* [@hoffmann2022chinchilla] (Chinchilla), *Penedo et al. (2023)* [@penedo2023refinedweb] & *Almazrouei et al. (2023)* [@almazrouei2023falcon] (RefinedWeb / Falcon) sowie *Novikov et al. (2025)* [@novikov2025alphaevolve] (AlphaEvolve) sind Schlüsselpublikationen dieses Kapitels.
 
 ### Weitere Links
 

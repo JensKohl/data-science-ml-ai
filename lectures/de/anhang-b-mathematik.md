@@ -4,7 +4,7 @@ order: 15
 act: 5
 title: "Mathematischer Werkzeugkasten"
 subtitle: "Einführung und optionale Vertiefung der nötigen Mathematik nach Vorlesungswoche"
-leitfrage: "Welche mathematischen Grundbegriffe helfen wirklich beim Verständnis von Machine Learning, und in welcher Woche begegnen sie Ihnen zuerst?"
+leitfrage: "Welche mathematischen Grundbegriffe helfen beim Verständnis von Machine Learning, und in welcher Woche begegnen sie Ihnen zuerst?"
 duration: "Referenz (~20 Min)"
 hasSlides: false
 status: "ready"

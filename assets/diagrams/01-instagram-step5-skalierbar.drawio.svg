@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" role="img" aria-labelledby="t5 d5">
-  <title id="t5">Instagram Schritt 5: Skalierbares Cloud-Datensystem</title>
+  <title id="t5">Instagram Schritt 6 (Deep Dive A): Skalierbares Cloud-Design</title>
   <desc id="d5">Verteilte Cloud-Architektur mit Load Balancer, getrennten Schreib- und Lesepfaden, Warteschlange, Object Storage, CDN, NoSQL, Read Replicas und Cache.</desc>
   <defs>
     <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -23,7 +23,7 @@
   </defs>
 
   <rect width="960" height="390" rx="14" class="bg"/>
-  <text x="26" y="32" class="title" style="font-size:16.5px;">Schritt 5: Skalierbares Cloud-Design (getrennte Schreib- &amp; Lesepfade)</text>
+  <text x="26" y="32" class="title" style="font-size:16px;">Schritt 6 (Deep Dive A): Skalierbares Cloud-Design (getrennte Schreib- &amp; Lesepfade)</text>
 
   <!-- Lanes -->
   <rect x="275" y="48" width="662" height="148" class="lane-w"/>

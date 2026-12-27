@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 370" width="980" height="370" role="img" aria-labelledby="t4 d4">
-  <title id="t4">Instagram Schritt 4: Naives Grob-Design und Engpässe</title>
+  <title id="t4">Instagram Schritt 5: Grobarchitektur (High-Level Design) und Engpässe</title>
   <desc id="d4">Einfache Architektur mit Smartphone-Nutzern, einem zentralen Server (Original-Serverfoto), einem Bildspeicher und einer Datenbank sowie drei rot markierten Flaschenhälsen.</desc>
   <defs>
     <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -24,7 +24,7 @@
   </defs>
 
   <rect width="980" height="370" rx="14" class="bg"/>
-  <text x="28" y="34" class="title" style="font-size:17px;">Schritt 4: Naives Grob-Design (Einzelserver) – wo die Engpässe entstehen</text>
+  <text x="28" y="34" class="title" style="font-size:16.5px;">Schritt 5: Grobarchitektur (High-Level Design) – wo die Engpässe entstehen</text>
 
   <!-- User with Smartphone icon -->
   <rect x="26" y="118" width="144" height="122" class="box"/>
