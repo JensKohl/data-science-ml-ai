@@ -16,8 +16,8 @@
   <text x="114" y="182" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1c5348">Gegenmaßnahme</text>
   <text x="114" y="198" text-anchor="middle" font-size="8.7" fill="#1e293b">• StandardScaler (nur auf</text>
   <text x="114" y="211" text-anchor="middle" font-size="8.7" fill="#1e293b">  X_train gefittet, VL 03/06!)</text>
-  <text x="114" y="227" text-anchor="middle" font-size="8.7" fill="#1e293b">• He-/Xavier-Startgewichte</text>
-  <text x="114" y="240" text-anchor="middle" font-size="8.7" fill="#1e293b">  (in PyTorch voreingestellt)</text>
+  <text x="114" y="227" text-anchor="middle" font-size="8.7" fill="#1e293b">• Gezielte Init (He / Xavier)</text>
+  <text x="114" y="240" text-anchor="middle" font-size="8.7" fill="#1e293b">  z. B. nn.init.kaiming_normal_</text>
 
   <!-- COL 2 -->
   <rect x="225" y="36" width="200" height="234" rx="8" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.4"/>

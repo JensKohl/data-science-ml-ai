@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Neuronale Netze: Interaktiver MLP- &amp; Backpropagation-Spielplatz</title>
+  <title>Neuronale Netze: Interaktives MLP- &amp; Backpropagation-Labor</title>
   <style>
     :root {
       --bg: #ffffff; --surface: #f4f5f6; --border: #d8dce0; --heading: #333537; --text: #585c60;
@@ -74,7 +74,7 @@
   </style>
 </head>
 <body>
-  <p class="intro"><strong>Worum geht es?</strong> Trainieren Sie live im Browser ein eigenes <strong>Mehrschichtiges Perzeptron (MLP)</strong> per Backpropagation! Testen Sie, warum ein einzelnes Neuron (Logistische Regression) und ein tiefes Netz <em>ohne</em> Aktivierungsfunktion an <strong>XOR, Kreisen und Spiralen</strong> scheitern, wie <strong>ReLU-Schichten</strong> den Merkmalsraum falten und wie <strong>Lernrate &amp; Dropout</strong> die Entscheidungsgrenze stabilisieren.</p>
+  <p class="intro"><strong>Worum geht es?</strong> Trainieren Sie live im Browser ein eigenes <strong>Mehrschichtiges Perzeptron (MLP)</strong> per Backpropagation! Testen Sie, warum ein einzelnes Neuron (Logistische Regression) und ein tiefes Netz <em>ohne</em> Aktivierungsfunktion an <strong>XOR, Kreisen und Spiralen</strong> scheitern, wie <strong>ReLU-Schichten</strong> nicht-lineare Entscheidungsgrenzen formen und wie <strong>Lernrate &amp; Dropout</strong> das Training stabilisieren.</p>
 
   <div class="tabs">
     <button id="tab-mlp" class="tab-btn active" type="button">1. Live-MLP &amp; Entscheidungsgrenze</button>
@@ -112,11 +112,11 @@
       <div class="slider-pair">
         <div class="control">
           <label for="lr-rng"><span>Lernrate η</span><span id="lr-val">0,020</span></label>
-          <input id="lr-rng" type="range" min="2" max="120" step="2" value="20" />
+          <input id="lr-rng" type="range" min="0" max="120" step="1" value="20" />
         </div>
         <div class="control">
           <label for="do-rng"><span>Dropout p</span><span id="do-val">0,00</span></label>
-          <input id="do-rng" type="range" min="0" max="40" step="5" value="0" />
+          <input id="do-rng" type="range" min="0" max="50" step="5" value="0" />
         </div>
       </div>
 
@@ -127,7 +127,7 @@
       </div>
 
       <div class="metrics">
-        <div class="metric"><div class="metric-lbl">Epoche / Parameter</div><div id="m-ep" class="metric-val">0 / 141</div></div>
+        <div class="metric"><div class="metric-lbl">Epoche / Parameter</div><div id="m-ep" class="metric-val">0 / 149</div></div>
         <div class="metric"><div class="metric-lbl">Val-Loss (BCE)</div><div id="m-loss" class="metric-val amber">0,693</div></div>
         <div class="metric"><div class="metric-lbl">Train-Genauigkeit</div><div id="m-tr" class="metric-val">50,0 %</div></div>
         <div class="metric"><div class="metric-lbl">Val-Genauigkeit</div><div id="m-va" class="metric-val teal">50,0 %</div></div>
@@ -212,7 +212,7 @@ for epoch in range(200):
 
     function makeDataset(kind) {
       const rng = mulberry32(42);
-      const tr = [], va = [];
+      const cls0 = [], cls1 = [];
       const total = 220;
       for (let i = 0; i < total; i++) {
         let x1, x2, y;
@@ -220,7 +220,7 @@ for epoch in range(200):
           const q = i % 4;
           const cx = (q === 0 || q === 3) ? -0.95 : 0.95;
           const cy = (q === 0 || q === 1) ? -0.95 : 0.95;
-          y = (q === 1 || q === 3) ? 1 : 0; // (-,-)=0, (+,+)=0 is q=0,2 -> wait: q0(-,-)=0, q2(+,+)=0, q1(+,-)=1, q3(-,+)=1
+          y = (q === 1 || q === 3) ? 1 : 0;
           x1 = cx + randn(rng) * 0.30;
           x2 = cy + randn(rng) * 0.30;
         } else if (kind === "circles") {
@@ -238,8 +238,20 @@ for epoch in range(200):
           x2 = r * Math.sin(theta);
         }
         const pt = { x: [x1, x2], y };
-        if (i < 140) tr.push(pt); else va.push(pt);
+        if (y === 0) cls0.push(pt); else cls1.push(pt);
       }
+      // Deterministischer stratifizierter Shuffle (verhindert Radius-Split bei Spiralen!)
+      const shufRng = mulberry32(123);
+      const shuffle = (arr) => {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(shufRng() * (i + 1));
+          const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        }
+      };
+      shuffle(cls0); shuffle(cls1);
+      const tr = cls0.slice(0, 70).concat(cls1.slice(0, 70));
+      const va = cls0.slice(70).concat(cls1.slice(70));
+      shuffle(tr); shuffle(va);
       return { tr, va };
     }
 
@@ -560,14 +572,16 @@ for epoch in range(200):
       vaEl.className = "metric-val " + (last.vaAcc >= 85 ? "teal" : (last.vaAcc >= 68 ? "amber" : "warn"));
 
       const ex = document.getElementById("explain");
-      if (archSel.value === "0") {
+      if (Number(lrRng.value) === 0) {
+        ex.innerHTML = "<strong>Diagnose (Lernrate η = 0,000):</strong> Bei Lernrate null werden keine Gewichte aktualisiert – Verlust und Entscheidungsgrenze bleiben eingefroren.";
+      } else if (archSel.value === "0") {
         ex.innerHTML = "<strong>Diagnose (Einzelnes Neuron = Logistische Regression):</strong> Ohne Hidden Layer kann das Modell nur <em>eine einzige gerade Trennlinie</em> ziehen und bleibt bei XOR, Kreisen und Spiralen nahe 50–65 % stecken (Underfitting).";
       } else if (actSel.value === "linear") {
         ex.innerHTML = `<strong>Diagnose (Keine Nicht-Linearität!):</strong> Trotz <strong>${net.paramCount} Parametern</strong> kollabieren sämtliche linearen Schichten algebraisch wieder zu einer einzigen Geraden (W₂·(W₁·x) = W_gesamt·x). Schalten Sie auf <strong>ReLU</strong> um!`;
       } else if (actSel.value === "sigmoid" && dsSel.value === "spirals") {
         ex.innerHTML = "<strong>Diagnose (Sigmoid in Hidden Layers):</strong> Die flachen Ränder von Sigmoid (Steigung ≤ 0,25) bremsen den Gradientenfluß spürbar (<em>Vanishing Gradients</em>). Mit <strong>ReLU</strong> oder <strong>Tanh</strong> lernt das Netz die Spiralen wesentlich schneller.";
       } else {
-        ex.innerHTML = `<strong>Diagnose (MLP mit ${actSel.value.toUpperCase()}):</strong> Die verdeckten Schichten falten den 2D-Raum in stückweise ${actSel.value === "relu" ? "lineare Knicke" : "glatte Kurven"} und trennen die Klassen mit <strong>${fmt(last.vaAcc, 1)} % Validierungs-Genauigkeit</strong>.`;
+        ex.innerHTML = `<strong>Diagnose (MLP mit ${actSel.value.toUpperCase()}):</strong> Die verdeckten Schichten formen nicht-lineare Entscheidungsgrenzen (${actSel.value === "relu" ? "stückweise lineare Knicke" : "glatte Kurven"}) und trennen die Klassen mit <strong>${fmt(last.vaAcc, 1)} % Validierungs-Genauigkeit</strong>.`;
       }
     }
 

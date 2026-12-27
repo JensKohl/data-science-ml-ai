@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 286" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
-  <rect width="860" height="286" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
-  <text x="430" y="23" text-anchor="middle" font-size="13.8" font-weight="700" fill="#1e293b">Anatomie eines künstlichen Neurons (Perzeptron): Zwei Rechenschritte vom Merkmal zur Ausgabe</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="860" height="250" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="430" y="23" text-anchor="middle" font-size="13.8" font-weight="700" fill="#1e293b">Übersicht Neuron (Perzeptron): Zwei Rechenschritte vom Merkmal zur Ausgabe</text>
 
   <!-- INPUTS -->
   <rect x="20" y="42" width="142" height="196" rx="9" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.5"/>
@@ -76,13 +76,9 @@
 
   <!-- OUTPUT -->
   <rect x="731" y="76" width="110" height="128" rx="9" fill="#2c5f76"/>
-  <text x="786" y="103" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">Ausgabe a</text>
-  <text x="786" y="125" text-anchor="middle" font-size="9.1" fill="#e2eff5">Weitergabe an</text>
-  <text x="786" y="139" text-anchor="middle" font-size="9.1" fill="#e2eff5">nächste Schicht</text>
-  <text x="786" y="158" text-anchor="middle" font-size="9.1" fill="#e2eff5">oder finale</text>
-  <text x="786" y="172" text-anchor="middle" font-size="9.1" fill="#e2eff5">Vorhersage ŷ</text>
-
-  <!-- BOTTOM REALITY CHECK BAR -->
-  <rect x="20" y="248" width="821" height="27" rx="6" fill="#eef2f6" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="430" y="265" text-anchor="middle" font-size="9.6" fill="#334155"><tspan font-weight="700" fill="#1e293b">Realitätscheck Gehirn-Metapher:</tspan> Der Name „Neuron“ ist historisch inspiriert (McCulloch &amp; Pitts 1943), rechnet aber rein algebraisch und ahmt kein biologisches Gehirn nach.</text>
+  <text x="786" y="102" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">Ausgabe a</text>
+  <text x="786" y="126" text-anchor="middle" font-size="9.1" fill="#e2eff5">Weitergabe an</text>
+  <text x="786" y="140" text-anchor="middle" font-size="9.1" fill="#e2eff5">nächste Schicht</text>
+  <text x="786" y="154" text-anchor="middle" font-size="9.1" fill="#e2eff5">oder finale</text>
+  <text x="786" y="168" text-anchor="middle" font-size="9.1" fill="#e2eff5">Vorhersage ŷ</text>
 </svg>

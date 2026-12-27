@@ -175,7 +175,7 @@ def build_activations_figure() -> None:
     ax.axvspan(2.7, 5.0, color=C_WARN, alpha=0.12)
     ax.plot(z, sig, color=C_BLUE, lw=2.5, label=r"Sigmoid $\sigma(z) \in (0, 1)$")
     ax.plot(z, th, color=C_AMBER, lw=2.3, label=r"Tanh $\in (-1, 1)$")
-    ax.plot(z, sig_d, color=C_WARN, lw=2.0, ls="--", label=r"Ableitung $\sigma'(z) \leq 0,25$")
+    ax.plot(z, sig_d, color=C_WARN, lw=2.0, ls="--", label=r"Ableitung $\sigma'(z) \leq 0{,}25$")
     ax.text(-3.85, 0.66, "Sättigungszone:\nSteigung ≈ 0", color=C_WARN, fontsize=8.8, ha="center", fontweight="bold")
     ax.text(3.85, 0.44, "Vanishing\nGradients!", color=C_WARN, fontsize=8.8, ha="center", fontweight="bold")
     ax.set_xlim(-5, 5)
@@ -247,9 +247,9 @@ def build_activations_figure() -> None:
     for bar, p in zip(bars_p, probs):
         ax.text(p + 1.8, bar.get_y() + bar.get_height() / 2, fmt_pct(p, 1),
                 va="center", color=TEXT_MAIN, fontsize=8.8, fontweight="bold")
-    ax.text(98, 0.25, "Formel: $\\hat{p}_k = \\frac{e^{z_k}}{\\sum_j e^{z_j}}$\nSumme aller 6 Klassen = 100,0 %",
-            ha="right", va="bottom", color=C_AMBER, fontsize=8.4, fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.35", facecolor="#12161c", edgecolor="#334050"))
+    ax.text(98, 0.25, "Formel: $\\hat{p}_k = e^{z_k} / \\sum_j e^{z_j}$\nSumme aller 6 Klassen = 100,0 %",
+            ha="right", va="bottom", color=C_AMBER, fontsize=8.9, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.38", facecolor="#12161c", edgecolor="#334050"))
     ax.set_title("2. Nach Softmax: Wahrscheinlichkeiten (Summe = 100 %)", color=TEXT_MAIN, fontsize=10.0, fontweight="bold")
     ax.set_xlabel("Klassenwahrscheinlichkeit $\\hat{p}_k$ (%)", color=TEXT_MUTED, fontsize=9.1)
 
@@ -366,28 +366,28 @@ def build_optimizer_batch_figure(X_tr, y_tr, X_va, y_va) -> None:
 
     ax = axes[0]
     style_ax(ax)
-    ax.plot(ep, np.clip(l_high, 0, 1.85), color=C_WARN, lw=1.9, ls="--", label="AdamW zu hohe Lernrate ($\\eta=0,025$, instabil)")
-    ax.plot(ep, l_sgd, color=C_AMBER, lw=2.1, label="Klassisches SGD ($\\eta=0,008$, langsam)")
-    ax.plot(ep, l_mom, color=C_BLUE, lw=2.1, label="SGD + Momentum ($\\beta=0,9$, schneller)")
-    ax.plot(ep, l_adam, color=C_TEAL, lw=2.5, label="AdamW ($\\eta=0,0005$, schneller Standard)")
+    ax.plot(ep, np.clip(l_high, 0, 1.80), color=C_WARN, lw=1.9, ls="--", label="AdamW zu hohe Lernrate ($\\eta=0{,}025$, instabil)")
+    ax.plot(ep, l_sgd, color=C_AMBER, lw=2.1, label="Klassisches SGD ($\\eta=0{,}008$, langsam)")
+    ax.plot(ep, l_mom, color=C_BLUE, lw=2.1, label="SGD + Momentum ($\\beta=0{,}9$, schneller)")
+    ax.plot(ep, l_adam, color=C_TEAL, lw=2.5, label="AdamW ($\\eta=0{,}0005$, schneller Standard)")
     ax.set_title("1. Optimierer & Lernrate im Vergleich (UCI HAR)", color=TEXT_MAIN, fontsize=10.3, fontweight="bold")
     ax.set_xlabel("Trainings-Epoche", color=TEXT_MUTED, fontsize=9.3)
     ax.set_ylabel("Validierungs-Verlust (Cross-Entropy)", color=TEXT_MUTED, fontsize=9.3)
-    ax.set_ylim(0.15, 1.90)
+    ax.set_ylim(0.12, 2.58)
     style_legend(ax, loc="upper right", fontsize=7.9)
 
     ax = axes[1]
     style_ax(ax)
-    ax.plot(ep, a_b64, color=C_TEAL, lw=2.5, label="Mini-Batch = 64 (92 Updates/Epoche, Idealbereich)")
-    ax.plot(ep, a_b16, color=C_BLUE, lw=1.9, alpha=0.9, label="Mini-Batch = 16 (367 Updates/Epoche)")
-    ax.plot(ep, a_b512, color=C_AMBER, lw=2.0, label="Großer Batch = 512 (12 Updates/Epoche, träger)")
+    ax.plot(ep, a_b64, color=C_TEAL, lw=2.5, label="Mini-Batch = 64 (92 Updates/Ep., Ideal)")
+    ax.plot(ep, a_b16, color=C_BLUE, lw=1.9, alpha=0.9, label="Mini-Batch = 16 (367 Updates/Ep.)")
+    ax.plot(ep, a_b512, color=C_AMBER, lw=2.0, label="Großer Batch = 512 (12 Updates/Ep.)")
     n_tr_fmt = f"{len(X_tr):,d}".replace(",", ".")
-    ax.plot(ep, a_bfull, color=C_WARN, lw=2.0, ls="--", label=f"Full-Batch = {n_tr_fmt} (nur 1 Update/Epoche!)")
+    ax.plot(ep, a_bfull, color=C_WARN, lw=2.0, ls="--", label=f"Full-Batch = {n_tr_fmt} (1 Update/Ep.!)")
     ax.set_title("2. Einfluß der Batch-Größe bei gleicher Epochenzahl", color=TEXT_MAIN, fontsize=10.3, fontweight="bold")
     ax.set_xlabel("Trainings-Epoche", color=TEXT_MUTED, fontsize=9.3)
     ax.set_ylabel("Validierungs-Genauigkeit (%)", color=TEXT_MUTED, fontsize=9.3)
-    ax.set_ylim(45, 96.5)
-    style_legend(ax, loc="lower right", fontsize=7.9)
+    ax.set_ylim(38, 97.5)
+    style_legend(ax, loc="lower right", fontsize=7.7)
 
     fig.tight_layout(pad=1.15)
     fig.savefig(FIG_DIR / "07-optimizer-und-batchsize.png", facecolor=BG_OUTER)
@@ -402,7 +402,11 @@ def build_har_case_study_figures(X_tr, y_tr, X_va, y_va, X_te, y_te, act_de) -> 
     def run_mlp(dropout: float, wd: float, epochs: int = 40):
         set_seed(42)
         model = HarRawMLP(dropout=dropout)
-        opt = torch.optim.AdamW(model.parameters(), lr=8e-4, weight_decay=wd)
+        opt = (
+            torch.optim.Adam(model.parameters(), lr=8e-4)
+            if wd == 0.0
+            else torch.optim.AdamW(model.parameters(), lr=8e-4, weight_decay=wd)
+        )
         loader = DataLoader(
             TensorDataset(torch.from_numpy(X_tr), torch.from_numpy(y_tr)),
             batch_size=64, shuffle=True, generator=torch.Generator().manual_seed(42)
@@ -616,11 +620,11 @@ def build_har_raw_signals_figure() -> None:
 
     panels = [
         ("1. Gehen (dynamische Schrittschwingung)", pick_window(0),
-         "Starke rhythmische Auslenkung\n→ ReLU lernt Bewegungsenergie", C_TEAL, (1.27, 1.76)),
+         "Starke rhythmische Auslenkung\n→ ReLU lernt Bewegungsenergie", C_TEAL, (1.27, 2.04)),
         ("2. Sitzen (ruhig, aufrecht am Hüftgurt)", pick_window(3),
-         "Schwerkraft auf x ≈ +0,9 g\n→ fast identisch zu Stehen!", C_AMBER, (1.27, -0.32)),
+         "Schwerkraft auf x ≈ +0,9 g\n→ fast identisch zu Stehen!", C_AMBER, (1.27, -0.42)),
         ("3. Liegen (ruhig, um ~90° gekippt)", pick_window(5),
-         "Schwerkraft kippt von x auf y/z\n→ 100 % eindeutig trennbar!", C_BLUE, (1.27, -0.32)),
+         "Schwerkraft kippt von x auf y/z\n→ 100 % eindeutig trennbar!", C_BLUE, (1.27, -0.42)),
     ]
 
     fig, axes = plt.subplots(1, 3, figsize=(12.2, 3.85), dpi=160, sharey=True)
@@ -633,7 +637,7 @@ def build_har_raw_signals_figure() -> None:
         ax.plot(t_sec, sig3[1], color=C_TEAL, lw=2.0, label="total_acc_y (seitlich)")
         ax.plot(t_sec, sig3[2], color=C_AMBER, lw=1.9, ls="--", label="total_acc_z (vor/zurück)")
         ax.set_xlim(0.0, 2.54)
-        ax.set_ylim(-0.82, 2.08)
+        ax.set_ylim(-0.98, 2.38)
         ax.set_title(title, color=TEXT_MAIN, fontsize=9.8, fontweight="bold", pad=8)
         ax.set_xlabel("Zeit im Fenster (s, 50 Hz)", color=TEXT_MUTED, fontsize=9.0)
         ax.text(xy_txt[0], xy_txt[1], callout, ha="center", va="center",
