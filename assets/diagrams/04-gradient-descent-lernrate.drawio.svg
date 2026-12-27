@@ -52,5 +52,5 @@
   <text x="808" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="#9e3327">Überschießen &amp; Divergenz:</text>
   <text x="808" y="252" text-anchor="middle" font-size="10.6" fill="#475569">Springt über das Tal hinaus immer höher hinauf</text>
 
-  <text x="490" y="288" text-anchor="middle" font-size="11.2" fill="#475569">Update-Regel (Cauchy, 1847): w_neu = w_alt − η · Steigung. Im Talboden wird die Steigung 0, der Punkt kommt von selbst zur Ruhe.</text>
+  <text x="490" y="288" text-anchor="middle" font-size="11.2" fill="#475569">Update-Regel: w_neu = w_alt − η · Steigung. Im Talboden wird die Steigung 0, der Punkt kommt von selbst zur Ruhe.</text>
 </svg>

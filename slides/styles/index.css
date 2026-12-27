@@ -272,7 +272,9 @@
 }
 
 .slidev-layout th,
-.slidev-layout td code {
+.slidev-layout td code,
+.slidev-layout td[align="right"],
+.slidev-layout td[style*="text-align:right"] {
   white-space: nowrap;
 }
 

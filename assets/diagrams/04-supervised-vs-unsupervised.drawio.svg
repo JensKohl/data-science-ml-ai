@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 510" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 494" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
   <!-- Background card -->
-  <rect width="860" height="510" rx="12" fill="#f8fafb" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="860" height="494" rx="12" fill="#f8fafb" stroke="#cbd5e1" stroke-width="1.5"/>
 
   <!-- Column headers -->
   <rect x="16" y="16" width="136" height="44" rx="7" fill="#e2e8f0"/>
@@ -80,12 +80,10 @@
   <rect x="160" y="408" width="336" height="72" rx="5" fill="#fdf6f5" stroke="#e5c7c3" stroke-width="1"/>
   <text x="174" y="428" font-size="11.4" fill="#1e293b">• Zeit- &amp; kostenintensive Erstellung gelabelter Daten</text>
   <text x="174" y="446" font-size="11.4" fill="#1e293b">• Erkennt keine neuen Kategorien, die im Training</text>
-  <text x="174" y="462" font-size="11.4" fill="#1e293b">  nicht vorkamen (schlechte Extrapolation)</text>
+  <text x="183" y="462" font-size="11.4" fill="#1e293b">nicht vorkamen (schlechte Extrapolation)</text>
   <rect x="504" y="408" width="340" height="72" rx="5" fill="#fdf6f5" stroke="#e5c7c3" stroke-width="1"/>
   <text x="518" y="428" font-size="11.4" fill="#1e293b">• Gefundene Gruppen sind nicht immer fachlich relevant</text>
   <text x="518" y="446" font-size="11.4" fill="#1e293b">• Keine objektive Richtig/Falsch-Wahrheit ohne y</text>
   <text x="518" y="464" font-size="11.4" fill="#1e293b">• Stark abhängig von Skalierung, Distanzmaß &amp; k</text>
 
-  <!-- Footer attribution -->
-  <text x="844" y="498" text-anchor="end" font-size="10.2" fill="#64748b">Eigene Darstellung nach S. Gröner &amp; S. Heinecke, Kollege KI (2019) · CC BY-SA 4.0</text>
 </svg>
