@@ -7,6 +7,8 @@ subtitle: "Wie Maschinen Bilder verstehen und mit vortrainiertem Wissen effizien
 leitfrage: "Wie „sehen“ Maschinen Bilder? Wie nutzen wir vortrainiertes Wissen und was bringt das?"
 duration: "90 Min"
 hasSlides: true
+maxSlides: 35
+maxMinutes: 90
 status: "ready"
 ---
 
@@ -819,6 +821,22 @@ Fassen wir die **drei wichtigsten methodischen Lehren** aus diesem Vergleich zus
 > **Wichtige Nuance:** Bei 27.500 Bildern eines eng umgrenzten Spezialproblems kommt ein schlankes eigenes CNN erstaunlich weit; bei kleinen Datensätzen (< 2.000 Bilder) oder komplexen Alltagsszenen ist **2-Phasen-Transfer-Learning** klar überlegen.
 <!-- notes -->
 Genau diese differenzierte Bewertung unterscheidet erfahrene Praktiker von Rezept-Kopierern: Man versteht, *warum* eingefrorenes ImageNet-Vorwissen bei Mikroskopie erst nach Phase-2-Fine-Tuning seine volle Stärke ausspielt.
+:::
+
+### Interaktive Live-Demo: Eine Malariazelle reist Schicht für Schicht durch unser CNN
+
+Wie gelingt es unserem kleinen **`CompactMalariaCNN`** (Modell 5, 93.730 Parameter) intern, selbst eine stark violett angefärbte gesunde Zelle von einem echten Rand-Parasiten zu unterscheiden? In der folgenden interaktiven Live-Demo verfolgen Sie echte PyTorch-Zwischenaktivierungen für **sechs völlig ungesehene Testzellen** aus unseren 30 unabhängigen Patienten-Ausstrichen Schritt für Schritt vom RGB-Eingabebild (3 × 128 × 128) über **Block 1** (32 × 64 × 64: Kanten & Zellkontur), **Block 2** (64 × 32 × 32: Texturen & Bögen), **Block 3** (128 × 16 × 16: Parasiten-Hotspots) und **Global Average Pooling** (128 Kanal-Stimmen) bis zur **Softmax-Diagnose**. Klicken Sie auf beliebige Feature Maps, um deren Aktivierung direkt auf die Originalzelle zu projizieren, oder starten Sie den automatischen Durchlauf (**▶ Durch das Netz**):
+
+:::marimo{title="Röntgenblick ins CNN: Schicht-für-Schicht-Durchlauf echter Malariazellen" source="/notebooks/marimo/08_cnn_layer_xray.py" description="Verfolgen Sie live, wie 6 ungesehene NIH-Testzellen (etwa klarer Parasit, Rand-Parasit, stark violett gefärbte gesunde Täuschungszelle und Grenzfall) durch Block 1–3, Global Average Pooling und Softmax unseres trainierten CompactMalariaCNN fließen."}
+:::
+
+:::slides-only{minutes="3.5" subtitle="Case Study Live-Demo: Vorwärtsdurchlauf durch alle CNN-Schichten"}
+### Live-Demo: Eine Malariazelle reist durch alle Schichten unseres CNNs
+<iframe src="/marimo/08_cnn_layer_xray/index.html?embed=slide" title="Interaktiver Schicht-für-Schicht-Durchlauf durch CompactMalariaCNN auf sechs echten ungesehenen NIH-Malariazellen" class="ml-demo-iframe"></iframe>
+
+> **Im Hörsaal testen:** 1. **▶ Durch das Netz** bei einer klaren Infektion (Kanten → Bögen → Hotspot auf dem Parasiten → GAP → Softmax) · 2. **Rand-Parasit** wählen (Verschiebungsrobustheit!) · 3. **Stark violette gesunde Zelle** &amp; **Grenzfall** vergleichen (Übergang zu *Human-in-the-Loop* &amp; XAI in VL 09)!
+<!-- notes -->
+Diese Live-Demo zeigt echte PyTorch-Aktivierungen unseres 93.730-Parameter-CompactMalariaCNN auf völlig ungesehenen Testzellen. Besonders wirkungsvoll im Hörsaal: Erst einmal auf „▶ Durch das Netz“ klicken und beobachten, wie die Bildgröße von 128×128 auf 64×64, 32×32 und 16×16 schrumpft, während aus allgemeinen Kanten in Block 1 ein präziser Parasiten-Hotspot in Block 3 wird. Danach auf die stark violett gefärbte gesunde Zelle wechseln: Trotz der täuschenden Grundfarbe bleiben die roten Infiziert-Kanäle in Block 3 stumm und die grünen Gesund-Stimmen im GAP-Diagramm gewinnen! Zum Schluß den unsicheren Grenzfall zeigen als direkten Übergang zur nächsten Folie (Human-in-the-Loop).
 :::
 
 ### Vom kuratierten Datensatz in den Klinikalltag: Realitätscheck & Arbeitsteilung
