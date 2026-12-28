@@ -61,7 +61,23 @@ HTML = """<!doctype html>
     cursor: pointer;
     transition: all .15s;
   }
-  .btn:hover { background: #e6f0f5; border-color: var(--petrol-mid); }
+  .btn:hover:not(:disabled) { background: #e6f0f5; border-color: var(--petrol-mid); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .step-btns { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+  .step-btn {
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    color: var(--petrol);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .step-btn:hover:not(:disabled) { background: var(--petrol-mid); color: #ffffff; border-color: var(--petrol-mid); }
+  .step-btn:disabled { opacity: 0.38; cursor: not-allowed; }
   textarea {
     width: 100%;
     min-height: 54px;
@@ -79,14 +95,14 @@ HTML = """<!doctype html>
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px;
+    gap: 10px 14px;
     margin: 10px 0;
-    padding: 8px 12px;
+    padding: 9px 12px;
     background: #eef4f7;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
   }
-  .slider-wrap { display: flex; align-items: center; gap: 8px; flex: 1 1 250px; }
+  .slider-wrap { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; }
   input[type=range] { flex: 1; accent-color: var(--petrol-mid); }
   .stat-row {
     display: grid;
@@ -131,7 +147,7 @@ HTML = """<!doctype html>
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 11.5px;
     color: #334155;
-    max-height: 70px;
+    max-height: 76px;
     overflow-y: auto;
     display: flex;
     flex-wrap: wrap;
@@ -176,12 +192,18 @@ HTML = """<!doctype html>
       <input id="steps" type="range" min="0" max="20" value="8" />
       <strong id="stepVal" style="min-width:48px;text-align:right;color:#1f485b;">8 / 20</strong>
     </div>
+    <div class="step-btns" aria-label="Schrittsteuerung">
+      <button id="btnStart" class="step-btn" type="button" title="Auf 0 Merges zurücksetzen">⏮ 0</button>
+      <button id="btnPrev" class="step-btn" type="button" title="1 Schritt zurück">◀ −1</button>
+      <button id="btnNext" class="step-btn" type="button" title="1 Schritt vor">▶ +1</button>
+      <button id="btnEnd" class="step-btn" type="button" title="Alle möglichen Merges anwenden">⏭ Ende</button>
+    </div>
     <label style="font-size:12px;color:#334155;display:flex;align-items:center;gap:5px;cursor:pointer;">
       <input id="splitDigits" type="checkbox" checked />
       Ziffern einzeln halten (wie <code>Qwen3</code>)
     </label>
-    <div style="flex-basis:100%;font-size:11.8px;color:#334155;margin-top:-4px;">
-      <strong>Was ist ein BPE-Merge-Schritt?</strong> BPE sucht das aktuell häufigste benachbarte Token-Paar und verschmilzt es zu einem neuen Token (erst z. B. <code>'t'+'h' → 'th'</code>, im nächsten Schritt <code>'th'+'e' → 'the'</code>). Alte Tokens bleiben erhalten; das Training stoppt bei Zielgröße <em>V</em>.
+    <div style="flex-basis:100%;font-size:11.8px;color:#334155;margin-top:-2px;">
+      <strong>Was ist ein BPE-Merge-Schritt?</strong> BPE sucht das aktuell häufigste benachbarte Token-Paar und verschmilzt es zu einem neuen Token (erst z. B. <code>'t'+'h' → 'th'</code>, später <code>'th'+'e' → 'the'</code>). Alte Tokens bleiben erhalten; das Training stoppt bei Zielgröße <em>V</em>.
     </div>
   </div>
 
@@ -222,6 +244,10 @@ HTML = """<!doctype html>
 const inp = document.getElementById('inp');
 const steps = document.getElementById('steps');
 const stepVal = document.getElementById('stepVal');
+const btnStart = document.getElementById('btnStart');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+const btnEnd = document.getElementById('btnEnd');
 const splitDigits = document.getElementById('splitDigits');
 const nChar = document.getElementById('nChar');
 const nBpe = document.getElementById('nBpe');
@@ -230,8 +256,9 @@ const chipsEl = document.getElementById('chips');
 const mergesEl = document.getElementById('merges');
 const ratioLbl = document.getElementById('ratioLbl');
 
+let currentMaxM = 0;
+
 function preTokenize(text, keepDigitsSingle) {
-  // Split into word-like chunks (keeping leading space with following word, like GPT-2/Qwen3 BPE)
   const pattern = keepDigitsSingle
     ? / ?[\\p{L}]+|[0-9]| ?[^\\s\\p{L}0-9]+|\\s+/gu
     : / ?[\\p{L}]+| ?[0-9]+| ?[^\\s\\p{L}0-9]+|\\s+/gu;
@@ -240,7 +267,6 @@ function preTokenize(text, keepDigitsSingle) {
 
 function runBpe(text, maxSteps, keepDigitsSingle) {
   const rawChunks = preTokenize(text, keepDigitsSingle);
-  // Represent each chunk as array of single characters (digits stay locked if keepDigitsSingle)
   let seqs = rawChunks.map(ch => ({
     locked: keepDigitsSingle && /^[0-9]$/.test(ch),
     toks: Array.from(ch)
@@ -288,13 +314,18 @@ function update() {
   const txt = inp.value || '';
   const chars = Array.from(txt).length;
   const words = (txt.trim().match(/\\S+/g) || []).length;
-  // Determine max useful merges (cap at 35)
   const full = runBpe(txt, 35, splitDigits.checked);
   const maxM = Math.max(0, full.merges.length);
+  currentMaxM = maxM;
   steps.max = String(Math.max(1, maxM));
   if (Number(steps.value) > maxM) steps.value = String(maxM);
   const curSteps = Math.min(Number(steps.value), maxM);
   stepVal.textContent = `${curSteps} / ${maxM}`;
+
+  btnStart.disabled = curSteps <= 0;
+  btnPrev.disabled = curSteps <= 0;
+  btnNext.disabled = curSteps >= maxM;
+  btnEnd.disabled = curSteps >= maxM;
 
   const res = runBpe(txt, curSteps, splitDigits.checked);
   nChar.textContent = `${chars} Tokens`;
@@ -314,7 +345,7 @@ function update() {
 
   mergesEl.innerHTML = '';
   if (res.merges.length === 0) {
-    mergesEl.innerHTML = '<span style="color:#64748b;">Regler nach rechts schieben, um häufige Zeichenpaare schrittweise zu verschmelzen.</span>';
+    mergesEl.innerHTML = '<span style="color:#64748b;">Regler nach rechts schieben oder „▶ +1“ klicken, um häufige Zeichenpaare schrittweise zu verschmelzen.</span>';
   } else {
     res.merges.forEach(m => {
       const tag = document.createElement('span');
@@ -328,6 +359,10 @@ function update() {
 inp.addEventListener('input', update);
 steps.addEventListener('input', update);
 splitDigits.addEventListener('change', update);
+btnStart.addEventListener('click', () => { steps.value = '0'; update(); });
+btnPrev.addEventListener('click', () => { steps.value = String(Math.max(0, Number(steps.value) - 1)); update(); });
+btnNext.addEventListener('click', () => { steps.value = String(Math.min(currentMaxM, Number(steps.value) + 1)); update(); });
+btnEnd.addEventListener('click', () => { steps.value = String(currentMaxM); update(); });
 document.querySelectorAll('.btn[data-txt]').forEach(b => {
   b.addEventListener('click', () => {
     inp.value = b.getAttribute('data-txt');
@@ -343,7 +378,7 @@ update();
 
 MARIMO_PY = '''import marimo
 
-__generated_with = "0.10.0"
+__generated_with = "0.11.0"
 app = marimo.App(width="medium")
 
 
@@ -362,13 +397,120 @@ def _():
 
 @app.cell
 def _(mo):
-    text_in = mo.ui.text_area(
-        value="Der Hund beißt den Mann. Der Mann beißt den Hund. Die Bank am Fluß war morsch.",
-        label="Eigener Text",
+    PRESETS = {
+        "Reihenfolge & Bank (Standard)": "Der Hund beißt den Mann. Der Mann beißt den Hund. Die Bank am Fluß war morsch.",
+        "Kompositum (DE)": "Donaudampfschifffahrtsgesellschaft und Donaudampfschifffahrt",
+        "Dickens (EN)": "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of",
+        "Zahlen (Split)": "123456789 + 987654321 = 1111111110",
+    }
+    preset_dd = mo.ui.dropdown(
+        options=list(PRESETS.keys()),
+        value="Reihenfolge & Bank (Standard)",
+        label="Beispieltext",
     )
-    merges_slider = mo.ui.slider(0, 25, value=8, label="BPE-Merge-Schritte")
-    mo.vstack([text_in, merges_slider])
-    return merges_slider, text_in
+    split_digits = mo.ui.checkbox(value=True, label="Ziffern einzeln halten (wie Qwen3)")
+    get_step, set_step = mo.state(8)
+    return PRESETS, get_step, preset_dd, set_step, split_digits
+
+
+@app.cell
+def _(PRESETS, mo, preset_dd, split_digits):
+    text_in = mo.ui.text_area(value=PRESETS[preset_dd.value], label="Eigener Text")
+    mo.vstack([mo.hstack([preset_dd, split_digits]), text_in])
+    return (text_in,)
+
+
+@app.cell
+def _(get_step, mo, set_step, split_digits, text_in):
+    import re
+    from collections import Counter
+
+    def run_bpe(text: str, max_steps: int, keep_digits_single: bool):
+        pat = (
+            r" ?[^\\W\\d_]+|[0-9]| ?[^\\s\\w]+|\\s+"
+            if keep_digits_single
+            else r" ?[^\\W\\d_]+| ?[0-9]+| ?[^\\s\\w]+|\\s+"
+        )
+        raw_chunks = re.findall(pat, text)
+        seqs = [
+            (keep_digits_single and len(ch) == 1 and ch.isdigit(), list(ch))
+            for ch in raw_chunks
+        ]
+        merges = []
+        for step in range(max_steps):
+            pair_counts = Counter()
+            for locked, tok_list in seqs:
+                if locked:
+                    continue
+                for i in range(len(tok_list) - 1):
+                    pair_counts[(tok_list[i], tok_list[i + 1])] += 1
+            if not pair_counts:
+                break
+            best_pair, best_count = pair_counts.most_common(1)[0]
+            if best_count < 2:
+                break
+            merged = best_pair[0] + best_pair[1]
+            merges.append((step + 1, best_pair[0], best_pair[1], merged, best_count))
+            new_seqs = []
+            for locked, tok_list in seqs:
+                if locked:
+                    new_seqs.append((True, tok_list))
+                    continue
+                out = []
+                i = 0
+                while i < len(tok_list):
+                    if i < len(tok_list) - 1 and (tok_list[i], tok_list[i + 1]) == best_pair:
+                        out.append(merged)
+                        i += 2
+                    else:
+                        out.append(tok_list[i])
+                        i += 1
+                new_seqs.append((False, out))
+            seqs = new_seqs
+        flat = [tok for _, tok_list in seqs for tok in tok_list]
+        return flat, merges
+
+    text = text_in.value or ""
+    _, full_merges = run_bpe(text, 35, split_digits.value)
+    max_m = len(full_merges)
+    cur_step = max(0, min(get_step(), max_m))
+
+    btn_start = mo.ui.button(label="⏮ 0", on_click=lambda _: set_step(0))
+    btn_prev = mo.ui.button(label="◀ −1", on_click=lambda _: set_step(max(0, cur_step - 1)))
+    btn_next = mo.ui.button(label="▶ +1", on_click=lambda _: set_step(min(max_m, cur_step + 1)))
+    btn_end = mo.ui.button(label="⏭ Ende", on_click=lambda _: set_step(max_m))
+    merges_slider = mo.ui.slider(
+        0,
+        max(1, max_m),
+        value=cur_step,
+        label=f"BPE-Merge-Schritte ({cur_step} / {max_m})",
+        on_change=lambda v: set_step(int(v)),
+    )
+
+    flat, merges = run_bpe(text, cur_step, split_digits.value)
+    fmt_tok = lambda s: s.replace(" ", "·").replace("\\n", "↵")
+    chips_md = " ".join(f"`{fmt_tok(t)}`" for t in flat)
+    merges_md = (
+        "\\n".join(
+            f"- **#{s}:** `{fmt_tok(a)}` + `{fmt_tok(b)}` → `{fmt_tok(m)}` ({c}×)"
+            for s, a, b, m, c in merges
+        )
+        if merges
+        else "_Noch keine Verschmelzungen (Regler nach rechts schieben oder „▶ +1“ klicken)._"
+    )
+    saved = round((1 - len(flat) / max(len(text), 1)) * 100) if text else 0
+    mo.vstack(
+        [
+            mo.hstack([merges_slider, btn_start, btn_prev, btn_next, btn_end]),
+            mo.md(
+                f"### Sichtbarer Output · BPE-Ergebnis\\n\\n"
+                f"- **Einzelzeichen:** {len(text)} → **BPE-Tokens:** {len(flat)} (**−{saved} %**)\\n"
+                f"- **Token-Chips (`·` = Leerzeichen):** {chips_md}\\n\\n"
+                f"**Angewandte Merge-Schritte ({len(merges)} / {max_m}):**\\n{merges_md}"
+            ),
+        ]
+    )
+    return
 
 
 if __name__ == "__main__":

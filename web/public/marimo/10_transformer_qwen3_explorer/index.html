@@ -18,7 +18,7 @@
     .tab-btn { padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface);
       color: var(--heading); font-weight: 600; font-size: 11.8px; cursor: pointer; }
     .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .grid { display: grid; grid-template-columns: 270px 1fr; gap: 11px; align-items: start; }
+    .grid { display: grid; grid-template-columns: 280px 1fr; gap: 11px; align-items: start; }
     @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; }
     .control { margin-bottom: 8px; }
@@ -26,15 +26,10 @@
     select { width: 100%; padding: 5px 6px; border: 1px solid var(--border); border-radius: 5px; background: #fff;
       color: var(--heading); font-size: 11.2px; font-weight: 600; }
     input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; margin: 2px 0; }
-    .btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 6px; }
-    .mini-btn { padding: 4px 5px; border: 1px solid var(--border); border-radius: 5px; background: #fff;
-      color: var(--heading); font-size: 10.4px; font-weight: 600; cursor: pointer; }
+    .btn-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 6px; }
+    .mini-btn { padding: 4px 4px; border: 1px solid var(--border); border-radius: 5px; background: #fff;
+      color: var(--heading); font-size: 10.0px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .mini-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
-    .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 5px; }
-    .mode-btn { padding: 3.5px 6px; border: 1px solid var(--border); border-radius: 5px; background: #fff;
-      color: var(--heading); font-size: 10.6px; font-weight: 600; cursor: pointer; }
-    .mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .tab-intro { margin: 0 0 7px; font-size: 12px; color: var(--heading); }
     .sample-btn { width: 100%; padding: 5px 8px; border: none; border-radius: 6px; background: var(--teal);
       color: #fff; font-weight: 700; font-size: 11.4px; cursor: pointer; margin-top: 2px; }
     .sample-btn:hover { background: #216154; }
@@ -75,43 +70,45 @@
       font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.3px; line-height: 1.48; white-space: pre; }
     .note { margin-top: 6px; font-size: 10.6px; color: var(--muted); }
 
-    /* Compact Slidev embed mode (fits 274px iframe with zero clipping across all 3 tabs) */
-    body.slide-embed { padding: 2px 5px; font-size: 8.6px; line-height: 1.25; overflow: hidden; }
-    body.slide-embed .intro, body.slide-embed .tab-intro, body.slide-embed .note, body.slide-embed #tab-code-btn, body.slide-embed .metrics { display: none !important; }
-    body.slide-embed .mode-row { gap: 3px; margin-bottom: 3px; }
-    body.slide-embed .mode-btn { padding: 1.5px 4px; font-size: 7.6px; }
-    body.slide-embed .tabs { gap: 4px; margin-bottom: 3px; padding-bottom: 2px; }
-    body.slide-embed .tab-btn { padding: 2px 7px; font-size: 8.2px; }
-    body.slide-embed .grid { grid-template-columns: 224px 1fr; gap: 6px; }
-    body.slide-embed .panel { padding: 4px 6px; }
-    body.slide-embed .control { margin-bottom: 3px; }
-    body.slide-embed .control label { font-size: 8.0px; margin-bottom: 0; }
-    body.slide-embed input[type="range"] { margin: 1px 0; height: 11px; }
-    body.slide-embed select { padding: 1.5px 4px; font-size: 8.0px; }
-    body.slide-embed .btn-row { gap: 3px; margin-bottom: 3px; }
-    body.slide-embed .mini-btn { padding: 1.5px 3px; font-size: 7.6px; }
-    body.slide-embed .sample-btn { padding: 2.5px 5px; font-size: 8.0px; margin-top: 1px; }
-    body.slide-embed .sample-out { margin-top: 3px; padding: 2px 5px; font-size: 7.6px; line-height: 1.2; }
-    body.slide-embed .plot-wrap { padding: 4px 6px; }
-    body.slide-embed .prompt-box { padding: 2.5px 5px; font-size: 7.9px; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    body.slide-embed .bar-row { grid-template-columns: 82px 1fr 38px; gap: 4px; margin-bottom: 2px; font-size: 7.9px; }
-    body.slide-embed .bar-track { height: 8px; }
-    body.slide-embed .pct { font-size: 7.6px; }
-    body.slide-embed .legend { margin-top: 3px; font-size: 7.3px; gap: 8px; }
-    body.slide-embed .tok-section { margin-bottom: 4px; padding: 3px 6px; }
-    body.slide-embed .tok-head { font-size: 8.2px; margin-bottom: 2px; }
-    body.slide-embed .chip-wrap { gap: 2.5px; margin-top: 2px; max-height: 82px; overflow: hidden; }
-    body.slide-embed .chip { padding: 0.5px 3.5px; font-size: 7.5px; line-height: 1.25; }
+    /* Slidev embed mode tuned for full 336px .ml-demo-iframe height */
+    body.slide-embed { padding: 6px 8px; font-size: 10.6px; line-height: 1.32; overflow: hidden; }
+    body.slide-embed .intro, body.slide-embed .note, body.slide-embed #tab-code-btn { display: none !important; }
+    body.slide-embed .tabs { gap: 5px; margin-bottom: 6px; padding-bottom: 4px; }
+    body.slide-embed .tab-btn { padding: 3px 9px; font-size: 10.2px; }
+    body.slide-embed .grid { grid-template-columns: 266px 1fr; gap: 9px; }
+    body.slide-embed .panel { padding: 6px 8px; }
+    body.slide-embed .control { margin-bottom: 5px; }
+    body.slide-embed .control label { font-size: 9.8px; margin-bottom: 1px; }
+    body.slide-embed input[type="range"] { margin: 1px 0; height: 13px; }
+    body.slide-embed select { padding: 3px 5px; font-size: 9.8px; }
+    body.slide-embed .btn-row { gap: 3px; margin-bottom: 4px; }
+    body.slide-embed .mini-btn { padding: 2.5px 3px; font-size: 8.9px; }
+    body.slide-embed .sample-btn { padding: 4px 6px; font-size: 10.0px; margin-top: 2px; }
+    body.slide-embed .sample-out { margin-top: 4px; padding: 3.5px 6px; font-size: 9.3px; line-height: 1.25; }
+    body.slide-embed .metrics { margin-top: 4px; gap: 4px; }
+    body.slide-embed .metric { padding: 2.5px 6px; }
+    body.slide-embed .metric-lbl { font-size: 7.6px; }
+    body.slide-embed .metric-val { font-size: 10.4px; }
+    body.slide-embed .plot-wrap { padding: 6px 8px; }
+    body.slide-embed .prompt-box { padding: 3.5px 6px; font-size: 9.8px; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    body.slide-embed .bar-row { grid-template-columns: 96px 1fr 44px; gap: 5px; margin-bottom: 3.5px; font-size: 9.8px; }
+    body.slide-embed .bar-track { height: 11px; }
+    body.slide-embed .pct { font-size: 9.4px; }
+    body.slide-embed .legend { margin-top: 5px; font-size: 8.9px; gap: 10px; }
+    body.slide-embed .tok-section { margin-bottom: 6px; padding: 5px 8px; }
+    body.slide-embed .tok-head { font-size: 10.0px; margin-bottom: 3px; }
+    body.slide-embed .chip-wrap { gap: 3px; margin-top: 3px; max-height: 112px; overflow: hidden; }
+    body.slide-embed .chip { padding: 1.5px 5px; font-size: 9.2px; line-height: 1.28; }
   </style>
 </head>
 <body>
-  <p class="intro"><strong>Worum geht es?</strong> Dieser Explorer nutzt die <strong>echten, aus <code>Qwen/Qwen3-0.6B-Base</code> exportierten Logits, Token-Zerlegungen und Self-Attention-Matrizen</strong> unserer 7 Weltliteratur-Klassiker plus Kontrollsatz. Verstellen Sie Temperatur <em>T</em> und Top-<em>p</em> live, vergleichen Sie Tokenizer oder klicken Sie einzelne Wörter im Satz an.</p>
+  <p class="intro"><strong>Worum geht es?</strong> Dieser Explorer nutzt die <strong>echten, aus <code>Qwen/Qwen3-0.6B-Base</code> exportierten Logits, Token-Zerlegungen und Self-Attention-Matrizen</strong> unserer 7 Weltliteratur-Klassiker plus Kontrollsatz. Verstellen Sie Temperatur <em>T</em> (ab <code>0,00</code> Greedy) und Top-<em>p</em> live, vergleichen Sie Tokenizer oder klicken Sie einzelne Wörter im Satz an.</p>
 
   <div class="tabs">
-    <button id="tab-dec-btn" class="tab-btn active" type="button">1. Next-Token, Temperatur &amp; Top-p / Top-k</button>
+    <button id="tab-dec-btn" class="tab-btn active" type="button">1. Next-Token, Temperatur &amp; Top-p</button>
     <button id="tab-tok-btn" class="tab-btn" type="button">2. BPE-Tokenizer (GPT-2 vs. Qwen3)</button>
     <button id="tab-att-btn" class="tab-btn" type="button">3. Self-Attention (Klick-Röntgenbild)</button>
-    <button id="tab-code-btn" class="tab-btn" type="button">4. PyTorch-Code (Qwen3-0.6B)</button>
+    <button id="tab-code-btn" class="tab-btn" type="button">PyTorch-Code (Qwen3-0.6B)</button>
   </div>
 
   <!-- TAB 1: DECODING -->
@@ -123,23 +120,17 @@
       </div>
       <div class="control">
         <label for="temp-sl"><span>Temperatur <em>T</em></span><span id="temp-val">1,00</span></label>
-        <input id="temp-sl" type="range" min="0.10" max="2.00" step="0.05" value="1.00" />
+        <input id="temp-sl" type="range" min="0.00" max="2.00" step="0.05" value="1.00" />
       </div>
       <div class="control">
-        <label><span>Filter-Strategie umschalten</span></label>
-        <div class="mode-row">
-          <button id="mode-topp" class="mode-btn active" type="button">Top-<em>p</em> (p=0,85)</button>
-          <button id="mode-topk" class="mode-btn" type="button">Top-<em>k</em> (k=5)</button>
-        </div>
-      </div>
-      <div class="control">
-        <label for="topp-sl"><span id="filter-lbl">Top-<em>p</em> (Nucleus-Schwelle)</span><span id="topp-val">0,85</span></label>
-        <input id="topp-sl" type="range" min="0.50" max="1.00" step="0.05" value="0.85" />
+        <label for="topp-sl"><span>Top-<em>p</em> (Nucleus-Schwelle)</span><span id="topp-val">0,85</span></label>
+        <input id="topp-sl" type="range" min="0.10" max="1.00" step="0.05" value="0.85" />
       </div>
       <div class="btn-row">
+        <button class="mini-btn" type="button" data-t="0.00" data-p="0.85">Greedy (0)</button>
         <button class="mini-btn" type="button" data-t="0.20" data-p="0.85">Fokus (0,2)</button>
         <button class="mini-btn" type="button" data-t="1.00" data-p="0.85">Standard</button>
-        <button class="mini-btn" type="button" data-t="1.65" data-p="0.95">Kreativ (1,65)</button>
+        <button class="mini-btn" type="button" data-t="1.65" data-p="0.95">Kreativ</button>
       </div>
       <button id="draw-btn" class="sample-btn" type="button">Nächstes Token ziehen (Sampling)</button>
       <div id="sample-out" class="sample-out">Klicken Sie auf „Nächstes Token ziehen“, um aus der aktiven Top-<em>p</em>-Verteilung zu würfeln.</div>
@@ -153,15 +144,14 @@
       <div id="dec-bars"></div>
       <div class="legend">
         <span><strong style="color:#2c7a6b;">■</strong> Wahrscheinlichstes Token</span>
-        <span id="leg-kept"><strong style="color:#2c5f76;">■</strong> Im Top-<em>p</em>-Kern enthalten</span>
-        <span id="leg-pruned"><strong style="color:#94a3b8;">■</strong> Durch Top-<em>p</em> abgeschnitten</span>
+        <span><strong style="color:#2c5f76;">■</strong> Im Top-<em>p</em>-Kern enthalten</span>
+        <span><strong style="color:#94a3b8;">■</strong> Durch Top-<em>p</em> abgeschnitten</span>
       </div>
     </div>
   </div>
 
   <!-- TAB 2: TOKENIZER -->
   <div id="view-tok" class="hidden">
-    <p class="tab-intro"><strong>Was lernen Sie hier?</strong> Vergleichen Sie direkt, wie das ältere englisch-zentrierte <code>GPT-2</code>-Vokabular (<code>50.257</code>) und das moderne mehrsprachige <code>Qwen3</code>-Vokabular (<code>151.936</code>) denselben Satz in Subword-Chips zerlegen.</p>
     <div class="panel" style="margin-bottom:7px;">
       <div class="control" style="margin-bottom:0;">
         <label for="tok-sel"><span>Satz auswählen (direkter Vergleich GPT-2 vs. Qwen3)</span></label>
@@ -179,9 +169,7 @@
   </div>
 
   <!-- TAB 3: ATTENTION -->
-  <div id="view-att" class="hidden">
-    <p class="tab-intro"><strong>Was lernen Sie hier?</strong> Klicken Sie links ein beliebiges Wort (Query) an, um live zu sehen, wie stark es dank kausaler Maske ausschließlich auf frühere Schlüsselwörter (Keys) in der ausgewählten Transformer-Schicht blickt.</p>
-    <div class="grid">
+  <div id="view-att" class="grid hidden">
     <div class="panel">
       <div class="control">
         <label for="att-sel"><span>Beispielsatz (echte Qwen3-Attention)</span></label>
@@ -197,9 +185,8 @@
       <div id="att-head" class="prompt-box"></div>
       <div id="att-bars"></div>
       <div class="legend">
-        <span>Kausale Maske: Das gewählte Token darf nur auf sich selbst und frühere Wörter schauen (Zukunft = ausgeblendet). Schicht &amp; Kopf sind 1-basiert gezählt (PyTorch-Code nutzt 0-basierte Indizes <code>layer-1</code>, <code>head-1</code>).</span>
+        <span>Kausale Maske: Das gewählte Token darf nur auf sich selbst und frühere Tokens schauen (nachfolgende Tokens = ausmaskiert).</span>
       </div>
-    </div>
     </div>
   </div>
 
@@ -219,7 +206,10 @@ model = AutoModelForCausalLM.from_pretrained(
     model_id, dtype=torch.float32, attn_implementation="eager"
 ).to(device).eval()
 
-prompt = "Am ersten Tag im neuen Job war ich so nervös, daß ich aus Versehen meinen Kaffee über den"
+prompt = (
+    "Am ersten Tag im neuen Job war ich so nervös, "
+    "daß ich aus Versehen meinen Kaffee über den"
+)
 inputs = tok(prompt, return_tensors="pt").to(device)
 with torch.no_grad():
     out = model(**inputs, output_attentions=True)
@@ -231,11 +221,12 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
     print(f"{tok.decode([tid])!r:14s} -> {p*100:5.1f} %")</div>
   </div>
 
-  <p class="note">Transparente Datengrundlage: Exakte Tokens, Logits und Attention-Matrizen vorab auf <code>Qwen/Qwen3-0.6B-Base</code> (Apache 2.0) berechnet; die Softmax- und Top-<em>p</em>-Neuberechnung bei Reglerbewegung erfolgt mathematisch exakt im Browser.</p>
+  <p class="note">Transparente Datengrundlage: Exakte Tokens, Top-12-Logits und Attention-Matrizen vorab auf <code>Qwen/Qwen3-0.6B-Base</code> (Apache 2.0) berechnet; die Softmax- und Top-<em>p</em>-Neuberechnung im Browser nutzt die echten Top-12-Logits samt Restvokabular-Näherung (exakt bei <em>T</em> = 1,0 und <em>T</em> = 0,0 Greedy).</p>
 
   <script>
     const DATA = {"sentences":[{"id":"kafka_verwandlung","lang":"DE","label":"DE: Die Verwandlung (Franz Kafka (1915))","prompt":"Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren","expected":"Ungeziefer","category":"classic","gpt2_n":42,"gpt4o_n":28,"qwen3_n":33,"gpt2_tokens":["Al","s"," Greg","or"," Sam","sa"," e","ines"," Morg","ens"," a","us"," un","ru","h","igen"," Tr","ä","umen"," er","w","ach","te",","," f","and"," er"," s","ich"," in"," se","inem"," Bett"," z","u"," e","inem"," un","ge","he","ue","ren"],"qwen3_tokens":["Als"," Greg","or"," S","ams","a"," eines"," Morg","ens"," aus"," un","ru","h","igen"," Tr","ä","umen"," erw","achte",","," f","and"," er"," sich"," in"," seinem"," Bett"," zu"," einem"," unge","he","uer","en"],"entropy_t1":7.609,"tail_logit":14.6913,"m_tail":500,"top":[{"t":",","l":18.5927,"p1":0.062433},{"t":" Zust","l":18.5892,"p1":0.062221},{"t":" Sch","l":18.1871,"p1":0.041618},{"t":" und","l":17.9903,"p1":0.034182},{"t":" Gesch","l":17.807,"p1":0.028459},{"t":" An","l":17.6759,"p1":0.024962},{"t":" Ger","l":17.6693,"p1":0.024798},{"t":" Ges","l":17.449,"p1":0.019894},{"t":" Ver","l":17.4242,"p1":0.019406},{"t":" Scho","l":17.3171,"p1":0.017437},{"t":" Bild","l":17.2924,"p1":0.017011},{"t":" M","l":17.268,"p1":0.016601}]},{"id":"kafka_prozess","lang":"DE","label":"DE: Der Proceß (Franz Kafka (1925))","prompt":"Jemand mußte Josef K. verleumdet haben, denn ohne daß er etwas Böses getan hätte, wurde er eines Morgens","expected":"verhaftet","category":"classic","gpt2_n":44,"gpt4o_n":28,"qwen3_n":31,"gpt2_tokens":["J","em","and"," mu","ß","te"," Jose","f"," K","."," ver","le","um","det"," ha","ben",","," d","enn"," oh","ne"," da","ß"," er"," et","was"," B","ö","ses"," get","an"," h","ä","t","te",","," w","urd","e"," er"," e","ines"," Morg","ens"],"qwen3_tokens":["J","emand"," mu","ß","te"," Josef"," K","."," ver","le","um","det"," haben",","," denn"," ohne"," daß"," er"," etwas"," B","ö","ses"," get","an"," hätte",","," wurde"," er"," eines"," Morg","ens"],"entropy_t1":7.342,"tail_logit":15.4834,"m_tail":500,"top":[{"t":" in","l":19.8435,"p1":0.095123},{"t":" von","l":19.6446,"p1":0.077966},{"t":" zu","l":18.768,"p1":0.032449},{"t":" nicht","l":18.5589,"p1":0.026325},{"t":",","l":18.4343,"p1":0.023241},{"t":" im","l":18.3683,"p1":0.021756},{"t":" aus","l":18.3224,"p1":0.020781},{"t":" vom","l":18.2563,"p1":0.019452},{"t":" am","l":18.2395,"p1":0.019128},{"t":" auf","l":18.2388,"p1":0.019115},{"t":" um","l":18.2347,"p1":0.019035},{"t":" tot","l":18.1745,"p1":0.017925}]},{"id":"goethe_faust","lang":"DE","label":"DE: Faust I (J. W. von Goethe (1808))","prompt":"Habe nun, ach! Philosophie, Juristerei und Medizin, und leider auch","expected":"Theologie","category":"classic","gpt2_n":25,"gpt4o_n":18,"qwen3_n":20,"gpt2_tokens":["H","abe"," nun",","," a","ch","!"," Philos","oph","ie",","," Jur","ist","ere","i"," und"," Med","iz","in",","," und"," le","ider"," a","uch"],"qwen3_tokens":["H","abe"," nun",","," ach","!"," Philosoph","ie",","," Jur","ist","ere","i"," und"," Med","izin",","," und"," leider"," auch"],"entropy_t1":8.701,"tail_logit":14.5012,"m_tail":500,"top":[{"t":" das","l":18.0404,"p1":0.0494},{"t":" die","l":17.9901,"p1":0.046977},{"t":" Psych","l":17.558,"p1":0.030496},{"t":" ein","l":17.4888,"p1":0.028458},{"t":" nicht","l":17.2104,"p1":0.021542},{"t":" W","l":17.128,"p1":0.019837},{"t":" Kunst","l":16.8808,"p1":0.015492},{"t":" eine","l":16.8226,"p1":0.014617},{"t":" der","l":16.8065,"p1":0.014383},{"t":" Philosoph","l":16.7725,"p1":0.013902},{"t":" Phys","l":16.7714,"p1":0.013887},{"t":" K","l":16.7647,"p1":0.013795}]},{"id":"shakespeare_hamlet","lang":"EN","label":"EN: Hamlet (William Shakespeare (~1600))","prompt":"To be, or not to be, that is the","expected":"question","category":"classic","gpt2_n":11,"gpt4o_n":11,"qwen3_n":11,"gpt2_tokens":["To"," be",","," or"," not"," to"," be",","," that"," is"," the"],"qwen3_tokens":["To"," be",","," or"," not"," to"," be",","," that"," is"," the"],"entropy_t1":0.352,"tail_logit":13.6787,"m_tail":500,"top":[{"t":" question","l":24.5074,"p1":0.970746},{"t":" essence","l":19.5868,"p1":0.007081},{"t":" rub","l":18.6472,"p1":0.002767},{"t":" trouble","l":18.5527,"p1":0.002518},{"t":" real","l":18.2619,"p1":0.001882},{"t":"\n","l":18.1631,"p1":0.001705},{"t":" nature","l":17.4899,"p1":0.00087},{"t":" matter","l":17.4795,"p1":0.000861},{"t":" thing","l":17.1694,"p1":0.000631},{"t":" fun","l":16.8941,"p1":0.000479},{"t":" mind","l":16.7648,"p1":0.000421},{"t":" beauty","l":16.7569,"p1":0.000418}]},{"id":"dickens_two_cities","lang":"EN","label":"EN: A Tale of Two Cities (Charles Dickens (1859))","prompt":"It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of","expected":"foolishness","category":"classic","gpt2_n":26,"gpt4o_n":26,"qwen3_n":26,"gpt2_tokens":["It"," was"," the"," best"," of"," times",","," it"," was"," the"," worst"," of"," times",","," it"," was"," the"," age"," of"," wisdom",","," it"," was"," the"," age"," of"],"qwen3_tokens":["It"," was"," the"," best"," of"," times",","," it"," was"," the"," worst"," of"," times",","," it"," was"," the"," age"," of"," wisdom",","," it"," was"," the"," age"," of"],"entropy_t1":0.71,"tail_logit":12.9807,"m_tail":500,"top":[{"t":" foolish","l":23.3878,"p1":0.914754},{"t":" ignorance","l":20.4421,"p1":0.048085},{"t":" illusion","l":19.016,"p1":0.011552},{"t":" folly","l":17.4537,"p1":0.002422},{"t":" hope","l":17.084,"p1":0.001673},{"t":" knowledge","l":16.9499,"p1":0.001463},{"t":" vanity","l":16.9091,"p1":0.001405},{"t":" rash","l":16.7371,"p1":0.001183},{"t":" superst","l":16.73,"p1":0.001175},{"t":" fancy","l":16.5139,"p1":0.000946},{"t":" fear","l":16.4046,"p1":0.000848},{"t":" science","l":16.1728,"p1":0.000673}]},{"id":"cervantes_quijote","lang":"ES","label":"ES: Don Quijote (Miguel de Cervantes (1605))","prompt":"En un lugar de la Mancha, de cuyo nombre no quiero","expected":"acordarme","category":"classic","gpt2_n":20,"gpt4o_n":12,"qwen3_n":14,"gpt2_tokens":["En"," un"," l","ugar"," de"," la"," Man","cha",","," de"," c","uy","o"," n","omb","re"," no"," qu","ier","o"],"qwen3_tokens":["En"," un"," lugar"," de"," la"," Man","cha",","," de"," c","uyo"," nombre"," no"," quiero"],"entropy_t1":5.743,"tail_logit":13.2091,"m_tail":500,"top":[{"t":" hablar","l":19.192,"p1":0.334832},{"t":" saber","l":17.1781,"p1":0.044691},{"t":" decir","l":17.0027,"p1":0.037499},{"t":" hab","l":16.5171,"p1":0.023075},{"t":" d","l":16.4625,"p1":0.021849},{"t":" que","l":16.4366,"p1":0.021289},{"t":" hacer","l":16.4026,"p1":0.020578},{"t":" a","l":16.3449,"p1":0.019425},{"t":" record","l":16.0374,"p1":0.014282},{"t":" inform","l":16.0321,"p1":0.014208},{"t":" des","l":15.9601,"p1":0.013221},{"t":" ser","l":15.9359,"p1":0.012904}]},{"id":"three_kingdoms","lang":"Chin.","label":"Chin.: Die Geschichte der Drei Reiche (Luo Guanzhong (14. Jh.))","prompt":"话说天下大势，分久必合，合久必","expected":"分","category":"classic","gpt2_n":30,"gpt4o_n":14,"qwen3_n":13,"gpt2_tokens":["<e8af>","<9d>","<e8af>","<b4>","天","<e4b8>","<8b>","大","<e58a>","<bf>","<ef>","<bc>","<8c>","<e588>","<86>","<e4b9>","<85>","<e5bf>","<85>","<e590>","<88>","<ef>","<bc>","<8c>","<e590>","<88>","<e4b9>","<85>","<e5bf>","<85>"],"qwen3_tokens":["话说","天下","大","势","，","分","久","必","合","，","合","久","必"],"entropy_t1":0.169,"tail_logit":13.7776,"m_tail":500,"top":[{"t":"分","l":26.9558,"p1":0.983447},{"t":"散","l":22.1962,"p1":0.008427},{"t":"决","l":20.7398,"p1":0.001964},{"t":"离","l":20.4873,"p1":0.001526},{"t":"分离","l":20.1249,"p1":0.001062},{"t":" 分","l":20.0531,"p1":0.000988},{"t":"开","l":19.1324,"p1":0.000394},{"t":"败","l":19.0359,"p1":0.000357},{"t":"裂","l":18.8411,"p1":0.000294},{"t":"支","l":18.6813,"p1":0.000251},{"t":"析","l":18.401,"p1":0.000189},{"t":"分开","l":18.2978,"p1":0.000171}]},{"id":"control_kaffee","lang":"DE","label":"DE: Neuer Alltagssatz (nicht memorierbar) (Kontrollsatz (offen))","prompt":"Am ersten Tag im neuen Job war ich so nervös, daß ich aus Versehen meinen Kaffee über den","expected":"(offen: Laptop / Tisch / Chef ...)","category":"control","gpt2_n":34,"gpt4o_n":21,"qwen3_n":23,"gpt2_tokens":["Am"," er","sten"," Tag"," im"," ne","u","en"," Job"," war"," ","ich"," so"," nerv","ö","s",","," da","ß"," ","ich"," a","us"," Verse","hen"," me","inen"," K","aff","ee","<20c3>","<bc>","ber"," den"],"qwen3_tokens":["Am"," ersten"," Tag"," im"," neuen"," Job"," war"," ich"," so"," nerv","ös",","," daß"," ich"," aus"," Ver","sehen"," meinen"," K","aff","ee"," über"," den"],"entropy_t1":6.272,"tail_logit":13.199,"m_tail":500,"top":[{"t":" T","l":19.1136,"p1":0.343339},{"t":" K","l":16.8451,"p1":0.035523},{"t":" Sch","l":16.5294,"p1":0.025907},{"t":" gan","l":16.5017,"p1":0.025199},{"t":" St","l":16.1867,"p1":0.018391},{"t":" Kop","l":15.9894,"p1":0.015097},{"t":" Bod","l":15.9753,"p1":0.014886},{"t":" Weg","l":15.9016,"p1":0.013828},{"t":" Fl","l":15.8356,"p1":0.012945},{"t":" Sp","l":15.7155,"p1":0.01148},{"t":" Be","l":15.6124,"p1":0.010355},{"t":" Arm","l":15.5354,"p1":0.009588}]}],"probes":[{"id":"bank_fluss","title":"Mehrdeutigkeit: Bank am Fluß","layer":20,"head":13,"tokens":["Die"," Bank"," am"," Flu","ß"," war"," m","orsch",","," des","halb"," set","z","ten"," wir"," uns"," nicht"," auf"," sie","."],"mat":[[1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.8014,0.1986,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9438,0.0344,0.0218,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.881,0.0148,0.0109,0.0934,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.7125,0.0839,0.0918,0.0629,0.0489,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.2067,0.3424,0.0555,0.0052,0.0119,0.3783,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.5654,0.0898,0.0312,0.0079,0.0124,0.1894,0.104,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.4723,0.0819,0.0579,0.0062,0.0077,0.1298,0.0228,0.2214,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.2423,0.1241,0.0765,0.024,0.0138,0.161,0.0311,0.2977,0.0296,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.6511,0.0211,0.0164,0.0241,0.0171,0.0207,0.0253,0.081,0.033,0.1103,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.416,0.1962,0.0517,0.0175,0.0102,0.1788,0.0224,0.0281,0.0227,0.0147,0.0415,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.7493,0.1486,0.017,0.0029,0.0017,0.0471,0.0109,0.0027,0.0068,0.0016,0.0022,0.0092,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.867,0.0671,0.0081,0.0011,0.001,0.022,0.0072,0.0021,0.0069,0.001,0.0022,0.0083,0.0062,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.6745,0.2061,0.0248,0.0028,0.0039,0.0291,0.0066,0.0051,0.0087,0.0021,0.0028,0.0104,0.0051,0.0179,0.0,0.0,0.0,0.0,0.0,0.0],[0.4737,0.0636,0.0494,0.0046,0.0058,0.0395,0.011,0.0059,0.0173,0.0145,0.0201,0.0329,0.031,0.0465,0.1843,0.0,0.0,0.0,0.0,0.0],[0.4772,0.0366,0.0439,0.0032,0.0089,0.0252,0.0088,0.0075,0.0183,0.0218,0.0153,0.0223,0.0179,0.0278,0.0926,0.1727,0.0,0.0,0.0,0.0],[0.2521,0.0561,0.0198,0.0012,0.0031,0.0404,0.0035,0.0078,0.0091,0.0028,0.0073,0.01,0.0209,0.0521,0.1535,0.3162,0.044,0.0,0.0,0.0],[0.3773,0.1566,0.101,0.0084,0.043,0.1013,0.0073,0.0113,0.0295,0.0044,0.0049,0.0051,0.0026,0.0044,0.035,0.0368,0.0302,0.0409,0.0,0.0],[0.364,0.1016,0.0424,0.0016,0.0073,0.0475,0.0067,0.0107,0.0076,0.0101,0.0067,0.0142,0.0135,0.0248,0.0568,0.0534,0.0266,0.0853,0.1193,0.0],[0.2958,0.1435,0.0803,0.007,0.0078,0.0818,0.0087,0.0034,0.0147,0.0116,0.0096,0.0274,0.0071,0.0206,0.1224,0.017,0.021,0.0111,0.0628,0.0464]]},{"id":"bank_kredit","title":"Mehrdeutigkeit: Bank lehnt Kredit ab","layer":8,"head":15,"tokens":["Die"," Bank"," le","h","nte"," den"," K","redit"," ab",","," des","halb"," we","chsel","ten"," wir"," das"," K","onto","."],"mat":[[1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.8531,0.1469,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.6409,0.2589,0.1002,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.8598,0.0496,0.0575,0.0331,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.8626,0.0591,0.012,0.0036,0.0628,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.7832,0.094,0.0279,0.0024,0.044,0.0485,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.8737,0.0678,0.0078,0.0006,0.0037,0.0099,0.0363,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9306,0.0163,0.011,0.0005,0.0039,0.0069,0.0038,0.027,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.6598,0.0292,0.0202,0.0059,0.0163,0.0134,0.0098,0.1988,0.0466,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.3529,0.0788,0.0185,0.0044,0.0214,0.0157,0.0169,0.3294,0.0602,0.1018,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.7771,0.0329,0.0138,0.0009,0.0075,0.0117,0.0131,0.0373,0.0155,0.0506,0.0397,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0918,0.3011,0.0319,0.0032,0.0351,0.0222,0.0265,0.197,0.0737,0.1709,0.0234,0.0232,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.6057,0.0439,0.0283,0.0015,0.0079,0.0077,0.0246,0.0864,0.0228,0.0627,0.0216,0.0365,0.0504,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.7356,0.0295,0.0084,0.002,0.0118,0.0064,0.0114,0.0571,0.0111,0.0403,0.0233,0.0298,0.0125,0.0205,0.0,0.0,0.0,0.0,0.0,0.0],[0.7135,0.0439,0.006,0.0014,0.0144,0.0093,0.0111,0.0569,0.0124,0.041,0.0159,0.0298,0.0063,0.0126,0.0255,0.0,0.0,0.0,0.0,0.0],[0.4122,0.1368,0.025,0.0006,0.0131,0.0135,0.0227,0.0901,0.0258,0.0893,0.0149,0.0275,0.0158,0.0299,0.0195,0.0633,0.0,0.0,0.0,0.0],[0.6314,0.0422,0.0199,0.0002,0.0058,0.0119,0.0125,0.027,0.0221,0.0764,0.014,0.036,0.0054,0.0063,0.0069,0.0221,0.0598,0.0,0.0,0.0],[0.6932,0.0632,0.0058,0.0001,0.0021,0.0055,0.0105,0.0423,0.0126,0.0225,0.0063,0.0102,0.0022,0.0036,0.0045,0.0073,0.0129,0.0953,0.0,0.0],[0.8143,0.0349,0.0054,0.0005,0.003,0.0025,0.0033,0.0278,0.0077,0.0131,0.0054,0.009,0.0009,0.0019,0.003,0.0039,0.0051,0.0077,0.0507,0.0],[0.1067,0.1615,0.0199,0.0011,0.0097,0.0088,0.0143,0.094,0.0341,0.0672,0.0107,0.0114,0.0043,0.0129,0.0112,0.0363,0.0255,0.0454,0.2664,0.0585]]},{"id":"dickens_parallel","title":"Parallelismus: Dickens (wisdom → foolishness)","layer":20,"head":9,"tokens":["It"," was"," the"," best"," of"," times",","," it"," was"," the"," worst"," of"," times",","," it"," was"," the"," age"," of"," wisdom",","," it"," was"," the"," age"," of"],"mat":[[1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9937,0.0063,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9992,0.0002,0.0006,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9977,0.0001,0.0002,0.002,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9223,0.0022,0.0028,0.0523,0.0205,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.4261,0.0732,0.0438,0.1639,0.0555,0.2374,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0878,0.0619,0.0596,0.5958,0.1415,0.0451,0.0082,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.6812,0.1816,0.0323,0.04,0.0461,0.0155,0.0023,0.0011,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.2898,0.0989,0.1181,0.2654,0.1731,0.0433,0.0047,0.0004,0.0064,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0566,0.0056,0.0144,0.5374,0.3566,0.0256,0.0014,0.0002,0.0007,0.0015,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.8411,0.0004,0.0011,0.0149,0.0202,0.0412,0.0714,0.0028,0.0043,0.0007,0.002,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.8312,0.0002,0.0004,0.0058,0.0027,0.1041,0.0191,0.0044,0.0022,0.0024,0.0219,0.0057,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9022,0.0056,0.0014,0.0034,0.0005,0.0271,0.0197,0.0022,0.0034,0.0018,0.0024,0.0003,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.4911,0.0127,0.0041,0.0174,0.005,0.0132,0.0244,0.0208,0.0436,0.0246,0.1978,0.0165,0.055,0.0738,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9063,0.0061,0.0013,0.0014,0.0012,0.0027,0.0024,0.0024,0.0253,0.0037,0.0164,0.0037,0.0086,0.0107,0.0077,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.6326,0.017,0.0145,0.0097,0.0078,0.0162,0.0075,0.0029,0.0205,0.0284,0.0835,0.0361,0.0598,0.0255,0.0048,0.0331,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.4303,0.0082,0.0074,0.0461,0.0334,0.0304,0.0135,0.0052,0.017,0.0219,0.1829,0.0547,0.0501,0.0281,0.0062,0.0248,0.0399,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9268,0.0001,0.0001,0.0,0.0,0.0119,0.0009,0.0002,0.0007,0.0005,0.0003,0.0001,0.0297,0.0091,0.0041,0.0035,0.0019,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9394,0.0003,0.0001,0.0002,0.0003,0.0162,0.0009,0.0001,0.0001,0.0001,0.0006,0.0007,0.0307,0.0033,0.0007,0.0006,0.0008,0.003,0.0021,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.8432,0.0007,0.0002,0.0002,0.0001,0.0025,0.0007,0.0019,0.0013,0.0005,0.0018,0.0002,0.004,0.0103,0.0405,0.0239,0.0174,0.0121,0.0015,0.0372,0.0,0.0,0.0,0.0,0.0,0.0],[0.3869,0.0021,0.0008,0.0015,0.0002,0.0023,0.0015,0.0026,0.009,0.0025,0.0146,0.0011,0.0087,0.0372,0.0398,0.06,0.0451,0.024,0.0108,0.2567,0.0927,0.0,0.0,0.0,0.0,0.0],[0.8305,0.002,0.0003,0.001,0.0002,0.0011,0.0006,0.0005,0.006,0.001,0.0039,0.0007,0.0013,0.0046,0.0076,0.069,0.0195,0.0248,0.0047,0.0094,0.0076,0.0038,0.0,0.0,0.0,0.0],[0.8696,0.0007,0.0004,0.0016,0.0003,0.0017,0.0006,0.0001,0.001,0.0012,0.0062,0.0021,0.0017,0.0024,0.0011,0.0093,0.0126,0.0233,0.0107,0.039,0.0091,0.0008,0.0044,0.0,0.0,0.0],[0.6139,0.0001,0.0002,0.0124,0.0043,0.0042,0.0005,0.0001,0.0003,0.0007,0.0243,0.0049,0.0011,0.0008,0.0006,0.0028,0.0083,0.1983,0.0367,0.076,0.0069,0.0005,0.0009,0.0012,0.0,0.0],[0.4583,0.0,0.0,0.0,0.0,0.0032,0.0001,0.0,0.0,0.0,0.0001,0.0001,0.0024,0.0007,0.0002,0.0003,0.0004,0.0197,0.0143,0.4836,0.0129,0.001,0.0009,0.0004,0.0012,0.0],[0.0271,0.0,0.0,0.0001,0.0,0.0013,0.0,0.0,0.0,0.0,0.0002,0.0001,0.0011,0.0,0.0,0.0,0.0,0.0053,0.0016,0.961,0.0006,0.0,0.0,0.0,0.0003,0.0011]]},{"id":"kafka_prozess_attn","title":"Fernbezug: Kafka (Der Proceß)","layer":22,"head":8,"tokens":["J","emand"," mu","ß","te"," Josef"," K","."," ver","le","um","det"," haben",","," denn"," ohne"," daß"," er"," etwas"," B","ö","ses"," get","an"," hätte",","," wurde"," er"," eines"," Morg","ens"],"mat":[[1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9351,0.0649,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.98,0.0143,0.0057,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.6838,0.0273,0.0192,0.2696,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.5718,0.0076,0.0034,0.0679,0.3493,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.5259,0.0086,0.0028,0.0597,0.3894,0.0137,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9764,0.0009,0.0001,0.0019,0.0188,0.001,0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.2588,0.0179,0.0266,0.071,0.6192,0.0043,0.0017,0.0006,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.6675,0.0166,0.0161,0.0771,0.2,0.0075,0.0011,0.0041,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9218,0.0031,0.0024,0.0113,0.0514,0.0014,0.0011,0.0014,0.005,0.0011,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9819,0.0005,0.0001,0.0029,0.01,0.0004,0.0004,0.0005,0.0009,0.0011,0.0014,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.041,0.0067,0.0045,0.2214,0.7203,0.0016,0.0013,0.0009,0.0009,0.0003,0.0003,0.0007,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.543,0.005,0.0023,0.022,0.0852,0.0015,0.0074,0.0016,0.002,0.0006,0.0011,0.0092,0.319,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9119,0.0013,0.0002,0.0033,0.0078,0.0001,0.0001,0.0001,0.0002,0.0,0.0,0.0002,0.0083,0.0665,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9681,0.0003,0.0001,0.0004,0.0006,0.0001,0.0002,0.0001,0.0,0.0001,0.0001,0.0001,0.002,0.0088,0.0189,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9012,0.0001,0.0001,0.0003,0.0005,0.0003,0.0003,0.0002,0.0002,0.0004,0.0006,0.0003,0.001,0.0113,0.0103,0.0728,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.8204,0.0001,0.0,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0001,0.0,0.0,0.0003,0.0023,0.0133,0.0961,0.0671,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.8056,0.0003,0.0002,0.0004,0.0008,0.0006,0.0007,0.0002,0.0003,0.0004,0.0013,0.0007,0.0022,0.0053,0.0057,0.0316,0.066,0.0778,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.7025,0.0004,0.0003,0.001,0.0029,0.0008,0.001,0.0006,0.0007,0.0009,0.0016,0.0019,0.0121,0.0066,0.0025,0.0356,0.07,0.1054,0.0531,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9404,0.0003,0.0001,0.0004,0.0008,0.0001,0.0003,0.0001,0.0003,0.0001,0.0003,0.0004,0.0017,0.0066,0.0048,0.0099,0.01,0.0114,0.0086,0.0032,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9952,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0001,0.0002,0.0002,0.0009,0.0006,0.0008,0.0009,0.0009,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.7186,0.0003,0.0002,0.0005,0.0013,0.0004,0.0004,0.0004,0.0005,0.0006,0.0006,0.001,0.0082,0.0085,0.0028,0.0191,0.0773,0.0819,0.0488,0.0031,0.0013,0.0243,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.8354,0.0001,0.0002,0.0011,0.0024,0.0002,0.0,0.0003,0.0002,0.0001,0.0003,0.0005,0.0021,0.0073,0.0018,0.0045,0.0172,0.0477,0.0056,0.0008,0.0023,0.0126,0.0573,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.6658,0.0004,0.0001,0.0024,0.0025,0.0004,0.0004,0.0016,0.0002,0.0002,0.0001,0.0,0.0017,0.0031,0.0155,0.0187,0.1421,0.0918,0.0271,0.0017,0.0012,0.0118,0.0024,0.0089,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.3213,0.0,0.0,0.0002,0.0005,0.0,0.0002,0.0002,0.0001,0.0001,0.0002,0.0007,0.002,0.0036,0.0012,0.0027,0.0061,0.0084,0.0058,0.0024,0.0004,0.0173,0.0079,0.0524,0.5662,0.0,0.0,0.0,0.0,0.0,0.0],[0.6209,0.0002,0.0,0.0012,0.001,0.0,0.0001,0.0002,0.0,0.0,0.0001,0.0003,0.0018,0.023,0.0148,0.0026,0.0214,0.0142,0.0017,0.0001,0.0001,0.0034,0.0001,0.0009,0.0273,0.2644,0.0,0.0,0.0,0.0,0.0],[0.8517,0.0001,0.0,0.0003,0.0005,0.0001,0.0001,0.0001,0.0001,0.0,0.0,0.0,0.0001,0.0007,0.0014,0.0007,0.0006,0.0008,0.0001,0.0002,0.0002,0.0002,0.0003,0.0005,0.0012,0.0046,0.1354,0.0,0.0,0.0,0.0],[0.2713,0.0003,0.0002,0.0017,0.0058,0.0001,0.0001,0.0001,0.0003,0.0001,0.0002,0.0005,0.001,0.0016,0.0011,0.0009,0.0014,0.0016,0.0002,0.0005,0.0005,0.0003,0.0006,0.0015,0.0052,0.0029,0.619,0.0811,0.0,0.0,0.0],[0.8217,0.0002,0.0001,0.0008,0.0015,0.0001,0.0001,0.0002,0.0002,0.0002,0.0002,0.0001,0.0002,0.0017,0.0011,0.0017,0.0013,0.0017,0.0003,0.0002,0.0006,0.0008,0.0005,0.0006,0.002,0.0053,0.1213,0.0247,0.0107,0.0,0.0],[0.9959,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0003,0.0007,0.0016,0.0009,0.0003,0.0],[0.139,0.0001,0.0002,0.0008,0.0035,0.0,0.0,0.0,0.0001,0.0001,0.0002,0.0003,0.0005,0.0007,0.0004,0.0006,0.0011,0.0027,0.0002,0.0002,0.0005,0.0011,0.0012,0.0031,0.0047,0.0019,0.6229,0.1923,0.0045,0.0024,0.0147]]},{"id":"three_kingdoms_attn","title":"Spiegelmuster: Three Kingdoms (分久必合，合久必)","layer":7,"head":12,"tokens":["话说","天下","大","势","，","分","久","必","合","，","合","久","必"],"mat":[[1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.991,0.009,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9915,0.0055,0.003,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9424,0.0017,0.0095,0.0465,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9683,0.0023,0.0018,0.0066,0.0209,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9933,0.0017,0.0005,0.0017,0.0015,0.0014,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.9769,0.0016,0.0019,0.0012,0.0022,0.0006,0.0157,0.0,0.0,0.0,0.0,0.0,0.0],[0.8217,0.0035,0.0007,0.0269,0.0571,0.0237,0.0325,0.0338,0.0,0.0,0.0,0.0,0.0],[0.0904,0.0003,0.0002,0.0014,0.0029,0.0033,0.8783,0.0026,0.0205,0.0,0.0,0.0,0.0],[0.9204,0.0005,0.0006,0.0028,0.0151,0.0232,0.0032,0.0013,0.0022,0.0307,0.0,0.0,0.0],[0.4003,0.0011,0.0001,0.0008,0.0006,0.0015,0.4981,0.0004,0.042,0.0263,0.0289,0.0,0.0],[0.1603,0.0005,0.0047,0.009,0.0033,0.0057,0.1959,0.3422,0.22,0.0181,0.0046,0.0358,0.0],[0.0144,0.0001,0.0,0.0008,0.0004,0.0005,0.0018,0.0085,0.9249,0.0328,0.0007,0.0039,0.0111]]}]};
-    const isEmbed = new URLSearchParams(window.location.search).get("embed") === "1";
+    const embedParam = new URLSearchParams(window.location.search).get("embed");
+    const isEmbed = embedParam === "1" || embedParam === "slide";
     if (isEmbed) document.body.classList.add("slide-embed");
 
     const CHIP_BG = ["#e6f0f5", "#e8f5f1", "#fef3c7", "#ede9fe", "#fce7f3", "#e0f2fe"];
@@ -247,7 +238,6 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
       return r;
     };
 
-    // Tab switching
     const tabs = [
       ["tab-dec-btn", "view-dec"],
       ["tab-tok-btn", "view-tok"],
@@ -263,7 +253,6 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
       });
     });
 
-    // Populate dropdowns
     const decSel = document.getElementById("dec-sel");
     const tokSel = document.getElementById("tok-sel");
     DATA.sentences.forEach((s, idx) => {
@@ -274,58 +263,35 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
       o2.value = idx; o2.textContent = s.label;
       tokSel.appendChild(o2);
     });
-    // Start on open control sentence so Temperature & Top-p immediately shine!
     decSel.value = String(DATA.sentences.length - 1);
-    tokSel.value = "6"; // Three Kingdoms for striking GPT-2 vs Qwen3 contrast
+    tokSel.value = "6";
 
     let currentDist = [];
-    let filterMode = "topp"; // "topp" | "topk"
-    let savedTopP = 0.85;
-    let savedTopK = 5;
-
-    function setFilterMode(mode) {
-      filterMode = mode;
-      document.getElementById("mode-topp").classList.toggle("active", mode === "topp");
-      document.getElementById("mode-topk").classList.toggle("active", mode === "topk");
-      const sl = document.getElementById("topp-sl");
-      if (mode === "topp") {
-        document.getElementById("filter-lbl").innerHTML = "Top-<em>p</em> (Nucleus-Schwelle)";
-        sl.min = "0.50"; sl.max = "1.00"; sl.step = "0.05"; sl.value = String(savedTopP);
-        document.getElementById("leg-kept").innerHTML = '<strong style="color:#2c5f76;">■</strong> Im Top-<em>p</em>-Kern enthalten';
-        document.getElementById("leg-pruned").innerHTML = '<strong style="color:#94a3b8;">■</strong> Durch Top-<em>p</em> abgeschnitten';
-      } else {
-        document.getElementById("filter-lbl").innerHTML = "Top-<em>k</em> (feste Kandidatenzahl)";
-        sl.min = "1"; sl.max = "12"; sl.step = "1"; sl.value = String(savedTopK);
-        document.getElementById("leg-kept").innerHTML = '<strong style="color:#2c5f76;">■</strong> In Top-<em>k</em> enthalten';
-        document.getElementById("leg-pruned").innerHTML = '<strong style="color:#94a3b8;">■</strong> Außerhalb Top-<em>k</em>';
-      }
-      computeDecoding();
-    }
-
-    document.getElementById("mode-topp").addEventListener("click", () => setFilterMode("topp"));
-    document.getElementById("mode-topk").addEventListener("click", () => setFilterMode("topk"));
 
     function computeDecoding() {
       const s = DATA.sentences[Number(decSel.value)];
       const T = Number(document.getElementById("temp-sl").value);
-      const slVal = Number(document.getElementById("topp-sl").value);
-      document.getElementById("temp-val").textContent = fmt(T, 2);
-      if (filterMode === "topp") {
-        savedTopP = slVal;
-        document.getElementById("topp-val").textContent = fmt(slVal, 2);
-      } else {
-        savedTopK = Math.round(slVal);
-        document.getElementById("topp-val").textContent = "k = " + savedTopK;
-      }
+      const topP = Number(document.getElementById("topp-sl").value);
+      document.getElementById("temp-val").textContent = T <= 0.0001 ? "0,00 (Greedy)" : fmt(T, 2);
+      document.getElementById("topp-val").textContent = fmt(topP, 2);
 
-      const topLogits = s.top.map(x => x.l);
-      const scTop = topLogits.map(l => l / Math.max(T, 0.01));
-      const scTail = s.tail_logit / Math.max(T, 0.01);
-      const m = Math.max(...scTop, scTail);
-      const eTop = scTop.map(v => Math.exp(v - m));
-      const eTail = (s.m_tail || 500) * Math.exp(scTail - m);
-      const sumE = eTop.reduce((a, b) => a + b, 0) + eTail;
-      const probs = eTop.map(e => e / sumE);
+      let probs;
+      if (T <= 0.0001) {
+        let bestIdx = 0;
+        for (let i = 1; i < s.top.length; i++) {
+          if (s.top[i].l > s.top[bestIdx].l) bestIdx = i;
+        }
+        probs = s.top.map((_, i) => (i === bestIdx ? 1.0 : 0.0));
+      } else {
+        const topLogits = s.top.map(x => x.l);
+        const scTop = topLogits.map(l => l / T);
+        const scTail = s.tail_logit / T;
+        const m = Math.max(...scTop, scTail);
+        const eTop = scTop.map(v => Math.exp(v - m));
+        const eTail = (s.m_tail || 500) * Math.exp(scTail - m);
+        const sumE = eTop.reduce((a, b) => a + b, 0) + eTail;
+        probs = eTop.map(e => e / sumE);
+      }
 
       const items = s.top.map((x, i) => ({ t: x.t, p: probs[i] }));
       items.sort((a, b) => b.p - a.p);
@@ -333,7 +299,7 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
       let cum = 0;
       let keptCount = 0;
       const marked = items.map((it, i) => {
-        const keep = filterMode === "topp" ? ((i === 0) || (cum < savedTopP)) : (i < savedTopK);
+        const keep = T <= 0.0001 ? (i === 0) : ((i === 0) || (cum < topP));
         cum += it.p;
         if (keep) keptCount += 1;
         return { ...it, keep };
@@ -345,7 +311,7 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
       document.getElementById("m-top1").textContent = fmt(marked[0].p * 100, 1) + " %";
       document.getElementById("m-kept").textContent = keptCount + " / " + marked.length;
 
-      const maxShow = isEmbed ? 6 : 9;
+      const maxShow = isEmbed ? 8 : 9;
       const barsEl = document.getElementById("dec-bars");
       barsEl.innerHTML = "";
       marked.slice(0, maxShow).forEach((it, idx) => {
@@ -367,9 +333,7 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
     document.querySelectorAll(".mini-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.getElementById("temp-sl").value = btn.dataset.t;
-        if (filterMode === "topp") {
-          document.getElementById("topp-sl").value = btn.dataset.p;
-        }
+        document.getElementById("topp-sl").value = btn.dataset.p;
         computeDecoding();
       });
     });
@@ -385,7 +349,6 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
         `Gezogenes Token: <strong style="color:#2c7a6b;font-family:monospace;">${cleanTok(chosen.t)}</strong> (Wahrscheinlichkeit: <strong>${fmt(chosen.p * 100, 1)} %</strong>)`;
     });
 
-    // TAB 2: Tokenizer
     function renderTokenizer() {
       const s = DATA.sentences[Number(tokSel.value)];
       const ratio = (s.gpt2_n / Math.max(1, s.qwen3_n)).toFixed(1).replace(".", ",");
@@ -407,7 +370,6 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
     }
     tokSel.addEventListener("change", renderTokenizer);
 
-    // TAB 3: Attention
     const attSel = document.getElementById("att-sel");
     DATA.probes.forEach((p, idx) => {
       const o = document.createElement("option");
@@ -432,14 +394,14 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
 
       const weights = p.mat[activeQ];
       document.getElementById("att-meta").innerHTML =
-        `<strong>Qwen3-0.6B-Base</strong> · Schicht <strong>${p.layer}</strong>, Kopf <strong>${p.head}</strong> (1-basiert; Query #${activeQ}: <code>${cleanTok(p.tokens[activeQ])}</code>)`;
+        `<strong>Qwen3-0.6B-Base</strong> · Schicht <strong>${p.layer}</strong>, Kopf <strong>${p.head}</strong> (Query #${activeQ}: <code>${cleanTok(p.tokens[activeQ])}</code>)`;
       document.getElementById("att-head").innerHTML =
         `<strong>Wohin schaut „${cleanTok(p.tokens[activeQ])}“?</strong> Stärkste Vorgänger-Tokens (Key):`;
 
       const ranked = weights.slice(0, activeQ + 1)
         .map((w, j) => ({ j, tok: p.tokens[j], w }))
         .sort((a, b) => b.w - a.w);
-      const maxShow = isEmbed ? 5 : 8;
+      const maxShow = isEmbed ? 7 : 8;
       const bars = document.getElementById("att-bars");
       bars.innerHTML = "";
       ranked.slice(0, maxShow).forEach((it, idx) => {
@@ -459,15 +421,10 @@ for p, tid in zip(vals.tolist(), idx.tolist()):
       renderAttention();
     });
 
-    // Initial renders & responsive redraw on resize
     computeDecoding();
     renderTokenizer();
     activeQ = DATA.probes[0].tokens.length - 1;
     renderAttention();
-    window.addEventListener("resize", () => {
-      computeDecoding();
-      renderAttention();
-    });
   </script>
 </body>
 </html>

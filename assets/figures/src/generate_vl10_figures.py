@@ -142,10 +142,11 @@ def fig1_bpe_tokens(data: dict) -> None:
     axk.set_xlim(0, max_x2 * 1.24)
 
     for i, (g2v, q3v) in enumerate(zip(g2_s, q3_s)):
-        axk.text(g2v + 0.6, y2[i] - h2 / 2, f"{g2v}", va="center", ha="left", fontsize=8.1, color="#475569")
+        axk.text(g2v + 0.6, y2[i] - h2 / 2, f"{g2v}", va="center", ha="left", fontsize=8.4, color="#475569")
         ratio = g2v / max(q3v, 1)
-        axk.text(q3v + 0.6, y2[i] + h2 / 2, f"{q3v} ({ratio:.1f}× kompakter)" if ratio >= 1.35 else f"{q3v}",
-                 va="center", ha="left", fontsize=8.1, fontweight="bold" if ratio >= 1.35 else "normal",
+        ratio_de = f"{ratio:.1f}".replace(".", ",")
+        axk.text(q3v + 0.6, y2[i] + h2 / 2, f"{q3v} ({ratio_de}× kompakter)" if ratio >= 1.35 else f"{q3v}",
+                 va="center", ha="left", fontsize=8.4, fontweight="bold" if ratio >= 1.35 else "normal",
                  color=TEAL if ratio >= 1.35 else "#334155")
     axk.legend(loc="lower right", frameon=True, facecolor="#f8fafc", edgecolor="#cbd5e1", fontsize=8.4)
     fig_k.tight_layout()
@@ -197,7 +198,8 @@ def fig1_bpe_tokens(data: dict) -> None:
     for i, (g2v, q3v) in enumerate(zip(g2_s, q3_s)):
         ax2.text(g2v + 0.6, y2[i] - h2 / 2, f"{g2v}", va="center", ha="left", fontsize=7.8, color="#475569")
         ratio = g2v / max(q3v, 1)
-        ax2.text(q3v + 0.6, y2[i] + h2 / 2, f"{q3v} ({ratio:.1f}× kompakter)" if ratio >= 1.35 else f"{q3v}",
+        ratio_de = f"{ratio:.1f}".replace(".", ",")
+        ax2.text(q3v + 0.6, y2[i] + h2 / 2, f"{q3v} ({ratio_de}× kompakter)" if ratio >= 1.35 else f"{q3v}",
                  va="center", ha="left", fontsize=7.8, fontweight="bold" if ratio >= 1.35 else "normal",
                  color=TEAL if ratio >= 1.35 else "#334155")
     ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2, frameon=True,
@@ -219,11 +221,15 @@ def fig2_attention_heatmap(data: dict) -> None:
 
     # Arial Unicode MS covers CJK, Latin, German umlauts, and math symbols in a single crisp font
     with plt.rc_context({"font.sans-serif": ["Arial Unicode MS", "DejaVu Sans"]}):
-        fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.75), gridspec_kw={"width_ratios": [1.0, 1.25]})
-        for ax, probe, subtitle in [
-            (axes[0], p_left, "A. Spiegelmuster: Three Kingdoms (分久必合，合久必 → 分)"),
-            (axes[1], p_right, "B. Parallelismus: Dickens (age of wisdom … age of → foolishness)"),
-        ]:
+        fig, (ax0, ax1, cax) = plt.subplots(
+            1, 3, figsize=(13.8, 7.2),
+            gridspec_kw={"width_ratios": [1.0, 1.15, 0.042], "wspace": 0.14},
+        )
+        im_last = None
+        for idx, (ax, probe, subtitle) in enumerate([
+            (ax0, p_left, "A. Spiegelmuster: Three Kingdoms (分久必合，合久必 → 分)"),
+            (ax1, p_right, "B. Parallelismus: Dickens (age of wisdom … age of → foolishness)"),
+        ]):
             mat = np.array(probe["best_matrix"], dtype=float)
             n = mat.shape[0]
             masked = np.ma.masked_where(np.triu(np.ones((n, n), dtype=bool), k=1), mat)
@@ -231,38 +237,41 @@ def fig2_attention_heatmap(data: dict) -> None:
             cmap = plt.get_cmap("Blues").copy()
             cmap.set_bad(color="#f1f5f9")
 
-            im = ax.imshow(masked, cmap=cmap, vmin=0.0, vmax=min(0.85, max(0.45, float(mat[:, 1:].max()))), aspect="equal")
+            im_last = ax.imshow(masked, cmap=cmap, vmin=0.0, vmax=0.85, aspect="equal")
 
             toks = [t.replace(" ", "·").replace("\n", "↵") for t in probe["tokens"]]
             ax.set_xticks(range(n))
             ax.set_yticks(range(n))
-            fs = 8.4 if n <= 15 else 7.2
-            ax.set_xticklabels(toks, rotation=52, ha="right", fontsize=fs)
+            fs = 12.2 if n <= 15 else 10.2
+            ax.set_xticklabels(toks, rotation=50, ha="right", fontsize=fs)
             ax.set_yticklabels(toks, fontsize=fs)
-            ax.set_xlabel("Schaut zurück auf Schlüssel-Token (Key)", fontsize=8.7)
-            ax.set_ylabel("Aktuelles Anfrage-Token (Query)", fontsize=8.7)
+            ax.set_xlabel("Schaut zurück auf Schlüssel-Token (Key)", fontsize=12.0, fontweight="bold")
+            if idx == 0:
+                ax.set_ylabel("Aktuelles Anfrage-Token (Query)", fontsize=12.0, fontweight="bold")
             ax.set_title(f"{subtitle}\nQwen3-0.6B-Base (Schicht {probe['best_layer']}, Kopf {probe['best_head']})",
-                         fontsize=9.5, fontweight="bold", pad=8)
+                         fontsize=12.4, fontweight="bold", pad=12)
 
-            thresh = 0.16 if n <= 15 else 0.25
+            thresh = 0.20 if n <= 15 else 0.45
             for i in range(n):
                 for j in range(i + 1):
                     val = mat[i, j]
                     if val >= thresh and (n <= 15 or j > 0):
-                        ax.text(j, i, f"{val:.2f}", ha="center", va="center", fontsize=6.4 if n <= 15 else 6.0,
-                                color="white" if val > 0.45 else TEXT, fontweight="bold")
+                        val_str = f"{val:.2f}".replace(".", ",")
+                        ax.text(j, i, val_str, ha="center", va="center", fontsize=9.8 if n <= 15 else 6.8,
+                                color="white" if val > 0.45 else TEXT, fontweight="bold" if n <= 15 else "semibold")
 
-            ax.text(n * 0.72, n * 0.22, "Kausal maskiert\n(Zukunft = −∞)",
-                    ha="center", va="center", fontsize=8.0, color="#64748b", style="italic",
-                    bbox=dict(boxstyle="round,pad=0.3", facecolor="#ffffff", edgecolor="#cbd5e1", alpha=0.9))
+            ax.text(n * 0.72, n * 0.22, "Kausal maskiert\n(nachfolgende Tokens = −∞)",
+                    ha="center", va="center", fontsize=10.8, color="#475569", style="italic",
+                    bbox=dict(boxstyle="round,pad=0.40", facecolor="#ffffff", edgecolor="#cbd5e1", alpha=0.95))
 
-            cb = fig.colorbar(im, ax=ax, fraction=0.040, pad=0.03)
-            cb.set_label("Attention-Gewicht", fontsize=8.0)
-            cb.ax.tick_params(labelsize=7.5)
+        cb = fig.colorbar(im_last, cax=cax)
+        cb.set_label("Attention-Gewicht", fontsize=11.6)
+        cb.ax.tick_params(labelsize=10.4)
+        cb.ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x:.1f}".replace(".", ",")))
 
         fig.suptitle("Echte kausal maskierte Self-Attention aus Qwen3-0.6B-Base: Fernbezug & Spiegelmuster",
-                     fontsize=11.6, fontweight="bold", y=1.02)
-        fig.tight_layout()
+                     fontsize=15.0, fontweight="bold", y=0.98)
+        fig.subplots_adjust(left=0.075, right=0.925, top=0.855, bottom=0.175, wspace=0.16)
         out = FIG_DIR / "10-attention-heatmap-qwen3.png"
         fig.savefig(out)
         plt.close(fig)
@@ -284,8 +293,8 @@ def fig3_temperature_next_token(data: dict) -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.6, 4.45))
 
     for ax, s, title in [
-        (ax1, s_mem, "A. Klassiker-Memorierung: Hamlet („…that is the …“)"),
-        (ax2, s_open, "B. Offener Kontrollsatz: („…Kaffee über den …“)"),
+        (ax1, s_mem, "A. Klassiker-Memorierung: Hamlet („… that is the …“)"),
+        (ax2, s_open, "B. Offener Kontrollsatz („… Kaffee über den …“)"),
     ]:
         items = s["base_next"]["top_tokens"][:8]
         logits = np.array([it["logit"] for it in items], dtype=float)
@@ -322,18 +331,20 @@ def fig3_temperature_next_token(data: dict) -> None:
         ax.set_yticklabels(tok_labels, fontsize=9.1, fontweight="bold")
         ax.invert_yaxis()
         ax.set_xlabel("Wahrscheinlichkeit für nächstes Token (%)", fontsize=8.9)
-        ax.set_title(f"{title}\nEntropie H = {s['base_next']['entropy_bits']:.2f} Bit",
-                     fontsize=9.6, fontweight="bold", pad=8)
+        h_de = f"{s['base_next']['entropy_bits']:.2f}".replace(".", ",")
+        ax.set_title(f"{title}\nEntropie H = {h_de} Bit",
+                     fontsize=9.8, fontweight="bold", pad=8)
         ax.grid(axis="x", color=GRID, linestyle="--", linewidth=0.7)
         ax.set_axisbelow(True)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
         max_p = max(float(p_low.max()), float(p_mid.max()), float(p_high.max()))
-        ax.set_xlim(0, min(109, max_p * 1.22))
+        ax.set_xlim(0, min(111, max_p * 1.22))
 
         for i in range(len(items)):
-            ax.text(p_mid[i] + 0.8, y[i], f"{p_mid[i]:.1f}%", va="center", ha="left",
-                    fontsize=7.9, fontweight="bold", color=TEAL)
+            p_de = f"{p_mid[i]:.1f}".replace(".", ",")
+            ax.text(p_mid[i] + 0.8, y[i], f"{p_de} %", va="center", ha="left",
+                    fontsize=8.2, fontweight="bold", color=TEAL)
 
         ax.legend(loc="lower right", frameon=True, facecolor="#f8fafc", edgecolor="#cbd5e1", fontsize=8.0)
 
@@ -400,10 +411,10 @@ def fig4_complexity_kv_cache(data: dict) -> None:
     gqa_str = f"{kv_gqa_mb[-1]:,.0f}".replace(",", ".")
     mha_str = f"{kv_mha_mb[-1]:,.0f}".replace(",", ".")
     ax2.annotate(f"{gqa_str} MiB statt {mha_str} MiB\nbei 32k Kontext",
-                 xy=(32.768, kv_gqa_mb[-1]), xytext=(14.5, kv_gqa_mb[-1] * 1.22),
-                 arrowprops=dict(arrowstyle="->", color=PETROL, lw=1.4),
-                 fontsize=8.2, fontweight="bold", color=PETROL_DARK,
-                 bbox=dict(boxstyle="round,pad=0.3", facecolor="#f1f7fa", edgecolor=PETROL))
+                 xy=(32.768, kv_gqa_mb[-1]), xytext=(16.5, 950),
+                 arrowprops=dict(arrowstyle="->", color=PETROL, lw=1.5),
+                 fontsize=8.4, fontweight="bold", color=PETROL_DARK,
+                 bbox=dict(boxstyle="round,pad=0.35", facecolor="#f1f7fa", edgecolor=PETROL))
 
     fig.suptitle("Der Preis der parallelen Aufmerksamkeit: Quadratische Inferenz O(n²) und KV-Cache-Optimierung",
                  fontsize=11.6, fontweight="bold", y=1.02)

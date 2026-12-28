@@ -1,78 +1,145 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 264" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 402" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
   <defs>
     <marker id="ar-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2c5f76"/>
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1f485b"/>
     </marker>
     <marker id="ar-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2c7a6b"/>
     </marker>
+    <marker id="ar-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
   </defs>
 
-  <rect width="920" height="264" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
-  <text x="460" y="23" text-anchor="middle" font-size="13.2" font-weight="700" fill="#1e293b">Überblick vorab: Ein Satz auf dem Weg durch den Transformer (Beispiel Dickens in Qwen3-0.6B)</text>
+  <rect width="960" height="402" rx="12" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="480" y="27" text-anchor="middle" font-size="14.6" font-weight="700" fill="#1e293b">Gesamter Inferenz-Datenfluß durch den Transformer: 5 Stationen + autoregressive Schleife (Dickens)</text>
 
-  <!-- Input Banner -->
-  <rect x="20" y="36" width="880" height="28" rx="6" fill="#eef4f7" stroke="#cbd5e1" stroke-width="1.1"/>
-  <text x="460" y="54" text-anchor="middle" font-size="9.2" fill="#1e293b"><tspan font-weight="700" fill="#1f485b">Eingabe-Prompt:</tspan> „It was the best of times, it was the worst of times, it was the age of <tspan font-weight="700" fill="#2c7a6b">wisdom</tspan>, it was the age <tspan font-weight="700" fill="#b8732a">of</tspan> <tspan font-weight="700" fill="#1f485b">[?]</tspan>“</text>
+  <!-- Input prompt banner -->
+  <rect x="20" y="40" width="920" height="28" rx="6" fill="#eef4f7" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="480" y="58.5" text-anchor="middle" font-size="10.2" fill="#334155">
+    <tspan font-weight="700" fill="#1f485b">Eingabe-Prompt (Prefill):</tspan> „It was the best of times, it was the worst of times, it was the age of <tspan font-weight="700" fill="#2c7a6b">wisdom</tspan>, it was the age <tspan font-weight="700" fill="#b8732a">of</tspan> <tspan font-weight="700" fill="#9a5b13">[?]</tspan>“
+  </text>
 
-  <!-- Step 1: BPE -->
-  <rect x="20" y="80" width="194" height="132" rx="8" fill="#ffffff" stroke="#2c5f76" stroke-width="1.5"/>
-  <rect x="20" y="80" width="194" height="24" rx="8" fill="#2c5f76"/>
-  <rect x="20" y="93" width="194" height="11" fill="#2c5f76"/>
-  <text x="117" y="96" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">1. Tokenisierung (Baustein 1)</text>
-  <text x="30" y="120" font-size="8.2" font-weight="700" fill="#1f485b">Text → Token-IDs (BPE):</text>
-  <rect x="30" y="128" width="174" height="36" rx="5" fill="#f1f7fa" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="117" y="143" text-anchor="middle" font-size="7.7" font-family="'JetBrains Mono', monospace" fill="#1e293b">['…', '·age', '·of', '·wisdom',</text>
-  <text x="117" y="156" text-anchor="middle" font-size="7.7" font-family="'JetBrains Mono', monospace" fill="#1e293b">'·it', '·was', '·the', '·age', '·of']</text>
-  <text x="30" y="181" font-size="8.0" fill="#334155">Exakt <tspan font-weight="700">26 Token-IDs</tspan> aus einem</text>
-  <text x="30" y="194" font-size="8.0" fill="#334155">Vokabular von <tspan font-weight="700">151.936</tspan> Einträgen.</text>
+  <!-- ==================== STATION 1: BPE TOKENIZATION ==================== -->
+  <rect x="18" y="80" width="144" height="200" rx="9" fill="#ffffff" stroke="#2c5f76" stroke-width="1.5"/>
+  <rect x="18" y="80" width="144" height="28" rx="9" fill="#2c5f76"/>
+  <rect x="18" y="94" width="144" height="14" fill="#2c5f76"/>
+  <text x="90" y="98.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">1. Tokenisierung</text>
 
-  <line x1="214" y1="146" x2="236" y2="146" stroke="#2c5f76" stroke-width="2.0" marker-end="url(#ar-p)"/>
+  <text x="90" y="124" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e293b">Text → 26 Tokens:</text>
+  <rect x="26" y="132" width="128" height="44" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="90" y="150" text-anchor="middle" font-size="8.4" font-family="monospace" fill="#1f485b">['It', …, '·age',</text>
+  <text x="90" y="166" text-anchor="middle" font-size="8.4" font-family="monospace" fill="#1f485b">'·wisdom', …, '·of']</text>
 
-  <!-- Step 2: Embedding + RoPE -->
-  <rect x="240" y="80" width="198" height="132" rx="8" fill="#ffffff" stroke="#2c5f76" stroke-width="1.5"/>
-  <rect x="240" y="80" width="198" height="24" rx="8" fill="#3b728b"/>
-  <rect x="240" y="93" width="198" height="11" fill="#3b728b"/>
-  <text x="339" y="96" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">2. Embedding &amp; RoPE (Baustein 2)</text>
-  <text x="250" y="120" font-size="8.2" font-weight="700" fill="#1f485b">IDs → Bedeutungsvektoren:</text>
-  <rect x="250" y="128" width="178" height="36" rx="5" fill="#f1f7fa" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="339" y="143" text-anchor="middle" font-size="7.8" fill="#1e293b">Jedes Token → <tspan font-weight="700">1.024 Zahlen</tspan></text>
-  <text x="339" y="156" text-anchor="middle" font-size="7.7" fill="#2c7a6b"><tspan font-weight="700">RoPE:</tspan> Uhrzeiger-Drehung (Abstand i−j)</text>
-  <text x="250" y="181" font-size="8.0" fill="#334155">Liefert Grundbedeutung &amp;</text>
-  <text x="250" y="194" font-size="8.0" fill="#334155">relative Wortposition im Satz.</text>
+  <text x="90" y="194" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e293b">→ 26 Token-IDs:</text>
+  <rect x="26" y="202" width="128" height="26" rx="5" fill="#f1f7fa" stroke="#94b3c2" stroke-width="1"/>
+  <text x="90" y="218.5" text-anchor="middle" font-size="8.6" font-family="monospace" fill="#1f485b">[ID₁, ID₂, …, ID₂₆]</text>
 
-  <line x1="438" y1="146" x2="460" y2="146" stroke="#2c5f76" stroke-width="2.0" marker-end="url(#ar-p)"/>
+  <text x="90" y="246" text-anchor="middle" font-size="8.6" fill="#475569">Nachschlagen im</text>
+  <text x="90" y="259" text-anchor="middle" font-size="8.6" fill="#475569">BPE-Vokabular</text>
+  <text x="90" y="272" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1f485b">V = 151.936</text>
 
-  <!-- Step 3: 28x Transformer Blocks -->
-  <rect x="464" y="80" width="218" height="132" rx="8" fill="#f1f7fa" stroke="#1f485b" stroke-width="1.8"/>
-  <rect x="464" y="80" width="218" height="24" rx="8" fill="#1f485b"/>
-  <rect x="464" y="93" width="218" height="11" fill="#1f485b"/>
-  <text x="573" y="96" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">3. 28 × Decoder-Blöcke (Baust. 3–4)</text>
-  <rect x="474" y="112" width="198" height="42" rx="5" fill="#ffffff" stroke="#2c5f76" stroke-width="1.1"/>
-  <text x="573" y="126" text-anchor="middle" font-size="8.1" font-weight="700" fill="#1f485b">Masked Self-Attention (GQA)</text>
-  <text x="573" y="139" text-anchor="middle" font-size="7.7" fill="#334155">Letztes „of“ fokussiert zu <tspan font-weight="700" fill="#2c7a6b">96,1 %</tspan></text>
-  <text x="573" y="149" text-anchor="middle" font-size="7.6" fill="#475569">auf das frühere Wort „wisdom“!</text>
-  <rect x="474" y="160" width="198" height="42" rx="5" fill="#fffaf3" stroke="#b8732a" stroke-width="1.1"/>
-  <text x="573" y="174" text-anchor="middle" font-size="8.1" font-weight="700" fill="#9a5b13">SwiGLU-Feed-Forward (+ Residual)</text>
-  <text x="573" y="187" text-anchor="middle" font-size="7.7" fill="#334155">Verknüpft den Parallelismus mit</text>
-  <text x="573" y="197" text-anchor="middle" font-size="7.6" fill="#475569">gespeichertem Sprach-/Literaturwissen.</text>
+  <!-- Arrow 1 -> 2 -->
+  <line x1="162" y1="180" x2="177" y2="180" stroke="#1f485b" stroke-width="2.1" marker-end="url(#ar-p)"/>
 
-  <line x1="682" y1="146" x2="704" y2="146" stroke="#2c7a6b" stroke-width="2.0" marker-end="url(#ar-t)"/>
+  <!-- ==================== STATION 2: EMBEDDING ==================== -->
+  <rect x="180" y="80" width="136" height="200" rx="9" fill="#ffffff" stroke="#2c5f76" stroke-width="1.5"/>
+  <rect x="180" y="80" width="136" height="28" rx="9" fill="#2c5f76"/>
+  <rect x="180" y="94" width="136" height="14" fill="#2c5f76"/>
+  <text x="248" y="98.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">2. Embedding</text>
 
-  <!-- Step 4: Output Softmax -->
-  <rect x="708" y="80" width="192" height="132" rx="8" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.7"/>
-  <rect x="708" y="80" width="192" height="24" rx="8" fill="#2c7a6b"/>
-  <rect x="708" y="93" width="192" height="11" fill="#2c7a6b"/>
-  <text x="804" y="96" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">4. Linear + Softmax (Ausgabe)</text>
-  <text x="718" y="120" font-size="8.2" font-weight="700" fill="#14532d">Wahrscheinlichkeiten (V = 152k):</text>
-  <rect x="718" y="128" width="172" height="48" rx="5" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.1"/>
-  <text x="726" y="142" font-size="8.1" font-weight="700" fill="#14532d">'·foolish'  →  91,5 %</text>
-  <text x="726" y="156" font-size="7.8" fill="#475569">'·folly'    →   2,4 %</text>
-  <text x="726" y="169" font-size="7.8" fill="#475569">'·reason'   →   1,1 %</text>
-  <text x="718" y="192" font-size="7.9" fill="#334155">Nächstes Wort: <tspan font-weight="700" fill="#14532d">„foolishness“</tspan></text>
-  <text x="718" y="204" font-size="7.5" fill="#64748b">(Entropie H = 0,71 Bit)</text>
+  <text x="248" y="126" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e293b">IDs → Matrix:</text>
+  <rect x="188" y="135" width="120" height="52" rx="6" fill="#e6f0f5" stroke="#2c5f76" stroke-width="1.2"/>
+  <text x="248" y="156" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1f485b">26 × 1.024</text>
+  <text x="248" y="172" text-anchor="middle" font-size="8.6" fill="#334155">Zahlenvektoren</text>
+  <text x="248" y="183" text-anchor="middle" font-size="7.8" fill="#475569">(155,6 Mio. Gewichte)</text>
 
-  <!-- Footer guide -->
-  <rect x="20" y="224" width="880" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
-  <text x="460" y="241.5" text-anchor="middle" font-size="8.5" fill="#334155"><tspan font-weight="700" fill="#1f485b">Fahrplan durch Abschnitt 2:</tspan> In den folgenden vier Bausteinen öffnen wir jeden dieser vier Schritte im Detail und überprüfen alle Zahlen in Abschnitt 4 live in PyTorch.</text>
+  <text x="248" y="208" text-anchor="middle" font-size="8.6" fill="#475569">Grundbedeutung je</text>
+  <text x="248" y="221" text-anchor="middle" font-size="8.6" fill="#475569">Token; Wortposition</text>
+  <text x="248" y="234" text-anchor="middle" font-size="8.7" font-weight="700" fill="#2c7a6b">folgt per RoPE in 3.</text>
+
+  <rect x="188" y="246" width="120" height="24" rx="5" fill="#fffaf3" stroke="#b8732a" stroke-width="1"/>
+  <text x="248" y="261.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#9a5b13">↑ neues Token ab Schritt 2</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="316" y1="180" x2="331" y2="180" stroke="#1f485b" stroke-width="2.1" marker-end="url(#ar-p)"/>
+
+  <!-- ==================== STATION 3: 28x DECODER BLOCKS ==================== -->
+  <rect x="334" y="80" width="218" height="200" rx="9" fill="#ffffff" stroke="#1f485b" stroke-width="1.8"/>
+  <rect x="334" y="80" width="218" height="28" rx="9" fill="#1f485b"/>
+  <rect x="334" y="94" width="218" height="14" fill="#1f485b"/>
+  <text x="443" y="98.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">3. 28 × Decoder-Blöcke</text>
+
+  <rect x="344" y="117" width="198" height="66" rx="6" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.2"/>
+  <text x="443" y="133" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1f485b">Pre-RMSNorm → Masked GQA</text>
+  <text x="443" y="147" text-anchor="middle" font-size="8.4" font-weight="700" fill="#2c7a6b">Q/K/V · RoPE · QK-Norm · Maske (−∞)</text>
+  <text x="443" y="161" text-anchor="middle" font-size="8.4" fill="#334155">+ Residual · <tspan font-weight="700" fill="#1f485b">speichert K/V im KV-Cache</tspan></text>
+  <text x="443" y="175" text-anchor="middle" font-size="8.3" fill="#475569">„of“ fokussiert <tspan font-weight="700" fill="#1f485b">96,1 %</tspan> auf „wisdom“</text>
+
+  <rect x="344" y="191" width="198" height="44" rx="6" fill="#fffaf3" stroke="#b8732a" stroke-width="1.2"/>
+  <text x="443" y="207" text-anchor="middle" font-size="9.2" font-weight="700" fill="#9a5b13">Pre-RMSNorm → SwiGLU-FFN</text>
+  <text x="443" y="222" text-anchor="middle" font-size="8.4" fill="#475569">(+ Residual): verknüpft mit Faktenwissen</text>
+
+  <rect x="344" y="243" width="198" height="27" rx="5" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1"/>
+  <text x="443" y="260" text-anchor="middle" font-size="8.4" font-weight="700" fill="#14532d">Ausgang: nur letzter Vektor („·of“, 1.024) →</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="552" y1="180" x2="567" y2="180" stroke="#1f485b" stroke-width="2.1" marker-end="url(#ar-p)"/>
+
+  <!-- ==================== STATION 4: NORM, LM-HEAD & SOFTMAX ==================== -->
+  <rect x="570" y="80" width="176" height="200" rx="9" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.6"/>
+  <rect x="570" y="80" width="176" height="28" rx="9" fill="#2c7a6b"/>
+  <rect x="570" y="94" width="176" height="14" fill="#2c7a6b"/>
+  <text x="658" y="98.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">4. LM-Head &amp; Softmax</text>
+
+  <rect x="579" y="117" width="158" height="44" rx="6" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.1"/>
+  <text x="658" y="133" text-anchor="middle" font-size="9.0" font-weight="700" fill="#1f485b">Final RMSNorm → Linear</text>
+  <text x="658" y="147" text-anchor="middle" font-size="8.3" fill="#334155">1.024 → 151.936 Logits z</text>
+  <text x="658" y="157" text-anchor="middle" font-size="7.6" fill="#64748b">(z. B. z = 23,39 / 20,44 / 19,02)</text>
+
+  <line x1="658" y1="161" x2="658" y2="173" stroke="#2c7a6b" stroke-width="1.7" marker-end="url(#ar-t)"/>
+
+  <rect x="579" y="176" width="158" height="72" rx="6" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.2"/>
+  <text x="658" y="191" text-anchor="middle" font-size="9.0" font-weight="700" fill="#14532d">Softmax(z / T) → %:</text>
+  <text x="658" y="207" text-anchor="middle" font-size="9.0" font-weight="700" fill="#14532d">'·foolish' → 91,5 %</text>
+  <text x="658" y="222" text-anchor="middle" font-size="8.5" fill="#475569">'·ignorance' → 4,8 %</text>
+  <text x="658" y="236" text-anchor="middle" font-size="8.5" fill="#475569">'·illusion' → 1,2 %</text>
+
+  <text x="658" y="266" text-anchor="middle" font-size="8.3" fill="#475569">Verteilung über 151.936</text>
+  <text x="658" y="276" text-anchor="middle" font-size="8.0" fill="#64748b">Tokens (Entropie H = 0,71 Bit)</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="746" y1="180" x2="761" y2="180" stroke="#b8732a" stroke-width="2.1" marker-end="url(#ar-a)"/>
+
+  <!-- ==================== STATION 5: DECODING & DUAL OUTPUT ==================== -->
+  <rect x="764" y="80" width="178" height="200" rx="9" fill="#ffffff" stroke="#b8732a" stroke-width="1.6"/>
+  <rect x="764" y="80" width="178" height="28" rx="9" fill="#b8732a"/>
+  <rect x="764" y="94" width="178" height="14" fill="#b8732a"/>
+  <text x="853" y="98.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">5. Decoding &amp; Ausgabe</text>
+
+  <rect x="773" y="117" width="160" height="50" rx="6" fill="#fffaf3" stroke="#b8732a" stroke-width="1.2"/>
+  <text x="853" y="133" text-anchor="middle" font-size="9.0" font-weight="700" fill="#9a5b13">Auswahl (T / Top-k / Top-p):</text>
+  <text x="853" y="149" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1e293b">ID 45237 ('·foolish')</text>
+  <text x="853" y="161" text-anchor="middle" font-size="7.8" fill="#64748b">erst 1 Wortteil ('ness' folgt)</text>
+
+  <!-- Two clean outputs from Station 5! -->
+  <rect x="773" y="177" width="160" height="44" rx="6" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.2"/>
+  <text x="853" y="193" text-anchor="middle" font-size="8.8" font-weight="700" fill="#14532d">A) Nach außen (Nutzer):</text>
+  <text x="853" y="209" text-anchor="middle" font-size="8.6" fill="#334155">Detokenisierung → „ foolish“</text>
+
+  <rect x="773" y="230" width="160" height="40" rx="6" fill="#fef3e4" stroke="#b8732a" stroke-width="1.2"/>
+  <text x="853" y="246" text-anchor="middle" font-size="8.8" font-weight="700" fill="#9a5b13">B) Intern (Schleife ↓):</text>
+  <text x="853" y="261" text-anchor="middle" font-size="8.4" fill="#475569">Token-ID 45237 direkt zurück</text>
+
+  <!-- ==================== AUTOREGRESSIVE FEEDBACK LOOP (BACK TO STATION 2, NOT TOKENIZER!) ==================== -->
+  <path d="M 853 280 L 853 338 L 248 338 L 248 286" fill="none" stroke="#b8732a" stroke-width="2.4" marker-end="url(#ar-a)"/>
+  <!-- KV-Cache shortcut arrow entering Station 3 -->
+  <path d="M 443 338 L 443 286" fill="none" stroke="#2c7a6b" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#ar-t)"/>
+
+  <rect x="294" y="315" width="510" height="50" rx="8" fill="#fffaf3" stroke="#b8732a" stroke-width="1.4"/>
+  <text x="549" y="335" text-anchor="middle" font-size="9.6" font-weight="700" fill="#9a5b13">Autoregressive Schleife (ohne erneutes Tokenisieren): ID 45237 → Station 2 (Embedding)</text>
+  <text x="549" y="352" text-anchor="middle" font-size="8.8" fill="#475569">Frühere 26 Tokens liegen im <tspan font-weight="700" fill="#14532d">KV-Cache</tspan> (Station 3) · nächster Schritt liefert „ness“ → „foolishness“, bis &lt;EOS&gt;.</text>
+
+  <!-- Subtle bottom note on Training vs Inference -->
+  <text x="480" y="388" text-anchor="middle" font-size="8.6" fill="#64748b">Hinweis: Dargestellt ist der Vorwärtsdurchlauf bei der Inferenz (eingefrorene Gewichte); Pre-Training &amp; Post-Training (Backpropagation) folgen in Abschnitt 3.</text>
 </svg>

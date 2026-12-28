@@ -41,19 +41,19 @@ def make_notebook(is_solution: bool) -> dict:
 
 **Kurs:** Einführung in Machine Learning & Künstliche Intelligenz (WS 26/27, Dr. Jens Kohl)  
 **Modell & Lizenz:** `Qwen/Qwen3-0.6B-Base` und `Qwen/Qwen3-0.6B` (Apache-2.0-Lizenz, kein API-Key nötig)  
-**Hardware:** Automatische 3-Stufen-Wahl (`cuda` → Apple Silicon `mps` → `cpu`)
+**Hardware:** Automatische 3-Stufen-Wahl (`cuda` für NVIDIA-GPU → `mps` für Apple Silicon ab M1 → `cpu`)
 
 ### Lernziele dieses Notebooks
 1. **BPE-Tokenisierung messen:** Direkter Vergleich `GPT-2` vs. `GPT-4o` vs. `Qwen3` auf 7 gemeinfreien Klassikern der Weltliteratur (DE, EN, ES, ZH) und einem offenen deutschen Kontrollsatz.
 2. **Self-Attention röntgen:** Echte kausal maskierte Aufmerksamkeitsgewichte aus `Qwen3-0.6B-Base` auslesen (*„Die Bank am Fluß“* vs. *„Die Bank lehnte den Kredit ab“*).
-3. **Next-Token-Verteilung & Decoding steuern:** Memorierungs-Peak (*Kafka*) gegen offene Verteilung (*Kaffee-Satz*) unter Temperatur $T$ und Top-$p$ (Nucleus Sampling) vergleichen.
+3. **Next-Token-Verteilung & Decoding steuern:** Memorierungs-Peak (*Shakespeare: Hamlet*) gegen offene Verteilung (*Kaffee-Satz*) unter Temperatur $T$ (inkl. $T = 0{,}0$ Greedy) und Top-$p$ (Nucleus Sampling) vergleichen.
 4. **Pre-Training vs. Post-Training erleben:** Dieselbe Fachfrage an `Qwen3-0.6B-Base` (nur Pre-Training) vs. `Qwen3-0.6B` (Non-Thinking- und Thinking-Modus) stellen.
 """
         ),
         code_cell(
             """
-# In Google Colab ggf. einmalig installieren:
-# !pip install -q transformers tiktoken torch matplotlib
+# Lokal reproduzierbar mit uv: uv run --with transformers --with tiktoken --with torch --with matplotlib jupyter lab
+# Optional in Google Colab: !uv pip install -q transformers tiktoken torch matplotlib
 
 import math
 import torch
@@ -62,7 +62,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-# 3-stufige Hardware-Beschleunigung (NVIDIA GPU -> Apple Silicon MPS -> CPU)
+# 3-stufige Hardware-Beschleunigung (NVIDIA GPU -> Apple Silicon MPS ab M1 -> CPU)
 if torch.cuda.is_available():
     device = torch.device("cuda")
 elif hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
@@ -176,15 +176,18 @@ def plot_attention(sentence: str, layer_idx: int = 16, head_idx: int = 0) -> Non
     plt.tight_layout()
     plt.show()
 
-plot_attention("Die Bank am Fluß war morsch, deshalb setzten wir uns nicht auf sie.", layer_idx=15, head_idx=0)
-plot_attention("Die Bank lehnte den Kredit ab, deshalb wechselten wir das Konto.", layer_idx=15, head_idx=0)
+# Hinweis zu den Vorlesungs-Köpfen (0-indiziert = Schicht-1, Kopf-1):
+#   Dickens (Parallelismus): layer_idx=19, head_idx=8 | Three Kingdoms: layer_idx=6, head_idx=11
+#   Kafka Proceß (Satzklammer): layer_idx=21, head_idx=7 | Bank am Fluß: layer_idx=19, head_idx=12
+plot_attention("Die Bank am Fluß war morsch, deshalb setzten wir uns nicht auf sie.", layer_idx=19, head_idx=12)
+plot_attention("Die Bank lehnte den Kredit ab, deshalb wechselten wir das Konto.", layer_idx=7, head_idx=14)
 """
         ),
         md_cell(
             """
 ## Teil 3: Next-Token-Wahrscheinlichkeiten, Temperatur $T$ und Top-$p$ (Nucleus Sampling)
 
-Vergleichen Sie den spitzen Memorierungs-Peak der Weltliteratur mit der breiten Verteilung des offenen Kontrollsatzes.
+Vergleichen Sie den spitzen Memorierungs-Peak der Weltliteratur mit der breiten Verteilung des offenen Kontrollsatzes (auch bei $T = 0{,}0$ für exaktes Greedy Decoding).
 """
         ),
         code_cell(
@@ -194,19 +197,27 @@ def inspect_next_token(prompt: str, temperature: float = 1.0, top_p: float = 0.8
     inp = torch.tensor([ids], dtype=torch.long, device=device)
     with torch.no_grad():
         logits = base_model(input_ids=inp).logits[0, -1].float().cpu()
-    probs = torch.softmax(logits / max(temperature, 1e-4), dim=-1)
+    if temperature <= 0.0:
+        # Exaktes Greedy Decoding: 100 % auf dem argmax-Token
+        probs = torch.zeros_like(logits)
+        probs[int(torch.argmax(logits))] = 1.0
+        t_lbl = "0.0 (Greedy)"
+    else:
+        probs = torch.softmax(logits / temperature, dim=-1)
+        t_lbl = f"{temperature}"
     vals, idxs = torch.topk(probs, k=top_k)
     cum = 0.0
-    print(f"Prompt: {prompt!r}  (T={temperature}, Top-p={top_p})")
-    for p, tid in zip(vals.tolist(), idxs.tolist()):
-        in_nucleus = (cum < top_p) or (cum == 0.0)
+    print(f"Prompt: {prompt!r}  (T={t_lbl}, Top-p={top_p})")
+    for rank, (p, tid) in enumerate(zip(vals.tolist(), idxs.tolist())):
+        in_nucleus = (rank == 0) if temperature <= 0.0 else ((cum < top_p) or (rank == 0))
         cum += p
         marker = "AKTIV" if in_nucleus else "abgeschnitten"
         print(f"  {tok_qwen.decode([tid])!r:18s} | {p*100:5.1f} % | {marker}")
     print()
 
-# 1. Memorierung (Kafka) vs. 2. Offener Kontrollsatz (Kaffee)
-inspect_next_token(tests[0][1], temperature=1.0, top_p=0.85)
+# 1. Memorierung (Shakespeare: Hamlet) vs. 2. Offener Kontrollsatz (Kaffee)
+inspect_next_token(tests[3][1], temperature=1.0, top_p=0.85)
+inspect_next_token(tests[-1][1], temperature=0.0, top_p=0.85)
 inspect_next_token(tests[-1][1], temperature=0.25, top_p=0.85)
 inspect_next_token(tests[-1][1], temperature=1.60, top_p=0.85)
 """
@@ -221,7 +232,8 @@ Testen Sie Kafkas *Der Proceß* (`tests[1][1]`), Dickens (`tests[4][1]`) und *Ro
             """
 # LÖSUNG Aufgabe 2
 for idx in [1, 4, 6]:
-    inspect_next_token(tests[idx][1], temperature=1.0, top_p=0.85, top_k=5)
+    for temp_val in [0.25, 1.50]:
+        inspect_next_token(tests[idx][1], temperature=temp_val, top_p=0.85, top_k=5)
 
 eigener_satz = "Nach dem Abschluß der Vorlesung öffnete die Studentin ihren"
 inspect_next_token(eigener_satz, temperature=0.25, top_p=0.85, top_k=6)
@@ -247,7 +259,12 @@ frage = "Erkläre in zwei Sätzen, was Overfitting im Machine Learning ist."
 # 1. Basismodell (nur Pre-Training: schreibt einfach Text weiter!)
 inp_base = tok_qwen(frage, return_tensors="pt").to(device)
 with torch.no_grad():
-    out_base = base_model.generate(**inp_base, max_new_tokens=60, do_sample=False, pad_token_id=tok_qwen.eos_token_id)
+    out_base = base_model.generate(
+        **inp_base,
+        max_new_tokens=60,
+        do_sample=False,
+        pad_token_id=tok_qwen.eos_token_id,
+    )
 print("=== Qwen3-0.6B-Base (nur Pre-Training) ===")
 print(tok_qwen.decode(out_base[0, inp_base["input_ids"].shape[1]:], skip_special_tokens=True))
 
@@ -272,8 +289,13 @@ for think_flag, label in [(False, "Non-Thinking (Direktantwort)"), (True, "Think
     )
     inp_inst = inst_tok([chat_text], return_tensors="pt").to(device)
     with torch.no_grad():
-        out_inst = inst_model.generate(**inp_inst, max_new_tokens=180 if think_flag else 90, do_sample=False, pad_token_id=inst_tok.eos_token_id)
-    print(f"\\n=== Qwen3-0.6B — {label} ===")
+        out_inst = inst_model.generate(
+            **inp_inst,
+            max_new_tokens=320 if think_flag else 90,
+            do_sample=False,
+            pad_token_id=inst_tok.eos_token_id,
+        )
+    print(f"\\n=== Qwen3-0.6B: {label} ===")
     print(inst_tok.decode(out_inst[0, inp_inst["input_ids"].shape[1]:], skip_special_tokens=True))
 """
         ),

@@ -1,104 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 378" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 422" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
   <defs>
     <marker id="ar-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2c7a6b"/>
     </marker>
-    <marker id="ar-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+    <marker id="ar-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1f485b"/>
     </marker>
-    <marker id="ar-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+    <marker id="ar-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
     </marker>
   </defs>
 
-  <rect width="900" height="378" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
-  <text x="450" y="23" text-anchor="middle" font-size="13.0" font-weight="700" fill="#1e293b">Schaltplan einer LSTM-Zelle (Hochreiter &amp; Schmidhuber 1997; Forget Gate Gers et al. 2000)</text>
+  <rect width="900" height="422" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="450" y="25" text-anchor="middle" font-size="14.2" font-weight="700" fill="#1e293b">Schaltplan einer LSTM-Zelle mit Cell-State-Autobahn, drei Gates und zweifachem Ausgang h<tspan baseline-shift="sub" font-size="10">t</tspan></text>
 
-  <!-- Outer Cell Chassis -->
-  <rect x="86" y="42" width="712" height="184" rx="14" fill="#ffffff" stroke="#2c5f76" stroke-width="1.8"/>
-  <text x="104" y="59" font-size="8.4" font-weight="700" fill="#64748b">LSTM-Zelle zum Zeitschritt t</text>
+  <!-- Outer Cell Chassis (shifted down slightly to leave clean room for upward h_t output!) -->
+  <rect x="86" y="68" width="714" height="196" rx="14" fill="#ffffff" stroke="#2c5f76" stroke-width="1.9"/>
+  <text x="104" y="86" font-size="9.2" font-weight="700" fill="#475569">LSTM-Zelle zum Zeitschritt <tspan font-style="italic">t</tspan></text>
+  <text x="104" y="99" font-size="7.8" fill="#64748b">Rechteck = gelernte Netzschicht · Kreis/Oval = punktweise Operation</text>
 
-  <!-- === UPPER CELL STATE HIGHWAY (Additive Autobahn!) === -->
-  <text x="42" y="85" text-anchor="middle" font-size="10.0" font-weight="700" fill="#14532d">C<tspan baseline-shift="sub" font-size="7.2">t−1</tspan></text>
-  <line x1="62" y1="82" x2="210" y2="82" stroke="#2c7a6b" stroke-width="3.0" marker-end="url(#ar-t)"/>
-  <line x1="234" y1="82" x2="460" y2="82" stroke="#2c7a6b" stroke-width="3.0" marker-end="url(#ar-t)"/>
-  <line x1="484" y1="82" x2="828" y2="82" stroke="#2c7a6b" stroke-width="3.0" marker-end="url(#ar-t)"/>
-  <text x="854" y="85" text-anchor="middle" font-size="10.0" font-weight="700" fill="#14532d">C<tspan baseline-shift="sub" font-size="7.2">t</tspan></text>
+  <!-- === 1. UPPER CELL STATE HIGHWAY (Additive Autobahn, durchgehend C_{t-1} -> C_t!) === -->
+  <text x="42" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">C<tspan baseline-shift="sub" font-size="8.4">t−1</tspan></text>
+  <line x1="62" y1="118" x2="208" y2="118" stroke="#2c7a6b" stroke-width="3.2" marker-end="url(#ar-t)"/>
+  <line x1="236" y1="118" x2="446" y2="118" stroke="#2c7a6b" stroke-width="3.2" marker-end="url(#ar-t)"/>
+  <line x1="474" y1="118" x2="826" y2="118" stroke="#2c7a6b" stroke-width="3.2" marker-end="url(#ar-t)"/>
+  <text x="858" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">C<tspan baseline-shift="sub" font-size="8.4">t</tspan></text>
 
-  <!-- Highway label -->
-  <rect x="526" y="52" width="256" height="20" rx="4" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1"/>
-  <text x="654" y="65" text-anchor="middle" font-size="7.7" font-weight="700" fill="#14532d">Additive Speicher-Autobahn (Gradient fließt ohne Zerfall!)</text>
+  <!-- Highway label (clearly left of upward h_t branch at x=764) -->
+  <rect x="498" y="81" width="234" height="22" rx="5" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1"/>
+  <text x="615" y="95.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">Additive Speicher-Autobahn (Cell State)</text>
 
-  <!-- Cell State Operation 1: Multiply (Forget) -->
-  <circle cx="222" cy="82" r="11" fill="#fffaf3" stroke="#b8732a" stroke-width="1.6"/>
-  <text x="222" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a5b13">×</text>
+  <!-- Pointwise Op 1: Multiply (Forget) -->
+  <circle cx="222" cy="118" r="12" fill="#fffaf3" stroke="#b8732a" stroke-width="1.7"/>
+  <text x="222" y="122.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9a5b13">×</text>
 
-  <!-- Cell State Operation 2: Add (Input) -->
-  <circle cx="472" cy="82" r="11" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.6"/>
-  <text x="472" y="86.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">+</text>
+  <!-- Pointwise Op 2: Add (Input) -->
+  <circle cx="460" cy="118" r="12" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.7"/>
+  <text x="460" y="123" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14532d">+</text>
 
-  <!-- === LOWER HIDDEN STATE & INPUT BUS === -->
-  <text x="42" y="207" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1f485b">h<tspan baseline-shift="sub" font-size="7.2">t−1</tspan></text>
-  <line x1="62" y1="204" x2="660" y2="204" stroke="#1f485b" stroke-width="2.0"/>
-  <text x="128" y="242" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f485b">Eingabe x<tspan baseline-shift="sub" font-size="7.0">t</tspan></text>
-  <line x1="128" y1="230" x2="128" y2="206" stroke="#1f485b" stroke-width="2.0" marker-end="url(#ar-p)"/>
+  <!-- === 2. LOWER INPUT BUS [h_{t-1}, x_t] (terminates cleanly at Output Gate x=586!) === -->
+  <text x="42" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#1f485b">h<tspan baseline-shift="sub" font-size="8.4">t−1</tspan></text>
+  <line x1="62" y1="238" x2="586" y2="238" stroke="#1f485b" stroke-width="2.2"/>
+  <!-- Curved concatenation merge from x_t (Colah style!) -->
+  <text x="122" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="#1f485b">Eingabe x<tspan baseline-shift="sub" font-size="8.0">t</tspan></text>
+  <path d="M 122 271 L 122 252 Q 122 238 140 238" fill="none" stroke="#1f485b" stroke-width="2.2"/>
+  <text x="348" y="254" text-anchor="middle" font-size="8.2" fill="#475569">Konkatenation [h<tspan baseline-shift="sub" font-size="6.0">t−1</tspan>, x<tspan baseline-shift="sub" font-size="6.0">t</tspan>] speist alle 4 gelernten Schichten</text>
 
-  <!-- 1. FORGET GATE -->
-  <line x1="222" y1="204" x2="222" y2="177" stroke="#1f485b" stroke-width="1.6" marker-end="url(#ar-p)"/>
-  <rect x="176" y="142" width="92" height="32" rx="6" fill="#fffaf3" stroke="#b8732a" stroke-width="1.4"/>
-  <text x="222" y="156" text-anchor="middle" font-size="8.6" font-weight="700" fill="#9a5b13">Forget Gate (σ)</text>
-  <text x="222" y="168" text-anchor="middle" font-size="7.4" fill="#475569">f<tspan baseline-shift="sub" font-size="5.6">t</tspan> ∈ [0, 1]</text>
-  <line x1="222" y1="142" x2="222" y2="96" stroke="#b8732a" stroke-width="1.8" marker-end="url(#ar-a)"/>
+  <!-- Gate 1: FORGET GATE -->
+  <line x1="222" y1="238" x2="222" y2="213" stroke="#1f485b" stroke-width="1.7" marker-end="url(#ar-p)"/>
+  <rect x="174" y="176" width="96" height="35" rx="6" fill="#fffaf3" stroke="#b8732a" stroke-width="1.5"/>
+  <text x="222" y="191" text-anchor="middle" font-size="9.4" font-weight="700" fill="#9a5b13">Forget Gate (σ)</text>
+  <text x="222" y="204.5" text-anchor="middle" font-size="8.2" fill="#475569">f<tspan baseline-shift="sub" font-size="6.2">t</tspan> in [0, 1]</text>
+  <line x1="222" y1="176" x2="222" y2="133" stroke="#b8732a" stroke-width="1.9" marker-end="url(#ar-a)"/>
 
-  <!-- 2. INPUT GATE + CANDIDATE -->
-  <line x1="366" y1="204" x2="366" y2="177" stroke="#1f485b" stroke-width="1.6" marker-end="url(#ar-p)"/>
-  <rect x="318" y="142" width="96" height="32" rx="6" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.4"/>
-  <text x="366" y="156" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1f485b">Input Gate (σ)</text>
-  <text x="366" y="168" text-anchor="middle" font-size="7.4" fill="#475569">i<tspan baseline-shift="sub" font-size="5.6">t</tspan> ∈ [0, 1]</text>
+  <!-- Gate 2: INPUT GATE + CANDIDATE -->
+  <line x1="352" y1="238" x2="352" y2="213" stroke="#1f485b" stroke-width="1.7" marker-end="url(#ar-p)"/>
+  <rect x="304" y="176" width="96" height="35" rx="6" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="352" y="191" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1f485b">Input Gate (σ)</text>
+  <text x="352" y="204.5" text-anchor="middle" font-size="8.2" fill="#475569">i<tspan baseline-shift="sub" font-size="6.2">t</tspan> in [0, 1]</text>
 
-  <line x1="472" y1="204" x2="472" y2="177" stroke="#1f485b" stroke-width="1.6" marker-end="url(#ar-p)"/>
-  <rect x="424" y="142" width="96" height="32" rx="6" fill="#eef4f7" stroke="#2c5f76" stroke-width="1.4"/>
-  <text x="472" y="156" text-anchor="middle" font-size="8.4" font-weight="700" fill="#1f485b">Neuer Inhalt (tanh)</text>
-  <text x="472" y="168" text-anchor="middle" font-size="7.4" fill="#475569">C̃<tspan baseline-shift="sub" font-size="5.6">t</tspan> ∈ [−1, 1]</text>
+  <line x1="460" y1="238" x2="460" y2="213" stroke="#1f485b" stroke-width="1.7" marker-end="url(#ar-p)"/>
+  <rect x="410" y="176" width="100" height="35" rx="6" fill="#eef4f7" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="460" y="191" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1f485b">Neuer Inhalt (tanh)</text>
+  <text x="460" y="204.5" text-anchor="middle" font-size="8.2" fill="#475569">C̃<tspan baseline-shift="sub" font-size="6.2">t</tspan> in [−1, 1]</text>
 
-  <!-- Multiply i_t * C~_t -->
-  <circle cx="472" cy="119" r="9.5" fill="#ffffff" stroke="#2c5f76" stroke-width="1.4"/>
-  <text x="472" y="122.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f485b">×</text>
-  <path d="M 366 142 L 366 119 L 460 119" fill="none" stroke="#1f485b" stroke-width="1.5" marker-end="url(#ar-p)"/>
-  <line x1="472" y1="142" x2="472" y2="131" stroke="#1f485b" stroke-width="1.5" marker-end="url(#ar-p)"/>
-  <line x1="472" y1="109.5" x2="472" y2="96" stroke="#2c7a6b" stroke-width="1.8" marker-end="url(#ar-t)"/>
+  <!-- Pointwise Multiply i_t * C~_t -->
+  <circle cx="460" cy="153" r="10.5" fill="#ffffff" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="460" y="157" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f485b">×</text>
+  <path d="M 352 176 L 352 153 L 447 153" fill="none" stroke="#1f485b" stroke-width="1.6" marker-end="url(#ar-p)"/>
+  <line x1="460" y1="176" x2="460" y2="165.5" stroke="#1f485b" stroke-width="1.6" marker-end="url(#ar-p)"/>
+  <line x1="460" y1="142.5" x2="460" y2="133" stroke="#2c7a6b" stroke-width="1.9" marker-end="url(#ar-t)"/>
 
-  <!-- 3. OUTPUT GATE -->
-  <line x1="600" y1="204" x2="600" y2="177" stroke="#1f485b" stroke-width="1.6" marker-end="url(#ar-p)"/>
-  <rect x="550" y="142" width="100" height="32" rx="6" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.4"/>
-  <text x="600" y="156" text-anchor="middle" font-size="8.6" font-weight="700" fill="#14532d">Output Gate (σ)</text>
-  <text x="600" y="168" text-anchor="middle" font-size="7.4" fill="#475569">o<tspan baseline-shift="sub" font-size="5.6">t</tspan> ∈ [0, 1]</text>
+  <!-- Gate 3: OUTPUT GATE -->
+  <line x1="586" y1="238" x2="586" y2="213" stroke="#1f485b" stroke-width="1.7" marker-end="url(#ar-p)"/>
+  <rect x="536" y="176" width="100" height="35" rx="6" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.5"/>
+  <text x="586" y="191" text-anchor="middle" font-size="9.4" font-weight="700" fill="#14532d">Output Gate (σ)</text>
+  <text x="586" y="204.5" text-anchor="middle" font-size="8.2" fill="#475569">o<tspan baseline-shift="sub" font-size="6.2">t</tspan> in [0, 1]</text>
 
-  <!-- Branch down from Cell State through tanh to Output Multiply -->
-  <line x1="712" y1="82" x2="712" y2="108" stroke="#2c7a6b" stroke-width="1.6" marker-end="url(#ar-t)"/>
-  <rect x="688" y="110" width="48" height="20" rx="5" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.2"/>
-  <text x="712" y="123" text-anchor="middle" font-size="8.0" font-weight="700" fill="#14532d">tanh</text>
-  <line x1="712" y1="130" x2="712" y2="147" stroke="#2c7a6b" stroke-width="1.6" marker-end="url(#ar-t)"/>
+  <!-- Branch down from Cell State C_t through pointwise oval tanh into Output Multiply -->
+  <circle cx="696" cy="118" r="3.4" fill="#2c7a6b"/>
+  <line x1="696" y1="118" x2="696" y2="139" stroke="#2c7a6b" stroke-width="1.8" marker-end="url(#ar-t)"/>
+  <ellipse cx="696" cy="153" rx="26" ry="12" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="696" y="156.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#14532d">tanh</text>
+  <line x1="696" y1="165" x2="696" y2="180" stroke="#2c7a6b" stroke-width="1.8" marker-end="url(#ar-t)"/>
 
-  <circle cx="712" cy="158" r="9.5" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.5"/>
-  <text x="712" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">×</text>
-  <line x1="650" y1="158" x2="700" y2="158" stroke="#2c7a6b" stroke-width="1.6" marker-end="url(#ar-t)"/>
-  <path d="M 722 158 L 764 158 L 764 204 L 828 204" fill="none" stroke="#1f485b" stroke-width="2.0" marker-end="url(#ar-p)"/>
-  <text x="854" y="207" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1f485b">h<tspan baseline-shift="sub" font-size="7.2">t</tspan></text>
+  <!-- Pointwise Output Multiply o_t * tanh(C_t) -->
+  <circle cx="696" cy="193" r="11" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.6"/>
+  <text x="696" y="197.5" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">×</text>
+  <line x1="636" y1="193" x2="683" y2="193" stroke="#2c7a6b" stroke-width="1.8" marker-end="url(#ar-t)"/>
 
-  <!-- === BOTTOM: DIALOG EXAMPLE HANS UND ANNA (MULTI-LINE!) === -->
-  <rect x="20" y="254" width="860" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="36" y="271" font-size="8.6" font-weight="700" fill="#1f485b">Beispiel: Gespräch Hans und Anna</text>
-  <text x="36" y="286" font-size="8.2" fill="#334155"><tspan font-weight="700">Anna:</tspan> „Ich wohne in Berlin.“</text>
-  <text x="36" y="300" font-size="8.2" fill="#334155"><tspan font-weight="700">Hans:</tspan> „Ich wohne in München.“</text>
-  <text x="36" y="314" font-size="8.2" fill="#334155"><tspan font-weight="700">Anna:</tspan> „Wie viele Menschen wohnen dort?“</text>
+  <!-- === 3. DUAL OUTPUT h_t (EXACT Colah & Slide 56 topology: exits bottom of ×, splits RIGHT and UP!) === -->
+  <!-- Exit from bottom of × -> down to y=238 -> horizontally right to next cell h_t -->
+  <path d="M 696 204 L 696 238 L 826 238" fill="none" stroke="#1f485b" stroke-width="2.2" marker-end="url(#ar-p)"/>
+  <text x="858" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#1f485b">h<tspan baseline-shift="sub" font-size="8.4">t</tspan></text>
+  <text x="858" y="250" text-anchor="middle" font-size="7.6" fill="#64748b">(Zelle t+1)</text>
 
-  <rect x="34" y="325" width="262" height="29" rx="5" fill="#fffaf3" stroke="#b8732a" stroke-width="1"/>
-  <text x="165" y="343" text-anchor="middle" font-size="7.8" fill="#9a5b13"><tspan font-weight="700">1. Forget (f<tspan baseline-shift="sub" font-size="5.8">t</tspan>≈0):</tspan> löscht altes „Berlin“ aus C<tspan baseline-shift="sub" font-size="5.8">t−1</tspan></text>
+  <!-- Split junction dot at (764, 238) -> straight UP out the top of the cell (with clean bridge over C_t at y=118!) -->
+  <circle cx="764" cy="238" r="3.6" fill="#1f485b"/>
+  <path d="M 764 238 L 764 125 A 7 7 0 0 1 764 111 L 764 47" fill="none" stroke="#1f485b" stroke-width="2.2" marker-end="url(#ar-p)"/>
+  <text x="764" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f485b">h<tspan baseline-shift="sub" font-size="8.0">t</tspan> <tspan font-size="8.8" font-weight="600" fill="#475569">(Ausgabe Schritt t)</tspan></text>
 
-  <rect x="314" y="325" width="270" height="29" rx="5" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1"/>
-  <text x="449" y="343" text-anchor="middle" font-size="7.8" fill="#1f485b"><tspan font-weight="700">2. Input (i<tspan baseline-shift="sub" font-size="5.8">t</tspan>≈1):</tspan> addiert neues „München“ in C<tspan baseline-shift="sub" font-size="5.8">t</tspan></text>
+  <!-- Clean formula label next to output path -->
+  <text x="642" y="229" text-anchor="middle" font-size="8.4" font-weight="700" fill="#14532d">h<tspan baseline-shift="sub" font-size="6.0">t</tspan> = o<tspan baseline-shift="sub" font-size="6.0">t</tspan> · tanh(C<tspan baseline-shift="sub" font-size="6.0">t</tspan>)</text>
 
-  <rect x="602" y="325" width="264" height="29" rx="5" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1"/>
-  <text x="734" y="343" text-anchor="middle" font-size="7.8" fill="#14532d"><tspan font-weight="700">3. Output (o<tspan baseline-shift="sub" font-size="5.8">t</tspan>):</tspan> liefert „München“ für „dort“</text>
+  <!-- === 4. BOTTOM: DIALOG EXAMPLE HANS UND ANNA === -->
+  <rect x="20" y="298" width="860" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="36" y="316" font-size="9.4" font-weight="700" fill="#1f485b">Beispiel: Gespräch Hans und Anna</text>
+  <text x="36" y="331" font-size="8.8" fill="#334155"><tspan font-weight="700">Anna:</tspan> „Ich wohne in Berlin.“</text>
+  <text x="36" y="345" font-size="8.8" fill="#334155"><tspan font-weight="700">Hans:</tspan> „Ich wohne in München.“</text>
+  <text x="36" y="359" font-size="8.8" fill="#334155"><tspan font-weight="700">Anna:</tspan> „Wie viele Menschen wohnen dort?“</text>
+
+  <rect x="34" y="370" width="262" height="29" rx="5" fill="#fffaf3" stroke="#b8732a" stroke-width="1"/>
+  <text x="165" y="388" text-anchor="middle" font-size="8.4" fill="#9a5b13"><tspan font-weight="700">1. Forget (f<tspan baseline-shift="sub" font-size="6.0">t</tspan>≈0):</tspan> löscht altes „Berlin“ aus C<tspan baseline-shift="sub" font-size="6.0">t−1</tspan></text>
+
+  <rect x="314" y="370" width="270" height="29" rx="5" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1"/>
+  <text x="449" y="388" text-anchor="middle" font-size="8.4" fill="#1f485b"><tspan font-weight="700">2. Input (i<tspan baseline-shift="sub" font-size="6.0">t</tspan>≈1):</tspan> addiert neues „München“ in C<tspan baseline-shift="sub" font-size="6.0">t</tspan></text>
+
+  <rect x="602" y="370" width="264" height="29" rx="5" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1"/>
+  <text x="734" y="388" text-anchor="middle" font-size="8.4" fill="#14532d"><tspan font-weight="700">3. Output (o<tspan baseline-shift="sub" font-size="6.0">t</tspan>):</tspan> liefert „München“ für „dort“</text>
 </svg>
