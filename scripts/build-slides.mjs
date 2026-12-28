@@ -195,11 +195,13 @@ function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntrie
   const speakerNotes = noteParts.length > 1 ? noteParts.slice(1).join('\n').trim() : '';
 
   text = resolveIncludes(text);
-  // Ensure root-relative asset paths (/figures/, /diagrams/, /marimo/) work under GitHub Pages BASE_PATH too
+  // Root-relative /figures/ and /diagrams/ are resolved by Slidev/Vite against slides/public/
+  // and prefixed with --base automatically. Only <iframe> / <a> links to /marimo/ and /notebooks/
+  // bypass Vite's asset URL transformer and need the site BASE_PATH prefix for GitHub Pages.
   if (basePrefix) {
     text = text
-      .replace(/\]\(\/(figures|diagrams|marimo|notebooks)\//g, `](${basePrefix}/$1/`)
-      .replace(/(src|href|poster)="\/(figures|diagrams|marimo|notebooks)\//g, `$1="${basePrefix}/$2/`);
+      .replace(/\]\(\/(marimo|notebooks)\//g, `](${basePrefix}/$1/`)
+      .replace(/(src|href)="\/(marimo|notebooks)\//g, `$1="${basePrefix}/$2/`);
   }
   text = replaceCitationsWithIEEE(text, keyToNum, {
     htmlLinks: false,
@@ -370,6 +372,27 @@ function joinSlidevSlides(cover, slides) {
   return parts.join('\n\n') + '\n';
 }
 
+function pruneUnusedPublicAssets(outDir, deckContent) {
+  const referenced = { figures: new Set(), diagrams: new Set() };
+  const assetRe = /\/(figures|diagrams)\/([^)"'\s>?#]+)/g;
+  let m;
+  while ((m = assetRe.exec(deckContent)) !== null) {
+    referenced[m[1]].add(m[2]);
+  }
+  for (const kind of ['figures', 'diagrams']) {
+    const dir = path.join(outDir, kind);
+    if (!fs.existsSync(dir)) continue;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isFile() && !referenced[kind].has(entry.name)) {
+        fs.rmSync(path.join(dir, entry.name), { force: true });
+      }
+    }
+    if (fs.readdirSync(dir).length === 0) {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+}
+
 // Only execute CLI when invoked directly
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
   ensureDir(WEB_PUBLIC_SLIDES);
@@ -377,7 +400,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   copyDir(ASSETS_DIAGRAMS, SLIDES_PUBLIC_DIAGRAMS);
   copyDir(ASSETS_FIGURES, WEB_PUBLIC_FIGURES);
   copyDir(ASSETS_FIGURES, SLIDES_PUBLIC_FIGURES);
-  copyDir(path.join(ROOT, 'web', 'public', 'marimo'), path.join(SLIDES_DIR, 'public', 'marimo'));
+  const slidesPublicMarimo = path.join(SLIDES_DIR, 'public', 'marimo');
+  if (mode === 'dev') {
+    copyDir(path.join(ROOT, 'web', 'public', 'marimo'), slidesPublicMarimo);
+  } else {
+    fs.rmSync(slidesPublicMarimo, { recursive: true, force: true });
+  }
   copyDir(path.join(ROOT, 'notebooks'), path.join(ROOT, 'web', 'public', 'notebooks'));
 
   const mdFiles = fs
@@ -531,6 +559,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
       console.log(
         `[slidev] Building ${t.lec.slug} (${t.totalPages} slides, ${t.totalMinutes} min) -> ${outDir}`
       );
+      fs.rmSync(outDir, { recursive: true, force: true });
       execFileSync(
         slidevBin,
         ['build', t.relDeck, '--base', slideBase, '--out', outDir],
@@ -539,6 +568,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
           stdio: 'inherit',
         }
       );
+      pruneUnusedPublicAssets(outDir, t.deckContent);
       fs.writeFileSync(hashFile, deckHash + '\n', 'utf8');
       builtCount++;
     }
