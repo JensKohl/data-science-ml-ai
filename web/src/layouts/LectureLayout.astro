@@ -1,5 +1,4 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Sidebar from '../components/Sidebar.astro';
@@ -8,8 +7,13 @@ import ChapterNav from '../components/ChapterNav.astro';
 import ChapterIcon from '../components/ChapterIcon.astro';
 import FeedbackBox from '../components/FeedbackBox.astro';
 import Footer from '../components/Footer.astro';
-import { COURSE, getActMeta } from '../course.config';
-import { getStrings } from '../i18n/de';
+import { getActMeta, type Lang } from '../course.config';
+import {
+  getStrings,
+  slidesUrl,
+  type AlternateLink,
+  type AnyLectureEntry,
+} from '../i18n';
 
 interface Heading {
   depth: number;
@@ -18,39 +22,46 @@ interface Heading {
 }
 
 interface Props {
-  lecture: CollectionEntry<'lectures'>;
-  allLectures: CollectionEntry<'lectures'>[];
+  lecture: AnyLectureEntry;
+  allLectures: AnyLectureEntry[];
   headings: Heading[];
+  lang?: Lang;
+  alternateLink?: AlternateLink;
 }
 
-const { lecture, allLectures, headings } = Astro.props;
-const t = getStrings(COURSE.language);
+const { lecture, allLectures, headings, lang = 'de', alternateLink } = Astro.props;
+const t = getStrings(lang);
 const sorted = [...allLectures].sort((a, b) => a.data.order - b.data.order);
 const idx = sorted.findIndex((l) => l.id === lecture.id);
 const prev = idx > 0 ? sorted[idx - 1] : undefined;
 const next = idx < sorted.length - 1 ? sorted[idx + 1] : undefined;
-const actMeta = getActMeta(lecture.data.act);
+const actMeta = getActMeta(lecture.data.act, lang);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const slidesHref =
   lecture.data.hasSlides && lecture.data.status === 'ready'
-    ? `${base}/slides/${lecture.id}/`
+    ? slidesUrl(base, lang, lecture.id)
     : undefined;
 const chapterKey = lecture.data.id;
 const chapterLabel =
   lecture.data.act === 5
     ? lecture.data.id === '★'
-      ? 'Kurs-Abschluß'
+      ? t.lecture.wrapUpLabel
       : lecture.data.id.startsWith('E')
-        ? `Fallbeispiel ${lecture.data.id}`
-        : `Anhang ${lecture.data.id}`
+        ? `${t.lecture.caseStudyPrefix} ${lecture.data.id}`
+        : `${t.lecture.appendixPrefix} ${lecture.data.id}`
     : `${t.lecture.chapterPrefix} ${lecture.data.id}`;
 ---
 
-<BaseLayout title={`${lecture.data.id}: ${lecture.data.title}`} description={lecture.data.leitfrage}>
-  <Header showSidebarToggle={true} slidesHref={slidesHref} />
+<BaseLayout
+  title={`${lecture.data.id}: ${lecture.data.title}`}
+  description={lecture.data.leitfrage}
+  lang={lang}
+  alternateLink={alternateLink}
+>
+  <Header showSidebarToggle={true} slidesHref={slidesHref} lang={lang} alternateLink={alternateLink} />
 
   <div class="flex max-w-[100rem] mx-auto">
-    <Sidebar lectures={sorted} currentSlug={lecture.id} />
+    <Sidebar lectures={sorted} currentSlug={lecture.id} lang={lang} />
 
     <main class="lecture-main flex-1 min-w-0 px-4 md:px-6 lg:px-8 py-6 md:py-8">
       <div class="lecture-card bg-white dark:bg-[var(--color-dark-surface)] border border-[var(--color-border)] dark:border-[var(--color-dark-border)] rounded-xl px-6 md:px-10 py-8 md:py-10 shadow-xs">
@@ -126,14 +137,15 @@ const chapterLabel =
           chapterSlug={lecture.id}
           chapterId={lecture.data.id}
           chapterTitle={lecture.data.title}
+          lang={lang}
         />
 
-        <ChapterNav prev={prev} next={next} />
+        <ChapterNav prev={prev} next={next} lang={lang} />
 
-        <Footer />
+        <Footer lang={lang} />
       </div>
     </main>
 
-    <TableOfContents headings={headings} />
+    <TableOfContents headings={headings} lang={lang} />
   </div>
 </BaseLayout>

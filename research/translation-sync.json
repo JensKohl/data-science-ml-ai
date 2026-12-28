@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "primaryLanguage": "de",
+  "chapters": {
+    "01": {
+      "deSlug": "01-einfuehrung-und-uebersicht",
+      "enSlug": "01-introduction-and-overview",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "02": {
+      "deSlug": "02-grundlagen-data-science",
+      "enSlug": "02-data-science-fundamentals",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "03": {
+      "deSlug": "03-unueberwachtes-lernen",
+      "enSlug": "03-unsupervised-learning",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "04": {
+      "deSlug": "04-ueberwachtes-lernen-regression",
+      "enSlug": "04-supervised-learning-regression",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "05": {
+      "deSlug": "05-ueberwachtes-lernen-klassifikation",
+      "enSlug": "05-supervised-learning-classification",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "06": {
+      "deSlug": "06-modell-evaluation",
+      "enSlug": "06-model-evaluation",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "07": {
+      "deSlug": "07-neuronale-netze",
+      "enSlug": "07-neural-networks",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "08": {
+      "deSlug": "08-computer-vision-cnn",
+      "enSlug": "08-computer-vision-cnn",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "09": {
+      "deSlug": "09-explainable-ai-fairness",
+      "enSlug": "09-explainable-ai-fairness",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "10": {
+      "deSlug": "10-sequenzen-transformer-llm",
+      "enSlug": "10-sequences-transformers-llms",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "11": {
+      "deSlug": "11-generative-ai-praxis",
+      "enSlug": "11-generative-ai-in-practice",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "12": {
+      "deSlug": "12-agentic-ai",
+      "enSlug": "12-agentic-ai",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "13": {
+      "deSlug": "13-reinforcement-learning",
+      "enSlug": "13-reinforcement-learning",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "★": {
+      "deSlug": "kurs-abschluss",
+      "enSlug": "course-wrap-up",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "A": {
+      "deSlug": "anhang-a-python-marimo",
+      "enSlug": "appendix-a-python-marimo",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "B": {
+      "deSlug": "anhang-b-mathematik",
+      "enSlug": "appendix-b-mathematics",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "C": {
+      "deSlug": "anhang-c-zeitreihen",
+      "enSlug": "appendix-c-time-series",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "D": {
+      "deSlug": "anhang-d-projektarbeit",
+      "enSlug": "appendix-d-term-project",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "E1": {
+      "deSlug": "anhang-e1-titanic-end-to-end",
+      "enSlug": "appendix-e1-titanic-end-to-end",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "E2": {
+      "deSlug": "anhang-e2-productionalizing-agents",
+      "enSlug": "appendix-e2-productionalizing-agents",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "F": {
+      "deSlug": "anhang-f-forschungsfronten",
+      "enSlug": "appendix-f-research-frontiers",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    }
+  }
+}

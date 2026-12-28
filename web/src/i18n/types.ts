@@ -1,0 +1,193 @@
+import type { Lang } from '../course.config';
+
+export interface UIStrings {
+  lang: Lang;
+  common: {
+    openWebbook: string;
+    webbook: string;
+    slides: string;
+    slidesOpen: string;
+    slidesTitle: string;
+    readyBadge: string;
+    plannedBadge: string;
+    comingSoonBadge: string;
+    glossary: string;
+    donate: string;
+    search: string;
+    searchOpen: string;
+    searchTitle: string;
+    focus: string;
+    focusExit: string;
+    focusTitle: string;
+    print: string;
+    printTitle: string;
+    themeToggle: string;
+    navToggle: string;
+    githubRepo: string;
+    copy: string;
+    copied: string;
+    copyError: string;
+    backToHome: string;
+    langSwitchToOtherTitle: string;
+    langSwitchComingSoonTitle: string;
+  };
+  home: {
+    heroSummaryLead: string;
+    heroSummaryWeeks: string;
+    heroSummaryRest: string;
+    startLecture1: string;
+    tableOfContents: string;
+    openGlossary: string;
+    openDonate: string;
+    whatToExpect: string;
+    enPreviewNotice: string;
+    enSwitchToDeLink: string;
+    cards: readonly {
+      eyebrow: string;
+      title: string;
+      body: string;
+    }[];
+    charityBox: {
+      eyebrow: string;
+      title: string;
+      deLead: string;
+      enLead: string;
+      cta: string;
+    };
+    acknowledgements: {
+      eyebrow: string;
+      title: string;
+      aiTransparencyHeading: string;
+      aiTransparencyBody1: string;
+      aiTransparencyBody2: string;
+      aiTransparencyBody3: string;
+      designHeading: string;
+      designDualLicenseLead: string;
+      designDualLicenseMid: string;
+      designDualLicenseTail: string;
+      designStructureLead: string;
+      designStructureMid: string;
+      designPaletteLead: string;
+      designPaletteMid: string;
+      designPaletteBy: string;
+      designTechLead: string;
+      designTechBody: string;
+      thanksHeading: string;
+      thanksBody: string;
+      thanksNote: string;
+    };
+  };
+  lecture: {
+    chapterPrefix: string;
+    wrapUpLabel: string;
+    caseStudyPrefix: string;
+    appendixPrefix: string;
+    leitfrageLabel: string;
+    deepDiveHintLead: string;
+    deepDiveHintBadge: string;
+    deepDiveHintTail: string;
+    openSlidesLong: string;
+    onThisPage: string;
+    prevChapter: string;
+    nextChapter: string;
+    sidebarAria: string;
+    chapterNavAria: string;
+    resourcesHeading: string;
+  };
+  conceptMap: {
+    eyebrow: string;
+    description: string;
+    defaultHint: string;
+    ariaLabel: string;
+    actLabels: {
+      1: string;
+      2: string;
+      3: string;
+      4: string;
+      5: string;
+    };
+  };
+  search: {
+    ariaLabel: string;
+    placeholder: string;
+    loading: string;
+    noResultsPrefix: string;
+    noResultsSuffix: string;
+    glossarySubtitle: string;
+    donateSubtitle: string;
+  };
+  feedback: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    editOnGitHub: string;
+    reportIssue: string;
+    giscusSummary: string;
+    giscusBadge: string;
+    giscusLoading: string;
+    giscusNotConfiguredTitle: string;
+    giscusNotConfiguredBody: string;
+    openDiscussions: string;
+    issuePrefix: string;
+    issueChapterLabel: string;
+    issueSourceLabel: string;
+    issuePageLabel: string;
+    issueDescHeading: string;
+    issueDescHint: string;
+    issueSyncCheckbox: string;
+  };
+  glossary: {
+    title: string;
+    subtitle: string;
+    termsBadge: string;
+    searchPlaceholder: string;
+    allChapters: string;
+    allLetters: string;
+    filterByChapterAria: string;
+    filterByLetterAria: string;
+    lecturePrefix: string;
+    appendixPrefix: string;
+    countSuffix: string;
+    colGerman: string;
+    colEnglish: string;
+    colWeek: string;
+    colNote: string;
+    noMatches: string;
+    sourceNote: string;
+    sourceNoteSuffix: string;
+    editOnGitHub: string;
+  };
+  donate: {
+    title: string;
+    subtitle: string;
+    deBadge: string;
+    enBadge: string;
+    wallTitle: string;
+    wallSubtitle: string;
+    wallSubtitleEn: string;
+    wallFallbackNote: string;
+    wallAddButton: string;
+    wallEmpty: string;
+    wallCols: {
+      date: string;
+      name: string;
+      org: string;
+      note: string;
+    };
+    giscusWallTitle: string;
+    giscusWallDesc: string;
+  };
+  footer: {
+    oerLabel: string;
+    dualLicense: string;
+    aiNote: string;
+    links: {
+      glossary: string;
+      donate: string;
+      transparency: string;
+      citation: string;
+      licenses: string;
+      github: string;
+    };
+  };
+}

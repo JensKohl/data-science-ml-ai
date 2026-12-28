@@ -1,19 +1,37 @@
 ---
-import { COURSE } from '../course.config';
-import { getStrings } from '../i18n/de';
+import { getCourse, type Lang } from '../course.config';
+import {
+  donateUrl,
+  getStrings,
+  glossaryUrl,
+  homeUrl,
+  type AlternateLink,
+} from '../i18n';
 import SearchModal from './SearchModal.astro';
 
 interface Props {
   showSidebarToggle?: boolean;
   slidesHref?: string;
+  lang?: Lang;
+  alternateLink?: AlternateLink;
 }
 
-const { showSidebarToggle = false, slidesHref } = Astro.props;
-const t = getStrings(COURSE.language);
+const { showSidebarToggle = false, slidesHref, lang = 'de', alternateLink } = Astro.props;
+const course = getCourse(lang);
+const t = getStrings(lang);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const currentPath = Astro.url.pathname;
-const isGlossary = currentPath.includes('/glossar');
-const isDonate = currentPath.includes('/spenden');
+const isGlossary = currentPath.includes('/glossar') || currentPath.includes('/glossary');
+const isDonate = currentPath.includes('/spenden') || currentPath.includes('/donate');
+
+const homeHref = homeUrl(base, lang);
+const glossaryHref = glossaryUrl(base, lang);
+const donateHref = donateUrl(base, lang);
+const altHref = alternateLink?.href || homeUrl(base, lang === 'en' ? 'de' : 'en');
+const altAvailable = alternateLink ? alternateLink.available : true;
+const altTitle = altAvailable
+  ? t.common.langSwitchToOtherTitle
+  : t.common.langSwitchComingSoonTitle;
 ---
 
 <header
@@ -34,17 +52,17 @@ const isDonate = currentPath.includes('/spenden');
         </button>
       )}
       <a
-        href={`${base}/`}
+        href={homeHref}
         class="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-[var(--color-charcoal)] dark:text-[var(--color-cream)] hover:text-[var(--color-terracotta)] transition-colors truncate"
       >
         <img src={`${base}/favicon.svg`} alt="" aria-hidden="true" class="w-5 h-5 rounded shrink-0" />
-        <span class="truncate">{COURSE.title}</span>
+        <span class="truncate">{course.title}</span>
       </a>
     </div>
 
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <a
-        href={`${base}/glossar/`}
+        href={glossaryHref}
         class:list={[
           'hidden md:inline-flex items-center px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors',
           isGlossary
@@ -56,7 +74,7 @@ const isDonate = currentPath.includes('/spenden');
       </a>
 
       <a
-        href={`${base}/spenden/`}
+        href={donateHref}
         class:list={[
           'hidden md:inline-flex items-center px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors',
           isDonate
@@ -68,15 +86,27 @@ const isDonate = currentPath.includes('/spenden');
       </a>
 
       <a
-        href={`${COURSE.repoUrl}/discussions`}
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Deutsch · English translation coming step by step (lectures/en/)"
-        class="hidden lg:inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-mono border border-[var(--color-border)] dark:border-[var(--color-dark-border)] text-[var(--color-muted)] hover:border-[var(--color-terracotta)] hover:text-[var(--color-charcoal)] dark:hover:text-[var(--color-cream)] transition-colors"
+        href={altHref}
+        data-lang-switch={lang === 'en' ? 'de' : 'en'}
+        title={altTitle}
+        aria-label={altTitle}
+        class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-mono border border-[var(--color-border)] dark:border-[var(--color-dark-border)] text-[var(--color-muted)] hover:border-[var(--color-terracotta)] hover:text-[var(--color-charcoal)] dark:hover:text-[var(--color-cream)] transition-colors"
       >
-        <span class="font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)]">DE</span>
-        <span aria-hidden="true">·</span>
-        <span>EN soon</span>
+        <span
+          class:list={[
+            lang === 'de'
+              ? 'font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)]'
+              : 'opacity-70',
+          ]}
+        >DE</span>
+        <span aria-hidden="true">|</span>
+        <span
+          class:list={[
+            lang === 'en'
+              ? 'font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)]'
+              : 'opacity-70',
+          ]}
+        >EN</span>
       </a>
 
       <button
@@ -125,7 +155,7 @@ const isDonate = currentPath.includes('/spenden');
       )}
 
       <a
-        href={COURSE.repoUrl}
+        href={course.repoUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t.common.githubRepo}
@@ -154,7 +184,7 @@ const isDonate = currentPath.includes('/spenden');
   </div>
 </header>
 
-<SearchModal />
+<SearchModal lang={lang} />
 
 <script is:inline define:vars={{ focusLabel: t.common.focus, focusExitLabel: t.common.focusExit }}>
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
@@ -172,5 +202,10 @@ const isDonate = currentPath.includes('/spenden');
   document.getElementById('mobile-menu-toggle')?.addEventListener('click', () => {
     const drawer = document.getElementById('mobile-sidebar');
     drawer?.classList.toggle('hidden');
+  });
+
+  document.querySelector('[data-lang-switch]')?.addEventListener('click', (e) => {
+    const target = e.currentTarget?.getAttribute('data-lang-switch');
+    if (target) localStorage.setItem('ml-lang', target);
   });
 </script>

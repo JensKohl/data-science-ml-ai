@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import GiscusWall from './GiscusWall.astro';
+import Footer from './Footer.astro';
+import type { Lang } from '../course.config';
+import { getStrings, homeUrl, resolveAlternateLink } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const t = getStrings(lang);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const alternateLink = resolveAlternateLink({
+  base,
+  lang,
+  pageKind: 'donate',
+});
+---
+
+<BaseLayout title={t.donate.title} description={t.donate.subtitle} lang={lang} alternateLink={alternateLink}>
+  <Header showSidebarToggle={false} lang={lang} alternateLink={alternateLink} />
+
+  <main class="max-w-5xl mx-auto px-5 md:px-8 py-10 md:py-14">
+    <div class="bg-white dark:bg-[var(--color-dark-surface)] border border-[var(--color-border)] dark:border-[var(--color-dark-border)] rounded-xl px-6 md:px-10 py-8 md:py-10 shadow-xs">
+      <!-- Page header -->
+      <div class="pb-6 mb-8 border-b border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-sans">
+          <a
+            href={homeUrl(base, lang)}
+            class="no-print text-xs font-medium text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+          >
+            ← {t.common.backToHome}
+          </a>
+          <span class="font-mono text-xs text-[#2a7b4f] dark:text-[#6ee7a8]">
+            Open Educational Resource · Pay It Forward
+          </span>
+        </div>
+
+        <h1 class="text-3xl md:text-4xl font-bold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-2">
+          {t.donate.title}
+        </h1>
+        <p class="text-base text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
+          {t.donate.subtitle}
+        </p>
+      </div>
+
+      <!-- Bilingual DE & EN Charity Callout (primary language first) -->
+      <section class="grid md:grid-cols-2 gap-6 mb-10">
+        {lang === 'en' ? (
+          <>
+            <!-- English -->
+            <div class="p-6 rounded-xl bg-[var(--color-cream)] dark:bg-[#24282c] border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+              <span class="inline-block font-sans text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#2a7b4f]/15 text-[#2a7b4f] dark:text-[#6ee7a8] mb-3">
+                {t.donate.enBadge}
+              </span>
+              <h2 class="text-xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-3">
+                Free Forever, Pay It Forward
+              </h2>
+              <div class="space-y-3 text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
+                <p>
+                  This entire 13-week course (webbook, 90-minute Slidev decks, interactive browser labs, example projects, and Python notebooks) is <strong>free forever</strong> under open licenses (<code>CC BY-SA 4.0</code> &amp; <code>GPL-3.0-or-later</code>), with no paywall, no ads, and no tracking.
+                </p>
+                <p>
+                  If this webbook or the slides helped you in your studies, at work, or elsewhere, I would be delighted if you considered making a <strong>small donation to a charitable organization of your choice</strong>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Deutsch -->
+            <div class="p-6 rounded-xl bg-[var(--color-cream)] dark:bg-[#24282c] border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+              <span class="inline-block font-sans text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[var(--color-petrol)]/12 text-[var(--color-petrol)] dark:bg-[#7ab7d1]/20 dark:text-[#88d0ff] mb-3">
+                {t.donate.deBadge}
+              </span>
+              <h2 class="text-xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-3">
+                Wissen teilen, statt es einzusperren
+              </h2>
+              <div class="space-y-3 text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
+                <p>
+                  Dieser gesamte 13-Wochen-Kurs (Webbook, 90-Minuten-Slidev-Folien, interaktive Browser-Labore, Beispielprojekte und Python-Notebooks) ist dauerhaft <strong>kostenlos, frei lizenziert</strong> (<code>CC BY-SA 4.0</code> &amp; <code>GPL-3.0-or-later</code>), werbefrei und ohne Tracking nutzbar.
+                </p>
+                <p>
+                  Falls Ihnen das Webbook oder die Folien im Studium, Beruf oder anderweitig geholfen haben, würde ich mich sehr über eine <strong>kleine Spende an eine gemeinnützige Organisation Ihrer freien Wahl</strong> freuen.
+                </p>
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <!-- Deutsch -->
+            <div class="p-6 rounded-xl bg-[var(--color-cream)] dark:bg-[#24282c] border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+              <span class="inline-block font-sans text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[var(--color-petrol)]/12 text-[var(--color-petrol)] dark:bg-[#7ab7d1]/20 dark:text-[#88d0ff] mb-3">
+                {t.donate.deBadge}
+              </span>
+              <h2 class="text-xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-3">
+                Wissen teilen, statt es einzusperren
+              </h2>
+              <div class="space-y-3 text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
+                <p>
+                  Dieser gesamte 13-Wochen-Kurs (Webbook, 90-Minuten-Slidev-Folien, interaktive Browser-Labore, Beispielprojekte und Python-Notebooks) ist dauerhaft <strong>kostenlos, frei lizenziert</strong> (<code>CC BY-SA 4.0</code> &amp; <code>GPL-3.0-or-later</code>), werbefrei und ohne Tracking nutzbar.
+                </p>
+                <p>
+                  Falls Ihnen das Webbook oder die Folien im Studium, Beruf oder anderweitig geholfen haben, würde ich mich sehr über eine <strong>kleine Spende an eine gemeinnützige Organisation Ihrer freien Wahl</strong> freuen.
+                </p>
+              </div>
+            </div>
+
+            <!-- English -->
+            <div class="p-6 rounded-xl bg-[var(--color-cream)] dark:bg-[#24282c] border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+              <span class="inline-block font-sans text-xs font-semibold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#2a7b4f]/15 text-[#2a7b4f] dark:text-[#6ee7a8] mb-3">
+                {t.donate.enBadge}
+              </span>
+              <h2 class="text-xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-3">
+                Free Forever, Pay It Forward
+              </h2>
+              <div class="space-y-3 text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
+                <p>
+                  This entire 13-week course (webbook, 90-minute Slidev decks, interactive browser labs, example projects, and Python notebooks) is <strong>free forever</strong> under open licenses (<code>CC BY-SA 4.0</code> &amp; <code>GPL-3.0-or-later</code>), with no paywall, no ads, and no tracking.
+                </p>
+                <p>
+                  If this webbook or the slides helped you in your studies, at work, or elsewhere, I would be delighted if you considered making a <strong>small donation to a charitable organization of your choice</strong>.
+                </p>
+              </div>
+            </div>
+          </>
+        )}
+      </section>
+
+      <!-- Single unified Wall of Good (Giscus / GitHub Discussions) -->
+      <GiscusWall lang={lang} />
+
+      <Footer lang={lang} />
+    </div>
+  </main>
+</BaseLayout>

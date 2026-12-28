@@ -1,3 +1,12 @@
+export type Lang = 'de' | 'en';
+
+/**
+ * Default site language for root `/` (Option 1 rollout):
+ * - During EN rollout: 'de' (live German stays untouched at `/`, EN lives at `/en/`).
+ * - On Switchover Day: flip to 'en' (move DE to `/de/` with redirect stubs + `/` -> `/en/`).
+ */
+export const DEFAULT_LANG: Lang = 'de';
+
 export interface ActMeta {
   id: number;
   label: string;
@@ -19,7 +28,23 @@ export interface GiscusConfig {
   lang: string;
 }
 
-export const COURSE = {
+export interface CourseMeta {
+  title: string;
+  shortTitle: string;
+  subtitle: string;
+  author: string;
+  semester: string;
+  language: Lang;
+  repoOwner: string;
+  repoName: string;
+  defaultBranch: string;
+  repoUrl: string;
+  siteUrl: string;
+  licenseContent: string;
+  licenseCode: string;
+}
+
+export const COURSE: CourseMeta = {
   title: 'Einführung in Machine Learning',
   shortTitle: 'Machine Learning',
   subtitle:
@@ -36,6 +61,45 @@ export const COURSE = {
   licenseCode: 'GPL-3.0-or-later',
 };
 
+export const COURSE_EN: CourseMeta = {
+  ...COURSE,
+  title: 'Introduction to Machine Learning',
+  shortTitle: 'Machine Learning',
+  subtitle:
+    'An open, interdisciplinary 13-week course spanning data science and classical machine learning through deep learning and XAI to transformers, agentic AI, and reinforcement learning.',
+  semester: 'Fall 26/27',
+  language: 'en',
+};
+
+export function getCourse(lang: Lang = 'de'): CourseMeta {
+  return lang === 'en' ? COURSE_EN : COURSE;
+}
+
+/** Canonical DE <-> EN chapter slug registry (keyed by frontmatter `id`). */
+export const CHAPTER_SLUGS: Record<string, { de: string; en: string }> = {
+  '01': { de: '01-einfuehrung-und-uebersicht', en: '01-introduction-and-overview' },
+  '02': { de: '02-grundlagen-data-science', en: '02-data-science-fundamentals' },
+  '03': { de: '03-unueberwachtes-lernen', en: '03-unsupervised-learning' },
+  '04': { de: '04-ueberwachtes-lernen-regression', en: '04-supervised-learning-regression' },
+  '05': { de: '05-ueberwachtes-lernen-klassifikation', en: '05-supervised-learning-classification' },
+  '06': { de: '06-modell-evaluation', en: '06-model-evaluation' },
+  '07': { de: '07-neuronale-netze', en: '07-neural-networks' },
+  '08': { de: '08-computer-vision-cnn', en: '08-computer-vision-cnn' },
+  '09': { de: '09-explainable-ai-fairness', en: '09-explainable-ai-fairness' },
+  '10': { de: '10-sequenzen-transformer-llm', en: '10-sequences-transformers-llms' },
+  '11': { de: '11-generative-ai-praxis', en: '11-generative-ai-in-practice' },
+  '12': { de: '12-agentic-ai', en: '12-agentic-ai' },
+  '13': { de: '13-reinforcement-learning', en: '13-reinforcement-learning' },
+  '★': { de: 'kurs-abschluss', en: 'course-wrap-up' },
+  A: { de: 'anhang-a-python-marimo', en: 'appendix-a-python-marimo' },
+  B: { de: 'anhang-b-mathematik', en: 'appendix-b-mathematics' },
+  C: { de: 'anhang-c-zeitreihen', en: 'appendix-c-time-series' },
+  D: { de: 'anhang-d-projektarbeit', en: 'appendix-d-term-project' },
+  E1: { de: 'anhang-e1-titanic-end-to-end', en: 'appendix-e1-titanic-end-to-end' },
+  E2: { de: 'anhang-e2-productionalizing-agents', en: 'appendix-e2-productionalizing-agents' },
+  F: { de: 'anhang-f-forschungsfronten', en: 'appendix-f-research-frontiers' },
+};
+
 /**
  * Zentrale Giscus-Konfiguration (https://giscus.app/de).
  *
@@ -48,14 +112,14 @@ export const COURSE = {
  *    Webbook automatisch saubere Fallback-Links auf GitHub Discussions & Issues.
  */
 export const GISCUS: GiscusConfig = {
-  enabled: true,
-  discussionsEnabled: true,
+  enabled: false,
+  discussionsEnabled: false,
   repo: `${COURSE.repoOwner}/${COURSE.repoName}`,
-  repoId: 'R_kgDOWRmVXA',
+  repoId: '',
   chapterCategory: 'Kapitel-Feedback',
-  chapterCategoryId: 'DIC_kwDOWRmVXM4DOmaA',
+  chapterCategoryId: '',
   wallCategory: 'Wall of Good',
-  wallCategoryId: 'DIC_kwDOWRmVXM4DOmaB',
+  wallCategoryId: '',
   lang: 'de',
 };
 
@@ -114,6 +178,44 @@ export const ACTS: ActMeta[] = [
   },
 ];
 
-export function getActMeta(actId: number): ActMeta {
-  return ACTS.find((a) => a.id === actId) ?? ACTS[0];
+export const ACTS_EN: ActMeta[] = [
+  {
+    id: 1,
+    label: 'Part I',
+    title: 'Foundations: Data & Patterns',
+    subtitle: 'From human exploratory discovery in data to your first data-driven learning algorithms',
+  },
+  {
+    id: 2,
+    label: 'Part II',
+    title: 'Classical Machine Learning',
+    subtitle: 'How models learn from errors, master tabular data, and undergo rigorous evaluation',
+  },
+  {
+    id: 3,
+    label: 'Part III',
+    title: 'Deep Learning & Responsibility',
+    subtitle: 'Neural networks, computer vision with PyTorch, and explainability, fairness, and regulation',
+  },
+  {
+    id: 4,
+    label: 'Part IV',
+    title: 'GenAI, Agents & Reinforcement Learning',
+    subtitle: 'Transformers, prompting, grounding, diffusion, autonomous agents, and learning from reward',
+  },
+  {
+    id: 5,
+    label: 'Wrap-Up & Appendices',
+    title: 'Big Picture, Toolkits, Case Studies & Frontiers',
+    subtitle: 'Course Wrap-Up (Lectures 01–13), Python environment, math toolkit, time series, term project, end-to-end case studies, and research frontiers',
+  },
+];
+
+export function getActs(lang: Lang = 'de'): ActMeta[] {
+  return lang === 'en' ? ACTS_EN : ACTS;
+}
+
+export function getActMeta(actId: number, lang: Lang = 'de'): ActMeta {
+  const acts = getActs(lang);
+  return acts.find((a) => a.id === actId) ?? acts[0];
 }

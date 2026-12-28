@@ -4,18 +4,29 @@ import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import '../styles/prose.css';
-import { COURSE } from '../course.config';
-import { getStrings } from '../i18n/de';
+import { getCourse, type Lang } from '../course.config';
+import { getStrings, type AlternateLink } from '../i18n';
 
 interface Props {
   title?: string;
   description?: string;
+  lang?: Lang;
+  alternateLink?: AlternateLink;
 }
 
-const { title, description = COURSE.subtitle } = Astro.props;
-const t = getStrings(COURSE.language);
-const pageTitle = title ? `${title} | ${COURSE.title}` : COURSE.title;
+const { title, description, lang = 'de', alternateLink } = Astro.props;
+const course = getCourse(lang);
+const t = getStrings(lang);
+const pageTitle = title ? `${title} | ${course.title}` : course.title;
+const pageDescription = description ?? course.subtitle;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteOrigin = (Astro.site?.toString() || 'https://jenskohl.github.io').replace(/\/$/, '');
+const altAbsolute =
+  alternateLink && alternateLink.available
+    ? alternateLink.href.startsWith('http')
+      ? alternateLink.href
+      : `${siteOrigin}${alternateLink.href}`
+    : undefined;
 ---
 
 <!doctype html>
@@ -25,7 +36,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={pageDescription} />
+    {altAbsolute && alternateLink && (
+      <link rel="alternate" hreflang={alternateLink.targetLang} href={altAbsolute} />
+    )}
     <script is:inline>
       (() => {
         const saved = localStorage.getItem('ml-theme');

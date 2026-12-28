@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import LectureLayout from '../../layouts/LectureLayout.astro';
+import { resolveAlternateLink } from '../../i18n';
+
+export async function getStaticPaths() {
+  const lecturesEn = await getCollection('lecturesEn');
+  const lecturesDe = await getCollection('lectures');
+  return lecturesEn.map((lecture) => ({
+    params: { slug: lecture.id },
+    props: { lecture, allLectures: lecturesEn, counterpartLectures: lecturesDe },
+  }));
+}
+
+const { lecture, allLectures, counterpartLectures } = Astro.props;
+const { Content, headings } = await render(lecture);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const alternateLink = resolveAlternateLink({
+  base,
+  lang: 'en',
+  pageKind: 'chapter',
+  chapterId: lecture.data.id,
+  counterpartLectures,
+});
+---
+
+<LectureLayout
+  lecture={lecture}
+  allLectures={allLectures}
+  headings={headings}
+  lang="en"
+  alternateLink={alternateLink}
+>
+  <Content />
+</LectureLayout>

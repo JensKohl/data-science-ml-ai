@@ -5,32 +5,38 @@ import {
   buildGitHubEditUrl,
   buildGitHubIssueUrl,
   isGiscusReady,
+  type Lang,
 } from '../course.config';
-import { getStrings } from '../i18n/de';
+import { getStrings, langPrefix } from '../i18n';
 
 interface Props {
   chapterSlug: string;
   chapterId: string;
   chapterTitle: string;
   sourcePath?: string;
+  lang?: Lang;
 }
 
-const { chapterSlug, chapterId, chapterTitle, sourcePath } = Astro.props;
-const t = getStrings(COURSE.language);
-const relPath = sourcePath || `lectures/${COURSE.language}/${chapterSlug}.md`;
+const { chapterSlug, chapterId, chapterTitle, sourcePath, lang = 'de' } = Astro.props;
+const t = getStrings(lang);
+const relPath = sourcePath || `lectures/${lang}/${chapterSlug}.md`;
 const editUrl = buildGitHubEditUrl(relPath);
+const prefix = langPrefix(lang);
+const pageUrl = `${COURSE.siteUrl.replace(/\/$/, '')}${prefix}/${chapterSlug}/`;
 const issueUrl = buildGitHubIssueUrl({
-  title: `[Feedback] Kapitel ${chapterId}: ${chapterTitle}`,
+  title: `${t.feedback.issuePrefix} ${chapterId} (${lang.toUpperCase()}): ${chapterTitle}`,
   body: [
-    `**Kapitel:** ${chapterId} (${chapterTitle})`,
-    `**Quelldatei:** \`${relPath}\``,
-    `**Seite:** ${COURSE.siteUrl}${chapterSlug}/`,
+    `**${t.feedback.issueChapterLabel}:** ${chapterId} (${chapterTitle})`,
+    `**${t.feedback.issueSourceLabel}:** \`${relPath}\``,
+    `**${t.feedback.issuePageLabel}:** ${pageUrl}`,
     '',
-    '### Beschreibung (Tippfehler, unklare Stelle oder Verbesserungsvorschlag)',
+    t.feedback.issueDescHeading,
     '',
-    '<!-- Bitte kurz beschreiben, wo der Fehler auftritt oder was verbessert werden kann. -->',
+    t.feedback.issueDescHint,
+    '',
+    t.feedback.issueSyncCheckbox,
   ].join('\n'),
-  labels: 'feedback',
+  labels: `feedback,lang:${lang}`,
 });
 const giscusReady = isGiscusReady(GISCUS.chapterCategoryId);
 const discussionsUrl = `${COURSE.repoUrl}/discussions`;
@@ -82,7 +88,7 @@ const discussionsUrl = `${COURSE.repoUrl}/discussions`;
     </div>
   </div>
 
-  <!-- Standardmäßig zugeklapptes In-Page-Feedback (Giscus / Discussions, nur aktiv wenn freigeschaltet) -->
+  <!-- Collapsible In-Page Feedback (Giscus / Discussions, only active when configured) -->
   {(giscusReady || GISCUS.discussionsEnabled) && (
   <details
     class="mt-4 rounded-lg border border-[#b87c1a]/25 dark:border-[#d4a04a]/25 bg-white/90 dark:bg-[var(--color-dark-surface)] overflow-hidden group"
@@ -107,7 +113,7 @@ const discussionsUrl = `${COURSE.repoUrl}/discussions`;
           data-giscus-category={GISCUS.chapterCategory}
           data-giscus-category-id={GISCUS.chapterCategoryId}
           data-giscus-mapping="pathname"
-          data-giscus-lang={GISCUS.lang}
+          data-giscus-lang={lang}
         >
           <p class="text-xs text-[var(--color-muted)]">{t.feedback.giscusLoading}</p>
         </div>
