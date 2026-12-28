@@ -305,6 +305,8 @@ function buildRoadmapSlide(allLectures, currentId, footerText, totalPages, lecMe
   };
 }
 
+const MAX_BIB_PER_SLIDE = 28;
+
 function buildBibliographySlides(orderedKeys, bibEntries, footerText, startPageNum, totalPages, lecMeta) {
   const items = orderedKeys
     .map((key, idx) => {
@@ -323,14 +325,18 @@ function buildBibliographySlides(orderedKeys, bibEntries, footerText, startPageN
     .filter(Boolean);
 
   if (items.length === 0) return [];
-  const maxPerSlide = 24;
-  const numSlides = Math.ceil(items.length / maxPerSlide);
+  const numSlides = Math.ceil(items.length / MAX_BIB_PER_SLIDE);
   const chunkSize = Math.ceil(items.length / numSlides);
   const slides = [];
 
   for (let p = 0; p < numSlides; p++) {
     const chunk = items.slice(p * chunkSize, (p + 1) * chunkSize);
-    const denseClass = chunk.length > 14 ? ' ml-bib-dense' : '';
+    const denseClass =
+      chunk.length > 22
+        ? ' ml-bib-dense ml-bib-compact'
+        : chunk.length > 14
+          ? ' ml-bib-dense'
+          : '';
     const partSuffix = numSlides > 1 ? ` (Teil ${p + 1}/${numSlides})` : '';
     const pageNum = startPageNum + p;
     slides.push({
@@ -398,7 +404,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
     if (extracted.length === 0) continue;
 
     const { keyToNum, orderedKeys } = collectCitationsInOrder(lec.raw);
-    const bibSlideCount = orderedKeys.length > 0 ? Math.ceil(orderedKeys.length / 24) : 0;
+    const bibSlideCount = orderedKeys.length > 0 ? Math.ceil(orderedKeys.length / MAX_BIB_PER_SLIDE) : 0;
     const totalPages = extracted.length + 2 + bibSlideCount;
     const totalMinutes = extracted.reduce(
       (sum, s) => sum + (parseFloat(s.attrs.minutes || '0') || 0),

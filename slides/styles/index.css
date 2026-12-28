@@ -960,6 +960,16 @@
   margin-bottom: 0.16rem;
 }
 
+.ml-bib-compact .ml-bib-list {
+  column-gap: 1.2rem;
+}
+
+.ml-bib-compact .ml-bib-list li {
+  font-size: 0.53rem;
+  line-height: 1.15;
+  margin-bottom: 0.12rem;
+}
+
 .ml-bib-slide .ml-bib-num {
   color: var(--ml-cyan-soft);
   font-weight: 700;

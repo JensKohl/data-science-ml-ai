@@ -1208,8 +1208,8 @@ Weil der quadratische Inferenz-Aufwand $\mathcal{O}(n^2)$, der wachsende KV-Cach
 - **Selektiv aktivierte Großmodelle (Sparse MoE) und kompakte Endgeräte-Modelle (Small Language Models, SLMs):** Während **Mixture-of-Experts** riesige Wissensspeicher bezahlbar macht, bringen destillierte **Small Language Models (SLMs)** (wie `Qwen3-0.6B` bis 4B) fähige Assistenten datenschutzfreundlich und offline direkt auf Laptops und Smartphones.
 - **Vom Sprachmodell zur Praxis und zum Reasoning:** In **[Vorlesung 11 (*Generative AI für Texte und Bilder*)](/11-generative-ai-praxis/)** greifen wir direkt die aufgezeigte Halluzinations-Schwäche auf und lernen **Prompt Engineering**, **Retrieval-Augmented Generation (RAG)** sowie **Bild-Diffusion** kennen. In **[Vorlesung 12 (*Agentic AI*)](/12-agentic-ai/)** statten wir LLMs mit Werkzeugen, Speicher und Leitplanken aus, und in **[Vorlesung 13 (*Reinforcement Learning*)](/13-reinforcement-learning/)** öffnen wir die Black Box hinter den `<think>`-Denkschritten moderner **Reasoning-Modelle** (**DeepSeek-R1** [@guo2025deepseekr1], **Qwen3-Thinking** [@yang2025qwen3], vertieft bei **Sebastian Raschka, 2025** [@raschka2025reasoning]).
 
-:::slides-only{minutes="3" subtitle="Lineare & rekursive Nachfolger, MoE, SLMs und was nächste Woche folgt"}
-### Ausblick: Jenseits von $\mathcal{O}(n^2)$ &amp; fester Tiefe · Brücke zu VL 11–13
+:::slides-only{minutes="3" subtitle="Mamba, xLSTM, rekursive Transformer, MoE, SLMs und was nächste Woche folgt"}
+### Ausblick: Architektur-Trends & Brücke zu VL 11–13
 <div class="ml-cols">
 <div class="ml-stack">
 <div class="ml-card">
