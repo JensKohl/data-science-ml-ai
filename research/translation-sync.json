@@ -45,26 +45,26 @@
     "02": {
       "deSlug": "02-grundlagen-data-science",
       "enSlug": "02-data-science-fundamentals",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "cf3e92e51b958e2ba4ab948c3bd917ee62887bff",
+      "enCommit": "bf63ad2d23de5bbfc22648a3f1a62aa7fdd6fb35",
+      "lastSyncedAt": "2026-12-28"
     },
     "03": {
       "deSlug": "03-unueberwachtes-lernen",
       "enSlug": "03-unsupervised-learning",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "0ed0ab9784c62054ca629da5723a4ec7880d6336",
+      "enCommit": "bf63ad2d23de5bbfc22648a3f1a62aa7fdd6fb35",
+      "lastSyncedAt": "2026-12-28"
     },
     "04": {
       "deSlug": "04-ueberwachtes-lernen-regression",
       "enSlug": "04-supervised-learning-regression",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "2db48e46dd6d138500f4bf7dfe553ae3f55edcfa",
+      "enCommit": "bf63ad2d23de5bbfc22648a3f1a62aa7fdd6fb35",
+      "lastSyncedAt": "2026-12-28"
     },
     "05": {
       "deSlug": "05-ueberwachtes-lernen-klassifikation",
