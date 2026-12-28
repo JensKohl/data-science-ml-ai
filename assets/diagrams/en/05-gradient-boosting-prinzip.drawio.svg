@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="540" height="300" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="270" y="24" text-anchor="middle" font-size="13.4" font-weight="700" fill="#1e293b">Gradient Boosting on a Sick Patient Example (True y = 1.00)</text>
+
+  <!-- Step 0: Base prediction -->
+  <rect x="20" y="46" width="145" height="118" rx="8" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="92" y="66" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1f485b">0. Base Estimate</text>
+  <text x="92" y="84" text-anchor="middle" font-size="9.6" fill="#475569">Hospital base rate:</text>
+  <rect x="36" y="93" width="112" height="26" rx="5" fill="#ffffff" stroke="#bdd0db"/>
+  <text x="92" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">p₀ = 0.40</text>
+  <text x="92" y="138" text-anchor="middle" font-size="10.2" font-weight="700" fill="#c0483a">Error r₁ = 1 − 0.40</text>
+  <text x="92" y="153" text-anchor="middle" font-size="10.4" font-weight="700" fill="#c0483a">= +0.60 missing!</text>
+
+  <!-- Arrow 0 -> 1 -->
+  <line x1="165" y1="105" x2="190" y2="105" stroke="#b8732a" stroke-width="2.2"/>
+  <polygon points="196,105 188,100.5 188,109.5" fill="#b8732a"/>
+
+  <!-- Step 1: Shallow Tree 1 -->
+  <rect x="196" y="46" width="149" height="118" rx="8" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.5"/>
+  <text x="270" y="66" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1c5348">1. Shallow Tree 1</text>
+  <text x="270" y="84" text-anchor="middle" font-size="9.2" fill="#334155">Learns error r₁ (+η·update)</text>
+  <rect x="204" y="93" width="133" height="26" rx="5" fill="#ffffff" stroke="#a7d4c9"/>
+  <text x="270" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#1c5348">p₁ = 0.40 + 0.25 = 0.65</text>
+  <text x="270" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#b8732a">Residual r₂ = 1 − 0.65</text>
+  <text x="270" y="153" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b8732a">= +0.35 missing!</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="345" y1="105" x2="368" y2="105" stroke="#b8732a" stroke-width="2.2"/>
+  <polygon points="374,105 366,100.5 366,109.5" fill="#b8732a"/>
+
+  <!-- Step 2: Shallow Tree 2..M -->
+  <rect x="375" y="46" width="147" height="118" rx="8" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.5"/>
+  <text x="448" y="66" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1c5348">2. Shallow Trees 2…M</text>
+  <text x="448" y="84" text-anchor="middle" font-size="9.2" fill="#334155">Learn ever smaller residuals</text>
+  <rect x="382" y="93" width="133" height="26" rx="5" fill="#ffffff" stroke="#a7d4c9"/>
+  <text x="448" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#1c5348">pₘ = 0.65 + 0.23 = 0.88</text>
+  <text x="448" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#1c5348">Residual only +0.12</text>
+  <text x="448" y="153" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1c5348">⇒ Class 1 hit!</text>
+
+  <!-- Progress visual bar box -->
+  <rect x="20" y="182" width="500" height="100" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="270" y="202" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Why small steps (learning rate η ≈ 0.05) and shallow trees (depth 3–5)?</text>
+
+  <!-- Progress bar segments -->
+  <rect x="36" y="216" width="144" height="22" rx="4" fill="#2c5f76"/>
+  <text x="108" y="231" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">Start p₀ (0.40)</text>
+  <rect x="182" y="216" width="122" height="22" rx="4" fill="#2c7a6b"/>
+  <text x="243" y="231" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffffff">+ Tree 1 (+0.25)</text>
+  <rect x="306" y="216" width="138" height="22" rx="4" fill="#4aa38e"/>
+  <text x="375" y="231" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffffff">+ Trees 2…M (+0.23)</text>
+  <rect x="446" y="216" width="58" height="22" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3,2"/>
+  <text x="475" y="231" text-anchor="middle" font-size="9.3" font-weight="600" fill="#475569">Goal 1.0</text>
+
+  <text x="270" y="264" text-anchor="middle" font-size="9.3" fill="#334155">Schematic on probability scale (internally summed in log-odds Fₘ before σ(Fₘ)); many small steps stay stable!</text>
+</svg>

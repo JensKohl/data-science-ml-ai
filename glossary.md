@@ -45,6 +45,8 @@ Jeder zentrale Fachbegriff wird bei seiner ersten Verwendung im Kurs auf Deutsch
 | Lernrate | Learning Rate | 04 | Schrittweiten-Hyperparameter beim Gradientenabstieg |
 | Regularisierung (Ridge / Lasso) | Regularization (Ridge / Lasso) | 04 | Strafterm gegen zu große Modellgewichte zur Vermeidung von Overfitting |
 | One-Hot-Codierung | One-Hot Encoding | 04 | Umwandlung kategorialer Spalten in binäre 0/1-Indikatorspalten |
+| Support Vector Regression (SVR) | Support Vector Regression (SVR) | 04 | Regressionsverfahren mit $\varepsilon$-Toleranzschlauch, das nur Fehler außerhalb der Margin bestraft |
+| Quantilsregression | Quantile Regression | 04 | Regressionsverfahren zur Vorhersage beliebiger Quantile (z. B. Median oder 90.-Perzentil) statt des Mittelwerts |
 | Logistische Regression | Logistic Regression | 05 | Linearer Klassifikator, der über die Sigmoid-Funktion Klassenwahrscheinlichkeiten schätzt |
 | Sigmoid-Funktion | Sigmoid Function | 05 | S-förmige Funktion $\sigma(z) = 1/(1+e^{-z})$, die reelle Zahlen auf $(0, 1)$ abbildet |
 | Kreuzentropie-Verlust (Log-Loss) | Binary Cross-Entropy (Log Loss) | 05 | Verlustfunktion für Wahrscheinlichkeitsvorhersagen in der Klassifikation |

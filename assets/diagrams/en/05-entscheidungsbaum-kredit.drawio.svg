@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="560" height="320" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="280" y="25" text-anchor="middle" font-size="13.8" font-weight="700" fill="#1e293b">Example Decision Tree: Loan Approval</text>
+
+  <!-- Root node -->
+  <rect x="200" y="42" width="160" height="44" rx="8" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.8"/>
+  <text x="280" y="61" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1f485b">Root Question 1:</text>
+  <text x="280" y="77" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1e293b">Age &gt; 50 years?</text>
+
+  <!-- Root branches -->
+  <line x1="238" y1="86" x2="136" y2="128" stroke="#475569" stroke-width="1.8"/>
+  <polygon points="131,130 140,131 137,123" fill="#475569"/>
+  <text x="172" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#1c5348">Yes</text>
+
+  <line x1="322" y1="86" x2="418" y2="128" stroke="#475569" stroke-width="1.8"/>
+  <polygon points="423,130 417,123 414,131" fill="#475569"/>
+  <text x="384" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#8f5416">No</text>
+
+  <!-- Level 2 Left: University degree? -->
+  <rect x="46" y="132" width="162" height="44" rx="8" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="127" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#1f485b">Question 2a:</text>
+  <text x="127" y="167" text-anchor="middle" font-size="11.6" font-weight="700" fill="#1e293b">University degree?</text>
+
+  <!-- Level 2 Left branches to leaves -->
+  <line x1="96" y1="176" x2="62" y2="218" stroke="#475569" stroke-width="1.6"/>
+  <text x="68" y="198" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1c5348">Yes</text>
+  <rect x="16" y="220" width="96" height="40" rx="7" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.6"/>
+  <text x="64" y="244" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c5348">Loan: Yes</text>
+
+  <line x1="154" y1="176" x2="182" y2="218" stroke="#475569" stroke-width="1.6"/>
+  <text x="178" y="198" text-anchor="middle" font-size="10.4" font-weight="700" fill="#8f5416">No</text>
+  <rect x="132" y="220" width="106" height="40" rx="7" fill="#fffaf3" stroke="#b8732a" stroke-width="1.6"/>
+  <text x="185" y="244" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8f5416">No Loan</text>
+
+  <!-- Level 2 Right: Home ownership? -->
+  <rect x="346" y="132" width="166" height="44" rx="8" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="429" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#1f485b">Question 2b:</text>
+  <text x="429" y="167" text-anchor="middle" font-size="11.6" font-weight="700" fill="#1e293b">Home ownership?</text>
+
+  <!-- Level 2 Right -> No: Income > €5,000 -->
+  <line x1="396" y1="176" x2="346" y2="210" stroke="#475569" stroke-width="1.6"/>
+  <text x="357" y="193" text-anchor="middle" font-size="10.4" font-weight="700" fill="#8f5416">No</text>
+
+  <rect x="256" y="212" width="154" height="42" rx="8" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="333" y="230" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1f485b">Question 3: Income</text>
+  <text x="333" y="245" text-anchor="middle" font-size="11.3" font-weight="700" fill="#1e293b">&gt; €5,000 / month?</text>
+
+  <!-- Level 2 Right -> Yes: Loan Yes leaf -->
+  <line x1="464" y1="176" x2="494" y2="210" stroke="#475569" stroke-width="1.6"/>
+  <text x="490" y="193" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1c5348">Yes</text>
+  <rect x="444" y="212" width="100" height="42" rx="7" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.6"/>
+  <text x="494" y="237" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c5348">Loan: Yes</text>
+
+  <!-- Level 3 leaves under Income > €5,000 -->
+  <line x1="302" y1="254" x2="278" y2="274" stroke="#475569" stroke-width="1.5"/>
+  <text x="278" y="267" text-anchor="end" font-size="9.8" font-weight="700" fill="#1c5348">Yes</text>
+  <rect x="224" y="275" width="98" height="32" rx="6" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.5"/>
+  <text x="273" y="295" text-anchor="middle" font-size="11" font-weight="700" fill="#1c5348">Loan: Yes</text>
+
+  <line x1="364" y1="254" x2="388" y2="274" stroke="#475569" stroke-width="1.5"/>
+  <text x="389" y="267" text-anchor="start" font-size="9.8" font-weight="700" fill="#8f5416">No</text>
+  <rect x="342" y="275" width="106" height="32" rx="6" fill="#fffaf3" stroke="#b8732a" stroke-width="1.5"/>
+  <text x="395" y="295" text-anchor="middle" font-size="11" font-weight="700" fill="#8f5416">No Loan</text>
+</svg>

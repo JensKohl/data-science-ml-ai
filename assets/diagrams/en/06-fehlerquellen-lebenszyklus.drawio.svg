@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 294" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="880" height="294" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="440" y="23" text-anchor="middle" font-size="13.8" font-weight="700" fill="#1e293b">Error Map in the ML Lifecycle: Where Do Systematic Failure Modes Arise?</text>
+
+  <!-- PHASE 1 -->
+  <rect x="12" y="38" width="162" height="36" rx="7" fill="#2c5f76"/>
+  <text x="93" y="60" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">1. Data &amp; EDA</text>
+  <line x1="174" y1="56" x2="184" y2="56" stroke="#2c5f76" stroke-width="2"/>
+
+  <rect x="12" y="82" width="162" height="122" rx="7" fill="#fdf3f2" stroke="#c0483a" stroke-width="1.4"/>
+  <text x="93" y="99" text-anchor="middle" font-size="9.8" font-weight="700" fill="#a8382b">Typical Failure Modes</text>
+  <text x="20" y="117" font-size="8.9" fill="#334155">• Selection &amp; Survivorship</text>
+  <text x="26" y="129" font-size="8.9" fill="#334155">Bias (Lecture 02)</text>
+  <text x="20" y="146" font-size="8.9" fill="#334155">• Unrepresentative data</text>
+  <text x="26" y="158" font-size="8.9" fill="#334155">(Sampling Bias)</text>
+  <text x="20" y="175" font-size="8.9" fill="#334155">• Rare target class</text>
+  <text x="26" y="187" font-size="8.9" fill="#334155">(e.g., 1% fraud / disease)</text>
+
+  <rect x="12" y="212" width="162" height="68" rx="7" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="93" y="229" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1c5348">Countermeasure</text>
+  <text x="93" y="245" text-anchor="middle" font-size="8.7" fill="#334155">Check EDA, provenance &amp;</text>
+  <text x="93" y="258" text-anchor="middle" font-size="8.7" fill="#334155">true base rate (prevalence)</text>
+  <text x="93" y="271" text-anchor="middle" font-size="8.7" fill="#334155">before modeling</text>
+
+  <!-- PHASE 2 -->
+  <rect x="186" y="38" width="162" height="36" rx="7" fill="#2c5f76"/>
+  <text x="267" y="60" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">2. Preprocessing &amp; Split</text>
+  <line x1="348" y1="56" x2="358" y2="56" stroke="#2c5f76" stroke-width="2"/>
+
+  <rect x="186" y="82" width="162" height="122" rx="7" fill="#fdf3f2" stroke="#c0483a" stroke-width="1.4"/>
+  <text x="267" y="99" text-anchor="middle" font-size="9.8" font-weight="700" fill="#a8382b">Data Leakage</text>
+  <text x="194" y="117" font-size="8.9" fill="#334155">• Scaling / imputing</text>
+  <text x="200" y="129" font-size="8.9" fill="#334155">BEFORE train/test split</text>
+  <text x="194" y="146" font-size="8.9" fill="#334155">• Future columns in input</text>
+  <text x="200" y="158" font-size="8.9" fill="#334155">(e.g., call duration)</text>
+  <text x="194" y="175" font-size="8.9" fill="#334155">• Temporal, group &amp;</text>
+  <text x="200" y="187" font-size="8.9" fill="#334155">duplicate split errors</text>
+
+  <rect x="186" y="212" width="162" height="68" rx="7" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="267" y="229" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1c5348">Countermeasure</text>
+  <text x="267" y="245" text-anchor="middle" font-size="8.7" fill="#334155">Split first, then Pipeline;</text>
+  <text x="267" y="258" text-anchor="middle" font-size="8.7" fill="#334155">only pre-decision columns;</text>
+  <text x="267" y="271" text-anchor="middle" font-size="8.7" fill="#334155">temporal / group split</text>
+
+  <!-- PHASE 3 -->
+  <rect x="360" y="38" width="162" height="36" rx="7" fill="#2c5f76"/>
+  <text x="441" y="60" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">3. Training &amp; Tuning</text>
+  <line x1="522" y1="56" x2="532" y2="56" stroke="#2c5f76" stroke-width="2"/>
+
+  <rect x="360" y="82" width="162" height="122" rx="7" fill="#fdf3f2" stroke="#c0483a" stroke-width="1.4"/>
+  <text x="441" y="99" text-anchor="middle" font-size="9.8" font-weight="700" fill="#a8382b">Fitting Traps</text>
+  <text x="368" y="117" font-size="8.9" fill="#334155">• Underfitting (too rigid,</text>
+  <text x="374" y="129" font-size="8.9" fill="#334155">high bias)</text>
+  <text x="368" y="146" font-size="8.9" fill="#334155">• Overfitting (memorized</text>
+  <text x="374" y="158" font-size="8.9" fill="#334155">noise, high variance)</text>
+  <text x="368" y="175" font-size="8.9" fill="#334155">• Tuning directly on X_test!</text>
+
+  <rect x="360" y="212" width="162" height="68" rx="7" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="441" y="229" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1c5348">Countermeasure</text>
+  <text x="441" y="245" text-anchor="middle" font-size="8.6" fill="#334155">Regularization / ensembles,</text>
+  <text x="441" y="258" text-anchor="middle" font-size="8.6" fill="#334155">stratified k-fold CV &amp;</text>
+  <text x="441" y="271" text-anchor="middle" font-size="8.6" fill="#334155">Random Search; lock X_test</text>
+
+  <!-- PHASE 4 -->
+  <rect x="534" y="38" width="162" height="36" rx="7" fill="#2c5f76"/>
+  <text x="615" y="60" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">4. Evaluation &amp; Decision</text>
+  <line x1="696" y1="56" x2="706" y2="56" stroke="#2c5f76" stroke-width="2"/>
+
+  <rect x="534" y="82" width="162" height="122" rx="7" fill="#fdf3f2" stroke="#c0483a" stroke-width="1.4"/>
+  <text x="615" y="99" text-anchor="middle" font-size="9.8" font-weight="700" fill="#a8382b">Metric &amp; Cost Traps</text>
+  <text x="542" y="117" font-size="8.9" fill="#334155">• Accuracy Paradox</text>
+  <text x="548" y="129" font-size="8.9" fill="#334155">(99% by doing nothing)</text>
+  <text x="542" y="145" font-size="8.9" fill="#334155">• Rigid threshold τ = 0.50</text>
+  <text x="548" y="157" font-size="8.9" fill="#334155">&amp; resampling distortion</text>
+  <text x="542" y="174" font-size="8.9" fill="#334155">• Rare class: false alarms</text>
+  <text x="548" y="186" font-size="8.9" fill="#334155">dominate (Bayes)</text>
+
+  <rect x="534" y="212" width="162" height="68" rx="7" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="615" y="229" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1c5348">Countermeasure</text>
+  <text x="615" y="245" text-anchor="middle" font-size="8.7" fill="#334155">Baseline, confusion matrix,</text>
+  <text x="615" y="258" text-anchor="middle" font-size="8.7" fill="#334155">PR curve, cost threshold</text>
+  <text x="615" y="271" text-anchor="middle" font-size="8.7" fill="#334155">&amp; frequency tree</text>
+
+  <!-- PHASE 5 -->
+  <rect x="708" y="38" width="160" height="36" rx="7" fill="#2c5f76"/>
+  <text x="788" y="60" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">5. Live Production</text>
+
+  <rect x="708" y="82" width="160" height="122" rx="7" fill="#fdf3f2" stroke="#c0483a" stroke-width="1.4"/>
+  <text x="788" y="99" text-anchor="middle" font-size="9.8" font-weight="700" fill="#a8382b">Production Decay</text>
+  <text x="716" y="117" font-size="8.9" fill="#334155">• Data Drift (new clients,</text>
+  <text x="722" y="129" font-size="8.9" fill="#334155">changed sensors)</text>
+  <text x="716" y="146" font-size="8.9" fill="#334155">• Concept Drift (rate drop</text>
+  <text x="722" y="158" font-size="8.9" fill="#334155">alters buying behavior)</text>
+  <text x="716" y="175" font-size="8.9" fill="#334155">• Feedback Loops</text>
+
+  <rect x="708" y="212" width="160" height="68" rx="7" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="788" y="229" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1c5348">Countermeasure</text>
+  <text x="788" y="245" text-anchor="middle" font-size="8.7" fill="#334155">MLOps monitoring,</text>
+  <text x="788" y="258" text-anchor="middle" font-size="8.7" fill="#334155">drift alerts, retraining</text>
+  <text x="788" y="271" text-anchor="middle" font-size="8.7" fill="#334155">&amp; controlled A/B tests</text>
+</svg>
