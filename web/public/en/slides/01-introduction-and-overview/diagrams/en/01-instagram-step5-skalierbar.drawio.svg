@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" role="img" aria-labelledby="t5 d5">
+  <title id="t5">Instagram Step 6 (Deep Dive A): Scalable Cloud Design</title>
+  <desc id="d5">Distributed cloud architecture with load balancer, separated write and read paths, message queue, object storage, CDN, NoSQL, read replicas, and cache.</desc>
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#45b0e1"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5fd39b"/>
+    </marker>
+    <style>
+      .bg { fill: #171a1d; }
+      .lane-w { fill: rgba(69,176,225,0.08); stroke: rgba(69,176,225,0.4); stroke-width: 1.3; rx: 10; }
+      .lane-r { fill: rgba(95,211,155,0.08); stroke: rgba(95,211,155,0.4); stroke-width: 1.3; rx: 10; }
+      .box-w { fill: #1d2730; stroke: #45b0e1; stroke-width: 1.7; rx: 9; }
+      .box-r { fill: #1a2a24; stroke: #5fd39b; stroke-width: 1.7; rx: 9; }
+      .box-c { fill: #22262b; stroke: #9fb3c4; stroke-width: 1.7; rx: 9; }
+      .title { font-family: 'DM Sans', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+      .sub { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11px; fill: #b8c6d1; }
+      .lbl-w { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11.5px; font-weight: 700; fill: #7fd0f5; }
+      .lbl-r { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11.5px; font-weight: 700; fill: #7ce3b0; }
+    </style>
+  </defs>
+
+  <rect width="960" height="390" rx="14" class="bg"/>
+  <text x="26" y="32" class="title" style="font-size:16px;">Step 6 (Deep Dive A): Scalable Cloud Design (Separated Write &amp; Read Paths)</text>
+
+  <!-- Lanes -->
+  <rect x="275" y="48" width="662" height="148" class="lane-w"/>
+  <text x="290" y="68" class="lbl-w">WRITE PATH (POST API · ~30 TB/day · asynchronously decoupled)</text>
+
+  <rect x="275" y="212" width="662" height="156" class="lane-r"/>
+  <text x="290" y="232" class="lbl-r">READ PATH (GET API · ~3 PB/day · 100x larger · millisecond-optimized)</text>
+
+  <!-- Entry -->
+  <rect x="24" y="142" width="96" height="90" class="box-c"/>
+  <text x="72" y="182" text-anchor="middle" class="title">Users</text>
+  <text x="72" y="200" text-anchor="middle" class="sub">worldwide</text>
+
+  <rect x="148" y="132" width="106" height="110" class="box-c"/>
+  <text x="201" y="168" text-anchor="middle" class="title">Load</text>
+  <text x="201" y="186" text-anchor="middle" class="title">Balancer</text>
+  <text x="201" y="206" text-anchor="middle" class="sub">routes load</text>
+  <text x="201" y="220" text-anchor="middle" class="sub">across servers</text>
+
+  <!-- Write Path Boxes -->
+  <rect x="292" y="84" width="150" height="86" class="box-w"/>
+  <text x="367" y="114" text-anchor="middle" class="title">Distributed Servers</text>
+  <text x="367" y="133" text-anchor="middle" class="sub">Auto-Scaling</text>
+  <text x="367" y="149" text-anchor="middle" class="sub">(POST API)</text>
+
+  <rect x="476" y="84" width="150" height="86" class="box-w"/>
+  <text x="551" y="114" text-anchor="middle" class="title">Message Queue</text>
+  <text x="551" y="133" text-anchor="middle" class="sub">(Async Buffer)</text>
+  <text x="551" y="149" text-anchor="middle" class="sub">absorbs traffic spikes</text>
+
+  <rect x="668" y="76" width="248" height="48" class="box-w"/>
+  <text x="792" y="97" text-anchor="middle" class="title">Object Storage (Media Files)</text>
+  <text x="792" y="114" text-anchor="middle" class="sub">highly durable for photos &amp; videos</text>
+
+  <rect x="668" y="134" width="248" height="48" class="box-w"/>
+  <text x="792" y="155" text-anchor="middle" class="title">NoSQL Database (Primary)</text>
+  <text x="792" y="172" text-anchor="middle" class="sub">write-optimized for metadata &amp; likes</text>
+
+  <!-- Read Path Boxes -->
+  <rect x="292" y="250" width="150" height="92" class="box-r"/>
+  <text x="367" y="282" text-anchor="middle" class="title">Edge CDN</text>
+  <text x="367" y="301" text-anchor="middle" class="sub">Content Delivery</text>
+  <text x="367" y="317" text-anchor="middle" class="sub">Network (local edge)</text>
+
+  <rect x="476" y="250" width="156" height="92" class="box-r"/>
+  <text x="554" y="282" text-anchor="middle" class="title">Cache Layer</text>
+  <text x="554" y="301" text-anchor="middle" class="sub">hottest feeds &amp;</text>
+  <text x="554" y="317" text-anchor="middle" class="sub">profiles in RAM</text>
+
+  <rect x="668" y="250" width="248" height="92" class="box-r"/>
+  <text x="792" y="282" text-anchor="middle" class="title">Read Replicas</text>
+  <text x="792" y="301" text-anchor="middle" class="sub">dedicated database copies</text>
+  <text x="792" y="317" text-anchor="middle" class="sub">for fast read queries only</text>
+
+  <!-- Arrows -->
+  <line x1="120" y1="187" x2="144" y2="187" stroke="#9fb3c4" stroke-width="2" marker-end="url(#ab)"/>
+  <path d="M 254 162 L 268 162 L 268 127 L 288 127" fill="none" stroke="#45b0e1" stroke-width="2" marker-end="url(#ab)"/>
+  <path d="M 254 212 L 268 212 L 268 296 L 288 296" fill="none" stroke="#5fd39b" stroke-width="2" marker-end="url(#ag)"/>
+
+  <line x1="442" y1="127" x2="472" y2="127" stroke="#45b0e1" stroke-width="2" marker-end="url(#ab)"/>
+  <path d="M 626 116 L 646 116 L 646 100 L 664 100" fill="none" stroke="#45b0e1" stroke-width="2" marker-end="url(#ab)"/>
+  <path d="M 626 138 L 646 138 L 646 158 L 664 158" fill="none" stroke="#45b0e1" stroke-width="2" marker-end="url(#ab)"/>
+
+  <line x1="442" y1="296" x2="472" y2="296" stroke="#5fd39b" stroke-width="2" marker-end="url(#ag)"/>
+  <line x1="632" y1="296" x2="664" y2="296" stroke="#5fd39b" stroke-width="2" marker-end="url(#ag)"/>
+
+  <!-- Replication link -->
+  <line x1="792" y1="182" x2="792" y2="246" stroke="#8ea3b5" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ag)"/>
+  <text x="802" y="206" class="sub" style="fill:#9fb3c4;">Replication</text>
+</svg>
