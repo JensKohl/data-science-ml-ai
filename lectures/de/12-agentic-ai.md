@@ -928,7 +928,7 @@ ollama serve</code></pre>
 </div>
 
 3. **3 Zeilen in `.env` setzen** (funktioniert identisch in `examples/wiki_research_agent/.env` **und** im Career Coach `UseCase_LLMAgent_Teaching/.env`!):
-   ```env
+   ```dotenv
    LLM_BASE_URL=http://localhost:11434/v1     # LM Studio: localhost:1234/v1
    LLM_MODEL=qwen3:8b
    LLM_API_KEY=not-needed
