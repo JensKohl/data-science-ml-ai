@@ -44,9 +44,9 @@
   <text x="179" y="264.0" font-size="12.0" font-weight="700" fill="#0f172a" text-anchor="middle">Response-</text>
   <text x="179" y="281.0" font-size="12.0" font-weight="700" fill="#0f172a" text-anchor="middle">Cache</text>
   <line x1="96" y1="268" x2="136" y2="268" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-slate)"/>
-  <text x="116" y="258.0" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Anfrage</text>
-  <path d="M 179 240 L 179 162 L 68 162 L 68 238" fill="none" stroke="#334155" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-slate)"/>
-  <text x="124" y="154.0" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">Cache-Hit</text>
+  <text x="116" y="282.0" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Anfrage</text>
+  <path d="M 179 240 L 179 182 L 106 182 L 106 248 L 96 248" fill="none" stroke="#334155" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-slate)"/>
+  <text x="138" y="174.0" font-size="11.4" font-weight="700" fill="#334155" text-anchor="middle">Cache-Hit</text>
   <rect x="278" y="72" width="234" height="72" rx="10" fill="#dbeafe" stroke="#1e3a5f" stroke-width="2.0"/>
   <text x="395" y="98.0" font-size="14.2" font-weight="700" fill="#0f172a" text-anchor="middle">Context Construction</text>
   <text x="395" y="118.0" font-size="12.0" font-weight="400" fill="#475569" text-anchor="middle">(RAG, Wiki, Agent,</text>
@@ -100,5 +100,5 @@
   <text x="319" y="477.0" font-size="12.4" font-weight="700" fill="#0f172a" text-anchor="middle">Monitoring &amp; Observability: Logs · OpenTelemetry Traces/Spans · Metriken</text>
   <rect x="626" y="452" width="382" height="40" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="3.4"/>
   <text x="817" y="477.0" font-size="12.2" font-weight="700" fill="#ea580c" text-anchor="middle">User-Feedback (Explizit/Implizit) → Data Flywheel</text>
-  <path d="M 68 312 L 68 438 L 656 438 L 656 450" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-orange)"/>
+  <path d="M 50 292 L 50 436 L 656 436 L 656 450" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-orange)"/>
 </svg>

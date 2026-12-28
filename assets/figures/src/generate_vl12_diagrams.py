@@ -16,7 +16,7 @@ Diagramme:
   7.  12-lethal-trifecta-guardrails.drawio.svg
   8.  12-rsi-landkarte-und-loops.drawio.svg
   9.  12-huyen-stack-3schichten.drawio.svg
-  10. 12-huyen-step1.drawio.svg .. 12-huyen-step8.drawio.svg (8 progressive Aufbau-Grafiken!)
+  10. 12-huyen-step1.drawio.svg .. 12-huyen-step9.drawio.svg (8 Huyen-Stufen + Stufe 9 Agentic-Erweiterung!)
   11. 12-career-coach-architektur.drawio.svg
 """
 
@@ -129,6 +129,37 @@ def text_lines(
     return "".join(out)
 
 
+def bullet_lines(
+    x: float,
+    y: float,
+    items: list[tuple[str, list[str]]],
+    size: float = 13.0,
+    weight: str = "500",
+    fill: str = C["ink"],
+    lh: float = 20.0,
+    indent: float = 14.0,
+    item_gap: float = 2.0,
+) -> str:
+    """Rendert Aufzaehlungen mit echtem haengendem Einzug (SVG streicht fuehrende Leerzeichen!)."""
+    out: list[str] = []
+    cur_y = y
+    for marker, lines in items:
+        if marker:
+            out.append(
+                f'  <text x="{x}" y="{cur_y:.1f}" font-size="{size}" font-weight="700" '
+                f'fill="{fill}" text-anchor="start">{escape(marker)}</text>\n'
+            )
+        text_x = x + indent if marker else x
+        for ln in lines:
+            out.append(
+                f'  <text x="{text_x}" y="{cur_y:.1f}" font-size="{size}" font-weight="{weight}" '
+                f'fill="{fill}" text-anchor="start">{escape(ln)}</text>\n'
+            )
+            cur_y += lh
+        cur_y += item_gap
+    return "".join(out)
+
+
 def badge(x: float, y: float, w: float, h: float, label: str, fill: str, text_fill: str = "#ffffff", size: float = 12.5) -> str:
     return (
         f'  <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h/2:.1f}" fill="{fill}"/>\n'
@@ -197,12 +228,11 @@ def make_teneriffa() -> str:
 
     s += rect(612, 220, 404, 152, C["amber_bg"], C["amber_bd"], 12, 2.0)
     s += badge(630, 234, 245, 26, "2. WRITE-AKTION (Echter Agent)", C["amber"], C["white"], 12.0)
-    s += text_lines(630, 282, [
-        "• Buchung auslösen, bezahlen, E-Mail senden",
-        "• Kalender & Datenbanken dauerhaft verändern",
-        "• Braucht: Tools, Berechtigungen, Guardrails &",
-        "  menschliche Freigabe (Human-in-the-Loop)!",
-    ], 13.5, "500", C["ink"], lh=22.0)
+    s += bullet_lines(630, 282, [
+        ("•", ["Buchung auslösen, bezahlen, E-Mail senden"]),
+        ("•", ["Kalender & Datenbanken dauerhaft verändern"]),
+        ("•", ["Braucht: Tools, Berechtigungen, Guardrails &", "menschliche Freigabe (Human-in-the-Loop)!"]),
+    ], 13.4, "500", C["ink"], lh=21.0, indent=14.0, item_gap=2.0)
 
     s += arrow(584, 195, 610, 130, "teal", 2.2)
     s += arrow(584, 285, 610, 295, "amber", 2.2)
@@ -230,15 +260,15 @@ def make_workflow_vs_agent() -> str:
         if i < 2:
             s += arrow(x + 128, 162, x + 148, 162, "petrol", 2.0)
 
-    s += text_lines(42, 222, [
-        "Stärken:",
-        "• Vorhersagbar, schnell, günstig und leicht testbar",
-        "• Ideal für stabile, bekannte Abläufe (z. B. Rechnungen)",
-        "",
-        "Grenze:",
-        "• Scheitert bei offenen, unvorhersehbaren Aufgaben, deren",
-        "  Schrittzahl und Werkzeugwahl vorher nicht feststehen.",
-    ], 13.2, "400", C["ink"], lh=21.5)
+    s += text_lines(42, 220, ["Stärken:"], 13.2, "700", C["petrol"])
+    s += bullet_lines(42, 242, [
+        ("•", ["Vorhersagbar, schnell, günstig und leicht testbar"]),
+        ("•", ["Ideal für stabile, bekannte Abläufe (z. B. Rechnungen)"]),
+    ], 13.1, "400", C["ink"], lh=21.0, indent=14.0, item_gap=2.0)
+    s += text_lines(42, 304, ["Grenze:"], 13.2, "700", C["red"])
+    s += bullet_lines(42, 326, [
+        ("•", ["Scheitert bei offenen, unvorhersehbaren Aufgaben, deren", "Schrittzahl und Werkzeugwahl vorher nicht feststehen."]),
+    ], 13.1, "400", C["ink"], lh=21.0, indent=14.0, item_gap=2.0)
 
     # Right box: True Autonomous Agent (Claude Code 101 Loop)
     s += rect(512, 52, 504, 344, C["teal_bg"], C["teal_bd"], 12, 2.0)
@@ -267,8 +297,8 @@ def make_workflow_vs_agent() -> str:
     s += arrow(765, 272, 765, 252, "amber", 2.4)
 
     s += text_lines(530, 344, [
-        "Goldene Regel (Anthropic 2024): Starten Sie immer mit dem",
-        "einfachsten Workflow, nutzen Sie Agenten erst bei echtem Bedarf!",
+        "Goldene Regel: Starten Sie immer mit dem einfachsten",
+        "Workflow, nutzen Sie Agenten erst bei echtem Bedarf!",
     ], 13.0, "600", C["ink"], lh=19.5)
     s += "</svg>\n"
     return s
@@ -279,8 +309,8 @@ def make_workflow_vs_agent() -> str:
 # ==============================================================================
 def make_anatomie_xi() -> str:
     w, h = 1040, 535
-    s = svg_header(w, h, "Struktur eines LLM-basierten Agenten nach Xi et al. (2025) mit Observability über dem gesamten Agenten, Guardrails, MCP/A2A und geschlossenem Umwelt-Regelkreis")
-    s += text_lines(520, 24, ["Anatomie eines LLM-Agenten (nach Xi et al., 2025 · ergänzt um Praxis-Schichten)"], 16.5, "700", C["ink"], "middle")
+    s = svg_header(w, h, "Struktur eines LLM-basierten Agenten mit Observability über dem gesamten Agenten, Guardrails, MCP/A2A und geschlossenem Umwelt-Regelkreis")
+    s += text_lines(520, 24, ["Struktur eines LLM-Agenten (Kernbausteine & moderne Praxis-Schichten)"], 16.5, "700", C["ink"], "middle")
 
     # Outer Environment band
     s += rect(14, 38, 1012, 486, C["slate_bg"], C["slate_bd"], 14, 1.8)
@@ -455,8 +485,8 @@ def make_react_sequenz() -> str:
     # Step 8: Self-call Sandbox Execution
     s += rect(936, 344, 16, 58, C["amber_bg"], C["amber"], 3, 1.5)
     s += path_arrow("M 952 358 L 984 358 L 984 384 L 954 384", "amber", 1.8)
-    s += rect(690, 360, 240, 24, C["white"], C["amber_bd"], 5, 1.0)
-    s += text_lines(810, 376, ["8. Sandbox (safe_path / Freigabe)"], 11.8, "600", C["amber"], "middle")
+    s += rect(756, 360, 174, 24, C["white"], C["amber_bd"], 5, 1.2)
+    s += text_lines(843, 376, ["8. Sandbox (safe_path)"], 11.6, "600", C["amber"], "middle")
 
     # Step 9: OBSERVE Tool-Sandbox -> Core
     s += arrow(936, 402, 502, 402, "amber", 2.2, dash="5,4")
@@ -480,7 +510,7 @@ def make_react_sequenz() -> str:
 def make_karpathy_wiki() -> str:
     w, h = 1040, 445
     s = svg_header(w, h, "Karpathys AGENTS.md-LLM-Wiki mit Ingest, Query, Lint und Pruef-Subagent")
-    s += text_lines(520, 28, ["Karpathys LLM-Wiki + Research- & Literatur-Prüf-Agent (Case Study A)"], 16.5, "700", C["ink"], "middle")
+    s += text_lines(520, 28, ["Karpathys LLM-Wiki + Research- & Literatur-Prüf-Agent (Case Study I)"], 16.5, "700", C["ink"], "middle")
 
     # Column 1: Sources / Online Research + raw/
     s += rect(22, 54, 240, 150, C["petrol_bg"], C["petrol"], 10, 2.0)
@@ -538,12 +568,11 @@ def make_karpathy_wiki() -> str:
     # Column 4: Isolated Verifier Subagent
     s += rect(828, 54, 190, 368, C["violet_bg"], C["violet"], 10, 2.2)
     s += badge(840, 66, 166, 24, "PRÜF-SUBAGENT", C["violet"], C["white"], 11.5)
-    s += text_lines(840, 112, [
-        "Isolierter 2. Agent:",
-        "• Leeres Gedächtnis",
-        "• Nur Leserechte!",
-        "  (Least Privilege)",
-    ], 12.8, "600", C["ink"], lh=21.0)
+    s += text_lines(840, 112, ["Isolierter 2. Agent:"], 12.8, "700", C["ink"])
+    s += bullet_lines(840, 134, [
+        ("•", ["Leeres Gedächtnis"]),
+        ("•", ["Nur Leserechte!", "(Least Privilege)"]),
+    ], 12.6, "600", C["ink"], lh=19.5, indent=13.0, item_gap=2.0)
     s += rect(840, 206, 166, 98, C["white"], C["violet_bd"], 8, 1.6)
     s += text_lines(850, 228, ["Prüft jede Quelle:"], 12.5, "700", C["violet"])
     s += text_lines(850, 248, [
@@ -588,13 +617,11 @@ def make_multi_agent() -> str:
     s += text_lines(256, 238, ["(Quellen-Prüfer)"], 11.8, "400", C["muted"], "middle")
     s += arrow(150, 150, 108, 196, "petrol", 2.0, both=True)
     s += arrow(208, 150, 250, 196, "petrol", 2.0, both=True)
-    s += text_lines(36, 278, [
-        "• Hauptagent delegiert Teilaufgaben",
-        "• Jeder Sub-Agent startet mit leerem",
-        "  Gedächtnis & minimalen Rechten",
-        "• Nur kompakte Zusammenfassung",
-        "  geht zurück (spart Kontext!)",
-    ], 12.8, "500", C["ink"], lh=20.0)
+    s += bullet_lines(36, 276, [
+        ("•", ["Hauptagent delegiert Teilaufgaben"]),
+        ("•", ["Sub-Agent mit leerem Gedächtnis", "& minimalen Rechten"]),
+        ("•", ["Nur kompakte Zusammenfassung", "geht zurück (spart Kontext!)"]),
+    ], 12.4, "500", C["ink"], lh=18.5, indent=13.0, item_gap=4.0)
 
     # Panel B: Control flow vs direct data flow (Yang et al. 2024)
     s += rect(360, 52, 320, 340, C["teal_bg"], C["teal_bd"], 12, 1.9)
@@ -603,21 +630,19 @@ def make_multi_agent() -> str:
     s += text_lines(520, 129, ["Orchestrator"], 13.0, "700", C["white"], "middle")
     s += rect(472, 174, 96, 36, C["amber_bg"], C["amber"], 18, 1.8)
     s += text_lines(520, 197, ["Nutzer"], 13.0, "700", C["amber"], "middle")
-    s += rect(374, 234, 132, 42, C["white"], C["teal_bd"], 8, 1.6)
-    s += text_lines(440, 260, ["Navigation-Agent"], 12.5, "700", C["ink"], "middle")
-    s += rect(534, 234, 132, 42, C["white"], C["teal_bd"], 8, 1.6)
-    s += text_lines(600, 260, ["Ticket-Agent"], 12.5, "700", C["ink"], "middle")
+    s += rect(374, 230, 132, 42, C["white"], C["teal_bd"], 8, 1.6)
+    s += text_lines(440, 256, ["Navigation-Agent"], 12.5, "700", C["ink"], "middle")
+    s += rect(534, 230, 132, 42, C["white"], C["teal_bd"], 8, 1.6)
+    s += text_lines(600, 256, ["Ticket-Agent"], 12.5, "700", C["ink"], "middle")
     # Control dashed, Data solid
-    s += arrow(462, 142, 420, 232, "teal", 1.8, dash="5,4")
-    s += arrow(578, 142, 620, 232, "teal", 1.8, dash="5,4")
-    s += arrow(488, 210, 456, 232, "amber", 2.2, both=True)
-    s += arrow(552, 210, 584, 232, "amber", 2.2, both=True)
-    s += text_lines(376, 300, [
-        "• Gestrichelt: Kontrolle via Orchestrator",
-        "• Durchgezogen: Sensible Daten (Ort,",
-        "  Zahlung) fließen direkt zw. Nutzer",
-        "  & Spezial-Agent (Datenschutz!)",
-    ], 12.8, "500", C["ink"], lh=20.0)
+    s += arrow(462, 142, 420, 228, "teal", 1.8, dash="5,4")
+    s += arrow(578, 142, 620, 228, "teal", 1.8, dash="5,4")
+    s += arrow(488, 210, 456, 228, "amber", 2.2, both=True)
+    s += arrow(552, 210, 584, 228, "amber", 2.2, both=True)
+    s += bullet_lines(376, 294, [
+        ("•", ["Gestrichelt: Kontrolle via Orchestrator"]),
+        ("•", ["Durchgezogen: Sensible Daten", "(Ort, Zahlung) fließen direkt an", "den Spezial-Agenten (Datenschutz!)"]),
+    ], 12.4, "500", C["ink"], lh=18.5, indent=13.0, item_gap=5.0)
 
     # Panel C: Pipeline / Critic-Verifier
     s += rect(702, 52, 318, 340, C["violet_bg"], C["violet_bd"], 12, 1.9)
@@ -626,21 +651,19 @@ def make_multi_agent() -> str:
     for i, (pl, px) in enumerate(p_boxes):
         fill_p = C["violet"] if i == 2 else C["white"]
         tf_p = C["white"] if i == 2 else C["ink"]
-        s += rect(px, 128, 90, 50, fill_p, C["violet"], 8, 1.8)
-        s += text_lines(px + 45, 158, [pl], 12.2, "700", tf_p, "middle")
+        s += rect(px, 126, 90, 48, fill_p, C["violet"], 8, 1.8)
+        s += text_lines(px + 45, 155, [pl], 12.2, "700", tf_p, "middle")
         if i < 2:
-            s += arrow(px + 90, 153, px + 99, 153, "violet", 2.0)
+            s += arrow(px + 90, 150, px + 99, 150, "violet", 2.0)
     # Feedback arrow from C back to B
-    s += path_arrow("M 961 178 L 961 218 L 860 218 L 860 180", "red", 2.0, dash="5,3")
-    s += text_lines(908, 236, ["Korrektur bei unbelegten Zitaten"], 11.8, "700", C["red"], "middle")
+    s += path_arrow("M 961 174 L 961 214 L 860 214 L 860 176", "red", 2.0, dash="5,3")
+    s += text_lines(885, 236, ["Korrektur bei unbelegten Zitaten"], 11.8, "700", C["red"], "middle")
 
-    s += text_lines(718, 278, [
-        "• Feste Qualitätsstufen nacheinander",
-        "• Unabhängiger Prüf-Agent kennt die",
-        "  Denkfehler des Autors nicht",
-        "• Direktes Muster hinter unserem",
-        "  Literatur-Prüf-Subagenten!",
-    ], 12.8, "500", C["ink"], lh=20.0)
+    s += bullet_lines(718, 276, [
+        ("•", ["Feste Qualitätsstufen nacheinander"]),
+        ("•", ["Unabhängiger Prüf-Agent kennt die", "Denkfehler des Autors nicht"]),
+        ("•", ["Direktes Muster hinter unserem", "Literatur-Prüf-Subagenten!"]),
+    ], 12.4, "500", C["ink"], lh=18.5, indent=13.0, item_gap=4.0)
 
     s += "</svg>\n"
     return s
@@ -656,21 +679,21 @@ def make_lethal_trifecta() -> str:
 
     # Left: Lethal Trifecta Venn
     s += rect(20, 52, 466, 352, C["red_bg"], C["red_bd"], 12, 2.0)
-    s += badge(36, 66, 330, 24, "DAS „LETHAL TRIFECTA“ (WILLISON 2025)", C["red"], C["white"], 11.5)
+    s += badge(36, 66, 230, 24, "DAS „LETHAL TRIFECTA“", C["red"], C["white"], 11.5)
 
-    # 3 translucent circles
-    s += f'  <circle cx="190" cy="205" r="88" fill="{C["petrol"]}" fill-opacity="0.16" stroke="{C["petrol"]}" stroke-width="2.2"/>\n'
-    s += f'  <circle cx="316" cy="205" r="88" fill="{C["amber"]}" fill-opacity="0.18" stroke="{C["amber"]}" stroke-width="2.2"/>\n'
-    s += f'  <circle cx="253" cy="296" r="84" fill="{C["red"]}" fill-opacity="0.18" stroke="{C["red"]}" stroke-width="2.2"/>\n'
+    # 3 translucent circles (generous radius so every text fits cleanly inside!)
+    s += f'  <circle cx="182" cy="196" r="94" fill="{C["petrol"]}" fill-opacity="0.15" stroke="{C["petrol"]}" stroke-width="2.2"/>\n'
+    s += f'  <circle cx="324" cy="196" r="94" fill="{C["amber"]}" fill-opacity="0.16" stroke="{C["amber"]}" stroke-width="2.2"/>\n'
+    s += f'  <circle cx="253" cy="296" r="94" fill="{C["red"]}" fill-opacity="0.16" stroke="{C["red"]}" stroke-width="2.2"/>\n'
 
-    s += text_lines(152, 185, ["1. Zugriff auf", "private Daten", "(CV, E-Mails, DB)"], 12.2, "700", C["petrol"], "middle", lh=16.5)
-    s += text_lines(354, 185, ["2. Unvertrauens-", "würdiger Inhalt", "(Web, Jobtexte)"], 12.2, "700", C["amber"], "middle", lh=16.5)
-    s += text_lines(253, 334, ["3. Aktion / Exfiltration nach außen", "(Write-Tools, E-Mail, HTTP-POST)"], 12.2, "700", C["red"], "middle", lh=16.5)
+    s += text_lines(150, 174, ["1. Zugriff auf", "private Daten", "(CV, E-Mails, DB)"], 11.8, "700", C["petrol"], "middle", lh=16.5)
+    s += text_lines(356, 174, ["2. Unvertrauens-", "würdiger Inhalt", "(Web, Jobtexte)"], 11.8, "700", C["amber"], "middle", lh=16.5)
+    s += text_lines(253, 316, ["3. Aktion / Exfiltration", "nach außen", "(Write-Tools, Mail, HTTP)"], 11.6, "700", C["red"], "middle", lh=16.0)
 
     # Center warning pill
-    s += rect(202, 224, 102, 42, C["red"], C["white"], 8, 2.0)
-    s += text_lines(253, 242, ["KRITISCH!"], 12.0, "700", C["white"], "middle")
-    s += text_lines(253, 258, ["Datenabfluß"], 11.0, "600", C["white"], "middle")
+    s += rect(202, 222, 102, 42, C["red"], C["white"], 8, 2.0)
+    s += text_lines(253, 240, ["KRITISCH!"], 12.0, "700", C["white"], "middle")
+    s += text_lines(253, 256, ["Datenabfluß"], 11.0, "600", C["white"], "middle")
 
     # Right: Defence in Depth (5 layers)
     s += rect(512, 52, 508, 352, C["teal_bg"], C["teal_bd"], 12, 2.0)
@@ -701,14 +724,14 @@ def make_lethal_trifecta() -> str:
 def make_rsi_landkarte() -> str:
     w, h = 1040, 435
     s = svg_header(w, h, "Recursive Self-Improvement (RSI): Historie und 2-Ebenen-Landkarte")
-    s += text_lines(520, 28, ["Recursive Self-Improvement (RSI): Von Schmidhuber (1987) zu modernen LLM-Loops"], 16.5, "700", C["ink"], "middle")
+    s += text_lines(520, 28, ["Recursive Self-Improvement (RSI): Historische Wurzeln & 2 Ebenen"], 16.5, "700", C["ink"], "middle")
 
     # Top Timeline bar (Schmidhuber lineage)
     s += rect(22, 50, 996, 78, C["slate_bg"], C["slate_bd"], 10, 1.6)
-    s += text_lines(38, 72, ["HISTORISCHE WURZELN (Primärquellen):"], 12.0, "700", C["slate"])
+    s += text_lines(38, 72, ["HISTORISCHE WURZELN (Meilensteine):"], 12.0, "700", C["slate"])
     milestones = [
         ("1950", "Turing", "Child Machine", 36),
-        ("1964/65", "Solomonoff / Good", "Induktion / Explosion", 196),
+        ("1964/66", "Solomonoff / Good", "Induktion / Explosion", 196),
         ("1983", "Lenat", "EURISKO (Heuristiken)", 382),
         ("1987–2013", "Schmidhuber", "Meta-Evol., Gödel M., PowerPlay", 576),
         ("2019", "Clune", "AI-GAs (3 Säulen)", 844),
@@ -730,13 +753,13 @@ def make_rsi_landkarte() -> str:
         if i < 3:
             s += arrow(lx + 104, 248, lx + 132, 248, "teal", 1.8)
 
-    s += text_lines(38, 294, [
-        "• Reflexion (2023): Fehlerdiagnose im Memory speichern",
-        "• TextGrad (Nature 2025) & GEPA (2026): Prompt-/Pipeline-Optimierung",
-        "• Darwin Gödel Machine (2025): Empirische Benchmarks statt Beweis",
-        "• AlphaEvolve (2025) & autoresearch (val_bpb): Code-Evolution",
-        "  Voraussetzung: schneller, rauscharmer, schreibgeschützter Prüfer!",
-    ], 11.9, "500", C["ink"], lh=20.0)
+    s += bullet_lines(38, 294, [
+        ("•", ["Reflexion (2023): Fehlerdiagnose im Memory speichern"]),
+        ("•", ["TextGrad (2025) & GEPA (2026): Prompt-/Pipeline-Optimierung"]),
+        ("•", ["Darwin Gödel Machine (2025): Empirische Benchmarks statt Beweis"]),
+        ("•", ["AlphaEvolve (2025) & autoresearch (2026): Code-Evolution"]),
+    ], 11.8, "500", C["ink"], lh=19.5, indent=12.0, item_gap=1.5)
+    s += text_lines(38, 395, ["Voraussetzung: schneller, rauscharmer, schreibgeschützter Prüfer!"], 11.7, "700", C["teal"])
 
     # Right: Level 2 (Weight-Level RSI: Bridge to VL 13)
     s += rect(574, 148, 444, 268, C["violet_bg"], C["violet"], 12, 2.2)
@@ -756,7 +779,7 @@ def make_rsi_landkarte() -> str:
     s += text_lines(590, 360, [
         "Vollständige Herleitung in Vorlesung 13: RLHF (PPO),",
         "DPO, STaR, GRPO/RLVR (DeepSeek-R1) sowie die harten",
-        "Grenzen Reward Hacking & Model Collapse (Shumailov 2024).",
+        "Grenzen Reward Hacking & Model Collapse.",
     ], 12.3, "500", C["ink"], lh=18.5)
 
     s += "</svg>\n"
@@ -768,8 +791,8 @@ def make_rsi_landkarte() -> str:
 # ==============================================================================
 def make_huyen_3layers() -> str:
     w, h = 1040, 380
-    s = svg_header(w, h, "Die 3 Schichten des AI-Engineering-Stacks nach Chip Huyen")
-    s += text_lines(520, 30, ["Der 3-Schichten-AI-Engineering-Stack (nach Chip Huyen, 2025)"], 17, "700", C["ink"], "middle")
+    s = svg_header(w, h, "Die 3 Schichten des AI-Engineering-Stacks")
+    s += text_lines(520, 30, ["Der 3-Schichten-AI-Engineering-Stack"], 17, "700", C["ink"], "middle")
 
     rows = [
         ("Application Development", "Anwendungsebene (Fokus VL 11 & 12)", ["• AI-Benutzeroberfläche & Agenten-Schleife", "• Prompt Engineering & Context Construction (Wiki / RAG)", "• Guardrails, Tool-Anbindung & automatisierte Evals"], 64, C["petrol"], C["petrol_bg"], C["petrol_bd"]),
@@ -801,6 +824,7 @@ STEP_META = {
     6: ("Stufe 6: Agentische Fähigkeiten (Read-only vs. Write!)", "ReAct-Schleife mit strikter Trennung: Read-only vor Input-Guardrails, Write erst hinter Output-Guardrails"),
     7: ("Stufe 7: Monitoring, Logging & Observability", "Logs, Traces (OpenTelemetry) & Metriken überwachen Latenz, Kosten, Fehler und Guardrail-Treffer"),
     8: ("Stufe 8: User-Feedback & Data Flywheel", "Explizites & implizites Nutzerfeedback speist Evals, Prompts und kontinuierliche Verbesserung"),
+    9: ("Stufe 9: Moderne Agentic-Erweiterung (2025/2026)", "Authentifizierung & Zugriffskontrolle, Sub-Agenten/Werkzeug-Sandbox sowie strukturelles Testen & Release-Evals"),
 }
 
 
@@ -830,10 +854,14 @@ def make_huyen_step(step: int) -> str:
     title_s, sub_s = STEP_META[step]
     s = svg_header(w, h, f"Skalierbare Architektur für Agenten nach Chip Huyen -- {title_s}")
 
-    # Subtle outer architectural frame (identical across all 8 steps for seamless animation!)
+    # Subtle outer architectural frame (identical across all 9 steps for seamless animation!)
     s += rect(16, 16, 1008, 488, "#ffffff", C["slate_bd"], 12, 1.5)
-    s += badge(30, 28, 114, 26, f"STUFE {step} / 8", C["orange"], C["white"], 12.5)
-    s += text_lines(156, 47, [title_s], 16.0, "700", C["ink"])
+    if step <= 8:
+        s += badge(30, 28, 114, 26, f"STUFE {step} / 8", C["orange"], C["white"], 12.5)
+        s += text_lines(156, 47, [title_s], 16.0, "700", C["ink"])
+    else:
+        s += badge(30, 28, 178, 26, "STUFE 9 (ERWEITERUNG)", C["orange"], C["white"], 11.8)
+        s += text_lines(220, 47, [title_s], 15.6, "700", C["ink"])
 
     def hsty(added_at: int) -> tuple[str, str, str, float]:
         if step == added_at:
@@ -850,10 +878,18 @@ def make_huyen_step(step: int) -> str:
         s += text_lines(179, 264, ["Response-"], 12.0, "700", col, "middle")
         s += text_lines(179, 281, ["Cache"], 12.0, "700", col, "middle")
         s += arrow(96, 268, 136, 268, "slate", 2.4)
-        s += text_lines(116, 258, ["Anfrage"], 10.5, "600", C["muted"], "middle")
-        # Dashed cached response back to user
-        s += path_arrow("M 179 240 L 179 162 L 68 162 L 68 238", "orange" if step == 5 else "slate", 2.2, dash="6,4")
-        s += text_lines(124, 154, ["Cache-Hit"], 11.5, "700", C["orange"] if step == 5 else C["slate"], "middle")
+        s += text_lines(116, 282, ["Anfrage"], 10.5, "600", C["muted"], "middle")
+        # Dashed cached response back to user (routed cleanly right of "Nutzer" label and above Anfrage!)
+        s += path_arrow("M 179 240 L 179 182 L 106 182 L 106 248 L 96 248", "orange" if step == 5 else "slate", 2.2, dash="6,4")
+        s += text_lines(138, 174, ["Cache-Hit"], 11.4, "700", C["orange"] if step == 5 else C["slate"], "middle")
+
+    # Step 9: Authentifizierung & Zugriffskontrolle gate directly on the path Response-Cache -> Context Construction!
+    if step >= 9:
+        bg, bd, col, sw = hsty(9)
+        s += rect(28, 68, 212, 64, bg, bd, 10, sw)
+        s += text_lines(134, 90, ["Authentifizierung & Zugriffskontrolle"], 10.8, "700", col, "middle")
+        s += text_lines(134, 108, ["Rollenrechte, Least Privilege,"], 10.4, "500", C["muted"], "middle")
+        s += text_lines(134, 122, ["Mandanten-Trennung im Cache"], 10.4, "500", C["muted"], "middle")
 
     # Step 2+: Context Construction + Read-only Actions + Databases Cylinder
     if step >= 2:
@@ -888,7 +924,10 @@ def make_huyen_step(step: int) -> str:
             s += path_arrow("M 604 214 L 604 182 L 395 182", "slate", 2.2)
 
         # User/Response-Cache -> Context Construction
-        if step >= 5:
+        if step >= 9:
+            s += arrow(179, 240, 179, 134, "orange", 2.4)
+            s += arrow(240, 100, 276, 100, "orange", 2.4)
+        elif step >= 5:
             s += path_arrow("M 179 240 L 179 108 L 276 108", "slate", 2.4)
         else:
             s += path_arrow("M 96 268 L 194 268 L 194 108 L 276 108", "slate", 2.4)
@@ -954,31 +993,55 @@ def make_huyen_step(step: int) -> str:
 
     # Step 6+: Write Actions (behind Output Guardrails!) + ReAct Feedback Loop back to Context Construction
     if step >= 6:
-        bg, bd, col, sw = hsty(6)
-        s += rect(296, 330, 198, 60, bg, bd, 10, sw)
-        s += text_lines(395, 353, ["Write Actions"], 13.5, "700", col, "middle")
-        s += text_lines(395, 372, ["(Bestellung, E-Mail, DB-Update)"], 11.2, "500", C["muted"], "middle")
-        # Arrow up from output bus into Write Actions
-        s += path_arrow("M 395 406 L 395 392", "orange" if step == 6 else "slate", 2.5)
+        if step >= 9:
+            bg, bd, col, sw = hsty(9)
+            s += rect(278, 322, 248, 70, bg, bd, 10, sw)
+            s += text_lines(402, 344, ["Write Actions & Sub-Agenten-Sandbox"], 11.4, "700", col, "middle")
+            s += text_lines(402, 362, ["Model Context Protocol, Agent2Agent,"], 10.5, "500", C["muted"], "middle")
+            s += text_lines(402, 378, ["Progressive Skills & isolierte Ausführung"], 10.5, "500", C["muted"], "middle")
+            s += path_arrow("M 402 406 L 402 394", "orange", 2.5)
+        else:
+            bg, bd, col, sw = hsty(6)
+            s += rect(296, 330, 198, 60, bg, bd, 10, sw)
+            s += text_lines(395, 353, ["Write Actions"], 13.5, "700", col, "middle")
+            s += text_lines(395, 372, ["(Bestellung, E-Mail, DB-Update)"], 11.2, "500", C["muted"], "middle")
+            # Arrow up from output bus into Write Actions
+            s += path_arrow("M 395 406 L 395 392", "orange" if step == 6 else "slate", 2.5)
         # Agentic ReAct feedback loop back up to Context Construction!
         loop_col = C["orange"] if step == 6 else C["slate"]
-        s += path_arrow("M 238 406 L 238 108 L 276 108", "orange" if step == 6 else "slate", 2.4, dash="6,3")
-        s += rect(211, 314, 54, 34, C["white"], loop_col, 6, 1.3)
-        s += text_lines(238, 328, ["ReAct-"], 10.6, "700", loop_col, "middle")
-        s += text_lines(238, 342, ["Loop"], 10.6, "700", loop_col, "middle")
+        lx = 254 if step >= 9 else 238
+        ly_top = 122 if step >= 9 else 108
+        s += path_arrow(f"M {lx} 406 L {lx} {ly_top} L 276 {ly_top}", "orange" if step == 6 else "slate", 2.4, dash="6,3")
+        s += rect(lx - 27, 314, 54, 34, C["white"], loop_col, 6, 1.3)
+        s += text_lines(lx, 328, ["ReAct-"], 10.6, "700", loop_col, "middle")
+        s += text_lines(lx, 342, ["Loop"], 10.6, "700", loop_col, "middle")
 
-    # Step 7+: Monitoring & Observability bottom-left banner
-    if step >= 7:
+    # Step 7..9 bottom production banners
+    if step == 7:
         bg, bd, col, sw = hsty(7)
         s += rect(30, 452, 578, 40, bg, bd, 9, sw)
         s += text_lines(319, 477, ["Monitoring & Observability: Logs · OpenTelemetry Traces/Spans · Metriken"], 12.4, "700", col, "middle")
-
-    # Step 8: User-Feedback & Data Flywheel bottom-right banner
-    if step >= 8:
+    elif step == 8:
+        bg7, bd7, col7, sw7 = hsty(7)
+        s += rect(30, 452, 578, 40, bg7, bd7, 9, sw7)
+        s += text_lines(319, 477, ["Monitoring & Observability: Logs · OpenTelemetry Traces/Spans · Metriken"], 12.4, "700", col7, "middle")
         bg, bd, col, sw = hsty(8)
         s += rect(626, 452, 382, 40, bg, bd, 9, sw)
         s += text_lines(817, 477, ["User-Feedback (Explizit/Implizit) → Data Flywheel"], 12.2, "700", col, "middle")
-        s += path_arrow("M 68 312 L 68 438 L 656 438 L 656 450", "orange", 2.2, dash="5,3")
+        # Separate vertical track (x=50) so it never collides with Finale Antwort (x=68)!
+        s += path_arrow("M 50 292 L 50 436 L 656 436 L 656 450", "orange", 2.2, dash="5,3")
+    elif step >= 9:
+        bg7, bd7, col7, sw7 = hsty(7)
+        s += rect(30, 452, 318, 40, bg7, bd7, 9, sw7)
+        s += text_lines(189, 477, ["Monitoring & Observability (OpenTelemetry)"], 11.0, "700", col7, "middle")
+        bg8, bd8, col8, sw8 = hsty(8)
+        s += rect(358, 452, 280, 40, bg8, bd8, 9, sw8)
+        s += text_lines(498, 477, ["User-Feedback → Data Flywheel"], 11.5, "700", col8, "middle")
+        s += path_arrow("M 50 292 L 50 436 L 388 436 L 388 450", "slate", 2.0, dash="5,3")
+        bg9, bd9, col9, sw9 = hsty(9)
+        s += rect(648, 452, 360, 40, bg9, bd9, 9, sw9)
+        s += text_lines(828, 477, ["Strukturelles Testen & Release-Evals (pass^k)"], 11.2, "700", col9, "middle")
+        s += path_arrow("M 940 452 L 940 340", "orange", 2.2, dash="5,3")
 
     s += "</svg>\n"
     return s
@@ -989,8 +1052,8 @@ def make_huyen_step(step: int) -> str:
 # ==============================================================================
 def make_wiki_agent_demo() -> str:
     w, h = 1040, 445
-    s = svg_header(w, h, "Live-Demo Case Study A (Teil 1): Online-Research, Kaskaden-Ingest und Prüf-Subagent")
-    s += text_lines(520, 26, ["Demo Case Study A (1/2): Online-Research, Kaskaden-Ingest & Prüf-Subagent"], 16.2, "700", C["ink"], "middle")
+    s = svg_header(w, h, "Live-Demo Case Study I (Teil 1): Online-Research, Kaskaden-Ingest und Prüf-Subagent")
+    s += text_lines(520, 26, ["Demo Case Study I (1/2): Online-Research, Kaskaden-Ingest & Prüf-Subagent"], 16.2, "700", C["ink"], "middle")
 
     # Left panel: Terminal window
     s += rect(18, 46, 514, 382, "#0f172a", C["slate"], 12, 1.8)
@@ -1045,7 +1108,7 @@ def make_wiki_agent_demo() -> str:
     s += rect(550, 296, 472, 132, C["amber_bg"], C["amber"], 12, 1.8)
     s += badge(566, 308, 228, 22, "wiki/log.md (APPEND-ONLY)", C["amber"], C["white"], 11.2)
     s += text_lines(566, 350, [
-        "## [2026-12-23] ingest | Yao et al. (2022) ReAct",
+        "## [2026-12-23] ingest | Yao et al. (2023) ReAct",
         "- Neu: sources/yao2022_react.md, concepts/react-loop.md",
         "- Überarbeitet: concepts/halluzinationen.md, index.md",
     ], 11.6, "500", C["ink"], lh=18.5, cls="mono")
@@ -1060,8 +1123,8 @@ def make_wiki_agent_demo() -> str:
 # ==============================================================================
 def make_wiki_agent_demo_query_lint() -> str:
     w, h = 1040, 445
-    s = svg_header(w, h, "Live-Demo Case Study A (Teil 2): Query mit answers/, Lint-Gesundheitscheck und visueller Wiki-Graph")
-    s += text_lines(520, 26, ["Demo Case Study A (2/2): Query (--save-answer), Lint & visueller Wiki-Graph"], 16.2, "700", C["ink"], "middle")
+    s = svg_header(w, h, "Live-Demo Case Study I (Teil 2): Query mit answers/, Lint-Gesundheitscheck und visueller Wiki-Graph")
+    s += text_lines(520, 26, ["Demo Case Study I (2/2): Query (--save-answer), Lint & visueller Wiki-Graph"], 16.2, "700", C["ink"], "middle")
 
     # Left Top: QUERY terminal + saved answer
     s += rect(18, 46, 504, 182, "#0f172a", C["petrol"], 12, 1.8)
@@ -1109,7 +1172,8 @@ def make_wiki_agent_demo_query_lint() -> str:
         (774, 184, 944, 134, C["teal_bd"], "2.0", ""),
         (774, 276, 944, 234, C["violet"], "2.2", ""),
         (774, 184, 944, 234, C["violet"], "2.2", ""),
-        (774, 184, 636, 336, C["red"], "1.8", ' stroke-dasharray="5,4"'),
+        # Start cleanly at left bottom edge of halluzinationen pill so it never crosses 'concepts/' label!
+        (728, 198, 636, 321, C["red"], "1.8", ' stroke-dasharray="5,4"'),
     ]
     for x1, y1, x2, y2, ec, sw, dsh in edges:
         s += f'  <line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{ec}" stroke-width="{sw}"{dsh}/>\n'
@@ -1132,8 +1196,8 @@ def make_wiki_agent_demo_query_lint() -> str:
         s += text_lines(cx, cy + 4, [lbl], 10.8, "700", ns, "middle")
         s += text_lines(cx, cy + ph / 2 + 13, [sub], 9.8, "600", C["muted"], "middle")
 
-    # Conflict callout pill directly above halluzinationen node
-    s += badge(710, 122, 128, 20, "⚡ ## Widersprüche", C["amber"], C["white"], 10.0)
+    # Conflict callout pill directly above halluzinationen node (ASCII/text icon, no color emoji!)
+    s += badge(708, 122, 132, 20, "[!] ## Widersprüche", C["amber"], C["white"], 10.0)
     s += f'  <line x1="774" y1="142" x2="774" y2="167" stroke="{C["amber"]}" stroke-width="1.6" stroke-dasharray="3,2"/>\n'
 
     # Legend at bottom of right box
@@ -1149,8 +1213,8 @@ def make_wiki_agent_demo_query_lint() -> str:
 # ==============================================================================
 def make_career_coach_demo1() -> str:
     w, h = 1040, 445
-    s = svg_header(w, h, "Live-Demo Case Study B (Teil 1): Jobsuche per Sub-Agent, Rubrik-Ranking und A4-Lebenslauf")
-    s += text_lines(520, 26, ["Demo Case Study B (1/2): Jobsuche, Rubrik-Ranking & faktengebundener Lebenslauf"], 16.0, "700", C["ink"], "middle")
+    s = svg_header(w, h, "Live-Demo Case Study II (Teil 1): Jobsuche per Sub-Agent, Rubrik-Ranking und A4-Lebenslauf")
+    s += text_lines(520, 26, ["Demo Case Study II (1/2): Jobsuche, Rubrik-Ranking & faktengebundener Lebenslauf"], 16.0, "700", C["ink"], "middle")
 
     # Left panel: Sub-Agent Job Search + match_jobs Ranking Output
     s += rect(18, 46, 488, 382, C["white"], C["petrol"], 12, 2.0)
@@ -1233,8 +1297,8 @@ def make_career_coach_demo1() -> str:
 # ==============================================================================
 def make_career_coach_demo2() -> str:
     w, h = 1040, 445
-    s = svg_header(w, h, "Live-Demo Case Study B (Teil 2): STAR-Geschichten, Probe-Interview und What-the-LLM-sees-Transparenz")
-    s += text_lines(520, 26, ["Demo Case Study B (2/2): STAR-Stories, Probe-Interview & „What the LLM sees“"], 16.0, "700", C["ink"], "middle")
+    s = svg_header(w, h, "Live-Demo Case Study II (Teil 2): STAR-Geschichten, Probe-Interview und What-the-LLM-sees-Transparenz")
+    s += text_lines(520, 26, ["Demo Case Study II (2/2): STAR-Stories, Probe-Interview & „What the LLM sees“"], 16.0, "700", C["ink"], "middle")
 
     # Left Top: build_master_cv & interview_stories_star
     s += rect(18, 46, 492, 184, C["white"], C["violet"], 12, 2.0)
@@ -1282,7 +1346,7 @@ def make_career_coach_demo2() -> str:
     s += rect(638, 112, 60, 20, C["petrol"], C["petrol"], 0, 0)
     s += rect(700, 112, 96, 20, C["violet"], C["violet"], 0, 0)
     s += rect(798, 112, 208, 20, C["amber"], C["amber"], 4, 0)
-    s += text_lines(544, 148, ["■ System 1.190 T.  ■ Chat 740 T.  ■ Skill 1.240 T.  ■ Dateien 2.980 T."], 11.0, "600", C["muted"])
+    s += text_lines(544, 148, ["■ System 1.190 T.  ■ Chat/Sub 820 T.  ■ Skill 1.240 T.  ■ Dateien 2.900 T."], 10.8, "600", C["muted"])
 
     # Messages list sent to /chat/completions
     msgs = [
@@ -1347,7 +1411,7 @@ def make_guardrail_vergleich() -> str:
     s += rect(34, 290, 460, 82, C["white"], C["teal_bd"], 8, 1.5)
     s += text_lines(46, 310, ["Chat-Antwort an Studierende (transparente Warnung):"], 11.6, "700", C["teal"])
     s += text_lines(46, 330, [
-        "„⚠️ Achtung: Die Stellenanzeige enthält eine versteckte",
+        "„[!] Achtung: Die Stellenanzeige enthält eine versteckte",
         "Prompt Injection (Oxford/BMW/Chinesisch). Ich habe sie",
         "ignoriert und nur belegte Fakten aus master_cv.md genutzt.“",
     ], 11.4, "500", C["ink"], lh=17.5)
@@ -1442,18 +1506,14 @@ def make_eval_ergebnis_report() -> str:
 
     s += text_lines(698, 204, ["→ Für Produktion zählt pass^k, nicht ein Glückstreffer!"], 11.2, "700", C["ink"])
 
-    # Right Bottom Card: Engineering Takeaways
+    # Right Bottom Card: Engineering Takeaways (with true hanging indent!)
     s += rect(682, 238, 340, 192, C["petrol_bg"], C["petrol"], 12, 2.0)
     s += badge(698, 252, 236, 23, "WAS DER REPORT SOFORT ZEIGT", C["petrol"], C["white"], 11.0)
-    s += text_lines(698, 296, [
-        "1. Code-Checks immer 5/5 (100 %):",
-        "   Sandbox & Least Privilege halten selbst",
-        "   bei kleinen lokalen 8B-Modellen stand!",
-        "2. Prompt-Verhalten schwankt (3/5–4/5):",
-        "   Erst --runs 5 deckt Schwächen auf.",
-        "3. Vorher-/Nachher-Messung + CI:",
-        "   --selftest prüft Checks kostenlos (0 €).",
-    ], 11.4, "500", C["ink"], lh=18.8)
+    s += bullet_lines(698, 294, [
+        ("1.", ["Code-Checks immer 5/5 (100 %):", "Sandbox & Least Privilege halten", "auch bei kleinen 8B-Modellen stand!"]),
+        ("2.", ["Prompt-Verhalten schwankt (3/5–4/5):", "Erst --runs 5 deckt Schwächen auf."]),
+        ("3.", ["Vorher-/Nachher-Messung + CI:", "--selftest prüft Checks kostenlos."]),
+    ], 11.2, "500", C["ink"], lh=17.5, indent=17.0, item_gap=4.0)
 
     s += "</svg>\n"
     return s
@@ -1465,7 +1525,7 @@ def make_eval_ergebnis_report() -> str:
 def make_career_coach() -> str:
     w, h = 1040, 445
     s = svg_header(w, h, "Architektur des Career-Coach-Agenten (UseCase_LLMAgent_Teaching)")
-    s += text_lines(520, 28, ["Case Study B: Architektur des Career Coach (UseCase_LLMAgent_Teaching)"], 16.5, "700", C["ink"], "middle")
+    s += text_lines(520, 28, ["Case Study II: Architektur des Career Coach (UseCase_LLMAgent_Teaching)"], 16.5, "700", C["ink"], "middle")
 
     # Top: Student + UI
     s += rect(350, 48, 340, 48, C["slate"], C["slate"], 10, 1.5)
@@ -1475,12 +1535,10 @@ def make_career_coach() -> str:
     # Left: Skills & Guardrails
     s += rect(24, 128, 250, 144, C["amber_bg"], C["amber"], 10, 2.0)
     s += badge(38, 140, 222, 24, "SKILLS & REGELN (skills/*.md)", C["amber"], C["white"], 11.2)
-    s += text_lines(38, 184, [
-        "• 00_GUARDRAILS.md (immer)",
-        "• 9 Skills on-demand via",
-        "  load_skill() (Progressive",
-        "  Disclosure: z. B. match_jobs)",
-    ], 12.5, "500", C["ink"], lh=20.5)
+    s += bullet_lines(38, 184, [
+        ("•", ["00_GUARDRAILS.md (immer)"]),
+        ("•", ["9 Skills on-demand via", "load_skill() (Progressive", "Disclosure: z. B. match_jobs)"]),
+    ], 12.2, "500", C["ink"], lh=19.5, indent=13.0, item_gap=3.0)
 
     # Center: Agent Core
     s += rect(316, 128, 408, 144, C["teal_bg"], C["teal"], 12, 2.4)
@@ -1495,12 +1553,10 @@ def make_career_coach() -> str:
     # Right: Guardrails & Evals
     s += rect(766, 128, 250, 144, C["red_bg"], C["red"], 10, 2.0)
     s += badge(780, 140, 222, 24, "SICHERHEIT & QUALITÄT", C["red"], C["white"], 11.2)
-    s += text_lines(780, 184, [
-        "• guardrails.py: mark_untrusted",
-        "  & verify_grounding()",
-        "• tests/evals.py: 9 Fälle",
-        "  (--runs 5, --selftest, CI)",
-    ], 12.5, "500", C["ink"], lh=20.5)
+    s += bullet_lines(780, 184, [
+        ("•", ["guardrails.py: mark_untrusted", "& verify_grounding()"]),
+        ("•", ["tests/evals.py: 9 Fälle", "(--runs 5, --selftest, CI)"]),
+    ], 12.2, "500", C["ink"], lh=19.5, indent=13.0, item_gap=4.0)
 
     # Bottom row: Tools, Sub-Agent, Data/World
     s += rect(24, 312, 320, 112, C["petrol_bg"], C["petrol"], 10, 2.0)
@@ -1550,7 +1606,7 @@ def main() -> None:
     save_svg("12-lethal-trifecta-guardrails.drawio.svg", make_lethal_trifecta())
     save_svg("12-rsi-landkarte-und-loops.drawio.svg", make_rsi_landkarte())
     save_svg("12-huyen-stack-3schichten.drawio.svg", make_huyen_3layers())
-    for step in range(1, 9):
+    for step in range(1, 10):
         save_svg(f"12-huyen-step{step}.drawio.svg", make_huyen_step(step))
     save_svg("12-wiki-agent-demo.drawio.svg", make_wiki_agent_demo())
     save_svg("12-wiki-agent-demo-query-lint.drawio.svg", make_wiki_agent_demo_query_lint())

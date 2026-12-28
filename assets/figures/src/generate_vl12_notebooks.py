@@ -45,14 +45,14 @@ def build_notebook(solution: bool) -> dict:
     cells = [
         md_cell(
             f"# Vorlesung 12: Agentic AI: Karpathys `AGENTS.md`-Wiki, Quellen-Prüfer & Self-Improvement{title_suffix}\n\n"
-            "Dieses Notebook ersetzt das frühere Google-ADK-Notebook durch eine **anbieterunabhängige, `uv`-basierte "
-            "Python-Architektur ohne externe Pflichtbibliotheken** (exakt nach dem gleichen minimalistischen Prinzip wie "
-            "der [Career Coach](https://github.com/JensKohl/UseCase_LLMAgent_Teaching)).\n\n"
+            "Dieses Notebook begleitet **Case Study I (`examples/wiki_research_agent/`)** mit einer **modellanbieterunabhängigen, `uv`-basierten "
+            "Python-Architektur ohne externe Pflichtbibliotheken** (nach demselben minimalistischen Prinzip wie "
+            "**Case Study II**: der [Career Coach](https://github.com/JensKohl/UseCase_LLMAgent_Teaching)).\n\n"
             "**Lauffähig in drei Modi:**\n"
             "1. **Sofort ohne API-Key:** eingebauter Offline-Mock-Modus (`LLM_PROVIDER=mock`).\n"
             "2. **100 % lokal (Datenschutz & IP-Schutz):** **Ollama** (`http://localhost:11434/v1`, `OLLAMA_CONTEXT_LENGTH=32768`) oder **LM Studio** (`http://localhost:1234/v1`).\n"
             "3. **Cloud-API:** Mistral (EU), Google Gemini oder OpenAI über 3 Zeilen in `.env`.\n\n"
-            "Der vollständige 5-Datei-Agent für den produktiven Einsatz im Studium liegt direkt im Kurs-Repository unter "
+            "Der vollständige Agent in 5 Dateien (4 Python-Dateien + `AGENTS.md`) für den produktiven Einsatz im Studium liegt direkt im Kurs-Repository unter "
             "`examples/wiki_research_agent/`.\n\n"
             "> **Lizenz:** Code unter `GPL-3.0-or-later`, Texte unter `CC BY-SA 4.0`."
         ),
@@ -74,7 +74,7 @@ def build_notebook(solution: bool) -> dict:
             "## Teil 1: Hardware- & Self-Hosting-Check (Ollama / LM Studio vs. Cloud)\n\n"
             "Bevor Sie eigene Seminararbeiten, Notizen oder Ihren Lebenslauf (Career Coach) an einen Agenten übergeben, "
             "prüfen Sie, ob ein lokaler Server (**Ollama** auf Port `11434` oder **LM Studio** auf Port `1234`) erreichbar ist. "
-            "Wichtig bei Ollama: Setzen Sie das Kontextfenster auf mindestens **`32768` Tokens**, da der Standardwert `4096` "
+            "Wichtig bei Ollama: Setzen Sie das Kontextfenster auf mindestens **32.768 Tokens**, da der Standardwert 4.096 "
             "lange Agenten-Prompts samt Guardrails still abschneidet!"
         ),
         code_cell(
@@ -133,10 +133,10 @@ def build_notebook(solution: bool) -> dict:
             "print('\\n--- GRAPH-CHECK (LINT) ---\\n' + tools.check_wiki_graph())"
         ),
         md_cell(
-            "## Teil 3: Isolierter Literatur- & Quellen-Prüf-Subagent (Antwort auf *Mata v. Avianca*)\n\n"
+            "## Teil 3: Isolierter Literatur- & Quellen-Prüf-Subagent\n\n"
             "Ein zweiter Agent startet mit **leerem Gedächtnis** und **reinen Leserechten** (*Least Privilege*). "
             "Aufgabe: Testen Sie, wie der Prüf-Subagent sowohl einen **belegten** Bericht als auch einen Bericht "
-            "mit einer **halluzinierten Quelle** (`Varghese v. China Southern Airlines` / ungültige DOI) bewertet."
+            "mit einer **halluzinierten Quelle** (`Varghese v. China Southern Airlines` / ungültige DOI, Muster *Mata v. Avianca*, 2023) bewertet."
         ),
         code_cell(
             "bericht_ok = answer\n"
@@ -164,7 +164,7 @@ def build_notebook(solution: bool) -> dict:
             )
         ),
         md_cell(
-            "## Teil 4: Mini-Self-Improvement-Loop (Inference-Time Evolution wie bei AlphaEvolve & Career-Coach-Evals)\n\n"
+            "## Teil 4: Mini-Self-Improvement-Loop (Inference-Time Evolution wie bei AlphaEvolve 2025 & Career-Coach-Evals)\n\n"
             "Hier erleben Sie das Grundprinzip von **Ebene 1 (*Inference-Time / Harness Self-Improvement*)** ohne "
             "jedes Modell-Neutraining: Ein **unveränderlicher, deterministischer Evaluator** prüft Kandidaten-Regeln "
             "gegen 5 Testfälle (darunter deutsche & englische Prompt-Injection-Versuche). Nur Varianten mit höherer "
@@ -203,7 +203,7 @@ def build_notebook(solution: bool) -> dict:
             "    print(f'{name:32s} -> {score}/{len(TEST_CASES)} Tests bestanden')\n"
             "    for fl in fails:\n"
             "        print('   [Feedback fuer naechste Mutation]', fl)\n\n"
-            "# Zusatz-Rechnung: pass@k vs. pass^k bei k = 5 Laeufen (Anthropic / Stanford CS329Z)\n"
+            "# Zusatz-Rechnung: pass@k vs. pass^k bei k = 5 Laeufen (Anthropic 2026 / Stanford CS329Z)\n"
             "print('\\n=== Zuverlaessigkeit ueber k = 5 Laeufe: pass@5 vs. pass^5 ===')\n"
             "k = 5\n"
             "for p in [0.70, 0.80, 0.90, 0.95, 0.99]:\n"

@@ -4,7 +4,7 @@ Erzeugt das quantitative Diagramm fuer Vorlesung 12:
   - 12-token-kosten-quadratisch.png
     Vergleicht das quadratische Wachstum kumulierter Input-Tokens im zustandslosen
     ReAct-Loop (1..15 Schritte) ohne Optimierung vs. mit Sub-Agent-Kontext-Isolation
-    vs. effektiv verrechneten Kosten mit Prompt Caching (~80 % Rabatt auf Cache-Praefix).
+    vs. effektiv verrechneten Kosten mit Prompt Caching (~85 % Rabatt auf Cache-Praefix).
 """
 
 from __future__ import annotations
@@ -82,7 +82,7 @@ def main() -> None:
     ax1.annotate(
         f"~{eff_cached_raw[-1]/1000:.0f}k Äquiv.",
         xy=(15, eff_cached_raw[-1] / 1000),
-        xytext=(10.2, 18),
+        xytext=(10.8, 12),
         fontsize=9.5,
         fontweight="bold",
         color="#1a7a6d",
@@ -106,10 +106,11 @@ def main() -> None:
     bars = ax2.bar(labels, vals, color=colors, width=0.55, edgecolor="#0f172a", linewidth=0.7)
     for b, v in zip(bars, vals):
         pct = 100.0 * v / vals[0]
+        v_de = f"{v:.1f}".replace(".", ",")
         ax2.text(
             b.get_x() + b.get_width() / 2,
             v + 3.2,
-            f"{v:.1f}k\n({pct:.0f} %)",
+            f"{v_de}k\n({pct:.0f} %)",
             ha="center",
             va="bottom",
             fontsize=9.5,

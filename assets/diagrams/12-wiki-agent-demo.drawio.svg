@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 445" width="1040" height="445" role="img" aria-label="Live-Demo Case Study A (Teil 1): Online-Research, Kaskaden-Ingest und Prüf-Subagent">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 445" width="1040" height="445" role="img" aria-label="Live-Demo Case Study I (Teil 1): Online-Research, Kaskaden-Ingest und Prüf-Subagent">
   <defs>
     <style>
       text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -31,7 +31,7 @@
     </marker>
   </defs>
   <rect x="0" y="0" width="1040" height="445" rx="12" fill="#ffffff"/>
-  <text x="520" y="26.0" font-size="16.2" font-weight="700" fill="#0f172a" text-anchor="middle">Demo Case Study A (1/2): Online-Research, Kaskaden-Ingest &amp; Prüf-Subagent</text>
+  <text x="520" y="26.0" font-size="16.2" font-weight="700" fill="#0f172a" text-anchor="middle">Demo Case Study I (1/2): Online-Research, Kaskaden-Ingest &amp; Prüf-Subagent</text>
   <rect x="18" y="46" width="514" height="382" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.8"/>
   <rect x="18" y="46" width="514" height="32" rx="12" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
   <rect x="18" y="66" width="514" height="12" rx="0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
@@ -67,7 +67,7 @@
   <rect x="550" y="296" width="472" height="132" rx="12" fill="#fdf3e7" stroke="#b8732a" stroke-width="1.8"/>
   <rect x="566" y="308" width="228" height="22" rx="11.0" fill="#b8732a"/>
   <text x="680.0" y="322.9" font-size="11.2" font-weight="700" fill="#ffffff" text-anchor="middle">wiki/log.md (APPEND-ONLY)</text>
-  <text x="566" y="350.0" font-size="11.6" font-weight="500" fill="#0f172a" text-anchor="start" class="mono">## [2026-12-23] ingest | Yao et al. (2022) ReAct</text>
+  <text x="566" y="350.0" font-size="11.6" font-weight="500" fill="#0f172a" text-anchor="start" class="mono">## [2026-12-23] ingest | Yao et al. (2023) ReAct</text>
   <text x="566" y="368.5" font-size="11.6" font-weight="500" fill="#0f172a" text-anchor="start" class="mono">- Neu: sources/yao2022_react.md, concepts/react-loop.md</text>
   <text x="566" y="387.0" font-size="11.6" font-weight="500" fill="#0f172a" text-anchor="start" class="mono">- Überarbeitet: concepts/halluzinationen.md, index.md</text>
   <text x="566" y="412.0" font-size="11.8" font-weight="700" fill="#0f5c6e" text-anchor="start">Alle Rohquellen in raw/ bleiben unveränderlich erhalten!</text>

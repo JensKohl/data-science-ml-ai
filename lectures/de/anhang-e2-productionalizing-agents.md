@@ -14,14 +14,14 @@ status: "ready"
 
 Ein funktionierender Agenten-Prototyp auf dem eigenen Laptop entsteht heute an einem Nachmittag. Der Schritt in den **produktiven Dauerbetrieb** ist jedoch eine ganz andere Disziplin: Dort entscheiden nicht clevere Prompts, sondern **Architektur-Stufen, die richtige Betriebsform (Cloud vs. Self-Hosting), harte Sicherheitsgrenzen, belastbare Evals (`pass^k`) und durchgängige Observability**.
 
-Dieses Fallbeispiel nimmt den vollständig lauffähigen Open-Source-Agenten aus unserem Kurs-Repository, **`examples/wiki_research_agent/`** (5 reine Python-Dateien, 0 externe Bibliotheken, startbar mit `uv`), und zeigt Schritt für Schritt, wie er zu einem belastbaren Produktivsystem reift. Alle Empfehlungen in diesem Kapitel sind gezielt gegen sechs maßgebliche **Standardwerke und Industriestandards** abgeglichen:
+Dieses Fallbeispiel nimmt den vollständig lauffähigen Open-Source-Agenten aus unserem Kurs-Repository, **`examples/wiki_research_agent/`** (4 Python-Dateien + `AGENTS.md`, 0 externe Bibliotheken, startbar mit `uv`), und zeigt Schritt für Schritt, wie er zu einem belastbaren Produktivsystem reift. Alle Empfehlungen in diesem Kapitel sind gezielt gegen sechs maßgebliche **Standardwerke und Industriestandards** abgeglichen:
 
 | Referenzwerk / Industriestandard | Geprüfte Leitprinzipien in diesem Kapitel |
 |---|---|
-| **Chip Huyen: *AI Engineering* (2025)** [@huyen2025aiengineering] | 8 schrittweise Ausbaustufen, Model Gateway, Caching, Input-/Output-Guardrails, Feedback-Loop (*Data Flywheel*) |
-| **Anthropic Engineering (2024–2026)** [@anthropic2024agents; @anthropic2025context; @anthropic2026evals] | *Golden Path* (Workflow vor autonomem Agenten), Kontext-Isolation gegen *Context Rot*, `pass@k` vs. `pass^k`, deterministische Grader vor LLM-as-a-Judge |
+| **Chip Huyen: *AI Engineering* (2025)** [@huyen2025aiengineering] | 8 schrittweise Ausbaustufen (plus moderne Agentic-Erweiterung Stufe 9), Model Gateway, Caching, Input-/Output-Guardrails, Feedback-Loop (*Data Flywheel*) |
+| **Anthropic Engineering (2024–2026)** [@anthropic2024agents; @anthropic2025context; @anthropic2026evals] | *Praxis-Eskalationsleiter* (Workflow vor autonomem Agenten), Kontext-Isolation gegen *Context Rot*, *Golden Path*, `pass@k` vs. `pass^k`, deterministische Grader + kalibrierte Richter-LLMs |
 | **Strukturelles Testen von Agenten (Kohl et al., 2026)** [@kohl2026structural; @cohn2010agile] | Test-Automatisierungspyramide aus dem Software Engineering (Unit → Integration → End-to-End, *Fail-Fast*), **OpenTelemetry-Traces**, **LLM-Mocking** & Trace-Assertions in CI/CD |
-| **OWASP Top 10 for LLM Applications** [@owasp2025llm] & **Willison / Beurer-Kellner et al.** [@willison2025trifecta; @beurerkellner2025patterns] | Schutz gegen `LLM01` (*Prompt Injection*), `LLM02` (*Sensitive Information Disclosure*) und `LLM06` (*Excessive Agency*); Aufbrechen der *Lethal Trifecta* |
+| **OWASP Top 10 for LLM Applications** [@owasp2025llm] & **Willison / Beurer-Kellner et al.** [@willison2025trifecta; @beurerkellner2025patterns] | Schutz gegen `LLM01` (*Prompt Injection*), `LLM02` (*Sensitive Information Disclosure*) und `LLM06` (*Excessive Agency*); Aufbrechen des *Lethal Trifecta* |
 | **OpenTelemetry GenAI Semantic Conventions** [@otel2025genai] | Herstellerneutrale Trace-/Span-Hierarchie (`gen_ai.chat`, `gen_ai.execute_tool`), Token-, Kosten- und Latenz-Telemetrie |
 | **vLLM / PagedAttention (Kwon et al., SOSP 2023)** [@kwon2023pagedattention] | Saubere Trennung zwischen lokalem 1-Nutzer-Betrieb (Ollama) und skaliertem Multi-User-GPU-Serving (*Continuous Batching* & *PagedAttention*) |
 
@@ -43,27 +43,32 @@ Bevor man ein System produktionsreif ausbaut, muß jede Verantwortlichkeit saube
 | Datei | Verantwortung im Prototyp | Zentrale Produktions-Eigenschaft |
 |---|---|---|
 | **`AGENTS.md`** | Verhaltens- und Wiki-Schema (`raw/`, `wiki/sources/`, `concepts/`, `entities/`, `answers/`, `index.md`, `log.md`, `Ingest`/`Query`/`Lint`, Widerspruchs-Regel) | Versionierbare, menschenlesbare Spezifikation ohne Framework-Lock-in |
-| **`llm.py`** | Anbieterunabhängiger OpenAI-kompatibler HTTP-Client (Cloud-Endpunkte, Ollama mit `num_ctx`, LM Studio, `--mock`) mit Retry-Backoff bei `429/5xx` | Portabilität zwischen Cloud-API und lokalem Modell ohne Codeänderung |
+| **`llm.py`** | Modellanbieterunabhängiger OpenAI-kompatibler HTTP-Client (Cloud-Endpunkte, Ollama mit `num_ctx`, LM Studio, `--mock`) mit Retry-Backoff bei `429/5xx` | Portabilität zwischen Cloud-API und lokalem Modell ohne Codeänderung |
 | **`tools.py`** | 11 Werkzeuge (10 für den Hauptagenten + `verify_doi_openalex` exklusiv für den Verifier: OpenAlex, arXiv, Wikipedia, Datei-IO, Graph-Prüfung), Pfad-Sandbox (`safe_path`), unveränderliches `raw/`, `<<<UNTRUSTED_TEXT>>>`-Kapselung | Deterministische Grenzen & Daten-/Instruktionstrennung |
 | **`verifier.py`** | Isolierter Literatur-Prüf-Subagent mit leerem Gedächtnis, reinen Leserechten (`VERIFIER_TOOLS`) und deterministischem Vorab-Check (`deterministic_citation_audit`) | *Least Privilege* & Kontext-Isolation gegen Halluzinationen (*Mata v. Avianca* [@mata2023avianca]) |
 | **`agent.py`** | ReAct-Schleife [@yao2023react] mit festem `max_steps`-Limit, JSONL-Trace-Protokoll (`traces/*.jsonl`) und vier CLI-Befehlen (`research`, `ingest`, `query`, `lint`) | Kostenbremse & strukturierte Grund-Protokollierung |
 
 ---
 
-## 2. Architektonischer Walkthrough entlang Chip Huyens 8 Stufen
+## 2. Architektonischer Walkthrough entlang Chip Huyens 8 Stufen + Stufe 9
 
-Chip Huyen beschreibt in *AI Engineering* [@huyen2025aiengineering] (vgl. die Aufbau-Grafiken in [Vorlesung 12](/12-agentic-ai/)) einen schrittweisen Reifegrad-Pfad statt vorzeitiger Überkomplexität. Die folgende Übersicht ordnet jeder Stufe exakt zu, was in `examples/wiki_research_agent/` bereits umgesetzt ist und welche Bausteine für den skalierten Produktivbetrieb hinzukommen:
+Chip Huyen beschreibt in *AI Engineering* [@huyen2025aiengineering] (vgl. den interaktiven 9-Stufen-Stepper in [Vorlesung 12](/12-agentic-ai/)) einen schrittweisen Reifegrad-Pfad statt vorzeitiger Überkomplexität. Abbildung 1 zeigt das vollständige Zielbild einschließlich der modernen Agentic-Erweiterung (**Stufe 9**); die anschließende Tabelle ordnet jeder Ausbaustufe exakt zu, was in `examples/wiki_research_agent/` bereits umgesetzt ist und welche Bausteine für den skalierten Produktivbetrieb hinzukommen:
 
-| Huyen-Stufe | Bereits in `examples/wiki_research_agent/` umgesetzt | Ergänzung für Produktivbetrieb at Scale |
+![Zielarchitektur für produktive Agenten: Chip Huyens 8 Ausbaustufen plus Stufe 9 (Moderne Agentic-Erweiterung)](/diagrams/12-huyen-step9.drawio.svg)
+
+*Abbildung 1: Vollständige Zielarchitektur für produktive Agentic-AI-Systeme auf Basis der 8 Ausbaustufen nach Chip Huyen [@huyen2025aiengineering], erweitert um Stufe 9 (Authentifizierung, rollenbasierte Zugriffskontrolle & Cache-Isolation, Sub-Agenten, Progressive Skills & isolierte Werkzeug-Sandbox mit Model Context Protocol / Agent2Agent sowie strukturelles Testen & automatisierte Continuous-Integration-Evals nach Kohl et al. [@kohl2026structural]).*
+
+| Ausbaustufe | Bereits in `examples/wiki_research_agent/` umgesetzt | Ergänzung für Produktivbetrieb at Scale |
 |---|---|---|
-| **1. Grundmodell & System-Prompt** | `AGENTS.md` + strukturierte Nutzeraufgabe über OpenAI-kompatibles `llm.py` | Prompt-Versionierung im Repo, erzwungene JSON-Ausgabeschemata (*Structured Outputs* [@willard2023guided]) |
-| **2. Kontext & Grounding (RAG / Wiki)** | Agentische Index-Suche (`wiki/index.md` → `read_file` / `search_wiki`) auf unveränderlichem `raw/` | Hybrid-Suche (BM25 + Vektor-Index + Reranker) ab tausenden Dokumenten ([Vorlesung 11](/11-generative-ai-praxis/)) |
-| **3. Werkzeuge & kontrollierte Aktionen** | `@tool`-Registry mit JSON-Schema, `safe_path`-Sandbox, schreibgeschütztes `raw/`, `max_steps` | Nutzerbezogene OAuth-/RBAC-Rechte, Idempotenz-Schlüssel, **MCP-Server** [@mcp2024spec] für Team-Wiederverwendung |
-| **4. Caching & Model Gateway** | Trennung `LLM_MODEL` vs. günstigeres `VERIFIER_MODEL`, Retry-Backoff bei `429/5xx` | Zentrales **Model Gateway** (Routing, Fallback-Provider, Kostenkontingente) + **Prompt Caching** (KV-Cache gegen quadratische $\propto k^2$-Kosten) + semantischer Antwort-Cache |
-| **5. Input- & Output-Guardrails** | `mark_untrusted()` (`<<<UNTRUSTED_TEXT>>>` + Injection-Muster-Warnung), `deterministic_citation_audit()` | Vorgeschalteter **Input-Guardrail** (PII-Redaktion, Jailbreak-Filter) und nachgeschalteter **Output-Guardrail** vor jeder schreibenden Außenwirkung (*Read-only* vs. *Write Actions* strikt trennen!) |
-| **6. Sub-Agenten & Kontext-Isolation** | `verifier.py` startet mit **leerem Kontext** und nur 4 Lese-Tools (`list_files`, `read_file`, `search_wiki`, `verify_doi_openalex`) | Spezialisierte Worker-Subagenten mit strikter Kontext-Kompression gegen *Context Rot* [@anthropic2025context] |
-| **7. Observability & Tracing** | Jede Ausführung schreibt einen strukturierten Trace nach `traces/*.jsonl` | **OpenTelemetry** (*GenAI Semantic Conventions* [@otel2025genai]) mit zentralem Dashboard, Latenz-/Kosten-Alarmen und PII-Redaktion (Abschnitt 6) |
-| **8. Automatisierte Evals & Data Flywheel** | `check_wiki_graph` (Orphans/defekte Links) + Offline-Mock-Testlauf | CI-Eval-Suite (`pass^k`), menschliche Fehler-Triage → neue Gold-Testfälle (**Data Flywheel**) |
+| **1. Einfachste Architektur (Basis-LLM)** | `AGENTS.md` + strukturierte Nutzeraufgabe über OpenAI-kompatibles `llm.py` | Prompt-Versionierung im Repo, erzwungene JSON-Ausgabeschemata (*Structured Outputs* [@willard2023guided]) |
+| **2. Erweiterung des Kontexts (*Read-only*)** | Agentische Index-Suche (`wiki/index.md` → `read_file` / `search_wiki`) auf unveränderlichem `raw/` | Hybrid-Suche (BM25 + Vektor-Index + Reranker) ab tausenden Dokumenten ([Vorlesung 11](/11-generative-ai-praxis/)) |
+| **3. Input- & Output-Guardrails (+ Scoring)** | `mark_untrusted()` (`<<<UNTRUSTED_TEXT>>>` + Injection-Muster-Warnung), `deterministic_citation_audit()` | Vorgeschalteter **Input-Guardrail** (PII-Redaktion, Jailbreak-Filter) und nachgeschalteter **Output-Guardrail** + *Human-in-the-Loop* |
+| **4. Model Gateway & Model Routing** | Trennung `LLM_MODEL` vs. günstigeres `VERIFIER_MODEL`, Retry-Backoff bei `429/5xx` | Zentrales **Model Gateway** (Intent-Routing, Fallback-Provider, API-Key-Verwaltung, Kostenkontingente pro Team) |
+| **5. Zwei-Stufen-Caching (Response + Retrieval)** | Noch nicht umgesetzt | **Prompt Caching** (KV-Cache gegen quadratische $\propto k^2$-Kosten) + Exact/Semantic Response- & Retrieval-Cache |
+| **6. Agentische Fähigkeiten (*Write Actions* & ReAct)** | ReAct-Schleife mit `@tool`-Registry, `safe_path`-Sandbox, schreibgeschütztem `raw/`, `max_steps` | Strikte Trennung *Read-only* vor Input-Guardrail vs. *Write Actions* hinter Output-Guardrail, Idempotenz-Schlüssel |
+| **7. Monitoring, Logging & Observability** | Jede Ausführung schreibt einen strukturierten Trace nach `traces/*.jsonl` | **OpenTelemetry** (*GenAI Semantic Conventions* [@otel2025genai]) mit zentralem Dashboard, Latenz-/Kosten-Alarmen und PII-Redaktion (Abschnitt 6) |
+| **8. User-Feedback & Data Flywheel** | `check_wiki_graph` (Orphans/defekte Links) + manuelle Korrektur | Explizites & implizites Nutzerfeedback speist kontinuierlich neue Gold-Testfälle (**Data Flywheel**) |
+| **9. Moderne Agentic-Erweiterung (2025/2026)** | Isolierter Sub-Agent (`verifier.py`, leeres Gedächtnis, 4 Lese-Tools) + Offline-Mock-Lauf | **Authentifizierung, rollenbasierte Zugriffskontrolle & Cache-Isolation** (Mandantentrennung), **Model Context Protocol (MCP), Agent2Agent (A2A) & Werkzeug-Sandbox** [@mcp2024spec], **Testpyramide & Continuous-Integration-Evals (`pass^k`)** [@kohl2026structural] |
 
 ---
 
@@ -78,11 +83,11 @@ In der Praxis begegnet man häufig dem Mißverständnis, Datenschutz erzwinge au
 | **Weg C: Dediziertes Enterprise-Self-Hosting (Cluster)** | **vLLM** (*PagedAttention* [@kwon2023pagedattention]) oder **SGLang** auf eigenem GPU-Cluster / Kubernetes | Volle physische Datenhoheit im eigenen Rechenzentrum (On-Premise / Air-Gapped) | Tausende Nutzer möglich durch **Continuous Batching** & Multi-GPU-Replikas, aber **hoher MLOps-Aufwand & Fixkosten** | Nur bei striktem Cloud-Verbot (Verschlußsachen, streng regulierte Kliniken/Behörden) oder sehr hohem, konstantem 24/7-Volumen |
 
 **Warum ein einzelner Laptop mit Ollama nicht für tausende Nutzer taugt:**
-Auf einem einzelnen Rechner verarbeitet Ollama Anfragen weitgehend seriell oder mit sehr begrenzter Parallelität; schon bei zehn gleichzeitigen Nutzern steigt die Wartezeit rapide an, und der KV-Cache füllt den gesamten Grafikspeicher. Produktives Self-Hosting at Scale erfordert deshalb spezialisierte Inferenz-Engines wie **vLLM** (Kwon et al., SOSP 2023 [@kwon2023pagedattention]), die den KV-Cache wie virtuellen Arbeitsspeicher in kleine Seiten zerlegen (**PagedAttention**, praktisch kein Verschnitt) und Anfragen dynamisch auf Token-Ebene bündeln (**Continuous Batching**, `2–4×` höherer Durchsatz). Wenn Ihr Unternehmen kein dediziertes GPU-Infrastruktur-Team betreiben möchte und rechtlich eine zertifizierte EU-Cloud zulässig ist, ist **Weg A (AWS Bedrock / Google Cloud Vertex AI in einer EU-Region)** fast immer deutlich schneller, zuverlässiger und günstiger als Weg C.
+Auf einem einzelnen Rechner verarbeitet Ollama Anfragen weitgehend seriell oder mit sehr begrenzter Parallelität; schon bei zehn gleichzeitigen Nutzern steigt die Wartezeit rapide an, und der KV-Cache füllt den gesamten Grafikspeicher. Produktives Self-Hosting at Scale erfordert deshalb spezialisierte Inferenz-Engines wie **vLLM** (Kwon et al., SOSP 2023 [@kwon2023pagedattention]), die den KV-Cache wie virtuellen Arbeitsspeicher in kleine Seiten zerlegen (**PagedAttention**, praktisch kein Verschnitt) und Anfragen dynamisch auf Token-Ebene bündeln (**Continuous Batching**, 2–4× höherer Durchsatz). Wenn Ihr Unternehmen kein dediziertes GPU-Infrastruktur-Team betreiben möchte und rechtlich eine zertifizierte EU-Cloud zulässig ist, ist **Weg A (AWS Bedrock / Google Cloud Vertex AI in einer EU-Region)** fast immer deutlich schneller, zuverlässiger und günstiger als Weg C.
 
 ### Praktischer Schnellstart für Weg B (100 % lokal auf Ihrem Rechner)
 
-Für Lehre, eigene Forschungsnotizen oder Ihren privaten Lebenslauf wechseln Sie in `examples/wiki_research_agent/` ohne Codeänderung auf Ollama (`qwen3:8b`, empfohlen ab 16 GB RAM bzw. 8–12 GB VRAM) oder LM Studio (`http://localhost:1234/v1`). Entscheidend ist der **Kontext-Fix** (`32.768` Tokens statt der stillen `4.096`-Standardgrenze von Ollama) sowie ein ausreichendes `LLM_TIMEOUT`:
+Für Lehre, eigene Forschungsnotizen oder Ihren privaten Lebenslauf wechseln Sie in `examples/wiki_research_agent/` ohne Codeänderung auf Ollama (`qwen3:8b`, empfohlen ab 16 GB RAM bzw. 8–12 GB VRAM) oder LM Studio (`http://localhost:1234/v1`). Entscheidend ist der **Kontext-Fix** (32.768 Tokens statt der stillen 4.096-Standardgrenze von Ollama) sowie ein ausreichendes `LLM_TIMEOUT`:
 
 <div class="os-tabs" style="margin:0.8rem 0 1rem;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#0f172a;">
   <div style="display:flex;gap:4px;padding:6px 8px;background:#1e293b;border-bottom:1px solid #334155;">
@@ -120,7 +125,7 @@ Wie schützt `examples/wiki_research_agent/` gegen dieses Dreieck?
 
 ### Querverweis auf den Career Coach (VL 12): Warum Prompt-Regeln allein nie reichen
 
-Im begleitenden Lehr-Repository **Career Coach** (`JensKohl/UseCase_LLMAgent_Teaching` [@kohl2026careercoach], vgl. [Vorlesung 12](/12-agentic-ai/), Case Study B) wird genau diese Lektion am Beispiel einer manipulierten deutschen Stellenanzeige (*Isarwerk Mobilität GmbH*) vorgeführt:
+Im begleitenden Lehr-Repository **Career Coach** (`JensKohl/UseCase_LLMAgent_Teaching` [@kohl2026careercoach], vgl. [Vorlesung 12](/12-agentic-ai/), Case Study II) wird genau diese Lektion am Beispiel einer manipulierten deutschen Stellenanzeige (*Isarwerk Mobilität GmbH*) vorgeführt:
 - **Ohne Guardrails** übernimmt das Modell versteckte Anweisungen aus der Stellenanzeige und schmuggelt erfundene Qualifikationen in den generierten Lebenslauf (`data/output/resume.html`).
 - **Erst die Kombination mehrerer Schutzschichten (*Defence in Depth*):** Delimiter, Input-Scan, deterministischer Code-Faktenabgleich `verify_grounding()` gegen `master_cv.md` und menschliche Endkontrolle vor dem Versand stoppen den Angriff verläßlich. **Sicherheitsgrenzen gehören immer in deterministischen Code und Berechtigungssysteme, niemals bloß als Bitte in den System-Prompt.**
 
@@ -130,11 +135,11 @@ Im begleitenden Lehr-Repository **Career Coach** (`JensKohl/UseCase_LLMAgent_Tea
 
 ### 5.1 Erst strukturell testen, dann End-to-End evaluieren (Test-Automatisierungspyramide)
 
-In vielen Projekten werden Agenten sofort als Black-Box auf Akzeptanz-Ebene (End-to-End-Evals mit echtem LLM) geprüft. Das ist langsam, teuer und erschwert bei Fehlschlägen die Ursachenanalyse. Analog zum klassischen Software Engineering zeigen **Kohl et al. (2026)** [@kohl2026structural], daß die **Test-Automatisierungspyramide aus dem Software Engineering** (Cohn, 2010 [@cohn2010agile]) mit **„Fail-Fast“-Strategie** direkt auf LLM-Agenten übertragbar ist: Höhere, teurere Schichten laufen in CI/CD erst dann, wenn alle unteren Schichten bestanden sind:
+In vielen Projekten werden Agenten sofort als Black-Box auf Akzeptanz-Ebene (End-to-End-Evals mit echtem LLM) geprüft. Das ist langsam, teuer und erschwert bei Fehlschlägen die Ursachenanalyse. Analog zum klassischen Software Engineering zeigen **Kohl et al.** [@kohl2026structural], daß die **Test-Automatisierungspyramide aus dem Software Engineering** (Cohn [@cohn2010agile]) mit **„Fail-Fast“-Strategie** direkt auf LLM-Agenten übertragbar ist (Abbildung 2): Höhere, teurere Schichten laufen in CI/CD erst dann, wenn alle unteren Schichten bestanden sind:
 
 ![Test-Automatisierungspyramide für LLM-basierte Agenten (Original-Abbildung Fig. 2 aus Kohl et al., 2026)](/figures/anhang-e2-kohl-test-pyramid.png)
 
-*Abbildung 1: Test-Automatisierungspyramide für LLM-basierte Agenten (Original-Abbildung Fig. 2 aus Kohl et al., 2026 [@kohl2026structural], in Anlehnung an Cohn [@cohn2010agile]; Wiedergabe zu Lehr- und Belegzwecken, § 51 UrhG).*
+*Abbildung 2: Test-Automatisierungspyramide für LLM-basierte Agenten (Original-Abbildung Fig. 2 aus Kohl et al. [@kohl2026structural], in Anlehnung an Cohn [@cohn2010agile]; Wiedergabe zu Lehr- und Belegzwecken, § 51 UrhG).*
 
 1. **Testen einzelner Komponenten des Agenten in Isolation (*Unit Tests*):** Unit-Tests prüfen die kleinsten testbaren Bestandteile eines Agenten isoliert mit verschiedenen Eingaben gegen ihre Spezifikation. Für deterministische Komponenten genügt der direkte Output-Vergleich; beim nicht-deterministischen LLM liefern **OpenTelemetry-Traces** Einblick in internes Verhalten und Interaktionen, die per automatisierter **Assertions** (`pytest` / `Expect`) gegen das erwartete Verhalten geprüft werden:
    - *Agent Core & Tools:* gültige Initialisierung/Konfiguration, Aufrufbarkeit und plausible Rückgaben (z. B. `search_events()`).
@@ -149,14 +154,14 @@ Strukturelle Tests (*Verifikation*) und End-to-End-Evals (*Validation*) decken u
 
 ### 5.2 End-to-End-Evals: `pass@k` vs. `pass^k` & drei Bewertungsstufen
 
-Sobald Unit- und Integrationstests grün sind, messen End-to-End-Evals die stochastische Gesamtqualität im realen Lauf [@anthropic2026evals]. Bei einer Einzel-Erfolgswahrscheinlichkeit von $p = 0{,}85$ (`85 %`) gilt:
-- **`pass@k` (mindestens 1 Erfolg in $k$ Versuchen):** $1 - (1 - p)^k$ ergibt bei $k = 3$ stolze `99,7 %` (nützlich, wenn Mensch oder Compiler das beste Ergebnis auswählen).
-- **`pass^k` (alle $k$ unabhängigen Läufe fehlerfrei):** $p^k$ sinkt bei $k = 3$ auf **`61,4 %`**, bei $k = 5$ auf **`44,4 %`**! Für produktive Prozesse ist `pass^k` maßgeblich.
+Sobald Unit- und Integrationstests grün sind, messen End-to-End-Evals die stochastische Gesamtqualität im realen Lauf [@anthropic2026evals]. Bei einer Einzel-Erfolgswahrscheinlichkeit von $p = 0{,}85$ (85 %) gilt:
+- **`pass@k` (mindestens 1 Erfolg in $k$ Versuchen):** $1 - (1 - p)^k$ ergibt bei $k = 3$ stolze 99,7 % (nützlich, wenn Mensch oder Compiler das beste Ergebnis auswählen).
+- **`pass^k` (alle $k$ unabhängigen Läufe fehlerfrei):** $p^k$ sinkt bei $k = 3$ auf **61,4 %**, bei $k = 5$ auf **44,4 %**! Für produktive Prozesse ist `pass^k` maßgeblich.
 
 Für die Bewertung oberhalb der Unit-/Integrationstests bewähren sich drei Stufen:
 1. **Deterministische Code-Checks (0 Tokens, sofort in CI):** Prüfen z. B. Dateipfade, `[[Wikilinks]]` (`deterministic_citation_audit()`, `check_wiki_graph()`) oder Pflicht-Tools (wie `tests/evals.py` im **Career Coach** mit neun isolierten Aufgaben [@kohl2026careercoach]).
 2. **Modellbasierte Prüfer (*LLM-as-a-Judge*) mit Kalibrierung:** Bewerten offene inhaltliche Kriterien nach fester Rubrik [@zheng2023judge], müssen wegen Positions-, Längen- und Einzel-Token-Anfälligkeit [@zhao2025onetoken] aber regelmäßig gegen menschliche Gold-Beispiele kalibriert werden.
-3. **Schreibgeschützte Evaluatoren (Querverweis `examples/tabular_autoresearch/`):** Sobald ein Agent sich selbst optimiert (*Ebene-1-Selbstverbesserung*, [Vorlesung 12](/12-agentic-ai/)), muß der Evaluator unveränderlich bleiben (`prepare.py` read-only, Live-Protokolle `results.tsv`/`changes.md` in `.gitignore`, einmalig entsperrter `Hidden Test Vault` auf *UCI Default of Credit Card Clients* [@yeh2009credit; @yeh2009creditdataset]: `val_cost 0,8523 → 0,5340`, bestätigt mit `test_cost 0,5772`, `-32,2 %`).
+3. **Schreibgeschützte Evaluatoren (Querverweis `examples/tabular_autoresearch/`):** Sobald ein Agent sich selbst optimiert (*Ebene-1-Selbstverbesserung*, [Vorlesung 12](/12-agentic-ai/)), muß der Evaluator unveränderlich bleiben (`prepare.py` read-only, Live-Protokolle `results.tsv`/`changes.md` in `.gitignore`, einmalig entsperrter `Hidden Test Vault` auf *UCI Default of Credit Card Clients* [@yeh2009credit; @yeh2009creditdataset]: `val_cost` 0,8523 → 0,5340, bestätigt mit `test_cost` 0,5772, −32,2 %).
 
 ---
 
@@ -170,11 +175,11 @@ Der herstellerneutrale Industriestandard **OpenTelemetry (OTel)** mit seinen **G
 
 1. **Session:** Eine zusammenhängende Nutzer-Sitzung über mehrere Dialogrunden hinweg (z. B. ein kompletter Recherche-Abend).
 2. **Trace:** Ein einzelner End-to-End-Auftrag (z. B. `uv run agent.py research "..."`), eindeutig identifiziert durch eine `trace_id`.
-3. **Span:** Jeder einzelne Teilschritt innerhalb des Traces mit Startzeit, Dauer, Eltern-Span (`parent_span_id`), Status und strukturierten Attributen: LLM-Aufruf (`gen_ai.chat`), Werkzeugausführung (`gen_ai.execute_tool`), Guardrail-Prüfung (`guardrail.*`) oder isolierter Sub-Agent (`subagent.verifier`).
+3. **Span:** Jeder einzelne Teilschritt innerhalb des Traces mit Startzeit, Dauer, Eltern-Span (`parent_span_id`), Status und strukturierten Attributen (Abbildung 3): LLM-Aufruf (`gen_ai.chat`), Werkzeugausführung (`gen_ai.execute_tool`), Guardrail-Prüfung (`guardrail.*`) oder isolierter Sub-Agent (`subagent.verifier`).
 
 ![OpenTelemetry Trace-Waterfall eines Agenten-Laufs](/figures/anhang-e2-otel-trace-waterfall.png)
 
-*Abbildung 2: Beispielhafte OpenTelemetry-Trace-Waterfall-Ansicht eines vollständigen `wiki_research_agent`-Laufs (zur Illustration). Jeder Balken entspricht einem Span mit eigener Latenz, Token-Bilanz und Guardrail-Status; Engpässe, Schleifen und Sub-Agenten werden sofort sichtbar. Eigene Darstellung nach den OpenTelemetry GenAI Semantic Conventions [@otel2025genai].*
+*Abbildung 3: Beispielhafte OpenTelemetry-Trace-Waterfall-Ansicht eines vollständigen `wiki_research_agent`-Laufs (zur Illustration). Jeder Balken entspricht einem Span mit eigener Latenz, Token-Bilanz und Guardrail-Status; Engpässe, Schleifen und Sub-Agenten werden sofort sichtbar. Eigene Darstellung nach den OpenTelemetry GenAI Semantic Conventions [@otel2025genai].*
 
 ### 6.2 Konkretes Mapping: `traces/*.jsonl` → OpenTelemetry-Attribute
 
@@ -184,10 +189,10 @@ In `examples/wiki_research_agent/agent.py` schreibt der Prototyp bereits alle Ei
 |---|---|---|
 | `mode` (`research` / `ingest` / `query` / `lint`) | `gen_ai.workflow.name` / Root-Span-Name | Trennt Kosten und Latenz sauber nach Anwendungsfall |
 | `model` (`qwen3:8b`, `gemini-2.5-flash`) | `gen_ai.request.model` & `gen_ai.provider.name` | Ermöglicht A/B-Vergleiche und Modell-Migrationen |
-| `_usage.prompt_tokens` / `completion_tokens` | `gen_ai.usage.input_tokens` / `gen_ai.usage.output_tokens` | Exakte Kostenrechnung pro Request & Aufspüren von Kontext-Explosionen |
+| `prompt_tokens` / `completion_tokens` | `gen_ai.usage.input_tokens` / `gen_ai.usage.output_tokens` | Exakte Kostenrechnung pro Request & Aufspüren von Kontext-Explosionen |
 | `tool_name` & `args` | Span `gen_ai.execute_tool` + `gen_ai.tool.name` | Zeigt, welche Werkzeuge langsam sind oder häufig fehlschlagen |
-| `step` (`1..max_steps`) & Abbruchgrund | `gen_ai.response.finish_reasons` (`stop`, `tool_calls`, `length`) | Deckt Endlosschleifen (`max_steps`-Abbrüche) und Kontext-Überläufe auf |
-| `verifier` (`BELEGT` / `UNBELEGT` / `passed_deterministic`) | Custom Eval-/Guardrail-Span-Attribute | Mißt Halluzinations- und Guardrail-Raten live im Produktivbetrieb |
+| `step` (`1..max_steps`) & `finish_reason` | `gen_ai.response.finish_reasons` (`stop`, `tool_calls`, `length`, `max_steps`) | Deckt Endlosschleifen (`max_steps`-Abbrüche) und Kontext-Überläufe auf |
+| `verifier` (`status`: `BELEGT`/`UNBELEGT`, `passed_deterministic`) | Custom Eval-/Guardrail-Span-Attribute | Mißt Halluzinations- und Guardrail-Raten live im Produktivbetrieb |
 
 ### 6.3 Die vier Säulen produktiver Agenten-Observability
 
@@ -234,7 +239,7 @@ def build_otel_llm_span(model: str, provider: str, usage: dict, start_ts: float,
 
 ## Go-Live-Checkliste für produktive Agenten
 
-1. **Golden Path geprüft:** Braucht die Aufgabe wirklich eine autonome ReAct-Schleife, oder genügt ein deterministischer Workflow mit 2–3 festen LLM-Aufrufen [@anthropic2024agents]?
+1. **Praxis-Eskalationsleiter geprüft:** Braucht die Aufgabe tatsächlich eine autonome ReAct-Schleife, oder genügt ein deterministischer Workflow mit 2–3 festen LLM-Aufrufen [@anthropic2024agents]?
 2. **Passendes Betriebsmodell gewählt:** Managed EU-Cloud (AWS Bedrock / Vertex AI) für skalierte Teams, lokales Ollama/LM Studio für Einzelplatz-Privatsphäre, oder dediziertes vLLM-Cluster nur bei echtem Cloud-Verbot / Hochvolumen.
 3. **Lethal Trifecta & OWASP LLM06 gebrochen:** Keine unkontrollierte Kombination aus privaten Daten, externem Web-Text und schreibender Außenwirkung; *Human-in-the-Loop* vor irreversiblen Aktionen.
 4. **Hard Limits im Code erzwungen:** `max_steps`, HTTP-Timeout, Kostenbudget pro Request und Pfad-/Rechte-Sandbox.

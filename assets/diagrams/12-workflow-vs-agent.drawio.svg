@@ -44,13 +44,15 @@
   <line x1="318" y1="162" x2="338" y2="162" stroke="#0f5c6e" stroke-width="2.0" marker-end="url(#arr-petrol)"/>
   <rect x="338" y="136" width="128" height="52" rx="8" fill="#ffffff" stroke="#7db8c6" stroke-width="1.8"/>
   <text x="402" y="167.0" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">3. Formatieren</text>
-  <text x="42" y="222.0" font-size="13.2" font-weight="400" fill="#0f172a" text-anchor="start">Stärken:</text>
-  <text x="42" y="243.5" font-size="13.2" font-weight="400" fill="#0f172a" text-anchor="start">• Vorhersagbar, schnell, günstig und leicht testbar</text>
-  <text x="42" y="265.0" font-size="13.2" font-weight="400" fill="#0f172a" text-anchor="start">• Ideal für stabile, bekannte Abläufe (z. B. Rechnungen)</text>
-  <text x="42" y="286.5" font-size="13.2" font-weight="400" fill="#0f172a" text-anchor="start"></text>
-  <text x="42" y="308.0" font-size="13.2" font-weight="400" fill="#0f172a" text-anchor="start">Grenze:</text>
-  <text x="42" y="329.5" font-size="13.2" font-weight="400" fill="#0f172a" text-anchor="start">• Scheitert bei offenen, unvorhersehbaren Aufgaben, deren</text>
-  <text x="42" y="351.0" font-size="13.2" font-weight="400" fill="#0f172a" text-anchor="start">  Schrittzahl und Werkzeugwahl vorher nicht feststehen.</text>
+  <text x="42" y="220.0" font-size="13.2" font-weight="700" fill="#0f5c6e" text-anchor="start">Stärken:</text>
+  <text x="42" y="242.0" font-size="13.1" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+  <text x="56.0" y="242.0" font-size="13.1" font-weight="400" fill="#0f172a" text-anchor="start">Vorhersagbar, schnell, günstig und leicht testbar</text>
+  <text x="42" y="265.0" font-size="13.1" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+  <text x="56.0" y="265.0" font-size="13.1" font-weight="400" fill="#0f172a" text-anchor="start">Ideal für stabile, bekannte Abläufe (z. B. Rechnungen)</text>
+  <text x="42" y="304.0" font-size="13.2" font-weight="700" fill="#b91c1c" text-anchor="start">Grenze:</text>
+  <text x="42" y="326.0" font-size="13.1" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+  <text x="56.0" y="326.0" font-size="13.1" font-weight="400" fill="#0f172a" text-anchor="start">Scheitert bei offenen, unvorhersehbaren Aufgaben, deren</text>
+  <text x="56.0" y="347.0" font-size="13.1" font-weight="400" fill="#0f172a" text-anchor="start">Schrittzahl und Werkzeugwahl vorher nicht feststehen.</text>
   <rect x="512" y="52" width="504" height="344" rx="12" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="2.0"/>
   <rect x="530" y="66" width="270" height="26" rx="13.0" fill="#1a7a6d"/>
   <text x="665.0" y="83.2" font-size="12.0" font-weight="700" fill="#ffffff" text-anchor="middle">B) ECHTER AGENT (AGENTIC LOOP)</text>
@@ -71,6 +73,6 @@
   <text x="765" y="290.0" font-size="12.5" font-weight="700" fill="#b8732a" text-anchor="middle">Mensch greift ein, lenkt oder ergänzt Kontext</text>
   <text x="765" y="308.0" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle">(Human-in-the-Loop während der Laufzeit)</text>
   <line x1="765" y1="272" x2="765" y2="252" stroke="#b8732a" stroke-width="2.4" marker-end="url(#arr-amber)"/>
-  <text x="530" y="344.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="start">Goldene Regel (Anthropic 2024): Starten Sie immer mit dem</text>
-  <text x="530" y="363.5" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="start">einfachsten Workflow, nutzen Sie Agenten erst bei echtem Bedarf!</text>
+  <text x="530" y="344.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="start">Goldene Regel: Starten Sie immer mit dem einfachsten</text>
+  <text x="530" y="363.5" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="start">Workflow, nutzen Sie Agenten erst bei echtem Bedarf!</text>
 </svg>

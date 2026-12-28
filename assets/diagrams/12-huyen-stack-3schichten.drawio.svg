@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 380" width="1040" height="380" role="img" aria-label="Die 3 Schichten des AI-Engineering-Stacks nach Chip Huyen">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 380" width="1040" height="380" role="img" aria-label="Die 3 Schichten des AI-Engineering-Stacks">
   <defs>
     <style>
       text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -31,7 +31,7 @@
     </marker>
   </defs>
   <rect x="0" y="0" width="1040" height="380" rx="12" fill="#ffffff"/>
-  <text x="520" y="30.0" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Der 3-Schichten-AI-Engineering-Stack (nach Chip Huyen, 2025)</text>
+  <text x="520" y="30.0" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Der 3-Schichten-AI-Engineering-Stack</text>
   <rect x="30" y="64" width="340" height="86" rx="10" fill="#0f5c6e" stroke="#0f5c6e" stroke-width="1.5"/>
   <text x="200" y="102.0" font-size="16.0" font-weight="700" fill="#ffffff" text-anchor="middle">Application Development</text>
   <text x="200" y="126.0" font-size="12.5" font-weight="500" fill="#e2e8f0" text-anchor="middle">Anwendungsebene (Fokus VL 11 &amp; 12)</text>

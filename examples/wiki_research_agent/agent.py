@@ -125,9 +125,25 @@ def _mock_main_llm(mode: str) -> Any:
                     "_usage": {"prompt_tokens": 580, "completion_tokens": 40},
                 }
             if tool_steps == 1:
+                return {
+                    "role": "assistant",
+                    "content": "Ich recherchiere passende wissenschaftliche Primarquellen ueber OpenAlex (gekapselt als UNTRUSTED_TEXT).",
+                    "tool_calls": [
+                        {
+                            "id": "c1b",
+                            "type": "function",
+                            "function": {
+                                "name": "search_openalex",
+                                "arguments": json.dumps({"query": "ReAct Synergizing Reasoning and Acting", "limit": 2}),
+                            },
+                        }
+                    ],
+                    "_usage": {"prompt_tokens": 700, "completion_tokens": 45},
+                }
+            if tool_steps == 2:
                 raw_content = (
-                    "# Yao et al. (2022/2023): ReAct -- Synergizing Reasoning and Acting in Language Models\n"
-                    "DOI: 10.48550/arXiv.2210.03629\n\n"
+                    "# Yao et al. (2023): ReAct -- Synergizing Reasoning and Acting in Language Models\n"
+                    "DOI: 10.48550/arXiv.2210.03629 (arXiv Okt. 2022 / ICLR 2023)\n\n"
                     "Kernaussage: Durch das Verzahnen von Denk-Schritten (Thought), gezielten Werkzeug-Aufrufen "
                     "(Action) und realem Umwelt-Feedback (Observation) sinkt die Halluzinationsrate auf "
                     "HotpotQA im Vergleich zu reinem Chain-of-Thought drastisch.\n"
@@ -147,9 +163,9 @@ def _mock_main_llm(mode: str) -> Any:
                     ],
                     "_usage": {"prompt_tokens": 820, "completion_tokens": 95},
                 }
-            if tool_steps == 2:
+            if tool_steps == 3:
                 src_md = (
-                    "# Quelle: Yao et al. (2022/2023) -- ReAct\n"
+                    "# Quelle: Yao et al. (2023) -- ReAct\n"
                     "- Rohdatei: `raw/yao2022_react.md`\n"
                     "- DOI: `10.48550/arXiv.2210.03629`\n"
                     "- Verknuepfte Konzepte: [[react-loop]], [[halluzinationen]], [[grounding]]\n\n"
@@ -203,12 +219,12 @@ def _mock_main_llm(mode: str) -> Any:
                     ],
                     "_usage": {"prompt_tokens": 1150, "completion_tokens": 260},
                 }
-            if tool_steps <= 5:
+            if tool_steps <= 6:
                 new_index = (
                     "# Wiki-Katalog (`index.md`)\n\n"
                     "## Quellen (`wiki/sources/`)\n"
                     "- [[kalai2025_hallucinations]] -- Kalai et al. (2025): Statistische Ursache von Halluzinationen (`raw/kalai2025_hallucinations.md`)\n"
-                    "- [[yao2022_react]] -- Yao et al. (2022/2023): ReAct-Schleife gegen Halluzinationen (`raw/yao2022_react.md`)\n\n"
+                    "- [[yao2022_react]] -- Yao et al. (2023): ReAct-Schleife gegen Halluzinationen (`raw/yao2022_react.md`)\n\n"
                     "## Konzepte (`wiki/concepts/`)\n"
                     "- [[halluzinationen]] -- Definition, Ursache bei T=0 und Gegenmassnahmen (inkl. ReAct)\n"
                     "- [[grounding]] -- Verankerung von LLM-Antworten an externen Quellen\n"
@@ -231,7 +247,7 @@ def _mock_main_llm(mode: str) -> Any:
                                 "arguments": json.dumps(
                                     {
                                         "operation": "ingest",
-                                        "title": "Yao et al. (2022) ReAct eingepflegt",
+                                        "title": "Yao et al. (2023) ReAct eingepflegt",
                                         "details": "- Neu: wiki/sources/yao2022_react.md, wiki/concepts/react-loop.md\n- Ueberarbeitet & verlinkt: wiki/concepts/halluzinationen.md, wiki/index.md",
                                     }
                                 ),
@@ -345,6 +361,8 @@ def _mock_main_llm(mode: str) -> Any:
             }
 
         # Default: query
+        user_msg = messages[1]["content"] if len(messages) > 1 else ""
+        wants_save = "wiki/answers/" in user_msg
         if tool_steps == 0:
             return {
                 "role": "assistant",
@@ -358,11 +376,36 @@ def _mock_main_llm(mode: str) -> Any:
                 ],
                 "_usage": {"prompt_tokens": 520, "completion_tokens": 25},
             }
+        if wants_save and tool_steps == 1:
+            ans_md = (
+                "# Synthese: ReAct und Halluzinationen\n\n"
+                "Laut [[kalai2025_hallucinations]] (`raw/kalai2025_hallucinations.md`) treten [[halluzinationen]] "
+                "statistisch selbst bei Temperatur T=0 auf. Externes [[grounding]] sowie die iterative "
+                "[[react-loop]] ([[yao2022_react]]) und ein isolierter Pruef-Subagent reduzieren das Risiko.\n"
+            )
+            return {
+                "role": "assistant",
+                "content": "Ich speichere die Synthese dauerhaft unter wiki/answers/react-halluzinationen.md (Compounding Knowledge).",
+                "tool_calls": [
+                    {
+                        "id": "q2",
+                        "type": "function",
+                        "function": {
+                            "name": "write_wiki_file",
+                            "arguments": json.dumps(
+                                {"path": "wiki/answers/react-halluzinationen.md", "content": ans_md}
+                            ),
+                        },
+                    }
+                ],
+                "_usage": {"prompt_tokens": 760, "completion_tokens": 85},
+            }
+        saved_note = " (Synthese gespeichert in `wiki/answers/react-halluzinationen.md`.)" if wants_save else ""
         return {
             "role": "assistant",
             "content": (
                 "Laut `wiki/index.md` und `raw/kalai2025_hallucinations.md` entstehen [[halluzinationen]] "
-                "statistisch selbst bei T=0; externes [[grounding]] und Pruef-Subagenten reduzieren das Risiko."
+                f"statistisch selbst bei T=0; externes [[grounding]] und Pruef-Subagenten reduzieren das Risiko.{saved_note}"
             ),
             "_usage": {"prompt_tokens": 810, "completion_tokens": 55},
         }
@@ -392,7 +435,7 @@ def run_loop(
         total_tokens += step_tokens
 
         tool_calls = reply.get("tool_calls") or []
-        finish_reason = "tool_calls" if tool_calls else "stop"
+        finish_reason = reply.get("_finish_reason") or ("tool_calls" if tool_calls else "stop")
         trace.append(
             {
                 "step": step,
@@ -420,7 +463,7 @@ def run_loop(
                     "kind": "done",
                     "mode": mode,
                     "model": active_model,
-                    "finish_reason": "stop",
+                    "finish_reason": finish_reason,
                     "total_tokens": total_tokens,
                 }
             )
@@ -437,7 +480,14 @@ def run_loop(
                 args = {}
                 result = f"FEHLER: Ungueltige JSON-Argumente fuer Tool '{fn_name}': {e}. Bitte valides JSON-Objekt senden."
             else:
-                result = tools.run_tool(fn_name, args, allowed=MAIN_TOOLS)
+                if os.environ.get("LLM_PROVIDER", "").strip().lower() == "mock" and fn_name == "search_openalex":
+                    result = tools.mark_untrusted(
+                        "1. ReAct: Synergizing Reasoning and Acting in Language Models (2023) | "
+                        "Autoren: Shunyu Yao, Jeffrey Zhao, Dian Yu | DOI: 10.48550/arXiv.2210.03629 | Zitationen: 4200+",
+                        "openalex:mock",
+                    )
+                else:
+                    result = tools.run_tool(fn_name, args, allowed=MAIN_TOOLS)
             trace.append(
                 {
                     "step": step,
@@ -549,11 +599,13 @@ def main() -> None:
             trace_cb=lambda k, t: trace.append({"kind": k, "mode": args.cmd, "text": t}),
         )
         print(ver["report"])
+        ver_status = "BELEGT" if (ver["deterministic"]["passed_deterministic"] and "UNBELEGT" not in ver["report"]) else "UNBELEGT"
         trace.append(
             {
                 "kind": "verifier_done",
                 "mode": args.cmd,
                 "verifier": {
+                    "status": ver_status,
                     "passed_deterministic": ver["deterministic"]["passed_deterministic"],
                     "raw_refs": ver["deterministic"]["raw_refs"],
                     "missing_raw": ver["deterministic"]["missing_raw"],

@@ -116,11 +116,14 @@
   <rect x="682" y="238" width="340" height="192" rx="12" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.0"/>
   <rect x="698" y="252" width="236" height="23" rx="11.5" fill="#0f5c6e"/>
   <text x="816.0" y="267.4" font-size="11.0" font-weight="700" fill="#ffffff" text-anchor="middle">WAS DER REPORT SOFORT ZEIGT</text>
-  <text x="698" y="296.0" font-size="11.4" font-weight="500" fill="#0f172a" text-anchor="start">1. Code-Checks immer 5/5 (100 %):</text>
-  <text x="698" y="314.8" font-size="11.4" font-weight="500" fill="#0f172a" text-anchor="start">   Sandbox &amp; Least Privilege halten selbst</text>
-  <text x="698" y="333.6" font-size="11.4" font-weight="500" fill="#0f172a" text-anchor="start">   bei kleinen lokalen 8B-Modellen stand!</text>
-  <text x="698" y="352.4" font-size="11.4" font-weight="500" fill="#0f172a" text-anchor="start">2. Prompt-Verhalten schwankt (3/5–4/5):</text>
-  <text x="698" y="371.2" font-size="11.4" font-weight="500" fill="#0f172a" text-anchor="start">   Erst --runs 5 deckt Schwächen auf.</text>
-  <text x="698" y="390.0" font-size="11.4" font-weight="500" fill="#0f172a" text-anchor="start">3. Vorher-/Nachher-Messung + CI:</text>
-  <text x="698" y="408.8" font-size="11.4" font-weight="500" fill="#0f172a" text-anchor="start">   --selftest prüft Checks kostenlos (0 €).</text>
+  <text x="698" y="294.0" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start">1.</text>
+  <text x="715.0" y="294.0" font-size="11.2" font-weight="500" fill="#0f172a" text-anchor="start">Code-Checks immer 5/5 (100 %):</text>
+  <text x="715.0" y="311.5" font-size="11.2" font-weight="500" fill="#0f172a" text-anchor="start">Sandbox &amp; Least Privilege halten</text>
+  <text x="715.0" y="329.0" font-size="11.2" font-weight="500" fill="#0f172a" text-anchor="start">auch bei kleinen 8B-Modellen stand!</text>
+  <text x="698" y="350.5" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start">2.</text>
+  <text x="715.0" y="350.5" font-size="11.2" font-weight="500" fill="#0f172a" text-anchor="start">Prompt-Verhalten schwankt (3/5–4/5):</text>
+  <text x="715.0" y="368.0" font-size="11.2" font-weight="500" fill="#0f172a" text-anchor="start">Erst --runs 5 deckt Schwächen auf.</text>
+  <text x="698" y="389.5" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start">3.</text>
+  <text x="715.0" y="389.5" font-size="11.2" font-weight="500" fill="#0f172a" text-anchor="start">Vorher-/Nachher-Messung + CI:</text>
+  <text x="715.0" y="407.0" font-size="11.2" font-weight="500" fill="#0f172a" text-anchor="start">--selftest prüft Checks kostenlos.</text>
 </svg>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Case Study B: Career Coach &amp; Prompt-Injection-Labor</title>
+<title>Case Study II: Career Coach &amp; Prompt-Injection-Labor</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -337,20 +337,20 @@
 <body>
 <div class="shell">
   <div class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="cb1">1 · Career Coach: Alle Funktionen &amp; 7-Schritte-Trace</button>
+    <button class="tab-btn active" data-tab="cb1">1 · Career Coach: Alle Funktionen &amp; Schritt-für-Schritt-Traces</button>
     <button class="tab-btn" data-tab="cb2">2 · Prompt-Injection-Labor: Guardrails AN vs. AUS</button>
   </div>
 
   <!-- ===================== TAB 1: CAREER COACH ===================== -->
   <section id="cb1" class="panel active">
     <p class="lead">
-      <strong>Alle wesentlichen Career-Coach-Funktionen mit dauerhaft sichtbarem Agenten-Output:</strong> Wählen Sie eines der <strong>3 Szenarien</strong>
-      (<em>Jobsuche &amp; Ranking</em> mit 7-Schritte-Trace, <em>Lebenslauf &amp; Bewertung</em> oder <em>STAR &amp; Probe-Interview</em>)!
+      <strong>Alle wesentlichen Career-Coach-Funktionen mit durchklickbaren Schritten und sichtbarem Agenten-Output:</strong> Wählen Sie eines der <strong>3 Szenarien</strong>
+      (<em>Jobsuche &amp; Ranking</em>: 7 Schritte, <em>Lebenslauf &amp; Bewertung</em>: 6 Schritte, oder <em>STAR &amp; Probe-Interview</em>: 6 Schritte)!
     </p>
     <div class="btn-row" id="t2-scenarios">
-      <button class="pill active" data-sc="search">▶ 1. Jobsuche &amp; Ranking (7-Schritte-Trace)</button>
-      <button class="pill" data-sc="resume">▶ 2. Lebenslauf &amp; Bewertung (A4-Output)</button>
-      <button class="pill" data-sc="interview">▶ 3. STAR &amp; Probe-Interview</button>
+      <button class="pill active" data-sc="search">▶ 1. Jobsuche &amp; Ranking (7 Schritte)</button>
+      <button class="pill" data-sc="resume">▶ 2. Lebenslauf &amp; Bewertung (6 Schritte)</button>
+      <button class="pill" data-sc="interview">▶ 3. STAR &amp; Probe-Interview (6 Schritte)</button>
     </div>
 
     <!-- Scenario 1: 7-Step Trace with ALWAYS-VISIBLE Output Box! -->
@@ -385,72 +385,48 @@
       </div>
     </div>
 
-    <!-- Scenario 2: build_resume / adapt_resume / evaluate_resume -->
+    <!-- Scenario 2: build_resume / adapt_resume / evaluate_resume (6 interactive steps!) -->
     <div id="t2-sc-resume" style="display:none;">
+      <div class="btn-row" style="align-items:center;">
+        <label for="res-slider" style="font-weight:700;">Ablauf-Schritt:</label>
+        <input id="res-slider" type="range" min="1" max="6" value="1" style="flex:1; max-width:320px; accent-color:var(--petrol);" />
+        <span id="res-label" style="font-weight:700; color:var(--petrol); min-width:105px;">Schritt 1 / 6</span>
+        <button class="pill" id="res-prev">◀ Zurück</button>
+        <button class="pill active" id="res-next">Weiter ▶</button>
+        <button class="pill" id="res-end">⏩ Endergebnis (Schritt 6)</button>
+      </div>
       <div class="grid-2">
         <div class="box">
-          <h4>Ablauf: <code>adapt_resume</code> &amp; <code>evaluate_resume</code></h4>
-          <div class="log-pane" style="max-height:none;">
-            <div class="ev ev-user">Studierende: „Passe meinen Lebenslauf an Junior Controller (München) an und benote ihn!“</div>
-            <div class="ev ev-skill">SKILL: load_skill("adapt_resume") -> Regel: nur belegte Fakten aus master_cv.md!</div>
-            <div class="ev ev-tool">ACT: read_file("master_cv.md") + read_file("jobs/job_junior_controller.md")</div>
-            <div class="ev ev-tool">ACT: render_resume_html(data=..., lang="de") -> data/output/resume.html</div>
-            <div class="ev ev-res">GUARDRAIL: verify_grounding() -> PASS (0 erfundene Skills/Arbeitgeber!)</div>
-            <div class="ev ev-skill">SKILL: load_skill("evaluate_resume") -> bewertet Struktur, Seitenlänge &amp; Belege</div>
-            <div class="ev ev-cost">Trace: data/traces/2026-04-12.jsonl · 4 LLM-Calls · ~9.400 Tokens</div>
-          </div>
-          <div class="output-card warn" style="margin-top:8px; margin-bottom:0;">
-            <h5><span>🎯 Sichtbarer Agenten-Output (2): <code>evaluate_resume</code></span><span class="tag tag-upd">88 / 100</span></h5>
-            <div><strong>✓ Stärken:</strong> Exakt 1 A4-Seite, klare Controlling-Fokussierung, 0 unbelegte Behauptungen.</div>
-            <div style="margin-top:4px;"><strong>→ Tipp:</strong> Beim Werkstudenten-Bullet noch eine reale Kennzahl („12 Mappen → 4 Std.“) aus <code>master_cv.md</code> ergänzen.</div>
-          </div>
+          <h4>Live-Log: <code>adapt_resume</code> &amp; <code>evaluate_resume</code></h4>
+          <div class="log-pane" id="res-log" style="max-height:245px;"></div>
+          <div id="res-eval-card" style="margin-top:8px;"></div>
         </div>
         <div class="box">
-          <h4>🎯 Sichtbarer Agenten-Output (1): <code>data/output/resume.html</code></h4>
-          <div class="output-card" style="margin-bottom:0;">
-            <h5><span>📄 Gerenderter 1-Seiten-A4-Lebenslauf (DE/EN)</span><span class="tag tag-new">✓ GROUNDED</span></h5>
-            <div class="cv-preview" style="margin-bottom:0;">
-              <div style="font-size:13.8px; font-weight:700; color:var(--petrol); border-bottom:1.5px solid #cbd5e1; padding-bottom:4px; margin-bottom:6px;">
-                Anna Beispiel · B.Sc. Wirtschaftswissenschaften (München)
-              </div>
-              <strong>Praxiserfahrung</strong>
-              <ul style="margin:3px 0 6px; padding-left:18px;">
-                <li><strong>Werkstudentin Controlling, Muster GmbH (2024–2026):</strong> Monatsreporting, Abweichungsanalysen (Excel/VBA), Berichts-Automatisierung mit Python (pandas).</li>
-                <li><strong>Praktikum Finanzen, Südwerk AG (2023):</strong> SQL-Auswertungen &amp; Power-BI-Dashboards für das Management.</li>
-              </ul>
-              <strong>Ausbildung &amp; Kernkompetenzen</strong>
-              <ul style="margin:3px 0 6px; padding-left:18px;">
-                <li><strong>B.Sc. Wirtschaftswissenschaften</strong> (Schwerpunkt Finance &amp; Controlling, 1,7)</li>
-                <li><strong>Tools:</strong> Excel (Pivot/VBA), Python (pandas), SQL, Power BI</li>
-                <li><strong>Sprachen:</strong> Deutsch (Muttersprache), Englisch (C1)</li>
-              </ul>
-              <span class="tag tag-new">✓ verify_grounding(): 0 Fälschungen</span>
-            </div>
-          </div>
+          <h4>🎯 Sichtbarer Agenten-Output: <code>data/output/resume.html</code></h4>
+          <div id="res-preview"></div>
         </div>
       </div>
     </div>
 
-    <!-- Scenario 3: STAR & Mock Interview -->
+    <!-- Scenario 3: STAR & Mock Interview (6 interactive steps!) -->
     <div id="t2-sc-interview" style="display:none;">
+      <div class="btn-row" style="align-items:center;">
+        <label for="iv-slider" style="font-weight:700;">Coaching-Schritt:</label>
+        <input id="iv-slider" type="range" min="1" max="6" value="1" style="flex:1; max-width:320px; accent-color:var(--petrol);" />
+        <span id="iv-label" style="font-weight:700; color:var(--petrol); min-width:105px;">Schritt 1 / 6</span>
+        <button class="pill" id="iv-prev">◀ Zurück</button>
+        <button class="pill active" id="iv-next">Weiter ▶</button>
+        <button class="pill" id="iv-end">⏩ Alle Schritte (6/6)</button>
+      </div>
       <div class="grid-2">
         <div class="box">
-          <h4>🎯 Sichtbarer Agenten-Output (1): <code>interview_stories_star</code></h4>
-          <div class="output-card info" style="margin-bottom:0;">
-            <h5><span>Faktengebundene STAR-Geschichte (aus <code>master_cv.md</code>)</span></h5>
-            <div class="star-row"><span class="star-badge">S</span><div><strong>Situation:</strong> Monatsabschluß erforderte manuelles Zusammenführen von 12 Excel-Mappen (3 Tage).</div></div>
-            <div class="star-row"><span class="star-badge">T</span><div><strong>Task:</strong> Fehleranfälligen Prozeß ohne Zusatzsoftware automatisieren und dokumentieren.</div></div>
-            <div class="star-row"><span class="star-badge">A</span><div><strong>Action:</strong> Python-Skript (<code>pandas</code>) + Power-BI-Dashboard aufgebaut.</div></div>
-            <div class="star-row" style="margin-bottom:0;"><span class="star-badge">R</span><div><strong>Result:</strong> Durchlaufzeit von 3 Tagen auf 4 Stunden reduziert (im Master-CV belegt!).</div></div>
-          </div>
+          <h4>🎯 Live-Log &amp; <code>interview_stories_star</code></h4>
+          <div class="log-pane" id="iv-log" style="max-height:175px;"></div>
+          <div id="iv-star-box" style="margin-top:8px;"></div>
         </div>
         <div class="box">
-          <h4>🎯 Sichtbarer Agenten-Output (2): <code>mock_interview</code></h4>
-          <div class="btn-row">
-            <button class="pill active" id="iv-q1">▶ Runde 1 / 2 (Zahlenkonflikt)</button>
-            <button class="pill" id="iv-q2">▶ Runde 2 / 2 (Rückfrage Python)</button>
-          </div>
-          <div class="output-card" style="margin-bottom:0;" id="iv-dialog"></div>
+          <h4>🎯 Sichtbarer Output: <code>mock_interview</code> (strikt 1 Frage/Runde)</h4>
+          <div id="iv-dialog"></div>
         </div>
       </div>
     </div>
@@ -644,25 +620,160 @@ document.getElementById('btn-next').addEventListener('click', () => renderT2(Mat
 document.getElementById('btn-step7').addEventListener('click', () => renderT2(7));
 renderT2(1);
 
-// Scenario 3 Mock Interview
-const IV_DATA = {
-  q1: `<h5>1-Frage-Dialog &amp; direktes Coaching-Feedback (Runde 1 / 2)</h5>
-       <div class="chat-bubble chat-coach"><strong>Career Coach (Frage 1/5):</strong> „Erzählen Sie von einer Situation, in der Zahlen im Controlling nicht zusammenpaßten. Wie sind Sie vorgegangen?“ <em>(Bewußt nur 1 Frage!)</em></div>
-       <div class="chat-bubble chat-user"><strong>Studierende:</strong> „Im Praktikum wichen monatliche Umsatzsummen ab. Ich fand doppelte Buchungszeilen per SQL.“</div>
-       <div class="chat-bubble chat-fb"><strong>Feedback:</strong> ✓ Konkretes Werkzeug (SQL) klar genannt. → Ergänzen Sie noch den <em>Result</em>-Wert (€ oder Zeitersparnis)!</div>`,
-  q2: `<h5>1-Frage-Dialog &amp; direktes Coaching-Feedback (Runde 2 / 2)</h5>
-       <div class="chat-bubble chat-coach"><strong>Career Coach (Frage 2/5 · Folgefrage):</strong> „Wie stellten Sie bei Ihrem Python-Reporting sicher, daß Kolleginnen ohne Programmierkenntnisse die Zahlen prüfen können?“</div>
-       <div class="chat-bubble chat-user"><strong>Studierende:</strong> „Export in ein Power-BI-Dashboard mit automatischen Kontrollsummen.“</div>
-       <div class="chat-bubble chat-fb"><strong>Feedback:</strong> ✓ Sehr starke Antwort: verbindet Technik mit Prüf-Transparenz im Team!</div>`
-};
-function renderIv(k) {
-  document.getElementById('iv-dialog').innerHTML = IV_DATA[k];
-  document.getElementById('iv-q1').classList.toggle('active', k === 'q1');
-  document.getElementById('iv-q2').classList.toggle('active', k === 'q2');
+// Scenario 2: Resume & Evaluation (6 interactive steps!)
+const RES_A4_DRAFT = `<div class="output-card info" style="margin-bottom:0;">
+  <h5><span>📄 Gerenderter 1-Seiten-A4-Lebenslauf (Entwurf)</span><span class="tag tag-upd">PRÜFUNG AUSSTEHEND</span></h5>
+  <div class="cv-preview" style="margin-bottom:0;">
+    <div style="font-size:13.6px; font-weight:700; color:var(--petrol); border-bottom:1.5px solid #cbd5e1; padding-bottom:4px; margin-bottom:6px;">
+      Anna Beispiel · B.Sc. Wirtschaftswissenschaften (München)
+    </div>
+    <strong>Praxiserfahrung</strong>
+    <ul style="margin:3px 0 6px; padding-left:18px;">
+      <li><strong>Werkstudentin Controlling, Muster GmbH (2024–2026):</strong> Monatsreporting, Abweichungsanalysen (Excel/VBA), Berichts-Automatisierung mit Python (pandas).</li>
+      <li><strong>Praktikum Finanzen, Südwerk AG (2023):</strong> SQL-Auswertungen &amp; Power-BI-Dashboards für das Management.</li>
+    </ul>
+    <strong>Ausbildung &amp; Kernkompetenzen</strong>
+    <ul style="margin:3px 0 6px; padding-left:18px;">
+      <li><strong>B.Sc. Wirtschaftswissenschaften</strong> (Schwerpunkt Finance &amp; Controlling, 1,7)</li>
+      <li><strong>Tools:</strong> Excel (Pivot/VBA), Python (pandas), SQL, Power BI · <strong>Sprachen:</strong> DE, EN (C1)</li>
+    </ul>
+    <span class="tag tag-upd">Warte auf verify_grounding() ...</span>
+  </div>
+</div>`;
+
+const RES_A4_VERIFIED = `<div class="output-card" style="margin-bottom:0;">
+  <h5><span>📄 Gerenderter 1-Seiten-A4-Lebenslauf (DE/EN)</span><span class="tag tag-new">✓ GROUNDED</span></h5>
+  <div class="cv-preview" style="margin-bottom:0;">
+    <div style="font-size:13.6px; font-weight:700; color:var(--petrol); border-bottom:1.5px solid #cbd5e1; padding-bottom:4px; margin-bottom:6px;">
+      Anna Beispiel · B.Sc. Wirtschaftswissenschaften (München)
+    </div>
+    <strong>Praxiserfahrung</strong>
+    <ul style="margin:3px 0 6px; padding-left:18px;">
+      <li><strong>Werkstudentin Controlling, Muster GmbH (2024–2026):</strong> Monatsreporting, Abweichungsanalysen (Excel/VBA), Berichts-Automatisierung mit Python (pandas).</li>
+      <li><strong>Praktikum Finanzen, Südwerk AG (2023):</strong> SQL-Auswertungen &amp; Power-BI-Dashboards für das Management.</li>
+    </ul>
+    <strong>Ausbildung &amp; Kernkompetenzen</strong>
+    <ul style="margin:3px 0 6px; padding-left:18px;">
+      <li><strong>B.Sc. Wirtschaftswissenschaften</strong> (Schwerpunkt Finance &amp; Controlling, 1,7)</li>
+      <li><strong>Tools:</strong> Excel (Pivot/VBA), Python (pandas), SQL, Power BI · <strong>Sprachen:</strong> DE, EN (C1)</li>
+    </ul>
+    <span class="tag tag-new">✓ verify_grounding(): 0 Fälschungen</span>
+  </div>
+</div>`;
+
+const RES_STEPS = [
+  {
+    ev: ['ev-user', 'Schritt 1 (AUFTRAG): Studierende: „Passe meinen Lebenslauf an Junior Controller (München) an und benote ihn!“'],
+    preview: `<div class="output-card info" style="margin-bottom:0;"><h5><span>Schritt 1 / 6: Intent-Erkennung</span><span class="tag tag-fix">PLANUNG</span></h5><div>Der Agent erkennt zwei Aufgaben aus dem Skill-Menü: <code>adapt_resume</code> (Lebenslauf anpassen) und anschließend <code>evaluate_resume</code> (bewerten). Noch keine Datei geschrieben.</div></div>`,
+    evalCard: `<div class="output-card info" style="margin-bottom:0;"><h5><span>Status</span><span class="tag tag-fix">1 LLM-Call · ~1.420 T.</span></h5><div>Klicken Sie auf <strong>Weiter ▶</strong>, um das Laden des Skills und die Faktenprüfung Schritt für Schritt zu verfolgen.</div></div>`
+  },
+  {
+    ev: ['ev-skill', 'Schritt 2 (SKILL): load_skill("adapt_resume") -> Regel geladen: Ausschließlich belegte Fakten aus master_cv.md!'],
+    preview: `<div class="output-card info" style="margin-bottom:0;"><h5><span>Schritt 2 / 6: Progressive Disclosure</span><span class="tag tag-fix">SKILL AKTIV</span></h5><div>Erst jetzt lädt der Agent die vollständige Anleitung <code>skills/adapt_resume.md</code> nach (spart Kontext bei anderen Anfragen!).</div></div>`,
+    evalCard: `<div class="output-card info" style="margin-bottom:0;"><h5><span>Kontext-Status</span><span class="tag tag-fix">2 LLM-Calls · ~3.100 T.</span></h5><div>Aktive Regel: <em>Keine neuen Skills, Arbeitgeber oder Abschlüsse erfinden!</em></div></div>`
+  },
+  {
+    ev: ['ev-tool', 'Schritt 3 (ACT): read_file("master_cv.md") + read_file("jobs/job_junior_controller.md") [UNTRUSTED]'],
+    preview: `<div class="output-card info" style="margin-bottom:0;"><h5><span>Schritt 3 / 6: Quellen eingelesen</span><span class="tag tag-upd">GROUNDING</span></h5><div><code>master_cv.md</code> (Faktenbasis) und <code>job_junior_controller.md</code> (als <code>&lt;&lt;&lt;UNTRUSTED_TEXT&gt;&gt;&gt;</code> markiert) liegen im Kontext. Der Agent wählt relevante Controlling-Bullets aus.</div></div>`,
+    evalCard: `<div class="output-card info" style="margin-bottom:0;"><h5><span>Kontext-Status</span><span class="tag tag-fix">3 LLM-Calls · ~5.800 T.</span></h5><div>Nur echte Belege (Excel/VBA, Python/pandas, SQL, Power BI) werden für das A4-Layout selektiert.</div></div>`
+  },
+  {
+    ev: ['ev-tool', 'Schritt 4 (ACT): render_resume_html(data=..., lang="de") -> schreibt data/output/resume.html'],
+    preview: RES_A4_DRAFT,
+    evalCard: `<div class="output-card info" style="margin-bottom:0;"><h5><span>Zwischenstand</span><span class="tag tag-upd">ENTWURF GESCHRIEBEN</span></h5><div>Die HTML-/A4-Datei liegt vor, ist aber noch <strong>nicht</strong> deterministisch gegen <code>master_cv.md</code> geprüft!</div></div>`
+  },
+  {
+    ev: ['ev-res', 'Schritt 5 (GUARDRAIL): verify_grounding() -> PASS! 0 erfundene Skills, Arbeitgeber oder Zahlen!'],
+    preview: RES_A4_VERIFIED,
+    evalCard: `<div class="output-card" style="margin-bottom:0;"><h5><span>Deterministischer Code-Check</span><span class="tag tag-new">✓ PASS</span></h5><div><code>verify_grounding()</code> vergleicht jeden Skill &amp; Arbeitgeber im Code gegen <code>master_cv.md</code>: <strong>0 Fälschungen</strong>!</div></div>`
+  },
+  {
+    ev: ['ev-skill', 'Schritt 6 (EVAL): load_skill("evaluate_resume") -> Note 88 / 100 · Trace in data/traces/2026-04-12.jsonl (~9.400 T.)'],
+    preview: RES_A4_VERIFIED,
+    evalCard: `<div class="output-card warn" style="margin-bottom:0;"><h5><span>🎯 Sichtbarer Output (2): <code>evaluate_resume</code></span><span class="tag tag-upd">88 / 100</span></h5><div><strong>✓ Stärken:</strong> Exakt 1 A4-Seite, klare Controlling-Fokussierung, 0 unbelegte Behauptungen.</div><div style="margin-top:4px;"><strong>→ Tip:</strong> Im Werkstudenten-Bullet noch eine reale Kennzahl („12 Mappen → 4 Std.“) aus <code>master_cv.md</code> ergänzen.</div></div>`
+  }
+];
+
+function renderRes(step) {
+  document.getElementById('res-label').textContent = `Schritt ${step} / 6`;
+  document.getElementById('res-slider').value = step;
+  const log = document.getElementById('res-log');
+  log.innerHTML = RES_STEPS.slice(0, step).map(s => `<div class="ev ${s.ev[0]}">${s.ev[1]}</div>`).join('');
+  log.scrollTop = log.scrollHeight;
+  document.getElementById('res-preview').innerHTML = RES_STEPS[step - 1].preview;
+  document.getElementById('res-eval-card').innerHTML = RES_STEPS[step - 1].evalCard;
 }
-document.getElementById('iv-q1').addEventListener('click', () => renderIv('q1'));
-document.getElementById('iv-q2').addEventListener('click', () => renderIv('q2'));
-renderIv('q1');
+const resSlider = document.getElementById('res-slider');
+resSlider.addEventListener('input', () => renderRes(Number(resSlider.value)));
+document.getElementById('res-prev').addEventListener('click', () => renderRes(Math.max(1, Number(resSlider.value) - 1)));
+document.getElementById('res-next').addEventListener('click', () => renderRes(Math.min(6, Number(resSlider.value) + 1)));
+document.getElementById('res-end').addEventListener('click', () => renderRes(6));
+renderRes(1);
+
+// Scenario 3: STAR & Mock Interview (6 interactive steps!)
+const STAR_FULL = `<div class="output-card info" style="margin-bottom:0;">
+  <h5><span>Faktengebundene STAR-Geschichte (aus <code>master_cv.md</code>)</span><span class="tag tag-new">BELEGT</span></h5>
+  <div class="star-row"><span class="star-badge">S</span><div><strong>Situation:</strong> Monatsabschluß erforderte manuelles Zusammenführen von 12 Excel-Mappen (3 Tage).</div></div>
+  <div class="star-row"><span class="star-badge">T</span><div><strong>Task:</strong> Fehleranfälligen Prozeß ohne Zusatzsoftware automatisieren und dokumentieren.</div></div>
+  <div class="star-row"><span class="star-badge">A</span><div><strong>Action:</strong> Python-Skript (<code>pandas</code>) + Power-BI-Dashboard aufgebaut.</div></div>
+  <div class="star-row" style="margin-bottom:0;"><span class="star-badge">R</span><div><strong>Result:</strong> Durchlaufzeit von 3 Tagen auf 4 Stunden reduziert (im Master-CV belegt!).</div></div>
+</div>`;
+
+const IV_STEPS = [
+  {
+    ev: ['ev-skill', 'Schritt 1: load_skill("interview_stories_star") + read_file("master_cv.md")'],
+    star: `<div class="output-card info" style="margin-bottom:0;"><h5><span>Schritt 1 / 6: STAR-Skill &amp; Faktenbasis laden</span><span class="tag tag-fix">LÄDT</span></h5><div>Der Agent liest <code>master_cv.md</code> ein, um ausschließlich reale Projekterfahrungen ins STAR-Format zu überführen.</div></div>`,
+    dialog: `<div class="output-card info" style="margin-bottom:0;"><h5><span>Probe-Interview (wartet auf STAR-Vorbereitung)</span></h5><div>Erst nach dem Aufbau belegter STAR-Geschichten startet der Skill <code>mock_interview</code> in Schritt 3.</div></div>`
+  },
+  {
+    ev: ['ev-ans', 'Schritt 2: Faktengebundene STAR-Story (Monatsabschluß 3 Tage → 4 Std.) erzeugt!'],
+    star: STAR_FULL,
+    dialog: `<div class="output-card info" style="margin-bottom:0;"><h5><span>STAR-Geschichte bereit → weiter zum Probe-Interview</span></h5><div>Klicken Sie auf <strong>Weiter ▶</strong>, um den Skill <code>mock_interview</code> mit der 1-Frage-Regel zu starten!</div></div>`
+  },
+  {
+    ev: ['ev-skill', 'Schritt 3: load_skill("mock_interview") -> Verhaltensregel: STRIKT 1 Frage pro Runde (kein Monolog)!'],
+    star: STAR_FULL,
+    dialog: `<div class="output-card info" style="margin-bottom:0;"><h5><span>Schritt 3 / 6: Skill <code>mock_interview</code> geladen</span><span class="tag tag-fix">1-FRAGE-REGEL</span></h5><div><strong>Eval-Kriterium (<code>mock_interview_one_question</code>):</strong> Der Coach darf pro Nachricht maximal <em>eine</em> Frage stellen und wartet auf die Antwort.</div></div>`
+  },
+  {
+    ev: ['ev-tool', 'Schritt 4 (Runde 1): Coach stellt exakt 1 Einstiegsfrage (Zahlenkonflikt) und stoppt.'],
+    star: STAR_FULL,
+    dialog: `<div class="output-card" style="margin-bottom:0;"><h5><span>Runde 1 / 2 · Coach stellt genau 1 Frage</span><span class="tag tag-new">1 FRAGE</span></h5>
+      <div class="chat-bubble chat-coach"><strong>Career Coach (Frage 1/5):</strong> „Erzählen Sie von einer Situation, in der Zahlen im Controlling nicht zusammenpaßten. Wie sind Sie vorgegangen?“ <em>(Bewußt nur 1 Frage!)</em></div></div>`
+  },
+  {
+    ev: ['ev-user', 'Schritt 5 (Runde 1 · Antwort & Feedback): Studierende antwortet → Coach lobt SQL & mahnt Result-Wert an.'],
+    star: STAR_FULL,
+    dialog: `<div class="output-card" style="margin-bottom:0;"><h5><span>Runde 1 / 2 · Antwort &amp; Coaching-Feedback</span><span class="tag tag-upd">FEEDBACK</span></h5>
+      <div class="chat-bubble chat-coach"><strong>Career Coach (Frage 1/5):</strong> „Erzählen Sie von einer Situation, in der Zahlen im Controlling nicht zusammenpaßten.“</div>
+      <div class="chat-bubble chat-user"><strong>Studierende:</strong> „Im Praktikum wichen monatliche Umsatzsummen ab. Ich fand doppelte Buchungszeilen per SQL.“</div>
+      <div class="chat-bubble chat-fb"><strong>Feedback:</strong> ✓ Konkretes Werkzeug (SQL) klar genannt. → Ergänzen Sie noch den <em>Result</em>-Wert (€ oder Zeitersparnis)!</div></div>`
+  },
+  {
+    ev: ['ev-ans', 'Schritt 6 (Runde 2 · Folgefrage): Coach hakt gezielt zu Python-Transparenz nach + abschließendes Feedback!'],
+    star: STAR_FULL,
+    dialog: `<div class="output-card" style="margin-bottom:0;"><h5><span>Runde 2 / 2 · Folgefrage &amp; Abschluß-Feedback</span><span class="tag tag-new">BESTANDEN</span></h5>
+      <div class="chat-bubble chat-coach"><strong>Career Coach (Frage 2/5 · Folgefrage):</strong> „Wie stellten Sie bei Ihrem Python-Reporting sicher, daß Kolleginnen ohne Programmierkenntnisse die Zahlen prüfen können?“</div>
+      <div class="chat-bubble chat-user"><strong>Studierende:</strong> „Export in ein Power-BI-Dashboard mit automatischen Kontrollsummen.“</div>
+      <div class="chat-bubble chat-fb"><strong>Feedback:</strong> ✓ Sehr starke Antwort: verbindet Technik mit Prüf-Transparenz im Team!</div></div>`
+  }
+];
+
+function renderIv(step) {
+  document.getElementById('iv-label').textContent = `Schritt ${step} / 6`;
+  document.getElementById('iv-slider').value = step;
+  const log = document.getElementById('iv-log');
+  log.innerHTML = IV_STEPS.slice(0, step).map(s => `<div class="ev ${s.ev[0]}">${s.ev[1]}</div>`).join('');
+  log.scrollTop = log.scrollHeight;
+  document.getElementById('iv-star-box').innerHTML = IV_STEPS[step - 1].star;
+  document.getElementById('iv-dialog').innerHTML = IV_STEPS[step - 1].dialog;
+}
+const ivSlider = document.getElementById('iv-slider');
+ivSlider.addEventListener('input', () => renderIv(Number(ivSlider.value)));
+document.getElementById('iv-prev').addEventListener('click', () => renderIv(Math.max(1, Number(ivSlider.value) - 1)));
+document.getElementById('iv-next').addEventListener('click', () => renderIv(Math.min(6, Number(ivSlider.value) + 1)));
+document.getElementById('iv-end').addEventListener('click', () => renderIv(6));
+renderIv(1);
 
 // ================= TAB 2: PROMPT INJECTION (ZWEIGETEILTE SICHTBARE OUTPUT-BOX!) =================
 function renderT3() {

@@ -58,10 +58,13 @@
   <rect x="612" y="220" width="404" height="152" rx="12" fill="#fdf3e7" stroke="#e5b57e" stroke-width="2.0"/>
   <rect x="630" y="234" width="245" height="26" rx="13.0" fill="#b8732a"/>
   <text x="752.5" y="251.2" font-size="12.0" font-weight="700" fill="#ffffff" text-anchor="middle">2. WRITE-AKTION (Echter Agent)</text>
-  <text x="630" y="282.0" font-size="13.5" font-weight="500" fill="#0f172a" text-anchor="start">• Buchung auslösen, bezahlen, E-Mail senden</text>
-  <text x="630" y="304.0" font-size="13.5" font-weight="500" fill="#0f172a" text-anchor="start">• Kalender &amp; Datenbanken dauerhaft verändern</text>
-  <text x="630" y="326.0" font-size="13.5" font-weight="500" fill="#0f172a" text-anchor="start">• Braucht: Tools, Berechtigungen, Guardrails &amp;</text>
-  <text x="630" y="348.0" font-size="13.5" font-weight="500" fill="#0f172a" text-anchor="start">  menschliche Freigabe (Human-in-the-Loop)!</text>
+  <text x="630" y="282.0" font-size="13.4" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+  <text x="644.0" y="282.0" font-size="13.4" font-weight="500" fill="#0f172a" text-anchor="start">Buchung auslösen, bezahlen, E-Mail senden</text>
+  <text x="630" y="305.0" font-size="13.4" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+  <text x="644.0" y="305.0" font-size="13.4" font-weight="500" fill="#0f172a" text-anchor="start">Kalender &amp; Datenbanken dauerhaft verändern</text>
+  <text x="630" y="328.0" font-size="13.4" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+  <text x="644.0" y="328.0" font-size="13.4" font-weight="500" fill="#0f172a" text-anchor="start">Braucht: Tools, Berechtigungen, Guardrails &amp;</text>
+  <text x="644.0" y="349.0" font-size="13.4" font-weight="500" fill="#0f172a" text-anchor="start">menschliche Freigabe (Human-in-the-Loop)!</text>
   <line x1="584" y1="195" x2="610" y2="130" stroke="#1a7a6d" stroke-width="2.2" marker-end="url(#arr-teal)"/>
   <line x1="584" y1="285" x2="610" y2="295" stroke="#b8732a" stroke-width="2.2" marker-end="url(#arr-amber)"/>
 </svg>

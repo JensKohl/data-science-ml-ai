@@ -45,7 +45,15 @@ def deterministic_citation_audit(report_text: str, base_dir: Path | None = None)
 
     existing_stems = {p.stem for p in (root / "wiki").rglob("*.md")} if (root / "wiki").exists() else set()
 
-    missing_raw = [r for r in raw_refs if not (root / r).exists()]
+    missing_raw: list[str] = []
+    for r in raw_refs:
+        try:
+            candidate = (root / r).resolve()
+            candidate.relative_to(root.resolve())
+            if not candidate.exists():
+                missing_raw.append(r)
+        except ValueError:
+            missing_raw.append(r)
     missing_links = [lnk for lnk in wiki_links if lnk.split("|", 1)[0].strip() not in existing_stems]
 
     return {
@@ -75,14 +83,38 @@ def _mock_verifier_llm(messages: list[dict[str, Any]], _schemas: Any) -> dict[st
             ],
             "_usage": {"prompt_tokens": 310, "completion_tokens": 35},
         }
-    has_fake = "varghese" in user_text.lower() or "10.9999/fake" in user_text.lower()
-    if has_fake:
+    det_match = re.search(r"\{.*?\n\}", user_text, re.DOTALL)
+    det_data: dict[str, Any] = {}
+    if det_match:
+        try:
+            det_data = json.loads(det_match.group(0))
+        except json.JSONDecodeError:
+            det_data = {}
+
+    missing_raw = det_data.get("missing_raw") or []
+    missing_links = det_data.get("missing_links") or []
+    has_fake_doi = "10.9999/fake" in user_text.lower() or "varghese" in user_text.lower()
+
+    if missing_raw or missing_links or has_fake_doi:
+        rows: list[str] = []
+        valid_raw = [r for r in (det_data.get("raw_refs") or []) if r not in missing_raw]
+        for r in valid_raw:
+            rows.append(f"| `{r}` | **BELEGT** | Rohdatei im Bestand vorhanden; Kerndefinition stimmt ueberein. |")
+        for r in missing_raw:
+            rows.append(f"| `{r}` | **UNBELEGT** | Pfad existiert nicht in `raw/` (Halluzinations-Alarm!). |")
+        for lnk in missing_links:
+            rows.append(f"| `[[{lnk}]]` | **UNBELEGT** | Keine entsprechende Seite in `wiki/` vorhanden. |")
+        if has_fake_doi and not missing_raw:
+            rows.append(
+                "| `Varghese v. China Southern Airlines` / `10.9999/fake` | **UNBELEGT** "
+                "| Nicht in `raw/` vorhanden und DOI ungueltig (Halluzinations-Alarm!). |"
+            )
         verdict = (
             "### Pruef-Ampel des Literatur-Subagenten\n"
             "| Aussage / Zitat | Status | Befund |\n"
             "|---|---|---|\n"
-            "| `raw/yao2022_react.md` (ReAct-Schleife, Yao et al. 2022) | **BELEGT** | Rohdatei vorhanden, Kerndefinition stimmt ueberein. |\n"
-            "| `Varghese v. China Southern Airlines` / `10.9999/fake` | **UNBELEGT** | Nicht in `raw/` vorhanden und DOI ungueltig (Halluzinations-Alarm analog *Mata v. Avianca*!). |\n"
+            + "\n".join(rows)
+            + "\n"
         )
     else:
         verdict = (

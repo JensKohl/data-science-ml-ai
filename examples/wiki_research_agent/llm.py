@@ -1,5 +1,5 @@
 """
-llm.py -- Anbieterunabhaengiger OpenAI-kompatibler HTTP-Client (0 externe Bibliotheken).
+llm.py -- Modellanbieterunabhaengiger OpenAI-kompatibler HTTP-Client (0 externe Bibliotheken).
 Funktioniert identisch mit:
   - Ollama (lokal auf MacBook Air / Windows / Linux, inkl. num_ctx-Option)
   - LM Studio (lokal)
@@ -14,19 +14,26 @@ import os
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 from typing import Any
 
 
-def load_env(path: str = ".env") -> None:
-    if not os.path.exists(path):
-        return
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if not line or line.startswith("#") or "=" not in line:
-                continue
-            key, value = line.split("=", 1)
-            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+def load_env(path: str | Path | None = None) -> None:
+    candidates = [Path(path)] if path is not None else [
+        Path.cwd() / ".env",
+        Path(__file__).resolve().parent / ".env",
+    ]
+    for env_path in candidates:
+        if not env_path.exists():
+            continue
+        with open(env_path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+        break
 
 
 def get_settings() -> tuple[str, str, str, int, int | None]:
@@ -38,7 +45,8 @@ def get_settings() -> tuple[str, str, str, int, int | None]:
     base_url = os.environ.get("LLM_BASE_URL", "").rstrip("/")
     model = os.environ.get("LLM_MODEL", "")
     api_key = os.environ.get("LLM_API_KEY", "not-needed")
-    timeout = int(os.environ.get("LLM_TIMEOUT", "180"))
+    timeout_raw = os.environ.get("LLM_TIMEOUT", "180").strip()
+    timeout = int(timeout_raw) if timeout_raw.isdigit() and int(timeout_raw) > 0 else 180
     num_ctx_raw = os.environ.get("LLM_NUM_CTX", "").strip()
     num_ctx = int(num_ctx_raw) if num_ctx_raw.isdigit() else None
 
@@ -113,8 +121,10 @@ def chat(
         try:
             with urllib.request.urlopen(request, timeout=timeout) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-            msg = data["choices"][0]["message"]
+            choice = data["choices"][0]
+            msg = choice["message"]
             msg["_usage"] = data.get("usage", {})
+            msg["_finish_reason"] = choice.get("finish_reason")
             return msg
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", errors="replace")[:500]
@@ -124,10 +134,11 @@ def chat(
                 time.sleep(wait)
                 continue
             raise SystemExit(f"LLM-Anfrage fehlgeschlagen (HTTP {e.code}):\n{detail}") from None
-        except urllib.error.URLError as e:
+        except (urllib.error.URLError, TimeoutError) as e:
+            reason = getattr(e, "reason", str(e))
             raise SystemExit(
-                f"LLM-Server nicht erreichbar ({e.reason}). "
-                f"Laeuft Ollama/LM Studio oder stimmt LLM_BASE_URL?"
+                f"LLM-Server nicht erreichbar oder Zeitueberschreitung ({reason}). "
+                f"Laeuft Ollama/LM Studio, stimmt LLM_BASE_URL oder sollte LLM_TIMEOUT erhoeht werden?"
             ) from None
 
     raise SystemExit("LLM-Anfrage nach mehreren Versuchen fehlgeschlagen.")

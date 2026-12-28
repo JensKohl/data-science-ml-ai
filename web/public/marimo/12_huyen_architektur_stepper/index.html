@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Vorlesung 12: Skalierbare Architektur für Agenten (1/8 bis 8/8)</title>
+<title>Vorlesung 12: Skalierbare Architektur für Agenten (Stufen 1–8 + Stufe 9 Erweiterung)</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -160,6 +160,7 @@
       <button class="step-pill" data-step="6">6</button>
       <button class="step-pill" data-step="7">7</button>
       <button class="step-pill" data-step="8">8</button>
+      <button class="step-pill" data-step="9">9 (Erw.)</button>
     </div>
     <div class="ctrl-row">
       <button class="ctrl-btn" id="btn-prev">◀ Zurück</button>
@@ -293,9 +294,24 @@ const STEPS = [
       '<strong>Nutzen:</strong> Schließt das <strong>Data Flywheel</strong>: Reale Fehler werden zu neuen Eval-Testfällen und verbessern Prompts, Skills und Personalisierung kontinuierlich.',
       '<strong>Anspruch:</strong> Kriterien für implizites Feedback sind schwerer zu definieren, liefern aber den größten automatisierten Datenstrom.'
     ]
+  },
+  {
+    n: 9,
+    title: 'Stufe 9 (Erweiterung 2025/2026): Moderne Agentic-Produktion',
+    ref: 'Agentic-Erweiterung zu Huyen (2025): Rollenbasierte Zugriffskontrolle / OWASP (2025), Model Context Protocol / Agent2Agent (2024/2025) & Strukturelles Testen (Kohl et al., 2026) · Vertiefung in Fallbeispiel E2',
+    added: [
+      '<strong>Authentifizierung, rollenbasierte Zugriffskontrolle &amp; Cache-Isolation:</strong> Nutzerrollen, Prinzip der minimalen Rechte (<em>Least Privilege</em>) und strikte Mandanten-Trennung direkt vor Kontext-Aufbau und Cache (verhindert mandantenübergreifende Datenlecks).',
+      '<strong>Sub-Agenten, Progressive Skills &amp; isolierte Werkzeug-Sandbox:</strong> Standardisierte Werkzeug-Anbindung über das <em>Model Context Protocol</em> (MCP), Agenten-Delegation über das <em>Agent2Agent</em>-Protokoll (A2A) und eine isolierte Ausführungs-Sandbox rund um <em>Write Actions</em>.',
+      '<strong>Strukturelles Testen &amp; automatisierte Continuous-Integration-Evals (<code>pass^k</code>):</strong> Automatisierte Testpyramide (Unit-Tests → Integrationstests mit OpenTelemetry-Traces &amp; Mocking → End-to-End-Evals) als verbindliches Release-Gate.'
+    ],
+    why: [
+      '<strong>Warum nötig?</strong> Chip Huyens 8 Stufen (Buch 2025) decken den Grund-Stack ab; Multi-Agenten, offene Protokolle und strukturelle Continuous-Integration-Tests sind seit 2025/2026 unverzichtbarer Produktionsstandard.',
+      '<strong>Vertiefung:</strong> Die vollständige technische Umsetzung (Cloud vs. vLLM/Ollama, OWASP, Testpyramide &amp; OpenTelemetry-Mapping) finden Sie in <strong>Fallbeispiel E2</strong>!'
+    ]
   }
 ];
 
+const MAX_STEP = STEPS.length;
 let current = 1;
 let timer = null;
 
@@ -324,19 +340,19 @@ document.querySelectorAll('.step-pill').forEach(b => {
   b.addEventListener('click', () => { stopPlay(); render(Number(b.dataset.step)); });
 });
 document.getElementById('btn-prev').addEventListener('click', () => {
-  stopPlay(); render(current > 1 ? current - 1 : 8);
+  stopPlay(); render(current > 1 ? current - 1 : MAX_STEP);
 });
 document.getElementById('btn-next').addEventListener('click', () => {
-  stopPlay(); render(current < 8 ? current + 1 : 1);
+  stopPlay(); render(current < MAX_STEP ? current + 1 : 1);
 });
 document.getElementById('btn-play').addEventListener('click', () => {
   if (timer) { stopPlay(); return; }
   const btn = document.getElementById('btn-play');
   btn.textContent = '⏸ Pause';
   btn.classList.add('playing');
-  if (current === 8) render(1);
+  if (current === MAX_STEP) render(1);
   timer = setInterval(() => {
-    if (current < 8) render(current + 1);
+    if (current < MAX_STEP) render(current + 1);
     else stopPlay();
   }, 2400);
 });

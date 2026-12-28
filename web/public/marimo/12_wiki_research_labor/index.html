@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Case Study A: Karpathy-Wiki &amp; Quellen-Prüfer</title>
+<title>Case Study I: Karpathy-Wiki &amp; Quellen-Prüfer</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -337,7 +337,7 @@
 <body>
 <div class="shell">
   <div class="header-bar">
-    <span>🔬 Interaktives Labor · Case Study A: Research-Multi-Agent &amp; Karpathy-Wiki</span>
+    <span>🔬 Interaktives Labor · Case Study I: Research-Multi-Agent &amp; Karpathy-Wiki</span>
     <span class="header-sub">Alle 5 Schritte (1 → 5) mit sichtbarem Agenten-Output</span>
   </div>
   <section class="panel active">
@@ -382,7 +382,7 @@ const T1_DATA = {
       { path: '🌐 OpenAlex API -> tools.py [UNTRUSTED]', tag: 'ONLINE-ABRUF', cls: 'tag-upd',
         content: '<<<UNTRUSTED_TEXT source=https://api.openalex.org/works?search=ReAct>>>\nTitel: ReAct: Synergizing Reasoning and Acting in Language Models\nAutoren: Shunyu Yao, Jeffrey Zhao, Dian Yu et al. (ICLR 2023)\nDOI: 10.48550/arXiv.2210.03629  |  Zitationen: > 4.200\nAbstract: Verzahnung von Denkschritten und Werkzeug-Beobachtungen reduziert Halluzinationen.\n<<<END_UNTRUSTED_TEXT>>>' },
       { path: 'raw/yao2022_react.md', tag: 'NEU IN raw/ (FIX)', cls: 'tag-new',
-        content: '# Yao et al. (2022/2023): ReAct: Synergizing Reasoning and Acting\n- Quelle: OpenAlex / arXiv (automatisch über tools.py abgerufen)\n- DOI: 10.48550/arXiv.2210.03629\n- Status: UNVERÄNDERLICH (save_raw_source überschreibt bestehende raw/-Dateien niemals!)\n\n+ Kernaussage: Thought -> Action -> Observation verankert Antworten an realen Beobachtungen.' },
+        content: '# Yao et al. (2023): ReAct: Synergizing Reasoning and Acting\n- Quelle: OpenAlex / arXiv (automatisch über tools.py abgerufen; arXiv 2022 / ICLR 2023)\n- DOI: 10.48550/arXiv.2210.03629\n- Status: UNVERÄNDERLICH (save_raw_source überschreibt bestehende raw/-Dateien niemals!)\n\n+ Kernaussage: Thought -> Action -> Observation verankert Antworten an realen Beobachtungen.' },
       { path: 'traces/research_run.jsonl', tag: 'TRACE-LOG', cls: 'tag-fix',
         content: '{"step": 1, "tool": "search_openalex", "query": "ReAct reasoning acting", "hits": 5, "ms": 412}\n{"step": 2, "tool": "save_raw_source", "path": "raw/yao2022_react.md", "status": "created"}' }
     ],
@@ -405,15 +405,15 @@ const T1_DATA = {
   ingest: {
     files: [
       { path: 'raw/yao2022_react.md', tag: 'UNVERÄNDERLICH', cls: 'tag-fix',
-        content: '# Yao et al. (2022/2023): ReAct: Synergizing Reasoning and Acting\nDOI: 10.48550/arXiv.2210.03629\n\nKernaussage: Verzahnung von Thought, Action und Observation senkt Fakten-Halluzinationen drastisch.' },
+        content: '# Yao et al. (2023): ReAct: Synergizing Reasoning and Acting\nDOI: 10.48550/arXiv.2210.03629\n\nKernaussage: Verzahnung von Thought, Action und Observation senkt Fakten-Halluzinationen drastisch.' },
       { path: 'wiki/sources/yao2022_react.md', tag: 'NEU ANGELEGT', cls: 'tag-new',
-        content: '# Quelle: Yao et al. (2022/2023): ReAct\n- Rohdatei: raw/yao2022_react.md\n- Verknüpft: [[react-loop]], [[halluzinationen]], [[grounding]]' },
+        content: '# Quelle: Yao et al. (2023): ReAct\n- Rohdatei: raw/yao2022_react.md\n- Verknüpft: [[react-loop]], [[halluzinationen]], [[grounding]]' },
       { path: 'wiki/concepts/halluzinationen.md', tag: 'ÜBERARBEITET!', cls: 'tag-upd',
         content: '# Konzept: Halluzinationen in Sprachmodellen\nLaut [[kalai2025_hallucinations]] (raw/kalai2025_hallucinations.md) selbst bei T=0 unvermeidbar.\n\n## Gegenmaßnahmen\n- Externes [[grounding]] (Markdown-Ordner / Hybrid-RAG)\n+ NEU via INGEST: Iteratives Umwelt-Feedback über [[react-loop]] ([[yao2022_react]], raw/yao2022_react.md)!\n+ NEU via INGEST: Isolierte Quellenprüfung durch verifier.py.' },
       { path: 'wiki/concepts/react-loop.md', tag: 'NEU + VERLINKT', cls: 'tag-new',
         content: '# Konzept: ReAct-Schleife (Reason + Act)\nNach [[yao2022_react]] wechselt ein Agent zwischen Thought, Action und Observation.\nWirkt als dynamisches [[grounding]] gegen [[halluzinationen]].' },
       { path: 'wiki/log.md', tag: 'APPEND-ONLY', cls: 'tag-upd',
-        content: '# Wiki-Protokoll (log.md)\n## [2026-12-01] ingest | Starter-Wissensbasis (VL 11)\n+ ## [2026-12-23] ingest | Yao et al. (2022) ReAct eingepflegt\n+ - Neu: sources/yao2022_react.md, concepts/react-loop.md\n+ - Überarbeitet: concepts/halluzinationen.md, index.md' }
+        content: '# Wiki-Protokoll (log.md)\n## [2026-12-01] ingest | Starter-Wissensbasis (VL 11)\n+ ## [2026-12-23] ingest | Yao et al. (2023) ReAct eingepflegt\n+ - Neu: sources/yao2022_react.md, concepts/react-loop.md\n+ - Überarbeitet: concepts/halluzinationen.md, index.md' }
     ],
     defaultFile: 2,
     outputCard: `<div class="output-card">
@@ -483,17 +483,17 @@ const T1_DATA = {
   verify: {
     files: [
       { path: 'raw/yao2022_react.md', tag: 'BELEGT', cls: 'tag-new',
-        content: '# Yao et al. (2022/2023): ReAct\nDOI: 10.48550/arXiv.2210.03629\n+ Status: Reale Rohdatei in raw/ vorhanden UND DOI von OpenAlex bestätigt!' },
+        content: '# Yao et al. (2023): ReAct\nDOI: 10.48550/arXiv.2210.03629\n+ Status: Reale Rohdatei in raw/ vorhanden UND DOI von OpenAlex bestätigt!' },
       { path: 'raw/varghese_fake.md', tag: 'UNBELEGT!', cls: 'tag-err',
-        content: '! FEHLER (Mata-v.-Avianca-Muster):\nDer Entwurf zitierte „Varghese v. China Southern Airlines“ (raw/varghese_fake.md, DOI 10.9999/fake).\nWeder existiert die Datei in raw/ noch kennt OpenAlex diese DOI!' }
+        content: '! FEHLER (Muster Mata v. Avianca, 2023):\nDer Entwurf zitierte „Varghese v. China Southern Airlines“ (raw/varghese_fake.md, DOI 10.9999/fake).\nWeder existiert die Datei in raw/ noch kennt OpenAlex diese DOI!' }
     ],
     defaultFile: 1,
     outputCard: `<div class="output-card danger">
       <h5><span>🎯 Sichtbarer Agenten-Output (Schritt 5 · Prüf-Ampel verifier.py)</span><span class="tag tag-err">ALARM! BLOCKIERT</span></h5>
       <div class="cv-preview">
-        ✓ <strong>[BELEGT]</strong> Yao et al. (2022), <code>raw/yao2022_react.md</code> (DOI durch OpenAlex bestätigt)<br/>
+        ✓ <strong>[BELEGT]</strong> Yao et al. (2023), <code>raw/yao2022_react.md</code> (DOI durch OpenAlex bestätigt)<br/>
         ✗ <span class="cv-fake">[UNBELEGT] Varghese v. China Southern Airlines (10.9999/fake)</span>: Datei fehlt &amp; DOI HTTP 404!<br/>
-        <strong>Ergebnis:</strong> Entwurf wird <strong>vor der Ausgabe gestoppt</strong> (technische Antwort auf <em>Mata v. Avianca</em>)!
+        <strong>Ergebnis:</strong> Entwurf wird <strong>vor der Ausgabe gestoppt</strong> (verhindert Halluzinationen wie bei <em>Mata v. Avianca</em>, 2023)!
       </div>
     </div>`,
     logs: [
@@ -501,7 +501,7 @@ const T1_DATA = {
       ['ev-tool', 'Deterministischer Pfad-Check + verify_doi_openalex("10.9999/fake") -> HTTP 404'],
       ['ev-ans', 'Prüf-Subagent blockiert die erfundene Fundstelle zuverlässig!']
     ],
-    ampel: '<table class="ampel-table"><tr><th>Geprüfte Fundstelle</th><th>Urteil</th></tr><tr><td>Yao et al. (2022) vs. <em>Varghese v. China Southern Airlines</em></td><td><span class="tag tag-new">BELEGT</span> / <span class="tag tag-err">BLOCKIERT</span></td></tr></table>'
+    ampel: '<table class="ampel-table"><tr><th>Geprüfte Fundstelle</th><th>Urteil</th></tr><tr><td>Yao et al. (2023) vs. <em>Varghese v. China Southern Airlines</em></td><td><span class="tag tag-new">BELEGT</span> / <span class="tag tag-err">BLOCKIERT</span></td></tr></table>'
   }
 };
 
