@@ -25,6 +25,7 @@ export function remarkLectureDirectives() {
   return (tree, file) => {
     const filePath = String(file?.path || file?.history?.[0] || '');
     const isEn = /[\\/]lectures[\\/]en[\\/]/.test(filePath);
+    const lang = isEn ? 'en' : 'de';
 
     const labels = isEn
       ? {
@@ -103,7 +104,7 @@ export function remarkLectureDirectives() {
             const entry = bibEntries.get(key);
             const num = idx + 1;
             const formatted = entry
-              ? markdownInlineToHtml(formatEntryIEEE(entry))
+              ? markdownInlineToHtml(formatEntryIEEE(entry, lang))
               : `<code>[${escapeHtml(key)} — ${escapeHtml(labels.missingBib)}]</code>`;
             return `<li id="ref-${escapeHtml(key)}" class="ieee-ref-item"><span class="ieee-ref-num">[${num}]</span><span>${formatted}</span></li>`;
           })
@@ -222,6 +223,7 @@ export function remarkLectureDirectives() {
         const replaced = replaceCitationsWithIEEE(escapeHtml(node.value), keyToNum, {
           htmlLinks: true,
           bibEntries,
+          lang,
         });
         parent.children[index] = {
           type: 'html',
@@ -234,9 +236,22 @@ export function remarkLectureDirectives() {
         node.value = replaceCitationsWithIEEE(node.value, keyToNum, {
           htmlLinks: true,
           bibEntries,
+          lang,
         });
       });
     }
+
+    // 4b. Wrap Markdown tables in a horizontally scrollable container so wide tables never overflow <article>
+    visit(tree, 'table', (node, index, parent) => {
+      if (!parent || typeof index !== 'number') return;
+      if (parent.data?.hProperties?.className?.includes('table-scroll')) return;
+      parent.children[index] = {
+        type: 'tableWrapper',
+        data: { hName: 'div', hProperties: { className: ['table-scroll'] } },
+        children: [node],
+      };
+      return index + 1;
+    });
 
     // 5. Prefix BASE_PATH on root-relative image/link/HTML paths for GitHub Pages subpath hosting
     if (basePrefix) {
@@ -271,7 +286,10 @@ function stripSpeakerNotes(children) {
 
 function markdownInlineToHtml(str) {
   return str
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(
+      /\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^)]*\))+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+    )
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
 

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 286" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="940" height="286" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="470" y="23" text-anchor="middle" font-size="13.8" font-weight="700" fill="#1e293b">The 5-Phase Supervised Machine Learning Workflow: From Raw Dataset to Production</text>
+
+  <!-- PHASE 1: DATA & EDA -->
+  <rect x="12" y="38" width="166" height="232" rx="9" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="95" y="57" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1f485b">1. Data &amp; EDA</text>
+
+  <rect x="24" y="68" width="142" height="42" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="95" y="85" text-anchor="middle" font-size="9.9" font-weight="700" fill="#1e293b">Raw Data (X, y)</text>
+  <text x="95" y="99" text-anchor="middle" font-size="8.6" fill="#475569">Features &amp; target</text>
+
+  <line x1="95" y1="110" x2="95" y2="124" stroke="#2c5f76" stroke-width="1.5"/>
+
+  <rect x="24" y="125" width="142" height="52" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="95" y="142" text-anchor="middle" font-size="9.9" font-weight="700" fill="#1e293b">Inspect &amp; Understand</text>
+  <text x="95" y="156" text-anchor="middle" font-size="8.6" fill="#475569">Distributions, outliers,</text>
+  <text x="95" y="168" text-anchor="middle" font-size="8.6" fill="#475569">missing values &amp; correlation</text>
+
+  <line x1="95" y1="177" x2="95" y2="191" stroke="#2c5f76" stroke-width="1.5"/>
+
+  <rect x="24" y="192" width="142" height="48" rx="6" fill="#e4f0f5" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="95" y="209" text-anchor="middle" font-size="9.7" font-weight="700" fill="#1f485b">Task &amp; Baseline</text>
+  <text x="95" y="223" text-anchor="middle" font-size="8.6" fill="#334155">Regression (number) or</text>
+  <text x="95" y="234" text-anchor="middle" font-size="8.6" fill="#334155">Classification (category)</text>
+  <text x="95" y="260" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">Focus of Lecture 02</text>
+
+  <!-- ARROW 1->2 -->
+  <line x1="178" y1="154" x2="192" y2="154" stroke="#2c5f76" stroke-width="2.0"/>
+  <polygon points="197,154 189,149.5 189,158.5" fill="#2c5f76"/>
+
+  <!-- PHASE 2: PREP & SPLIT -->
+  <rect x="198" y="38" width="174" height="232" rx="9" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="285" y="57" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1f485b">2. Prep &amp; Split</text>
+
+  <rect x="210" y="68" width="150" height="40" rx="6" fill="#e4f0f5" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="285" y="84" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1f485b">Training Data (60–70%)</text>
+  <text x="285" y="98" text-anchor="middle" font-size="8.6" fill="#334155">Fit scaling &amp; model</text>
+
+  <rect x="210" y="114" width="150" height="40" rx="6" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="285" y="130" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1c5348">Validation / k-Fold CV</text>
+  <text x="285" y="144" text-anchor="middle" font-size="8.6" fill="#334155">Choose hyperparameters</text>
+
+  <rect x="210" y="160" width="150" height="44" rx="6" fill="#ffffff" stroke="#1f485b" stroke-width="1.6"/>
+  <text x="285" y="176" text-anchor="middle" font-size="9.7" font-weight="700" fill="#1f485b">Held-Out Test Data</text>
+  <text x="285" y="189" text-anchor="middle" font-size="8.5" fill="#475569">Untouched (20–30%)</text>
+  <text x="285" y="199" text-anchor="middle" font-size="8.5" fill="#475569">until final evaluation</text>
+
+  <rect x="210" y="210" width="150" height="34" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.3"/>
+  <text x="285" y="225" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1e293b">Pipeline (Encode, Scale)</text>
+  <text x="285" y="237" text-anchor="middle" font-size="8.4" fill="#475569">Fit on training data only</text>
+  <text x="285" y="260" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">Lectures 04, 05 &amp; 06</text>
+
+  <!-- ARROW 2->3 -->
+  <line x1="372" y1="154" x2="386" y2="154" stroke="#2c5f76" stroke-width="2.0"/>
+  <polygon points="391,154 383,149.5 383,158.5" fill="#2c5f76"/>
+
+  <!-- PHASE 3: TRAINING & TUNING -->
+  <rect x="392" y="38" width="186" height="232" rx="9" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.8"/>
+  <text x="485" y="57" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1f485b">3. Training &amp; Tuning</text>
+
+  <rect x="404" y="68" width="162" height="36" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="485" y="83" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e293b">a) Forward Pass</text>
+  <text x="485" y="96" text-anchor="middle" font-size="8.5" fill="#475569">Model estimates ŷ or p</text>
+
+  <line x1="485" y1="104" x2="485" y2="115" stroke="#2c5f76" stroke-width="1.5"/>
+
+  <rect x="404" y="116" width="162" height="36" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="485" y="131" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e293b">b) Measure Error (Loss)</text>
+  <text x="485" y="144" text-anchor="middle" font-size="8.5" fill="#475569">MSE/MAE, Log-Loss, or Gini</text>
+
+  <line x1="485" y1="152" x2="485" y2="163" stroke="#2c5f76" stroke-width="1.5"/>
+
+  <rect x="404" y="164" width="162" height="40" rx="6" fill="#2c5f76"/>
+  <text x="485" y="180" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">c) Adjust Weights</text>
+  <text x="485" y="194" text-anchor="middle" font-size="8.5" fill="#e2eff5">Open parameters (w, b, splits)</text>
+
+  <rect x="404" y="210" width="162" height="34" rx="6" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="485" y="224" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1c5348">+ Hyperparameter Tuning</text>
+  <text x="485" y="237" text-anchor="middle" font-size="8.3" fill="#334155">Depth, learning rate η, α (val)</text>
+  <text x="485" y="260" text-anchor="middle" font-size="8.5" font-weight="600" fill="#1f485b">Core of Lectures 04 &amp; 05</text>
+
+  <!-- ARROW 3->4 -->
+  <line x1="578" y1="154" x2="592" y2="154" stroke="#2c7a6b" stroke-width="2.0"/>
+  <polygon points="597,154 589,149.5 589,158.5" fill="#2c7a6b"/>
+
+  <!-- PHASE 4: TEST & VERDICT -->
+  <rect x="598" y="38" width="166" height="232" rx="9" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.6"/>
+  <text x="681" y="57" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1c5348">4. Test &amp; Verdict</text>
+
+  <rect x="610" y="68" width="142" height="40" rx="6" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="681" y="84" text-anchor="middle" font-size="9.7" font-weight="700" fill="#1c5348">Frozen Weights</text>
+  <text x="681" y="98" text-anchor="middle" font-size="8.5" fill="#475569">No learning on X_test!</text>
+
+  <line x1="681" y1="108" x2="681" y2="122" stroke="#2c7a6b" stroke-width="1.5"/>
+
+  <rect x="610" y="123" width="142" height="48" rx="6" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="681" y="139" text-anchor="middle" font-size="9.7" font-weight="700" fill="#1e293b">Metrics on y_test</text>
+  <text x="681" y="153" text-anchor="middle" font-size="8.4" fill="#475569">RMSE/R² or confusion</text>
+  <text x="681" y="164" text-anchor="middle" font-size="8.4" fill="#475569">matrix, Recall, ROC-AUC</text>
+
+  <line x1="681" y1="171" x2="681" y2="185" stroke="#2c7a6b" stroke-width="1.5"/>
+
+  <rect x="610" y="186" width="142" height="52" rx="6" fill="#2c7a6b"/>
+  <text x="681" y="203" text-anchor="middle" font-size="9.7" font-weight="700" fill="#ffffff">Threshold &amp; Value</text>
+  <text x="681" y="217" text-anchor="middle" font-size="8.4" fill="#e6f5f1">Compare vs. baseline,</text>
+  <text x="681" y="229" text-anchor="middle" font-size="8.4" fill="#e6f5f1">threshold τ &amp; error costs</text>
+  <text x="681" y="260" text-anchor="middle" font-size="8.5" font-weight="600" fill="#1c5348">Core of Lecture 06</text>
+
+  <!-- ARROW 4->5 -->
+  <line x1="764" y1="154" x2="778" y2="154" stroke="#2c5f76" stroke-width="2.0"/>
+  <polygon points="783,154 775,149.5 775,158.5" fill="#2c5f76"/>
+
+  <!-- PHASE 5: LIVE OPERATIONS -->
+  <rect x="784" y="38" width="144" height="232" rx="9" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="856" y="57" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1f485b">5. Live Ops</text>
+
+  <rect x="794" y="68" width="124" height="44" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="856" y="85" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1e293b">API Inference</text>
+  <text x="856" y="99" text-anchor="middle" font-size="8.4" fill="#475569">New data without y</text>
+
+  <line x1="856" y1="112" x2="856" y2="126" stroke="#2c5f76" stroke-width="1.5"/>
+
+  <rect x="794" y="127" width="124" height="48" rx="6" fill="#e4f0f5" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="856" y="144" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1f485b">Monitoring</text>
+  <text x="856" y="158" text-anchor="middle" font-size="8.4" fill="#334155">Ongoing checks on</text>
+  <text x="856" y="169" text-anchor="middle" font-size="8.4" fill="#334155">data &amp; model quality</text>
+
+  <line x1="856" y1="175" x2="856" y2="189" stroke="#2c5f76" stroke-width="1.5"/>
+
+  <rect x="794" y="190" width="124" height="48" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.4"/>
+  <text x="856" y="207" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1f485b">Retraining &amp; Rollout</text>
+  <text x="856" y="221" text-anchor="middle" font-size="8.4" fill="#475569">Updates via controlled</text>
+  <text x="856" y="232" text-anchor="middle" font-size="8.4" fill="#475569">A/B testing</text>
+  <text x="856" y="260" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">MLOps (L06 &amp; L12)</text>
+</svg>

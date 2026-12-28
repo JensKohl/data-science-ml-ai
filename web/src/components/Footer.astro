@@ -23,7 +23,7 @@ const homeHref = homeUrl(base, lang);
   <p class="mt-2 max-w-2xl mx-auto text-xs leading-relaxed opacity-90">
     {t.footer.aiNote}
   </p>
-  <nav aria-label="Footer-Links" class="no-print mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs">
+  <nav aria-label={lang === 'en' ? 'Footer links' : 'Footer-Links'} class="no-print mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs">
     <a href={glossaryUrl(base, lang)} class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline">
       {t.footer.links.glossary}
     </a>
@@ -32,7 +32,7 @@ const homeHref = homeUrl(base, lang);
       {t.footer.links.donate}
     </a>
     <span aria-hidden="true">·</span>
-    <a href={`${homeHref}#danksagung`} class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline">
+    <a href={`${homeHref}#${lang === 'en' ? 'acknowledgments' : 'danksagung'}`} class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline">
       {t.footer.links.transparency}
     </a>
     <span aria-hidden="true">·</span>

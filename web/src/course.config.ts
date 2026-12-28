@@ -100,6 +100,31 @@ export const CHAPTER_SLUGS: Record<string, { de: string; en: string }> = {
   F: { de: 'anhang-f-forschungsfronten', en: 'appendix-f-research-frontiers' },
 };
 
+/** Canonical English titles for all 21 chapters (used in EN sidebar, homepage & slide roadmap during incremental rollout). */
+export const CHAPTER_TITLES_EN: Record<string, string> = {
+  '01': 'Introduction & Overview',
+  '02': 'Data Science Fundamentals',
+  '03': 'Unsupervised Learning',
+  '04': 'Supervised Learning I: Regression',
+  '05': 'Supervised Learning II: Classification',
+  '06': 'Model Evaluation & Common Pitfalls',
+  '07': 'Neural Networks & Deep Learning Fundamentals',
+  '08': 'Computer Vision: CNNs, Data Augmentation & Transfer Learning',
+  '09': 'Explainable AI (XAI), Bias, Fairness & AI Regulation',
+  '10': 'Sequential Data, Transformers & How LLMs Are Built',
+  '11': 'Generative AI for Text and Images',
+  '12': 'Agentic AI',
+  '13': 'Reinforcement Learning',
+  '★': 'Course Wrap-Up',
+  A: 'Programming & Development Environment',
+  B: 'Mathematical Toolkit',
+  C: 'Time Series & Forecasting',
+  D: 'Term Project & Capstone',
+  E1: 'Case Study E1: Classical ML End-to-End (Titanic)',
+  E2: 'Case Study E2: Productionalizing Agents End-to-End',
+  F: 'Research Frontiers',
+};
+
 /**
  * Zentrale Giscus-Konfiguration (https://giscus.app/de).
  *

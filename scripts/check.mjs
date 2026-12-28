@@ -145,11 +145,15 @@ function extractDecimalMetrics(content) {
     .replace(/```[\s\S]*?```/g, '')
     .replace(/https?:\/\/[^\s)>\]]+/g, '')
     .replace(/^:::[a-zA-Z0-9_-]+\{[^}]*\}\s*$/gm, '')
-    .replace(/<!--[\s\S]*?-->/g, '');
-  const hits = cleaned.match(/\b\d+[.,]\d+%?/g) || [];
+    .replace(/<!--[\s\S]*?-->/g, '')
+    // Ignore German DD.MM.YYYY calendar dates (localized to Month D, YYYY in EN)
+    .replace(/\b\d{2}\.\d{2}\.\d{4}\b/g, '')
+    // Normalize LaTeX thousands/decimal braces like 4{,}010{,}000 or 0{,}958
+    .replace(/\{,\}/g, ',');
+  const hits = cleaned.match(/\b\d+(?:[.,]\d+)+(?:\s*%)?/g) || [];
   const normalized = new Set();
   for (const h of hits) {
-    const norm = h.replace(',', '.');
+    const norm = h.replace(/,/g, '.').replace(/\s+%/g, '%');
     // Skip trivial section numbering like 1.1, 2.3 (single digit dot single digit without %)
     if (/^\d\.\d$/.test(norm)) continue;
     normalized.add(norm);

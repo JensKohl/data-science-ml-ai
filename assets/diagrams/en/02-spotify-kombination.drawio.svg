@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 295" width="980" height="295" role="img" aria-labelledby="tspk dspk">
+  <title id="tspk">Why a Single Feature Is Not Enough: Interplay of Multiple Features on Spotify</title>
+  <desc id="dspk">Left: comparison of explanatory power (1 single linear audio feature under 1 percent vs. multiple linear features vs. nonlinear combinations of audio features and genre); right: two concrete nonlinear pattern examples.</desc>
+  <style>
+    .bg { fill: #171a1d; }
+    .hdr { font-family: 'DM Sans', system-ui, sans-serif; font-size: 15.5px; font-weight: 700; fill: #ffffff; }
+    .box { fill: #1d2228; stroke: #36424d; stroke-width: 1.5; rx: 10; }
+    .card-a { fill: #1d262f; stroke: #4a9ec2; stroke-width: 1.6; rx: 9; }
+    .card-b { fill: #1a2c29; stroke: #5fa89b; stroke-width: 1.6; rx: 9; }
+    .tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; fill: #84c5e2; }
+    .tag2 { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; fill: #8ad4c6; }
+    .t { font-family: 'DM Sans', system-ui, sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+    .s { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11px; fill: #c1cfd9; }
+    .num { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; fill: #ffffff; }
+  </style>
+  <rect width="980" height="295" rx="14" class="bg"/>
+  <text x="24" y="30" class="hdr">From Single Features to Nonlinear Feature Combinations (Spotify)</text>
+
+  <!-- Left panel: Explanatory power ladder -->
+  <rect x="24" y="48" width="446" height="228" class="box"/>
+  <text x="42" y="70" class="tag">HOW MUCH DO FEATURES EXPLAIN TOGETHER?</text>
+  <text x="42" y="89" class="t">Explained variance (R²) rises only when combined</text>
+
+  <!-- Bar 1 -->
+  <text x="42" y="116" class="s"><tspan font-weight="700" fill="#ffffff">1 single linear feature</tspan> (e.g., tempo or instrumentalness only)</text>
+  <rect x="42" y="124" width="380" height="18" rx="4" fill="#252c34"/>
+  <rect x="42" y="124" width="12" height="18" rx="4" fill="#8aa4ba"/>
+  <text x="62" y="137" class="num" style="fill:#b8c6d1;">&lt; 1% (r² ≤ 0.009)</text>
+
+  <!-- Bar 2 -->
+  <text x="42" y="166" class="s"><tspan font-weight="700" fill="#ffffff">All ~15 audio features linearly</tspan> (Linear Regression, Lec 4)</text>
+  <rect x="42" y="174" width="380" height="18" rx="4" fill="#252c34"/>
+  <rect x="42" y="174" width="48" height="18" rx="4" fill="#4a9ec2"/>
+  <text x="98" y="187" class="num" style="fill:#84c5e2;">~5–10% (misses interactions)</text>
+
+  <!-- Bar 3 -->
+  <text x="42" y="216" class="s"><tspan font-weight="700" fill="#ffffff">Nonlinear combinations</tspan> (Audio × Genre in trees/ensembles, Lec 5)</text>
+  <rect x="42" y="224" width="380" height="18" rx="4" fill="#252c34"/>
+  <rect x="42" y="224" width="145" height="18" rx="4" fill="#5fa89b"/>
+  <text x="195" y="237" class="num" style="fill:#8ad4c6;">much higher (context patterns!)</text>
+
+  <text x="42" y="264" class="s" style="font-size:10px;font-style:italic;fill:#9eb0be;">Note: Even combined, musical taste remains partly unpredictable.</text>
+
+  <!-- Right panel: 2 concrete interaction patterns -->
+  <rect x="490" y="48" width="466" height="106" class="card-a"/>
+  <text x="508" y="69" class="tag">PATTERN A · MAINSTREAM POP / DANCE (INTERACTION)</text>
+  <text x="508" y="90" class="t">5 features interlock together like gears:</text>
+  <text x="508" y="110" class="s">• Genre = Pop / Dance / Latin   +   Danceability &gt; 0.65</text>
+  <text x="508" y="128" class="s">• Loudness &gt; −6 dB   +   Instrumentalness &lt; 0.05 (with vocals)</text>
+  <text x="508" y="144" class="s">• Duration ≈ 2.5–3.5 min → much higher hit chance than single traits</text>
+
+  <rect x="490" y="170" width="466" height="106" class="card-b"/>
+  <text x="508" y="191" class="tag2">PATTERN B · CONTEXT DEPENDENCE (WHY LINEAR FAILS)</text>
+  <text x="508" y="212" class="t">The same feature acts oppositely across genres:</text>
+  <text x="508" y="232" class="s">• Low Energy + high Acousticness → strong in Acoustic / Folk</text>
+  <text x="508" y="250" class="s">• Low Energy + high Acousticness → weak in EDM / Club</text>
+  <text x="508" y="266" class="s" style="fill:#ffffff;font-weight:600;">→ Effects cancel out in the global linear average!</text>
+</svg>

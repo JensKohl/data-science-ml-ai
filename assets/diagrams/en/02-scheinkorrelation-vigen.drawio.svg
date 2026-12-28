@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 315" width="540" height="315" role="img" aria-labelledby="tsv2 dsv2">
+  <title id="tsv2">Spurious Correlation after Tyler Vigen: US Cheese Consumption vs. Bedsheet Tangling Deaths (r = 0.947)</title>
+  <desc id="dsv2">Two obviously independent time series (2000–2009) with a chance correlation coefficient of r = 0.947: US per capita cheese consumption (USDA) and deaths by becoming tangled in bedsheets (CDC).</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .hdr { font-family: 'DM Sans', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; fill: #23272b; }
+    .sub { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; fill: #2c5f76; }
+    .s { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10.5px; fill: #444a50; }
+    .ax { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10px; fill: #6c737a; }
+  </style>
+  <rect width="540" height="315" rx="8" class="bg"/>
+  <text x="18" y="24" class="hdr">US Cheese Consumption vs. Bedsheet Deaths (2000–2009)</text>
+  <text x="18" y="42" class="sub">Correlation coefficient r = 0.947 (two independent US time series)</text>
+
+  <!-- Legend -->
+  <rect x="18" y="54" width="11" height="11" rx="2" fill="#2c5f76"/><text x="34" y="64" class="s">Per capita cheese (lbs, left axis)</text>
+  <rect x="255" y="54" width="11" height="11" rx="2" fill="#b8732a"/><text x="271" y="64" class="s">Bedsheet deaths (right axis)</text>
+
+  <!-- Grid -->
+  <line x1="48" y1="84" x2="492" y2="84" stroke="#eceeef"/>
+  <line x1="48" y1="138" x2="492" y2="138" stroke="#eceeef"/>
+  <line x1="48" y1="192" x2="492" y2="192" stroke="#eceeef"/>
+  <line x1="48" y1="246" x2="492" y2="246" stroke="#8a929a"/>
+
+  <!-- Left Y labels (Cheese 29..33 lbs) -->
+  <text x="42" y="88" text-anchor="end" class="ax" style="fill:#2c5f76;">33</text>
+  <text x="42" y="142" text-anchor="end" class="ax" style="fill:#2c5f76;">31</text>
+  <text x="42" y="196" text-anchor="end" class="ax" style="fill:#2c5f76;">30</text>
+  <text x="42" y="250" text-anchor="end" class="ax" style="fill:#2c5f76;">29</text>
+
+  <!-- Right Y labels (Deaths 300..850) -->
+  <text x="498" y="88" class="ax" style="fill:#b8732a;">850</text>
+  <text x="498" y="142" class="ax" style="fill:#b8732a;">650</text>
+  <text x="498" y="196" class="ax" style="fill:#b8732a;">450</text>
+  <text x="498" y="250" class="ax" style="fill:#b8732a;">300</text>
+
+  <!-- X labels -->
+  <text x="56" y="264" text-anchor="middle" class="ax">2000</text>
+  <text x="152" y="264" text-anchor="middle" class="ax">2002</text>
+  <text x="248" y="264" text-anchor="middle" class="ax">2004</text>
+  <text x="344" y="264" text-anchor="middle" class="ax">2006</text>
+  <text x="440" y="264" text-anchor="middle" class="ax">2008</text>
+  <text x="488" y="264" text-anchor="middle" class="ax">2009</text>
+
+  <!-- Cheese curve -->
+  <polyline fill="none" stroke="#2c5f76" stroke-width="2.8" points="56,226 104,214 152,202 200,192 248,170 296,154 344,122 392,108 440,126 488,100"/>
+  <!-- Bedsheets curve -->
+  <polyline fill="none" stroke="#b8732a" stroke-width="2.8" stroke-dasharray="6 3" points="56,236 104,208 152,190 200,196 248,162 296,170 344,116 392,102 440,130 488,92"/>
+
+  <text x="270" y="294" text-anchor="middle" class="s" style="font-weight:700;fill:#23272b;">Obviously completely independent: pure chance across thousands of series!</text>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="980" height="390" rx="12" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="490" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">Three Machine Learning Paradigms &amp; the Four Tasks of Unsupervised Learning</text>
+
+  <!-- Top row: 3 ML Paradigms -->
+  <!-- Highlighted Unsupervised Learning -->
+  <rect x="28" y="52" width="300" height="92" rx="9" fill="#e6f0f5" stroke="#2c5f76" stroke-width="2.5"/>
+  <rect x="40" y="61" width="136" height="21" rx="4" fill="#2c5f76"/>
+  <text x="108" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">LECTURE 03 FOCUS</text>
+  <text x="40" y="102" font-size="14.5" font-weight="700" fill="#183848">1. Unsupervised Learning</text>
+  <text x="40" y="121" font-size="12" fill="#334155">Features X only, <tspan font-weight="700">no target labels y</tspan></text>
+  <text x="40" y="137" font-size="11.5" fill="#475569">Discovers groups, outliers &amp; structure</text>
+
+  <!-- Supervised Learning -->
+  <rect x="344" y="52" width="292" height="92" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="358" y="78" font-size="11" font-weight="600" fill="#64748b">LECTURES 04 – 09</text>
+  <text x="358" y="102" font-size="14.5" font-weight="700" fill="#334155">2. Supervised Learning</text>
+  <text x="358" y="121" font-size="12" fill="#475569">Features X <tspan font-weight="700">with known labels y</tspan></text>
+  <text x="358" y="137" font-size="11.5" fill="#64748b">Learns predictive function f(X) ≈ y</text>
+
+  <!-- Reinforcement Learning -->
+  <rect x="652" y="52" width="300" height="92" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="666" y="78" font-size="11" font-weight="600" fill="#64748b">LECTURE 13</text>
+  <text x="666" y="102" font-size="14.5" font-weight="700" fill="#334155">3. Reinforcement Learning</text>
+  <text x="666" y="121" font-size="12" fill="#475569">Agent acts in an environment</text>
+  <text x="666" y="137" font-size="11.5" fill="#64748b">Learns policy via reward signals</text>
+
+  <!-- Connector Arrows from Unsupervised Learning to the 4 tasks -->
+  <path d="M178 144 L178 172 L845 172" fill="none" stroke="#2c5f76" stroke-width="2"/>
+  <path d="M135 172 L135 196" fill="none" stroke="#2c5f76" stroke-width="2"/>
+  <polygon points="135,202 130,193 140,193" fill="#2c5f76"/>
+  <path d="M372 172 L372 196" fill="none" stroke="#2c5f76" stroke-width="2"/>
+  <polygon points="372,202 367,193 377,193" fill="#2c5f76"/>
+  <path d="M608 172 L608 196" fill="none" stroke="#2c5f76" stroke-width="2"/>
+  <polygon points="608,202 603,193 613,193" fill="#2c5f76"/>
+  <path d="M845 172 L845 196" fill="none" stroke="#2c5f76" stroke-width="2"/>
+  <polygon points="845,202 840,193 850,193" fill="#2c5f76"/>
+
+  <!-- Bottom row: 4 Unsupervised Tasks -->
+  <!-- Task 1: Clustering -->
+  <rect x="28" y="204" width="218" height="164" rx="9" fill="#ffffff" stroke="#2c5f76" stroke-width="1.8"/>
+  <rect x="28" y="204" width="218" height="32" rx="9" fill="#2c5f76"/>
+  <text x="137" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">A. Clustering</text>
+  <text x="40" y="254" font-size="12" font-weight="700" fill="#1e293b">Question: Which groups exist?</text>
+  <text x="40" y="274" font-size="11.2" fill="#334155">• K-Means (centroids, k up front)</text>
+  <text x="40" y="292" font-size="11.2" fill="#334155">• DBSCAN (density &amp; noise)</text>
+  <text x="40" y="310" font-size="11.2" fill="#334155">• Quality: Elbow &amp; Silhouette</text>
+  <text x="40" y="336" font-size="11" font-weight="600" fill="#2c5f76">Practice: Customer segments,</text>
+  <text x="40" y="352" font-size="11" font-weight="600" fill="#2c5f76">audiences, song clusters</text>
+
+  <!-- Task 2: Anomaly Detection -->
+  <rect x="263" y="204" width="218" height="164" rx="9" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.8"/>
+  <rect x="263" y="204" width="218" height="32" rx="9" fill="#2c7a6b"/>
+  <text x="372" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">B. Anomaly Detection</text>
+  <text x="275" y="254" font-size="12" font-weight="700" fill="#1e293b">Question: What stands out?</text>
+  <text x="275" y="274" font-size="11.2" fill="#334155">• Isolation Forest (random cuts)</text>
+  <text x="275" y="292" font-size="11.2" fill="#334155">• Short path = easy to isolate</text>
+  <text x="275" y="310" font-size="11.2" fill="#334155">• Assumption: contamination rate</text>
+  <text x="275" y="336" font-size="11" font-weight="600" fill="#2c7a6b">Practice: Credit card fraud,</text>
+  <text x="275" y="352" font-size="11" font-weight="600" fill="#2c7a6b">data cleaning, sensor faults</text>
+
+  <!-- Task 3: Projection & Embeddings -->
+  <rect x="499" y="204" width="218" height="164" rx="9" fill="#ffffff" stroke="#3b6978" stroke-width="1.8"/>
+  <rect x="499" y="204" width="218" height="32" rx="9" fill="#3b6978"/>
+  <text x="608" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">C. Projection &amp; Embeddings</text>
+  <text x="511" y="254" font-size="12" font-weight="700" fill="#1e293b">Question: How to compress?</text>
+  <text x="511" y="274" font-size="11.2" fill="#334155">• PCA (linear principal axes)</text>
+  <text x="511" y="292" font-size="11.2" fill="#334155">• t-SNE &amp; UMAP (2D neighbors)</text>
+  <text x="511" y="310" font-size="11.2" fill="#334155">• Word2Vec / Item2Vec (vectors)</text>
+  <text x="511" y="336" font-size="11" font-weight="600" fill="#3b6978">Practice: 128-D song vectors,</text>
+  <text x="511" y="352" font-size="11" font-weight="600" fill="#3b6978">visual data maps</text>
+
+  <!-- Task 4: Association Rules -->
+  <rect x="735" y="204" width="217" height="164" rx="9" fill="#ffffff" stroke="#52616b" stroke-width="1.8"/>
+  <rect x="735" y="204" width="217" height="32" rx="9" fill="#52616b"/>
+  <text x="843" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">D. Association Rules</text>
+  <text x="747" y="254" font-size="12" font-weight="700" fill="#1e293b">Question: What co-occurs?</text>
+  <text x="747" y="274" font-size="11.2" fill="#334155">• Apriori algorithm</text>
+  <text x="747" y="292" font-size="11.2" fill="#334155">• Support &amp; Confidence</text>
+  <text x="747" y="310" font-size="11.2" fill="#334155">• Lift filters out trivial rules</text>
+  <text x="747" y="336" font-size="11" font-weight="600" fill="#52616b">Practice: Market basket analysis,</text>
+  <text x="747" y="352" font-size="11" font-weight="600" fill="#52616b">“Customers also bought...”</text>
+</svg>

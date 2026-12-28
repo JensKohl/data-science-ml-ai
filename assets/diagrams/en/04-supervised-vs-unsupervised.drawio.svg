@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 494" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <!-- Background card -->
+  <rect width="860" height="494" rx="12" fill="#f8fafb" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Column headers -->
+  <rect x="16" y="16" width="136" height="44" rx="7" fill="#e2e8f0"/>
+  <text x="84" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Criterion</text>
+
+  <rect x="160" y="16" width="336" height="44" rx="7" fill="#156082"/>
+  <text x="328" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Supervised Learning</text>
+
+  <rect x="504" y="16" width="340" height="44" rx="7" fill="#2c7a6b"/>
+  <text x="674" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Unsupervised Learning</text>
+
+  <!-- Row 1: Input -->
+  <rect x="16" y="66" width="136" height="62" rx="5" fill="#f1f5f9"/>
+  <text x="28" y="102" font-size="12.5" font-weight="700" fill="#1e293b">Input</text>
+  <rect x="160" y="66" width="336" height="62" rx="5" fill="#f1f7fa" stroke="#cbdce6" stroke-width="1"/>
+  <text x="328" y="88" text-anchor="middle" font-size="12.2" font-weight="700" fill="#156082">Labeled Data (X, y)</text>
+  <text x="328" y="106" text-anchor="middle" font-size="11.2" fill="#334155">Known target values / ground-truth answers</text>
+  <text x="328" y="121" text-anchor="middle" font-size="11.2" fill="#334155">(continuous numbers or class labels)</text>
+  <rect x="504" y="66" width="340" height="62" rx="5" fill="#eff8f5" stroke="#c7e2da" stroke-width="1"/>
+  <text x="674" y="88" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1c5348">Unlabeled Data (X only)</text>
+  <text x="674" y="106" text-anchor="middle" font-size="11.2" fill="#334155">No target values provided; structure is</text>
+  <text x="674" y="121" text-anchor="middle" font-size="11.2" fill="#334155">discovered directly from the features</text>
+
+  <!-- Row 2: Suitability -->
+  <rect x="16" y="134" width="136" height="36" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="28" y="156" font-size="12.5" font-weight="700" fill="#1e293b">Best For</text>
+  <rect x="160" y="134" width="336" height="36" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="328" y="156" text-anchor="middle" font-size="11.8" fill="#1e293b">Predicting / classifying future cases</text>
+  <rect x="504" y="134" width="340" height="36" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="674" y="156" text-anchor="middle" font-size="11.8" fill="#1e293b">Discovering structure &amp; exploring datasets</text>
+
+  <!-- Row 3: Approach -->
+  <rect x="16" y="176" width="136" height="36" rx="5" fill="#f1f5f9"/>
+  <text x="28" y="198" font-size="12.5" font-weight="700" fill="#1e293b">Methods</text>
+  <rect x="160" y="176" width="336" height="36" rx="5" fill="#f1f7fa" stroke="#cbdce6" stroke-width="1"/>
+  <text x="328" y="198" text-anchor="middle" font-size="11.8" font-weight="600" fill="#156082">Regression (L04), Classification (L05)</text>
+  <rect x="504" y="176" width="340" height="36" rx="5" fill="#eff8f5" stroke="#c7e2da" stroke-width="1"/>
+  <text x="674" y="198" text-anchor="middle" font-size="11.8" font-weight="600" fill="#1c5348">Clustering, Anomalies, PCA, Embeddings (L03)</text>
+
+  <!-- Row 4: Output -->
+  <rect x="16" y="218" width="136" height="44" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="28" y="244" font-size="12.5" font-weight="700" fill="#1e293b">Output</text>
+  <rect x="160" y="218" width="336" height="44" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="328" y="244" text-anchor="middle" font-size="11.8" fill="#1e293b">Continuous numbers or discrete categories</text>
+  <rect x="504" y="218" width="340" height="44" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="674" y="236" text-anchor="middle" font-size="11.5" fill="#1e293b">Homogeneous groups, outliers &amp; rules</text>
+  <text x="674" y="252" text-anchor="middle" font-size="11.5" fill="#1e293b">for hidden patterns in the data</text>
+
+  <!-- Row 5: Main Applications -->
+  <rect x="16" y="268" width="136" height="46" rx="5" fill="#f1f5f9"/>
+  <text x="28" y="287" font-size="12.2" font-weight="700" fill="#1e293b">Main</text>
+  <text x="28" y="303" font-size="12.2" font-weight="700" fill="#1e293b">Applications</text>
+  <rect x="160" y="268" width="336" height="46" rx="5" fill="#f1f7fa" stroke="#cbdce6" stroke-width="1"/>
+  <text x="328" y="287" text-anchor="middle" font-size="11.5" fill="#1e293b">Price, risk &amp; demand forecasting,</text>
+  <text x="328" y="303" text-anchor="middle" font-size="11.5" fill="#1e293b">medical triage, fraud detection</text>
+  <rect x="504" y="268" width="340" height="46" rx="5" fill="#eff8f5" stroke="#c7e2da" stroke-width="1"/>
+  <text x="674" y="287" text-anchor="middle" font-size="11.5" fill="#1e293b">Customer segments, anomaly detection,</text>
+  <text x="674" y="303" text-anchor="middle" font-size="11.5" fill="#1e293b">market-basket rules &amp; music embeddings</text>
+
+  <!-- Row 6: Pros -->
+  <rect x="16" y="320" width="136" height="82" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="28" y="365" font-size="12.5" font-weight="700" fill="#1c5348">Strengths</text>
+  <rect x="160" y="320" width="336" height="82" rx="5" fill="#ffffff" stroke="#cbdce6" stroke-width="1"/>
+  <text x="174" y="340" font-size="11.4" fill="#1e293b">• Clear control &amp; measurable target metric (ŷ vs. y)</text>
+  <text x="174" y="358" font-size="11.4" fill="#1e293b">• Straightforward error detection on test data</text>
+  <text x="174" y="376" font-size="11.4" fill="#1e293b">• Results directly verifiable in the domain</text>
+  <text x="174" y="394" font-size="11.4" fill="#1e293b">• Often works well even on moderate datasets</text>
+  <rect x="504" y="320" width="340" height="82" rx="5" fill="#ffffff" stroke="#c7e2da" stroke-width="1"/>
+  <text x="518" y="340" font-size="11.4" fill="#1e293b">• No costly manual labeling required</text>
+  <text x="518" y="358" font-size="11.4" fill="#1e293b">• Usable directly on unstructured raw data</text>
+  <text x="518" y="376" font-size="11.4" fill="#1e293b">• Fewer human assumptions during exploration</text>
+  <text x="518" y="394" font-size="11.4" fill="#1e293b">• Uncovers previously unknown patterns &amp; groups</text>
+
+  <!-- Row 7: Cons -->
+  <rect x="16" y="408" width="136" height="72" rx="5" fill="#fdf6f5" stroke="#e5c7c3" stroke-width="1"/>
+  <text x="28" y="448" font-size="12.5" font-weight="700" fill="#9a3428">Limitations</text>
+  <rect x="160" y="408" width="336" height="72" rx="5" fill="#fdf6f5" stroke="#e5c7c3" stroke-width="1"/>
+  <text x="174" y="428" font-size="11.4" fill="#1e293b">• Creating labeled data is time- &amp; cost-intensive</text>
+  <text x="174" y="446" font-size="11.4" fill="#1e293b">• Cannot recognize new categories absent from</text>
+  <text x="183" y="462" font-size="11.4" fill="#1e293b">training data (weak extrapolation)</text>
+  <rect x="504" y="408" width="340" height="72" rx="5" fill="#fdf6f5" stroke="#e5c7c3" stroke-width="1"/>
+  <text x="518" y="428" font-size="11.4" fill="#1e293b">• Discovered groups are not always domain-relevant</text>
+  <text x="518" y="446" font-size="11.4" fill="#1e293b">• No objective right/wrong truth without y</text>
+  <text x="518" y="464" font-size="11.4" fill="#1e293b">• Sensitive to scaling, distance metric &amp; k</text>
+
+</svg>

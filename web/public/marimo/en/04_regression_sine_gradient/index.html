@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regression on the Noisy Sine Curve (Model Comparison)</title>
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f4f5f6; --border: #d8dce0; --heading: #333537; --text: #585c60;
+      --muted: #7c8288; --accent: #2c5f76; --accent-dark: #1f485b; --teal: #2c7a6b; --amber: #b8732a; --warn: #c0483a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px 16px; font-family: system-ui, -apple-system, 'DM Sans', sans-serif;
+      background: var(--bg); color: var(--text); font-size: 13.5px; line-height: 1.45; }
+
+    /* Compact Slidev embed mode (fits 336px iframe cleanly with 0px clipping) */
+    body.slide-embed { padding: 4px 9px; font-size: 10.8px; overflow: hidden; }
+    body.slide-embed .tabs { margin-bottom: 4px; padding-bottom: 3px; gap: 6px; }
+    body.slide-embed .tab-btn { padding: 2px 8px; font-size: 10.5px; }
+    body.slide-embed #tab-code, body.slide-embed .intro, body.slide-embed .note { display: none; }
+    body.slide-embed .grid { grid-template-columns: 268px 1fr; gap: 9px; align-items: start; }
+    body.slide-embed .panel { padding: 5px 7px; }
+    body.slide-embed .control { margin-bottom: 3px; }
+    body.slide-embed .control label { font-size: 10px; margin-bottom: 1px; }
+    body.slide-embed select { padding: 2px 5px; font-size: 10.2px; }
+    body.slide-embed .metrics { grid-template-columns: 1fr 1fr; gap: 3px; }
+    body.slide-embed .metric { padding: 2px 5px; }
+    body.slide-embed .metric-lbl { font-size: 8.2px; }
+    body.slide-embed .metric-val { font-size: 11px !important; line-height: 1.18; }
+    body.slide-embed .plot-wrap { padding: 3px 6px; }
+    body.slide-embed svg.main { max-height: 170px; width: 100%; margin: 0 auto; }
+    body.slide-embed .explain-box { margin-top: 4px; padding: 4px 7px; font-size: 9.5px; line-height: 1.24; }
+    body.slide-embed .explain-box .pm-row { gap: 8px; margin-top: 2px; font-size: 9.3px; line-height: 1.22; }
+
+    .intro { margin: 0 0 10px; color: var(--heading); font-size: 13px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; flex-wrap: wrap; }
+    .tab-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface);
+      color: var(--heading); font-weight: 600; font-size: 12.5px; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .grid { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 740px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .control { margin-bottom: 9px; }
+    .control label { display: flex; justify-content: space-between; font-size: 12.2px; font-weight: 600; color: var(--heading); margin-bottom: 3px; }
+    select { width: 100%; padding: 5px 7px; border: 1px solid var(--border); border-radius: 5px; background: #fff;
+      color: var(--heading); font-size: 12.3px; font-weight: 600; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .metric { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+    .metric-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric-val { font-size: 15px; font-weight: 700; color: var(--heading); }
+    .metric-val.amber { color: var(--amber); }
+    .metric-val.teal { color: var(--teal); }
+    .metric-val.warn { color: var(--warn); }
+    .plot-wrap { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+    svg { width: 100%; height: auto; display: block; }
+    .explain-box { margin-top: 9px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 7px; padding: 8px 11px; font-size: 12.2px; color: var(--heading); }
+    .explain-box .pm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 5px; font-size: 11.7px; color: var(--text); }
+    .pm-plus { color: var(--teal); font-weight: 700; }
+    .pm-minus { color: var(--amber); font-weight: 700; }
+    .note { margin-top: 8px; font-size: 11.4px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .code-wrap { background: #1c1f23; color: #e6edf3; border-radius: 8px; padding: 14px; max-height: 460px; overflow: auto;
+      font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.55; white-space: pre; }
+    .code-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+    .copy-btn { padding: 4px 10px; border: 1px solid var(--border); border-radius: 5px; background: #fff; color: var(--heading); cursor: pointer; font-size: 12px; font-weight: 600; }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+  </style>
+</head>
+<body>
+  <p class="intro"><strong>What is this about?</strong> Five regression methods approximate the same <strong>80 noisy training points</strong> of a sine curve: compare <strong>Train R²</strong> on the noisy points against <strong>True Test R²</strong> on sin(x).</p>
+
+  <div class="tabs">
+    <button id="tab-sin" class="tab-btn active" type="button">Noisy Sine Curve &amp; Models</button>
+    <button id="tab-code" class="tab-btn" type="button">Python / Marimo Code</button>
+  </div>
+
+  <!-- TAB 1: NOISY SINE MODEL COMPARISON -->
+  <div id="view-sin" class="grid">
+    <div class="panel">
+      <div class="control">
+        <label for="mdl"><span>Regression Method</span></label>
+        <select id="mdl">
+          <option value="linear">1. Linear Regression (Straight Line)</option>
+          <option value="poly" selected>2. Polynomial Regression + Ridge</option>
+          <option value="knn">3. k-NN Regressor (Neighbors)</option>
+          <option value="tree">4. Decision Tree Regressor</option>
+          <option value="svr">5. Support Vector Regression (SVR)</option>
+        </select>
+      </div>
+
+      <div id="ctrl-poly">
+        <div class="control">
+          <label for="deg"><span>Polynomial degree <em>d</em></span><span id="deg-val">4</span></label>
+          <input id="deg" type="range" min="1" max="12" step="1" value="4" />
+        </div>
+        <div class="control">
+          <label for="alpha"><span>Ridge penalty α (L2)</span><span id="alpha-val">0.10</span></label>
+          <input id="alpha" type="range" min="0" max="5" step="1" value="2" />
+        </div>
+      </div>
+
+      <div id="ctrl-knn" class="hidden">
+        <div class="control">
+          <label for="knn-k"><span>Number of neighbors <em>k</em></span><span id="knn-k-val">5</span></label>
+          <input id="knn-k" type="range" min="1" max="15" step="1" value="5" />
+        </div>
+        <div class="control">
+          <label for="knn-w"><span>Neighbor weighting</span></label>
+          <select id="knn-w">
+            <option value="uniform">Equal weights (uniform)</option>
+            <option value="distance" selected>Inverse distance (1/distance)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="ctrl-tree" class="hidden">
+        <div class="control">
+          <label for="depth"><span>Maximum tree depth</span><span id="depth-val">4</span></label>
+          <input id="depth" type="range" min="1" max="8" step="1" value="4" />
+        </div>
+      </div>
+
+      <div id="ctrl-svr" class="hidden">
+        <div class="control">
+          <label for="svr-eps"><span>Tube width ε (tolerance)</span><span id="svr-eps-val">0.10</span></label>
+          <input id="svr-eps" type="range" min="0.00" max="0.35" step="0.05" value="0.10" />
+        </div>
+        <div class="control">
+          <label for="svr-g"><span>Kernel sharpness γ (RBF, C = 4.0)</span><span id="svr-g-val">1.0</span></label>
+          <input id="svr-g" type="range" min="0" max="4" step="1" value="1" />
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="metric-lbl">Train R² (80 pts)</div><div id="s-r2tr" class="metric-val">–</div></div>
+        <div class="metric"><div class="metric-lbl">True Test R²</div><div id="s-r2te" class="metric-val teal">–</div></div>
+        <div class="metric"><div class="metric-lbl">Test RMSE</div><div id="s-rmse" class="metric-val">–</div></div>
+        <div class="metric"><div class="metric-lbl">Diagnosis</div><div id="s-diag" class="metric-val" style="font-size:12px;">–</div></div>
+      </div>
+      <p class="note"><strong>Tip:</strong> Try <em>k-NN (distance)</em> or <em>Polynomial d = 12, α = 0</em>: Train R² climbs while True Test R² drops because noise spikes get memorized!</p>
+    </div>
+
+    <div>
+      <div class="plot-wrap">
+        <svg class="main" id="chart-sin" viewBox="0 0 600 265" role="img" aria-label="Noisy sine curve with 80 training points, true curve sin(x), and learned model predictions"></svg>
+      </div>
+      <div id="sin-explain" class="explain-box"></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: PYTHON / MARIMO CODE -->
+  <div id="view-code" class="hidden">
+    <div class="code-bar">
+      <span>Full Marimo file: <code>notebooks/en/marimo/04_regression_sine_gradient.py</code></span>
+      <button id="copy-btn" class="copy-btn" type="button">Copy Code</button>
+    </div>
+    <div id="code-box" class="code-wrap">Loading Python code...</div>
+  </div>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('embed') === 'slide') document.body.classList.add('slide-embed');
+
+    // Exact 80 noisy sine training points from Dr. Jens Kohl's V06 notebook (RandomState(1))
+    const SINE_PTS = [[0.0006,-1.1493],[0.0914,0.0913],[0.0968,0.0967],[0.1369,0.1365],[0.1953,0.194],[0.2498,-0.1238],[0.2668,0.2637],[0.4252,0.4125],[0.4617,0.4455],[0.4917,0.4722],[0.5117,-0.2632],[0.5161,0.4935],[0.6501,0.6053],[0.6874,0.6345],[0.6964,0.6414],[0.7019,1.099],[0.7336,0.6696],[0.7338,0.6697],[0.8268,0.7357],[0.8492,0.7507],[0.9313,1.4926],[0.9905,0.8363],[1.0223,0.8533],[1.0581,0.8714],[1.3277,0.9706],[1.4022,-0.2018],[1.4389,0.9913],[1.4681,0.9947],[1.5117,0.9983],[1.5671,1.0],[1.5776,1.2157],[1.7278,0.9877],[1.7388,0.9859],[1.9838,0.9159],[1.9884,0.9141],[2.0703,-0.5167],[2.0709,0.8775],[2.0851,0.8706],[2.0865,0.8699],[2.096,0.8652],[2.1055,0.3701],[2.2395,0.7846],[2.4579,0.6317],[2.5744,0.5372],[2.6658,0.458],[2.6795,0.0808],[2.6941,0.4327],[2.7934,0.3412],[2.8706,0.2677],[2.9328,0.2073],[2.9465,1.3496],[3.319,-0.1765],[3.3523,-0.2092],[3.3942,-0.2499],[3.4261,-0.2807],[3.4325,-1.6353],[3.4594,-0.3125],[3.4616,-0.3146],[3.472,-0.3244],[3.4988,-0.3497],[3.6016,-0.2937],[3.63,-0.4692],[3.7408,-0.564],[3.7507,-0.5722],[3.7541,-0.5749],[3.9464,-0.9559],[4.0037,-0.7592],[4.037,-0.7804],[4.1731,-0.8581],[4.3819,-0.9459],[4.3906,-0.6731],[4.3907,-0.9487],[4.473,-0.9715],[4.517,-0.981],[4.543,-0.9857],[4.6375,-0.2083],[4.723,-0.9999],[4.7894,-0.997],[4.8413,-0.9917],[4.9443,-0.9732]];
+    const ALPHAS = [0, 0.01, 0.1, 0.5, 2.0, 8.0];
+    const NS = 'http://www.w3.org/2000/svg';
+    const fmt = (v, d = 2) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    function el(tag, attrs, parent, text) {
+      const e = document.createElementNS(NS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      if (text != null) e.textContent = text;
+      parent.appendChild(e);
+      return e;
+    }
+
+    function solveLinear(A, b) {
+      const n = b.length;
+      const M = A.map((row, i) => row.concat([b[i]]));
+      for (let col = 0; col < n; col++) {
+        let piv = col;
+        for (let r = col + 1; r < n; r++) if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+        const tmp = M[col]; M[col] = M[piv]; M[piv] = tmp;
+        const div = M[col][col] || 1e-12;
+        for (let c = col; c <= n; c++) M[col][c] /= div;
+        for (let r = 0; r < n; r++) if (r !== col) {
+          const f = M[r][col];
+          for (let c = col; c <= n; c++) M[r][c] -= f * M[col][c];
+        }
+      }
+      return M.map(row => row[n]);
+    }
+
+    const X_TR = SINE_PTS.map(p => p[0]);
+    const Y_TR = SINE_PTS.map(p => p[1]);
+    const X_GRID = Array.from({ length: 240 }, (_, i) => (5 * i) / 239);
+    const Y_TRUE = X_GRID.map(x => Math.sin(x));
+
+    function r2Score(yTrue, yPred) {
+      const my = yTrue.reduce((a, b) => a + b, 0) / yTrue.length;
+      let ssRes = 0, ssTot = 0;
+      for (let i = 0; i < yTrue.length; i++) {
+        ssRes += (yTrue[i] - yPred[i]) ** 2;
+        ssTot += (yTrue[i] - my) ** 2;
+      }
+      return 1 - ssRes / ssTot;
+    }
+
+    function fitPolyRidge(deg, alpha) {
+      const n = X_TR.length;
+      const xMean = X_TR.reduce((a, b) => a + b, 0) / n;
+      const xSd = Math.sqrt(X_TR.reduce((s, x) => s + (x - xMean) ** 2, 0) / n);
+      const rawFeats = x => {
+        const z = (x - xMean) / xSd;
+        const row = [];
+        let p = 1;
+        for (let j = 1; j <= deg; j++) { p *= z; row.push(p); }
+        return row;
+      };
+      const F = X_TR.map(rawFeats);
+      const fMean = [], fSd = [];
+      for (let j = 0; j < deg; j++) {
+        const m = F.reduce((s, r) => s + r[j], 0) / n;
+        const sd = Math.sqrt(F.reduce((s, r) => s + (r[j] - m) ** 2, 0) / n) || 1;
+        fMean.push(m); fSd.push(sd);
+      }
+      const Z = F.map(r => r.map((v, j) => (v - fMean[j]) / fSd[j]));
+      const yMean = Y_TR.reduce((a, b) => a + b, 0) / n;
+      const yc = Y_TR.map(y => y - yMean);
+      const A = Array.from({ length: deg }, (_, i) =>
+        Array.from({ length: deg }, (__, j) => {
+          let s = i === j ? Math.max(alpha, 1e-10) : 0;
+          for (let k = 0; k < n; k++) s += Z[k][i] * Z[k][j];
+          return s;
+        })
+      );
+      const rhs = Array.from({ length: deg }, (_, i) => Z.reduce((s, r, k) => s + r[i] * yc[k], 0));
+      const w = solveLinear(A, rhs);
+      return x => {
+        const rf = rawFeats(x);
+        let sum = yMean;
+        for (let j = 0; j < deg; j++) sum += w[j] * ((rf[j] - fMean[j]) / fSd[j]);
+        return sum;
+      };
+    }
+
+    function fitKNN(k, mode) {
+      return x => {
+        const dists = X_TR.map((xi, idx) => ({ d: Math.abs(x - xi), y: Y_TR[idx] }))
+          .sort((a, b) => a.d - b.d).slice(0, k);
+        if (mode === 'uniform') return dists.reduce((s, o) => s + o.y, 0) / k;
+        let num = 0, den = 0;
+        for (const o of dists) {
+          const w = 1 / Math.max(o.d, 1e-7);
+          num += w * o.y; den += w;
+        }
+        return num / den;
+      };
+    }
+
+    function buildCart(idxs, depth, maxDepth) {
+      const meanY = idxs.reduce((s, i) => s + Y_TR[i], 0) / idxs.length;
+      if (depth >= maxDepth || idxs.length <= 2) return { leaf: true, val: meanY };
+      let bestGain = 0, bestThr = null, bestL = null, bestR = null;
+      const baseSSE = idxs.reduce((s, i) => s + (Y_TR[i] - meanY) ** 2, 0);
+      for (let m = 0; m < idxs.length - 1; m++) {
+        const i1 = idxs[m], i2 = idxs[m + 1];
+        if (X_TR[i1] === X_TR[i2]) continue;
+        const thr = 0.5 * (X_TR[i1] + X_TR[i2]);
+        const L = idxs.slice(0, m + 1), R = idxs.slice(m + 1);
+        const mL = L.reduce((s, i) => s + Y_TR[i], 0) / L.length;
+        const mR = R.reduce((s, i) => s + Y_TR[i], 0) / R.length;
+        const sse = L.reduce((s, i) => s + (Y_TR[i] - mL) ** 2, 0) + R.reduce((s, i) => s + (Y_TR[i] - mR) ** 2, 0);
+        const gain = baseSSE - sse;
+        if (gain > bestGain) { bestGain = gain; bestThr = thr; bestL = L; bestR = R; }
+      }
+      if (!bestL) return { leaf: true, val: meanY };
+      return { leaf: false, thr: bestThr, left: buildCart(bestL, depth + 1, maxDepth), right: buildCart(bestR, depth + 1, maxDepth) };
+    }
+    function fitTree(maxDepth) {
+      const tree = buildCart(X_TR.map((_, i) => i), 0, maxDepth);
+      const predOne = (node, x) => node.leaf ? node.val : (x <= node.thr ? predOne(node.left, x) : predOne(node.right, x));
+      return x => predOne(tree, x);
+    }
+
+    const SVR_GAMMAS = [0.4, 1.0, 4.0, 25.0, 120.0];
+    function fitSVR(eps, gamma, C = 4.0) {
+      const n = X_TR.length;
+      const xm = X_TR.reduce((a, b) => a + b, 0) / n;
+      const xs = Math.sqrt(X_TR.reduce((s, x) => s + (x - xm) ** 2, 0) / n);
+      const Z = X_TR.map(x => (x - xm) / xs);
+      const K = Array.from({ length: n }, (_, i) =>
+        Array.from({ length: n }, (__, j) => Math.exp(-gamma * (Z[i] - Z[j]) ** 2))
+      );
+      const beta = new Array(n).fill(0);
+      let b = 0.15;
+      const f = new Array(n).fill(0);
+      for (let it = 0; it < 220; it++) {
+        for (let i = 0; i < n; i++) {
+          const r = (f[i] - beta[i]) + b - Y_TR[i];
+          let bNew = 0;
+          if (-r > eps) bNew = Math.min(C, -r - eps);
+          else if (-r < -eps) bNew = Math.max(-C, -r + eps);
+          const diff = bNew - beta[i];
+          if (Math.abs(diff) > 1e-8) {
+            beta[i] = bNew;
+            const Ki = K[i];
+            for (let k = 0; k < n; k++) f[k] += diff * Ki[k];
+          }
+        }
+        let sumB = 0, cntB = 0;
+        for (let i = 0; i < n; i++) {
+          const ab = Math.abs(beta[i]);
+          if (ab > 1e-5 && ab < C - 1e-5) {
+            sumB += Y_TR[i] - f[i] - (beta[i] > 0 ? eps : -eps);
+            cntB++;
+          }
+        }
+        if (cntB > 0) b = sumB / cntB;
+      }
+      return x => {
+        const z = (x - xm) / xs;
+        let s = b;
+        for (let i = 0; i < n; i++) if (beta[i] !== 0) s += beta[i] * Math.exp(-gamma * (z - Z[i]) ** 2);
+        return s;
+      };
+    }
+
+    const EXPLAIN = {
+      linear: {
+        how: '<strong>Linear Regression (OLS):</strong> Fits a single straight line ŷ = w·x + b via Least Squares.',
+        plus: 'Extremely fast, directly interpretable, and resistant to overfitting.',
+        minus: 'Too rigid for curved patterns like a sine wave (underfitting).'
+      },
+      poly: {
+        how: '<strong>Polynomial Regression + Ridge:</strong> Expands x with powers x², …, xᵈ and reins in large weights via α · Σ wⱼ².',
+        plus: 'Tracks the true sine curve smoothly at a moderate degree (d = 4).',
+        minus: 'Without regularization (α = 0), high degrees (d ≥ 10) oscillate wildly at the edges.'
+      },
+      knn: {
+        how: '<strong>k-NN Regressor:</strong> Finds the <em>k</em> closest training points along x and averages their y-values.',
+        plus: 'No functional form assumed; adapts locally right away.',
+        minus: 'With <em>1/distance</em>, the curve spikes through every outlier (Train R² = 1.00 illusion!); no extrapolation.'
+      },
+      tree: {
+        how: '<strong>Decision Tree:</strong> Splits the x-axis at thresholds into intervals with constant leaf averages (staircase steps).',
+        plus: 'Needs no feature scaling; captures abrupt jumps and interactions.',
+        minus: 'Blocky steps; memorizes individual noise spikes at high depth.'
+      },
+      svr: {
+        how: '<strong>Support Vector Regression (SVR, RBF kernel):</strong> Wraps an error-tolerant tube of width ±ε around a smooth kernel curve.',
+        plus: 'Ignores small noise inside the ε-tube and penalizes outliers outside only linearly (Test R² ≈ 0.99!).',
+        minus: 'Requires scaling; very sharp kernels (γ ≥ 25) still risk overfitting; slower on large tables.'
+      }
+    };
+
+    function updateSine() {
+      const kind = document.getElementById('mdl').value;
+      document.getElementById('ctrl-poly').classList.toggle('hidden', kind !== 'poly');
+      document.getElementById('ctrl-knn').classList.toggle('hidden', kind !== 'knn');
+      document.getElementById('ctrl-tree').classList.toggle('hidden', kind !== 'tree');
+      document.getElementById('ctrl-svr').classList.toggle('hidden', kind !== 'svr');
+
+      const deg = +document.getElementById('deg').value;
+      const alpha = ALPHAS[+document.getElementById('alpha').value];
+      const k = +document.getElementById('knn-k').value;
+      const kw = document.getElementById('knn-w').value;
+      const depth = +document.getElementById('depth').value;
+      const svrEps = +document.getElementById('svr-eps').value;
+      const svrGamma = SVR_GAMMAS[+document.getElementById('svr-g').value];
+
+      document.getElementById('deg-val').textContent = deg;
+      document.getElementById('alpha-val').textContent = fmt(alpha, 2);
+      document.getElementById('knn-k-val').textContent = k;
+      document.getElementById('depth-val').textContent = depth;
+      document.getElementById('svr-eps-val').textContent = fmt(svrEps, 2);
+      document.getElementById('svr-g-val').textContent = fmt(svrGamma, 1);
+
+      let predict;
+      if (kind === 'linear') predict = fitPolyRidge(1, 0);
+      else if (kind === 'poly') predict = fitPolyRidge(deg, alpha);
+      else if (kind === 'knn') predict = fitKNN(k, kw);
+      else if (kind === 'svr') predict = fitSVR(svrEps, svrGamma, 4.0);
+      else predict = fitTree(depth);
+
+      const predTr = X_TR.map(predict);
+      const predTe = X_GRID.map(predict);
+      const r2Tr = r2Score(Y_TR, predTr);
+      const r2Te = r2Score(Y_TRUE, predTe);
+      const rmse = Math.sqrt(Y_TRUE.reduce((s, y, i) => s + (y - predTe[i]) ** 2, 0) / Y_TRUE.length);
+
+      document.getElementById('s-r2tr').textContent = fmt(r2Tr, 2);
+      const r2TeEl = document.getElementById('s-r2te');
+      r2TeEl.textContent = fmt(r2Te, 2);
+      r2TeEl.className = 'metric-val ' + (r2Te >= 0.92 ? 'teal' : (r2Te < 0.72 ? 'warn' : 'amber'));
+      document.getElementById('s-rmse').textContent = fmt(rmse, 2);
+
+      const diagEl = document.getElementById('s-diag');
+      if (r2Te < 0.70 && r2Tr < 0.65) { diagEl.textContent = 'Underfitting'; diagEl.className = 'metric-val amber'; }
+      else if (r2Tr - r2Te > 0.06 || r2Tr > 0.87) { diagEl.textContent = 'Overfitting (noise!)'; diagEl.className = 'metric-val warn'; }
+      else { diagEl.textContent = 'Good generalization'; diagEl.className = 'metric-val teal'; }
+
+      const svg = document.getElementById('chart-sin');
+      svg.innerHTML = '';
+      const X0 = 44, X1 = 584, Y0 = 16, Y1 = 236;
+      const ax = x => X0 + (x / 5) * (X1 - X0);
+      const ay = y => Y1 - ((Math.max(-2.1, Math.min(2.1, y)) + 2.1) / 4.2) * (Y1 - Y0);
+
+      [0, 1, 2, 3, 4, 5].forEach(v => {
+        el('line', { x1: ax(v), x2: ax(v), y1: Y0, y2: Y1, stroke: '#e6e9ec' }, svg);
+        el('text', { x: ax(v), y: Y1 + 14, 'text-anchor': 'middle', 'font-size': 10, fill: '#7c8288' }, svg, v);
+      });
+      [-2, -1, 0, 1, 2].forEach(v => {
+        el('line', { x1: X0, x2: X1, y1: ay(v), y2: ay(v), stroke: v === 0 ? '#cbd2d9' : '#e6e9ec' }, svg);
+        el('text', { x: X0 - 6, y: ay(v) + 3, 'text-anchor': 'end', 'font-size': 10, fill: '#7c8288' }, svg, fmt(v, 0));
+      });
+      el('text', { x: (X0 + X1) / 2, y: 260, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#585c60' }, svg, 'Input feature x');
+      el('text', { x: 13, y: (Y0 + Y1) / 2, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#585c60', transform: `rotate(-90 13 ${(Y0 + Y1) / 2})` }, svg, 'Target y');
+
+      const truePts = X_GRID.map((x, i) => `${ax(x).toFixed(1)},${ay(Y_TRUE[i]).toFixed(1)}`).join(' ');
+      el('polyline', { points: truePts, fill: 'none', stroke: '#7c8288', 'stroke-width': 1.8, 'stroke-dasharray': '5,4' }, svg);
+
+      SINE_PTS.forEach(p => {
+        const noisy = Math.abs(p[1] - Math.sin(p[0])) > 0.25;
+        el('circle', { cx: ax(p[0]), cy: ay(p[1]), r: noisy ? 3.8 : 3.1, fill: noisy ? '#b8732a' : '#2c5f76', 'fill-opacity': noisy ? 0.9 : 0.72 }, svg);
+      });
+
+      const mdlCol = diagEl.textContent.startsWith('Over') ? '#c0483a' : (diagEl.textContent === 'Underfitting' ? '#2c5f76' : '#2c7a6b');
+      if (kind === 'svr' && svrEps > 0) {
+        const upPts = X_GRID.map((x, i) => `${ax(x).toFixed(1)},${ay(predTe[i] + svrEps).toFixed(1)}`);
+        const dnPts = X_GRID.map((x, i) => `${ax(x).toFixed(1)},${ay(predTe[i] - svrEps).toFixed(1)}`).reverse();
+        el('polygon', { points: upPts.concat(dnPts).join(' '), fill: mdlCol, 'fill-opacity': 0.14, stroke: mdlCol, 'stroke-opacity': 0.35, 'stroke-width': 1, 'stroke-dasharray': '3,3' }, svg);
+      }
+      const predPts = X_GRID.map((x, i) => `${ax(x).toFixed(1)},${ay(predTe[i]).toFixed(1)}`).join(' ');
+      el('polyline', { points: predPts, fill: 'none', stroke: mdlCol, 'stroke-width': 2.6 }, svg);
+
+      el('rect', { x: 368, y: 20, width: 210, height: 50, rx: 5, fill: '#ffffff', 'fill-opacity': 0.92, stroke: '#d8dce0' }, svg);
+      el('line', { x1: 376, x2: 396, y1: 32, y2: 32, stroke: '#7c8288', 'stroke-width': 1.8, 'stroke-dasharray': '4,3' }, svg);
+      el('text', { x: 402, y: 35, 'font-size': 9.8, fill: '#333537' }, svg, 'True function sin(x)');
+      el('circle', { cx: 386, cy: 46, r: 3.3, fill: '#2c5f76' }, svg);
+      el('circle', { cx: 393, cy: 46, r: 3.3, fill: '#b8732a' }, svg);
+      el('text', { x: 402, y: 49, 'font-size': 9.8, fill: '#333537' }, svg, '80 training points (with noise)');
+      el('line', { x1: 376, x2: 396, y1: 60, y2: 60, stroke: mdlCol, 'stroke-width': 2.5 }, svg);
+      el('text', { x: 402, y: 63, 'font-size': 9.8, fill: '#333537', 'font-weight': '600' }, svg, 'Model prediction ŷ(x)');
+
+      const ex = EXPLAIN[kind];
+      document.getElementById('sin-explain').innerHTML =
+        `<div>${ex.how}</div>` +
+        `<div class="pm-row"><div><span class="pm-plus">+</span> <strong>Strength:</strong> ${ex.plus}</div>` +
+        `<div><span class="pm-minus">−</span> <strong>Limitation:</strong> ${ex.minus}</div></div>`;
+    }
+
+    ['mdl', 'deg', 'alpha', 'knn-k', 'knn-w', 'depth', 'svr-eps', 'svr-g'].forEach(id =>
+      document.getElementById(id).addEventListener('input', updateSine)
+    );
+
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('code-box').textContent);
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Code'; }, 1500);
+      } catch {}
+    });
+
+    const tabs = [['tab-sin', 'view-sin'], ['tab-code', 'view-code']];
+    let codeLoaded = false;
+    tabs.forEach(([tid, vid]) => document.getElementById(tid).addEventListener('click', async () => {
+      tabs.forEach(([t, v]) => {
+        document.getElementById(t).classList.toggle('active', t === tid);
+        document.getElementById(v).classList.toggle('hidden', v !== vid);
+      });
+      if (tid === 'tab-code' && !codeLoaded) {
+        try {
+          const res = await fetch('../../../notebooks/en/marimo/04_regression_sine_gradient.py');
+          document.getElementById('code-box').textContent = res.ok ? await res.text() : '# Python file not found.';
+          codeLoaded = true;
+        } catch {
+          document.getElementById('code-box').textContent = '# Error loading Marimo file.';
+        }
+      }
+    }));
+
+    updateSine();
+  </script>
+</body>
+</html>

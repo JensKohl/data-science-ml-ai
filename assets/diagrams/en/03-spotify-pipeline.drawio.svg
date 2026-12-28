@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="980" height="300" rx="12" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="490" y="30" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e293b">Unsupervised Learning at Scale: Automated Music Recommendation Pipeline (Spotify Example)</text>
+
+  <!-- Step 1 -->
+  <rect x="20" y="52" width="215" height="194" rx="9" fill="#ffffff" stroke="#2c5f76" stroke-width="2"/>
+  <rect x="20" y="52" width="215" height="32" rx="9" fill="#2c5f76"/>
+  <text x="127" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">1. Implicit Raw Data</text>
+  <text x="32" y="102" font-size="12" font-weight="700" fill="#1e293b">Millions of User Playlists</text>
+  <text x="32" y="122" font-size="11" fill="#334155">• No manual genre tags</text>
+  <text x="32" y="140" font-size="11" fill="#334155">• Playlist = “sentence”,</text>
+  <text x="40" y="155" font-size="11" fill="#334155">song = “word”</text>
+  <text x="32" y="173" font-size="11" fill="#334155">• Track co-occurrence reflects</text>
+  <text x="40" y="188" font-size="11" fill="#334155">real listening behavior &amp; mood</text>
+  <rect x="32" y="210" width="191" height="24" rx="5" fill="#e6f0f5"/>
+  <text x="127" y="226" text-anchor="middle" font-size="10.6" font-weight="600" fill="#183848">&gt; 100M Songs (~570 Years)</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="235" y1="149" x2="255" y2="149" stroke="#2c5f76" stroke-width="2.2"/>
+  <polygon points="261,149 252,144 252,154" fill="#2c5f76"/>
+
+  <!-- Step 2 -->
+  <rect x="263" y="52" width="222" height="194" rx="9" fill="#ffffff" stroke="#3b6978" stroke-width="2"/>
+  <rect x="263" y="52" width="222" height="32" rx="9" fill="#3b6978"/>
+  <text x="374" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">2. Embeddings (Item2Vec)</text>
+  <text x="275" y="102" font-size="12" font-weight="700" fill="#1e293b">Learn 128-D Vector Space</text>
+  <text x="275" y="122" font-size="11" fill="#334155">• <tspan font-weight="700">Why 128-D?</tspan> Rich enough for</text>
+  <text x="283" y="137" font-size="11" fill="#334155">nuance, compact for ms search</text>
+  <text x="275" y="156" font-size="11" fill="#334155">• Similar playlist context</text>
+  <text x="283" y="171" font-size="11" fill="#334155">shows up as small vector</text>
+  <text x="283" y="186" font-size="11" fill="#334155">distance in space</text>
+  <rect x="275" y="210" width="198" height="24" rx="5" fill="#eaf2f5"/>
+  <text x="374" y="226" text-anchor="middle" font-size="10.6" font-weight="600" fill="#234857">Offline Training: Hours</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="485" y1="149" x2="505" y2="149" stroke="#2c5f76" stroke-width="2.2"/>
+  <polygon points="511,149 502,144 502,154" fill="#2c5f76"/>
+
+  <!-- Step 3 -->
+  <rect x="513" y="52" width="212" height="194" rx="9" fill="#ffffff" stroke="#2c7a6b" stroke-width="2"/>
+  <rect x="513" y="52" width="212" height="32" rx="9" fill="#2c7a6b"/>
+  <text x="619" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">3. K-Means Indexing</text>
+  <text x="525" y="102" font-size="12" font-weight="700" fill="#1e293b">Partition Vector Space</text>
+  <text x="525" y="122" font-size="11" fill="#334155">• Split catalog into thousands</text>
+  <text x="533" y="137" font-size="11" fill="#334155">of mood neighborhoods</text>
+  <text x="525" y="156" font-size="11" fill="#334155">• Avoids comparing against all</text>
+  <text x="533" y="171" font-size="11" fill="#334155">100M individual songs</text>
+  <rect x="525" y="210" width="188" height="24" rx="5" fill="#e6f4f1"/>
+  <text x="619" y="226" text-anchor="middle" font-size="10.6" font-weight="600" fill="#1c5348">Search Space &gt; 1,000× Smaller</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="725" y1="149" x2="745" y2="149" stroke="#2c5f76" stroke-width="2.2"/>
+  <polygon points="751,149 742,144 742,154" fill="#2c5f76"/>
+
+  <!-- Step 4 -->
+  <rect x="753" y="52" width="207" height="194" rx="9" fill="#ffffff" stroke="#52616b" stroke-width="2"/>
+  <rect x="753" y="52" width="207" height="32" rx="9" fill="#52616b"/>
+  <text x="856" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">4. Real-Time Retrieval</text>
+  <text x="765" y="102" font-size="11.5" font-weight="700" fill="#1e293b">Approximate Nearest Neighbors</text>
+  <text x="765" y="122" font-size="11" fill="#334155">• Nearest neighbors inside</text>
+  <text x="773" y="137" font-size="11" fill="#334155">the current song's cluster</text>
+  <text x="765" y="156" font-size="11" fill="#334155">• Solves cold start via early</text>
+  <text x="773" y="171" font-size="11" fill="#334155">playlist inclusions</text>
+  <rect x="765" y="210" width="183" height="24" rx="5" fill="#eceff2"/>
+  <text x="856" y="226" text-anchor="middle" font-size="10.6" font-weight="600" fill="#2c3740">Online Inference: &lt; 20 ms</text>
+
+  <!-- Bottom note -->
+  <text x="490" y="276" text-anchor="middle" font-size="11.4" fill="#475569">Bridge to Lecture 01 (Retrieval → Ranking): Embeddings &amp; K-Means retrieve the best candidates from 100M tracks in milliseconds.</text>
+</svg>

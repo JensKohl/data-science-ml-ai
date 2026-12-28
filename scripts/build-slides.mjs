@@ -285,6 +285,7 @@ function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntrie
     htmlLinks: false,
     slideLinks: true,
     bibEntries,
+    lang,
   });
 
   // Promote ### or #### heading (outside fenced code blocks!) to # title + optional ## subtitle,
@@ -359,15 +360,39 @@ function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntrie
   };
 }
 
-function buildRoadmapSlide(allLectures, currentId, footerText, totalPages, lecMeta, lang = 'de') {
+const EN_ROADMAP_TITLES = {
+  '01': 'Introduction & Overview',
+  '02': 'Data Science Fundamentals',
+  '03': 'Unsupervised Learning',
+  '04': 'Supervised Learning I: Regression',
+  '05': 'Supervised Learning II: Classification',
+  '06': 'Model Evaluation & Common Pitfalls',
+  '07': 'Neural Networks & Deep Learning Fundamentals',
+  '08': 'Computer Vision: CNNs, Data Augmentation & Transfer Learning',
+  '09': 'Explainable AI (XAI), Bias, Fairness & AI Regulation',
+  '10': 'Sequential Data, Transformers & How LLMs Are Built',
+  '11': 'Generative AI for Text and Images',
+  '12': 'Agentic AI',
+  '13': 'Reinforcement Learning',
+};
+
+function buildRoadmapSlide(allLectures, currentId, footerText, totalPages, lecMeta, lang = 'de', fallbackLectures = []) {
   const ui = SLIDE_UI[lang];
-  const weekly = allLectures
+  const activeById = new Map(allLectures.map((l) => [l.data.id, l]));
+  const source =
+    lang === 'en' && fallbackLectures.length > 0 ? fallbackLectures : allLectures;
+  const weekly = source
     .filter((l) => l.data.act <= 4)
     .sort((a, b) => a.data.order - b.data.order);
 
-  const items = weekly.map((l) =>
-    l.data.id === currentId ? `1. **${l.data.title}**` : `1. ${l.data.title}`
-  );
+  const items = weekly.map((l) => {
+    const active = activeById.get(l.data.id);
+    const title =
+      active?.data.title ||
+      (lang === 'en' ? EN_ROADMAP_TITLES[l.data.id] : null) ||
+      l.data.title;
+    return l.data.id === currentId ? `1. **${title}**` : `1. ${title}`;
+  });
 
   return {
     frontmatter: 'class: ml-roadmap',
@@ -394,10 +419,11 @@ function buildBibliographySlides(orderedKeys, bibEntries, footerText, startPageN
     .map((key, idx) => {
       const entry = bibEntries.get(key);
       if (!entry) return '';
-      const label = formatTooltipIEEE(entry);
+      const label = formatTooltipIEEE(entry, lang);
       const url = getEntryUrl(entry);
       const num = idx + 1;
-      const venue = entry.journal || entry.booktitle || entry.publisher || '';
+      const rawHowpub = (lang === 'en' && entry.howpublished_en) || entry.howpublished;
+      const venue = entry.journal || entry.booktitle || rawHowpub || entry.publisher || '';
       const venueSuffix = venue ? ` · <em>${venue}</em>` : '';
       const linked = url
         ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`
@@ -605,7 +631,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
         slug: lec.slug,
         counterpartSlideUrl,
       };
-      const roadmap = buildRoadmapSlide(allLectures, lec.data.id, footerText, totalPages, lecMeta, lang);
+      const roadmap = buildRoadmapSlide(allLectures, lec.data.id, footerText, totalPages, lecMeta, lang, lecturesByLang[otherLang]);
       const bodySlides = extracted.map((s, idx) =>
         formatSlide(s, footerText, idx + 3, totalPages, keyToNum, bibEntries, lecMeta, lang)
       );

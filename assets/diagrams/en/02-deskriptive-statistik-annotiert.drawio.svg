@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-labelledby="tdst ddst">
+  <title id="tdst">Annotated Right-Skewed Age Distribution with Location and Spread Metrics</title>
+  <desc id="ddst">Right-skewed age distribution (Titanic ages) with summary metrics plotted directly: Min (0.3), Q25 (20), Median (28), Mean (29.7), Q75 (38), Max (80), IQR (18), and Range (79.7).</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .hdr { font-family: 'DM Sans', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; fill: #23272b; }
+    .ax { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10.5px; fill: #585c60; }
+    .lbl-med { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11px; font-weight: 700; fill: #1f4d63; }
+    .lbl-mean { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11px; font-weight: 700; fill: #b8732a; }
+    .lbl-iqr { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10.5px; font-weight: 700; fill: #2c7a6b; }
+    .lbl-sub { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10px; fill: #585c60; }
+  </style>
+  <rect width="560" height="320" rx="8" class="bg"/>
+  <text x="22" y="24" class="hdr">Right-Skewed Age Distribution: All Metrics Directly in the Plot</text>
+
+  <!-- Plot area: x from 44 to 530 (age 0..85 -> scale 5.718 px/yr), y baseline 242 -->
+  <!-- IQR shaded band Q25=20 (x=158) to Q75=38 (x=261) -->
+  <rect x="158" y="48" width="103" height="194" fill="rgba(44,122,107,0.13)"/>
+  <line x1="158" y1="62" x2="261" y2="62" stroke="#2c7a6b" stroke-width="2"/>
+  <line x1="158" y1="57" x2="158" y2="67" stroke="#2c7a6b" stroke-width="2"/>
+  <line x1="261" y1="57" x2="261" y2="67" stroke="#2c7a6b" stroke-width="2"/>
+  <text x="209" y="54" text-anchor="middle" class="lbl-iqr">IQR = Q75 − Q25 (middle 50%)</text>
+
+  <!-- Density curve (right-skewed, peak around age 24 = x 181, tail to 80 = x 501) -->
+  <path d="M 46 242 C 56 232, 62 204, 72 206 C 84 208, 92 222, 108 202 C 132 164, 152 86, 178 78 C 204 74, 224 128, 255 162 C 292 198, 344 214, 412 232 C 456 239, 488 241, 504 242 Z" fill="rgba(44,95,118,0.22)"/>
+  <path d="M 46 242 C 56 232, 62 204, 72 206 C 84 208, 92 222, 108 202 C 132 164, 152 86, 178 78 C 204 74, 224 128, 255 162 C 292 198, 344 214, 412 232 C 456 239, 488 241, 504 242" fill="none" stroke="#2c5f76" stroke-width="2.5"/>
+
+  <!-- Mode marker at peak age ~24 (x=178) -->
+  <circle cx="178" cy="78" r="4.5" fill="#2c5f76"/>
+  <text x="172" y="75" text-anchor="end" class="lbl-sub" style="font-weight:700;fill:#2c5f76;">Mode (~24)</text>
+
+  <!-- Median line age=28 (x=204) -->
+  <line x1="204" y1="88" x2="204" y2="242" stroke="#1f4d63" stroke-width="2.4"/>
+  <text x="199" y="138" text-anchor="end" class="lbl-med">Median (28)</text>
+
+  <!-- Mean line age=29.7 (x=220 visual separation for clarity) -->
+  <line x1="220" y1="88" x2="220" y2="242" stroke="#b8732a" stroke-width="2.4" stroke-dasharray="5 3"/>
+  <text x="232" y="114" class="lbl-mean">Mean (29.7)</text>
+  <text x="232" y="128" class="lbl-sub">Mean &gt; Median → right-skewed!</text>
+
+  <!-- Right tail callout -->
+  <text x="355" y="192" class="lbl-sub" style="font-weight:600;fill:#8f5314;">Long right tail</text>
+  <text x="355" y="205" class="lbl-sub">pulls Mean &amp; Std (14.4) up</text>
+
+  <!-- Axes -->
+  <line x1="44" y1="242" x2="532" y2="242" stroke="#585c60" stroke-width="1.3"/>
+  <line x1="44" y1="44" x2="44" y2="242" stroke="#585c60" stroke-width="1.3"/>
+
+  <!-- Ticks -->
+  <text x="46" y="257" text-anchor="middle" class="ax" style="font-weight:700;">Min (0.3)</text>
+  <text x="158" y="257" text-anchor="middle" class="ax" style="fill:#2c7a6b;font-weight:700;">Q25 (20)</text>
+  <text x="261" y="257" text-anchor="middle" class="ax" style="fill:#2c7a6b;font-weight:700;">Q75 (38)</text>
+  <text x="387" y="257" text-anchor="middle" class="ax">60</text>
+  <text x="501" y="257" text-anchor="middle" class="ax" style="font-weight:700;">Max (80)</text>
+
+  <!-- Range bracket -->
+  <line x1="46" y1="274" x2="501" y2="274" stroke="#585c60" stroke-width="1.6"/>
+  <line x1="46" y1="269" x2="46" y2="279" stroke="#585c60" stroke-width="1.6"/>
+  <line x1="501" y1="269" x2="501" y2="279" stroke="#585c60" stroke-width="1.6"/>
+  <text x="273" y="290" text-anchor="middle" class="ax" style="font-weight:700;">Range = Max − Min = 79.7 years · Age in years</text>
+</svg>

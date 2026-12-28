@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import ConceptMap from './ConceptMap.astro';
 import Footer from './Footer.astro';
-import { getActs, getCourse, type Lang } from '../course.config';
+import { CHAPTER_TITLES_EN, getActs, getCourse, type Lang } from '../course.config';
 import {
   chapterUrl,
   donateUrl,
@@ -94,7 +94,7 @@ const grouped = acts
             entry: undefined,
             fallbackDe: deItem,
             id: deItem.data.id,
-            title: deItem.data.title,
+            title: CHAPTER_TITLES_EN[deItem.data.id] || deItem.data.title,
             leitfrage: deItem.data.leitfrage,
             status: 'translating' as const,
             hasSlides: deItem.data.hasSlides,
@@ -349,7 +349,7 @@ const grouped = acts
     </section>
 
     <!-- Acknowledgements, AI Transparency & Licenses -->
-    <section id="danksagung" class="mb-6 scroll-mt-20 p-6 md:p-8 rounded-xl bg-white dark:bg-[var(--color-dark-surface)] border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+    <section id={lang === 'en' ? 'acknowledgments' : 'danksagung'} class="mb-6 scroll-mt-20 p-6 md:p-8 rounded-xl bg-white dark:bg-[var(--color-dark-surface)] border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
       <div class="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] mb-1">
         {t.home.acknowledgements.eyebrow}
       </div>

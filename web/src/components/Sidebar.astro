@@ -1,5 +1,5 @@
 ---
-import { getActs, type Lang } from '../course.config';
+import { CHAPTER_TITLES_EN, getActs, type Lang } from '../course.config';
 import {
   chapterUrl,
   donateUrl,
@@ -10,21 +10,55 @@ import {
 
 interface Props {
   lectures: AnyLectureEntry[];
+  fallbackLectures?: AnyLectureEntry[];
   currentSlug: string;
   lang?: Lang;
 }
 
-const { lectures, currentSlug, lang = 'de' } = Astro.props;
+interface SidebarItem {
+  id: string;
+  title: string;
+  slug: string;
+  href: string;
+  isFallbackDe: boolean;
+}
+
+const { lectures, fallbackLectures, currentSlug, lang = 'de' } = Astro.props;
 const t = getStrings(lang);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const acts = getActs(lang);
 
+const activeById = new Map(lectures.map((l) => [l.data.id, l]));
+const catalogSource =
+  lang === 'en' && fallbackLectures && fallbackLectures.length > 0
+    ? fallbackLectures
+    : lectures;
+
 const grouped = acts
   .map((act) => ({
     ...act,
-    items: lectures
+    items: catalogSource
       .filter((l) => l.data.act === act.id)
-      .sort((a, b) => a.data.order - b.data.order),
+      .sort((a, b) => a.data.order - b.data.order)
+      .map((entry): SidebarItem => {
+        const translated = activeById.get(entry.data.id);
+        if (translated) {
+          return {
+            id: translated.data.id,
+            title: translated.data.title,
+            slug: translated.id,
+            href: chapterUrl(base, lang, translated.id),
+            isFallbackDe: false,
+          };
+        }
+        return {
+          id: entry.data.id,
+          title: CHAPTER_TITLES_EN[entry.data.id] || entry.data.title,
+          slug: entry.id,
+          href: chapterUrl(base, 'de', entry.id),
+          isFallbackDe: true,
+        };
+      }),
   }))
   .filter((g) => g.items.length > 0);
 
@@ -46,20 +80,28 @@ const isDonate = currentSlug === 'spenden' || currentSlug === 'donate';
         </summary>
         <ul class="space-y-1">
           {group.items.map((item) => {
-            const isActive = item.id === currentSlug;
+            const isActive = !item.isFallbackDe && item.slug === currentSlug;
             return (
               <li>
                 <a
-                  href={chapterUrl(base, lang, item.id)}
+                  href={item.href}
+                  title={item.isFallbackDe ? 'English translation in progress — opens German version' : undefined}
                   class:list={[
                     'flex items-baseline gap-2 px-2.5 py-1.5 rounded-md text-sm transition-colors',
                     isActive
                       ? 'bg-[var(--color-beige)] dark:bg-[var(--color-dark-surface)] text-[var(--color-terracotta)] font-semibold'
-                      : 'text-[var(--color-secondary)] dark:text-[#d2d0c6] hover:bg-[var(--color-beige)]/70 dark:hover:bg-[var(--color-dark-surface)]',
+                      : item.isFallbackDe
+                        ? 'text-[var(--color-muted)] hover:bg-[var(--color-beige)]/70 dark:hover:bg-[var(--color-dark-surface)]'
+                        : 'text-[var(--color-secondary)] dark:text-[#d2d0c6] hover:bg-[var(--color-beige)]/70 dark:hover:bg-[var(--color-dark-surface)]',
                   ]}
                 >
-                  <span class="font-mono text-xs text-[var(--color-muted)] shrink-0">{item.data.id}</span>
-                  <span class="leading-snug">{item.data.title}</span>
+                  <span class="font-mono text-xs text-[var(--color-muted)] shrink-0">{item.id}</span>
+                  <span class="leading-snug flex-1">{item.title}</span>
+                  {item.isFallbackDe && (
+                    <span class="font-mono text-[10px] px-1 py-0.5 rounded bg-[var(--color-beige)] dark:bg-[#2a2f34] text-[var(--color-muted)] shrink-0">
+                      DE
+                    </span>
+                  )}
                 </a>
               </li>
             );
@@ -119,20 +161,28 @@ const isDonate = currentSlug === 'spenden' || currentSlug === 'donate';
         </div>
         <ul class="space-y-1">
           {group.items.map((item) => {
-            const isActive = item.id === currentSlug;
+            const isActive = !item.isFallbackDe && item.slug === currentSlug;
             return (
               <li>
                 <a
-                  href={chapterUrl(base, lang, item.id)}
+                  href={item.href}
+                  title={item.isFallbackDe ? 'English translation in progress — opens German version' : undefined}
                   class:list={[
                     'flex items-baseline gap-2 px-2.5 py-2 rounded-md text-sm',
                     isActive
                       ? 'bg-[var(--color-beige)] dark:bg-[var(--color-dark-surface)] text-[var(--color-terracotta)] font-semibold'
-                      : 'text-[var(--color-secondary)] dark:text-[#d2d0c6]',
+                      : item.isFallbackDe
+                        ? 'text-[var(--color-muted)]'
+                        : 'text-[var(--color-secondary)] dark:text-[#d2d0c6]',
                   ]}
                 >
-                  <span class="font-mono text-xs text-[var(--color-muted)]">{item.data.id}</span>
-                  <span>{item.data.title}</span>
+                  <span class="font-mono text-xs text-[var(--color-muted)] shrink-0">{item.id}</span>
+                  <span class="flex-1">{item.title}</span>
+                  {item.isFallbackDe && (
+                    <span class="font-mono text-[10px] px-1 py-0.5 rounded bg-[var(--color-beige)] dark:bg-[#2a2f34] text-[var(--color-muted)] shrink-0">
+                      DE
+                    </span>
+                  )}
                 </a>
               </li>
             );
