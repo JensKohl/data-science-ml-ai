@@ -48,7 +48,7 @@ Figure 1 shows how the methods from the past three weeks and today's classifiers
 <div class="ml-card">
 <strong>Our Path Through the Map &amp; Two Poles on Tabular Data</strong>
 <ul>
-<li><strong>Course arc:</strong> No labels y (Lecture 03: Clustering &amp; PCA) → continuous number y (Lecture 04: Regression) → <strong>category y (today, Lecture 05: Classification)</strong>.</li>
+<li><strong>Course arc:</strong> No labels (Lecture 03: Unsupervised Learning, Clustering &amp; PCA) → y as continuous number (Lecture 04: Regression) → <strong>y as categorical value (today, Lecture 05: Classification)</strong>.</li>
 <li><strong>Two poles on tables:</strong> <em>Simple &amp; readable</em> (Logistic Regression, shallow tree) vs. <em>highest accuracy</em> (Random Forest, Gradient Boosting [@grinsztajn2022tabular]).</li>
 </ul>
 </div>
@@ -497,7 +497,7 @@ The algorithm clearly selects **Question A**. *(For a refresher on logarithm and
 
 What happens, however, if you let a single tree keep splitting without any stopping rule (`max_depth=None`)? Figure 8 shows the result on our **hospital dataset**: with every extra layer of questions, the tree carves out smaller bespoke leaves for individual training patients until its training accuracy hits **100.0%** at depth 20, while its test accuracy on unseen patients steadily drops from its peak at **depth 5 (73.9%)** all the way down to **66.1%**. A single decision tree therefore always needs a **complexity limit**, primarily through the maximum question depth `max_depth` or a minimum leaf size `min_samples_leaf`.
 
-:::slides-and-book{minutes="2.5" subtitle="Limit of a Single Tree" title="Why Too Many Questions Hurt a Single Tree (Overfitting)"}
+:::slides-and-book{minutes="2.5" subtitle="Limit of a Single Tree" title="When a Single Decision Tree Grows Too Deep (Overfitting)"}
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
 <img src="/figures/en/05-baum-tiefe-overfitting.png" class="ml-book-tall" alt="Training and test accuracy curves of a single decision tree across question depth max_depth from 1 to 20 with three zones: Too shallow (1 to 2), Good balance with best test result at 5 sequential questions (73.9%), and Too deep (from 7 questions onward) with memorization, where the red training curve climbs to 100.0% at depth 20 while the blue test curve drops to 66.1%" style="max-height:248px;width:auto;border-radius:6px;" />

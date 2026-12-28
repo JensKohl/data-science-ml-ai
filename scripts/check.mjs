@@ -148,6 +148,12 @@ function extractDecimalMetrics(content) {
     .replace(/<!--[\s\S]*?-->/g, '')
     // Ignore German DD.MM.YYYY calendar dates (localized to Month D, YYYY in EN)
     .replace(/\b\d{2}\.\d{2}\.\d{4}\b/g, '')
+    // Normalize HTML non-breaking spaces (e.g., 59,6&nbsp;%) so DE and EN percentages match
+    .replace(/&nbsp;/g, ' ')
+    // Normalize German compound percentages ("88,7-%-Baseline" -> "88,7%-Baseline")
+    .replace(/(\d)-%(?=-)/g, '$1%')
+    // Normalize German percentage-point abbreviation ("7,8 %-Pkt." -> "7,8 pp")
+    .replace(/\s*%-Pkt\.?/g, ' pp')
     // Normalize LaTeX thousands/decimal braces like 4{,}010{,}000 or 0{,}958
     .replace(/\{,\}/g, ',');
   const hits = cleaned.match(/\b\d+(?:[.,]\d+)+(?:\s*%)?/g) || [];
@@ -364,7 +370,7 @@ for (const lang of langsToAudit) {
     const bqLines = noCode.split(/\r?\n/).filter((l) => /^>\s+/.test(l) && !/^>\s*\*\*/.test(l) && !/^>\s*\*/.test(l));
     for (const bq of bqLines) {
       const quoteOnly = bq.replace(/^>\s+/, '').replace(/\([^)]*\[@[^)]*\)\s*$/, '');
-      const sentences = quoteOnly.split(/[.!?]+/).filter((s) => s.trim().length > 10);
+      const sentences = quoteOnly.split(/(?:(?<!\d)\.(?!\d)|[!?])+/).filter((s) => s.trim().length > 10);
       if (sentences.length > 2) {
         warnings.push(`${tag} Direct blockquote has >2 sentences (check §51 UrhG): "${bq.slice(0, 80)}..."`);
       }
