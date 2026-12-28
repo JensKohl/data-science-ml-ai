@@ -67,6 +67,18 @@ const isDonate = currentPath.includes('/spenden');
         {t.common.donate}
       </a>
 
+      <a
+        href={`${COURSE.repoUrl}/discussions`}
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Deutsch · English translation coming step by step (lectures/en/)"
+        class="hidden lg:inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-mono border border-[var(--color-border)] dark:border-[var(--color-dark-border)] text-[var(--color-muted)] hover:border-[var(--color-terracotta)] hover:text-[var(--color-charcoal)] dark:hover:text-[var(--color-cream)] transition-colors"
+      >
+        <span class="font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)]">DE</span>
+        <span aria-hidden="true">·</span>
+        <span>EN soon</span>
+      </a>
+
       <button
         id="search-open"
         type="button"

@@ -1,5 +1,7 @@
 # Data Science, Machine Learning & Künstliche Intelligenz (`data-science-ml-ai`)
 
+> **English edition coming step by step:** This open 13-week course (webbook, 90-minute Slidev decks, interactive browser labs & Python notebooks) is currently published in German (`lectures/de/`) and will be translated into English chapter by chapter under `lectures/en/`. Feedback and contributions are welcome via [GitHub Discussions](https://github.com/JensKohl/data-science-ml-ai/discussions).
+
 Offener, interdisziplinärer 13-Wochen-Kurs als **Webbook (ausführliches Vorlesungsskript)**, **interaktive 90-Minuten-Präsentationsfolien (Slidev, ohne PowerPoint oder Office)**, **interaktive Browser-Labore** und **reproduzierbare Python-Notebooks (`uv` + Google Colab)** aus einer einzigen Markdown-Quelle (**Single Source of Truth**).
 
 - **Webbook (GitHub Pages):** https://jenskohl.github.io/data-science-ml-ai/

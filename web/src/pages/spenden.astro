@@ -1,57 +1,13 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import GiscusWall from '../components/GiscusWall.astro';
 import Footer from '../components/Footer.astro';
-import { COURSE, buildGitHubEditUrl } from '../course.config';
+import { COURSE } from '../course.config';
 import { getStrings } from '../i18n/de';
 
 const t = getStrings(COURSE.language);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-
-function resolveRepoFile(filename: string): string {
-  const candidates = [
-    path.resolve(process.cwd(), '..', filename),
-    path.resolve(process.cwd(), filename),
-  ];
-  for (const p of candidates) {
-    if (fs.existsSync(p)) return p;
-  }
-  return candidates[0];
-}
-
-interface WallEntry {
-  date: string;
-  name: string;
-  org: string;
-  note: string;
-}
-
-const wallPath = resolveRepoFile('WALL_OF_GOOD.md');
-const rawWall = fs.existsSync(wallPath) ? fs.readFileSync(wallPath, 'utf8') : '';
-const wallNoComments = rawWall.replace(/<!--[\s\S]*?-->/g, '');
-const wallEntries: WallEntry[] = wallNoComments
-  .split(/\r?\n/)
-  .filter((line) => line.trim().startsWith('|'))
-  .slice(2) // skip table header and separator
-  .map((line) => {
-    const cells = line
-      .split('|')
-      .slice(1, -1)
-      .map((c) => c.trim());
-    if (cells.length < 3 || !cells[0]) return null;
-    return {
-      date: cells[0],
-      name: cells[1] || 'Anonym',
-      org: cells[2] || '',
-      note: cells[3] || '',
-    };
-  })
-  .filter((e): e is WallEntry => e !== null);
-
-const editWallUrl = buildGitHubEditUrl('WALL_OF_GOOD.md');
 ---
 
 <BaseLayout title={t.donate.title} description={t.donate.subtitle}>
@@ -120,70 +76,7 @@ const editWallUrl = buildGitHubEditUrl('WALL_OF_GOOD.md');
         </div>
       </section>
 
-      <!-- Wall of Good Table (backed by WALL_OF_GOOD.md via 1-click GitHub PR) -->
-      <section id="wall-of-good" class="scroll-mt-20 p-6 rounded-xl border border-[#2a7b4f]/35 bg-[#2a7b4f]/[0.04] dark:bg-[#2a7b4f]/[0.10] dark:border-[#6ee7a8]/25 font-sans">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-widest text-[#2a7b4f] dark:text-[#6ee7a8] mb-1">
-              Community · GitHub Pull Request
-            </div>
-            <h2 class="text-2xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3]">
-              {t.donate.wallTitle}
-            </h2>
-            <p class="text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] mt-1 max-w-2xl leading-relaxed">
-              {t.donate.wallSubtitle}
-            </p>
-            <p class="text-xs italic text-[var(--color-muted)] dark:text-[#b4bec6] mt-1.5 max-w-2xl leading-relaxed">
-              {t.donate.wallSubtitleEn}
-            </p>
-          </div>
-          <a
-            href={editWallUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="no-print shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#2a7b4f] hover:bg-[#21633f] text-white text-xs font-semibold transition-colors shadow-xs"
-          >
-            <span>{t.donate.wallAddButton}</span>
-          </a>
-        </div>
-
-        <div class="overflow-x-auto rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white dark:bg-[var(--color-dark-surface)]">
-          <table class="w-full border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-[var(--color-beige)]/70 dark:bg-[#24282c] text-left text-xs uppercase tracking-wider text-[var(--color-muted)]">
-                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">{t.donate.wallCols.date}</th>
-                <th class="py-2.5 px-3 font-semibold">{t.donate.wallCols.name}</th>
-                <th class="py-2.5 px-3 font-semibold">{t.donate.wallCols.org}</th>
-                <th class="py-2.5 px-3 font-semibold">{t.donate.wallCols.note}</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[var(--color-border)]/50 dark:divide-[var(--color-dark-border)]/70">
-              {wallEntries.length > 0 ? (
-                wallEntries.map((entry) => (
-                  <tr>
-                    <td class="py-2.5 px-3 font-mono text-xs text-[var(--color-muted)] whitespace-nowrap">{entry.date}</td>
-                    <td class="py-2.5 px-3 font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3]">{entry.name}</td>
-                    <td class="py-2.5 px-3 text-[var(--color-secondary)] dark:text-[#cfd5da]">{entry.org}</td>
-                    <td class="py-2.5 px-3 text-[var(--color-secondary)] dark:text-[#cfd5da]">{entry.note}</td>
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colspan="4" class="py-6 px-4 text-center text-sm text-[var(--color-muted)] italic">
-                    {t.donate.wallEmpty}
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        <p class="mt-3 text-xs text-[var(--color-muted)]">
-          Quelle: <code>WALL_OF_GOOD.md</code> im Repository. Neue Einträge werden per 1-Klick-Pull-Request vorgeschlagen und nach kurzer Prüfung gegen Spam direkt veröffentlicht.
-        </p>
-      </section>
-
-      <!-- Giscus Wall of Good (ready to activate via course.config.ts) -->
+      <!-- Single unified Wall of Good (Giscus / GitHub Discussions) -->
       <GiscusWall />
 
       <Footer />
