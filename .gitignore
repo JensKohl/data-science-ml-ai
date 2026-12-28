@@ -37,3 +37,4 @@ __pycache__/
 *.pyo
 .venv/
 wikimedia_cache/
+web/public/en/slides/
