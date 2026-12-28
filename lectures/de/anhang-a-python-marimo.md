@@ -12,12 +12,12 @@ status: "ready"
 
 ## Übersicht und Relevanz
 
-Für diesen Kurs benötigen Sie **keine Programmier-Vorkenntnisse**. Gleichzeitig hilft ein grundlegendes Leseverständnis von Python enorm, weil jede Vorlesung kurze Code-Beispiele, interaktive Browser-Labore und ausführbare Übungs-Notebooks mitbringt. Dieser Anhang dient als kompakter Schnellstart (~15 bis 20 Minuten Lesedauer) und als Nachschlagewerk über alle vier Akte hinweg:
+Für diesen Kurs benötigen Sie **keine Programmier-Vorkenntnisse**. Gleichzeitig hilft ein grundlegendes Leseverständnis von Python enorm, weil jede Vorlesung kurze Code-Beispiele, interaktive Browser-Labore und ausführbare Übungs-Notebooks mitbringt. Dieser Anhang dient als kompakter Schnellstart (~15 bis 20 Minuten Lesedauer) und als Nachschlagewerk über alle vier Kursteile hinweg (**Teil I** bis **Teil IV**):
 
-- **Teil 1 (Einstieg ohne Vorkenntnisse):** Die vier Arbeitsumgebungen im Kurs (Browser-Labore, Google Colab, Jupyter lokal und Marimo) sowie reproduzierbare Python-Umgebungen mit **`uv`**.
-- **Teil 2 (Python in 5 Minuten lesen):** Variablen, Listen, Dictionaries, Schleifen, Funktionen und *List Comprehensions* so knapp, daß Sie jedes Code-Snippet im Buch direkt verstehen.
-- **Teil 3 (Der Data-Science- & ML-Stack):** Die fünf Kernbibliotheken **NumPy**, **pandas**, **Matplotlib**, **scikit-learn** und **PyTorch** (mit kursweit einheitlicher 3-stufiger Gerätewahl `cuda → mps → cpu`).
-- **Teil 4 (Vertiefung & geprüfte Open-Access-Kurse):** Reproduzierbarkeit, typische Anfängerfallen und frei zugängliche Standardwerke.
+- **Abschnitt 1 (Einstieg ohne Vorkenntnisse):** Die vier Arbeitsumgebungen im Kurs (Browser-Labore, Google Colab, Jupyter lokal und Marimo) sowie reproduzierbare Python-Umgebungen mit **`uv`**.
+- **Abschnitt 2 (Python in 5 Minuten lesen):** Variablen, Listen, Dictionaries, Schleifen, Funktionen und *List Comprehensions* so knapp, daß Sie jedes Code-Snippet im Buch direkt verstehen.
+- **Abschnitt 3 (Der Data-Science- & ML-Stack):** Die fünf Kernbibliotheken **NumPy**, **pandas**, **Matplotlib**, **scikit-learn** und **PyTorch** (mit kursweit einheitlicher 3-stufiger Gerätewahl `cuda → mps → cpu`).
+- **Abschnitt 4 (Vertiefung & geprüfte Open-Access-Kurse):** Reproduzierbarkeit, typische Anfängerfallen und frei zugängliche Standardwerke.
 
 ---
 
@@ -27,10 +27,10 @@ Sie müssen nicht sofort alles lokal installieren. Wählen Sie einfach den Weg, 
 
 | Umgebung | Wann nutzen? | Installation nötig? | Kurs-Dateien |
 |---|---|---|---|
-| **Marimo im Webbook (WASM)** | Konzept-Slider, Visualisierungen, interaktive Labore direkt im Kapitel | **Nein** (läuft direkt im Browser) | Alle eingebetteten Labore (`VL 01–13`) |
-| **Google Colab** | Übungs- und Lösungs-Notebooks (`.ipynb`), auch mit kostenloser Cloud-GPU | **Nein** (nur Google-Konto im Browser) | `notebooks/exercises/*.ipynb` & `notebooks/solutions/*.ipynb` |
-| **Lokal mit `uv` + Jupyter** | Eigene Experimente, Datenschutz (lokale Daten), Projektarbeit, Agenten | Einmalig `uv` installieren (~2 Min) | Gesamt-Repository, `examples/` |
-| **Lokal mit `uvx marimo`** | Interaktive reaktive Python-Notebooks ohne versteckten Zellzustand | Einmalig `uv` installieren | `notebooks/marimo/*.py` |
+| **Marimo im Webbook (WebAssembly, WASM)** | Konzept-Slider, Visualisierungen, interaktive Labore direkt im Kapitel | **Nein** (läuft direkt im Browser) | Alle eingebetteten Labore (VL&nbsp;01–13) |
+| **Google Colab** | Übungs- und Lösungs-Notebooks (`.ipynb`), auch mit kostenlosem Cloud-Grafikprozessor (GPU) | **Nein** (nur Google-Konto im Browser) | `notebooks/exercises/*.ipynb` & `notebooks/solutions/*.ipynb` (VL&nbsp;02–13 & E1) |
+| **Lokal mit `uv` + Jupyter** | Eigene Experimente, Datenschutz (lokale Daten), Projektarbeit, Agenten | Einmalig `uv` installieren (~2&nbsp;Min.) | Gesamt-Repository, `examples/` |
+| **Lokal mit `uv run marimo`** | Interaktive reaktive Python-Notebooks ohne versteckten Zellzustand | Einmalig `uv` installieren | `notebooks/marimo/*.py` |
 
 ### Warum dieser Kurs `uv` statt roher Einzelinstallationen nutzt
 
@@ -68,13 +68,15 @@ uv sync
 # 2. Jupyter Lab für alle .ipynb-Notebooks starten
 uv run jupyter lab
 
-# 3. Oder ein interaktives Marimo-Labor lokal öffnen (ohne globale Installation)
-uvx marimo edit notebooks/marimo/06_schwellenwert_gewinnkurve.py
+# 3. Oder ein interaktives Marimo-Labor lokal in derselben Umgebung öffnen
+uv run marimo edit notebooks/marimo/06_schwellenwert_gewinnkurve.py
 
-# 4. Eigenständige Beispielprojekte (z. B. Research-Agent oder Tabular AutoResearch)
+# 4. Eigenständige Beispielprojekte (z. B. wiki_research_agent, tabular_autoresearch)
 cd examples/wiki_research_agent
 uv run agent.py --mock research "Wie reduzieren ReAct-Agenten Halluzinationen?"
 ```
+
+*(Hinweis: Für eigenständige Marimo-Dateien mit eingebetteten Abhängigkeiten außerhalb des Kurs-Repositories können Sie auch `uvx marimo edit --sandbox ...` nutzen; innerhalb des geklonten Kurses greift `uv run marimo edit ...` direkt auf alle per `uv sync` installierten Bibliotheken zu.)*
 
 ### Jupyter vs. Marimo: Warum Reaktivität Fehler vermeidet
 
@@ -104,13 +106,16 @@ def classify(probabilities: list[float], tau: float = 0.50) -> list[int]:
 
 # 4. Aufruf & formatierte Ausgabe (f-String)
 preds = classify(scores, tau=threshold)
-print(f"{model_name} (tau={threshold:.2f}): Vorhersagen = {preds}, FN-Kosten = {costs['FN']} EUR")
+print(
+    f"{model_name} (tau={threshold:.2f}): "
+    f"Vorhersagen = {preds}, FN-Kosten = {costs['FN']} EUR"
+)
 ```
 
 Achten Sie auf vier Details, die anfangs am häufigsten verwirren:
 
 1. **Einrückung ersetzt geschweifte Klammern:** Alles, was unter `def`, `if` oder `for` um vier Leerzeichen eingerückt steht, gehört zu diesem Block.
-2. **Null-basierte Indizierung:** Das erste Element einer Liste `scores` ist `scores[0]`, das letzte `scores[-1]`. Ein Ausschnitt (*Slice*) `scores[0:2]` enthält die Indizes `0` und `1` (der rechte Rand ist ausgeschlossen).
+2. **Null-basierte Indizierung:** Das erste Element einer Liste `scores` ist `scores[0]`, das letzte `scores[-1]`. Ein Ausschnitt (*Slice*) `scores[0:2]` enthält die Indizes 0 und 1 (der rechte Rand ist ausgeschlossen).
 3. **Schlüsselwort-Argumente:** Aufrufe wie `classify(scores, tau=0.30)` benennen Parameter explizit; das macht ML-Code (etwa `max_depth=5`, `random_state=42`) selbsterklärend.
 4. **Typ-Hinweise (`list[float]`, `-> list[int]`):** Sie dokumentieren, welche Daten hinein- und herausgehen, ohne die Ausführung zu verlangsamen.
 
@@ -143,7 +148,7 @@ Der Operator `@` steht in Python/NumPy/PyTorch für das **Skalarprodukt** bzw. d
 
 ### 3.2 pandas: Tabellarische Daten (DataFrames)
 
-Sobald Daten verschiedene Spaltentypen enthalten (Zahlen, Kategorien, Zeitstempel, Text), verwenden wir **pandas** [@vanderplas2016pdsh]. Eine Tabelle heißt `DataFrame`, eine einzelne Spalte `Series`:
+Sobald Daten verschiedene Spaltentypen enthalten (Zahlen, Kategorien, Zeitstempel, Text), verwenden wir **pandas** [@mckinney2010pandas; @vanderplas2016pdsh]. Eine Tabelle heißt `DataFrame`, eine einzelne Spalte `Series`:
 
 ```python
 import pandas as pd
@@ -164,7 +169,7 @@ Merken Sie sich für die Fehlerdiagnose vier Handgriffe: `df.head()` (erste 5 Ze
 
 ### 3.3 Matplotlib (und Seaborn): Klare Visualisierungen
 
-Für reproduzierbare Diagramme nutzen wir **Matplotlib** mit dem objektorientierten Muster `fig, ax = plt.subplots(...)`, weil Achsenbeschriftungen, Titel und mehrere Teilgrafiken damit sauber kontrollierbar bleiben:
+Für reproduzierbare Diagramme nutzen wir **Matplotlib** [@hunter2007matplotlib] mit dem objektorientierten Muster `fig, ax = plt.subplots(...)`, weil Achsenbeschriftungen, Titel und mehrere Teilgrafiken damit sauber kontrollierbar bleiben:
 
 ```python
 import matplotlib.pyplot as plt
@@ -180,7 +185,7 @@ fig.tight_layout()
 plt.show()
 ```
 
-### 3.4 scikit-learn: Einheitliches API und lecksichere Pipelines
+### 3.4 scikit-learn: Einheitliche Programmierschnittstelle (API) und lecksichere Pipelines
 
 Die Stärke von **scikit-learn** [@pedregosa2011sklearn] liegt in genau **drei Methoden**, die für fast jedes klassische ML-Verfahren aus [Vorlesung 03](/03-unueberwachtes-lernen/) bis [06](/06-modell-evaluation/) identisch bleiben:
 
@@ -206,13 +211,21 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 # 2. Spaltenspezifische Vorverarbeitung in einer Pipeline kapseln
+num_pipe = Pipeline([
+    ("imp", SimpleImputer(strategy="median")),
+    ("sc", StandardScaler()),
+])
+cat_pipe = Pipeline([
+    ("imp", SimpleImputer(strategy="most_frequent")),
+    ("ohe", OneHotEncoder(handle_unknown="ignore")),
+])
 preprocessor = ColumnTransformer([
-    ("num", Pipeline([("imp", SimpleImputer(strategy="median")), ("sc", StandardScaler())]), ["pclass", "age", "fare"]),
-    ("cat", Pipeline([("imp", SimpleImputer(strategy="most_frequent")), ("ohe", OneHotEncoder(handle_unknown="ignore"))]), ["sex"]),
+    ("num", num_pipe, ["pclass", "age", "fare"]),
+    ("cat", cat_pipe, ["sex"]),
 ])
 pipe = Pipeline([("pre", preprocessor), ("clf", LogisticRegression(max_iter=1000))])
 
-# 3. Fit NUR auf X_train; Testdaten laufen automatisch durch exakt dieselbe Transformation
+# 3. Fit NUR auf X_train; Testdaten durchlaufen exakt dieselbe Transformation
 pipe.fit(X_train, y_train)
 test_probs = pipe.predict_proba(X_test)[:, 1]
 ```
@@ -264,7 +277,7 @@ with torch.no_grad():
 :::vertiefung{title="Die fünf häufigsten Python- & ML-Fehlerquellen (und ihre Sofort-Diagnose)"}
 1. **Zufallszahlen nicht fixiert:** Ohne `random_state=42` (scikit-learn), `np.random.default_rng(42)` (NumPy) oder `torch.manual_seed(42)` ändert sich Ihr Ergebnis bei jedem Lauf. Fixieren Sie Seeds am Anfang jedes Notebooks, aber prüfen Sie wichtige Ergebnisse idealerweise trotzdem über mehrere Seeds (*Seed-Varianz*, vgl. [Vorlesung 13](/13-reinforcement-learning/)).
 2. **`SettingWithCopyWarning` in pandas:** Wenn Sie eine Teilmenge `sub = df[df["pclass"] == 1]` weiterbearbeiten, arbeiten Sie möglicherweise auf einer unsicheren Ansicht statt einer Kopie. Nutzen Sie immer explizit `.copy()` (`sub = df[df["pclass"] == 1].copy()`).
-3. **`Shape Mismatch` (`(N,)` vs. `(N, 1)`):** `scikit-learn` erwartet Merkmale `X` als 2D-Matrix `(n_samples, n_features)`, die Zielvariable `y` jedoch meist als 1D-Vektor `(n_samples,)`. Doppelte eckige Klammern `df[["age"]]` liefern 2D; einfache Klammern `df["age"]` liefern 1D.
+3. ***Shape Mismatch* (`(N,)` vs. `(N, 1)`):** `scikit-learn` erwartet Merkmale `X` als 2D-Matrix `(n_samples, n_features)`, die Zielvariable `y` jedoch meist als 1D-Vektor `(n_samples,)`. Doppelte eckige Klammern `df[["age"]]` liefern 2D; einfache Klammern `df["age"]` liefern 1D.
 4. **Vergessenes `optimizer.zero_grad()` oder `model.eval()` in PyTorch:** Ohne `zero_grad()` addiert PyTorch Gradienten über alle Batches auf; ohne `model.eval()` bleibt Dropout während der Test-Auswertung aktiv und verfälscht Ihre Metriken.
 5. **Doppeltes Softmax vor `nn.CrossEntropyLoss()`:** `CrossEntropyLoss` erwartet rohe Logits und wendet intern numerisch stabiles `log_softmax` an. Ein zusätzliches `nn.Softmax()` am Modellende verschlechtert das Training erheblich.
 :::

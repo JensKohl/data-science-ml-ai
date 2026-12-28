@@ -18,6 +18,7 @@ from __future__ import annotations
 from pathlib import Path
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
+from matplotlib.ticker import FuncFormatter
 import numpy as np
 import pandas as pd
 
@@ -207,15 +208,15 @@ def make_e1_titanic_eda() -> None:
 
 
 def make_e2_otel_waterfall() -> None:
-    fig, ax = plt.subplots(figsize=(11.5, 5.0))
+    fig, ax = plt.subplots(figsize=(12.2, 5.1))
     spans = [
         ("agent.research (Root-Span)", 0.00, 4.82, PETROL, "4,82 s | 2.967 Tok | OK"),
         ("  1. gen_ai.chat (Planung)", 0.05, 0.84, SLATE, "0,84 s | TTFT 0,21 s | 580→42 Tok"),
         ("  2. gen_ai.execute_tool (search_openalex)", 0.91, 0.62, CYAN, "0,62 s | UNTRUSTED_TEXT"),
         ("  3. gen_ai.chat (Synthese + Wiki-Write)", 1.56, 1.74, SLATE, "1,74 s | 1.420→310 Tok"),
-        ("  4. guardrail.citation_audit (Code-Check)", 3.31, 0.04, VIOLET, "0,04 s | 0 Tok | PASS"),
-        ("  5. subagent.verifier (isolierter Kontext)", 3.37, 1.41, GREEN, "1,41 s | 520→95 Tok | BELEGT"),
-        ("      5a. gen_ai.execute_tool (verify_doi)", 3.72, 0.46, CYAN, "0,46 s | DOI 200 OK"),
+        ("  4. subagent.verifier (isolierter Kontext)", 3.31, 1.47, GREEN, "1,47 s | 520→95 Tok | BELEGT"),
+        ("      4a. guardrail.citation_audit (Code)", 3.32, 0.04, VIOLET, "0,04 s | 0 Tok | PASS"),
+        ("      4b. execute_tool (verify_doi_openalex)", 3.72, 0.46, CYAN, "0,46 s | DOI 200 OK"),
     ]
     y_pos = np.arange(len(spans))[::-1]
     for y, (label, start, dur, color, meta) in zip(y_pos, spans):
@@ -233,7 +234,7 @@ def make_e2_otel_waterfall() -> None:
         )
 
     ax.set_yticks(y_pos)
-    ax.set_yticklabels([s[0] for s in spans], fontsize=9.0, family="monospace", color=DARK)
+    ax.set_yticklabels([s[0] for s in spans], fontsize=8.8, family="monospace", color=DARK)
     ax.set_xlim(0, 7.6)
     ax.set_xticks([0, 1, 2, 3, 4, 5])
     ax.set_xticklabels(["0 s", "1 s", "2 s", "3 s", "4 s", "5 s"], fontsize=9.0)
@@ -305,7 +306,7 @@ def make_f01_recursive_depth() -> None:
     draw_arrow(ax, (4.3, 1.85), (4.3, 3.75), color=PETROL)
     # Loop arrow on right
     draw_arrow(ax, (7.05, 5.55), (7.05, 4.25), color=VIOLET, lw=2.0, rad=-0.95)
-    ax.text(8.55, 4.9, "r Schleifen\n(z. B. r=2\noder r=32)", ha="center", va="center", fontsize=8.1, color=VIOLET, fontweight="bold")
+    ax.text(8.72, 4.9, "r Schleifen\n(z. B. r=2\noder r=32)", ha="center", va="center", fontsize=8.1, color=VIOLET, fontweight="bold")
     draw_box(ax, 1.6, 7.8, 5.4, 1.1, "Nächstes Token (Ausgabe)", fc="#dcfce7", ec=GREEN, fontsize=8.5, bold=True)
     draw_arrow(ax, (4.3, 6.05), (4.3, 7.75), color=GREEN)
     ax.text(5.0, 0.05, "Trade-off: kompakt & tief, aber schwer prüfbar", ha="center", fontsize=8.0, color=MUTED, style="italic")
@@ -341,13 +342,13 @@ def make_f02_causal_ml() -> None:
 
     # Right: Double / Debiased ML (DML)
     ax = axes[1]
-    ax.set_title("B) Double / Debiased ML (Chernozhukov et al., 2018)", fontsize=10.2, fontweight="bold", color=DARK, pad=8)
-    draw_box(ax, 3.2, 8.0, 3.6, 1.2, "Störfaktoren Z\n(hohe Dimension)", fc="#f1f5f9", ec=SLATE, fontsize=8.5, bold=True)
-    draw_box(ax, 0.5, 5.2, 4.0, 1.4, "ML-Modell 1 (Cross-Fit)\nschätzt Behandlung T̂(Z)", fc="#e6f2f7", ec=PETROL, fontsize=8.3)
-    draw_box(ax, 5.5, 5.2, 4.0, 1.4, "ML-Modell 2 (Cross-Fit)\nschätzt Ergebnis Ŷ(Z)", fc="#e6f2f7", ec=PETROL, fontsize=8.3)
-    draw_box(ax, 0.5, 2.7, 4.0, 1.3, "Residuum T̃ = T - T̂(Z)\n(Z herausgerechnet)", fc="#ede9fe", ec=VIOLET, fontsize=8.3)
-    draw_box(ax, 5.5, 2.7, 4.0, 1.3, "Residuum Ỹ = Y - Ŷ(Z)\n(Z herausgerechnet)", fc="#ede9fe", ec=VIOLET, fontsize=8.3)
-    draw_box(ax, 1.8, 0.5, 6.4, 1.2, "Regression von Ỹ auf T̃  →  unverzerrter Effekt θ̂", fc="#dcfce7", ec=GREEN, fontsize=8.6, bold=True)
+    ax.set_title("B) Double / Debiased Machine Learning (DML)", fontsize=10.2, fontweight="bold", color=DARK, pad=8)
+    draw_box(ax, 3.2, 8.0, 3.6, 1.2, "Störfaktoren $Z$\n(hohe Dimension)", fc="#f1f5f9", ec=SLATE, fontsize=8.5, bold=True)
+    draw_box(ax, 0.5, 5.2, 4.0, 1.4, "ML-Modell 1 (Cross-Fit)\nschätzt Behandlung " + r"$\hat{T}(Z)$", fc="#e6f2f7", ec=PETROL, fontsize=8.3)
+    draw_box(ax, 5.5, 5.2, 4.0, 1.4, "ML-Modell 2 (Cross-Fit)\nschätzt Ergebnis " + r"$\hat{Y}(Z)$", fc="#e6f2f7", ec=PETROL, fontsize=8.3)
+    draw_box(ax, 0.5, 2.7, 4.0, 1.3, r"Residuum $\tilde{T} = T - \hat{T}(Z)$" + "\n($Z$ herausgerechnet)", fc="#ede9fe", ec=VIOLET, fontsize=8.3)
+    draw_box(ax, 5.5, 2.7, 4.0, 1.3, r"Residuum $\tilde{Y} = Y - \hat{Y}(Z)$" + "\n($Z$ herausgerechnet)", fc="#ede9fe", ec=VIOLET, fontsize=8.3)
+    draw_box(ax, 1.6, 0.5, 6.8, 1.2, r"Regression von $\tilde{Y}$ auf $\tilde{T}$  $\rightarrow$  unverzerrter Effekt $\hat{\theta}$", fc="#dcfce7", ec=GREEN, fontsize=8.5, bold=True)
 
     draw_arrow(ax, (4.3, 7.95), (2.6, 6.65), color=SLATE)
     draw_arrow(ax, (5.7, 7.95), (7.4, 6.65), color=SLATE)
@@ -366,7 +367,7 @@ def make_f03_world_models() -> None:
     ax.set_ylim(0, 10.4)
     ax.axis("off")
     ax.set_title(
-        "World Models: Pixel-Rekonstruktion vs. Latente Vorhersage (PMAX 1993 → JEPA / V-JEPA 2) & paralleler VLA-Pfad",
+        "World Models: Pixel-Rekonstruktion vs. Latente Vorhersage (PMAX → JEPA / V-JEPA 2) & paralleler VLA-Pfad",
         fontsize=10.4,
         fontweight="bold",
         color=DARK,
@@ -387,7 +388,7 @@ def make_f03_world_models() -> None:
     ax.plot([0.2, 13.9], [7.25, 7.25], color=BORDER, linestyle="--", linewidth=1.0)
 
     # Middle lane: PMAX / JEPA Latent Space -> MPC Planner
-    ax.text(0.2, 6.65, "2) Vorhersage im abstrakten Repräsentationsraum (Schmidhuber & Prelinger PMAX 1993 → JEPA / V-JEPA 2)", fontsize=9.3, fontweight="bold", color=PETROL)
+    ax.text(0.2, 6.65, "2) Vorhersage im abstrakten Repräsentationsraum (PMAX → JEPA / V-JEPA 2)", fontsize=9.3, fontweight="bold", color=PETROL)
     draw_box(ax, 0.2, 4.85, 2.0, 1.2, "Kontext $x_t$\n(Kamera/Video)", fc="#f1f5f9", ec=PETROL, fontsize=8.2)
     draw_box(ax, 2.75, 4.85, 1.95, 1.2, "Encoder $E_x$\n" + r"$\rightarrow s_t$", fc="#e6f2f7", ec=PETROL, fontsize=8.4, bold=True)
     draw_box(ax, 5.25, 4.85, 2.45, 1.2, "Latent-Prädiktor\n" + r"$P(s_t, a_t) \rightarrow \hat{s}_{t+\Delta}$", fc="#ede9fe", ec=VIOLET, fontsize=8.2, bold=True)
@@ -443,7 +444,7 @@ def make_f04_mech_interp_oversight() -> None:
     draw_arrow(ax, (7.4, 5.05), (5.0, 3.55), color=VIOLET)
     draw_arrow(ax, (3.05, 2.9), (3.7, 2.9), color=PETROL, lw=1.8)
     draw_arrow(ax, (6.3, 2.9), (6.95, 2.9), color=GREEN, lw=1.8)
-    ax.text(5.0, 0.7, "Schaltkreis-Nachweis (Lindsey et al., 2025):\nGezieltes Eingreifen auf „Texas“ ändert die Ausgabe vorhersagbar.", ha="center", fontsize=8.0, color=MUTED, style="italic")
+    ax.text(5.0, 0.7, "Kausaler Schaltkreis-Nachweis:\nGezieltes Eingreifen auf „Texas“ ändert die Ausgabe vorhersagbar.", ha="center", fontsize=8.0, color=MUTED, style="italic")
 
     # Right: Weak-to-Strong schematic curve (explicitly labeled as illustration)
     ax = axes[1]
@@ -470,13 +471,14 @@ def make_f04_mech_interp_oversight() -> None:
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=8.6)
     ax.set_xlim(0.8, 4.92)
-    ax.set_ylim(0.45, 1.02)
+    ax.set_ylim(0.48, 1.02)
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda val, _: f"{val:.1f}".replace(".", ",")))
     ax.set_ylabel("Aufgabengüte (schematisch, zur Illustration)", fontsize=9.0, color=DARK)
-    ax.set_title("B) Scalable Oversight: Weak-to-Strong (nach Burns et al., 2023)", fontsize=9.8, fontweight="bold", color=DARK, pad=8)
+    ax.set_title("B) Scalable Oversight: Weak-to-Strong Generalization", fontsize=9.8, fontweight="bold", color=DARK, pad=8)
     ax.grid(True, linestyle="--", alpha=0.4, color=BORDER)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(loc="lower right", fontsize=7.6, frameon=True, facecolor="white", edgecolor=BORDER)
+    ax.legend(loc="upper left", fontsize=7.6, frameon=True, facecolor="white", edgecolor=BORDER)
 
     fig.tight_layout()
     save_all(fig, "anhang-f-04-mech-interp-oversight.png")

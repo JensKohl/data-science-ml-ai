@@ -14,16 +14,16 @@ status: "ready"
 
 Ein funktionierender Agenten-Prototyp auf dem eigenen Laptop entsteht heute an einem Nachmittag. Der Schritt in den **produktiven Dauerbetrieb** ist jedoch eine ganz andere Disziplin: Dort entscheiden nicht clevere Prompts, sondern **Architektur-Stufen, die richtige Betriebsform (Cloud vs. Self-Hosting), harte Sicherheitsgrenzen, belastbare Evals (`pass^k`) und durchgängige Observability**.
 
-Dieses Fallbeispiel nimmt den vollständig lauffähigen Open-Source-Agenten aus unserem Kurs-Repository, **`examples/wiki_research_agent/`** (4 Python-Dateien + `AGENTS.md`, 0 externe Bibliotheken, startbar mit `uv`), und zeigt Schritt für Schritt, wie er zu einem belastbaren Produktivsystem reift. Alle Empfehlungen in diesem Kapitel sind gezielt gegen sechs maßgebliche **Standardwerke und Industriestandards** abgeglichen:
+Dieses Fallbeispiel nimmt den vollständig lauffähigen Open-Source-Agenten aus unserem Kurs-Repository, **`examples/wiki_research_agent/`** (Case Study I aus [Vorlesung 12](/12-agentic-ai/): 4 Python-Dateien + `AGENTS.md`, 0 externe Bibliotheken, startbar mit `uv`), und zeigt Schritt für Schritt, wie er zu einem belastbaren Produktivsystem reift. Alle Empfehlungen in diesem Kapitel sind gezielt gegen sechs maßgebliche **Standardwerke und Industriestandards** abgeglichen:
 
 | Referenzwerk / Industriestandard | Geprüfte Leitprinzipien in diesem Kapitel |
 |---|---|
-| **Chip Huyen: *AI Engineering* (2025)** [@huyen2025aiengineering] | 8 schrittweise Ausbaustufen (plus moderne Agentic-Erweiterung Stufe 9), Model Gateway, Caching, Input-/Output-Guardrails, Feedback-Loop (*Data Flywheel*) |
-| **Anthropic Engineering (2024–2026)** [@anthropic2024agents; @anthropic2025context; @anthropic2026evals] | *Praxis-Eskalationsleiter* (Workflow vor autonomem Agenten), Kontext-Isolation gegen *Context Rot*, *Golden Path*, `pass@k` vs. `pass^k`, deterministische Grader + kalibrierte Richter-LLMs |
-| **Strukturelles Testen von Agenten (Kohl et al., 2026)** [@kohl2026structural; @cohn2010agile] | Test-Automatisierungspyramide aus dem Software Engineering (Unit → Integration → End-to-End, *Fail-Fast*), **OpenTelemetry-Traces**, **LLM-Mocking** & Trace-Assertions in CI/CD |
-| **OWASP Top 10 for LLM Applications** [@owasp2025llm] & **Willison / Beurer-Kellner et al.** [@willison2025trifecta; @beurerkellner2025patterns] | Schutz gegen `LLM01` (*Prompt Injection*), `LLM02` (*Sensitive Information Disclosure*) und `LLM06` (*Excessive Agency*); Aufbrechen des *Lethal Trifecta* |
+| **Chip Huyen: *AI Engineering*** [@huyen2025aiengineering] | 8 schrittweise Ausbaustufen (plus moderne Agentic-Erweiterung Stufe 9), Model Gateway, Caching, Input-/Output-Guardrails, Feedback-Loop (*Data Flywheel*) |
+| **Anthropic Engineering** [@anthropic2024agents; @anthropic2025context; @anthropic2026evals] | *Praxis-Eskalationsleiter* (Workflow vor autonomem Agenten), Kontext-Isolation gegen *Context Rot*, *Golden Path*, `pass@k` vs. `pass^k`, deterministische Grader + kalibrierte Richter-LLMs |
+| **Strukturelles Testen von Agenten (Kohl et al.)** [@kohl2026structural; @cohn2010agile] | Test-Automatisierungspyramide aus dem Software Engineering (Unit → Integration → End-to-End, *Fail-Fast*), **OpenTelemetry-Traces**, **LLM-Mocking** & Trace-Assertions in *Continuous Integration / Continuous Delivery (CI/CD)* |
+| **OWASP Top 10 for LLM Applications** [@owasp2025llm] & **Willison / Beurer-Kellner et al.** [@willison2025trifecta; @beurerkellner2025patterns] | Schutz gegen OWASP LLM01 (*Prompt Injection*), LLM02 (*Sensitive Information Disclosure*) und LLM06 (*Excessive Agency*); Aufbrechen des *Lethal Trifecta* |
 | **OpenTelemetry GenAI Semantic Conventions** [@otel2025genai] | Herstellerneutrale Trace-/Span-Hierarchie (`gen_ai.chat`, `gen_ai.execute_tool`), Token-, Kosten- und Latenz-Telemetrie |
-| **vLLM / PagedAttention (Kwon et al., SOSP 2023)** [@kwon2023pagedattention] | Saubere Trennung zwischen lokalem 1-Nutzer-Betrieb (Ollama) und skaliertem Multi-User-GPU-Serving (*Continuous Batching* & *PagedAttention*) |
+| **vLLM / PagedAttention (Kwon et al.)** [@kwon2023pagedattention] | Saubere Trennung zwischen lokalem 1-Nutzer-Betrieb (Ollama) und skaliertem Multi-User-GPU-Serving (*Continuous Batching* & *PagedAttention*) |
 
 An den entscheidenden Praxis-Nahtstellen (Guardrails, Evals und manipulationssichere Evaluatoren) verknüpfen wir direkt auf den **Career Coach** [@kohl2026careercoach] sowie auf **`examples/tabular_autoresearch/`** aus [Vorlesung 12](/12-agentic-ai/).
 
@@ -38,15 +38,15 @@ An den entscheidenden Praxis-Nahtstellen (Guardrails, Evals und manipulationssic
 
 ## 1. Ausgangsbasis: `examples/wiki_research_agent/`
 
-Bevor man ein System produktionsreif ausbaut, muß jede Verantwortlichkeit sauber getrennt sein. `examples/wiki_research_agent/` implementiert Andrej Karpathys `AGENTS.md`-LLM-Wiki-Muster [@karpathy2026llmwiki] in fünf schlanken Modulen:
+Bevor man ein System produktionsreif ausbaut, muß jede Verantwortlichkeit sauber getrennt sein. `examples/wiki_research_agent/` implementiert Andrej Karpathys `AGENTS.md`-LLM-Wiki-Muster [@karpathy2026llmwiki] in fünf schlanken Dateien (`AGENTS.md` + vier Python-Module):
 
 | Datei | Verantwortung im Prototyp | Zentrale Produktions-Eigenschaft |
 |---|---|---|
 | **`AGENTS.md`** | Verhaltens- und Wiki-Schema (`raw/`, `wiki/sources/`, `concepts/`, `entities/`, `answers/`, `index.md`, `log.md`, `Ingest`/`Query`/`Lint`, Widerspruchs-Regel) | Versionierbare, menschenlesbare Spezifikation ohne Framework-Lock-in |
-| **`llm.py`** | Modellanbieterunabhängiger OpenAI-kompatibler HTTP-Client (Cloud-Endpunkte, Ollama mit `num_ctx`, LM Studio, `--mock`) mit Retry-Backoff bei `429/5xx` | Portabilität zwischen Cloud-API und lokalem Modell ohne Codeänderung |
-| **`tools.py`** | 11 Werkzeuge (10 für den Hauptagenten + `verify_doi_openalex` exklusiv für den Verifier: OpenAlex, arXiv, Wikipedia, Datei-IO, Graph-Prüfung), Pfad-Sandbox (`safe_path`), unveränderliches `raw/`, `<<<UNTRUSTED_TEXT>>>`-Kapselung | Deterministische Grenzen & Daten-/Instruktionstrennung |
+| **`llm.py`** | Modellanbieterunabhängiger OpenAI-kompatibler HTTP-Client (Cloud-Endpunkte, Ollama mit `num_ctx`, LM Studio, `--mock`) mit Retry-Backoff bei HTTP 429/5xx | Portabilität zwischen Cloud-API und lokalem Modell ohne Codeänderung |
+| **`tools.py`** | 11 Werkzeuge (10 für den Hauptagenten + `verify_doi_openalex` exklusiv für den Verifier: OpenAlex, arXiv, Wikipedia, Datei-Ein-/Ausgabe, Graph-Prüfung), Pfad-Sandbox (`safe_path`), unveränderliches `raw/`, `<<<UNTRUSTED_TEXT>>>`-Kapselung | Deterministische Grenzen & Daten-/Instruktionstrennung |
 | **`verifier.py`** | Isolierter Literatur-Prüf-Subagent mit leerem Gedächtnis, reinen Leserechten (`VERIFIER_TOOLS`) und deterministischem Vorab-Check (`deterministic_citation_audit`) | *Least Privilege* & Kontext-Isolation gegen Halluzinationen (*Mata v. Avianca* [@mata2023avianca]) |
-| **`agent.py`** | ReAct-Schleife [@yao2023react] mit festem `max_steps`-Limit, JSONL-Trace-Protokoll (`traces/*.jsonl`) und vier CLI-Befehlen (`research`, `ingest`, `query`, `lint`) | Kostenbremse & strukturierte Grund-Protokollierung |
+| **`agent.py`** | ReAct-Schleife [@yao2023react] mit festem `max_steps`-Limit, JSON-Lines-Trace-Protokoll (JSONL, `traces/*.jsonl`) und vier Kommandozeilen-Befehlen (CLI: `research`, `ingest`, `query`, `lint`) | Kostenbremse & strukturierte Grund-Protokollierung |
 
 ---
 
@@ -62,9 +62,9 @@ Chip Huyen beschreibt in *AI Engineering* [@huyen2025aiengineering] (vgl. den in
 |---|---|---|
 | **1. Einfachste Architektur (Basis-LLM)** | `AGENTS.md` + strukturierte Nutzeraufgabe über OpenAI-kompatibles `llm.py` | Prompt-Versionierung im Repo, erzwungene JSON-Ausgabeschemata (*Structured Outputs* [@willard2023guided]) |
 | **2. Erweiterung des Kontexts (*Read-only*)** | Agentische Index-Suche (`wiki/index.md` → `read_file` / `search_wiki`) auf unveränderlichem `raw/` | Hybrid-Suche (BM25 + Vektor-Index + Reranker) ab tausenden Dokumenten ([Vorlesung 11](/11-generative-ai-praxis/)) |
-| **3. Input- & Output-Guardrails (+ Scoring)** | `mark_untrusted()` (`<<<UNTRUSTED_TEXT>>>` + Injection-Muster-Warnung), `deterministic_citation_audit()` | Vorgeschalteter **Input-Guardrail** (PII-Redaktion, Jailbreak-Filter) und nachgeschalteter **Output-Guardrail** + *Human-in-the-Loop* |
-| **4. Model Gateway & Model Routing** | Trennung `LLM_MODEL` vs. günstigeres `VERIFIER_MODEL`, Retry-Backoff bei `429/5xx` | Zentrales **Model Gateway** (Intent-Routing, Fallback-Provider, API-Key-Verwaltung, Kostenkontingente pro Team) |
-| **5. Zwei-Stufen-Caching (Response + Retrieval)** | Noch nicht umgesetzt | **Prompt Caching** (KV-Cache gegen quadratische $\propto k^2$-Kosten) + Exact/Semantic Response- & Retrieval-Cache |
+| **3. Input- & Output-Guardrails (+ Scoring)** | `mark_untrusted()` (`<<<UNTRUSTED_TEXT>>>` + Injection-Muster-Warnung), `deterministic_citation_audit()` | Vorgeschalteter **Input-Guardrail** (Redaktion personenbezogener Daten / PII, *Personally Identifiable Information*, Jailbreak-Filter) und nachgeschalteter **Output-Guardrail** + *Human-in-the-Loop* |
+| **4. Model Gateway & Model Routing** | Trennung `LLM_MODEL` vs. günstigeres `VERIFIER_MODEL`, Retry-Backoff bei HTTP 429/5xx | Zentrales **Model Gateway** (Intent-Routing, Fallback-Provider, API-Key-Verwaltung, Kostenkontingente pro Team) |
+| **5. Zwei-Stufen-Caching (Response + Retrieval)** | Noch nicht umgesetzt | **Prompt Caching** (Key-Value- bzw. KV-Cache gegen quadratische $\propto k^2$-Kosten) + Exact/Semantic Response- & Retrieval-Cache |
 | **6. Agentische Fähigkeiten (*Write Actions* & ReAct)** | ReAct-Schleife mit `@tool`-Registry, `safe_path`-Sandbox, schreibgeschütztem `raw/`, `max_steps` | Strikte Trennung *Read-only* vor Input-Guardrail vs. *Write Actions* hinter Output-Guardrail, Idempotenz-Schlüssel |
 | **7. Monitoring, Logging & Observability** | Jede Ausführung schreibt einen strukturierten Trace nach `traces/*.jsonl` | **OpenTelemetry** (*GenAI Semantic Conventions* [@otel2025genai]) mit zentralem Dashboard, Latenz-/Kosten-Alarmen und PII-Redaktion (Abschnitt 6) |
 | **8. User-Feedback & Data Flywheel** | `check_wiki_graph` (Orphans/defekte Links) + manuelle Korrektur | Explizites & implizites Nutzerfeedback speist kontinuierlich neue Gold-Testfälle (**Data Flywheel**) |
@@ -78,12 +78,12 @@ In der Praxis begegnet man häufig dem Mißverständnis, Datenschutz erzwinge au
 
 | Betriebsmodell | Typische Plattformen / Stack | Datenschutz & Compliance | Skalierung & Betriebsaufwand | Wann ist es die richtige Wahl? |
 |---|---|---|---|---|
-| **Weg A: Managed Cloud-KI-Plattformen** *(Standard für Unternehmen)* | **AWS Bedrock** (`eu-central-1`), **Google Cloud Vertex AI** (`europe-west3`), **Azure AI Foundry** (EU) | Sehr hoch bei sauberem Vertrag: **EU-Datenresidenz**, *Zero Data Retention* (kein Training auf Kundendaten), Private VPC, DSGVO-AVV, ISO/SOC2 | **Elastisches Autoscaling** für tausende parallele Nutzer; 0 GPU-Wartung, Bezahlung nach Token-Nutzung | **Standardwahl für fast alle Produktiv-Teams**, die hohe Qualität, Spitzenlasten und geringen Infra-Aufwand brauchen |
-| **Weg B: 100 % lokales Self-Hosting (Einzelplatz)** | **Ollama**, **LM Studio** auf eigenem Laptop / Workstation | **Maximal (100 % lokal):** kein Byte verläßt das Gerät; 0 € API-Kosten; offline nutzbar | **Nur für 1 Nutzer (oder wenige parallele Anfragen)**; begrenzt durch Laptop-RAM/VRAM | Persönliche Daten (Lebenslauf, Seminararbeit), Lehre, lokale Entwicklung & vertrauliche Einzel-Analysen |
+| **Weg A: Managed Cloud-KI-Plattformen** *(Standard für Unternehmen)* | **AWS Bedrock** (`eu-central-1`), **Google Cloud Vertex AI** (`europe-west3`), **Azure AI Foundry** (EU) | Sehr hoch bei sauberem Vertrag: **EU-Datenresidenz**, *Zero Data Retention* (kein Training auf Kundendaten), isoliertes Firmennetz (*Private VPC*), DSGVO-Auftragsverarbeitungsvertrag (AVV), ISO/SOC2 | **Elastisches Autoscaling** für tausende parallele Nutzer; 0 GPU-Wartung, Bezahlung nach Token-Nutzung | **Standardwahl für fast alle Produktiv-Teams**, die hohe Qualität, Spitzenlasten und geringen Infrastrukturaufwand brauchen |
+| **Weg B: 100&nbsp;% lokales Self-Hosting (Einzelplatz)** | **Ollama**, **LM Studio** auf eigenem Laptop / Workstation | **Maximal (100&nbsp;% lokal):** kein Byte verläßt das Gerät; 0&nbsp;€ API-Kosten; offline nutzbar | **Nur für 1 Nutzer (oder wenige parallele Anfragen)**; begrenzt durch Laptop-RAM bzw. Grafikspeicher (VRAM) | Persönliche Daten (Lebenslauf, Seminararbeit), Lehre, lokale Entwicklung & vertrauliche Einzel-Analysen |
 | **Weg C: Dediziertes Enterprise-Self-Hosting (Cluster)** | **vLLM** (*PagedAttention* [@kwon2023pagedattention]) oder **SGLang** auf eigenem GPU-Cluster / Kubernetes | Volle physische Datenhoheit im eigenen Rechenzentrum (On-Premise / Air-Gapped) | Tausende Nutzer möglich durch **Continuous Batching** & Multi-GPU-Replikas, aber **hoher MLOps-Aufwand & Fixkosten** | Nur bei striktem Cloud-Verbot (Verschlußsachen, streng regulierte Kliniken/Behörden) oder sehr hohem, konstantem 24/7-Volumen |
 
 **Warum ein einzelner Laptop mit Ollama nicht für tausende Nutzer taugt:**
-Auf einem einzelnen Rechner verarbeitet Ollama Anfragen weitgehend seriell oder mit sehr begrenzter Parallelität; schon bei zehn gleichzeitigen Nutzern steigt die Wartezeit rapide an, und der KV-Cache füllt den gesamten Grafikspeicher. Produktives Self-Hosting at Scale erfordert deshalb spezialisierte Inferenz-Engines wie **vLLM** (Kwon et al., SOSP 2023 [@kwon2023pagedattention]), die den KV-Cache wie virtuellen Arbeitsspeicher in kleine Seiten zerlegen (**PagedAttention**, praktisch kein Verschnitt) und Anfragen dynamisch auf Token-Ebene bündeln (**Continuous Batching**, 2–4× höherer Durchsatz). Wenn Ihr Unternehmen kein dediziertes GPU-Infrastruktur-Team betreiben möchte und rechtlich eine zertifizierte EU-Cloud zulässig ist, ist **Weg A (AWS Bedrock / Google Cloud Vertex AI in einer EU-Region)** fast immer deutlich schneller, zuverlässiger und günstiger als Weg C.
+Auf einem einzelnen Rechner verarbeitet Ollama Anfragen weitgehend seriell oder mit sehr begrenzter Parallelität; schon bei zehn gleichzeitigen Nutzern steigt die Wartezeit rapide an, und der KV-Cache füllt den gesamten Grafikspeicher. Produktives Self-Hosting at Scale erfordert deshalb spezialisierte Inferenz-Engines wie **vLLM** (Kwon et al. [@kwon2023pagedattention]), die den KV-Cache wie virtuellen Arbeitsspeicher in kleine Seiten zerlegen (**PagedAttention**, praktisch kein Verschnitt) und Anfragen dynamisch auf Token-Ebene bündeln (**Continuous Batching**, 2–4× höherer Durchsatz). Wenn Ihr Unternehmen kein dediziertes GPU-Infrastruktur-Team betreiben möchte und rechtlich eine zertifizierte EU-Cloud zulässig ist, ist **Weg A (AWS Bedrock / Google Cloud Vertex AI in einer EU-Region)** fast immer deutlich schneller, zuverlässiger und günstiger als Weg C.
 
 ### Praktischer Schnellstart für Weg B (100 % lokal auf Ihrem Rechner)
 
@@ -116,7 +116,7 @@ LLM_TIMEOUT=300
 
 ## 4. Agenten-Sicherheit: *Lethal Trifecta* & OWASP-Risiken aufbrechen
 
-Sowohl die **OWASP Top 10 for LLM Applications** (insbesondere `LLM01 Prompt Injection`, `LLM02 Sensitive Information Disclosure` und `LLM06 Excessive Agency` [@owasp2025llm]) als auch Simon Willisons **Lethal Trifecta** [@willison2025trifecta] benennen dasselbe strukturelle Kernrisiko: Sobald ein Agent gleichzeitig **(1) Zugriff auf private Daten**, **(2) Kontakt mit unvertrauenswürdigen externen Inhalten** und **(3) die Fähigkeit zu externen Schreib- oder Kommunikationsaktionen** besitzt, kann eine versteckte **indirekte Prompt Injection** in einer Webseite oder E-Mail das System kapern [@beurerkellner2025patterns].
+Sowohl die **OWASP Top 10 for LLM Applications** (insbesondere LLM01 *Prompt Injection*, LLM02 *Sensitive Information Disclosure* und LLM06 *Excessive Agency* [@owasp2025llm]) als auch Simon Willisons **Lethal Trifecta** [@willison2025trifecta] benennen dasselbe strukturelle Kernrisiko: Sobald ein Agent gleichzeitig **(1) Zugriff auf private Daten**, **(2) Kontakt mit unvertrauenswürdigen externen Inhalten** und **(3) die Fähigkeit zu externen Schreib- oder Kommunikationsaktionen** besitzt, kann eine versteckte **indirekte Prompt Injection** in einer Webseite oder E-Mail das System kapern [@beurerkellner2025patterns].
 
 Wie schützt `examples/wiki_research_agent/` gegen dieses Dreieck?
 1. **Säule 1 (Quellen-Integrität & Least Privilege):** `save_raw_source()` weigert sich, bestehende Dateien in `raw/` zu überschreiben; `verifier.py` erhält ausschließlich Lese-Tools.
@@ -137,7 +137,7 @@ Im begleitenden Lehr-Repository **Career Coach** (`JensKohl/UseCase_LLMAgent_Tea
 
 In vielen Projekten werden Agenten sofort als Black-Box auf Akzeptanz-Ebene (End-to-End-Evals mit echtem LLM) geprüft. Das ist langsam, teuer und erschwert bei Fehlschlägen die Ursachenanalyse. Analog zum klassischen Software Engineering zeigen **Kohl et al.** [@kohl2026structural], daß die **Test-Automatisierungspyramide aus dem Software Engineering** (Cohn [@cohn2010agile]) mit **„Fail-Fast“-Strategie** direkt auf LLM-Agenten übertragbar ist (Abbildung 2): Höhere, teurere Schichten laufen in CI/CD erst dann, wenn alle unteren Schichten bestanden sind:
 
-![Test-Automatisierungspyramide für LLM-basierte Agenten (Original-Abbildung Fig. 2 aus Kohl et al., 2026)](/figures/anhang-e2-kohl-test-pyramid.png)
+![Test-Automatisierungspyramide für LLM-basierte Agenten (Original-Abbildung Fig. 2 aus Kohl et al.)](/figures/anhang-e2-kohl-test-pyramid.png)
 
 *Abbildung 2: Test-Automatisierungspyramide für LLM-basierte Agenten (Original-Abbildung Fig. 2 aus Kohl et al. [@kohl2026structural], in Anlehnung an Cohn [@cohn2010agile]; Wiedergabe zu Lehr- und Belegzwecken, § 51 UrhG).*
 
@@ -179,7 +179,7 @@ Der herstellerneutrale Industriestandard **OpenTelemetry (OTel)** mit seinen **G
 
 ![OpenTelemetry Trace-Waterfall eines Agenten-Laufs](/figures/anhang-e2-otel-trace-waterfall.png)
 
-*Abbildung 3: Beispielhafte OpenTelemetry-Trace-Waterfall-Ansicht eines vollständigen `wiki_research_agent`-Laufs (zur Illustration). Jeder Balken entspricht einem Span mit eigener Latenz, Token-Bilanz und Guardrail-Status; Engpässe, Schleifen und Sub-Agenten werden sofort sichtbar. Eigene Darstellung nach den OpenTelemetry GenAI Semantic Conventions [@otel2025genai].*
+*Abbildung 3: Beispielhafte OpenTelemetry-Trace-Waterfall-Ansicht eines vollständigen `wiki_research_agent`-Laufs (zur Illustration). Jeder Balken entspricht einem Span mit eigener Latenz (inklusive *Time to First Token*, TTFT), Token-Bilanz und Guardrail-Status; Engpässe, Schleifen und der isolierte Verifier-Sub-Agent samt deterministischem Vorab-Check und DOI-Prüfung (`verify_doi_openalex`) werden sofort sichtbar. Eigene Darstellung nach den OpenTelemetry GenAI Semantic Conventions [@otel2025genai].*
 
 ### 6.2 Konkretes Mapping: `traces/*.jsonl` → OpenTelemetry-Attribute
 
@@ -198,9 +198,9 @@ In `examples/wiki_research_agent/agent.py` schreibt der Prototyp bereits alle Ei
 
 Für ein produktives Monitoring-Dashboard genügen keine bloßen Server-CPU-Werte. Überwachen Sie vier fachlich getrennte Signalgruppen:
 
-1. **Latenz & Nutzererlebnis:** Trennen Sie **TTFT (*Time to First Token*, z. B. `< 1 s`)** bei Streaming-Antworten von der **Gesamt-Latenz (`p50`, `p95`, `p99`)**. Im Agenten-Betrieb bestimmen oft externe Tool-APIs oder mehrfache LLM-Runden `p95`, nicht die reine Token-Geschwindigkeit.
+1. **Latenz & Nutzererlebnis:** Trennen Sie **TTFT (*Time to First Token*, z. B. < 1 s)** bei Streaming-Antworten von der **Gesamt-Latenz (p50, p95, p99)**. Im Agenten-Betrieb bestimmen oft externe Tool-APIs oder mehrfache LLM-Runden p95, nicht die reine Token-Geschwindigkeit.
 2. **Kosten & Token-Ökonomie:** Verfolgen Sie **Kosten je erfolgreichem Auftrag** (nicht nur je Einzel-Call!), durchschnittliche Schrittzahl $k$, Input-/Output-Verhältnis sowie die **Prompt-Cache-Hit-Rate**. Ein unbemerkter Bug, der den System-Prompt dynamisch verändert (z. B. ein Sekunden-Zeitstempel ganz oben), zerstört den gesamten KV-Cache und vervielfacht die Rechnung über Nacht.
-3. **Technische Zuverlässigkeit:** Messen Sie **Tool-Fehlerraten** (HTTP `429/5xx`, Timeouts), **Schema-/JSON-Parse-Fehler** bei Tool-Argumenten und den Anteil der Läufe, die wegen `max_steps` abgebrochen wurden.
+3. **Technische Zuverlässigkeit:** Messen Sie **Tool-Fehlerraten** (HTTP 429/5xx, Timeouts), **Schema-/JSON-Parse-Fehler** bei Tool-Argumenten und den Anteil der Läufe, die wegen `max_steps` abgebrochen wurden.
 4. **Qualität, Sicherheit & Drift:** Erfassen Sie **Guardrail-Auslösungen** (blockierte Prompt Injections, PII-Treffer, verhinderte Schreibaktionen), die **Verifier-Ablehnungsquote**, explizites Nutzerfeedback (Daumen hoch/runter, Korrekturen) sowie **Online-Stichproben-Evals** (z. B. 5 % aller Live-Traces werden asynchron durch den kalibrierten Eval-Prozeß geprüft, um stillen *Model Drift* nach einem Anbieter-Update frühzeitig zu erkennen).
 
 ### 6.4 Praktische Instrumentierung & Datenschutz-Warnung für Traces
@@ -217,7 +217,13 @@ EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 def redact_pii(text: str) -> str:
     return EMAIL_RE.sub("[REDACTED_EMAIL]", text)
 
-def build_otel_llm_span(model: str, provider: str, usage: dict, start_ts: float, finish_reason: str) -> dict:
+def build_otel_llm_span(
+    model: str,
+    provider: str,
+    usage: dict,
+    start_ts: float,
+    finish_reason: str,
+) -> dict:
     """Erzeugt ein OTel-kompatibles Attribut-Paket für einen gen_ai.chat-Span."""
     return {
         "span_name": f"chat {model}",
@@ -233,7 +239,7 @@ def build_otel_llm_span(model: str, provider: str, usage: dict, start_ts: float,
     }
 ```
 
-> **Datenschutz-Falle bei Observability (`OWASP LLM02` [@owasp2025llm]):** Selbst wenn Ihr LLM datenschutzkonform in einer EU-Cloud oder lokal über Ollama läuft, entsteht sofort ein Datenleck, wenn ein Tracing-SDK ungefilterte Prompts, Kunden-E-Mails oder Lebensläufe an ein ungeschütztes US-SaaS-Dashboard sendet! Konfigurieren Sie deshalb (1) **Opt-in für Payload-Logging** (in den OTel GenAI Conventions standardmäßig getrennt von Metadaten), (2) automatische **PII-Redaktion vor dem Export** und (3) bei sensiblen Daten ein **selbst gehostetes bzw. EU-basiertes Tracing-Backend** mit fester Löschfrist (*Retention Policy*).
+> **Datenschutz-Falle bei Observability (OWASP LLM02 [@owasp2025llm]):** Selbst wenn Ihr LLM datenschutzkonform in einer EU-Cloud oder lokal über Ollama läuft, entsteht sofort ein Datenleck, wenn eine Tracing-Bibliothek (SDK, *Software Development Kit*) ungefilterte Prompts, Kunden-E-Mails oder Lebensläufe an ein ungeschütztes US-Cloud-Dashboard (*Software as a Service*, SaaS) sendet! Konfigurieren Sie deshalb (1) **Opt-in für Payload-Logging** (in den OTel GenAI Conventions standardmäßig getrennt von Metadaten), (2) automatische **PII-Redaktion vor dem Export** und (3) bei sensiblen Daten ein **selbst gehostetes bzw. EU-basiertes Tracing-Backend** mit fester Löschfrist (*Retention Policy*).
 
 ---
 
