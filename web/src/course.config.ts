@@ -48,14 +48,14 @@ export const COURSE = {
  *    Webbook automatisch saubere Fallback-Links auf GitHub Discussions & Issues.
  */
 export const GISCUS: GiscusConfig = {
-  enabled: false,
-  discussionsEnabled: false,
+  enabled: true,
+  discussionsEnabled: true,
   repo: `${COURSE.repoOwner}/${COURSE.repoName}`,
-  repoId: '',
+  repoId: 'R_kgDOWRmVXA',
   chapterCategory: 'Kapitel-Feedback',
-  chapterCategoryId: '',
+  chapterCategoryId: 'DIC_kwDOWRmVXM4DOmaA',
   wallCategory: 'Wall of Good',
-  wallCategoryId: '',
+  wallCategoryId: 'DIC_kwDOWRmVXM4DOmaB',
   lang: 'de',
 };
 
