@@ -18,15 +18,16 @@ Dieser Anhang ordnet sämtliche Formeln des Kurses strikt nach der **Vorlesungsw
 
 | Erste Woche | Mathematisches Kernkonzept | Direkter Einsatz im Kurs |
 |---|---|---|
-| **[Woche&nbsp;02](/02-grundlagen-data-science/)** | Lage-, Streuungsmaße, Korrelation & Grundverteilungen | Explorative Datenanalyse (EDA), Ausreißer, *Anscombe's Quartet* |
-| **[Woche&nbsp;03](/03-unueberwachtes-lernen/)** | Vektoren, Normen, Distanzen & Kosinus-Ähnlichkeit | `StandardScaler`, K-Means, PCA, Embeddings |
+| **[Woche&nbsp;02](/02-grundlagen-data-science/)** | Lage-, Streuungsmaße (IQR), Korrelation, Verteilungen & $p$-Wert | Explorative Datenanalyse (EDA), Ausreißer, *Anscombe's Quartet* |
+| **[Woche&nbsp;03](/03-unueberwachtes-lernen/)** | Vektoren, Normen, Distanzen, Kosinus & Silhouette | `StandardScaler`, K-Means, PCA, Embeddings |
 | **[Woche&nbsp;04](/04-ueberwachtes-lernen-regression/)** | Fehlermaße, $R^2$, Ableitungen, Gradienten & Matrizen | MAE/MSE/RMSE, Gradient Descent, Ridge ($L_2$) & Lasso ($L_1$) |
 | **[Woche&nbsp;05](/05-ueberwachtes-lernen-klassifikation/)** | Sigmoid, Log-Loss, Logarithmen, Gini & Entropie | Logistische Regression, Entscheidungsbäume, Boosting |
 | **[Woche&nbsp;06](/06-modell-evaluation/)** | Bedingte Wahrscheinlichkeit, Satz von Bayes & Kostenschwelle | Prävalenz-Falle, Konfusionsmatrix, optimales $\tau^*$ |
 | **[Woche&nbsp;07](/07-neuronale-netze/)** | Kettenregel, Softmax & Kreuzentropie | Backpropagation, MLP-Schichten, Aktivierungen |
 | **[Woche&nbsp;08](/08-computer-vision-cnn/)** | Diskrete 2D-Faltung & Tensor-Dimensionen | `nn.Conv2d`, Padding/Stride, Parameterbudgets |
 | **[Woche&nbsp;09](/09-explainable-ai-fairness/)** | Shapley-Werte, Grad-CAM & Fairness-Identität | SHAP, visuelle Heatmaps, Unmöglichkeitstheorem |
-| **[Woche&nbsp;10–11](/10-sequenzen-transformer-llm/)** | Informationstheorie, KL-Divergenz, Attention & Landau-Notation | Next-Token-Loss, Self-Attention, Temperatur, $\mathcal{O}(n^2)$ |
+| **[Woche&nbsp;10](/10-sequenzen-transformer-llm/)** | Informationstheorie, KL-Divergenz, Attention & Landau-Notation | Next-Token-Loss, Self-Attention, Temperatur, $\mathcal{O}(n^2)$ |
+| **[Woche&nbsp;11](/11-generative-ai-praxis/)** | Hybrid-RAG (RRF), Diffusion (DDPM/CFG) & Flow Matching | BM25 + Vektorsuche, Bild-Diffusion, Rectified Flow |
 | **[Woche&nbsp;12](/12-agentic-ai/)** | Unabhängige Erfolgswahrscheinlichkeiten (`pass@k` vs. `pass^k`) | Agenten-Evals, mehrstufige Zuverlässigkeit |
 | **[Woche&nbsp;13](/13-reinforcement-learning/)** | MDP, Bellman-Gleichung, PPO-Clipping & GRPO-Vorteil | Q-Learning, Policy Gradients, DPO & RLVR |
 
@@ -60,6 +61,16 @@ $$
 2. **Nenner $n - 1$ (*Bessel-Korrektur*):** Weil wir den unbekannten wahren Populationsmittelwert $\mu$ durch den Stichprobenmittelwert $\bar{x}$ ersetzen, liegen die Datenpunkte im Schnitt etwas näher an $\bar{x}$ als an $\mu$. Eine Division durch $n$ würde die wahre Streuung systematisch unterschätzen; $n - 1$ korrigiert genau diesen Verlust eines *Freiheitsgrads* und macht $s^2$ erwartungstreu.
 3. **Wurzel $s = \sqrt{s^2}$:** Durch das Quadrieren trägt $s^2$ eine unanschauliche Einheit (etwa $\text{Euro}^2$); die Wurzel führt zurück zur Originaleinheit (Euro).
 
+### Interquartilsabstand (IQR)
+
+$$
+\text{IQR} = \text{Q75} - \text{Q25}
+$$
+
+**Wie die Formel rechnet:** Wir sortieren alle Meßwerte der Größe nach, bestimmen das untere Quartil $\text{Q25}$ (25-%-Marke) sowie das obere Quartil $\text{Q75}$ (75-%-Marke) und bilden ihre Differenz. Der Interquartilsabstand (*Interquartile Range*, IQR) mißt exakt die Breite der mittleren 50 % der Daten.
+
+**Warum genau diese Form?** Genau wie der Median das robuste Gegenstück zum Mittelwert ist, bildet der IQR das **ausreißerrobuste Gegenstück** zu Standardabweichung $s$ und Spannweite ($\max - \min$). Weil die äußersten 25 % oben und unten vollständig unberücksichtigt bleiben, bleibt der IQR bei extremen Meßfehlern oder Gehaltsspitzen stabil und liefert im Boxplot direkt die klassische Ausreißer-Faustregel (Werte jenseits von $1{,}5 \cdot \text{IQR}$ außerhalb der Box).
+
 ### Pearson-Korrelationskoeffizient $r$
 
 $$
@@ -70,7 +81,7 @@ $$
 
 **Warum genau diese Form?** Ohne den Nenner hinge das Ergebnis von den Maßeinheiten ab (ein Wechsel von Metern auf Zentimeter würde den Zähler verhundertfachen). Die Division durch beide Streuungen macht $r_{xy}$ **skaleninvariant und dimensionslos** im Bereich $[-1, +1]$ ($+1$ = perfekte positive Gerade, $-1$ = perfekte negative Gerade). Weil $r_{xy}$ ausschließlich **lineare** Gleichläufigkeit mißt, liefert eine perfekte Parabel $y = x^2$ (symmetrisch um $0$) dennoch $r_{xy} = 0$. Zudem beweist $r \approx 1$ niemals Kausalität, weil eine verborgene Drittvariable (*Confounder*) beide Größen gemeinsam treiben kann (vgl. [Anhang F](/anhang-f-forschungsfronten/)).
 
-:::vertiefung{title="Grundlegende Wahrscheinlichkeitsverteilungen (Normal-, Poisson- & Exponentialverteilung)"}
+:::vertiefung{title="Grundlegende Wahrscheinlichkeitsverteilungen & p-Wert beim Hypothesentesten"}
 In [Vorlesung 02](/02-grundlagen-data-science/) begegnen Ihnen drei zentrale Verteilungen, auf denen statistische Tests und ML-Verlustfunktionen aufbauen:
 
 #### Normalverteilung $\mathcal{N}(\mu, \sigma^2)$ (stetig, Gauß-Glockenkurve)
@@ -102,6 +113,16 @@ $$
 **Wie die Formel rechnet:** Die Dichte startet bei Wartezeit $x = 0$ maximal beim Wert $\lambda > 0$ und fällt mit $e^{-\lambda x}$ monoton ab. Verdoppelt sich die Ereignisrate $\lambda$, halbiert sich die mittlere Wartezeit $\mathbb{E}[X] = 1/\lambda$.
 
 **Warum genau diese Form?** Sie ist das stetige Gegenstück zur Poisson-Verteilung für die **Wartezeit bis zum nächsten Ereignis**. Durch die Exponentialfunktion ist sie *gedächtnislos*: Wie lange man bereits gewartet hat, verändert die Wahrscheinlichkeitsverteilung der verbleibenden Wartezeit nicht.
+
+#### Hypothesentest und $p$-Wert
+
+$$
+p = P\bigl(|T| \ge |t_{\text{beob}}| \;\big|\; H_0\bigr)
+$$
+
+**Wie die Formel rechnet:** Unter der **Nullhypothese $H_0$** („Es besteht kein wahrer Effekt, z. B. $\rho = 0$“) berechnet man eine Prüfgröße $t_{\text{beob}}$ aus der Stichprobe und fragt nach der Wahrscheinlichkeit, daß eine Zufallsvariable $T$ unter $H_0$ einen mindestens so extremen Wert erzeugt wie unsere Beobachtung.
+
+**Warum genau diese Form?** Der $p$-Wert quantifiziert, wie ungewöhnlich die Daten unter der Zufallsannahme $H_0$ wären, und schützt vor vorschnellen Schlüssen auf winzigen Stichproben. Zwei Grenzen sind dabei zentral [@spiegelhalter2019art]: Erstens gilt **nicht** $p = P(H_0 \mid \text{Daten})$ (die umgekehrte bedingte Wahrscheinlichkeit verlangt den Satz von Bayes aus Woche 6); zweitens wird bei sehr großem $n$ (z. B. 90.000 Songs in [Vorlesung 02](/02-grundlagen-data-science/)) selbst ein praktisch winziger Effekt hochsignifikant ($p < 0{,}001$). Prüfen Sie deshalb immer statistische Signifikanz **und** praktische Effektstärke.
 :::
 
 ---
@@ -148,7 +169,17 @@ $$
 
 **Wie die Formeln rechnen:** Das **Skalarprodukt** $x^\top y$ multipliziert gleichliegende Koordinaten zweier Vektoren und summiert sie auf: Zeigen beide in eine ähnliche Richtung, entsteht ein großer positiver Wert; stehen sie senkrecht aufeinander, ergibt sich $0$; zeigen sie entgegengesetzt, ein negativer Wert. Die **Kosinus-Ähnlichkeit** teilt dieses Skalarprodukt durch das Produkt beider Längen (für $\|x\|_2, \|y\|_2 > 0$) und liefert exakt den Kosinus des eingeschlossenen Winkels $\varphi$.
 
-**Warum genau diese Form?** Bei Text-Embeddings und Retrieval-Augmented Generation (RAG, [Vorlesung 11](/11-generative-ai-praxis/)) erzeugt ein langer Artikel über dasselbe Thema wie ein kurzer Absatz oft größere Vektor-Einträge und damit einen großen euklidischen Abstand. Weil die Division durch $\|x\|_2 \|y\|_2$ beide Vektoren auf Länge $1$ normiert, zählt ausschließlich die **thematische Richtung** (der Winkel $\varphi$), unabhängig von der Dokumentlänge.
+**Warum genau diese Form?** Bei Text-Embeddings und Retrieval-Augmented Generation (RAG, [Vorlesung 11](/11-generative-ai-praxis/)) erzeugt ein langer Artikel über dasselbe Thema wie ein kurzer Absatz oft größere Vektor-Einträge und damit einen großen euklidischen Abstand. Weil die Division durch $\|x\|_2 \|y\|_2$ beide Vektoren auf Länge $1$ normiert, zählt ausschließlich die **thematische Richtung** (der Winkel $\varphi$), unabhängig von der Dokumentlänge. *(Hinweis: In [Vorlesung 03](/03-unueberwachtes-lernen/) und [11](/11-generative-ai-praxis/) steht für diesen Winkel traditionell $\theta$; hier nutzen wir $\varphi$, damit $\theta$ im Werkzeugkasten eindeutig für Modellgewichte reserviert bleibt.)*
+
+### Silhouetten-Koeffizient $s(i)$
+
+$$
+s(i) = \frac{b(i) - a(i)}{\max\{a(i),\, b(i)\}} \in [-1, +1]
+$$
+
+**Wie die Formel rechnet:** Für jeden Datenpunkt $i$ berechnet man zwei mittlere Abstände (Rousseeuw [@rousseeuw1987silhouettes]): die **Innendistanz $a(i)$** als mittleren Abstand zu allen anderen Punkten im eigenen Cluster sowie die **Nachbardistanz $b(i)$** als kleinsten mittleren Abstand zu den Punkten eines fremden Clusters. Anschließend teilt man die Differenz $b(i) - a(i)$ durch das größere der beiden Maße $\max\{a(i), b(i)\}$.
+
+**Warum genau diese Form?** Die Summe quadrierter Abstände (SSE) sinkt mechanisch mit jedem zusätzlichen Cluster $k$ und belohnt übermäßiges Zersplittern. Der Silhouetten-Koeffizient vergleicht hingegen **innere Kompaktheit** ($a(i)$ klein) direkt gegen **äußere Trennung** ($b(i)$ groß) und normiert skalenfrei in das Intervall $[-1, +1]$: Werte nahe $+1$ zeigen sauber getrennte Cluster an, Werte nahe $0$ liegen auf der Grenze, und negative Werte verraten wahrscheinlich falsch zugeordnete Punkte. *(Grenze: Bevorzugt kompakte, kugelförmige Cluster wie bei K-Means gegenüber gebogenen Formen wie bei DBSCAN.)*
 
 :::vertiefung{title="Kovarianzmatrix und Hauptkomponentenanalyse (PCA)"}
 Die spaltenweise zentrierte Datenmatrix $\tilde{X} \in \mathbb{R}^{n \times p}$ besitzt die empirische **Kovarianzmatrix**:
@@ -469,9 +500,9 @@ $$
 
 ---
 
-## Woche 10–11: Informationstheorie, Attention & Landau-Notation
+## Woche 10: Informationstheorie, Attention & Landau-Notation
 
-In [Vorlesung 10](/10-sequenzen-transformer-llm/) und [11](/11-generative-ai-praxis/) verbinden drei mathematische Werkzeuge große Sprachmodelle (**Large Language Models, LLMs**) direkt mit der Kernthese des Kurses (Kompression) sowie mit ihren realen Rechengrenzen.
+In [Vorlesung 10](/10-sequenzen-transformer-llm/) verbinden drei mathematische Werkzeuge große Sprachmodelle (**Large Language Models, LLMs**) direkt mit der Kernthese des Kurses (Kompression) sowie mit ihren realen Rechengrenzen.
 
 ### Entropie, Kreuzentropie und KL-Divergenz
 
@@ -540,6 +571,49 @@ $$
 | **$\mathcal{O}(n \log n)$** | Quasilinear | knapp über $2\times$ | Sortieren von Merkmalswerten beim Bau klassischer Entscheidungsbäume |
 | **$\mathcal{O}(n^2)$** | Quadratisch | **$4\times$** (viermal so viel) | Self-Attention-Matrix $Q K^\top$ bei Sequenzlänge $n$ ([VL&nbsp;10](/10-sequenzen-transformer-llm/)); ungekürzte Multi-Turn-Tokenkosten eines Agenten ($\propto k^2$, [VL&nbsp;12](/12-agentic-ai/)) |
 | **$\mathcal{O}(2^p)$** | Exponentiell | verdoppelt sich schon bei **$p \to p + 1$** | Exakte Shapley-Werte über alle $2^p$ Merkmalsteilmengen ([VL&nbsp;09](/09-explainable-ai-fairness/)); motiviert schnelle Approximationen wie `TreeSHAP` |
+
+---
+
+## Woche 11: Hybrid-RAG (RRF), Diffusion & Flow Matching
+
+In [Vorlesung 11](/11-generative-ai-praxis/) kommen zu Text-Sprachmodellen drei kompakte mathematische Bausteine hinzu: die Rang-Fusion im Hybrid-Retrieval sowie die Gleichungen hinter modernen Diffusions- und Flow-Matching-Bildgeneratoren.
+
+### Reciprocal Rank Fusion (RRF)
+
+$$
+\text{RRF}(d) = \frac{1}{k + r_{\text{BM25}}(d)} + \frac{1}{k + r_{\text{Vektor}}(d)} \qquad (\text{typisch } k = 60)
+$$
+
+**Wie die Formel rechnet:** Ein Dokument oder Textabschnitt $d$ erhält in der lexikalischen Stichwortsuche (BM25 [@robertson2009bm25]) den Rang $r_{\text{BM25}}(d) \in \{1, 2, \dots\}$ und in der semantischen Vektorsuche den Rang $r_{\text{Vektor}}(d)$. Beide Kehrwerte $\frac{1}{k + r}$ werden addiert (Cormack et al. [@cormack2009rrf]); Dokumente, die in *beiden* Verfahren weit vorne stehen, sammeln den höchsten Gesamtscore.
+
+**Warum genau diese Form?** BM25-Scores (unbegrenzte positive Zahlen) und Kosinus-Ähnlichkeiten (in $[-1, +1]$) leben auf völlig inkompatiblen Skalen und lassen sich nicht einfach addieren. Indem RRF ausschließlich **Ränge** statt Rohscores nutzt, wird die Fusion sofort skalenfrei und robust. Die Glättungskonstante $k = 60$ verhindert, daß ein einzelner Rang-1-Ausreißer das Gesamtergebnis allein dominiert ($1/61$ vs. $1/62$ statt $1/1$ vs. $1/2$).
+
+### Diffusions-Vorwärtsprozeß (DDPM) und Classifier-Free Guidance (CFG)
+
+$$
+z_t = \sqrt{\bar{\alpha}_t}\,z_0 + \sqrt{1 - \bar{\alpha}_t}\,\varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, I)
+$$
+
+$$
+\hat{\varepsilon}_{\text{CFG}} = \hat{\varepsilon}_{\varnothing} + w \cdot \bigl(\hat{\varepsilon}_c - \hat{\varepsilon}_{\varnothing}\bigr)
+$$
+
+**Wie die Formeln rechnen:**
+
+- **Vorwärtsprozeß (DDPM, Ho et al. [@ho2020ddpm]):** Aus einem sauberen Bild-Latent $z_0$ und Standard-Gauß-Rauschen $\varepsilon$ entsteht über den kumulativen Signalanteil $\bar{\alpha}_t \in (0, 1]$ zu jedem beliebigen Zeitschritt $t$ direkt der verrauschte Zustand $z_t$. Für $t \to 0$ gilt $\bar{\alpha}_t \to 1$ ($z_t \approx z_0$); für großes $t$ gilt $\bar{\alpha}_t \to 0$ ($z_t \approx \varepsilon$, reines Rauschen). Das Entrauscher-Netz $\varepsilon_\theta(z_t, t)$ lernt, das eingemischte $\varepsilon$ per MSE $\|\varepsilon - \hat{\varepsilon}_\theta\|_2^2$ vorherzusagen.
+- **Classifier-Free Guidance (CFG, Ho & Salimans [@ho2022cfg]):** Bei der Bildgenerierung berechnet das Netz pro Schritt zweimal eine Rauschschätzung: einmal *ohne* Prompt ($\hat{\varepsilon}_{\varnothing}$) und einmal *mit* Text-Bedingung $c$ ($\hat{\varepsilon}_c$). Die Differenz $(\hat{\varepsilon}_c - \hat{\varepsilon}_{\varnothing})$ zeigt genau in Prompt-Richtung und wird mit dem Faktor $w > 1$ (typisch $w \approx 5\text{–}7$ bei Bild-Diffusion) verstärkt.
+
+**Warum genau diese Form?** Weil die Summe unabhängiger Gauß-Verteilungen wieder gaußisch ist, erlaubt die geschlossene Formel $z_t$ ein **Training in einem einzigen Direkt-Sprung** zu beliebigem $t$ (ohne erst 1.000 Schritte sequentiell zu verrauschen); die Wurzeln $\sqrt{\bar{\alpha}_t}$ und $\sqrt{1 - \bar{\alpha}_t}$ sorgen dafür, daß die Gesamtvarianz konstant bleibt ($(\sqrt{\bar{\alpha}_t})^2 + (\sqrt{1-\bar{\alpha}_t})^2 = 1$). CFG verstärkt die Prompt-Treue ohne separates Klassifikator-Netz; bei zu großem $w$ (z. B. $w > 12$) überschießt die Extrapolation jedoch und führt zu übersättigten Artefakten.
+
+### Flow Matching und Rectified Flow
+
+$$
+z_t = (1 - t)\,z_0 + t\,\varepsilon \quad \Longrightarrow \quad v = \frac{\mathrm{d}z_t}{\mathrm{d}t} = \varepsilon - z_0
+$$
+
+**Wie die Formel rechnet:** Statt gekrümmter Wurzel-Schedules verbindet **Flow Matching / Rectified Flow** (Lipman et al. [@lipman2023flow]; Liu et al. [@liu2023rectifiedflow]) das saubere Bild $z_0$ (bei $t = 0$) und reines Rauschen $\varepsilon$ (bei $t = 1$) entlang einer **geraden Linie** $(1 - t)z_0 + t\varepsilon$. Die Ableitung nach $t$ ergibt das konstante Ziel-Geschwindigkeitsfeld $v = \varepsilon - z_0$, das das Netz direkt vorhersagen lernt.
+
+**Warum genau diese Form?** Gekrümmte DDPM-Pfade erfordern bei der Generierung viele kleine Korrekturschritte, damit die Kurve nicht verfehlt wird. Entlang möglichst gerader Bahnen bleibt die Richtung $v$ über den gesamten Weg nahezu konstant, so daß moderne Bildmodelle (wie Flux oder Stable Diffusion 3) bereits mit sehr wenigen Inferenz-Schritten scharfe Bilder erzeugen.
 
 ---
 
