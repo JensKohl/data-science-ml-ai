@@ -7,7 +7,9 @@ research/extracted/
 research/inventory/
 research/pptx-fehler-und-diff-report.md
 research/phase5-1-audit-report.md
-datasets/
+# Large binary / archive dataset files stay local; small open teaching CSVs are tracked
+datasets/*
+!datasets/*.csv
 
 # Local secrets & environment files
 .env

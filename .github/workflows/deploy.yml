@@ -1,9 +1,8 @@
 name: Deploy Lecture Webpage & Slidev Decks to GitHub Pages
 
 on:
-  # Temporarily manual while repository is private (re-enable push on main once repo goes public)
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

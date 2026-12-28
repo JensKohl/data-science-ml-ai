@@ -11,12 +11,12 @@ Offener, interdisziplinärer 13-Wochen-Kurs als **Webbook (ausführliches Vorles
 
 ## Kursüberblick (13 Vorlesungen + Abschluß + Anhänge)
 
-| Akt | Kapitel | Fokus |
+| Teil | Kapitel | Fokus |
 |---|---|---|
-| **Akt I: Grundlagen** | **VL 01–03** | Einführung & Übersicht, Data Science & EDA, Unüberwachtes Lernen (Clustering, Anomalien, Embeddings) |
-| **Akt II: Klassisches ML** | **VL 04–06** | Regression (Loss, Gradient Descent, Regularisierung), Klassifikation (Bäume, Random Forest, XGBoost), Evaluation (Leakage, Bayes, Kosten-Schwellenwert $\tau$, Imbalanced Data, MLOps) |
-| **Akt III: Deep Learning & Verantwortung** | **VL 07–09** | Neuronale Netze & PyTorch, Computer Vision & CNNs (Transfer Learning), Explainable AI (SHAP, Grad-CAM), Fairness & EU AI Act |
-| **Akt IV: GenAI, Agenten & RL** | **VL 10–13** | Sequenzen, Transformer & LLMs, Generative AI in der Praxis (Prompting, RAG, Diffusion), Agentic AI (ReAct, Guardrails, Evals), Reinforcement Learning (PPO, RLHF, DPO, STaR, GRPO/RLVR) |
+| **Teil I: Grundlagen** | **VL 01–03** | Einführung & Übersicht, Data Science & EDA, Unüberwachtes Lernen (Clustering, Anomalien, Embeddings) |
+| **Teil II: Klassisches ML** | **VL 04–06** | Regression (Loss, Gradient Descent, Regularisierung), Klassifikation (Bäume, Random Forest, XGBoost), Evaluation (Leakage, Bayes, Kosten-Schwellenwert $\tau$, Imbalanced Data, MLOps) |
+| **Teil III: Deep Learning & Verantwortung** | **VL 07–09** | Neuronale Netze & PyTorch, Computer Vision & CNNs (Transfer Learning), Explainable AI (SHAP, Grad-CAM), Fairness & EU AI Act |
+| **Teil IV: GenAI, Agenten & RL** | **VL 10–13** | Sequenzen, Transformer & LLMs, Generative AI für Texte und Bilder (Prompting, RAG, Diffusion), Agentic AI (ReAct, Guardrails, Evals), Reinforcement Learning (PPO, RLHF, DPO, STaR, GRPO/RLVR) |
 | **Abschluß & Anhänge** | **★, A–C, E1, E2, F** *(D Platzhalter)* | Großer Kurs-Abschluß, Programmier- & Entwicklungsumgebung (`uv`/Colab/Marimo), Mathematik-Werkzeugkasten, Zeitreihen & Prognosen, Fallbeispiel E1 (Titanic End-to-End), Fallbeispiel E2 (Productionalizing Agents), Zukunftsthemen |
 
 Die vollständigen Qualitäts-, Zitations-, Review- und Bauvorgaben sind in [`AUTHORING_GUIDE.md`](./AUTHORING_GUIDE.md) dokumentiert.
