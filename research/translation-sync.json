@@ -2,13 +2,45 @@
   "schemaVersion": 1,
   "primaryLanguage": "de",
   "chapters": {
-    "01": {
-      "deSlug": "01-einfuehrung-und-uebersicht",
-      "enSlug": "01-introduction-and-overview",
+    "10": {
+      "deSlug": "10-sequenzen-transformer-llm",
+      "enSlug": "10-sequences-transformers-llms",
       "status": "pending",
       "deCommit": null,
       "enCommit": null,
       "lastSyncedAt": null
+    },
+    "11": {
+      "deSlug": "11-generative-ai-praxis",
+      "enSlug": "11-generative-ai-in-practice",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "12": {
+      "deSlug": "12-agentic-ai",
+      "enSlug": "12-agentic-ai",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "13": {
+      "deSlug": "13-reinforcement-learning",
+      "enSlug": "13-reinforcement-learning",
+      "status": "pending",
+      "deCommit": null,
+      "enCommit": null,
+      "lastSyncedAt": null
+    },
+    "01": {
+      "deSlug": "01-einfuehrung-und-uebersicht",
+      "enSlug": "01-introduction-and-overview",
+      "status": "synced",
+      "deCommit": "7493010a6897e11e2a2b27dcb938bf00daa636e6",
+      "enCommit": "b35fbbe19e0c0c5449a5dcee86663da23ad643ad",
+      "lastSyncedAt": "2026-12-28"
     },
     "02": {
       "deSlug": "02-grundlagen-data-science",
@@ -69,38 +101,6 @@
     "09": {
       "deSlug": "09-explainable-ai-fairness",
       "enSlug": "09-explainable-ai-fairness",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
-    },
-    "10": {
-      "deSlug": "10-sequenzen-transformer-llm",
-      "enSlug": "10-sequences-transformers-llms",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
-    },
-    "11": {
-      "deSlug": "11-generative-ai-praxis",
-      "enSlug": "11-generative-ai-in-practice",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
-    },
-    "12": {
-      "deSlug": "12-agentic-ai",
-      "enSlug": "12-agentic-ai",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
-    },
-    "13": {
-      "deSlug": "13-reinforcement-learning",
-      "enSlug": "13-reinforcement-learning",
       "status": "pending",
       "deCommit": null,
       "enCommit": null,
