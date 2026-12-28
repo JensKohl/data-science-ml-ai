@@ -24,7 +24,7 @@
 | | 09 | Explainable AI (XAI), Bias, Fairness & KI-Regulierung (`09-explainable-ai-fairness.md`) | `[x]` Ready | Warum trifft ein Modell eine Entscheidung? Sind solche Entscheidungen fair und legal? |
 | **IV. GenAI, Agenten & RL** | 10 | Sequentielle Daten, Transformer & wie LLMs entstehen (`10-sequenzen-transformer-llm.md`) | `[x]` Ready | Wie verarbeiten Maschinen Sprache, Zeitreihen und Kontext? Wieso hat sich der Transformer durchgesetzt? |
 | | 11 | Generative AI für Texte und Bilder (`11-generative-ai-praxis.md`) | `[x]` Ready | Wie nutzen wir LLMs & Bild-KI effektiv, wo liegen ihre Grenzen, und wie begegnen wir systematischen Schwächen? |
-| | 12 | Agentic AI (`12-agentic-ai.md`) | `[x]` Ready | Wie werden aus Chatbots autonome Agenten, und wie baut man sie zuverlässig und sicher für die Praxis? |
+| | 12 | Agentic AI (`12-agentic-ai.md`) | `[x]` Ready | Wie werden aus Chatbots autonome Agenten, und wie baut man sie zuverlässig und sicher? |
 | | 13 | Reinforcement Learning (`13-reinforcement-learning.md`) | `[x]` Ready | Wie lernen Systeme durch Ausprobieren, Belohnung und Feedback, und warum ist RL zentral für moderne Reasoning-LLMs? |
 | **Abschluß & Anhänge** | ★ | Großer Kurs-Abschluß (`kurs-abschluss.md`) | `[x]` Ready | Wie greifen alle 13 Wochen ineinander, und welche fünf zeitlosen Prinzipien bleiben? |
 | | A | Übersicht: Programmier- und Entwicklungsumgebung (`anhang-a-python-marimo.md`) | `[x]` Ready | Wie starten Sie mit Python, `uv`, Colab, Jupyter, Marimo und dem ML-Stack? |

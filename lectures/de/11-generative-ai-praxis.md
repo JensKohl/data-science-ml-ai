@@ -83,7 +83,7 @@ Für den produktiven Einsatz von Sprachmodellen gibt es drei klar abgegrenzte He
 3. **Hebel 3: Fine-Tuning / Post-Training (angepaßtes Verhalten):** Erst wenn ein Modell dauerhaft einen sehr speziellen Schreibstil, ein strenges domänenspezifisches Ausgabeformat oder hohe Geschwindigkeit in einem kompakten eigenen **Small Language Model (SLM)** erlernen soll, lohnt sich das Nachtrainieren von Gewichten, etwa parametereffizient über **LoRA** (*Low-Rank Adaptation*, [@hu2022lora]). **Merksatz:** Fine-Tuning ändert *Verhalten und Stil*, ersetzt aber **niemals** eine aktuelle Wissensbasis!
 
 :::slides-only{minutes="2.5" subtitle="Warum viele Projekte zuerst am falschen Hebel ziehen"}
-### Der 3-Hebel-Kompaß für bessere LLM-Ergebnisse
+### Drei Schritte für bessere LLM-Ergebnisse
 <div class="ml-cols-3">
 <div class="ml-card">
 <strong>1 · Prompt Engineering</strong>
@@ -137,11 +137,13 @@ In **Vorlesung 06** haben wir gelernt, daß Fehler im klassischen Machine Learni
 
 *Abbildung 1: Systematische Risiken und passende Gegenmaßnahmen in den fünf Lebenszyklus-Phasen eines LLMs (analog zur ML-Fehler-Landkarte aus Vorlesung 06).*
 
-:::slides-only{minutes="2.5" subtitle="Analog zur ML-Fehler-Landkarte (VL 06): Erst verorten, dann gezielt beheben"}
-### 5-Phasen-Risiko-Landkarte entlang des LLM-Lebenszyklus
-![5-Phasen-Risiko-Landkarte entlang des LLM-Lebenszyklus](/diagrams/11-llm-risiko-landkarte.drawio.svg)
+:::slides-only{minutes="2.5" subtitle="Risiken und mögliche Gegenmaßnahmen"}
+### Risiken entlang des LLM-Lebenszyklus
+<div class="ml-diagram-lg">
+<img src="/diagrams/11-llm-risiko-landkarte.drawio.svg" alt="Risiken entlang des LLM-Lebenszyklus" />
+</div>
 
-> **Kernbotschaft:** Kein einzelner Trick löst alle Probleme. Pre-Training-Lücken brauchen **Grounding**, Alignment-Verzerrungen brauchen **Boundaries &amp; Verbalized Sampling**, und Betriebsfehler brauchen **Verification &amp; Kontext-Reset**.
+> **Kernbotschaft:** Kein einzelner Trick löst alle Probleme, sondern erfordert verschiedene Maßnahmen.
 <!-- notes -->
 Führen Sie das Publikum von links nach rechts durch die fünf Spalten. Betonen Sie die Parallele zu Vorlesung 06: Jedes systematische Problem hat eine klare technische Ursache in einer bestimmten Lebenszyklus-Phase.
 :::
@@ -154,7 +156,7 @@ In der Fachliteratur definieren **Ji et al.** **Halluzinationen** als *„die Er
 
 Wie real beide Mechanismen zusammenspielen, zeigt ein vielzitierter realer Rechtsfall, ***Mata v. Avianca, Inc.*** (U.S. District Court for the Southern District of New York, **678 F. Supp. 3d 443**, Aktenzeichen `1:22-cv-01461-PKC`, Beschluß von Bundesrichter **P. Kevin Castel** vom 22. Juni 2023) [@mata2023avianca]. Ein New Yorker Rechtsanwalt nutzte ChatGPT für einen Gerichtsschriftsatz gegen eine Fluggesellschaft. Das Modell erzeugte **sechs frei erfundene Präzedenzfälle** (darunter *Varghese v. China Southern Airlines*), komplett mit Richternamen, Aktenzeichen und wörtlichen Zitaten. Als das Gericht die Urteile nicht finden konnte, fragte der Anwalt bei ChatGPT kritisch nach. Das Modell bekräftigte seine Erfindung und behauptete ausdrücklich, die Fälle seien echt und in den juristischen Fachdatenbanken **LexisNexis und Westlaw** zu finden. Das Gericht verhängte eine Ordnungsstrafe von **5.000 \$** und verpflichtete die Anwälte, sämtlichen fälschlich zitierten Bundesrichtern sowie ihrem Mandanten Entschuldigungsschreiben samt Sanktionsbeschluß zu schicken [@mata2023avianca]. Systematische Folgestudien im Rechtswesen belegen zudem, daß selbst spezialisierte **Grounding-Verfahren (wie Retrieval-Augmented Generation, kurz RAG)** Halluzinationen zwar drastisch reduzieren, aber nicht vollständig auf null senken [@dahl2024legal].
 
-:::slides-only{minutes="2.5" subtitle="Flüssige Sprache ist kein Wahrheitsbeweis"}
+:::slides-only{minutes="2.5" subtitle="Flüssig geschriebener Text muß nicht unbedingt korrekt sein"}
 ### Halluzinationen: Definition & der Fall *Mata v. Avianca* (2023)
 <div class="ml-cols">
 <div class="ml-stack">
@@ -250,7 +252,7 @@ Halluzinationen sind das bekannteste, aber nicht das einzige systematische Probl
 :::
 
 :::slides-only{minutes="2.5" subtitle="Warum lange Chats kippen und fremde Dokumente zum Sicherheitsrisiko werden"}
-### Multi-Turn Degradation & Prompt Injection (Brücke zu VL 12)
+### Multi-Turn Degradation & Prompt Injection
 <div class="ml-cols">
 <div class="ml-stack">
 <div class="ml-card">
@@ -351,8 +353,10 @@ Drei lehrreiche Beobachtungen beim Durchsehen solcher realen System-Prompts:
 :::
 
 :::slides-only{minutes="3.0" subtitle="6 Kernbausteine (nach Alammar & Grootendorst) + 5 bewährte Praxis-Erweiterungen"}
-### Der 6-Bausteine-Aufbau eines guten Prompts [@alammar2024llms]
-![Aufbau eines präzisen Prompts am Beispiel eines Recherche-Assistenten: 6 Kernbausteine plus 5 Erweiterungen](/diagrams/11-prompt-anatomie-alammar.drawio.svg)
+### Aufbau eines guten Prompts [@alammar2024llms]
+<div class="ml-diagram-lg">
+<img src="/diagrams/11-prompt-anatomie-alammar.drawio.svg" alt="Aufbau eines guten Prompts: 6 Kernbausteine plus 5 Praxis-Erweiterungen" />
+</div>
 
 > **Einfache Prüfregel:** Würde eine neue Kollegin anhand dieses Prompts genau wissen, *was* sie in *welchem Format* liefern soll? Alle 6 Bausteine + 5 Erweiterungen stehen im Webbook als **kopierbares Recherche-Template** bereit (Brücke zum Research-Agenten in **VL 12**)!
 <!-- notes -->
@@ -534,16 +538,18 @@ Während Abschnitt 3 die **fünf Prompt-Praxismuster** (Hebel 1) zeigte, geht es
    - *Nachteile:* Laufende Cloud- und Wartungskosten, Re-Indexing bei Änderungen, Kontextbrüche durch starres Chunking und schwieriges Debugging.
 4. **Ontologien & Knowledge Graphs (*GraphRAG*):** Mehr dazu direkt im nächsten Abschnitt!
 
-:::slides-only{minutes="2.5" subtitle="Klassisches Vektor-RAG ist heute nur eine von vier Optionen"}
+:::slides-only{minutes="2.5" subtitle="Übersicht und Vergleich"}
 ### Grounding: Vier Architekturen im Vergleich
-![Vier Grounding-Architekturen im Vergleich](/diagrams/11-grounding-architekturen.drawio.svg)
+<div class="ml-diagram-lg">
+<img src="/diagrams/11-grounding-architekturen.drawio.svg" alt="Vier Grounding-Architekturen im Vergleich" />
+</div>
 
 > **Entscheidungsregel:** Starten Sie so einfach wie möglich (**Datei-Upload / Long-Context** oder **Markdown-Ordner**), bauen Sie erst bei großen Datenmengen, Synonym-Suche oder verteilten Datensilos eine **RAG- oder Ontologie-Infrastruktur** auf.
 <!-- notes -->
 Die vier Säulen trennen sauber die vier Grounding-Architekturen (Hebel 2) von den fünf Prompt-Praxismustern (Hebel 1). Heben Sie hervor, daß Datei-Upload in ChatGPT/Claude/NotebookLM bereits Form 1 (oder intern Form 3) ist.
 :::
 
-:::slides-only{minutes="2.5" subtitle="Wann gewinnt das Dateisystem, wann braucht man Embeddings aus VL 03?"}
+:::slides-only{minutes="2.5" subtitle="Wann gewinnt das Dateisystem, wann braucht man Embeddings?"}
 ### Markdown-Ordner (ohne Chunking) vs. Vektor-/Hybrid-RAG
 <div class="ml-cols">
 <div class="ml-stack">
@@ -590,7 +596,9 @@ Genau hier setzen **Ontologien** und darauf aufbauende **Knowledge Graphs (*Grap
 
 :::slides-only{minutes="2.5" subtitle="Wenn Wissen über PDFs, SQL-Datenbanken, Wikis und Logs verteilt liegt"}
 ### Ontologien & Knowledge Graphs (*GraphRAG*) [@edge2024graphrag]
-![Ontologie und Knowledge Graph verknüpfen heterogene Datenquellen](/diagrams/11-ontologie-knowledge-graph.drawio.svg)
+<div class="ml-diagram-lg">
+<img src="/diagrams/11-ontologie-knowledge-graph.drawio.svg" alt="Ontologie und Knowledge Graph verknüpfen heterogene Datenquellen" />
+</div>
 
 > **Kernidee:** Eine **Ontologie** definiert feste Begriffe, Relationen und Regeln und **verknüpft verschiedenste Datenquellen** zu einem Graphen, unverzichtbar für Multi-Hop-Fragen in Recht, Medizin und Lieferketten, aber pflegeintensiv.
 <!-- notes -->
@@ -655,7 +663,7 @@ Dahinter kann ein **Cross-Encoder-Reranker** die Top-20-Kandidaten gemeinsam mit
 ---
 
 :::slides-only{layout="section" minutes="0.5"}
-# 5. Case Study I: 4-Stufen-Grounding auf VL 01–10
+# 5. Case Study: Detaillierung 4-Stufen-Grounding
 ## Blankes LLM vs. Boundaries vs. Markdown ohne Chunking vs. Hybrid-RAG auf Qwen3-0.6B
 :::
 
@@ -734,15 +742,17 @@ Die kompakte 6-Zeilen-Tabelle zeigt alle 6 Testfragen im exakten Wortlaut und ma
 
 :::slides-only{minutes="2.5" subtitle="Reale PyTorch-Messungen auf Qwen3-0.6B (T = 0) & multilingual-e5-small"}
 ### Case Study I: Meßergebnisse (Generation & Retrieval)
-![Reale 4-Stufen-Grounding-Messung auf Qwen3-0.6B und Retrieval-Trefferquoten](/figures/11-grounding-4wege-vergleich.png)
+<div class="ml-diagram-lg">
+<img src="/figures/11-grounding-4wege-vergleich.png" alt="Reale 4-Stufen-Grounding-Messung auf Qwen3-0.6B und Retrieval-Trefferquoten" />
+</div>
 
 > **Kernbefund:** Blankes `Qwen3-0.6B` halluziniert bei **T = 0 auf 6/6 Fragen**! Boundaries senken Halluzinationen sofort auf **0**. Im Retrieval erreicht **Dense 4/5** (Top-3, rettet Q5 auf Rang 1), **Markdown 3/5** (Top-1, **5/5** in Top-2) und **Hybrid-RAG 3/5** (Top-3).
 <!-- notes -->
 Links der scharfe Kontrast: 6 rote Halluzinationen beim blanken Modell, trotz T = 0! Rechts der echte, ungeschönte Retrieval-Vergleich: BM25 allein landet bei 1/5, Dense (multilingual-e5-small) bei 4/5, Markdown Top-1 und Hybrid-RAG jeweils bei 3/5.
 :::
 
-:::slides-only{minutes="2.5" subtitle="Drei praxisrelevante Lehren aus den realen Antworten"}
-### Was unsere Qwen3-0.6B-Messungen in der Praxis entlarven
+:::slides-only{minutes="2.5"}
+### Übersicht Ergebnisse und Lehren
 <div class="ml-cols-3">
 <div class="ml-card">
 <strong>1 · Halluzination bei T = 0</strong>
@@ -827,8 +837,8 @@ Nach den Sprachmodellen öffnen wir nun die zweite große Säule generativer KI:
 Die historische Einordnung würdigt sachlich Schmidhubers Predictability Minimization (1992) als frühen Vorläufer und Goodfellow et al. (2014) als den modernen GAN-Durchbruch. Betonen Sie die praxisnahen Anwendungen unten im Schaubild.
 :::
 
-:::slides-only{minutes="2.5" subtitle="Direkte Brücke zu Vorlesung 08: Eingefrorenes VGG19-CNN trennt Inhalt und Stil"}
-### Vorläufer 2: Neural Style Transfer (Lindauer Hafen × Van Gogh)
+:::slides-only{minutes="2.5" subtitle="CNN trennt Inhalt und Stil"}
+### Vorläufer 2: Neural Style Transfer
 ![Echtes PyTorch Neural Style Transfer: Lindauer Hafen mit MS Schwaben im Stil von Van Gogh](/figures/11-style-transfer-lindau.jpg)
 
 > **Prinzip &amp; Anwendungen [@gatys2016style]:** Tiefe CNN-Schichten bewahren die **Geometrie** (Löwe, *MS Schwaben*, Leuchtturm, Bodensee), Filter-Korrelationen übertragen **Pinselstrich &amp; Farbpalette**. *(Inhalt: Julian Herzog, Wikimedia Commons, CC BY 4.0; Stil: Van Gogh, 1888, gemeinfrei.)*
@@ -986,26 +996,32 @@ Besonders eindrucksvoll ist der Fortschritt beim **Text-Rendering und bei techni
 *Abbildung 15: Technisches Gegenstück aus dem Maschinen- und Luftfahrtbau: Querschnitt eines modernen Turbofan-Flugzeugtriebwerks mit zweisprachigen Blueprint-Annotationen (KI-generiert mit Google Nano Banana gemäß Art. 50 EU AI Act).*
 
 :::slides-only{minutes="2.0" subtitle="Wie ein strukturiertes JSON-Schema Licht, Kamera und Bildwirkung steuert"}
-### Bild-Prompting: Vager Satz vs. strukturierter JSON-Prompt
-![Bild-Prompting-Vergleich: Vager 6-Wort-Prompt vs. strukturierter JSON-Prompt](/figures/11-prompt-vergleich-bibliothek.jpg)
+### Prompten von Bildern
+<div class="ml-diagram-lg">
+<img src="/figures/11-prompt-vergleich-bibliothek.jpg" alt="Bild-Prompting-Vergleich: Vager 6-Wort-Prompt vs. strukturierter JSON-Prompt" />
+</div>
 
 > **Gleiche Regel wie bei Text-LLMs:** Wer Licht, Perspektive, Stil und Grenzen (*Constraints*) nicht vorgibt, überläßt dem Modell den generischen Durchschnitt. *(Beide Bilder KI-generiert mit Nano Banana, gekennzeichnet nach Art. 50 EU AI Act.)*
 <!-- notes -->
 Der Nebeneinander-Vergleich spricht für sich. Verweisen Sie auf das komplette JSON-Schema im Webbook: Strukturierte Vorgaben bringen deutlich mehr Kontrolle als ein einziger kurzer Satz.
 :::
 
-:::slides-only{minutes="1.5" subtitle="Vom unleserlichen Buchstabensalat (2022) zu präzisen zweisprachigen Architektur-Infografiken"}
-### Moderne Bild-KI & Text-Rendering: Architektur-Blueprint (Córdoba)
-![Architektur-Blueprint-Infografik Puente Romano de Córdoba (KI-generiert mit Nano Banana)](/figures/11-blueprint-puente-romano-cordoba.jpg)
+:::slides-only{minutes="1.5" subtitle="Generieren von Bild und Text"}
+### Moderne Bild-KI & Text-Rendering
+<div class="ml-diagram-lg">
+<img src="/figures/11-blueprint-puente-romano-cordoba.jpg" alt="Architektur-Blueprint-Infografik Puente Romano de Córdoba (KI-generiert mit Nano Banana)" />
+</div>
 
 > **Fortschritt:** Moderne multimodale Bildmodelle verbinden Fotografie, weiße Blaupausen-Linien und **zweisprachige Beschriftungen** in einem Durchgang. *(KI-generiert mit Google Nano Banana, Art. 50 EU AI Act.)*
 <!-- notes -->
 Lassen Sie diese vollformatige Architektur-Infografik kurz wirken: 2022 lieferten Bildmodelle statt Text nur Zeichensalat; heute gelingen zweisprachige Labels oft im ersten Versuch.
 :::
 
-:::slides-only{minutes="1.5" subtitle="Ingenieurtechnisches Gegenstück: Querschnitt eines Turbofan-Flugzeugtriebwerks"}
-### Moderne Bild-KI & Text-Rendering: Technik-Blueprint (Turbofan)
-![Technische Blueprint-Infografik eines Turbofan-Flugzeugtriebwerks (KI-generiert mit Nano Banana)](/figures/11-blueprint-flugzeugtriebwerk.jpg)
+:::slides-only{minutes="1.5" subtitle="Generieren von Bild und Text"}
+### Moderne Bild-KI & Text-Rendering
+<div class="ml-diagram-lg">
+<img src="/figures/11-blueprint-flugzeugtriebwerk.jpg" alt="Technische Blueprint-Infografik eines Turbofan-Flugzeugtriebwerks (KI-generiert mit Nano Banana)" />
+</div>
 
 > **Prüfpflicht bleibt!** Auch wenn Bauteil-Linien und Labels überzeugend wirken, müssen Maßangaben und Pfeilziele **stets fachlich gegengeprüft** werden! *(KI-generiert mit Google Nano Banana, Art. 50 EU AI Act.)*
 <!-- notes -->
@@ -1104,6 +1120,13 @@ Zeigen Sie oben die beiden Pfeile über und unter der Brücke von Córdoba: Link
 Testen Sie alle drei Phasen (**Training**, **Inferenz & CFG** sowie **Bild-Noise-Schedule & 48×-Latent-Raster**) direkt hier im interaktiven Browser-Labor (100 % offline; für den kompletten eigenen PyTorch-Trainingslauf nutzen Sie [11_grounding_und_diffusion_pytorch.ipynb](/notebooks/exercises/11_grounding_und_diffusion_pytorch.ipynb) · [Google Colab](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/exercises/11_grounding_und_diffusion_pytorch.ipynb) bzw. die [Musterlösung](/notebooks/solutions/11_grounding_und_diffusion_pytorch_loesung.ipynb) · [Lösung in Colab](https://colab.research.google.com/github/JensKohl/data-science-ml-ai/blob/main/notebooks/solutions/11_grounding_und_diffusion_pytorch_loesung.ipynb) mit automatischer `cuda → mps → cpu`-Wahl):
 
 :::marimo{title="Interaktives Diffusions-Labor: Training (Epochen), Inferenz (CFG) & Noise-Schedule" source="/notebooks/marimo/11_diffusion_training_und_inferenz.py" height="820" description="Beobachten Sie im 1. Tab per Epochen-Klick, wie ein echtes PyTorch-DDPM sein Vektorfeld lernt, steuern Sie im 2. Tab Reverse Denoising und Classifier-Free Guidance (w), und testen Sie im 3. Tab Linear- vs. Cosine-Schedule sowie das 48x kleinere Latent-Raster."}
+:::
+
+:::slides-only{minutes="3.5"}
+### Live-Demo: Diffusions-Labor & PyTorch-Notebook
+<iframe src="/marimo/11_diffusion_training_und_inferenz/index.html?embed=slide" title="Interaktives Diffusions-Labor: Training, Inferenz (CFG) und Noise-Schedule" class="ml-demo-iframe" style="height: 432px;"></iframe>
+<!-- notes -->
+Empfohlener 3-Minuten-Hörsaal-Ablauf: (1) Im Tab Training von Epoche 1 auf 600 klicken und zeigen, wie sich das Pfeilfeld ausrichtet. (2) Im Tab Inferenz & CFG mit w = 0,0 vs. w = 3,0 auf „Prompt A“ entrauschen. (3) Im Tab Bild-Noise-Schedule bei t = 500 zwischen Linear und Cosine umschalten. Danach kurz auf das PyTorch-Übungs-Notebook (11_grounding_und_diffusion_pytorch.ipynb, lokal oder in Google Colab) verweisen.
 :::
 
 ---

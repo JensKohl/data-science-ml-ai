@@ -45,6 +45,7 @@ plt.rcParams.update({
     "axes.edgecolor": "#cbd5e1",
     "axes.linewidth": 0.9,
     "axes.grid": True,
+    "axes.axisbelow": True,
     "grid.color": "#e2e8f0",
     "grid.linewidth": 0.7,
     "figure.facecolor": "#ffffff",
@@ -191,6 +192,8 @@ def fig2_grounding_vergleich() -> None:
         halluz.append(h)
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.7), gridspec_kw={"width_ratios": [1.05, 1.0], "wspace": 0.48})
+    ax1.grid(False)
+    ax2.grid(False)
 
     x = np.arange(len(methods))
     b_unv = [a + b for a, b in zip(korrekt, verweigert)]

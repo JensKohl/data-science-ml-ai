@@ -96,6 +96,39 @@ def build_html(data: dict, photo_b64: str) -> str:
   .kpi .v {{ font-size: 15px; font-weight: 700; color: var(--petrol); }}
   .kpi .l {{ font-size: 10.5px; color: var(--muted); }}
   .note {{ margin-top: 10px; padding: 9px 11px; border-left: 3.5px solid var(--teal); background: #e7f5f2; border-radius: 6px; font-size: 12px; }}
+  /* Kompakter 1-Seiten-Modus fuer Slidev (?embed=slide): alle 3 Tabs ohne Scrollbalken in 880x432 */
+  body.slide-embed {{
+    padding: 6px 8px; font-size: 11.5px; line-height: 1.28; overflow: hidden;
+  }}
+  body.slide-embed .wrap {{ max-width: 100%; }}
+  body.slide-embed .head {{ display: none; }}
+  body.slide-embed .tabs {{ margin-bottom: 5px; gap: 5px; }}
+  body.slide-embed .tab-btn {{ padding: 4px 10px; font-size: 11.2px; border-radius: 6px; }}
+  body.slide-embed .panel {{ padding: 7px 9px; border-radius: 9px; }}
+  body.slide-embed .grid2 {{ grid-template-columns: 1.02fr 0.98fr; gap: 9px; }}
+  body.slide-embed .ctrl {{ padding: 6px 8px; margin-bottom: 5px; border-radius: 8px; }}
+  body.slide-embed .ctrl label {{ font-size: 11px; margin-bottom: 2px; margin-top: 5px !important; gap: 6px; }}
+  body.slide-embed .ctrl label span:last-child {{ white-space: nowrap; flex-shrink: 0; }}
+  body.slide-embed .ctrl label:first-child {{ margin-top: 0 !important; }}
+  body.slide-embed .ctrl input[type=range] {{ margin: 1px 0; }}
+  body.slide-embed .btn-row {{ gap: 4px; margin-top: 3px; }}
+  body.slide-embed .chip {{ padding: 2.5px 6.5px; font-size: 10.4px; border-radius: 5px; }}
+  body.slide-embed .kpi-row {{ gap: 5px; margin-top: 5px; }}
+  body.slide-embed .kpi {{ padding: 3.5px 5px; }}
+  body.slide-embed .kpi .v {{ font-size: 12.5px; }}
+  body.slide-embed .kpi .l {{ font-size: 9.6px; }}
+  body.slide-embed .note {{ margin-top: 5px; padding: 4.5px 7px; font-size: 10.1px; line-height: 1.24; }}
+  body.slide-embed #cv-train, body.slide-embed #cv-infer {{ max-height: 356px; width: auto; max-width: 100%; margin: 0 auto; }}
+  body.slide-embed #cv-loss {{ max-height: 132px; width: auto; max-width: 100%; margin: 0 auto; }}
+  body.slide-embed #tab-img.panel.active {{
+    display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 9px; align-items: start;
+  }}
+  body.slide-embed #tab-img > div:first-child {{ max-width: none !important; margin: 0 !important; }}
+  body.slide-embed #tab-img .grid2 {{
+    grid-template-columns: 1fr !important; max-width: none !important; margin: 0 !important; gap: 5px;
+  }}
+  body.slide-embed #cv-img {{ max-height: 274px; width: auto !important; max-width: 100%; margin: 0 auto; }}
+  body.slide-embed #cv-sched {{ max-height: 108px; width: auto; max-width: 100%; margin: 0 auto; }}
 </style>
 </head>
 <body>
@@ -223,6 +256,7 @@ def build_html(data: dict, photo_b64: str) -> str:
 </div>
 
 <script>
+if (location.search.includes("embed=slide")) document.body.classList.add("slide-embed");
 const DATA = {data_json};
 const PHOTO_SRC = "{photo_b64}";
 const RECORD_STEPS = [50, 45, 40, 35, 30, 25, 20, 15, 10, 5, 2, 0];
@@ -595,6 +629,11 @@ function drawSchedChart(idx) {{
 }}
 
 drawTrain();
+const _initTab = new URLSearchParams(location.search).get("tab");
+if (_initTab) {{
+  const _b = document.querySelector(`.tab-btn[data-tab="${{_initTab}}"]`);
+  if (_b) _b.click();
+}}
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@ order: 12
 act: 4
 title: "Agentic AI"
 subtitle: "Von Chatbots zu autonom handelnden Systemen"
-leitfrage: "Wie werden aus Chatbots autonom handelnde Agenten, und wie baut man sie zuverlässig und sicher für die Praxis?"
+leitfrage: "Wie werden aus Chatbots autonom handelnde Agenten, und wie baut man sie zuverlässig und sicher?"
 duration: "90 Min"
 hasSlides: true
 maxSlides: 60
@@ -43,7 +43,7 @@ In dieser Vorlesung schlagen wir den vollständigen Bogen von den theoretischen 
 <ul>
 <li>In VL 11 blieb das LLM <strong>passiv</strong>: Ein festes Skript lieferte Kontext, das Modell antwortete einmalig.</li>
 <li>Heute geben wir dem Modell <strong>Schleife, Gedächtnis, Werkzeuge und Leitplanken</strong>.</li>
-<li><strong>Leitfrage:</strong> Wie werden aus Chatbots autonom handelnde Agenten, und wie baut man sie zuverlässig und sicher für die Praxis?</li>
+<li><strong>Leitfrage:</strong> Wie werden aus Chatbots autonom handelnde Agenten, und wie baut man sie zuverlässig und sicher?</li>
 </ul>
 </div>
 </div>
@@ -158,7 +158,7 @@ Unabhängig vom verwendeten Framework lassen sich nahezu alle modernen KI-Agente
 
 *Abbildung 3: Die sechs Kernbausteine eines LLM-basierten Agenten im Zusammenspiel mit seiner Umwelt nach Xi et al. (2025) [@xi2025agents], ergänzt um die in der heutigen Praxis unverzichtbare Querschnitts-Schicht für Rollen-, Rechte- und Guardrails-Prüfung sowie Observability und Evals.*
 
-**Was im klassischen Xi-et-al.-Modell (2023/2025) aus heutiger Praxis-Sicht noch fehlt:** Das Ur-Diagramm von Xi et al. betrachtet einen noch weitgehend „gutgläubigen“ Einzelagenten. Für reale Produktivsysteme müssen vier entscheidende Querschnitts-Schichten ausdrücklich nachgerüstet werden (in Abbildung 3 violett gestrichelt sowie oben und unten rechts bereits verankert und in den folgenden Abschnitten im Detail behandelt):
+**Was im klassischen Xi-et-al.-Modell (2023/2025) aus heutiger Praxis-Sicht noch fehlt:** Das Diagramm von Xi et al. betrachtet einen noch weitgehend „gutgläubigen“ Einzelagenten. Für reale Produktivsysteme müssen vier entscheidende Querschnitts-Schichten ausdrücklich nachgerüstet werden (in Abbildung 3 violett gestrichelt sowie oben und unten rechts bereits verankert und in den folgenden Abschnitten im Detail behandelt):
 1. **Rollen-, Rechte- & Sicherheits-Schicht (*Auth, Least Privilege & Guardrails*):** Wer darf welche Daten lesen und welches Werkzeug auslösen? Ohne Authentifizierung, Input-/Output-Guardrails, Sandbox und menschliche Freigabe (*Human-in-the-Loop*) führt das erste ungesicherte Web-Dokument zu Prompt Injection (Abschnitt 6).
 2. **Progressive Skills (Prozeßwissen on-demand):** Klare Trennung zwischen statischem Faktenwissen (*Knowledge Base*) und schrittweise nachgeladenen Handlungsanweisungen (`skills/*.md`, Abschnitt 4).
 3. **Offene Protokolle (MCP / A2A) & isolierte Sub-Agenten:** Standardisierte Tool-Anbindung und Delegation lärmintensiver Teilaufgaben an Sub-Agenten mit leerem Gedächtnis (Abschnitte 4 & 5).
