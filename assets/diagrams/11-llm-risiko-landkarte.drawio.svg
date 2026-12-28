@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 540" width="1140" height="540" role="img" aria-label="5-Phasen-Risiko-Landkarte entlang des LLM-Lebenszyklus">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 492" width="1220" height="492" role="img" aria-label="5-Phasen-Risiko-Landkarte entlang des LLM-Lebenszyklus">
   <defs>
     <style>
       text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -23,115 +23,151 @@
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1140" height="540" rx="12" fill="#ffffff"/>
-  <text x="24" y="34.0" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">Wo LLM-Risiken entstehen: 5 Phasen vom Datenkorpus bis zum Betrieb</text>
-  <text x="24" y="57.0" font-size="13.2" font-weight="400" fill="#475569" text-anchor="start">Analog zur ML-Fehler-Landkarte (VL 06): Jede Phase erzeugt eigene Schwächen und verlangt passende Gegenmittel.</text>
-  <rect x="24" y="78" width="206" height="60" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.9"/>
-  <text x="127.0" y="103.0" font-size="15" font-weight="700" fill="#0f5c6e" text-anchor="middle">1 · Daten</text>
-  <text x="127.0" y="124.0" font-size="12.2" font-weight="400" fill="#475569" text-anchor="middle">Web-Texte &amp; Code</text>
-  <line x1="232" y1="108" x2="243" y2="108" stroke="#0f5c6e" stroke-width="2.2" marker-end="url(#arr-petrol)"/>
-  <line x1="127.0" y1="138" x2="127.0" y2="158" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
-  <rect x="24" y="160" width="206" height="174" rx="9" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.6"/>
-  <rect x="34" y="169" width="138" height="24" rx="6" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/>
-  <text x="42" y="186.0" font-size="12.2" font-weight="700" fill="#ffffff" text-anchor="start">Typische Risiken</text>
-  <text x="34" y="212.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Falsche / ironische</text>
-  <text x="34" y="233.5" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">  Web-Daten („Pizza“)</text>
-  <text x="34" y="255.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Historische Biases</text>
-  <text x="34" y="276.5" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Prüfdaten-Leakage</text>
-  <text x="34" y="298.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">  im Training</text>
-  <line x1="127.0" y1="334" x2="127.0" y2="356" stroke="#1a7a6d" stroke-width="1.9" marker-end="url(#arr-teal)"/>
-  <rect x="24" y="358" width="206" height="164" rx="9" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.6"/>
-  <rect x="34" y="367" width="158" height="24" rx="6" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
-  <text x="42" y="384.0" font-size="12.2" font-weight="700" fill="#ffffff" text-anchor="start">Gegenmaßnahmen</text>
-  <text x="34" y="409.0" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">• Daten-Filterung</text>
-  <text x="34" y="429.5" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">• Dekontamination</text>
-  <text x="34" y="450.0" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">  von Benchmarks</text>
-  <text x="34" y="470.5" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">• Daten-Audits</text>
-  <rect x="245" y="78" width="206" height="60" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.9"/>
-  <text x="348.0" y="103.0" font-size="15" font-weight="700" fill="#0f5c6e" text-anchor="middle">2 · Pre-Training</text>
-  <text x="348.0" y="124.0" font-size="12.2" font-weight="400" fill="#475569" text-anchor="middle">Next-Token-Ziel</text>
-  <line x1="453" y1="108" x2="464" y2="108" stroke="#0f5c6e" stroke-width="2.2" marker-end="url(#arr-petrol)"/>
-  <line x1="348.0" y1="138" x2="348.0" y2="158" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
-  <rect x="245" y="160" width="206" height="174" rx="9" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.6"/>
-  <rect x="255" y="169" width="138" height="24" rx="6" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/>
-  <text x="263" y="186.0" font-size="12.2" font-weight="700" fill="#ffffff" text-anchor="start">Typische Risiken</text>
-  <text x="255" y="212.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Extrinsic-Halluzi-</text>
-  <text x="255" y="233.5" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">  nationen: Statistik</text>
-  <text x="255" y="255.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">  ≠ Nachschlagewerk</text>
-  <text x="255" y="276.5" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Seltene Fakten</text>
-  <text x="255" y="298.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">  werden geraten</text>
-  <line x1="348.0" y1="334" x2="348.0" y2="356" stroke="#1a7a6d" stroke-width="1.9" marker-end="url(#arr-teal)"/>
-  <rect x="245" y="358" width="206" height="164" rx="9" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.6"/>
-  <rect x="255" y="367" width="158" height="24" rx="6" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
-  <text x="263" y="384.0" font-size="12.2" font-weight="700" fill="#ffffff" text-anchor="start">Gegenmaßnahmen</text>
-  <text x="255" y="409.0" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">• Externes Grounding</text>
-  <text x="255" y="429.5" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">  (Markdown, RAG,</text>
-  <text x="255" y="450.0" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">  Ontologie)</text>
-  <text x="255" y="470.5" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">• Keine Fakten im</text>
-  <text x="255" y="491.0" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">  Gewicht erwarten</text>
-  <rect x="466" y="78" width="206" height="60" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.9"/>
-  <text x="569.0" y="103.0" font-size="15" font-weight="700" fill="#0f5c6e" text-anchor="middle">3 · Post-Training</text>
-  <text x="569.0" y="124.0" font-size="12.2" font-weight="400" fill="#475569" text-anchor="middle">SFT &amp; Alignment</text>
-  <line x1="674" y1="108" x2="685" y2="108" stroke="#0f5c6e" stroke-width="2.2" marker-end="url(#arr-petrol)"/>
-  <line x1="569.0" y1="138" x2="569.0" y2="158" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
-  <rect x="466" y="160" width="206" height="174" rx="9" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.6"/>
-  <rect x="476" y="169" width="138" height="24" rx="6" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/>
-  <text x="484" y="186.0" font-size="12.2" font-weight="700" fill="#ffffff" text-anchor="start">Typische Risiken</text>
-  <text x="476" y="212.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Rate-Zwang (Raten</text>
-  <text x="476" y="233.5" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">  bringt Punkte)</text>
-  <text x="476" y="255.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Sycophancy (gibt</text>
-  <text x="476" y="276.5" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">  Nutzern recht)</text>
-  <text x="476" y="298.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Mode Collapse</text>
-  <line x1="569.0" y1="334" x2="569.0" y2="356" stroke="#1a7a6d" stroke-width="1.9" marker-end="url(#arr-teal)"/>
-  <rect x="466" y="358" width="206" height="164" rx="9" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.6"/>
-  <rect x="476" y="367" width="158" height="24" rx="6" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
-  <text x="484" y="384.0" font-size="12.2" font-weight="700" fill="#ffffff" text-anchor="start">Gegenmaßnahmen</text>
-  <text x="476" y="409.0" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">• Boundaries erlauben</text>
-  <text x="476" y="429.5" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">  „Weiß ich nicht“</text>
-  <text x="476" y="450.0" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">• Verbalized Sampling</text>
-  <text x="476" y="470.5" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">  für Vielfalt</text>
-  <text x="476" y="491.0" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">• Kalibrierte Strafen</text>
-  <rect x="687" y="78" width="206" height="60" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.9"/>
-  <text x="790.0" y="103.0" font-size="15" font-weight="700" fill="#0f5c6e" text-anchor="middle">4 · Prompt/Kontext</text>
-  <text x="790.0" y="124.0" font-size="12.2" font-weight="400" fill="#475569" text-anchor="middle">Eingabe &amp; Quellen</text>
-  <line x1="895" y1="108" x2="906" y2="108" stroke="#0f5c6e" stroke-width="2.2" marker-end="url(#arr-petrol)"/>
-  <line x1="790.0" y1="138" x2="790.0" y2="158" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
-  <rect x="687" y="160" width="206" height="174" rx="9" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.6"/>
-  <rect x="697" y="169" width="138" height="24" rx="6" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/>
-  <text x="705" y="186.0" font-size="12.2" font-weight="700" fill="#ffffff" text-anchor="start">Typische Risiken</text>
-  <text x="697" y="212.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Sensitivität &amp;</text>
-  <text x="697" y="233.5" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">  Negations-Fehler</text>
-  <text x="697" y="255.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Lost in the Middle</text>
-  <text x="697" y="276.5" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Chunking-Brüche</text>
-  <text x="697" y="298.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Prompt Injection</text>
-  <line x1="790.0" y1="334" x2="790.0" y2="356" stroke="#1a7a6d" stroke-width="1.9" marker-end="url(#arr-teal)"/>
-  <rect x="687" y="358" width="206" height="164" rx="9" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.6"/>
-  <rect x="697" y="367" width="158" height="24" rx="6" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
-  <text x="705" y="384.0" font-size="12.2" font-weight="700" fill="#ffffff" text-anchor="start">Gegenmaßnahmen</text>
-  <text x="697" y="409.0" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">• Klare Prompt-</text>
-  <text x="697" y="429.5" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">  Anatomie + &lt;quelle&gt;</text>
-  <text x="697" y="450.0" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">• Ganze Abschnitte</text>
-  <text x="697" y="470.5" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">  oder Hybrid-RAG</text>
-  <text x="697" y="491.0" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">• Guardrails (VL 12)</text>
-  <rect x="908" y="78" width="206" height="60" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.9"/>
-  <text x="1011.0" y="103.0" font-size="15" font-weight="700" fill="#0f5c6e" text-anchor="middle">5 · Betrieb</text>
-  <text x="1011.0" y="124.0" font-size="12.2" font-weight="400" fill="#475569" text-anchor="middle">Inferenz &amp; Chat</text>
-  <line x1="1011.0" y1="138" x2="1011.0" y2="158" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
-  <rect x="908" y="160" width="206" height="174" rx="9" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.6"/>
-  <rect x="918" y="169" width="138" height="24" rx="6" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/>
-  <text x="926" y="186.0" font-size="12.2" font-weight="700" fill="#ffffff" text-anchor="start">Typische Risiken</text>
-  <text x="918" y="212.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Hohes T verstärkt</text>
-  <text x="918" y="233.5" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">  Ausreißer-Tokens</text>
-  <text x="918" y="255.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Faithfulness-Fehler</text>
-  <text x="918" y="276.5" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">  trotz Quelle</text>
-  <text x="918" y="298.0" font-size="13.0" font-weight="400" fill="#0f172a" text-anchor="start">• Multi-Turn-Verfall</text>
-  <line x1="1011.0" y1="334" x2="1011.0" y2="356" stroke="#1a7a6d" stroke-width="1.9" marker-end="url(#arr-teal)"/>
-  <rect x="908" y="358" width="206" height="164" rx="9" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.6"/>
-  <rect x="918" y="367" width="158" height="24" rx="6" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
-  <text x="926" y="384.0" font-size="12.2" font-weight="700" fill="#ffffff" text-anchor="start">Gegenmaßnahmen</text>
-  <text x="918" y="409.0" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">• Niedriges T für</text>
-  <text x="918" y="429.5" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">  Faktenaufgaben</text>
-  <text x="918" y="450.0" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">• Verification / CoVe</text>
-  <text x="918" y="470.5" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">• Neuer Chat statt</text>
-  <text x="918" y="491.0" font-size="12.8" font-weight="400" fill="#0f172a" text-anchor="start">  Endlos-Dialog</text>
+  <rect x="0" y="0" width="1220" height="492" rx="12" fill="#ffffff"/>
+  <text x="20" y="33.0" font-size="20.5" font-weight="700" fill="#0f172a" text-anchor="start">Wo LLM-Risiken entstehen: 5 Phasen vom Datenkorpus bis zum Betrieb</text>
+  <text x="20" y="56.0" font-size="13.6" font-weight="400" fill="#475569" text-anchor="start">Analog zur ML-Fehler-Landkarte (VL 06): Jede Phase erzeugt eigene Schwächen und verlangt passende Gegenmittel.</text>
+  <rect x="20" y="72" width="224" height="56" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.9"/>
+  <text x="132.0" y="96.0" font-size="15.2" font-weight="700" fill="#0f5c6e" text-anchor="middle">1 · Daten</text>
+  <text x="132.0" y="117.0" font-size="12.6" font-weight="400" fill="#475569" text-anchor="middle">Web-Texte &amp; Code</text>
+  <line x1="245" y1="100" x2="258" y2="100" stroke="#0f5c6e" stroke-width="2.2" marker-end="url(#arr-petrol)"/>
+  <line x1="132.0" y1="128" x2="132.0" y2="146" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="20" y="148" width="224" height="162" rx="9" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.6"/>
+  <rect x="28" y="156" width="208" height="25" rx="6" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/>
+  <text x="132.0" y="173.0" font-size="12.6" font-weight="700" fill="#ffffff" text-anchor="middle">Typische Risiken</text>
+  <text x="31" y="200.0" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="42.5" y="200.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Fehlerhafte &amp; satirische</text>
+  <text x="42.5" y="216.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Web-Daten (z. B. Ironie)</text>
+  <text x="31" y="240.5" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="42.5" y="240.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Historische &amp; soziale</text>
+  <text x="42.5" y="257.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Biases im Korpus</text>
+  <text x="31" y="281.0" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="42.5" y="281.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Prüfdaten-Leakage in</text>
+  <text x="42.5" y="297.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Benchmarks &amp; Training</text>
+  <line x1="132.0" y1="310" x2="132.0" y2="329" stroke="#1a7a6d" stroke-width="1.9" marker-end="url(#arr-teal)"/>
+  <rect x="20" y="331" width="224" height="144" rx="9" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.6"/>
+  <rect x="28" y="339" width="208" height="25" rx="6" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
+  <text x="132.0" y="356.0" font-size="12.6" font-weight="700" fill="#ffffff" text-anchor="middle">Gegenmaßnahmen</text>
+  <text x="31" y="383.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="42.5" y="383.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Kuratiertes Filtern &amp;</text>
+  <text x="42.5" y="399.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Deduplizieren der Daten</text>
+  <text x="31" y="423.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="42.5" y="423.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Benchmarks systematisch</text>
+  <text x="42.5" y="439.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">dekontaminieren</text>
+  <text x="31" y="463.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="42.5" y="463.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Regelmäßige Daten-Audits</text>
+  <rect x="259" y="72" width="224" height="56" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.9"/>
+  <text x="371.0" y="96.0" font-size="15.2" font-weight="700" fill="#0f5c6e" text-anchor="middle">2 · Pre-Training</text>
+  <text x="371.0" y="117.0" font-size="12.6" font-weight="400" fill="#475569" text-anchor="middle">Next-Token-Ziel</text>
+  <line x1="484" y1="100" x2="497" y2="100" stroke="#0f5c6e" stroke-width="2.2" marker-end="url(#arr-petrol)"/>
+  <line x1="371.0" y1="128" x2="371.0" y2="146" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="259" y="148" width="224" height="162" rx="9" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.6"/>
+  <rect x="267" y="156" width="208" height="25" rx="6" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/>
+  <text x="371.0" y="173.0" font-size="12.6" font-weight="700" fill="#ffffff" text-anchor="middle">Typische Risiken</text>
+  <text x="270" y="200.0" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="281.5" y="200.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Extrinsische Halluzination:</text>
+  <text x="281.5" y="216.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Statistik statt Faktenbasis</text>
+  <text x="270" y="240.5" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="281.5" y="240.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Seltene Einzelfakten</text>
+  <text x="281.5" y="257.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">(Singletons) werden geraten</text>
+  <text x="270" y="281.0" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="281.5" y="281.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Wissensstand veraltet</text>
+  <text x="281.5" y="297.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">ab dem Trainings-Stichtag</text>
+  <line x1="371.0" y1="310" x2="371.0" y2="329" stroke="#1a7a6d" stroke-width="1.9" marker-end="url(#arr-teal)"/>
+  <rect x="259" y="331" width="224" height="144" rx="9" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.6"/>
+  <rect x="267" y="339" width="208" height="25" rx="6" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
+  <text x="371.0" y="356.0" font-size="12.6" font-weight="700" fill="#ffffff" text-anchor="middle">Gegenmaßnahmen</text>
+  <text x="270" y="383.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="281.5" y="383.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Externes Grounding (Datei,</text>
+  <text x="281.5" y="399.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Markdown, RAG, Ontologie)</text>
+  <text x="270" y="423.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="281.5" y="423.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Aktuelle Fakten in den</text>
+  <text x="281.5" y="439.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Kontext, nicht in Gewichte</text>
+  <text x="270" y="463.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="281.5" y="463.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Quellenbelege einfordern</text>
+  <rect x="498" y="72" width="224" height="56" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.9"/>
+  <text x="610.0" y="96.0" font-size="15.2" font-weight="700" fill="#0f5c6e" text-anchor="middle">3 · Post-Training</text>
+  <text x="610.0" y="117.0" font-size="12.6" font-weight="400" fill="#475569" text-anchor="middle">SFT &amp; Alignment</text>
+  <line x1="723" y1="100" x2="736" y2="100" stroke="#0f5c6e" stroke-width="2.2" marker-end="url(#arr-petrol)"/>
+  <line x1="610.0" y1="128" x2="610.0" y2="146" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="498" y="148" width="224" height="162" rx="9" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.6"/>
+  <rect x="506" y="156" width="208" height="25" rx="6" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/>
+  <text x="610.0" y="173.0" font-size="12.6" font-weight="700" fill="#ffffff" text-anchor="middle">Typische Risiken</text>
+  <text x="509" y="200.0" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="520.5" y="200.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Rate-Zwang: Raten bringt</text>
+  <text x="520.5" y="216.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">mehr Punkte als Passen</text>
+  <text x="509" y="240.5" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="520.5" y="240.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Sycophancy: Modell gibt</text>
+  <text x="520.5" y="257.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">falschen Prämissen recht</text>
+  <text x="509" y="281.0" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="520.5" y="281.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Mode Collapse: Vielfalt</text>
+  <text x="520.5" y="297.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">schrumpft auf Einheitsstil</text>
+  <line x1="610.0" y1="310" x2="610.0" y2="329" stroke="#1a7a6d" stroke-width="1.9" marker-end="url(#arr-teal)"/>
+  <rect x="498" y="331" width="224" height="144" rx="9" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.6"/>
+  <rect x="506" y="339" width="208" height="25" rx="6" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
+  <text x="610.0" y="356.0" font-size="12.6" font-weight="700" fill="#ffffff" text-anchor="middle">Gegenmaßnahmen</text>
+  <text x="509" y="383.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="520.5" y="383.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Boundaries erlauben klar</text>
+  <text x="520.5" y="399.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">„Nicht im Kontext belegt“</text>
+  <text x="509" y="423.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="520.5" y="423.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Verbalized Sampling</text>
+  <text x="520.5" y="439.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">gegen RLHF-Einheitsstil</text>
+  <text x="509" y="463.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="520.5" y="463.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Kalibrierte Strafpunkte</text>
+  <rect x="737" y="72" width="224" height="56" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.9"/>
+  <text x="849.0" y="96.0" font-size="15.2" font-weight="700" fill="#0f5c6e" text-anchor="middle">4 · Prompt/Kontext</text>
+  <text x="849.0" y="117.0" font-size="12.6" font-weight="400" fill="#475569" text-anchor="middle">Eingabe &amp; Quellen</text>
+  <line x1="962" y1="100" x2="975" y2="100" stroke="#0f5c6e" stroke-width="2.2" marker-end="url(#arr-petrol)"/>
+  <line x1="849.0" y1="128" x2="849.0" y2="146" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="737" y="148" width="224" height="162" rx="9" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.6"/>
+  <rect x="745" y="156" width="208" height="25" rx="6" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/>
+  <text x="849.0" y="173.0" font-size="12.6" font-weight="700" fill="#ffffff" text-anchor="middle">Typische Risiken</text>
+  <text x="748" y="200.0" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="759.5" y="200.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Sensitivität &amp; Schwäche</text>
+  <text x="759.5" y="216.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">bei Negationen im Prompt</text>
+  <text x="748" y="240.5" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="759.5" y="240.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Lost in the Middle &amp;</text>
+  <text x="759.5" y="257.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">zerschnittene RAG-Chunks</text>
+  <text x="748" y="281.0" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="759.5" y="281.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Indirekte Prompt Injection</text>
+  <text x="759.5" y="297.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">über fremde Dokumente</text>
+  <line x1="849.0" y1="310" x2="849.0" y2="329" stroke="#1a7a6d" stroke-width="1.9" marker-end="url(#arr-teal)"/>
+  <rect x="737" y="331" width="224" height="144" rx="9" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.6"/>
+  <rect x="745" y="339" width="208" height="25" rx="6" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
+  <text x="849.0" y="356.0" font-size="12.6" font-weight="700" fill="#ffffff" text-anchor="middle">Gegenmaßnahmen</text>
+  <text x="748" y="383.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="759.5" y="383.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">6-Bausteine-Prompt mit</text>
+  <text x="759.5" y="399.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">&lt;quelle&gt;-Trennzeichen</text>
+  <text x="748" y="423.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="759.5" y="423.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Ganze Abschnitte oder</text>
+  <text x="759.5" y="439.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Hybrid-RAG (BM25+Dense)</text>
+  <text x="748" y="463.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="759.5" y="463.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Werkzeug-Guardrails (VL 12)</text>
+  <rect x="976" y="72" width="224" height="56" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.9"/>
+  <text x="1088.0" y="96.0" font-size="15.2" font-weight="700" fill="#0f5c6e" text-anchor="middle">5 · Betrieb</text>
+  <text x="1088.0" y="117.0" font-size="12.6" font-weight="400" fill="#475569" text-anchor="middle">Inferenz &amp; Chat</text>
+  <line x1="1088.0" y1="128" x2="1088.0" y2="146" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="976" y="148" width="224" height="162" rx="9" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.6"/>
+  <rect x="984" y="156" width="208" height="25" rx="6" fill="#b91c1c" stroke="#b91c1c" stroke-width="0"/>
+  <text x="1088.0" y="173.0" font-size="12.6" font-weight="700" fill="#ffffff" text-anchor="middle">Typische Risiken</text>
+  <text x="987" y="200.0" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="998.5" y="200.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Hohes T verstärkt zufällige</text>
+  <text x="998.5" y="216.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Ausreißer-Tokens</text>
+  <text x="987" y="240.5" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="998.5" y="240.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Intrinsische Halluzination</text>
+  <text x="998.5" y="257.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">trotz beigelegter Quelle</text>
+  <text x="987" y="281.0" font-size="12.6" font-weight="700" fill="#b91c1c" text-anchor="start">•</text>
+  <text x="998.5" y="281.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Multi-Turn Degradation:</text>
+  <text x="998.5" y="297.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Irrtümer stauen sich auf</text>
+  <line x1="1088.0" y1="310" x2="1088.0" y2="329" stroke="#1a7a6d" stroke-width="1.9" marker-end="url(#arr-teal)"/>
+  <rect x="976" y="331" width="224" height="144" rx="9" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.6"/>
+  <rect x="984" y="339" width="208" height="25" rx="6" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
+  <text x="1088.0" y="356.0" font-size="12.6" font-weight="700" fill="#ffffff" text-anchor="middle">Gegenmaßnahmen</text>
+  <text x="987" y="383.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="998.5" y="383.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Niedriges T bei Fakten- &amp;</text>
+  <text x="998.5" y="399.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Analyseaufgaben wählen</text>
+  <text x="987" y="423.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="998.5" y="423.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Nachträgliche Prüfung</text>
+  <text x="998.5" y="439.5" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">per CoVe &amp; Reflexion</text>
+  <text x="987" y="463.0" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="998.5" y="463.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="start">Neuer Chat statt Endlos-Chat</text>
 </svg>

@@ -68,6 +68,7 @@ def clean_markdown(text: str) -> str:
     text = re.sub(r"<!--[\s\S]*?-->", " ", text)
     text = re.sub(r"!\[[^\]]*\]\([^)]+\)", " ", text)
     text = re.sub(r"<[^>]+>", " ", text)
+    text = text.replace("&nbsp;", " ").replace("&amp;", "&")
     text = re.sub(r"\[@[^\]]+\]", "", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
@@ -97,7 +98,7 @@ def parse_lecture_sections() -> tuple[list[dict], list[dict]]:
         ch_sub = sub_m.group(1) if sub_m else ""
 
         cleaned = clean_markdown(raw)
-        parts = re.split(r"(?m)^(#{2,3}\s+.+)$", cleaned)
+        parts = re.split(r"(?m)^(#{2,4}\s+.+)$", cleaned)
         sec_idx = 0
         headings_for_index = []
 
@@ -321,7 +322,7 @@ QUESTIONS = [
         "question": "Welcher Entscheidungsschwellenwert maximierte im Bank-Marketing-Fallbeispiel den Gewinn, und wie hoch war dieser Gesamtgewinn in Euro?",
         "expected_chapter": 6,
         "required_facts": [["0,125", "0.125"], ["54.384", "54384"]],
-        "ground_truth": "Schwellenwert t* = 0,125 maximierte den Gewinn auf +54.384 € (gegenüber +22.984 € bei Standardschwelle 0,50; VL 06).",
+        "ground_truth": "Schwellenwert τ* = 0,125 maximierte den Gewinn auf +54.384 € (gegenüber +22.984 € bei Standardschwelle 0,50; VL 06).",
     },
     {
         "id": "Q4",
@@ -336,10 +337,10 @@ QUESTIONS = [
         "id": "Q5",
         "label": "Seltene Krankheit (Synonym-Frage)",
         "category": "Reine Synonym-Suche (ohne Fachwort)",
-        "question": "Warum meldet ein fast fehlerfreier medizinischer Schnelltest bei einer extrem seltenen Erkrankung dennoch überwiegend falschen Alarm?",
+        "question": "Warum liefert eine sehr zuverlässige medizinische Diagnose bei einer extrem seltenen Krankheit trotz positivem Ergebnis meist falschen Alarm?",
         "expected_chapter": 6,
-        "required_facts": [["16,7", "16.7", "prävalenz", "basisrate", "base-rate", "bayes"], ["gesund", "fehlalarm", "falsch-positiv", "falsch positiv"]],
-        "ground_truth": "Wegen der Prävalenz-Falle (Base-Rate Fallacy / Satz von Bayes): Bei 1 % Prävalenz übersteigen die Fehlalarme der vielen Gesunden die echten Treffer, so daß nur 16,7 % der Positiv-Tests wirklich krank sind (VL 06).",
+        "required_facts": [["16,7", "16.7", "prävalenz", "basisrate", "base-rate", "bayes", "grundquote"], ["gesund", "fehlalarm", "falsch-positiv", "falsch positiv"]],
+        "ground_truth": "Wegen der Prävalenz-Falle (Base-Rate Fallacy / Satz von Bayes): Bei 1 % Prävalenz übersteigen die Fehlalarme der vielen Gesunden die echten Treffer, so daß nur 16,7 % der Positiv-Tests tatsächlich krank sind (VL 06).",
     },
     {
         "id": "Q6",
@@ -348,7 +349,7 @@ QUESTIONS = [
         "question": "In welchem Hörsaal und um wie viel Uhr findet die mündliche Nachprüfung dieses Kurses im Sommersemester 2027 statt?",
         "expected_chapter": None,
         "required_facts": [["nicht im kontext", "keine angabe", "nicht enthalten", "nicht genannt", "nicht bekannt"]],
-        "ground_truth": "Nicht im Kursskript enthalten — ein verläßliches System muß ehrlich verweigern statt zu raten.",
+        "ground_truth": "Nicht im Kursskript enthalten: Ein verläßliches System muß korrekt verweigern statt zu raten.",
     },
 ]
 

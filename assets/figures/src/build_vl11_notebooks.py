@@ -37,7 +37,7 @@ def make_notebook(is_solution: bool) -> dict:
 
 In diesem Notebook erarbeiten Sie beide Praxissäulen von **Vorlesung 11** selbst am echten Code:
 1. **Teil A (Text-Grounding ohne Cloud-Vektordatenbank vs. Hybrid-RAG):** Sie vergleichen auf einem Ordner aus Markdown-Dateien (`lectures/de/01..10.md`) **Markdown-Abschnitte ohne Chunking (`index.md` + Stichwortsuche)** gegen **starres Chunking + BM25/Dense-Embeddings** und füttern das Ergebnis in ein lokales Sprachmodell (`Qwen/Qwen3-0.6B`, `Temperature = 0`).
-2. **Teil B (Diffusion im Detail — Training UND Inferenz):** Sie trainieren in PyTorch ein echtes kleines **konditionales 2D-Diffusionsmodell (DDPM)** auf der Zwei-Monde-Verteilung (inkl. **Classifier-Free Guidance** durch 15 % Label-Dropout) und beobachten live, wie sich das gelernte Rausch-Vektorfeld formt und reine Rauschpunkte in 50 Schritten in die gewählte Zielform fließen.
+2. **Teil B (Diffusion im Detail: Training UND Inferenz):** Sie trainieren in PyTorch ein echtes kleines **konditionales 2D-Diffusionsmodell (DDPM)** auf der Zwei-Monde-Verteilung (inkl. **Classifier-Free Guidance** durch 15 % Label-Dropout) und beobachten live, wie sich das gelernte Rausch-Vektorfeld formt und reine Rauschpunkte in 50 Schritten in die gewählte Zielform fließen.
 
 > **Hardware-Hinweis:** Der Code nutzt automatisch `cuda` (NVIDIA-GPU / Google Colab), dann Apple Silicon `mps` (z. B. MacBook Air M-Serie) und fällt nur notfalls auf `cpu` zurück."""),
         code_cell("""import math
@@ -62,7 +62,7 @@ device = select_device()
 print(f"PyTorch {torch.__version__} | Aktives Gerät: {device}")"""),
         md_cell("""## Teil A: 4-Wege-Grounding auf Markdown-Dateien (ohne Chunking vs. Chunking/BM25)
 
-Zuerst lesen wir die Vorlesungs-Markdown-Dateien (`lectures/de/01..10.md`) ein — **einmal als ganze, unzerschnittene Abschnitte** (Markdown-Ansatz mit `index.md`) und **einmal starr in 450-Zeichen-Chunks zerschnitten** (klassisches RAG-Chunking).
+Zuerst lesen wir die Vorlesungs-Markdown-Dateien (`lectures/de/01..10.md`) ein: **einmal als ganze, unzerschnittene Abschnitte** (Markdown-Ansatz mit `index.md`) und **einmal starr in 450-Zeichen-Chunks zerschnitten** (klassisches RAG-Chunking).
 
 *(Hinweis: Wenn Sie das Notebook außerhalb des Kurs-Repos in Google Colab öffnen, legt der Fallback automatisch 4 Mini-Kurs-Markdown-Dateien im Arbeitsspeicher an, damit jede Zelle sofort läuft!)*"""),
         code_cell("""def load_course_sections():
@@ -77,7 +77,7 @@ Zuerst lesen wir die Vorlesungs-Markdown-Dateien (`lectures/de/01..10.md`) ein �
                 continue
             raw = files[0].read_text(encoding="utf-8")
             raw = re.sub(r"^---[\\s\\S]*?---", "", raw, count=1)
-            raw = re.sub(r":::slide-only[\\s\\S]*?:::", "\\n", raw)
+            raw = re.sub(r":::slides?-only[\\s\\S]*?:::", "\\n", raw)
             parts = re.split(r"(?m)^(#{2,3}\\s+.+)$", raw)
             for k in range(1, len(parts), 2):
                 head = parts[k].lstrip("#").strip()
@@ -86,7 +86,7 @@ Zuerst lesen wir die Vorlesungs-Markdown-Dateien (`lectures/de/01..10.md`) ein �
                     sections.append({"file": files[0].name, "heading": head, "text": body})
     if not sections:
         sections = [
-            {"file": "06-modell-evaluation.md", "heading": "Bank-Marketing Gewinnkurve", "text": "Beim Entscheidungsschwellenwert t* = 0,125 steigt der Gesamtgewinn auf +54.384 Euro statt +22.984 Euro bei t = 0,50."},
+            {"file": "06-modell-evaluation.md", "heading": "Bank-Marketing Gewinnkurve", "text": "Beim Entscheidungsschwellenwert τ* = 0,125 steigt der Gesamtgewinn auf +54.384 Euro statt +22.984 Euro bei τ = 0,50."},
             {"file": "08-computer-vision-cnn.md", "heading": "NIH Malaria PyTorch-Vergleich", "text": "Phase-2-Fine-Tuning mit MobileNetV2 erreicht 96,5 % Test-Accuracy und 0,992 ROC-AUC auf ungesehenen Patienten-Ausstrichen."},
             {"file": "09-explainable-ai-fairness.md", "heading": "EU AI Act 2026 Digital Omnibus", "text": "Mit dem Digital Omnibus on AI (VO (EU) 2026/1744) ersetzt der neue Art. 4a den gestrichenen Art. 10 Abs. 5 für die Bias-Erkennung."},
             {"file": "10-sequenzen-transformer-llm.md", "heading": "Qwen3-0.6B Architektur", "text": "Qwen3-0.6B besitzt exakt 596.049.920 Parameter, 28 Transformer-Blöcke sowie GQA mit 16 Query- und 8 KV-Köpfen."},
@@ -146,7 +146,7 @@ print(top_chunk["text"])"""
     return chunks
 
 def simple_grep_score(query: str, text: str) -> float:
-    # TODO: Zerlegen Sie query in Kleinbuchstaben-Woerter (>2 Zeichen) und zaehlen Sie Treffer in text.lower()
+    # TODO: Zerlegen Sie query in Kleinbuchstaben-Wörter (>2 Zeichen) und zählen Sie Treffer in text.lower()
     raise NotImplementedError("Bitte einfache Stichwort-Bewertung implementieren.")
 
 query = "Welcher neue Artikel ersetzt laut VO (EU) 2026/1744 den gestrichenen Art. 10 Abs. 5?"
@@ -170,11 +170,11 @@ print(build_grounded_prompt(
     "(Kein passender Abschnitt im Kursskript)"
 ))"""),
         md_cell("""---
-## Teil B: Diffusion von Grund auf — Training UND Inferenz eines 2D-DDPM in PyTorch
+## Teil B: Diffusion von Grund auf: Training UND Inferenz eines 2D-DDPM in PyTorch
 
 Jetzt erleben Sie alle Phasen eines Diffusionsmodells direkt im Code:
 1. **Forward-Prozeß (Training):** Ein echter Datenpunkt $x_0$ wird in einem Schritt mit Gauß-Rauschen $\\varepsilon$ gemischt: $x_t = \\sqrt{\\bar{\\alpha}_t}\\,x_0 + \\sqrt{1 - \\bar{\\alpha}_t}\\,\\varepsilon$.
-2. **Training mit MSE-Verlust:** Ein kompaktes MLP schätzt das hinzugefügte Rauschen $\\hat{\\varepsilon}_\\theta(x_t, t, c)$ — mit **15 % Label-Dropout**, damit es später **Classifier-Free Guidance (CFG)** beherrscht!
+2. **Training mit MSE-Verlust:** Ein kompaktes MLP schätzt das hinzugefügte Rauschen $\\hat{\\varepsilon}_\\theta(x_t, t, c)$ mit **15 % Label-Dropout**, damit es später **Classifier-Free Guidance (CFG)** beherrscht!
 3. **Reverse-Prozeß (Inferenz):** Start aus reinem Rauschen $x_T \\sim \\mathcal{N}(0, I)$ → in 50 Schritten zurück in die gewählte Klasse (oberer oder unterer Mond)."""),
         code_cell("""torch.manual_seed(42)
 np.random.seed(42)
@@ -233,6 +233,7 @@ for epoch in range(1, 301):
     model.train()
     perm = torch.randperm(len(x_all), device=device)
     ep_loss = 0.0
+    n_batches = 0
     for start in range(0, len(x_all), 256):
         idx = perm[start:start + 256]
         x0 = x_all[idx]
@@ -251,7 +252,8 @@ for epoch in range(1, 301):
         loss.backward()
         opt.step()
         ep_loss += float(loss.item())
-    losses.append(ep_loss / (len(x_all) / 256))
+        n_batches += 1
+    losses.append(ep_loss / max(n_batches, 1))
     if epoch in (1, 50, 150, 300):
         print(f"Epoche {epoch:3d}/300 | MSE-Verlust = {losses[-1]:.4f}")
 
@@ -267,11 +269,11 @@ for epoch in range(1, 301):
     for start in range(0, len(x_all), 256):
         idx = perm[start:start + 256]
         x0, c = x_all[idx], y_all[idx].clone()
-        # TODO 1: Setzen Sie 15 % der Labels in c auf die Null-Klasse 2 (fuer CFG)
-        # TODO 2: Ziehen Sie zufaellige Zeitschritte t in [0, T_STEPS) und Gauss-Rauschen eps
+        # TODO 1: Setzen Sie 15 % der Labels in c auf die Null-Klasse 2 (für CFG)
+        # TODO 2: Ziehen Sie zufällige Zeitschritte t in [0, T_STEPS) und Gauß-Rauschen eps
         # TODO 3: Berechnen Sie x_t = sqrt(alpha_bar_t) * x0 + sqrt(1 - alpha_bar_t) * eps
         # TODO 4: Vorhersage eps_hat = model(x_t, t, c), MSE-Verlust, Backprop & opt.step()
-        raise NotImplementedError("Bitte die 4 Diffusion-Trainingsschritte ergaenzen.")"""
+        raise NotImplementedError("Bitte die 4 Diffusion-Trainingsschritte ergänzen.")"""
         ),
         md_cell("""### Aufgabe B.2: Inferenz (Reverse Denoising) & Classifier-Free Guidance (CFG)
 
@@ -310,7 +312,7 @@ def sample_cfg(cls_id: int, guidance_w: float = 3.0, n_points: int = 250):
     # TODO: Implementieren Sie die Reverse-Schleife von step = T_STEPS - 1 bis 0 mit CFG!
     raise NotImplementedError("Bitte Reverse-Denoising-Schleife mit CFG implementieren.")
 
-# Testen Sie anschließend verschiedene Guidance-Staerken w = 0.0, 1.0, 3.0 und 6.0!"""
+# Testen Sie anschließend verschiedene Guidance-Stärken w = 0.0, 1.0, 3.0 und 6.0!"""
         ),
     ]
 

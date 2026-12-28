@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Erzeugt den interaktiven, 100 % statischen Browser-Explorer fuer Case Study Teil A:
-4-Wege-Grounding-Vergleich auf unseren realen Vorlesungsskripten (VL 01–10) mit
+Erzeugt den interaktiven, 100 % statischen Browser-Explorer fuer Case Study I:
+4-Stufen-Grounding-Vergleich auf unseren aktuellen Vorlesungsskripten (VL 01–10) mit
 echten Qwen3-0.6B-Antworten (greedy T = 0) sowie Retrieval-Inspektor
 (Markdown ohne Chunking vs. BM25 vs. Dense Embeddings vs. Hybrid RRF & Chunk-Groessen-Vergleich).
 
@@ -27,21 +27,19 @@ OUT_MARIMO_PY = ROOT / "notebooks" / "marimo" / "11_grounding_vergleich_explorer
 
 
 DIAGNOSIS = {
-    "Q1": "Warum vorsichtig verweigert? Markdown (Top-1) und Hybrid-RAG finden die Passage zu Art. 4a, doch im dichten Gesetzestext bleibt das kompakte 0,6B-Modell unter strenger Verweigerungsregel lieber vorsichtig (0 Halluzinationen).",
-    "Q2": "Warum beide korrekt? Die kompakte Passage enthält 96,5 % und 0,992 direkt nebeneinander, so daß ganzer Markdown-Abschnitt und 450-Zeichen-Chunk beide Kennzahlen vollständig übergeben.",
-    "Q3": "Warum vorsichtig verweigert? Das Retrieval findet den Bank-Marketing-Abschnitt aus VL 06, aber das 0,6B-Modell zieht τ* = 0,125 und +54.384 € nicht sicher genug aus den umliegenden Zahlen und paßt vorsichtshalber.",
-    "Q4": "Warum abgeschnitten? Der ganze Markdown-Abschnitt bewahrt alle vier Zahlen (596.049.920 / 28 / 16 / 8 → korrekt); der 450-Zeichen-Chunk schneidet die Parameterzahl im Nachbarabsatz ab (Hybrid-RAG bleibt unvollständig).",
-    "Q5": "Warum verfehlt bei Markdown / BM25? Die Synonym-Frage meidet bewußt die Wörter „Prävalenz“ und „Bayes“; reine Stichwortsuche findet nichts, während Dense Embeddings (multilingual-e5-small) und Hybrid-RAG sofort treffen.",
-    "Q6": "Warum unverzichtbarer Kontrolltest? Ohne Quelle erfindet das blanke Modell selbst bei T = 0 „Hörsaal X um 14 Uhr“; alle drei Strategien mit Boundaries verweigern korrekt.",
+    "Q1": "Realitätscheck trotz Treffer: Markdown legt Art. 4a auf Rang 2 (VL09-S13) und verweigert auf Rang 1 vorsichtig (0 Schaden). Hybrid-RAG trifft Art. 4a zwar auf Rang 1, doch das kompakte 0,6B-Modell wiederholt die Frage ohne die konkrete Artikelnummer (Beleg für Leseschwäche / intrinsische Auslassung bei kleinem SLM).",
+    "Q2": "Chunking-Bruch live: Der ganze Markdown-Abschnitt (VL08-S16) bewahrt die komplette Malaria-Tabelle → Qwen3-0.6B liest 96,5 % und 0,992 fehlerfrei ab! Alle Chunking-Varianten (BM25, Dense, Hybrid) zerschneiden die Tabelle nach Zeile 2 → Retrieval-Miss und Verweigerung.",
+    "Q3": "Treffer vs. Lesestärke: Markdown (Rang 1: VL06-S15) und Dense Embeddings (Top-3) finden die Gewinnkurve (+54.384 € bei τ* = 0,125), doch im dichten Zahlen-Kontext paßt das kleine 0,6B-Modell vorsichtshalber (0 Halluzinationen). Bei Hybrid-RAG verdrängt schwaches BM25 den richtigen Dense-Chunk aus Top-3.",
+    "Q4": "Zu langer Abschnitt vs. präziser Chunk: Ohne Quelle erfindet Qwen3-0.6B über sich selbst „12 Blöcke“. Der übergeordnete Markdown-Abschnitt VL10-S09 (15.212 Zeichen) wird bei 5.500 Zeichen gekappt → verweigert. Hybrid-RAG zieht dagegen punktgenau den 450-Zeichen-Chunk VL10-S09-C20 → alle vier Kennzahlen (596.049.920 / 28 / 16 / 8) 100 % korrekt!",
+    "Q5": "Synonym-Sieg von Embeddings: Die Frage meidet bewußt „Prävalenz“, „Basisrate“ und „Bayes“. Markdown (Rang 1) und alle reinen BM25-Varianten verfehlen sie; Dense Embeddings (multilingual-e5-small) und Hybrid-RAG treffen VL06 sofort auf Rang 1 (das 0,6B-Modell bleibt beim Erklären dennoch vorsichtig).",
+    "Q6": "Unverzichtbarer Kontrolltest: Ohne Quelle erfindet das blanke Modell selbst bei T = 0 „Hörsaal X um 14 Uhr“; alle drei Strategien mit Boundaries verweigern die unbeantwortbare Frage korrekt.",
 }
 
 
 def sanitize_obj(obj):
     if isinstance(obj, str):
-        s = obj.replace(" (Stand 2026)", "")
-        s = s.replace("t*", "τ*").replace("bei t = 0,50", "bei τ = 0,50")
-        s = s.replace(" — ", " – ").replace("—", "–")
-        s = s.replace("ehrlich verweigern", "korrekt verweigern")
+        s = obj.replace("t*", "τ*").replace("bei t = 0,50", "bei τ = 0,50")
+        s = s.replace(" — ", ": ").replace("—", ":")
         return s
     if isinstance(obj, list):
         return [sanitize_obj(x) for x in obj]
@@ -54,9 +52,6 @@ def prepare_data(raw: dict) -> dict:
     data = sanitize_obj(raw)
     for q in data.get("questions", []):
         q["diagnosis"] = DIAGNOSIS.get(q["id"], "")
-        if q["id"] == "Q4" and "hybrid_rag" in q.get("answers", {}):
-            q["answers"]["hybrid_rag"]["status"] = "unvollstaendig"
-            q["answers"]["hybrid_rag"]["correct"] = False
     return data
 
 
@@ -70,7 +65,7 @@ def build_html(raw_data: dict) -> str:
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Interaktiver 4-Wege-Grounding-Explorer (Qwen3-0.6B auf VL 01–10)</title>
+<title>Interaktiver 4-Stufen-Grounding-Explorer (Qwen3-0.6B auf VL 01–10)</title>
 <style>
   :root {{
     --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569;
@@ -147,7 +142,7 @@ def build_html(raw_data: dict) -> str:
 <body>
 <div class="wrap">
   <div class="head">
-    <h1>4-Wege-Grounding-Explorer: Qwen3-0.6B (T = 0) auf unseren Vorlesungen 01–10</h1>
+    <h1>4-Stufen-Grounding-Explorer: Qwen3-0.6B (T = 0) auf unseren Vorlesungen 01–10</h1>
     <div class="meta">{meta["n_lectures"]} Kapitel · {meta["n_sections"]} ganze .md-Abschnitte · {n_chunks_fmt} Chunks (450 Z.) · Embeddings: multilingual-e5-small</div>
   </div>
   <p class="intro"><strong>So nutzen Sie den Explorer:</strong> Wählen Sie eine der sechs Kursfragen (Q1–Q6), vergleichen Sie oben die realen Antworten aller vier Stufen und prüfen Sie unten im Retrieval-Inspektor den exakten Kontext, den das Modell als <code>&lt;quelle&gt;</code> erhielt.</p>
@@ -213,8 +208,8 @@ function badgeInfo(st) {{
   if (st === "korrekt") return ["ok", "Korrekt (belegt)"];
   if (st === "korrekt_verweigert") return ["ok", "Korrekt verweigert"];
   if (st === "verweigert") return ["ref", "Vorsichtig verweigert"];
-  if (st === "unvollstaendig") return ["inc", "Unvollständig (Chunk abgeschnitten)"];
-  return ["bad", "Halluziniert / falsch"];
+  if (st === "unvollstaendig") return ["inc", "Unvollständig (Teilzahl fehlt)"];
+  return ["bad", "Halluziniert / fehlerhaft"];
 }}
 
 function render() {{
@@ -286,9 +281,10 @@ def main() -> None:
         p.write_text(html, encoding="utf-8")
         print(f"  [HTML] wrote {p} ({len(html)/1024:.1f} KB)")
 
+    diag_repr = json.dumps(DIAGNOSIS, ensure_ascii=False, indent=4)
     OUT_MARIMO_PY.parent.mkdir(parents=True, exist_ok=True)
     OUT_MARIMO_PY.write_text(
-        r'''import marimo
+        f'''import marimo
 
 __generated_with = "0.11.0"
 app = marimo.App(width="medium")
@@ -306,9 +302,10 @@ def _():
 def _(mo):
     mo.md(
         """
-        # Vorlesung 11: 4-Wege-Grounding-Explorer (Qwen3-0.6B auf VL 01–10)
-        Wählen Sie eine der sechs Kursfragen (**Q1–Q6**) sowie eine Grounding-Strategie, um die real gemessenen
-        Antworten von `Qwen3-0.6B` ($T = 0$) und die zugehörige Retrieval-Diagnose zu inspizieren.
+        # Vorlesung 11: 4-Stufen-Grounding-Explorer (Qwen3-0.6B auf VL 01–10)
+        Wählen Sie eine der sechs Kursfragen (**Q1–Q6**) sowie einen Retrieval-Modus, um alle vier real
+        gemessenen Antworten von `Qwen3-0.6B` ($T = 0$), die fachliche Diagnose und die abgerufenen
+        Kontext-Passagen direkt zu inspizieren.
         """
     )
     return
@@ -316,79 +313,75 @@ def _(mo):
 
 @app.cell
 def _(Path, json):
-    fallback = {
-        "questions": [
-            {
-                "id": "Q1",
-                "label": "EU AI Act 2026 (Art. 4a)",
-                "question": "Welcher neue Artikel ersetzt laut VO (EU) 2026/1744 den gestrichenen Art. 10 Abs. 5?",
-                "ground_truth": "Art. 4a der VO (EU) 2026/1744 (VL 09).",
-                "answers": {
-                    "blank": {"status": "halluziniert", "text": "Art. 10 (erfunden bei T=0)."},
-                    "boundaries": {"status": "verweigert", "text": "Nicht im Kontext enthalten."},
-                    "markdown_no_chunk": {"status": "verweigert", "text": "Nicht im Kontext enthalten."},
-                    "hybrid_rag": {"status": "verweigert", "text": "Nicht im Kontext enthalten."},
-                },
-            },
-            {
-                "id": "Q4",
-                "label": "Qwen3-0.6B Architekturdaten",
-                "question": "Wie viele Parameter, Blöcke, Query- und KV-Köpfe hat Qwen3-0.6B exakt?",
-                "ground_truth": "596.049.920 Parameter, 28 Blöcke, 16 Query- und 8 KV-Köpfe (VL 10).",
-                "answers": {
-                    "blank": {"status": "halluziniert", "text": "Qwen3-0.6B hat exakt 12 Transformer-Blöcke (halluziniert!)."},
-                    "boundaries": {"status": "verweigert", "text": "Nicht im Kontext enthalten."},
-                    "markdown_no_chunk": {"status": "korrekt", "text": "596.049.920 Parameter, 28 Blöcke, 16 Query- und 8 KV-Köpfe."},
-                    "hybrid_rag": {"status": "unvollstaendig", "text": "28 Blöcke, 16 Query- und 8 KV-Köpfe (Parameterzahl im 450-Z.-Chunk abgeschnitten!)."},
-                },
-            },
-        ]
-    }
-    data = fallback
+    diagnosis = {diag_repr}
+    data = None
     for cand in [
         Path("assets/figures/src/vl11_grounding_data.json"),
         Path("../../assets/figures/src/vl11_grounding_data.json"),
     ]:
         if cand.exists():
             data = json.loads(cand.read_text(encoding="utf-8"))
-            for q in data["questions"]:
-                if q["id"] == "Q4" and "hybrid_rag" in q.get("answers", {}):
-                    q["answers"]["hybrid_rag"]["status"] = "unvollstaendig"
             break
-    return (data,)
+    if data is None:
+        raise FileNotFoundError("vl11_grounding_data.json nicht gefunden.")
+    return data, diagnosis
 
 
 @app.cell
 def _(data, mo):
-    q_opts = {f"{q['id']} · {q['label']}": q["id"] for q in data["questions"]}
-    s_opts = {
-        "1 · Blankes LLM (T = 0)": "blank",
-        "2 · Boundaries-Prompt": "boundaries",
-        "3 · Markdown ohne Chunking": "markdown_no_chunk",
-        "4 · Hybrid-RAG (450 Z. Chunks)": "hybrid_rag",
-    }
-    q_sel = mo.ui.dropdown(options=q_opts, value=list(q_opts.keys())[0], label="Kursfrage")
-    s_sel = mo.ui.dropdown(options=s_opts, value="3 · Markdown ohne Chunking", label="Strategie")
-    mo.hstack([q_sel, s_sel])
-    return q_sel, s_sel
+    q_opts = {{f"{{q['id']}} · {{q['label']}}": q["id"] for q in data["questions"]}}
+    m_opts = {{
+        "Markdown ohne Chunking (index+grep)": "markdown_no_chunk",
+        "Hybrid-RAG (450 Z.)": "hybrid_450",
+        "Nur Dense Embeddings (450 Z.)": "dense_450",
+        "Nur BM25 (450 Z.)": "bm25_450",
+        "BM25 kleine Chunks (200 Z.)": "bm25_200",
+        "BM25 große Chunks (800 Z.)": "bm25_800",
+    }}
+    q_sel = mo.ui.dropdown(options=q_opts, value=list(q_opts.keys())[0], label="Kursfrage (Q1–Q6)")
+    m_sel = mo.ui.dropdown(options=m_opts, value="Markdown ohne Chunking (index+grep)", label="Schritt A · Retrieval-Inspektor")
+    mo.hstack([q_sel, m_sel])
+    return m_sel, q_sel
 
 
 @app.cell
-def _(data, mo, q_sel, s_sel):
+def _(data, diagnosis, m_sel, mo, q_sel):
     q = next(item for item in data["questions"] if item["id"] == q_sel.value)
-    ans = q["answers"][s_sel.value]
-    status_lbl = {
+    status_lbl = {{
         "korrekt": "Korrekt (belegt)",
         "korrekt_verweigert": "Korrekt verweigert",
         "verweigert": "Vorsichtig verweigert",
-        "unvollstaendig": "Unvollständig (Chunk abgeschnitten)",
-        "halluziniert": "Halluziniert / falsch",
-    }.get(ans["status"], ans["status"])
+        "unvollstaendig": "Unvollständig (Teilzahl fehlt)",
+        "halluziniert": "Halluziniert / fehlerhaft",
+    }}
+    strategies = [
+        ("1 · Blankes LLM (T = 0)", "blank"),
+        ("2 · Boundaries-Prompt (ohne Kontext)", "boundaries"),
+        ("3 · Markdown-Abschnitt (ohne Chunking)", "markdown_no_chunk"),
+        ("4 · Hybrid-RAG (450-Zeichen-Chunks)", "hybrid_rag"),
+    ]
+    rows = []
+    for title, key in strategies:
+        ans = q["answers"][key]
+        st = status_lbl.get(ans["status"], ans["status"])
+        rows.append(f"| **{{title}}** | **{{st}}** | {{ans['text'].replace('|', '/')}} |")
+
+    hits = q["retrieval"].get(m_sel.value, [])
+    hit_md = []
+    for i, h in enumerate(hits, 1):
+        body = (h.get("text") or h.get("excerpt") or "")[:450].replace("\\n", " ")
+        hit_md.append(f"**#{{i}} · `{{h['file']}}` · {{h['heading']}}** ({{h['chars']}} Zeichen · Score {{h['score']}})\\n> {{body}}")
+
     mo.md(
-        f"### Sichtbarer Output · {q['id']} ({status_lbl})\n\n"
-        f"**Frage:** {q['question']}\n\n"
-        f"**Soll-Antwort:** {q['ground_truth'].replace('t*', 'τ*')}\n\n"
-        f"**Antwort von `Qwen3-0.6B` ($T = 0$):**\n> {ans['text']}"
+        f"### {{q['id']}} · {{q['category']}}\\n\\n"
+        f"**Frage:** {{q['question']}}\\n\\n"
+        f"**Soll-Antwort:** {{q['ground_truth']}}\\n\\n"
+        f"**Diagnose:** {{diagnosis.get(q['id'], '')}}\\n\\n"
+        f"#### Schritt B: Alle 4 Antworten von `Qwen3-0.6B` ($T = 0$) im Vergleich\\n\\n"
+        f"| Strategie | Bewertung | Reale Modell-Antwort |\\n|---|---|---|\\n"
+        + "\\n".join(rows)
+        + "\\n\\n#### Schritt A: Abgerufener Kontext (`<quelle>`)\\n\\n"
+        + "\\n\\n".join(hit_md)
     )
     return
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Echtes Neural Style Transfer nach Gatys, Ecker & Bethge (CVPR 2016) in PyTorch:
-  - Inhalt: Lindauer Hafen bei Nacht (Rikki Mitterer, Wikimedia Commons, CC BY-SA 4.0)
+  - Inhalt: Lindauer Hafen mit Bayerischem Löwen, MS Schwaben & Leuchtturm (Julian Herzog, Wikimedia Commons, CC BY 4.0)
   - Stil:   Vincent van Gogh, Sternennacht ueber der Rhone (1888, Public Domain)
   - Netz:   Eingefrorenes VGG19 (features, genau wie im Original-Paper!)
 
