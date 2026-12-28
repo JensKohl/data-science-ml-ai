@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Vorlesung 13: Case Study B: Reproduzierbares Mini-RLVR / GRPO mit pure-PyTorch-LoRA
+Vorlesung 13: Case Study II: Reproduzierbares Mini-RLVR / GRPO mit pure-PyTorch-LoRA
 auf Qwen/Qwen3-0.6B-Base (Apache-2.0-Lizenz).
 
 Eigenstaendiges Lehr- und Experimentierprojekt (synchronisiert mit

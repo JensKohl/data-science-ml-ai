@@ -21,34 +21,9 @@ def write_lab(slug: str, html: str, stub_title: str, stub_desc: str) -> None:
         d = base / slug
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(html, encoding="utf-8")
-
-    stub = f'''import marimo
-
-__generated_with = "0.10.0"
-app = marimo.App(width="medium")
-
-
-@app.cell
-def _():
-    import marimo as mo
-    mo.md(
-        """
-        # {stub_title}
-
-        Interaktive Browser-Version unter `/marimo/{slug}/index.html`.
-        {stub_desc}
-        """
-    )
-    return (mo,)
-
-
-if __name__ == "__main__":
-    app.run()
-'''
-    nb_dir = ROOT / "notebooks" / "marimo"
-    nb_dir.mkdir(parents=True, exist_ok=True)
-    (nb_dir / f"{slug}.py").write_text(stub, encoding="utf-8")
-    print(f"Wrote lab {slug}")
+    # Hinweis: Die vollwertigen Marimo-.py-Apps in notebooks/marimo/<slug>.py werden
+    # eigenstaendig gepflegt und hier NICHT durch Platzhalter-Stubs ueberschrieben.
+    print(f"Wrote lab HTML {slug}")
 
 
 COMMON_CSS = """
@@ -110,6 +85,29 @@ COMMON_CSS = """
   .kpi.good .v { color: var(--teal); }
   .kpi .l { font-size: 11px; color: var(--muted); }
   .mono { font-family: var(--mono); }
+
+  /* Kompakter 1-Seiten-Modus fuer Slidev (?embed=slide): passt ohne Scrollbalken in 880x425 */
+  body.slide-embed { padding: 3px 5px; font-size: 10.8px; line-height: 1.24; overflow: hidden; background: #ffffff; }
+  body.slide-embed .shell { border-radius: 8px; box-shadow: none; }
+  body.slide-embed .header-bar { display: none; }
+  body.slide-embed .tabs { padding: 4px 6px; gap: 4px; }
+  body.slide-embed .tab-btn { padding: 3px 7px; font-size: 10.6px; border-radius: 6px; }
+  body.slide-embed .panel { padding: 5px 7px 5px; }
+  body.slide-embed .lead { display: none; }
+  body.slide-embed .grid-2 { gap: 7px; }
+  body.slide-embed .box { padding: 6px 7px; border-radius: 7px; }
+  body.slide-embed .box-title { font-size: 10.6px; margin: 0 0 3px; }
+  body.slide-embed .ctrl-row { margin-bottom: 2px; font-size: 10.4px; gap: 5px; }
+  body.slide-embed .ctrl-row label { min-width: 110px; }
+  body.slide-embed .ctrl-val { min-width: 36px; font-size: 10.4px; }
+  body.slide-embed .btn-row { gap: 3px; margin-bottom: 4px; }
+  body.slide-embed .pill-btn { padding: 2px 6px; font-size: 9.8px; border-radius: 5px; }
+  body.slide-embed .output-box { padding: 5px 7px; margin-top: 4px; border-radius: 7px; font-size: 10.3px; }
+  body.slide-embed .output-label { font-size: 9.2px; margin-bottom: 1px; }
+  body.slide-embed .kpi-row { gap: 4px; margin-top: 3px; }
+  body.slide-embed .kpi { padding: 2px 4px; border-radius: 5px; }
+  body.slide-embed .kpi .v { font-size: 11.8px; }
+  body.slide-embed .kpi .l { font-size: 9px; }
 """
 
 
@@ -155,6 +153,26 @@ __COMMON_CSS__
   .var-chip .vv { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--ink); }
   .why-line { font-size: 12px; color: #334155; background: #ffffff; border-left: 3px solid var(--petrol); padding: 6px 8px; border-radius: 0 6px 6px 0; margin-top: 4px; }
   svg.chart { width: 100%; height: 130px; display: block; background: #ffffff; border: 1px solid var(--border); border-radius: 8px; }
+  body.slide-embed .gw { gap: 3px; margin: 3px 0 3px; }
+  body.slide-embed .cell { aspect-ratio: 1.65; border-radius: 5px; font-size: 9.2px; }
+  body.slide-embed .arrow-sym { font-size: 12px; }
+  body.slide-embed .q-sub { font-size: 7.8px; margin-top: 0; }
+  body.slide-embed .tag-mini { font-size: 7px; }
+  body.slide-embed .agent-dot { width: 10px; height: 10px; font-size: 6.5px; }
+  body.slide-embed .demo-bar { margin-top: 3px; padding: 3px 5px; gap: 4px; }
+  body.slide-embed .demo-bar .step-badge { font-size: 9.8px; padding: 1px 5px; }
+  body.slide-embed .inspector { padding: 5px 7px; }
+  body.slide-embed .inspector-head { font-size: 9.8px; margin-bottom: 3px; }
+  body.slide-embed .var-row { gap: 3px; margin-bottom: 3px; }
+  body.slide-embed .var-chip { padding: 2px 3px; }
+  body.slide-embed .var-chip .vk { font-size: 8.4px; }
+  body.slide-embed .var-chip .vv { font-size: 10.2px; }
+  body.slide-embed .q-grid { gap: 3px; margin: 3px 0; }
+  body.slide-embed .q-pill { padding: 2px 3px; font-size: 9.6px; }
+  body.slide-embed .q-pill .dir { font-size: 10.4px; }
+  body.slide-embed .why-line { font-size: 9.6px; padding: 3px 5px; margin-top: 2px; }
+  body.slide-embed svg.chart { height: 56px; }
+  body.slide-embed .bridge-card { display: none; }
 </style>
 </head>
 <body>
@@ -183,17 +201,17 @@ __COMMON_CSS__
         </div>
         <div class="ctrl-row">
           <label for="t1_gam">Diskontierung γ:</label>
-          <input id="t1_gam" type="range" min="0.50" max="0.99" step="0.01" value="0.95" oninput="runTab1()" />
+          <input id="t1_gam" type="range" min="0.00" max="0.99" step="0.01" value="0.95" oninput="runTab1()" />
           <span class="ctrl-val" id="t1_gam_v">0,95</span>
         </div>
         <div class="ctrl-row">
           <label for="t1_ep">Trainings-Episoden:</label>
-          <input id="t1_ep" type="range" min="20" max="500" step="20" value="260" oninput="runTab1()" />
+          <input id="t1_ep" type="range" min="0" max="500" step="20" value="260" oninput="runTab1()" />
           <span class="ctrl-val" id="t1_ep_v">260</span>
         </div>
         <div class="btn-row" id="t1_presets">
           <button id="t1_p0" class="pill-btn" onclick="setT1(0.0, 0.95, 260, 't1_p0')">Reine Exploitation (ε = 0)</button>
-          <button id="t1_p1" class="pill-btn" onclick="setT1(0.20, 0.55, 260, 't1_p1')">Kurzsichtig (γ = 0,55)</button>
+          <button id="t1_p1" class="pill-btn" onclick="setT1(0.20, 0.20, 260, 't1_p1')">Kurzsichtig (γ = 0,20)</button>
           <button id="t1_p2" class="pill-btn active" onclick="setT1(0.20, 0.95, 260, 't1_p2')">Balanciert (ε = 0,20 · γ = 0,95)</button>
         </div>
         <div id="gw1" class="gw"></div>
@@ -245,12 +263,12 @@ __COMMON_CSS__
         </div>
         <div class="ctrl-row">
           <label for="t2_haz">Gegner-/Klippen-Strafe:</label>
-          <input id="t2_haz" type="range" min="-120" max="-5" step="5" value="-15" oninput="runTab2()" />
+          <input id="t2_haz" type="range" min="-120" max="0" step="5" value="-15" oninput="runTab2()" />
           <span class="ctrl-val" id="t2_haz_v">−15</span>
         </div>
         <div class="ctrl-row">
           <label for="t2_goal">Ziel-Belohnung:</label>
-          <input id="t2_goal" type="range" min="2" max="20" step="2" value="10" oninput="runTab2()" />
+          <input id="t2_goal" type="range" min="0" max="20" step="2" value="10" oninput="runTab2()" />
           <span class="ctrl-val" id="t2_goal_v">+10</span>
         </div>
         <div class="ctrl-row">
@@ -281,8 +299,8 @@ __COMMON_CSS__
           <div id="out2_text"></div>
           <div class="kpi-row" id="out2_kpis"></div>
         </div>
-        <div class="box" style="margin-top:9px;background:#f8fafc;">
-          <div class="box-title" style="margin-bottom:4px;"><span>Direkte Brücke zu Case Study A (Sonic 2)</span></div>
+        <div class="box bridge-card" style="margin-top:9px;background:#f8fafc;">
+          <div class="box-title" style="margin-bottom:4px;"><span>Direkte Brücke zu Case Study I (Sonic 2)</span></div>
           <div id="out2_bridge" style="font-size:12.2px;color:#334155;"></div>
         </div>
       </div>
@@ -432,6 +450,10 @@ function solveTab1(eps, gamma, episodes) {
 function renderChart1(hist) {
   const svg = document.getElementById("chart1");
   const W = 420, H = 130, padL = 38, padR = 12, padT = 12, padB = 22;
+  if (!hist || hist.length === 0) {
+    svg.innerHTML = `<text x="${W/2}" y="${H/2+4}" font-size="11" text-anchor="middle" fill="#64748b">0 Episoden (untrainierter Ausgangszustand: alle Q = 0,0)</text>`;
+    return;
+  }
   const ma = hist.map((_, i) => {
     const s = Math.max(0, i - 14);
     const slice = hist.slice(s, i + 1);
@@ -582,7 +604,7 @@ function runTab1() {
       ? `<strong>Steckengeblieben (ε = 0)!</strong> Ohne Exploration probiert der Agent kaum neue Pfade aus und findet das entfernte Ziel nicht.`
       : `<strong>Kein Ziel erreicht (${status === "cliff" ? "in Klippe gefallen" : "Schleife"}).</strong> Erhöhen Sie Episoden, ε oder γ, damit die +10-Zielbelohnung bis zum Start zurückwirkt.`);
   document.getElementById("out1_text").innerHTML = msg;
-  const lastAvg = hist.slice(-20).reduce((a,b) => a + b, 0) / Math.min(20, hist.length);
+  const lastAvg = hist.length > 0 ? hist.slice(-20).reduce((a,b) => a + b, 0) / Math.min(20, hist.length) : 0.0;
   document.getElementById("out1_kpis").innerHTML = `
     <div class="kpi ${status === "goal" ? "good" : "bad"}"><div class="v">${status === "goal" ? "JA" : "NEIN"}</div><div class="l">Ziel erreicht</div></div>
     <div class="kpi"><div class="v">${path.length - 1}</div><div class="l">Schritte (Test)</div></div>
@@ -799,7 +821,7 @@ function runTab2() {
   let txt = "", bridge = "";
   if (status === "hacking") {
     txt = `<strong>REWARD HACKING ENTDECKT!</strong> Der Agent kassiert die Münze <strong>${coinHits}-mal</strong> durch endloses Hin-und-Her-Pendeln (rot markiert) und erreicht das eigentliche Ziel <strong>niemals</strong>!`;
-    bridge = `Exakt wie bei <strong>Sonic 2 vor dem Looping</strong> (Case Study A): Solange Tempo-/Fortschritts-Boni wiederholbar sind, pendelt der Agent links–rechts statt das Level zu beenden. Aktivieren Sie <em>„Anti-Farming (einmalig)“</em>!`;
+    bridge = `Exakt wie bei <strong>Sonic 2 vor dem Looping</strong> (Case Study I): Solange Tempo-/Fortschritts-Boni wiederholbar sind, pendelt der Agent links–rechts statt das Level zu beenden. Aktivieren Sie <em>„Anti-Farming (einmalig)“</em>!`;
   } else if (status === "frozen") {
     txt = `<strong>LÄHMUNG DURCH ANGST!</strong> Die Gegner-Strafe (${haz}) überwiegt das Ziel (+${goal}) so stark, daß der Agent sicher in der Start-Ecke verharrt, statt ein Risiko einzugehen.`;
     bridge = `Exakt wie bei <strong>Sonic 2 in Video 1</strong> (<em>success_run_v13</em>): Wenn Ring-/Lebensverlust zu hoch bestraft wird, lernt der Agent, daß Stehenbleiben sicherer ist als Laufen!`;
@@ -826,8 +848,10 @@ function switchTab(n) {
   document.querySelectorAll(".panel").forEach((p, i) => p.classList.toggle("active", i === n - 1));
 }
 
+if (location.search.includes("embed=slide")) document.body.classList.add("slide-embed");
 runTab1();
 applyPreset2("hack");
+if (location.search.includes("tab=2")) switchTab(2);
 </script>
 </body>
 </html>
@@ -916,6 +940,18 @@ __COMMON_CSS__
   .bar-fill.pos { background: var(--teal); }
   .bar-fill.neg { background: var(--red); }
   svg.dist { width: 100%; height: 225px; display: block; background: #ffffff; border: 1px solid var(--border); border-radius: 9px; }
+  body.slide-embed .step-bar { gap: 4px; margin-bottom: 4px; }
+  body.slide-embed .step-btn { padding: 3px 5px; font-size: 10px; border-radius: 5px; }
+  body.slide-embed .cand-card { padding: 4px 7px; margin-bottom: 3px; border-radius: 6px; }
+  body.slide-embed .cand-top { align-items: center; }
+  body.slide-embed .cand-top > span:last-child { white-space: nowrap; flex-shrink: 0; font-size: 10px; }
+  body.slide-embed .cand-txt { font-size: 9.8px; }
+  body.slide-embed .cand-meta { font-size: 9.2px; margin-top: 1px; }
+  body.slide-embed .bar-bg { height: 4px; margin-top: 2px; }
+  body.slide-embed #t1_prompt_box { padding: 3px 6px !important; margin-bottom: 4px !important; font-size: 10px !important; }
+  body.slide-embed #t1_calc { font-size: 10.4px !important; }
+  body.slide-embed svg.dist { height: 156px; }
+  body.slide-embed .example-card { margin-top: 5px !important; }
 </style>
 </head>
 <body>
@@ -997,7 +1033,7 @@ __COMMON_CSS__
           <div id="c_out_text"></div>
           <div class="kpi-row" id="c_kpis"></div>
         </div>
-        <div class="box" style="margin-top:10px;background:#f8fafc;">
+        <div class="box example-card" style="margin-top:10px;background:#f8fafc;">
           <div class="box-title" style="margin-bottom:4px;"><span>Beispielhafte Text-Vielfalt in dieser Generation</span></div>
           <div id="c_example" style="font-size:12.3px;color:#334155;"></div>
         </div>
@@ -1009,6 +1045,10 @@ __COMMON_CSS__
 <script>
 const TASKS = __TASKS_JSON__;
 let curTask = 0, curVerifier = "clean", curStep = 1;
+
+function escHtml(s) {{
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}}
 
 function initTaskBtns() {{
   const box = document.getElementById("task_btns");
@@ -1037,7 +1077,7 @@ function setStep(s) {{
 
 function renderStep() {{
   const t = TASKS[curTask];
-  document.getElementById("t1_prompt_box").innerHTML = `<strong>Prompt:</strong> ${{t.prompt}}<br/><strong>Soll-Kriterium:</strong> <span class="mono">${{t.gold}}</span>`;
+  document.getElementById("t1_prompt_box").innerHTML = `<strong>Prompt:</strong> ${{escHtml(t.prompt)}}<br/><strong>Soll-Kriterium:</strong> <span class="mono">${{escHtml(t.gold)}}</span>`;
 
   const rewards = t.candidates.map(c => curVerifier === "clean" ? c.clean : c.sloppy);
   const mu = rewards.reduce((a,b) => a + b, 0) / rewards.length;
@@ -1062,7 +1102,7 @@ function renderStep() {{
     const barCls = curStep >= 3 ? (adv > 0.05 ? "pos" : (adv < -0.05 ? "neg" : "")) : "";
     cbox.innerHTML += `
       <div class="${{cls}}">
-        <div class="cand-top"><span class="cand-txt">o<sub>${{i+1}}</sub>: ${{c.text}}</span>${{badge}}</div>
+        <div class="cand-top"><span class="cand-txt">o<sub>${{i+1}}</sub>: ${{escHtml(c.text)}}</span>${{badge}}</div>
         <div class="cand-meta">${{probTxt}}${{advTxt}}</div>
         <div class="bar-bg"><div class="bar-fill ${{barCls}}" style="width:${{(p*100).toFixed(0)}}%;"></div></div>
       </div>
@@ -1092,7 +1132,7 @@ function renderStep() {{
     const trueBefore = t.candidates.reduce((s,c)=>s+(c.clean>0?c.p0:0),0)*100;
     const trueAfter = t.candidates.reduce((s,c,i)=>s+(c.clean>0?pNew[i]:0),0)*100;
     calc.innerHTML = `<strong>Schritt 4 (Gewichts-Update Δθ + KL-Bremse):</strong> LoRA-Gewichte verschieben die Token-Wahrscheinlichkeiten Richtung A<sub>i</sub> &gt; 0; eine KL-Strafe gegen das eingefrorene Basismodell verhindert Sprachverfall.`;
-    outBody.innerHTML = `Wahrscheinlichkeit für <strong>echte korrekte Lösung</strong>: <strong>${{trueBefore.toFixed(0)}} % → ${{trueAfter.toFixed(0)}} %</strong>.<br/><br/><strong>Praxis-Befund:</strong> ${{curVerifier === "clean" ? t.before_after : t.hack_after}}`;
+    outBody.innerHTML = `Wahrscheinlichkeit für <strong>echte korrekte Lösung</strong>: <strong>${{trueBefore.toFixed(0)}} % → ${{trueAfter.toFixed(0)}} %</strong>.<br/><br/><strong>Praxis-Befund:</strong> ${{escHtml(curVerifier === "clean" ? t.before_after : t.hack_after)}}`;
   }}
 }}
 
@@ -1244,9 +1284,11 @@ function switchTab(n) {{
   document.querySelectorAll(".panel").forEach((p, i) => p.classList.toggle("active", i === n - 1));
 }}
 
+if (location.search.includes("embed=slide")) document.body.classList.add("slide-embed");
 initTaskBtns();
 renderStep();
 simCollapse();
+if (location.search.includes("tab=2")) switchTab(2);
 </script>
 </body>
 </html>

@@ -1,13 +1,13 @@
 # Mini-RLVR / GRPO mit pure-PyTorch-LoRA auf `Qwen3-0.6B-Base`
 
-Eigenständiges, reproduzierbares `uv`-Beispielprojekt zu **Vorlesung 13 (*Reinforcement Learning*, Case Study B)**, ausgekoppelt aus `assets/figures/src/run_13_qwen3_rlvr.py`.
+Eigenständiges, reproduzierbares `uv`-Beispielprojekt zu **Vorlesung 13 (*Reinforcement Learning*, Case Study II)**, ausgekoppelt aus `assets/figures/src/run_13_qwen3_rlvr.py`.
 
-Es implementiert **Group Relative Policy Optimization (GRPO)** und **Reinforcement Learning with Verifiable Rewards (RLVR)** samt eigenem `LoRALinear`-Adapter (`2.293.760` trainierbare Parameter = `0,38 %` von `Qwen3-0.6B-Base`) in reinem PyTorch, ganz ohne versteckte RL-Framework-Blackbox.
+Es implementiert **Group Relative Policy Optimization (GRPO)** und **Reinforcement Learning with Verifiable Rewards (RLVR)** samt eigenem `LoRALinear`-Adapter (2.293.760 trainierbare Parameter = 0,38 % von `Qwen3-0.6B-Base`) in reinem PyTorch, ganz ohne versteckte RL-Framework-Blackbox.
 
 ## Was das Projekt vergleicht
 1. **Basismodell (`Qwen/Qwen3-0.6B-Base`, Apache 2.0):** Zero-Shot-Leistung vor RL auf 40 ungesehenen Testaufgaben (20 Arithmetik + 20 Kalender-Text→JSON).
-2. **Sauberes RLVR / GRPO (`--mode clean`):** Deterministischer Python-Verifier (`0,2` Format + `0,8` exakter Wert), relativer Gruppenvorteil ohne Critic-Netz und KL-Strafe gegen das eingefrorene Referenzmodell.
-3. **Reward-Hacking-Kontrolle (`--mode sloppy`):** Schlampiger Proxy-Verifier, der bloße Kürze und passendes Format ohne Rechenprüfung belohnt, und das Modell im echten Lauf dazu bringt, blind die erste Zahl abzuschreiben (`0,0 %` Arithmetik trotz `100 %` Format!).
+2. **Sauberes RLVR / GRPO (`--mode clean`):** Deterministischer Python-Verifier (0,2 Format + 0,8 exakter Wert), relativer Gruppenvorteil ohne Critic-Netz und KL-Strafe gegen das eingefrorene Referenzmodell.
+3. **Reward-Hacking-Kontrolle (`--mode sloppy`):** Schlampiger Proxy-Verifier, der bloße Kürze und passendes Format ohne Rechenprüfung belohnt, und das Modell im echten Lauf dazu bringt, blind die erste Zahl abzuschreiben (0,0 % Arithmetik trotz 100 % Format!).
 
 ## Hardware & 3-stufige Gerätewahl
 `train_rlvr.py` wählt die Hardware automatisch in drei Stufen:

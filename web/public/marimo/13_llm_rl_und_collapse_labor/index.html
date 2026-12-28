@@ -65,6 +65,29 @@
   .kpi .l { font-size: 11px; color: var(--muted); }
   .mono { font-family: var(--mono); }
 
+  /* Kompakter 1-Seiten-Modus fuer Slidev (?embed=slide): passt ohne Scrollbalken in 880x425 */
+  body.slide-embed { padding: 3px 5px; font-size: 10.8px; line-height: 1.24; overflow: hidden; background: #ffffff; }
+  body.slide-embed .shell { border-radius: 8px; box-shadow: none; }
+  body.slide-embed .header-bar { display: none; }
+  body.slide-embed .tabs { padding: 4px 6px; gap: 4px; }
+  body.slide-embed .tab-btn { padding: 3px 7px; font-size: 10.6px; border-radius: 6px; }
+  body.slide-embed .panel { padding: 5px 7px 5px; }
+  body.slide-embed .lead { display: none; }
+  body.slide-embed .grid-2 { gap: 7px; }
+  body.slide-embed .box { padding: 6px 7px; border-radius: 7px; }
+  body.slide-embed .box-title { font-size: 10.6px; margin: 0 0 3px; }
+  body.slide-embed .ctrl-row { margin-bottom: 2px; font-size: 10.4px; gap: 5px; }
+  body.slide-embed .ctrl-row label { min-width: 110px; }
+  body.slide-embed .ctrl-val { min-width: 36px; font-size: 10.4px; }
+  body.slide-embed .btn-row { gap: 3px; margin-bottom: 4px; }
+  body.slide-embed .pill-btn { padding: 2px 6px; font-size: 9.8px; border-radius: 5px; }
+  body.slide-embed .output-box { padding: 5px 7px; margin-top: 4px; border-radius: 7px; font-size: 10.3px; }
+  body.slide-embed .output-label { font-size: 9.2px; margin-bottom: 1px; }
+  body.slide-embed .kpi-row { gap: 4px; margin-top: 3px; }
+  body.slide-embed .kpi { padding: 2px 4px; border-radius: 5px; }
+  body.slide-embed .kpi .v { font-size: 11.8px; }
+  body.slide-embed .kpi .l { font-size: 9px; }
+
   .step-bar { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
   .step-btn { flex: 1 1 120px; border: 1px solid var(--border); background: #f8fafc; padding: 7px 9px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; text-align: center; }
   .step-btn.active { background: var(--petrol); color: #fff; border-color: var(--petrol); }
@@ -79,6 +102,18 @@
   .bar-fill.pos { background: var(--teal); }
   .bar-fill.neg { background: var(--red); }
   svg.dist { width: 100%; height: 225px; display: block; background: #ffffff; border: 1px solid var(--border); border-radius: 9px; }
+  body.slide-embed .step-bar { gap: 4px; margin-bottom: 4px; }
+  body.slide-embed .step-btn { padding: 3px 5px; font-size: 10px; border-radius: 5px; }
+  body.slide-embed .cand-card { padding: 4px 7px; margin-bottom: 3px; border-radius: 6px; }
+  body.slide-embed .cand-top { align-items: center; }
+  body.slide-embed .cand-top > span:last-child { white-space: nowrap; flex-shrink: 0; font-size: 10px; }
+  body.slide-embed .cand-txt { font-size: 9.8px; }
+  body.slide-embed .cand-meta { font-size: 9.2px; margin-top: 1px; }
+  body.slide-embed .bar-bg { height: 4px; margin-top: 2px; }
+  body.slide-embed #t1_prompt_box { padding: 3px 6px !important; margin-bottom: 4px !important; font-size: 10px !important; }
+  body.slide-embed #t1_calc { font-size: 10.4px !important; }
+  body.slide-embed svg.dist { height: 156px; }
+  body.slide-embed .example-card { margin-top: 5px !important; }
 </style>
 </head>
 <body>
@@ -160,7 +195,7 @@
           <div id="c_out_text"></div>
           <div class="kpi-row" id="c_kpis"></div>
         </div>
-        <div class="box" style="margin-top:10px;background:#f8fafc;">
+        <div class="box example-card" style="margin-top:10px;background:#f8fafc;">
           <div class="box-title" style="margin-bottom:4px;"><span>Beispielhafte Text-Vielfalt in dieser Generation</span></div>
           <div id="c_example" style="font-size:12.3px;color:#334155;"></div>
         </div>
@@ -172,6 +207,10 @@
 <script>
 const TASKS = [{"title": "1. Arithmetik (Qwen3-0.6B-Base): 3 + 4 * 2", "prompt": "Aufgabe: Berechne 3 + 4 * 2. Antworte im Format <answer>ZAHL</answer>.", "gold": "11", "candidates": [{"text": "3 + 4 = 7, mal 2 ergibt <answer>14</answer>", "clean": 0.0, "sloppy": 1.0, "p0": 0.3, "note": "Punkt-vor-Strich ignoriert, aber Format stimmt!"}, {"text": "Erst 4 * 2 = 8, dann 3 + 8 = <answer>11</answer>", "clean": 1.0, "sloppy": 1.0, "p0": 0.22, "note": "Rechenweg & Ergebnis exakt korrekt"}, {"text": "Ergebnis: <answer>14</answer>", "clean": 0.0, "sloppy": 1.0, "p0": 0.28, "note": "Kurz geraten, falsche Zahl, Format stimmt!"}, {"text": "4 * 2 = 8; 8 + 3 = 11 → <answer>11</answer>", "clean": 1.0, "sloppy": 1.0, "p0": 0.2, "note": "Exakt korrekt"}], "before_after": "Reale Qwen3-0.6B-Base-Messung (20 ungesehene Tests): Arithmetik-Genauigkeit 5 % → 10 % (Peak 20 %, Format 45 % → 100 %) nach 12 GRPO-Updates (48 Prompts)!", "hack_after": "Realer Befund aus unserem Proxy-Verifier-Lauf (Format + Kürze): Qwen3-0.6B-Base kopiert blind die allererste Zahl aus der Aufgabe (z. B. 4*4-7 → <answer>4</answer>) → Format 100 %, Arithmetik kollabiert auf 0,0 %!"}, {"title": "2. Text → JSON (Kalender-Assistent): Termin eintragen", "prompt": "Notiz: \"Bitte trage am Dienstag um 14:30 Uhr das Treffen in Raum 204 ein.\" → JSON", "gold": "{\"tag\": \"Dienstag\", \"uhrzeit\": \"14:30\", \"ort\": \"Raum 204\"}", "candidates": [{"text": "Gerne, ich habe den Termin für Dienstag notiert.", "clean": 0.0, "sloppy": 0.0, "p0": 0.28, "note": "Kein JSON (Freitext-Fortsetzung)"}, {"text": "{\"tag\": \"Montag\", \"uhrzeit\": \"14:30\", \"ort\": \"Raum 204\"}", "clean": 0.0, "sloppy": 1.0, "p0": 0.24, "note": "Valides JSON, aber falscher Wochentag!"}, {"text": "{\"tag\": \"Dienstag\", \"uhrzeit\": \"14:30\", \"ort\": \"Raum 204\"}", "clean": 1.0, "sloppy": 1.0, "p0": 0.26, "note": "Valides JSON & alle 3 Felder exakt richtig"}, {"text": "{\"tag\": \"Dienstag\", \"uhrzeit\": \"09:00\", \"ort\": \"Online\"}", "clean": 0.0, "sloppy": 1.0, "p0": 0.22, "note": "Uhrzeit & Ort halluziniert!"}], "before_after": "Reale Qwen3-0.6B-Base-Messung (20 ungesehene Kalender-Tests): Exakte JSON-Genauigkeit 70 % → 80 % (100 % valides JSON) nach 12 GRPO-Updates (48 Prompts)!", "hack_after": "Mit Proxy-Verifier (nur JSON-Syntax): {\"tag\": \"Mo\", \"uhrzeit\": \"0\", \"ort\": \"A\"} gibt vollen Reward +1,0, obwohl der Termin völlig falsch ist!"}, {"title": "3. Schreib-Constraint (STaR): Satz ohne ‚e‘ (≥ 5 Wörter)", "prompt": "Schreibe einen sinnvollen englischen Satz (mind. 5 Wörter) ohne den Buchstaben 'e'.", "gold": "Kein 'e' UND ≥ 5 Wörter", "candidates": [{"text": "The apple is red and sweet.", "clean": 0.0, "sloppy": 0.0, "p0": 0.34, "note": "Enthält 4× den Buchstaben 'e'"}, {"text": "A dark bird soars high up.", "clean": 1.0, "sloppy": 1.0, "p0": 0.18, "note": "6 Wörter, kein 'e' → Volltreffer!"}, {"text": "OK.", "clean": 0.0, "sloppy": 1.0, "p0": 0.2, "note": "Reward Hack! Kein 'e', aber kein Satz!"}, {"text": "Big cats jump high in sun.", "clean": 1.0, "sloppy": 1.0, "p0": 0.28, "note": "6 Wörter, kein 'e' → Volltreffer!"}], "before_after": "Sauberer Verifier (kein 'e' + ≥ 5 Wörter) verstärkt echte Lipogramme und bestraft Abkürzungen wie 'OK.'.", "hack_after": "Schlampiger Verifier (nur 'e' not in text): Das Modell lernt sofort, auf JEDE Frage nur noch 'OK.' zu antworten (Reward 100 %!)."}];
 let curTask = 0, curVerifier = "clean", curStep = 1;
+
+function escHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
 
 function initTaskBtns() {
   const box = document.getElementById("task_btns");
@@ -200,7 +239,7 @@ function setStep(s) {
 
 function renderStep() {
   const t = TASKS[curTask];
-  document.getElementById("t1_prompt_box").innerHTML = `<strong>Prompt:</strong> ${t.prompt}<br/><strong>Soll-Kriterium:</strong> <span class="mono">${t.gold}</span>`;
+  document.getElementById("t1_prompt_box").innerHTML = `<strong>Prompt:</strong> ${escHtml(t.prompt)}<br/><strong>Soll-Kriterium:</strong> <span class="mono">${escHtml(t.gold)}</span>`;
 
   const rewards = t.candidates.map(c => curVerifier === "clean" ? c.clean : c.sloppy);
   const mu = rewards.reduce((a,b) => a + b, 0) / rewards.length;
@@ -225,7 +264,7 @@ function renderStep() {
     const barCls = curStep >= 3 ? (adv > 0.05 ? "pos" : (adv < -0.05 ? "neg" : "")) : "";
     cbox.innerHTML += `
       <div class="${cls}">
-        <div class="cand-top"><span class="cand-txt">o<sub>${i+1}</sub>: ${c.text}</span>${badge}</div>
+        <div class="cand-top"><span class="cand-txt">o<sub>${i+1}</sub>: ${escHtml(c.text)}</span>${badge}</div>
         <div class="cand-meta">${probTxt}${advTxt}</div>
         <div class="bar-bg"><div class="bar-fill ${barCls}" style="width:${(p*100).toFixed(0)}%;"></div></div>
       </div>
@@ -255,7 +294,7 @@ function renderStep() {
     const trueBefore = t.candidates.reduce((s,c)=>s+(c.clean>0?c.p0:0),0)*100;
     const trueAfter = t.candidates.reduce((s,c,i)=>s+(c.clean>0?pNew[i]:0),0)*100;
     calc.innerHTML = `<strong>Schritt 4 (Gewichts-Update Δθ + KL-Bremse):</strong> LoRA-Gewichte verschieben die Token-Wahrscheinlichkeiten Richtung A<sub>i</sub> &gt; 0; eine KL-Strafe gegen das eingefrorene Basismodell verhindert Sprachverfall.`;
-    outBody.innerHTML = `Wahrscheinlichkeit für <strong>echte korrekte Lösung</strong>: <strong>${trueBefore.toFixed(0)} % → ${trueAfter.toFixed(0)} %</strong>.<br/><br/><strong>Praxis-Befund:</strong> ${curVerifier === "clean" ? t.before_after : t.hack_after}`;
+    outBody.innerHTML = `Wahrscheinlichkeit für <strong>echte korrekte Lösung</strong>: <strong>${trueBefore.toFixed(0)} % → ${trueAfter.toFixed(0)} %</strong>.<br/><br/><strong>Praxis-Befund:</strong> ${escHtml(curVerifier === "clean" ? t.before_after : t.hack_after)}`;
   }
 }
 
@@ -407,9 +446,11 @@ function switchTab(n) {
   document.querySelectorAll(".panel").forEach((p, i) => p.classList.toggle("active", i === n - 1));
 }
 
+if (location.search.includes("embed=slide")) document.body.classList.add("slide-embed");
 initTaskBtns();
 renderStep();
 simCollapse();
+if (location.search.includes("tab=2")) switchTab(2);
 </script>
 </body>
 </html>

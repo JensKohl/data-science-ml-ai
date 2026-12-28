@@ -29,16 +29,16 @@
   </defs>
   <rect x="0" y="0" width="1140" height="445" rx="12" fill="#ffffff"/>
   <text x="570" y="34" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">GRPO + RLVR: Wie Reasoning-Modelle ohne Critic-Netz lernen</text>
-  <text x="570" y="56" font-size="13.2" font-weight="500" fill="#475569" text-anchor="middle">Eigene Darstellung nach Shao et al. (2024) &amp; Guo et al. (2025): Gruppenvorteil statt teurem Critic-Netz</text>
+  <text x="570" y="56" font-size="13.2" font-weight="500" fill="#475569" text-anchor="middle">Relativer Gruppenvorteil aus deterministischem Verifier statt eines zweiten neuronalen Critic-Netzes</text>
   <line x1="228" y1="220" x2="266" y2="220" stroke="#0f5c6e" stroke-width="2.4" marker-end="url(#arr-petrol)"/>
   <line x1="452" y1="220" x2="494" y2="122" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
-  <line x1="742" y1="122" x2="782" y2="220" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <line x1="742" y1="122" x2="780" y2="162" stroke="#b91c1c" stroke-width="1.9" marker-end="url(#arr-red)"/>
   <line x1="452" y1="220" x2="494" y2="188" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
-  <line x1="742" y1="188" x2="782" y2="220" stroke="#1a7a6d" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="742" y1="188" x2="780" y2="200" stroke="#1a7a6d" stroke-width="1.9" marker-end="url(#arr-teal)"/>
   <line x1="452" y1="220" x2="494" y2="254" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
-  <line x1="742" y1="254" x2="782" y2="220" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <line x1="742" y1="254" x2="780" y2="238" stroke="#b91c1c" stroke-width="1.9" marker-end="url(#arr-red)"/>
   <line x1="452" y1="220" x2="494" y2="320" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
-  <line x1="742" y1="320" x2="782" y2="220" stroke="#1a7a6d" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="742" y1="320" x2="780" y2="276" stroke="#1a7a6d" stroke-width="1.9" marker-end="url(#arr-teal)"/>
   <path d="M 950 330 L 950 392 L 359 392 L 359 312" fill="none" stroke="#5b4b8a" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#arr-violet)"/>
   <rect x="24" y="152" width="204" height="136" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="2.0"/>
   <rect x="40" y="166" width="102" height="22" rx="11.0" fill="#1e3a5f"/>
@@ -69,12 +69,17 @@
   <rect x="782" y="112" width="336" height="218" rx="12" fill="#f2effa" stroke="#5b4b8a" stroke-width="2.2"/>
   <rect x="798" y="126" width="232" height="22" rx="11.0" fill="#5b4b8a"/>
   <text x="914.0" y="141.18" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">3. GRPO-UPDATE OHNE CRITIC</text>
-  <text x="798" y="170" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">• Gruppenmittel μ<tspan baseline-shift="sub" font-size="72%">r</tspan> = 0,5 · Streuung σ<tspan baseline-shift="sub" font-size="72%">r</tspan> = 0,5</text>
-  <text x="798" y="193" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">• Relativer Vorteil: A<tspan baseline-shift="sub" font-size="72%">i</tspan> = (r<tspan baseline-shift="sub" font-size="72%">i</tspan> − μ<tspan baseline-shift="sub" font-size="72%">r</tspan>) / σ<tspan baseline-shift="sub" font-size="72%">r</tspan></text>
-  <text x="798" y="216" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">• Treffer (A<tspan baseline-shift="sub" font-size="72%">i</tspan> &gt; 0): Tokens verstärken</text>
-  <text x="798" y="239" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">• Fehler (A<tspan baseline-shift="sub" font-size="72%">i</tspan> &lt; 0): Tokens abschwächen</text>
-  <text x="798" y="262" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">• KL-Strafe gegen eingefrorenes Basis-</text>
-  <text x="798" y="285" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">  modell π<tspan baseline-shift="sub" font-size="72%">ref</tspan> verhindert Sprachverfall!</text>
+  <text x="798" y="170" font-size="12.2" font-weight="700" fill="#5b4b8a" text-anchor="start">•</text>
+  <text x="810.0" y="170" font-size="12.2" font-weight="500" fill="#0f172a" text-anchor="start">Gruppenmittel μ<tspan baseline-shift="sub" font-size="72%">r</tspan> = 0,5 · Streuung σ<tspan baseline-shift="sub" font-size="72%">r</tspan> = 0,5</text>
+  <text x="798" y="195" font-size="12.2" font-weight="700" fill="#5b4b8a" text-anchor="start">•</text>
+  <text x="810.0" y="195" font-size="12.2" font-weight="500" fill="#0f172a" text-anchor="start">Relativer Vorteil: A<tspan baseline-shift="sub" font-size="72%">i</tspan> = (r<tspan baseline-shift="sub" font-size="72%">i</tspan> − μ<tspan baseline-shift="sub" font-size="72%">r</tspan>) / σ<tspan baseline-shift="sub" font-size="72%">r</tspan></text>
+  <text x="798" y="220" font-size="12.2" font-weight="700" fill="#5b4b8a" text-anchor="start">•</text>
+  <text x="810.0" y="220" font-size="12.2" font-weight="500" fill="#0f172a" text-anchor="start">Treffer (A<tspan baseline-shift="sub" font-size="72%">i</tspan> &gt; 0): Tokens verstärken</text>
+  <text x="798" y="245" font-size="12.2" font-weight="700" fill="#5b4b8a" text-anchor="start">•</text>
+  <text x="810.0" y="245" font-size="12.2" font-weight="500" fill="#0f172a" text-anchor="start">Fehler (A<tspan baseline-shift="sub" font-size="72%">i</tspan> &lt; 0): Tokens abschwächen</text>
+  <text x="798" y="270" font-size="12.2" font-weight="700" fill="#5b4b8a" text-anchor="start">•</text>
+  <text x="810.0" y="270" font-size="12.2" font-weight="500" fill="#0f172a" text-anchor="start">KL-Strafe gegen eingefrorenes Basis-</text>
+  <text x="810.0" y="289" font-size="12.2" font-weight="500" fill="#0f172a" text-anchor="start">modell π<tspan baseline-shift="sub" font-size="72%">ref</tspan> verhindert Sprachverfall</text>
   <rect x="464" y="372" width="352" height="38" rx="8" fill="#ffffff" stroke="#b6a9db" stroke-width="1.4"/>
   <text x="640" y="396" font-size="13" font-weight="700" fill="#5b4b8a" text-anchor="middle">Gewichts-Update Δθ (Ebene-2-RSI!)</text>
 </svg>

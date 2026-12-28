@@ -83,8 +83,12 @@ html.dark .chapter-prose h4 {
   -webkit-hyphens: auto;
 }
 
-/* Keep image captions, cards, and callout summaries left/center aligned instead of stretched */
-.chapter-prose p:has(> img),
+/* Keep image captions, cards, and callout summaries cleanly aligned instead of stretched */
+.chapter-prose p:has(> img) {
+  text-align: center;
+  hyphens: none;
+}
+
 .chapter-prose p:has(> img) + p,
 .chapter-prose .ml-card p,
 .chapter-prose .card p,
@@ -436,11 +440,12 @@ html.dark .diagram-card {
 }
 
 .chapter-prose img {
+  display: block;
   max-width: 100%;
   height: auto;
   border-radius: 0.6rem;
   border: 1px solid var(--color-border);
-  margin-block: 1.25rem;
+  margin: 1.25rem auto;
 }
 
 html.dark .chapter-prose img {
