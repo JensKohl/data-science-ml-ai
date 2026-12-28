@@ -101,27 +101,37 @@ All internal cross-chapter links in `lectures/en/*.md` must point to `/en/<en-sl
 
 ---
 
-## 6. Per-Chapter Translation Workflow (1 Fresh Chat per Chapter)
+## 6. Per-Chapter Translation Workflow (2-Stage Pass, 1 Fresh Chat per Chapter)
 
-For each chapter `NN`:
+To prevent context-overload shortcuts and minimize manual human cleanup, execute each chapter `NN` in **two explicit stages**:
 
+### Stage 1 — Prose, Slides & Adversarial Side-by-Side Review
 1. **Read context:** Read `TRANSLATION_GUIDE.md`, `glossary.md`, `research/verified-quotes.md`, and `lectures/de/<de-slug>.md`.
-2. **Translate vertical slice:**
-   - Markdown: `lectures/en/<en-slug>.md` (set `status: "ready"` when complete).
-   - Diagrams: translate chapter SVGs into `assets/diagrams/en/` (or add `--lang en` to the chapter's diagram generator script).
+2. **Translate section by section:** Write `lectures/en/<en-slug>.md` faithfully (never condensing or summarizing) and set `status: "ready"`.
+3. **Adversarial side-by-side review subagent (fresh context):** Launch a review subagent that reads **both** `lectures/de/<de-slug>.md` and `lectures/en/<en-slug>.md` side by side with a strictly defect-finding mandate:
+   - List every dropped sentence, shortened explanation, altered nuance, mistranslated term, unverified/back-translated quote, or awkward "Denglisch" sentence (no praise, defects only).
+   - Fix all reported defects before moving to Stage 2.
+
+### Stage 2 — Visuals, Labs, Notebooks, Automated Gates & Browser QA
+4. **Translate chapter assets:**
+   - Diagrams: translate chapter SVGs/Mermaid into `assets/diagrams/en/` (or add `--lang en` to the chapter's diagram generator script).
    - Figures: add `--lang en` to the chapter's figure script in `assets/figures/src/` and generate PNGs into `assets/figures/en/`.
    - Interactive labs: translate chapter HTML labs into `web/public/marimo/en/<lab>/index.html` and Marimo scripts into `notebooks/en/marimo/`.
    - Notebooks: translate exercise & solution notebooks into `notebooks/en/exercises/` and `notebooks/en/solutions/`.
-3. **Automated verification:**
+5. **Run all deterministic fidelity gates & builds (0 errors, 0 unexpected warnings):**
    ```bash
    node scripts/check.mjs --lang en --lecture NN --strict
    node scripts/build-slides.mjs --lang en --build --incremental NN
    npm --prefix web run build
    ```
-4. **Independent Review & Browser QA:**
-   - Launch a fresh-context review subagent checking idiomatic English (no Germanisms), verified quotes, glossary alignment, and zero German leftovers.
-   - Verify rendered EN Webbook, Slidev slides, SVGs, and interactive lab tabs in the browser.
-5. **Mark synced:**
+   *(Checks section word-count parity / anti-abridgment, display-math & numeric metric parity, single-bullet slides, EN asset path enforcement, inline HTML lab JS syntax, and German leftovers across Markdown, SVGs, HTML labs, and notebooks.)*
+6. **Mandatory Browser QA:** Inspect the rendered `/en/<en-slug>/` webbook page, click through every tab/control of the interactive lab(s) (verifying 0 console errors), and inspect **every Slidev slide** and EN SVG/PNG for clipped labels, overflow, or German leftovers. Fix every defect before reporting back.
+7. **Deliver a 1-Screen Human Review Cheat Sheet** at the end of the chapter chat containing only:
+   - **Verified English quotes** (each direct quote + source confirmation in `research/verified-quotes.md`).
+   - **Judgment calls & adaptations** (idioms, analogies, § 51 UrhG notes, German dataset column names).
+   - **Formula & metric parity summary** (explicit confirmation that all equations and benchmark numbers match DE).
+   - **Top 3–5 trickiest sentences** restructured most heavily from German.
+8. **User commits & marks synced:**
    ```bash
    npm run i18n:mark-synced -- NN
    ```
@@ -142,7 +152,10 @@ Whenever feedback or errata change either language:
 
 ## 8. Reusable Starter Prompt for Each New Chapter Chat
 
-> Translate Lecture **NN** into English following `TRANSLATION_GUIDE.md` and `glossary.md`.
-> Scope: `lectures/en/<en-slug>.md`, this chapter's SVGs (`assets/diagrams/en/`), plotting script (`--lang en` -> `assets/figures/en/`), interactive browser labs (`web/public/marimo/en/` + `notebooks/en/marimo/`), and notebooks (`notebooks/en/`).
-> Pull original English quotes from `research/verified-quotes.md`. Keep all `[@key]` citations, directive names, and dataset reproducibility identical.
-> Finish by running `node scripts/check.mjs --lang en --lecture NN --strict`, building the EN Slidev deck + Astro Webbook, running an independent review subagent for Germanisms/accuracy, and checking the rendered slides and labs in the browser. Do not run `git commit`.
+> Translate Lecture **NN** into English on branch `feat/english-edition`, strictly following `TRANSLATION_GUIDE.md` and `glossary.md`.
+>
+> **Stage 1 (Prose & Slides first):** Translate `lectures/de/<de-slug>.md` -> `lectures/en/<en-slug>.md` faithfully section by section (never condense). Pull exact verified English quotes from `research/verified-quotes.md` / `research/literature/`. Keep all `[@key]` citations, directive names, `minutes`, and slide structure aligned with DE. Then run an adversarial fresh-context review subagent comparing DE and EN side by side (defects only: dropped sentences, meaning drift, Germanisms, terminology) and fix every finding before Stage 2.
+>
+> **Stage 2 (Assets & Verification):** Translate this chapter's SVGs (`assets/diagrams/en/`), plotting script (`--lang en` -> `assets/figures/en/`), interactive browser labs (`web/public/marimo/en/` + `notebooks/en/marimo/`), and notebooks (`notebooks/en/`). Run `node scripts/check.mjs --lang en --lecture NN --strict` (fix all errors and parity/leftover warnings), build EN slides + Astro Webbook, and run browser QA across every slide, SVG/chart, and lab tab (verifying 0 console errors and 0 visual glitches).
+>
+> Finish with the **1-Screen Human Review Cheat Sheet** from `TRANSLATION_GUIDE.md` §6. Do NOT run `git commit` or `git push`.

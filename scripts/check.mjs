@@ -12,6 +12,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import matter from 'gray-matter';
 import { collectCitationsInOrder, parseBibTeX } from './lib/bibtex-ieee.mjs';
 import { extractSlides } from './build-slides.mjs';
@@ -109,6 +110,106 @@ function countDirectives(content, name) {
   return (content.match(re) || []).length;
 }
 
+function countWords(text) {
+  const cleaned = stripNonProse(text)
+    .replace(/^:::[a-zA-Z0-9_-]+(?:\{[^}]*\})?\s*$/gm, ' ')
+    .replace(/^:::\s*$/gm, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/[#*_>|`[\]()]/g, ' ');
+  const words = cleaned.match(/[A-Za-zÀ-ÖØ-öø-ÿ0-9]+(?:[-'][A-Za-zÀ-ÖØ-öø-ÿ0-9]+)*/g);
+  return words ? words.length : 0;
+}
+
+function splitH2Sections(content) {
+  const webNoCode = content
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/^:::(?:slides-only|slide-only)[^\n]*\n[\s\S]*?^:::\s*$/gm, '');
+  const matches = [...webNoCode.matchAll(/^##\s+(.+)$/gm)];
+  return matches.map((m, i) => {
+    const start = m.index + m[0].length;
+    const end = i + 1 < matches.length ? matches[i + 1].index : webNoCode.length;
+    return {
+      heading: m[1].trim(),
+      words: countWords(webNoCode.slice(start, end)),
+    };
+  });
+}
+
+function extractDisplayMathCount(content) {
+  const noCode = content.replace(/```[\s\S]*?```/g, '');
+  return (noCode.match(/\$\$[\s\S]*?\$\$/g) || []).length;
+}
+
+function extractDecimalMetrics(content) {
+  const cleaned = content
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/https?:\/\/[^\s)>\]]+/g, '')
+    .replace(/^:::[a-zA-Z0-9_-]+\{[^}]*\}\s*$/gm, '')
+    .replace(/<!--[\s\S]*?-->/g, '');
+  const hits = cleaned.match(/\b\d+[.,]\d+%?/g) || [];
+  const normalized = new Set();
+  for (const h of hits) {
+    const norm = h.replace(',', '.');
+    // Skip trivial section numbering like 1.1, 2.3 (single digit dot single digit without %)
+    if (/^\d\.\d$/.test(norm)) continue;
+    normalized.add(norm);
+  }
+  return normalized;
+}
+
+function findSingleBulletSlides(slides) {
+  const hits = [];
+  for (let i = 0; i < slides.length; i++) {
+    const s = slides[i];
+    if (s.attrs.layout === 'section') continue;
+    const bodyNoNotes = s.lines.join('\n').split(/<!--\s*notes\s*-->/i)[0];
+    const noCode = bodyNoCodeWithoutFences(bodyNoNotes);
+    const lines = noCode.split(/\r?\n/);
+    let runLen = 0;
+    let runText = '';
+    for (const line of lines) {
+      if (/^[-*]\s+/.test(line)) {
+        runLen++;
+        if (runLen === 1) runText = line.trim();
+      } else if (/^\s+/.test(line) && runLen > 0) {
+        // Indented continuation or sub-bullet belongs to current bullet
+        continue;
+      } else {
+        if (runLen === 1) {
+          hits.push({ slideNum: i + 1, sample: runText.slice(0, 70) });
+        }
+        runLen = 0;
+        runText = '';
+      }
+    }
+    if (runLen === 1) {
+      hits.push({ slideNum: i + 1, sample: runText.slice(0, 70) });
+    }
+  }
+  return hits;
+}
+
+function bodyNoCodeWithoutFences(text) {
+  return text.replace(/```[\s\S]*?```/g, '');
+}
+
+const GERMAN_ASSET_STOPWORDS_RE =
+  /\b(?:Vorlesung|Abbildung|Lernrate|Starten|Zurücksetzen|Eingabe|Ausgabe|Ergebnis|Fehler|Trainingsdaten|Testdaten|Validierungsdaten|Lösungshinweise|Eigene Darstellung|Vertiefung|Achsenabschnitt|Steigung|Entscheidungsgrenze|Wahrscheinlichkeit|Genauigkeit)\b/g;
+
+const ALLOWED_UMLAUT_WORDS =
+  /^(?:Gauß\w*|Weiß\w*|Straß\w*|Groß\w*|Müller|Schölkopf|Gödel\w*|Schrödinger\w*|Kühl\w*|Zürich|München|Tübingen|Würzburg|Göttingen|Köln|Düsseldorf|Kärnten|Naïve\w*|naïve\w*|über\w*|Grün\w*|Büch\w*|Lübke|König\w*|Böhm\w*|Fröhlich|Höhne|Süß\w*|Krankenhaus\w*|krankenhaus\w*)$/i;
+
+function findGermanLeftovers(text) {
+  const cleaned = text
+    .replace(/https?:\/\/[^\s"'<>]+/g, ' ')
+    .replace(/&[a-z]+;/gi, ' ');
+  const stopHits = cleaned.match(GERMAN_ASSET_STOPWORDS_RE) || [];
+  const umlautHits = (cleaned.match(/[A-Za-zÄÖÜäöüß]*[äöüÄÖÜß][A-Za-zÄÖÜäöüß]*/g) || []).filter(
+    (w) => !ALLOWED_UMLAUT_WORDS.test(w)
+  );
+  return [...new Set([...stopHits, ...umlautHits])];
+}
+
 const auditedTargets = [];
 
 for (const lang of langsToAudit) {
@@ -184,6 +285,12 @@ for (const lang of langsToAudit) {
         errors.push(`${tag} Slide minutes sum (${totalMinutes} min) exceeds hard limit ${maxMinutes} min.`);
       } else if (totalMinutes > warnMinutes) {
         warnings.push(`${tag} Slide minutes sum is ${totalMinutes} min (above ${warnMinutes} min target buffer).`);
+      }
+
+      // Single-bullet list check inside slides (AUTHORING_GUIDE §3.3 / improvement-log.md)
+      const singleBullets = findSingleBulletSlides(slides);
+      for (const sb of singleBullets) {
+        warnings.push(`${tag} Single-bullet list in slide block #${sb.slideNum}: "${sb.sample}..."`);
       }
     }
 
@@ -434,11 +541,41 @@ for (const lang of langsToAudit) {
       while ((rdlm = rawDeLinkRe.exec(noCode)) !== null) {
         warnings.push(`${tag} Link points to German root path instead of /en/...: ${rdlm[1]}`);
       }
+
+      // EN asset path enforcement: warn if still referencing DE diagrams/charts/labs instead of /en/
+      const deDiagIncRe = /<!--\s*include:\s*(assets\/diagrams\/(?!en\/)[^\s]+)\s*-->/g;
+      let ddim;
+      while ((ddim = deDiagIncRe.exec(lec.content)) !== null) {
+        const enCandidate = ddim[1].replace(/^assets\/diagrams\//, 'assets/diagrams/en/');
+        if (fs.existsSync(path.join(ROOT, enCandidate))) {
+          errors.push(`${tag} Still includes DE diagram "${ddim[1]}" even though EN version exists ("${enCandidate}").`);
+        } else {
+          warnings.push(`${tag} Includes non-/en/ diagram: ${ddim[1]} (translate into assets/diagrams/en/).`);
+        }
+      }
+      const deImgPathRe = /!\[[^\]]*\]\((\/(?:diagrams|figures)\/(?!en\/)[^)\s]+)\)/g;
+      let dipm;
+      while ((dipm = deImgPathRe.exec(lec.content)) !== null) {
+        const p = dipm[1];
+        if (p.startsWith('/diagrams/')) {
+          warnings.push(`${tag} References non-/en/ diagram image: ${p}`);
+        } else if (
+          p.startsWith('/figures/') &&
+          !/(?:-orig-|blueprint|style-transfer|fresenius-logo|malaria-zellraster-original|\.(?:jpg|jpeg|gif|mp4)$)/i.test(p)
+        ) {
+          warnings.push(`${tag} References non-/en/ generated figure: ${p} (use /figures/en/... for labeled charts).`);
+        }
+      }
+      const deMarimoRe = /:::marimo\{[^}]*(?:source="\/notebooks\/(?!en\/)[^"]+"|src="\/marimo\/(?!en\/)[^"]+")[^}]*\}/g;
+      const deMarimoHits = lec.content.match(deMarimoRe) || [];
+      for (const hit of deMarimoHits) {
+        warnings.push(`${tag} :::marimo still points to German path instead of /en/: ${hit.slice(0, 90)}`);
+      }
     }
   }
 }
 
-// 9j. Cross-language structural parity check (when both DE and EN versions are ready)
+// 9j. Cross-language structural, anti-abridgment & formula/metric parity check
 const deById = new Map(allByLang.de.filter((l) => l.data.status === 'ready').map((l) => [l.data.id, l]));
 const enById = new Map(allByLang.en.filter((l) => l.data.status === 'ready').map((l) => [l.data.id, l]));
 if (langsToAudit.includes('en')) {
@@ -467,6 +604,150 @@ if (langsToAudit.includes('en')) {
         warnings.push(
           `[parity/${id}] :::${directive} count differs (DE=${deCount}, EN=${enCount}).`
         );
+      }
+    }
+
+    // Anti-abridgment gate: total & section-by-section word-count ratio
+    const deTotalWords = countWords(deLec.content);
+    const enTotalWords = countWords(enLec.content);
+    if (deTotalWords >= 100) {
+      const ratio = enTotalWords / deTotalWords;
+      if (ratio < 0.6) {
+        errors.push(
+          `[parity/${id}] Possible severe abridgment: EN has ${enTotalWords} words vs DE ${deTotalWords} (${Math.round(ratio * 100)}%).`
+        );
+      } else if (ratio < 0.72 || ratio > 1.45) {
+        warnings.push(
+          `[parity/${id}] Chapter word-count ratio unusual: EN ${enTotalWords} vs DE ${deTotalWords} (${Math.round(ratio * 100)}%).`
+        );
+      }
+    }
+
+    const deSecs = splitH2Sections(deLec.content);
+    const enSecs = splitH2Sections(enLec.content);
+    const secCount = Math.min(deSecs.length, enSecs.length);
+    for (let i = 0; i < secCount; i++) {
+      if (deSecs[i].words < 60) continue;
+      const r = enSecs[i].words / deSecs[i].words;
+      if (r < 0.6) {
+        errors.push(
+          `[parity/${id}] Section "${enSecs[i].heading}" severely abridged: EN ${enSecs[i].words}w vs DE ${deSecs[i].words}w (${Math.round(r * 100)}%).`
+        );
+      } else if (r < 0.72 || r > 1.45) {
+        warnings.push(
+          `[parity/${id}] Section "${enSecs[i].heading}" word-count ratio ${Math.round(r * 100)}% (EN ${enSecs[i].words}w vs DE ${deSecs[i].words}w).`
+        );
+      }
+    }
+
+    // Display-math ($$...$$) & decimal/percentage metric parity
+    const deMath = extractDisplayMathCount(deLec.content);
+    const enMath = extractDisplayMathCount(enLec.content);
+    if (deMath !== enMath) {
+      warnings.push(`[parity/${id}] Display math ($$...$$) count differs (DE=${deMath}, EN=${enMath}).`);
+    }
+    const deMetrics = extractDecimalMetrics(deLec.content);
+    const enMetrics = extractDecimalMetrics(enLec.content);
+    const missingMetrics = [...deMetrics].filter((m) => !enMetrics.has(m));
+    if (missingMetrics.length > 0) {
+      warnings.push(
+        `[parity/${id}] Numeric metric(s) from DE missing in EN: ${missingMetrics.slice(0, 10).join(', ')}`
+      );
+    }
+  }
+}
+
+// 9k. EN multi-asset German-leftover scanner & HTML lab JS syntax verification
+if (langsToAudit.includes('en')) {
+  const matchesFilter = (name) => !lectureFilter || name.toLowerCase().startsWith(lectureFilter.toLowerCase());
+
+  // 1) assets/diagrams/en/*.{svg,mmd}
+  const enDiagDir = path.join(ROOT, 'assets', 'diagrams', 'en');
+  if (fs.existsSync(enDiagDir)) {
+    for (const file of fs.readdirSync(enDiagDir).filter((f) => /\.(svg|mmd)$/i.test(f) && matchesFilter(f)).sort()) {
+      const raw = fs.readFileSync(path.join(enDiagDir, file), 'utf8');
+      const textToScan = file.endsWith('.svg')
+        ? [...raw.matchAll(/<(?:text|tspan|title|desc)\b[^>]*>([\s\S]*?)<\/(?:text|tspan|title|desc)>/gi)]
+            .map((m) => m[1].replace(/<[^>]+>/g, ' '))
+            .join(' ')
+        : raw;
+      const leftovers = findGermanLeftovers(textToScan);
+      if (leftovers.length > 0) {
+        warnings.push(`[assets/diagrams/en/${file}] Possible German leftover(s): ${leftovers.slice(0, 8).join(', ')}`);
+      }
+    }
+  }
+
+  // 2) web/public/marimo/en/*/index.html (German leftovers + JS syntax check)
+  const enMarimoHtmlDir = path.join(ROOT, 'web', 'public', 'marimo', 'en');
+  if (fs.existsSync(enMarimoHtmlDir)) {
+    for (const entry of fs.readdirSync(enMarimoHtmlDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      if (!entry.isDirectory() || !matchesFilter(entry.name)) continue;
+      const htmlPath = path.join(enMarimoHtmlDir, entry.name, 'index.html');
+      if (!fs.existsSync(htmlPath)) continue;
+      const raw = fs.readFileSync(htmlPath, 'utf8');
+
+      // Syntax-check classic inline <script> blocks using vm.Script (no execution)
+      const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+      let sm;
+      let scriptIdx = 0;
+      while ((sm = scriptRe.exec(raw)) !== null) {
+        scriptIdx++;
+        const attrs = sm[1] || '';
+        const code = sm[2] || '';
+        if (/\bsrc\s*=/.test(attrs)) continue;
+        if (/\btype\s*=\s*["'](?!text\/javascript|application\/javascript)[^"']+["']/i.test(attrs)) continue;
+        if (!code.trim()) continue;
+        try {
+          new vm.Script(code, { filename: `web/public/marimo/en/${entry.name}/index.html#script-${scriptIdx}` });
+        } catch (err) {
+          errors.push(
+            `[web/public/marimo/en/${entry.name}/index.html] JS syntax error in <script> #${scriptIdx}: ${err.message}`
+          );
+        }
+      }
+
+      // Scan visible HTML text & JS string literals for German leftovers
+      const strippedHtml = raw
+        .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<[^>]+>/g, ' ');
+      const leftovers = findGermanLeftovers(strippedHtml);
+      if (leftovers.length > 0) {
+        warnings.push(
+          `[web/public/marimo/en/${entry.name}/index.html] Possible German leftover(s): ${leftovers.slice(0, 8).join(', ')}`
+        );
+      }
+    }
+  }
+
+  // 3) notebooks/en/marimo/*.py
+  const enMarimoPyDir = path.join(ROOT, 'notebooks', 'en', 'marimo');
+  if (fs.existsSync(enMarimoPyDir)) {
+    for (const file of fs.readdirSync(enMarimoPyDir).filter((f) => f.endsWith('.py') && matchesFilter(f)).sort()) {
+      const raw = fs.readFileSync(path.join(enMarimoPyDir, file), 'utf8');
+      const leftovers = findGermanLeftovers(raw);
+      if (leftovers.length > 0) {
+        warnings.push(`[notebooks/en/marimo/${file}] Possible German leftover(s): ${leftovers.slice(0, 8).join(', ')}`);
+      }
+    }
+  }
+
+  // 4) notebooks/en/{exercises,solutions}/*.ipynb
+  for (const sub of ['exercises', 'solutions']) {
+    const dir = path.join(ROOT, 'notebooks', 'en', sub);
+    if (!fs.existsSync(dir)) continue;
+    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.ipynb') && matchesFilter(f)).sort()) {
+      try {
+        const nb = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+        const text = (nb.cells || [])
+          .map((c) => (Array.isArray(c.source) ? c.source.join('') : String(c.source || '')))
+          .join('\n');
+        const leftovers = findGermanLeftovers(text);
+        if (leftovers.length > 0) {
+          warnings.push(`[notebooks/en/${sub}/${file}] Possible German leftover(s): ${leftovers.slice(0, 8).join(', ')}`);
+        }
+      } catch {
+        // JSON error already reported in Section 10
       }
     }
   }
