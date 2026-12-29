@@ -6,8 +6,8 @@
       "deSlug": "10-sequenzen-transformer-llm",
       "enSlug": "10-sequences-transformers-llms",
       "status": "synced",
-      "deCommit": "e57b51de0fe203c2a86123835a170af59b5b8dcb",
-      "enCommit": "e57b51de0fe203c2a86123835a170af59b5b8dcb",
+      "deCommit": "a85e48eb745daefb0df48407d8947a5a02ada612",
+      "enCommit": "a85e48eb745daefb0df48407d8947a5a02ada612",
       "lastSyncedAt": "2026-12-29"
     },
     "11": {
@@ -30,8 +30,8 @@
       "deSlug": "13-reinforcement-learning",
       "enSlug": "13-reinforcement-learning",
       "status": "synced",
-      "deCommit": "a2ec6ee2a5f02f46da7c088f59893c63c9d1adc5",
-      "enCommit": "ad6303dea87f6f7955138830ab8747333c1453d5",
+      "deCommit": "a85e48eb745daefb0df48407d8947a5a02ada612",
+      "enCommit": "a85e48eb745daefb0df48407d8947a5a02ada612",
       "lastSyncedAt": "2026-12-29"
     },
     "01": {
@@ -70,7 +70,7 @@
       "deSlug": "05-ueberwachtes-lernen-klassifikation",
       "enSlug": "05-supervised-learning-classification",
       "status": "synced",
-      "deCommit": "2db48e46dd6d138500f4bf7dfe553ae3f55edcfa",
+      "deCommit": "a85e48eb745daefb0df48407d8947a5a02ada612",
       "enCommit": "ab6736bb7dc16f1ccb0a7e1b203c13e3b43adc13",
       "lastSyncedAt": "2026-12-29"
     },
