@@ -4,7 +4,7 @@ __pycache__/
 data/
 artifacts/
 
-# Lauf-Protokolle bleiben absichtlich untracked, damit ein `git checkout` /
-# `git reset` bei DISCARD niemals die Live-Ergebnisse loescht!
+# Run logs stay intentionally untracked so a `git checkout` or `git reset`
+# on DISCARD never erases live results!
 results.tsv
 changes.md

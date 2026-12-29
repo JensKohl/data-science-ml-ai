@@ -1,23 +1,71 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { ACTS, COURSE } from '../course.config';
-import { getStrings } from '../i18n/de';
+import { CHAPTER_TITLES_EN, getActs, type Lang } from '../course.config';
+import {
+  chapterUrl,
+  donateUrl,
+  getStrings,
+  glossaryUrl,
+  type AnyLectureEntry,
+} from '../i18n';
 
 interface Props {
-  lectures: CollectionEntry<'lectures'>[];
+  lectures: AnyLectureEntry[];
+  fallbackLectures?: AnyLectureEntry[];
   currentSlug: string;
+  lang?: Lang;
 }
 
-const { lectures, currentSlug } = Astro.props;
-const t = getStrings(COURSE.language);
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+interface SidebarItem {
+  id: string;
+  title: string;
+  slug: string;
+  href: string;
+  isFallbackDe: boolean;
+}
 
-const grouped = ACTS.map((act) => ({
-  ...act,
-  items: lectures
-    .filter((l) => l.data.act === act.id)
-    .sort((a, b) => a.data.order - b.data.order),
-})).filter((g) => g.items.length > 0);
+const { lectures, fallbackLectures, currentSlug, lang = 'de' } = Astro.props;
+const t = getStrings(lang);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const acts = getActs(lang);
+
+const activeById = new Map(lectures.map((l) => [l.data.id, l]));
+const catalogSource =
+  lang === 'en' && fallbackLectures && fallbackLectures.length > 0
+    ? fallbackLectures
+    : lectures;
+
+const grouped = acts
+  .map((act) => ({
+    ...act,
+    items: catalogSource
+      .filter((l) => l.data.act === act.id)
+      .sort((a, b) => a.data.order - b.data.order)
+      .map((entry): SidebarItem => {
+        const translated = activeById.get(entry.data.id);
+        if (translated) {
+          return {
+            id: translated.data.id,
+            title: translated.data.title,
+            slug: translated.id,
+            href: chapterUrl(base, lang, translated.id),
+            isFallbackDe: false,
+          };
+        }
+        return {
+          id: entry.data.id,
+          title: CHAPTER_TITLES_EN[entry.data.id] || entry.data.title,
+          slug: entry.id,
+          href: chapterUrl(base, 'de', entry.id),
+          isFallbackDe: true,
+        };
+      }),
+  }))
+  .filter((g) => g.items.length > 0);
+
+const glossaryHref = glossaryUrl(base, lang);
+const donateHref = donateUrl(base, lang);
+const isGlossary = currentSlug === 'glossar' || currentSlug === 'glossary';
+const isDonate = currentSlug === 'spenden' || currentSlug === 'donate';
 ---
 
 <aside
@@ -32,20 +80,28 @@ const grouped = ACTS.map((act) => ({
         </summary>
         <ul class="space-y-1">
           {group.items.map((item) => {
-            const isActive = item.id === currentSlug;
+            const isActive = !item.isFallbackDe && item.slug === currentSlug;
             return (
               <li>
                 <a
-                  href={`${base}/${item.id}/`}
+                  href={item.href}
+                  title={item.isFallbackDe ? 'English translation in progress — opens German version' : undefined}
                   class:list={[
                     'flex items-baseline gap-2 px-2.5 py-1.5 rounded-md text-sm transition-colors',
                     isActive
                       ? 'bg-[var(--color-beige)] dark:bg-[var(--color-dark-surface)] text-[var(--color-terracotta)] font-semibold'
-                      : 'text-[var(--color-secondary)] dark:text-[#d2d0c6] hover:bg-[var(--color-beige)]/70 dark:hover:bg-[var(--color-dark-surface)]',
+                      : item.isFallbackDe
+                        ? 'text-[var(--color-muted)] hover:bg-[var(--color-beige)]/70 dark:hover:bg-[var(--color-dark-surface)]'
+                        : 'text-[var(--color-secondary)] dark:text-[#d2d0c6] hover:bg-[var(--color-beige)]/70 dark:hover:bg-[var(--color-dark-surface)]',
                   ]}
                 >
-                  <span class="font-mono text-xs text-[var(--color-muted)] shrink-0">{item.data.id}</span>
-                  <span class="leading-snug">{item.data.title}</span>
+                  <span class="font-mono text-xs text-[var(--color-muted)] shrink-0">{item.id}</span>
+                  <span class="leading-snug flex-1">{item.title}</span>
+                  {item.isFallbackDe && (
+                    <span class="font-mono text-[10px] px-1 py-0.5 rounded bg-[var(--color-beige)] dark:bg-[#2a2f34] text-[var(--color-muted)] shrink-0">
+                      DE
+                    </span>
+                  )}
                 </a>
               </li>
             );
@@ -61,10 +117,10 @@ const grouped = ACTS.map((act) => ({
       <ul class="space-y-1">
         <li>
           <a
-            href={`${base}/glossar/`}
+            href={glossaryHref}
             class:list={[
               'flex items-baseline gap-2 px-2.5 py-1.5 rounded-md text-sm transition-colors',
-              currentSlug === 'glossar'
+              isGlossary
                 ? 'bg-[var(--color-beige)] dark:bg-[var(--color-dark-surface)] text-[var(--color-terracotta)] font-semibold'
                 : 'text-[var(--color-secondary)] dark:text-[#d2d0c6] hover:bg-[var(--color-beige)]/70 dark:hover:bg-[var(--color-dark-surface)]',
             ]}
@@ -75,10 +131,10 @@ const grouped = ACTS.map((act) => ({
         </li>
         <li>
           <a
-            href={`${base}/spenden/`}
+            href={donateHref}
             class:list={[
               'flex items-baseline gap-2 px-2.5 py-1.5 rounded-md text-sm transition-colors',
-              currentSlug === 'spenden'
+              isDonate
                 ? 'bg-[var(--color-beige)] dark:bg-[var(--color-dark-surface)] text-[var(--color-terracotta)] font-semibold'
                 : 'text-[var(--color-secondary)] dark:text-[#d2d0c6] hover:bg-[var(--color-beige)]/70 dark:hover:bg-[var(--color-dark-surface)]',
             ]}
@@ -105,20 +161,28 @@ const grouped = ACTS.map((act) => ({
         </div>
         <ul class="space-y-1">
           {group.items.map((item) => {
-            const isActive = item.id === currentSlug;
+            const isActive = !item.isFallbackDe && item.slug === currentSlug;
             return (
               <li>
                 <a
-                  href={`${base}/${item.id}/`}
+                  href={item.href}
+                  title={item.isFallbackDe ? 'English translation in progress — opens German version' : undefined}
                   class:list={[
                     'flex items-baseline gap-2 px-2.5 py-2 rounded-md text-sm',
                     isActive
                       ? 'bg-[var(--color-beige)] dark:bg-[var(--color-dark-surface)] text-[var(--color-terracotta)] font-semibold'
-                      : 'text-[var(--color-secondary)] dark:text-[#d2d0c6]',
+                      : item.isFallbackDe
+                        ? 'text-[var(--color-muted)]'
+                        : 'text-[var(--color-secondary)] dark:text-[#d2d0c6]',
                   ]}
                 >
-                  <span class="font-mono text-xs text-[var(--color-muted)]">{item.data.id}</span>
-                  <span>{item.data.title}</span>
+                  <span class="font-mono text-xs text-[var(--color-muted)] shrink-0">{item.id}</span>
+                  <span class="flex-1">{item.title}</span>
+                  {item.isFallbackDe && (
+                    <span class="font-mono text-[10px] px-1 py-0.5 rounded bg-[var(--color-beige)] dark:bg-[#2a2f34] text-[var(--color-muted)] shrink-0">
+                      DE
+                    </span>
+                  )}
                 </a>
               </li>
             );
@@ -133,12 +197,12 @@ const grouped = ACTS.map((act) => ({
       </div>
       <ul class="space-y-1">
         <li>
-          <a href={`${base}/glossar/`} class="block px-2.5 py-2 rounded-md text-sm text-[var(--color-secondary)] dark:text-[#d2d0c6]">
+          <a href={glossaryHref} class="block px-2.5 py-2 rounded-md text-sm text-[var(--color-secondary)] dark:text-[#d2d0c6]">
             {t.home.openGlossary}
           </a>
         </li>
         <li>
-          <a href={`${base}/spenden/`} class="block px-2.5 py-2 rounded-md text-sm text-[var(--color-secondary)] dark:text-[#d2d0c6]">
+          <a href={donateHref} class="block px-2.5 py-2 rounded-md text-sm text-[var(--color-secondary)] dark:text-[#d2d0c6]">
             {t.home.openDonate}
           </a>
         </li>

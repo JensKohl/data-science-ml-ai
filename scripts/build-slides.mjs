@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 /**
- * Single-Source Slidev Builder
+ * Single-Source Slidev Builder (DE & EN)
  *
- * Reads Markdown lectures in lectures/de/*.md, extracts :::slides-and-book and
+ * Reads Markdown lectures in lectures/{de,en}/*.md, extracts :::slides-and-book and
  * :::slides-only blocks, resolves shared <!-- include: assets/... --> diagrams,
  * formats IEEE citations ([@key] -> [1]), converts <!-- notes --> into Slidev
  * speaker notes, checks slide count & minutes budget, and compiles Slidev HTML.
+ *
+ * Usage:
+ *   node scripts/build-slides.mjs [--lang de|en|all] [--build|--dev|--pdf|--md-only] [--incremental|--force] [filter]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,14 +24,12 @@ import {
 } from './lib/bibtex-ieee.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const LECTURES_DIR = path.join(ROOT, 'lectures', 'de');
 const ASSETS_DIAGRAMS = path.join(ROOT, 'assets', 'diagrams');
 const ASSETS_FIGURES = path.join(ROOT, 'assets', 'figures');
 const SLIDES_DIR = path.join(ROOT, 'slides');
 const SLIDES_PUBLIC_DIAGRAMS = path.join(SLIDES_DIR, 'public', 'diagrams');
 const SLIDES_PUBLIC_FIGURES = path.join(SLIDES_DIR, 'public', 'figures');
 const SLIDES_PDF_OUT = path.join(SLIDES_DIR, 'dist');
-const WEB_PUBLIC_SLIDES = path.join(ROOT, 'web', 'public', 'slides');
 const WEB_PUBLIC_DIAGRAMS = path.join(ROOT, 'web', 'public', 'diagrams');
 const WEB_PUBLIC_FIGURES = path.join(ROOT, 'web', 'public', 'figures');
 
@@ -36,6 +37,84 @@ const args = process.argv.slice(2);
 const incremental = args.includes('--incremental');
 const forceRebuild = args.includes('--force');
 const REPO_URL = 'https://github.com/JensKohl/data-science-ml-ai';
+
+function parseLangArg(argv) {
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--lang' && argv[i + 1]) return argv[i + 1].toLowerCase();
+    if (argv[i].startsWith('--lang=')) return argv[i].slice('--lang='.length).toLowerCase();
+  }
+  return 'de';
+}
+
+function parseFilterArg(argv) {
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--lang') {
+      i++;
+      continue;
+    }
+    if (!argv[i].startsWith('--')) return argv[i];
+  }
+  return undefined;
+}
+
+const langArg = parseLangArg(args);
+if (!['de', 'en', 'all'].includes(langArg)) {
+  console.error(`[slidev] Invalid --lang value "${langArg}". Expected de, en, or all.`);
+  process.exit(1);
+}
+const langsToRun = langArg === 'all' ? ['de', 'en'] : [langArg];
+
+const mode = args.includes('--dev')
+  ? 'dev'
+  : args.includes('--pdf')
+    ? 'pdf'
+    : args.includes('--md-only')
+      ? 'md-only'
+      : 'build';
+
+const filterArg = parseFilterArg(args);
+const basePrefix = (process.env.BASE_PATH || '/').replace(/\/$/, '');
+
+const SLIDE_UI = {
+  de: {
+    courseTitle: 'Einführung in Machine Learning',
+    courseTitleFull: 'Einführung in Machine Learning & Künstliche Intelligenz',
+    semester: 'WS 26/27',
+    lectureWord: 'Vorlesung',
+    roadmapTitle: '# Roadmap Vorlesung',
+    bibTitle: '# Verwendete Quellen',
+    bibSubtitle: '## Klickbare Primärliteratur dieser Vorlesung',
+    partWord: 'Teil',
+    diagramAlt: 'Diagramm',
+    feedbackTitle: 'Fehler auf dieser Folie melden',
+    feedbackIssuePrefix: '[Folien-Feedback] VL',
+    feedbackSlideWord: 'Folie',
+    feedbackSourceLabel: 'Quelldatei',
+    feedbackDescHeading: '### Beschreibung (Tippfehler, Layout oder Inhalt)',
+    feedbackSyncLine: '- [ ] Mit der anderen Sprachfassung (DE ↔ EN) abgeglichen (oder rein sprachspezifisch)',
+    otherLangLabel: 'EN',
+    otherLangTitle: 'Englische Folien öffnen',
+  },
+  en: {
+    courseTitle: 'Introduction to Machine Learning',
+    courseTitleFull: 'Introduction to Machine Learning & Artificial Intelligence',
+    semester: 'Fall 26/27',
+    lectureWord: 'Lecture',
+    roadmapTitle: '# Lecture Roadmap',
+    bibTitle: '# References',
+    bibSubtitle: '## Clickable primary literature for this lecture',
+    partWord: 'Part',
+    diagramAlt: 'Diagram',
+    feedbackTitle: 'Report an issue on this slide',
+    feedbackIssuePrefix: '[Slides Feedback] Lecture',
+    feedbackSlideWord: 'Slide',
+    feedbackSourceLabel: 'Source File',
+    feedbackDescHeading: '### Description (typo, layout, or content)',
+    feedbackSyncLine: '- [ ] Synced to other language (DE ↔ EN) — or marked language-only',
+    otherLangLabel: 'DE',
+    otherLangTitle: 'Open German slides',
+  },
+};
 
 function computeDeckHash(deckContent, slideBase) {
   const hash = crypto.createHash('sha256');
@@ -66,38 +145,36 @@ function computeDeckHash(deckContent, slideBase) {
   return hash.digest('hex').slice(0, 20);
 }
 
-function buildSlideFooter(footerText, pageNum, totalPages, lecMeta) {
+function buildSlideFooter(footerText, pageNum, totalPages, lecMeta, lang = 'de') {
+  const ui = SLIDE_UI[lang];
   let feedbackHtml = '';
+  let langSwitchHtml = '';
   if (lecMeta) {
+    if (lecMeta.counterpartSlideUrl) {
+      const safeAlt = lecMeta.counterpartSlideUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+      langSwitchHtml = `<a class="ml-footer-feedback" href="${safeAlt}" title="${ui.otherLangTitle}">${ui.otherLangLabel}</a><span class="ml-footer-sep">·</span>`;
+    }
     const params = new URLSearchParams({
-      title: `[Folien-Feedback] VL ${lecMeta.id} (Folie ${pageNum}/${totalPages}): ${lecMeta.title}`,
+      title: `${ui.feedbackIssuePrefix} ${lecMeta.id} (${ui.feedbackSlideWord} ${pageNum}/${totalPages}): ${lecMeta.title}`,
       body: [
-        `**Vorlesung:** ${lecMeta.id} (${lecMeta.title})`,
-        `**Folie:** ${pageNum} / ${totalPages}`,
-        `**Quelldatei:** \`lectures/de/${lecMeta.slug}.md\``,
+        `**${ui.lectureWord}:** ${lecMeta.id} (${lecMeta.title})`,
+        `**${ui.feedbackSlideWord}:** ${pageNum} / ${totalPages}`,
+        `**${ui.feedbackSourceLabel}:** \`lectures/${lang}/${lecMeta.slug}.md\``,
         '',
-        '### Beschreibung (Tippfehler, Layout oder Inhalt)',
+        ui.feedbackDescHeading,
+        '',
+        ui.feedbackSyncLine,
         '',
       ].join('\n'),
-      labels: 'feedback',
+      labels: `feedback,lang:${lang}`,
     });
     const href = `${REPO_URL}/issues/new?${params.toString()}`
       .replace(/&/g, '&amp;')
       .replace(/"/g, '&quot;');
-    feedbackHtml = `<a class="ml-footer-feedback" href="${href}" target="_blank" rel="noopener noreferrer" title="Fehler auf dieser Folie melden">Feedback</a><span class="ml-footer-sep">·</span>`;
+    feedbackHtml = `<a class="ml-footer-feedback" href="${href}" target="_blank" rel="noopener noreferrer" title="${ui.feedbackTitle}">Feedback</a><span class="ml-footer-sep">·</span>`;
   }
-  return `<div class="ml-footer"><span>${footerText}</span><span class="ml-footer-right">${feedbackHtml}<span>${pageNum} / ${totalPages}</span></span></div>`;
+  return `<div class="ml-footer"><span>${footerText}</span><span class="ml-footer-right">${langSwitchHtml}${feedbackHtml}<span>${pageNum} / ${totalPages}</span></span></div>`;
 }
-const mode = args.includes('--dev')
-  ? 'dev'
-  : args.includes('--pdf')
-    ? 'pdf'
-    : args.includes('--md-only')
-      ? 'md-only'
-      : 'build';
-
-const filterArg = args.find((a) => !a.startsWith('--'));
-const basePrefix = (process.env.BASE_PATH || '/').replace(/\/$/, '');
 
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
@@ -173,7 +250,8 @@ export function extractSlides(markdown) {
   return slides;
 }
 
-function resolveIncludes(text) {
+function resolveIncludes(text, lang = 'de') {
+  const alt = SLIDE_UI[lang].diagramAlt;
   return text.replace(/<!--\s*include:\s*([^\s]+)\s*-->/g, (_, relPath) => {
     const absPath = path.join(ROOT, relPath);
     if (relPath.endsWith('.mmd') && fs.existsSync(absPath)) {
@@ -182,19 +260,19 @@ function resolveIncludes(text) {
     }
     if (/\.(svg|png|jpg|jpeg|webp)$/i.test(relPath)) {
       const slideSrc = relPath.replace(/^assets\//, '/');
-      return `![Diagramm](${slideSrc})`;
+      return `![${alt}](${slideSrc})`;
     }
     return '';
   });
 }
 
-function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntries, lecMeta) {
+function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntries, lecMeta, lang = 'de') {
   const rawBody = slide.lines.join('\n').trim();
   const noteParts = rawBody.split(/<!--\s*notes\s*-->/i);
   let text = noteParts[0].trim();
   const speakerNotes = noteParts.length > 1 ? noteParts.slice(1).join('\n').trim() : '';
 
-  text = resolveIncludes(text);
+  text = resolveIncludes(text, lang);
   // Root-relative /figures/ and /diagrams/ are resolved by Slidev/Vite against slides/public/
   // and prefixed with --base automatically. Only <iframe> / <a> links to /marimo/ and /notebooks/
   // bypass Vite's asset URL transformer and need the site BASE_PATH prefix for GitHub Pages.
@@ -207,6 +285,7 @@ function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntrie
     htmlLinks: false,
     slideLinks: true,
     bibEntries,
+    lang,
   });
 
   // Promote ### or #### heading (outside fenced code blocks!) to # title + optional ## subtitle,
@@ -268,7 +347,7 @@ function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntrie
     structuredText = parts.filter(Boolean).join('\n\n');
   }
 
-  const footerHtml = `\n${buildSlideFooter(footerText, pageNum, totalPages, lecMeta)}`;
+  const footerHtml = `\n${buildSlideFooter(footerText, pageNum, totalPages, lecMeta, lang)}`;
   const notesBlock = speakerNotes ? `\n\n<!--\n${speakerNotes}\n-->` : '';
 
   const fmLines = [];
@@ -281,20 +360,45 @@ function formatSlide(slide, footerText, pageNum, totalPages, keyToNum, bibEntrie
   };
 }
 
-function buildRoadmapSlide(allLectures, currentId, footerText, totalPages, lecMeta) {
-  const weekly = allLectures
+const EN_ROADMAP_TITLES = {
+  '01': 'Introduction & Overview',
+  '02': 'Data Science Fundamentals',
+  '03': 'Unsupervised Learning',
+  '04': 'Supervised Learning I: Regression',
+  '05': 'Supervised Learning II: Classification',
+  '06': 'Model Evaluation & Common Pitfalls',
+  '07': 'Neural Networks & Deep Learning Fundamentals',
+  '08': 'Computer Vision: CNNs, Data Augmentation & Transfer Learning',
+  '09': 'Explainable AI (XAI), Bias, Fairness & AI Regulation',
+  '10': 'Sequential Data, Transformers & How LLMs Are Built',
+  '11': 'Generative AI for Text and Images',
+  '12': 'Agentic AI',
+  '13': 'Reinforcement Learning',
+};
+
+function buildRoadmapSlide(allLectures, currentId, footerText, totalPages, lecMeta, lang = 'de', fallbackLectures = []) {
+  const ui = SLIDE_UI[lang];
+  const activeById = new Map(allLectures.map((l) => [l.data.id, l]));
+  const source =
+    lang === 'en' && fallbackLectures.length > 0 ? fallbackLectures : allLectures;
+  const weekly = source
     .filter((l) => l.data.act <= 4)
     .sort((a, b) => a.data.order - b.data.order);
 
-  const items = weekly.map((l) =>
-    l.data.id === currentId ? `1. **${l.data.title}**` : `1. ${l.data.title}`
-  );
+  const items = weekly.map((l) => {
+    const active = activeById.get(l.data.id);
+    const title =
+      active?.data.title ||
+      (lang === 'en' ? EN_ROADMAP_TITLES[l.data.id] : null) ||
+      l.data.title;
+    return l.data.id === currentId ? `1. **${title}**` : `1. ${title}`;
+  });
 
   return {
     frontmatter: 'class: ml-roadmap',
     body: [
-      '# Roadmap Vorlesung',
-      '## Einführung in Machine Learning & Künstliche Intelligenz',
+      ui.roadmapTitle,
+      `## ${ui.courseTitleFull}`,
       '',
       '<div class="ml-body">',
       '',
@@ -302,22 +406,24 @@ function buildRoadmapSlide(allLectures, currentId, footerText, totalPages, lecMe
       '',
       '</div>',
       '',
-      buildSlideFooter(footerText, 2, totalPages, lecMeta),
+      buildSlideFooter(footerText, 2, totalPages, lecMeta, lang),
     ].join('\n'),
   };
 }
 
 const MAX_BIB_PER_SLIDE = 28;
 
-function buildBibliographySlides(orderedKeys, bibEntries, footerText, startPageNum, totalPages, lecMeta) {
+function buildBibliographySlides(orderedKeys, bibEntries, footerText, startPageNum, totalPages, lecMeta, lang = 'de') {
+  const ui = SLIDE_UI[lang];
   const items = orderedKeys
     .map((key, idx) => {
       const entry = bibEntries.get(key);
       if (!entry) return '';
-      const label = formatTooltipIEEE(entry);
+      const label = formatTooltipIEEE(entry, lang);
       const url = getEntryUrl(entry);
       const num = idx + 1;
-      const venue = entry.journal || entry.booktitle || entry.publisher || '';
+      const rawHowpub = (lang === 'en' && entry.howpublished_en) || entry.howpublished;
+      const venue = entry.journal || entry.booktitle || rawHowpub || entry.publisher || '';
       const venueSuffix = venue ? ` · <em>${venue}</em>` : '';
       const linked = url
         ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`
@@ -339,13 +445,13 @@ function buildBibliographySlides(orderedKeys, bibEntries, footerText, startPageN
         : chunk.length > 14
           ? ' ml-bib-dense'
           : '';
-    const partSuffix = numSlides > 1 ? ` (Teil ${p + 1}/${numSlides})` : '';
+    const partSuffix = numSlides > 1 ? ` (${ui.partWord} ${p + 1}/${numSlides})` : '';
     const pageNum = startPageNum + p;
     slides.push({
       frontmatter: `class: ml-bib-slide${denseClass}`,
       body: [
-        `# Verwendete Quellen${partSuffix}`,
-        '## Klickbare Primärliteratur dieser Vorlesung',
+        `${ui.bibTitle}${partSuffix}`,
+        ui.bibSubtitle,
         '',
         '<div class="ml-body">',
         '<ul class="ml-bib-list">',
@@ -353,7 +459,7 @@ function buildBibliographySlides(orderedKeys, bibEntries, footerText, startPageN
         '</ul>',
         '</div>',
         '',
-        buildSlideFooter(footerText, pageNum, totalPages, lecMeta),
+        buildSlideFooter(footerText, pageNum, totalPages, lecMeta, lang),
       ].join('\n'),
     });
   }
@@ -377,25 +483,57 @@ function pruneUnusedPublicAssets(outDir, deckContent) {
   const assetRe = /\/(figures|diagrams)\/([^)"'\s>?#]+)/g;
   let m;
   while ((m = assetRe.exec(deckContent)) !== null) {
-    referenced[m[1]].add(m[2]);
+    referenced[m[1]].add(m[2].replace(/\\/g, '/'));
   }
-  for (const kind of ['figures', 'diagrams']) {
-    const dir = path.join(outDir, kind);
-    if (!fs.existsSync(dir)) continue;
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.isFile() && !referenced[kind].has(entry.name)) {
-        fs.rmSync(path.join(dir, entry.name), { force: true });
+
+  function walkAndPrune(baseDir, currentDir, allowedSet) {
+    if (!fs.existsSync(currentDir)) return;
+    for (const entry of fs.readdirSync(currentDir, { withFileTypes: true })) {
+      const full = path.join(currentDir, entry.name);
+      if (entry.isDirectory()) {
+        walkAndPrune(baseDir, full, allowedSet);
+        if (fs.existsSync(full) && fs.readdirSync(full).length === 0) {
+          fs.rmSync(full, { recursive: true, force: true });
+        }
+      } else if (entry.isFile()) {
+        const rel = path.relative(baseDir, full).replace(/\\/g, '/');
+        if (!allowedSet.has(rel)) {
+          fs.rmSync(full, { force: true });
+        }
       }
     }
-    if (fs.readdirSync(dir).length === 0) {
+  }
+
+  for (const kind of ['figures', 'diagrams']) {
+    const dir = path.join(outDir, kind);
+    walkAndPrune(dir, dir, referenced[kind]);
+    if (fs.existsSync(dir) && fs.readdirSync(dir).length === 0) {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   }
 }
 
+function readLecturesForLang(lang) {
+  const dir = path.join(ROOT, 'lectures', lang);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.md'))
+    .sort()
+    .map((file) => {
+      const raw = fs.readFileSync(path.join(dir, file), 'utf8');
+      const parsed = matter(raw);
+      return {
+        slug: file.replace(/\.md$/, ''),
+        raw,
+        data: parsed.data,
+        content: parsed.content,
+      };
+    });
+}
+
 // Only execute CLI when invoked directly
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
-  ensureDir(WEB_PUBLIC_SLIDES);
   copyDir(ASSETS_DIAGRAMS, WEB_PUBLIC_DIAGRAMS);
   copyDir(ASSETS_DIAGRAMS, SLIDES_PUBLIC_DIAGRAMS);
   copyDir(ASSETS_FIGURES, WEB_PUBLIC_FIGURES);
@@ -408,95 +546,143 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   }
   copyDir(path.join(ROOT, 'notebooks'), path.join(ROOT, 'web', 'public', 'notebooks'));
 
-  const mdFiles = fs
-    .readdirSync(LECTURES_DIR)
-    .filter((f) => f.endsWith('.md'))
-    .sort();
-
-  const allLectures = mdFiles.map((file) => {
-    const raw = fs.readFileSync(path.join(LECTURES_DIR, file), 'utf8');
-    const parsed = matter(raw);
-    return {
-      slug: file.replace(/\.md$/, ''),
-      raw,
-      data: parsed.data,
-      content: parsed.content,
-    };
-  });
-
   const bibEntries = parseBibTeX(path.join(ROOT, 'references.bib'));
-  const generated = [];
-  for (const lec of allLectures) {
-    if (lec.data.hasSlides === false) continue;
-    const extracted = extractSlides(lec.content);
-    if (extracted.length === 0) continue;
+  const lecturesByLang = {
+    de: readLecturesForLang('de'),
+    en: readLecturesForLang('en'),
+  };
 
-    const { keyToNum, orderedKeys } = collectCitationsInOrder(lec.raw);
-    const bibSlideCount = orderedKeys.length > 0 ? Math.ceil(orderedKeys.length / MAX_BIB_PER_SLIDE) : 0;
-    const totalPages = extracted.length + 2 + bibSlideCount;
-    const totalMinutes = extracted.reduce(
-      (sum, s) => sum + (parseFloat(s.attrs.minutes || '0') || 0),
-      0
+  const allTargets = [];
+
+  for (const lang of langsToRun) {
+    const ui = SLIDE_UI[lang];
+    const allLectures = lecturesByLang[lang];
+    const otherLang = lang === 'en' ? 'de' : 'en';
+    const otherById = new Map(
+      lecturesByLang[otherLang]
+        .filter((l) => l.data.hasSlides !== false && l.data.status === 'ready')
+        .map((l) => [l.data.id, l.slug])
     );
-    const footerText = `Einführung in Machine Learning · Vorlesung ${lec.data.id}: ${lec.data.title}`;
 
-    const coverFrontmatter = [
-      '---',
-      'theme: default',
-      'colorSchema: dark',
-      `title: "Vorlesung ${lec.data.id}: ${lec.data.title}"`,
-      'aspectRatio: 16/9',
-      'canvasWidth: 980',
-      'layout: cover',
-      'fonts:',
-      '  sans: DM Sans',
-      '  mono: JetBrains Mono',
-      'drawings:',
-      '  persist: false',
-      'routerMode: hash',
-      'twoslash: false',
-      'transition: fade',
-      'mdc: true',
-      '---',
-      '',
-      '# Einführung in Machine Learning',
-      `## Vorlesung ${lec.data.id}: ${lec.data.title}`,
-      '',
-      lec.data.subtitle ? `<p class="opacity-85 text-lg mt-2">${lec.data.subtitle}</p>` : '',
-      `<p class="opacity-65 text-base mt-6">WS 26/27 · Dr. Jens Kohl</p>`,
-    ]
-      .filter((l) => l !== '')
-      .join('\n');
+    const webPublicSlidesDir =
+      lang === 'en'
+        ? path.join(ROOT, 'web', 'public', 'en', 'slides')
+        : path.join(ROOT, 'web', 'public', 'slides');
+    ensureDir(webPublicSlidesDir);
 
-    const lecMeta = { id: lec.data.id, title: lec.data.title, slug: lec.slug };
-    const roadmap = buildRoadmapSlide(allLectures, lec.data.id, footerText, totalPages, lecMeta);
-    const bodySlides = extracted.map((s, idx) =>
-      formatSlide(s, footerText, idx + 3, totalPages, keyToNum, bibEntries, lecMeta)
+    if (allLectures.length === 0) {
+      console.log(`[slidev:${lang}] No lecture Markdown files in lectures/${lang}/ yet.`);
+      continue;
+    }
+
+    const generated = [];
+    for (const lec of allLectures) {
+      if (lec.data.hasSlides === false) continue;
+      const extracted = extractSlides(lec.content);
+      if (extracted.length === 0) continue;
+
+      const { keyToNum, orderedKeys } = collectCitationsInOrder(lec.raw);
+      const bibSlideCount = orderedKeys.length > 0 ? Math.ceil(orderedKeys.length / MAX_BIB_PER_SLIDE) : 0;
+      const totalPages = extracted.length + 2 + bibSlideCount;
+      const totalMinutes = extracted.reduce(
+        (sum, s) => sum + (parseFloat(s.attrs.minutes || '0') || 0),
+        0
+      );
+      const footerText = `${ui.courseTitle} · ${ui.lectureWord} ${lec.data.id}: ${lec.data.title}`;
+
+      const coverFrontmatter = [
+        '---',
+        'theme: default',
+        'colorSchema: dark',
+        `title: "${ui.lectureWord} ${lec.data.id}: ${lec.data.title}"`,
+        'aspectRatio: 16/9',
+        'canvasWidth: 980',
+        'layout: cover',
+        'fonts:',
+        '  sans: DM Sans',
+        '  mono: JetBrains Mono',
+        'drawings:',
+        '  persist: false',
+        'routerMode: hash',
+        'twoslash: false',
+        'transition: fade',
+        'mdc: true',
+        '---',
+        '',
+        `# ${ui.courseTitle}`,
+        `## ${ui.lectureWord} ${lec.data.id}: ${lec.data.title}`,
+        '',
+        lec.data.subtitle ? `<p class="opacity-85 text-lg mt-2">${lec.data.subtitle}</p>` : '',
+        `<p class="opacity-65 text-base mt-6">${ui.semester} · Dr. Jens Kohl</p>`,
+      ]
+        .filter((l) => l !== '')
+        .join('\n');
+
+      const otherSlug = otherById.get(lec.data.id);
+      const counterpartSlideUrl = otherSlug
+        ? otherLang === 'en'
+          ? `${basePrefix}/en/slides/${otherSlug}/`
+          : `${basePrefix}/slides/${otherSlug}/`
+        : undefined;
+
+      const lecMeta = {
+        id: lec.data.id,
+        title: lec.data.title,
+        slug: lec.slug,
+        counterpartSlideUrl,
+      };
+      const roadmap = buildRoadmapSlide(allLectures, lec.data.id, footerText, totalPages, lecMeta, lang, lecturesByLang[otherLang]);
+      const bodySlides = extracted.map((s, idx) =>
+        formatSlide(s, footerText, idx + 3, totalPages, keyToNum, bibEntries, lecMeta, lang)
+      );
+      const tailSlides =
+        bibSlideCount > 0
+          ? buildBibliographySlides(
+              orderedKeys,
+              bibEntries,
+              footerText,
+              extracted.length + 3,
+              totalPages,
+              lecMeta,
+              lang
+            )
+          : [];
+
+      const deckContent = joinSlidevSlides(coverFrontmatter, [roadmap, ...bodySlides, ...tailSlides]);
+      const deckFile = lang === 'en' ? `en-${lec.slug}.slides.md` : `${lec.slug}.slides.md`;
+      const deckPath = path.join(SLIDES_DIR, deckFile);
+      fs.writeFileSync(deckPath, deckContent, 'utf8');
+      generated.push({
+        lang,
+        lec,
+        deckPath,
+        relDeck: deckFile,
+        deckContent,
+        totalPages,
+        totalMinutes,
+        webPublicSlidesDir,
+      });
+    }
+
+    console.log(
+      `[slidev:${lang}] Generated ${generated.length} Slidev deck file(s) in slides/.`
     );
-    const tailSlides =
-      bibSlideCount > 0
-        ? buildBibliographySlides(
-            orderedKeys,
-            bibEntries,
-            footerText,
-            extracted.length + 3,
-            totalPages,
-            lecMeta
-          )
-        : [];
 
-    const deckContent = joinSlidevSlides(coverFrontmatter, [roadmap, ...bodySlides, ...tailSlides]);
-    const deckFile = `${lec.slug}.slides.md`;
-    const deckPath = path.join(SLIDES_DIR, deckFile);
-    fs.writeFileSync(deckPath, deckContent, 'utf8');
-    generated.push({ lec, deckPath, relDeck: deckFile, deckContent, totalPages, totalMinutes });
+    const targets = filterArg
+      ? generated.filter(
+          (g) => g.lec.data.id === filterArg || g.lec.slug.startsWith(filterArg)
+        )
+      : generated.filter((g) => g.lec.data.status === 'ready');
+
+    allTargets.push(...targets);
   }
 
-  console.log(
-    `[slidev] Generated ${generated.length} Slidev deck file(s) in slides/.`
-  );
-
   if (mode === 'md-only') {
+    process.exit(0);
+  }
+
+  if (allTargets.length === 0) {
+    console.warn(`[slidev] No matching ready lecture deck found (lang=${langArg}).`);
     process.exit(0);
   }
 
@@ -506,21 +692,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
     process.exit(1);
   }
 
-  const targets = filterArg
-    ? generated.filter(
-        (g) => g.lec.data.id === filterArg || g.lec.slug.startsWith(filterArg)
-      )
-    : generated.filter((g) => g.lec.data.status === 'ready');
-
-  if (targets.length === 0) {
-    console.warn('[slidev] No matching ready lecture deck found.');
-    process.exit(0);
-  }
-
   if (mode === 'dev') {
-    const target = targets[0];
+    const target = allTargets[0];
     console.log(
-      `[slidev] Live Presenter Mode for ${target.lec.slug} (${target.totalPages} slides, ${target.totalMinutes} min)...`
+      `[slidev:${target.lang}] Live Presenter Mode for ${target.lec.slug} (${target.totalPages} slides, ${target.totalMinutes} min)...`
     );
     execFileSync(slidevBin, [target.relDeck, '--open'], {
       cwd: SLIDES_DIR,
@@ -528,8 +703,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
     });
   } else if (mode === 'pdf') {
     ensureDir(SLIDES_PDF_OUT);
-    for (const t of targets) {
-      const outPdf = path.join(SLIDES_PDF_OUT, `${t.lec.slug}.pdf`);
+    for (const t of allTargets) {
+      const pdfName = t.lang === 'en' ? `en-${t.lec.slug}.pdf` : `${t.lec.slug}.pdf`;
+      const outPdf = path.join(SLIDES_PDF_OUT, pdfName);
       execFileSync(slidevBin, ['export', t.relDeck, '--output', outPdf], {
         cwd: SLIDES_DIR,
         stdio: 'inherit',
@@ -538,9 +714,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   } else {
     let builtCount = 0;
     let skippedCount = 0;
-    for (const t of targets) {
-      const outDir = path.join(WEB_PUBLIC_SLIDES, t.lec.slug);
-      const slideBase = `${basePrefix}/slides/${t.lec.slug}/`;
+    for (const t of allTargets) {
+      const outDir = path.join(t.webPublicSlidesDir, t.lec.slug);
+      const slideBase =
+        t.lang === 'en'
+          ? `${basePrefix}/en/slides/${t.lec.slug}/`
+          : `${basePrefix}/slides/${t.lec.slug}/`;
       const hashFile = path.join(outDir, '.deck-hash');
       const deckHash = computeDeckHash(t.deckContent, slideBase);
 
@@ -552,12 +731,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
         fs.readFileSync(hashFile, 'utf8').trim() === deckHash
       ) {
         skippedCount++;
-        console.log(`[slidev] Cached (unchanged): ${t.lec.slug}`);
+        console.log(`[slidev:${t.lang}] Cached (unchanged): ${t.lec.slug}`);
         continue;
       }
 
       console.log(
-        `[slidev] Building ${t.lec.slug} (${t.totalPages} slides, ${t.totalMinutes} min) -> ${outDir}`
+        `[slidev:${t.lang}] Building ${t.lec.slug} (${t.totalPages} slides, ${t.totalMinutes} min) -> ${outDir}`
       );
       fs.rmSync(outDir, { recursive: true, force: true });
       execFileSync(

@@ -162,6 +162,13 @@ html.dark .chapter-prose blockquote {
 }
 
 /* Tables */
+.chapter-prose .table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  margin-block: 1.75rem;
+}
+
 .chapter-prose table {
   width: 100%;
   border-collapse: collapse;
@@ -169,6 +176,10 @@ html.dark .chapter-prose blockquote {
   font-family: var(--font-sans);
   font-size: 0.92rem;
   line-height: 1.55;
+}
+
+.chapter-prose .table-scroll table {
+  margin-block: 0;
 }
 
 .chapter-prose th,

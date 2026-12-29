@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lecture 12: Scalable Agent Architecture (Stages 1–8 + Stage 9 Extension)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --petrol: #0f5c6e;
+    --petrol-bg: #e8f3f6;
+    --orange: #ea580c;
+    --orange-bg: #fff7ed;
+    --teal: #1a7a6d;
+    --teal-bg: #e7f5f2;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.48;
+  }
+  .shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #0f172a;
+    color: #fff;
+  }
+  .step-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .step-pill {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.08);
+    color: #e2e8f0;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .step-pill:hover { background: rgba(255,255,255,0.2); }
+  .step-pill.active {
+    background: var(--orange);
+    border-color: #fdba74;
+    color: #ffffff;
+  }
+  .ctrl-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .ctrl-btn {
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.1);
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .ctrl-btn:hover { background: rgba(255,255,255,0.22); }
+  .ctrl-btn.primary { background: var(--petrol); border-color: #7db8c6; }
+  .ctrl-btn.playing { background: var(--orange); border-color: #fdba74; }
+
+  .stage {
+    padding: 14px 16px 16px;
+  }
+  .img-wrap {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 6px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .img-wrap img {
+    max-width: 100%;
+    height: auto;
+    max-height: 410px;
+    display: block;
+    margin: 0 auto;
+    border-radius: 6px;
+  }
+  .explain-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 600px) { .explain-grid { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #ffffff;
+  }
+  .card.highlight {
+    border-color: #fdba74;
+    background: var(--orange-bg);
+  }
+  .card h4 {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    color: var(--petrol);
+  }
+  .card.highlight h4 { color: var(--orange); }
+  .card ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    font-size: 13px;
+  }
+  .card li { margin-bottom: 5px; }
+  .badge-src {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="toolbar">
+    <div class="step-pills" id="step-pills">
+      <button class="step-pill active" data-step="1">1</button>
+      <button class="step-pill" data-step="2">2</button>
+      <button class="step-pill" data-step="3">3</button>
+      <button class="step-pill" data-step="4">4</button>
+      <button class="step-pill" data-step="5">5</button>
+      <button class="step-pill" data-step="6">6</button>
+      <button class="step-pill" data-step="7">7</button>
+      <button class="step-pill" data-step="8">8</button>
+      <button class="step-pill" data-step="9">9 (Ext.)</button>
+    </div>
+    <div class="ctrl-row">
+      <button class="ctrl-btn" id="btn-prev">◀ Back</button>
+      <button class="ctrl-btn primary" id="btn-next">Next ▶</button>
+      <button class="ctrl-btn" id="btn-play">▶ Auto-Animation</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="img-wrap">
+      <img id="arch-img" src="../../../diagrams/en/12-huyen-step1.drawio.svg" alt="Scalable Architecture Stage 1" />
+    </div>
+    <div class="explain-grid">
+      <div class="card highlight">
+        <h4 id="step-title">Stage 1 / 8: Simplest Architecture</h4>
+        <ul id="step-added"></ul>
+      </div>
+      <div class="card">
+        <h4>Why This Component? (Benefit &amp; Trade-off)</h4>
+        <ul id="step-why"></ul>
+      </div>
+    </div>
+    <div class="badge-src">
+      <span id="step-ref">Adapted from Chip Huyen: "AI Engineering" (2025), Fig. 10-1</span>
+      <span>Orange border = new component added in this stage</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const STEPS = [
+  {
+    n: 1,
+    title: 'Stage 1 / 8: Simplest Architecture (Starting Point)',
+    ref: 'Adapted from Chip Huyen: "AI Engineering" (2025), Fig. 10-1',
+    added: [
+      '<strong>Direct call:</strong> Requests go straight from the user to a Model API (LLM) with no intermediate layer.',
+      'The language model generates plain text and sends it straight back to the user.'
+    ],
+    why: [
+      '<strong>Strength:</strong> Built in minutes as a first prototype.',
+      '<strong>Limit:</strong> Satisfies almost no customer or operator requirement (no fresh knowledge, no safety, no cost control): that is why we expand it step by step!'
+    ]
+  },
+  {
+    n: 2,
+    title: 'Stage 2 / 8: Context Enhancement (Context Construction)',
+    ref: 'Adapted from Chip Huyen: "AI Engineering" (2025), Fig. 10-2',
+    added: [
+      '<strong>Context Construction:</strong> Connects personal or company-specific data (documents, tables, chat history, wiki / vector DB).',
+      '<strong>Read-only Actions &amp; Databases:</strong> Exact search (100% match, e.g. SQL / grep) or semantic search (similarity) plus web search.'
+    ],
+    why: [
+      '<strong>Benefit:</strong> Higher-quality answers, personalization, and fresh knowledge <strong>without retraining the LLM</strong>.',
+      '<strong>Obligation:</strong> Accessing personal data immediately demands privacy safeguards, access permissions, and clean documentation.'
+    ]
+  },
+  {
+    n: 3,
+    title: 'Stage 3 / 8: Input &amp; Output Guardrails (+ Scoring)',
+    ref: 'Adapted from Chip Huyen: "AI Engineering" (2025), Fig. 10-4',
+    added: [
+      '<strong>Input Guardrails:</strong> Prevent exposure of private data (PII anonymization) and block malicious prompts (<em>Prompt Injection</em>).',
+      '<strong>Output Guardrails &amp; Scoring:</strong> Check format, facts, and problematic content; escalate critical cases to a human (<em>Human-in-the-Loop</em>).'
+    ],
+    why: [
+      '<strong>Benefit:</strong> Much higher reliability, compliance, and risk mitigation before and after the model.',
+      '<strong>Trade-off:</strong> Extra checks add slight latency per request.'
+    ]
+  },
+  {
+    n: 4,
+    title: 'Stage 4 / 8: Model Gateway &amp; Model Routing',
+    ref: 'Adapted from Chip Huyen: "AI Engineering" (2025), Fig. 10-7',
+    added: [
+      '<strong>Model Gateway:</strong> Unified interface to multiple models, centralized access control, API-key management, and spend caps.',
+      '<strong>Routing (Intent Classifier):</strong> A small, fast ML/LLM model predicts user intent and selects the right model (or asks for clarification / refuses).'
+    ],
+    why: [
+      '<strong>Benefit:</strong> Simple queries go to fast, cheap models; only hard tasks invoke expensive frontier models.',
+      '<strong>Operations:</strong> Simplifies maintenance, provider switching, and outage failover dramatically.'
+    ]
+  },
+  {
+    n: 5,
+    title: 'Stage 5 / 8: Two-Tier Cache (Response + Retrieval)',
+    ref: 'Adapted from Chip Huyen: "AI Engineering" (2025), Fig. 10-8',
+    added: [
+      '<strong>Response Cache (Entry):</strong> Checks via <em>Exact Caching</em> (identical) or <em>Semantic Caching</em> (similar) whether an answer already exists → immediate return without calling the LLM.',
+      '<strong>Retrieval Cache (Context):</strong> Caches recurring database and search results.'
+    ],
+    why: [
+      '<strong>Benefit:</strong> Slashes latency and token spend (keys &amp; values are not recomputed).',
+      '<strong>Security risk:</strong> Unauthorized reads or missing permission checks in the cache endanger confidentiality and integrity!'
+    ]
+  },
+  {
+    n: 6,
+    title: 'Stage 6 / 8: Agentic Capabilities (Write Actions &amp; ReAct Loop)',
+    ref: 'Adapted from Chip Huyen: "AI Engineering" (2025), Fig. 10-10',
+    added: [
+      '<strong>Write Actions (behind Output Guardrails!):</strong> Permanent environment changes (placing orders, sending emails, DB updates) run only after strict validation.',
+      '<strong>ReAct feedback loop:</strong> Results flow back into Context Construction (<em>Reason → Act → Observe</em>) until the goal or <code>max_steps</code> is reached.'
+    ],
+    why: [
+      '<strong>Benefit:</strong> Agents execute multi-step plans autonomously, self-correct tool errors, and interact with the real environment.',
+      '<strong>Security dividing line:</strong> Read-only actions feed before Input Guardrails; critical Write Actions stay strictly behind Output Guardrails &amp; approval!'
+    ]
+  },
+  {
+    n: 7,
+    title: 'Stage 7 / 8: Monitoring, Logging &amp; Observability',
+    ref: 'Extension following Chip Huyen: "AI Engineering" (2025), Ch. 10',
+    added: [
+      '<strong>Full Logs &amp; Traces (OpenTelemetry):</strong> Record user query, routing choice, tool calls with parameters, model output, and final answer.',
+      '<strong>Aggregated Metrics:</strong> Response length, format/content errors, guardrail violations, conversation drop-offs, and token spend.'
+    ],
+    why: [
+      '<strong>Benefit:</strong> Metrics reveal early <em>that</em> a problem is emerging; detailed logs/traces reveal <em>why</em> for root-cause analysis.',
+      '<strong>Rule of thumb:</strong> Log broadly early on so optimization opportunities and failure modes stay visible.'
+    ]
+  },
+  {
+    n: 8,
+    title: 'Stage 8 / 8: User Feedback &amp; Data Flywheel',
+    ref: 'Extension following Chip Huyen: "AI Engineering" (2025), Ch. 10',
+    added: [
+      '<strong>Explicit Feedback:</strong> Direct ratings (thumbs up/down), written corrections, and complaints.',
+      '<strong>Implicit Feedback:</strong> Behavioral signals (abrupt drop-off, manual model switch, immediate rephrasing of the same prompt).'
+    ],
+    why: [
+      '<strong>Benefit:</strong> Closes the <strong>Data Flywheel</strong>: real failures become new eval test cases and continuously improve prompts, skills, and personalization.',
+      '<strong>Challenge:</strong> Implicit feedback criteria are harder to define, yet yield the largest automated data stream.'
+    ]
+  },
+  {
+    n: 9,
+    title: 'Stage 9 (2025/2026 Extension): Modern Agentic Production',
+    ref: 'Agentic extension to Huyen (2025): Role-Based Access Control / OWASP (2025), Model Context Protocol / Agent2Agent (2024/2025) & Structural Testing (Kohl et al., 2026) · Deep dive in Appendix E2',
+    added: [
+      '<strong>Authentication, Role-Based Access Control &amp; Cache Isolation:</strong> User roles, <em>Least Privilege</em>, and strict tenant isolation right ahead of Context Construction and caches (prevents cross-tenant leaks).',
+      '<strong>Sub-Agents, Progressive Skills &amp; Isolated Tool Sandbox:</strong> Standardized tool access via <em>Model Context Protocol</em> (MCP), agent delegation via <em>Agent2Agent</em> (A2A), and an isolated execution sandbox around <em>Write Actions</em>.',
+      '<strong>Structural Testing &amp; Automated Continuous Integration Evals (<code>pass^k</code>):</strong> Automated test pyramid (unit tests → integration tests with OpenTelemetry traces &amp; mocking → end-to-end evals) as a mandatory release gate.'
+    ],
+    why: [
+      '<strong>Why needed?</strong> Chip Huyen\'s 8 stages (2025 book) cover the core stack; multi-agents, open protocols, and structural CI tests became indispensable production standards in 2025/2026.',
+      '<strong>Deep dive:</strong> Find the complete technical implementation (Cloud vs. vLLM/Ollama, OWASP, test pyramid &amp; OpenTelemetry mapping) in <strong>Appendix E2</strong>!'
+    ]
+  }
+];
+
+const MAX_STEP = STEPS.length;
+let current = 1;
+let timer = null;
+
+function render(stepNum) {
+  current = stepNum;
+  const s = STEPS[stepNum - 1];
+  document.getElementById('arch-img').src = `../../../diagrams/en/12-huyen-step${s.n}.drawio.svg`;
+  document.getElementById('arch-img').alt = s.title;
+  document.getElementById('step-title').innerHTML = s.title;
+  document.getElementById('step-added').innerHTML = s.added.map(x => `<li>${x}</li>`).join('');
+  document.getElementById('step-why').innerHTML = s.why.map(x => `<li>${x}</li>`).join('');
+  document.getElementById('step-ref').textContent = s.ref;
+  document.querySelectorAll('.step-pill').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.step) === stepNum);
+  });
+}
+
+function stopPlay() {
+  if (timer) { clearInterval(timer); timer = null; }
+  const btn = document.getElementById('btn-play');
+  btn.textContent = '▶ Auto-Animation';
+  btn.classList.remove('playing');
+}
+
+document.querySelectorAll('.step-pill').forEach(b => {
+  b.addEventListener('click', () => { stopPlay(); render(Number(b.dataset.step)); });
+});
+document.getElementById('btn-prev').addEventListener('click', () => {
+  stopPlay(); render(current > 1 ? current - 1 : MAX_STEP);
+});
+document.getElementById('btn-next').addEventListener('click', () => {
+  stopPlay(); render(current < MAX_STEP ? current + 1 : 1);
+});
+document.getElementById('btn-play').addEventListener('click', () => {
+  if (timer) { stopPlay(); return; }
+  const btn = document.getElementById('btn-play');
+  btn.textContent = '⏸ Pause';
+  btn.classList.add('playing');
+  if (current === MAX_STEP) render(1);
+  timer = setInterval(() => {
+    if (current < MAX_STEP) render(current + 1);
+    else stopPlay();
+  }, 2400);
+});
+
+render(1);
+</script>
+</body>
+</html>

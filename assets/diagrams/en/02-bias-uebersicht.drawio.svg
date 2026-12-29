@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 310" width="1020" height="310" role="img" aria-labelledby="tb db">
+  <title id="tb">Overview: Six Systematic Data and Analysis Pitfalls (Biases)</title>
+  <desc id="db">Visual overview of Survivorship Bias, Selection Bias, Confounding/Spurious Correlation, Simpson's Paradox, Confirmation Bias/p-Hacking, and Measurement Bias.</desc>
+  <style>
+    .bg { fill: #171a1d; }
+    .hdr { font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #ffffff; }
+    .c1 { fill: #1d262f; stroke: #4a9ec2; stroke-width: 1.6; rx: 10; }
+    .c2 { fill: #1a2c29; stroke: #5fa89b; stroke-width: 1.6; rx: 10; }
+    .tag1 { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; fill: #84c5e2; }
+    .tag2 { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; fill: #8ad4c6; }
+    .t { font-family: 'DM Sans', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+    .s { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11px; fill: #c1cfd9; }
+    .ex { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10.5px; fill: #9ecce0; font-style: italic; }
+  </style>
+  <rect width="1020" height="310" rx="14" class="bg"/>
+  <text x="24" y="32" class="hdr">Systematic Data and Analysis Pitfalls (Bias Overview)</text>
+
+  <!-- Row 1: Data Collection -->
+  <rect x="24" y="50" width="310" height="114" class="c1"/>
+  <text x="40" y="70" class="tag1">1 · DATA COLLECTION</text>
+  <text x="40" y="90" class="t">Survivorship Bias</text>
+  <text x="40" y="109" class="s">Only "survivors" enter the dataset;</text>
+  <text x="40" y="124" class="s">failed cases remain invisible.</text>
+  <text x="40" y="146" class="ex">Ex.: Bombers (Wald 1943), successful startups</text>
+
+  <rect x="355" y="50" width="310" height="114" class="c1"/>
+  <text x="371" y="70" class="tag1">2 · SAMPLING</text>
+  <text x="371" y="90" class="t">Selection Bias</text>
+  <text x="371" y="109" class="s">Sample does not represent the target</text>
+  <text x="371" y="124" class="s">population accurately (self-selection).</text>
+  <text x="371" y="146" class="ex">Ex.: Online reviews (only extremes respond)</text>
+
+  <rect x="686" y="50" width="310" height="114" class="c1"/>
+  <text x="702" y="70" class="tag1">3 · MEASUREMENT</text>
+  <text x="702" y="90" class="t">Measurement &amp; Reporting Bias</text>
+  <text x="702" y="109" class="s">Instruments, survey questions, or self-reports</text>
+  <text x="702" y="124" class="s">systematically distort recorded values.</text>
+  <text x="702" y="146" class="ex">Ex.: Socially desirable survey answers</text>
+
+  <!-- Row 2: Analysis & Interpretation -->
+  <rect x="24" y="180" width="310" height="114" class="c2"/>
+  <text x="40" y="200" class="tag2">4 · CAUSALITY</text>
+  <text x="40" y="220" class="t">Confounding &amp; Spurious Corr.</text>
+  <text x="40" y="239" class="s">Hidden third variable drives both quantities,</text>
+  <text x="40" y="254" class="s">or two trends move together by chance.</text>
+  <text x="40" y="276" class="ex">Ex.: Temp. → ice cream &amp; swimming; cheese vs. sheets</text>
+
+  <rect x="355" y="180" width="310" height="114" class="c2"/>
+  <text x="371" y="200" class="tag2">5 · AGGREGATION</text>
+  <text x="371" y="220" class="t">Simpson's Paradox</text>
+  <text x="371" y="239" class="s">The overall average shows the opposite</text>
+  <text x="371" y="254" class="s">of the individual subgroups.</text>
+  <text x="371" y="276" class="ex">Ex.: UC Berkeley admissions by department (1975)</text>
+
+  <rect x="686" y="180" width="310" height="114" class="c2"/>
+  <text x="702" y="200" class="tag2">6 · ANALYSIS</text>
+  <text x="702" y="220" class="t">Confirmation Bias &amp; p-Hacking</text>
+  <text x="702" y="239" class="s">Filtering and testing repeatedly until your</text>
+  <text x="702" y="254" class="s">prior belief looks "statistically significant."</text>
+  <text x="702" y="276" class="ex">Countermeasure: Define hypotheses upfront!</text>
+</svg>

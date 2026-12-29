@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 445" width="1040" height="445" role="img" aria-label="Live Demo Case Study I (Part 2): Query with answers/, Lint health check, and visual wiki graph">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="445" rx="12" fill="#ffffff"/>
+  <text x="520" y="26.0" font-size="16.2" font-weight="700" fill="#0f172a" text-anchor="middle">Demo Case Study I (2/2): Query (--save-answer), Lint &amp; Visual Wiki Graph</text>
+  <rect x="18" y="46" width="504" height="182" rx="12" fill="#0f172a" stroke="#0f5c6e" stroke-width="1.8"/>
+  <rect x="18" y="46" width="504" height="30" rx="12" fill="#0f5c6e" stroke="#0f5c6e" stroke-width="0"/>
+  <rect x="18" y="64" width="504" height="12" rx="0" fill="#0f5c6e" stroke="#0f5c6e" stroke-width="0"/>
+  <text x="34" y="66.0" font-size="12.0" font-weight="700" fill="#ffffff" text-anchor="start">1. QUERY: Agentic Search Without Vector DB (--save-answer)</text>
+  <text x="32" y="98.0" font-size="11.4" font-weight="700" fill="#7dd3fc" text-anchor="start" class="mono">$ uv run agent.py query "Why does ReAct cut hallucinations?"</text>
+  <text x="32" y="122.5" font-size="11.4" font-weight="500" fill="#fde68a" text-anchor="start" class="mono">[1] read_file('wiki/index.md') -&gt; only 18-line catalog!</text>
+  <text x="32" y="147.0" font-size="11.4" font-weight="500" fill="#fde68a" text-anchor="start" class="mono">[2] Follows [[halluzinationen]] &amp; [[react-loop]] (no chunking)</text>
+  <text x="32" y="171.5" font-size="11.4" font-weight="600" fill="#86efac" text-anchor="start" class="mono">[3] Saves synthesis to wiki/answers/react-halluzinationen.md</text>
+  <text x="32" y="196.0" font-size="11.4" font-weight="700" fill="#4ade80" text-anchor="start" class="mono">-&gt; Compounding Knowledge: Strong answers grow the wiki!</text>
+  <rect x="18" y="240" width="504" height="188" rx="12" fill="#0f172a" stroke="#b8732a" stroke-width="1.8"/>
+  <rect x="18" y="240" width="504" height="30" rx="12" fill="#b8732a" stroke="#b8732a" stroke-width="0"/>
+  <rect x="18" y="258" width="504" height="12" rx="0" fill="#b8732a" stroke="#b8732a" stroke-width="0"/>
+  <text x="34" y="260.0" font-size="12.0" font-weight="700" fill="#ffffff" text-anchor="start">2. LINT: Health, Conflict &amp; Graph Audit</text>
+  <text x="32" y="291.0" font-size="11.4" font-weight="700" fill="#7dd3fc" text-anchor="start" class="mono">$ uv run agent.py lint</text>
+  <text x="32" y="312.8" font-size="11.4" font-weight="600" fill="#fde68a" text-anchor="start" class="mono">[check_wiki_graph] 6 pages | 1 broken link | 1 orphan</text>
+  <text x="32" y="334.6" font-size="11.4" font-weight="700" fill="#f87171" text-anchor="start" class="mono">! BROKEN:  [[mata-v-avianca]] (referenced, file missing)</text>
+  <text x="32" y="356.4" font-size="11.4" font-weight="700" fill="#fbbf24" text-anchor="start" class="mono">! ORPHAN:  wiki/concepts/prompt-chaining.md (0 Backlinks)</text>
+  <text x="32" y="378.2" font-size="11.4" font-weight="600" fill="#fcd34d" text-anchor="start" class="mono">~ CONFLICT in halluzinationen.md (## Contradictions):</text>
+  <text x="32" y="400.0" font-size="11.4" font-weight="500" fill="#e2e8f0" text-anchor="start" class="mono">  2023 ("T=0 suffices") vs. Kalai 2025 ("T=0 not enough")</text>
+  <rect x="540" y="46" width="482" height="382" rx="12" fill="#ffffff" stroke="#1a7a6d" stroke-width="2.0"/>
+  <rect x="540" y="46" width="482" height="32" rx="12" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
+  <rect x="540" y="66" width="482" height="12" rx="0" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="0"/>
+  <text x="558" y="67.0" font-size="12.2" font-weight="700" fill="#ffffff" text-anchor="start">3. Visual Wiki Graph (Open wiki/ Directly in Obsidian)</text>
+  <line x1="612" y1="134" x2="774" y2="184" stroke="#7db8c6" stroke-width="2.2"/>
+  <line x1="612" y1="234" x2="774" y2="184" stroke="#7db8c6" stroke-width="2.2"/>
+  <line x1="612" y1="234" x2="774" y2="276" stroke="#7db8c6" stroke-width="2.2"/>
+  <line x1="774" y1="184" x2="774" y2="276" stroke="#1a7a6d" stroke-width="2.4"/>
+  <line x1="774" y1="184" x2="944" y2="134" stroke="#7ac2b6" stroke-width="2.0"/>
+  <line x1="774" y1="276" x2="944" y2="234" stroke="#5b4b8a" stroke-width="2.2"/>
+  <line x1="774" y1="184" x2="944" y2="234" stroke="#5b4b8a" stroke-width="2.2"/>
+  <line x1="728" y1="198" x2="636" y2="321" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <rect x="555.0" y="119.0" width="114" height="30" rx="15" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.1"/>
+  <text x="612" y="138.0" font-size="10.8" font-weight="700" fill="#0f5c6e" text-anchor="middle">kalai2025</text>
+  <text x="612" y="162.0" font-size="9.8" font-weight="600" fill="#475569" text-anchor="middle">sources/</text>
+  <rect x="551.0" y="219.0" width="122" height="30" rx="15" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.1"/>
+  <text x="612" y="238.0" font-size="10.8" font-weight="700" fill="#0f5c6e" text-anchor="middle">yao2022_react</text>
+  <text x="612" y="262.0" font-size="9.8" font-weight="600" fill="#475569" text-anchor="middle">sources/</text>
+  <rect x="708.0" y="169.0" width="132" height="30" rx="15" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="2.1"/>
+  <text x="774" y="188.0" font-size="10.8" font-weight="700" fill="#1a7a6d" text-anchor="middle">halluzinationen</text>
+  <text x="774" y="212.0" font-size="9.8" font-weight="600" fill="#475569" text-anchor="middle">concepts/</text>
+  <rect x="717.0" y="261.0" width="114" height="30" rx="15" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="2.1"/>
+  <text x="774" y="280.0" font-size="10.8" font-weight="700" fill="#1a7a6d" text-anchor="middle">react-loop</text>
+  <text x="774" y="304.0" font-size="9.8" font-weight="600" fill="#475569" text-anchor="middle">concepts/</text>
+  <rect x="889.0" y="119.0" width="110" height="30" rx="15" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="2.1"/>
+  <text x="944" y="138.0" font-size="10.8" font-weight="700" fill="#1a7a6d" text-anchor="middle">grounding</text>
+  <text x="944" y="162.0" font-size="9.8" font-weight="600" fill="#475569" text-anchor="middle">concepts/</text>
+  <rect x="883.0" y="219.0" width="122" height="30" rx="15" fill="#f2effa" stroke="#5b4b8a" stroke-width="2.1"/>
+  <text x="944" y="238.0" font-size="10.8" font-weight="700" fill="#5b4b8a" text-anchor="middle">react-answer</text>
+  <text x="944" y="262.0" font-size="9.8" font-weight="600" fill="#475569" text-anchor="middle">answers/</text>
+  <rect x="566.0" y="321.0" width="140" height="30" rx="15" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.1" stroke-dasharray="4,3"/>
+  <text x="636" y="340.0" font-size="10.8" font-weight="700" fill="#b91c1c" text-anchor="middle">mata-v-avianca?</text>
+  <text x="636" y="364.0" font-size="9.8" font-weight="600" fill="#475569" text-anchor="middle">BROKEN</text>
+  <rect x="856.0" y="321.0" width="140" height="30" rx="15" fill="#fdf3e7" stroke="#b8732a" stroke-width="2.1" stroke-dasharray="4,3"/>
+  <text x="926" y="340.0" font-size="10.8" font-weight="700" fill="#b8732a" text-anchor="middle">prompt-chaining</text>
+  <text x="926" y="364.0" font-size="9.8" font-weight="600" fill="#475569" text-anchor="middle">ORPHAN</text>
+  <rect x="708" y="122" width="132" height="20" rx="10.0" fill="#b8732a"/>
+  <text x="774.0" y="135.5" font-size="10.0" font-weight="700" fill="#ffffff" text-anchor="middle">[!] ## Contradictions</text>
+  <line x1="774" y1="142" x2="774" y2="167" stroke="#b8732a" stroke-width="1.6" stroke-dasharray="3,2"/>
+  <rect x="554" y="384" width="454" height="32" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="781" y="405.0" font-size="10.8" font-weight="600" fill="#0f172a" text-anchor="middle">● sources/ (Petrol) · ● concepts/ (Teal) · ● answers/ (Violet) · ◌ Lint Finding</text>
+</svg>

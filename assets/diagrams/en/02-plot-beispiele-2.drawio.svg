@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 285" width="980" height="285" role="img" aria-labelledby="tp2 dp2">
+  <title id="tp2">Example Plots II: Scatter Plot and Correlation Heatmap</title>
+  <desc id="dp2">Left: a scatter plot for spotting relationships and clusters between two variables; right: a correlation heatmap for many variables at once.</desc>
+  <style>
+    .bg { fill: #171a1d; }
+    .box { fill: #1d2228; stroke: #36424d; stroke-width: 1.5; rx: 10; }
+    .hdr { font-family: 'DM Sans', system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #ffffff; }
+    .tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; fill: #84c5e2; }
+    .tag2 { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; fill: #8ad4c6; }
+    .s { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11px; fill: #c1cfd9; }
+    .ax { font-family: 'DM Sans', system-ui, sans-serif; font-size: 9.5px; fill: #8e9ba8; }
+    .hm { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; fill: #ffffff; }
+  </style>
+  <rect width="980" height="285" rx="14" class="bg"/>
+
+  <!-- Left: Scatterplot -->
+  <rect x="20" y="18" width="460" height="248" class="box"/>
+  <text x="38" y="40" class="tag">2 NUMERICAL VARIABLES · SCATTER PLOT</text>
+  <text x="38" y="60" class="hdr">Relationships, Nonlinearity &amp; Outliers</text>
+  <line x1="60" y1="196" x2="450" y2="196" stroke="#4a5866" stroke-width="1.2"/>
+  <line x1="60" y1="74" x2="60" y2="196" stroke="#4a5866" stroke-width="1.2"/>
+  <line x1="78" y1="184" x2="424" y2="86" stroke="#4a9ec2" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="95" cy="176" r="4.5" fill="#5fa89b"/><circle cx="122" cy="166" r="4.5" fill="#5fa89b"/>
+  <circle cx="148" cy="169" r="4.5" fill="#5fa89b"/><circle cx="176" cy="151" r="4.5" fill="#5fa89b"/>
+  <circle cx="204" cy="144" r="4.5" fill="#5fa89b"/><circle cx="232" cy="149" r="4.5" fill="#5fa89b"/>
+  <circle cx="262" cy="128" r="4.5" fill="#5fa89b"/><circle cx="295" cy="120" r="4.5" fill="#5fa89b"/>
+  <circle cx="328" cy="116" r="4.5" fill="#5fa89b"/><circle cx="364" cy="101" r="4.5" fill="#5fa89b"/>
+  <circle cx="398" cy="96" r="4.5" fill="#5fa89b"/><circle cx="145" cy="96" r="5" fill="#b8732a"/>
+  <text x="157" y="99" class="ax" style="fill:#e8a85c;">Outlier</text>
+  <text x="255" y="212" text-anchor="middle" class="ax">Feature X (e.g., study hours / energy)</text>
+  <text x="38" y="236" class="s"><tspan font-weight="700" fill="#ffffff">Use for:</tspan> Check relationships between two numerical columns.</text>
+  <text x="38" y="253" class="s"><tspan font-weight="700" fill="#ffffff">What you see:</tspan> Trend direction, curves, clusters &amp; individual outliers.</text>
+
+  <!-- Right: Correlation Heatmap -->
+  <rect x="500" y="18" width="460" height="248" class="box"/>
+  <text x="518" y="40" class="tag2">MANY VARIABLES · CORRELATION HEATMAP</text>
+  <text x="518" y="60" class="hdr">All Pairwise Relationships at a Glance</text>
+  <!-- 3x3 heatmap -->
+  <rect x="615" y="76" width="84" height="36" fill="#2c5f76" stroke="#171a1d" stroke-width="2"/><text x="657" y="99" text-anchor="middle" class="hm">1.00</text>
+  <rect x="699" y="76" width="84" height="36" fill="#2c7a6b" stroke="#171a1d" stroke-width="2"/><text x="741" y="99" text-anchor="middle" class="hm">+0.76</text>
+  <rect x="783" y="76" width="84" height="36" fill="#242c33" stroke="#171a1d" stroke-width="2"/><text x="825" y="99" text-anchor="middle" class="hm">−0.09</text>
+
+  <rect x="615" y="112" width="84" height="36" fill="#2c7a6b" stroke="#171a1d" stroke-width="2"/><text x="657" y="135" text-anchor="middle" class="hm">+0.76</text>
+  <rect x="699" y="112" width="84" height="36" fill="#2c5f76" stroke="#171a1d" stroke-width="2"/><text x="741" y="135" text-anchor="middle" class="hm">1.00</text>
+  <rect x="783" y="112" width="84" height="36" fill="#473a2c" stroke="#171a1d" stroke-width="2"/><text x="825" y="135" text-anchor="middle" class="hm">−0.52</text>
+
+  <rect x="615" y="148" width="84" height="36" fill="#242c33" stroke="#171a1d" stroke-width="2"/><text x="657" y="171" text-anchor="middle" class="hm">−0.09</text>
+  <rect x="699" y="148" width="84" height="36" fill="#473a2c" stroke="#171a1d" stroke-width="2"/><text x="741" y="171" text-anchor="middle" class="hm">−0.52</text>
+  <rect x="783" y="148" width="84" height="36" fill="#2c5f76" stroke="#171a1d" stroke-width="2"/><text x="825" y="171" text-anchor="middle" class="hm">1.00</text>
+
+  <text x="608" y="99" text-anchor="end" class="ax">Energy</text>
+  <text x="608" y="135" text-anchor="end" class="ax">Loudness</text>
+  <text x="608" y="171" text-anchor="end" class="ax">Acoustic</text>
+  <text x="657" y="200" text-anchor="middle" class="ax">Energy</text>
+  <text x="741" y="200" text-anchor="middle" class="ax">Loudness</text>
+  <text x="825" y="200" text-anchor="middle" class="ax">Acoustic</text>
+
+  <text x="518" y="236" class="s"><tspan font-weight="700" fill="#ffffff">Use for:</tspan> Overview of linear relationships across many columns.</text>
+  <text x="518" y="253" class="s"><tspan font-weight="700" fill="#ffffff">What you see:</tspan> Strong correlations &amp; redundant features (r near ±1).</text>
+</svg>

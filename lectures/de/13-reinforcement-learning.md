@@ -1421,5 +1421,5 @@ Runder Schlußakkord für die gesamte Vorlesungsreihe; danach folgen automatisch
 - **Kostenlose Vertiefungskurse & Projekt-Inspirationen:**
   - [OpenAI Spinning Up in Deep RL](https://spinningup.openai.com/) (klare Erklärungen & sauberer Code zu PPO, SAC, TD3).
   - [Hugging Face Deep RL Course](https://huggingface.co/learn/deep-rl-course/unit0/introduction) (interaktiver Open-Source-Kurs).
-  - [David Silver: Introduction to Reinforcement Learning (UCL)](https://davidstarsilver.wordpress.com/teaching/) & [Sutton & Barto (2. Aufl., freies PDF)](https://incompleteideas.net/book/the-book-2nd.html).
+  - [David Silver: Introduction to Reinforcement Learning (UCL)](https://davidstarsilver.wordpress.com/teaching/) & [Sutton & Barto (2. Aufl., freies PDF)](http://incompleteideas.net/book/the-book-2nd.html).
   - [Best-of ML Python (`github.com/lukasmasuch/best-of-ml-python`)](https://github.com/lukasmasuch/best-of-ml-python): kuratierte Projekt- und Bibliotheks-Sammlung für eigene Vorhaben nach dem Kurs.

@@ -1,10 +1,9 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { COURSE } from '../course.config';
-import { getStrings } from '../i18n/de';
+import { chapterUrl, donateUrl, getStrings, glossaryUrl } from '../i18n';
 
 export const GET: APIRoute = async () => {
-  const t = getStrings(COURSE.language);
+  const t = getStrings('de');
   const lectures = (await getCollection('lectures')).sort(
     (a, b) => a.data.order - b.data.order
   );
@@ -23,24 +22,24 @@ export const GET: APIRoute = async () => {
         title: l.data.title,
         subtitle: l.data.subtitle || '',
         leitfrage: l.data.leitfrage,
-        href: `${base}/${l.id}/`,
+        href: chapterUrl(base, 'de', l.id),
         body: plainBody,
       };
     }),
     {
       id: 'AZ',
       title: t.glossary.title,
-      subtitle: 'Durchsuchbares DE ↔ EN Fachbegriffs-Glossar',
+      subtitle: t.search.glossarySubtitle,
       leitfrage: t.glossary.subtitle,
-      href: `${base}/glossar/`,
+      href: glossaryUrl(base, 'de'),
       body: 'glossar fachbegriffe deutsch englisch lexikon definitionen übersetzung',
     },
     {
       id: '✦',
       title: t.donate.title,
-      subtitle: 'Wall of Good & Pay It Forward',
+      subtitle: t.search.donateSubtitle,
       leitfrage: t.donate.subtitle,
-      href: `${base}/spenden/`,
+      href: donateUrl(base, 'de'),
       body: 'spenden charity wall of good open source kostenlos bildung kinderhilfe',
     },
   ];

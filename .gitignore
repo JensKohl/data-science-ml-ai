@@ -27,6 +27,7 @@ slides/dist/
 web/dist/
 web/.astro/
 web/public/slides/
+web/public/en/slides/
 web/public/diagrams/
 web/public/figures/
 web/public/notebooks/

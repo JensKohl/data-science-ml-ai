@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 336" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="920" height="336" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="460" y="22" text-anchor="middle" font-size="13.1" font-weight="700" fill="#1e293b">Technical Architecture in Detail (2/2): EfficientNet-B0 &amp; MobileNetV2 Bottleneck (MBConv)</text>
+
+  <!-- ==================== TOP HALF: EFFICIENTNET-B0 PIPELINE ==================== -->
+  <rect x="14" y="33" width="892" height="126" rx="9" fill="#eef4f8" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="26" y="51" font-size="9.9" font-weight="700" fill="#1f485b">a) EfficientNet-B0: 7 MBConv stages · 5.3M parameters (20.5 MB, 77.7% Top-1)</text>
+  <text x="894" y="51" text-anchor="end" font-size="8.7" font-weight="700" fill="#2c7a6b">Compound Scaling: Depth × Width × Resolution</text>
+
+  <!-- Input + Stem -->
+  <rect x="24" y="63" width="86" height="82" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.3"/>
+  <text x="67" y="80" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">Input &amp; Stem</text>
+  <text x="67" y="94" text-anchor="middle" font-size="7.9" fill="#334155">224×224×3</text>
+  <text x="67" y="108" text-anchor="middle" font-size="7.9" font-weight="700" fill="#2c5f76">Conv 3×3 (s=2)</text>
+  <text x="67" y="122" text-anchor="middle" font-size="7.7" fill="#475569">+ BN + SiLU</text>
+  <text x="67" y="136" text-anchor="middle" font-size="7.9" font-weight="700" fill="#1e293b">112×112×32</text>
+
+  <line x1="110" y1="104" x2="119" y2="104" stroke="#2c5f76" stroke-width="1.5"/>
+  <polygon points="123,104 117,100.5 117,107.5" fill="#2c5f76"/>
+
+  <!-- Block 1 & 2 -->
+  <rect x="125" y="63" width="122" height="82" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.3"/>
+  <text x="186" y="80" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f485b">Block 1 &amp; Block 2</text>
+  <text x="186" y="95" text-anchor="middle" font-size="7.8" fill="#334155">B1: 1× MBConv1 (3×3, 16)</text>
+  <text x="186" y="109" text-anchor="middle" font-size="7.8" fill="#334155">B2: 2× MBConv6 (3×3, 24)</text>
+  <text x="186" y="123" text-anchor="middle" font-size="7.5" fill="#64748b">Edges &amp; fine contours</text>
+  <text x="186" y="136" text-anchor="middle" font-size="7.9" font-weight="700" fill="#1e293b">→ 56×56×24</text>
+
+  <line x1="247" y1="104" x2="256" y2="104" stroke="#2c5f76" stroke-width="1.5"/>
+  <polygon points="260,104 254,100.5 254,107.5" fill="#2c5f76"/>
+
+  <!-- Block 3 & 4 -->
+  <rect x="262" y="63" width="132" height="82" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.3"/>
+  <text x="328" y="80" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f485b">Block 3 &amp; Block 4</text>
+  <text x="328" y="95" text-anchor="middle" font-size="7.8" fill="#334155">B3: 2× MBConv6 (5×5, 40)</text>
+  <text x="328" y="109" text-anchor="middle" font-size="7.8" fill="#334155">B4: 3× MBConv6 (3×3, 80)</text>
+  <text x="328" y="123" text-anchor="middle" font-size="7.5" fill="#64748b">Wider 5×5 receptive field</text>
+  <text x="328" y="136" text-anchor="middle" font-size="7.9" font-weight="700" fill="#1e293b">28×28 → 14×14×80</text>
+
+  <line x1="394" y1="104" x2="403" y2="104" stroke="#2c5f76" stroke-width="1.5"/>
+  <polygon points="407,104 401,100.5 401,107.5" fill="#2c5f76"/>
+
+  <!-- Block 5 -->
+  <rect x="409" y="63" width="124" height="82" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.3"/>
+  <text x="471" y="80" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f485b">Block 5</text>
+  <text x="471" y="95" text-anchor="middle" font-size="7.8" fill="#334155">3× MBConv6 (5×5, 112)</text>
+  <text x="471" y="109" text-anchor="middle" font-size="7.8" fill="#334155">Stride 1 + Skip paths</text>
+  <text x="471" y="123" text-anchor="middle" font-size="7.5" fill="#64748b">Textures &amp; cell shapes</text>
+  <text x="471" y="136" text-anchor="middle" font-size="7.9" font-weight="700" fill="#1e293b">→ 14×14×112</text>
+
+  <line x1="533" y1="104" x2="542" y2="104" stroke="#2c5f76" stroke-width="1.5"/>
+  <polygon points="546,104 540,100.5 540,107.5" fill="#2c5f76"/>
+
+  <!-- Block 6 & 7 -->
+  <rect x="548" y="63" width="150" height="82" rx="6" fill="#fdf6e7" stroke="#c08b2c" stroke-width="1.5"/>
+  <text x="623" y="80" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7c5612">Blocks 6 &amp; 7 (Fine-Tuning!)</text>
+  <text x="623" y="95" text-anchor="middle" font-size="7.8" fill="#334155">B6: 4× MBConv6 (5×5, 192)</text>
+  <text x="623" y="109" text-anchor="middle" font-size="7.8" fill="#334155">B7: 1× MBConv6 (3×3, 320)</text>
+  <text x="623" y="123" text-anchor="middle" font-size="7.5" fill="#7c5612">Unfrozen in Phase 2!</text>
+  <text x="623" y="136" text-anchor="middle" font-size="7.9" font-weight="700" fill="#1e293b">→ 7×7×320</text>
+
+  <line x1="698" y1="104" x2="708" y2="104" stroke="#2c7a6b" stroke-width="1.7"/>
+  <polygon points="713,104 706,100.5 706,107.5" fill="#2c7a6b"/>
+
+  <!-- Head -->
+  <rect x="715" y="63" width="179" height="82" rx="6" fill="#e1f2ec" stroke="#2c7a6b" stroke-width="1.6"/>
+  <text x="804" y="80" text-anchor="middle" font-size="8.7" font-weight="700" fill="#164e43">1×1 Mix &amp; GAP Head</text>
+  <text x="804" y="95" text-anchor="middle" font-size="7.9" fill="#1e293b">Conv 1×1 (320 → 1,280)</text>
+  <text x="804" y="109" text-anchor="middle" font-size="7.9" fill="#1e293b">Global Avg Pool (→ 1,280)</text>
+  <text x="804" y="123" text-anchor="middle" font-size="8.0" font-weight="700" fill="#164e43">Dropout → Linear(1280, K)</text>
+  <text x="804" y="137" text-anchor="middle" font-size="7.7" fill="#2c7a6b">Phase 1: only 2,562 weights!</text>
+
+  <!-- ==================== BOTTOM HALF: ZOOM INTO MBCONV / MOBILENETV2 BLOCK ==================== -->
+  <rect x="14" y="169" width="892" height="155" rx="9" fill="#f3f8f6" stroke="#2c7a6b" stroke-width="1.6"/>
+  <text x="26" y="188" font-size="10.2" font-weight="700" fill="#174c41">b) Inside an MBConv6 / Inverted Residual Block (core of MobileNetV2 [3.5M] &amp; EfficientNet):</text>
+
+  <!-- Skip arc across the whole MBConv block -->
+  <path d="M 72 226 Q 450 186 828 226" fill="none" stroke="#1c6b5a" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <polygon points="831,227 823,222 825,229" fill="#1c6b5a"/>
+  <text x="450" y="203" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1c6b5a">Direct Skip Connection y = F(x) + x between narrow ends (when Stride = 1 and C_in = C_out)</text>
+
+  <!-- Narrow Input -->
+  <rect x="26" y="228" width="96" height="68" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="74" y="247" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1e293b">Narrow Input</text>
+  <text x="74" y="263" text-anchor="middle" font-size="8.3" font-weight="700" fill="#2c5f76">H × W × C</text>
+  <text x="74" y="279" text-anchor="middle" font-size="7.6" fill="#64748b">(e.g. C = 40)</text>
+
+  <line x1="122" y1="262" x2="138" y2="262" stroke="#2c5f76" stroke-width="1.7"/>
+  <polygon points="143,262 136,258.5 136,265.5" fill="#2c5f76"/>
+
+  <!-- Step 1: 1x1 Expansion -->
+  <rect x="145" y="222" width="166" height="80" rx="7" fill="#e4eff7" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="228" y="240" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1f485b">1. Expansion Conv (1×1)</text>
+  <text x="228" y="255" text-anchor="middle" font-size="7.9" fill="#334155">Widens channels internally ×6</text>
+  <text x="228" y="269" text-anchor="middle" font-size="8.1" font-weight="700" fill="#1e293b">C → 6·C (e.g. 40 → 240)</text>
+  <text x="228" y="285" text-anchor="middle" font-size="7.6" fill="#475569">+ BatchNorm + ReLU6 / SiLU</text>
+
+  <line x1="311" y1="262" x2="327" y2="262" stroke="#2c5f76" stroke-width="1.7"/>
+  <polygon points="332,262 325,258.5 325,265.5" fill="#2c5f76"/>
+
+  <!-- Step 2: Depthwise Conv -->
+  <rect x="334" y="222" width="186" height="80" rx="7" fill="#dff2ec" stroke="#1c6b5a" stroke-width="1.7"/>
+  <text x="427" y="240" text-anchor="middle" font-size="8.8" font-weight="700" fill="#134238">2. Depthwise Conv (3×3 / 5×5)</text>
+  <text x="427" y="255" text-anchor="middle" font-size="7.8" fill="#1e293b">Filters each of 240 channels ALONE</text>
+  <text x="427" y="269" text-anchor="middle" font-size="8.0" font-weight="700" fill="#134238">(groups = 6·C instead of full mix!)</text>
+  <text x="427" y="285" text-anchor="middle" font-size="7.7" font-weight="700" fill="#1c6b5a">Saves ~8× to 9× compute ops!</text>
+
+  <line x1="520" y1="262" x2="536" y2="262" stroke="#1c6b5a" stroke-width="1.7"/>
+  <polygon points="541,262 534,258.5 534,265.5" fill="#1c6b5a"/>
+
+  <!-- Step 3: Squeeze & Excitation -->
+  <rect x="543" y="228" width="118" height="68" rx="6" fill="#fcf5e8" stroke="#b88428" stroke-width="1.4"/>
+  <text x="602" y="246" text-anchor="middle" font-size="8.2" font-weight="700" fill="#7a5310">3. Channel Weighting</text>
+  <text x="602" y="260" text-anchor="middle" font-size="7.7" fill="#334155">Squeeze &amp; Excitation</text>
+  <text x="602" y="273" text-anchor="middle" font-size="7.5" fill="#64748b">(EfficientNet only:</text>
+  <text x="602" y="285" text-anchor="middle" font-size="7.5" fill="#64748b">boosts key channels)</text>
+
+  <line x1="661" y1="262" x2="677" y2="262" stroke="#2c5f76" stroke-width="1.7"/>
+  <polygon points="682,262 675,258.5 675,265.5" fill="#2c5f76"/>
+
+  <!-- Step 4: 1x1 Linear Projection + Add -->
+  <rect x="684" y="222" width="208" height="80" rx="7" fill="#e4eff7" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="788" y="240" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1f485b">4. Linear Projection (1×1) + Skip</text>
+  <text x="788" y="255" text-anchor="middle" font-size="7.9" fill="#334155">Compresses back to narrow C</text>
+  <text x="788" y="269" text-anchor="middle" font-size="8.1" font-weight="700" fill="#1e293b">6·C → C (NO ReLU, zero loss!)</text>
+  <text x="788" y="285" text-anchor="middle" font-size="7.7" font-weight="700" fill="#1c6b5a">+ Add with narrow input x</text>
+
+  <text x="460" y="316" text-anchor="middle" font-size="8.2" fill="#334155"><tspan font-weight="700" fill="#174c41">Why "Inverted Bottleneck"?</tspan> Classic ResNet narrows inside (<tspan font-weight="700">wide → narrow → wide</tspan>); MobileNetV2 &amp; EfficientNet widen inside (<tspan font-weight="700">narrow → wide + lean Depthwise Conv → narrow</tspan>).</text>
+</svg>

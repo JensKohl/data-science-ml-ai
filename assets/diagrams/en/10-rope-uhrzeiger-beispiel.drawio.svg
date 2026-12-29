@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 462" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="ar-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1f485b"/>
+    </marker>
+    <marker id="ar-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2c7a6b"/>
+    </marker>
+    <marker id="ar-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+  </defs>
+
+  <rect width="820" height="462" rx="12" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="410" y="29" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e293b">Building Block 2: How RoPE Separates "The dog bites the man" from "The man bites the dog"</text>
+
+  <!-- ==================== LEFT PANEL: 2 SENTENCES COMPARISON ==================== -->
+  <rect x="16" y="46" width="322" height="400" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="16" y="46" width="322" height="32" rx="10" fill="#eef4f7"/>
+  <rect x="16" y="62" width="322" height="16" fill="#eef4f7"/>
+  <text x="177" y="67" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1f485b">1. Two Sentences, Identical Words</text>
+
+  <!-- Sentence A -->
+  <rect x="26" y="88" width="302" height="106" rx="8" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.3"/>
+  <text x="38" y="109" font-size="11.4" font-weight="700" fill="#1f485b">Sentence A: "The dog bites the man"</text>
+  <rect x="34" y="121" width="46" height="28" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="57" y="139" text-anchor="middle" font-size="10.2" fill="#475569">0: The</text>
+  <rect x="85" y="121" width="60" height="28" rx="5" fill="#1f485b"/>
+  <text x="115" y="139" text-anchor="middle" font-size="10.4" font-weight="700" fill="#ffffff">1: dog</text>
+  <rect x="150" y="121" width="56" height="28" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="178" y="139" text-anchor="middle" font-size="10.2" fill="#475569">2: bites</text>
+  <rect x="211" y="121" width="46" height="28" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="234" y="139" text-anchor="middle" font-size="10.2" fill="#475569">3: the</text>
+  <rect x="262" y="121" width="58" height="28" rx="5" fill="#2c7a6b"/>
+  <text x="291" y="139" text-anchor="middle" font-size="10.4" font-weight="700" fill="#ffffff">4: man</text>
+  <text x="38" y="175" font-size="11.0" fill="#334155">dog → man: <tspan font-weight="700" fill="#1f485b">+3 positions</tspan> (dog first)</text>
+
+  <!-- Sentence B -->
+  <rect x="26" y="206" width="302" height="106" rx="8" fill="#fffaf3" stroke="#b8732a" stroke-width="1.3"/>
+  <text x="38" y="227" font-size="11.4" font-weight="700" fill="#9a5b13">Sentence B: "The man bites the dog"</text>
+  <rect x="34" y="239" width="46" height="28" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="57" y="257" text-anchor="middle" font-size="10.2" fill="#475569">0: The</text>
+  <rect x="85" y="239" width="60" height="28" rx="5" fill="#2c7a6b"/>
+  <text x="115" y="257" text-anchor="middle" font-size="10.4" font-weight="700" fill="#ffffff">1: man</text>
+  <rect x="150" y="239" width="56" height="28" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="178" y="257" text-anchor="middle" font-size="10.2" fill="#475569">2: bites</text>
+  <rect x="211" y="239" width="46" height="28" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="234" y="257" text-anchor="middle" font-size="10.2" fill="#475569">3: the</text>
+  <rect x="262" y="239" width="58" height="28" rx="5" fill="#1f485b"/>
+  <text x="291" y="257" text-anchor="middle" font-size="10.4" font-weight="700" fill="#ffffff">4: dog</text>
+  <text x="38" y="293" font-size="11.0" fill="#334155">dog → man: <tspan font-weight="700" fill="#9a5b13">−3 positions</tspan> (man first)</text>
+
+  <!-- Embedding note bottom left -->
+  <rect x="26" y="324" width="302" height="108" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="38" y="346" font-size="11.2" font-weight="700" fill="#1e293b">Problem without positional encoding:</text>
+  <text x="38" y="368" font-size="10.6" fill="#475569">Token embeddings (151,936 × 1,024 =</text>
+  <text x="38" y="385" font-size="10.6" fill="#475569">155.6M weights) produce identical vectors</text>
+  <text x="38" y="402" font-size="10.6" fill="#475569">for A &amp; B; only <tspan font-weight="700" fill="#2c7a6b">RoPE</tspan> distinguishes</text>
+  <text x="38" y="419" font-size="10.6" font-weight="700" fill="#1e293b">biter from bitten.</text>
+
+  <!-- ==================== RIGHT PANEL: ROPE CLOCKS ==================== -->
+  <rect x="352" y="46" width="452" height="400" rx="10" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.6"/>
+  <rect x="352" y="46" width="452" height="32" rx="10" fill="#f1f8f6"/>
+  <rect x="352" y="62" width="452" height="16" fill="#f1f8f6"/>
+  <text x="578" y="67" text-anchor="middle" font-size="12.2" font-weight="700" fill="#14532d">2. RoPE Rotation (30° per position in 2D pairs)</text>
+
+  <!-- === CLOCK 1: SENTENCE A === -->
+  <text x="458" y="102" text-anchor="middle" font-size="11.4" font-weight="700" fill="#1f485b">Sentence A: dog (1) before man (4)</text>
+  <circle cx="458" cy="182" r="54" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="458" y1="128" x2="458" y2="135" stroke="#94a3b8" stroke-width="1.3"/>
+  <line x1="512" y1="182" x2="505" y2="182" stroke="#94a3b8" stroke-width="1.3"/>
+  <line x1="458" y1="236" x2="458" y2="229" stroke="#94a3b8" stroke-width="1.3"/>
+  <line x1="404" y1="182" x2="411" y2="182" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="458" y="122" text-anchor="middle" font-size="10.0" fill="#64748b">0°</text>
+  <text x="526" y="186" text-anchor="middle" font-size="10.0" fill="#64748b">90°</text>
+  <text x="458" y="250" text-anchor="middle" font-size="10.0" fill="#64748b">180°</text>
+  <text x="388" y="186" text-anchor="middle" font-size="10.0" fill="#64748b">270°</text>
+
+  <!-- Shaded +90° wedge -->
+  <path d="M 458 182 L 475.5 151.7 A 35 35 0 0 1 488.3 199.5 Z" fill="#e6f0f5" opacity="0.95"/>
+  <path d="M 475.5 151.7 A 35 35 0 0 1 488.1 196.4" fill="none" stroke="#1f485b" stroke-width="1.9" marker-end="url(#ar-p)"/>
+  <!-- Hand dog (30°) -->
+  <line x1="458" y1="182" x2="482" y2="140" stroke="#1f485b" stroke-width="2.8" marker-end="url(#ar-p)"/>
+  <!-- Hand man (120°) -->
+  <line x1="458" y1="182" x2="500" y2="206" stroke="#2c7a6b" stroke-width="2.8" marker-end="url(#ar-t)"/>
+  <circle cx="458" cy="182" r="3.6" fill="#1e293b"/>
+
+  <text x="492" y="134" font-size="10.6" font-weight="700" fill="#1f485b">dog (30°)</text>
+  <text x="512" y="162" font-size="11.6" font-weight="700" fill="#1f485b">+90°</text>
+  <text x="488" y="245" font-size="10.6" font-weight="700" fill="#2c7a6b">man (120°)</text>
+
+  <rect x="366" y="264" width="186" height="30" rx="6" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.2"/>
+  <text x="459" y="283" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1f485b">dog → man: +90° (clockwise)</text>
+
+  <!-- === CENTER NOT-EQUALS BADGE === -->
+  <circle cx="578" cy="162" r="18" fill="#fffaf3" stroke="#b8732a" stroke-width="1.8"/>
+  <text x="578" y="168" text-anchor="middle" font-size="17" font-weight="700" fill="#9a5b13">≠</text>
+  <text x="578" y="195" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a5b13">opposite</text>
+  <text x="578" y="208" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a5b13">rotation!</text>
+
+  <!-- === CLOCK 2: SENTENCE B === -->
+  <text x="696" y="102" text-anchor="middle" font-size="11.4" font-weight="700" fill="#9a5b13">Sentence B: man (1) before dog (4)</text>
+  <circle cx="696" cy="182" r="54" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="696" y1="128" x2="696" y2="135" stroke="#94a3b8" stroke-width="1.3"/>
+  <line x1="750" y1="182" x2="743" y2="182" stroke="#94a3b8" stroke-width="1.3"/>
+  <line x1="696" y1="236" x2="696" y2="229" stroke="#94a3b8" stroke-width="1.3"/>
+  <line x1="642" y1="182" x2="649" y2="182" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="696" y="122" text-anchor="middle" font-size="10.0" fill="#64748b">0°</text>
+  <text x="764" y="186" text-anchor="middle" font-size="10.0" fill="#64748b">90°</text>
+  <text x="696" y="250" text-anchor="middle" font-size="10.0" fill="#64748b">180°</text>
+  <text x="626" y="186" text-anchor="middle" font-size="10.0" fill="#64748b">270°</text>
+
+  <!-- Shaded -90° wedge -->
+  <path d="M 696 182 L 726.3 199.5 A 35 35 0 0 0 713.5 151.7 Z" fill="#fef3e4" opacity="0.95"/>
+  <path d="M 726.3 199.5 A 35 35 0 0 0 715.1 154.1" fill="none" stroke="#b8732a" stroke-width="1.9" marker-end="url(#ar-a)"/>
+  <!-- Hand man (30°) -->
+  <line x1="696" y1="182" x2="720" y2="140" stroke="#2c7a6b" stroke-width="2.8" marker-end="url(#ar-t)"/>
+  <!-- Hand dog (120°) -->
+  <line x1="696" y1="182" x2="738" y2="206" stroke="#1f485b" stroke-width="2.8" marker-end="url(#ar-p)"/>
+  <circle cx="696" cy="182" r="3.6" fill="#1e293b"/>
+
+  <text x="730" y="134" font-size="10.6" font-weight="700" fill="#2c7a6b">man (30°)</text>
+  <text x="750" y="162" font-size="11.6" font-weight="700" fill="#9a5b13">−90°</text>
+  <text x="722" y="245" font-size="10.6" font-weight="700" fill="#1f485b">dog (120°)</text>
+
+  <rect x="602" y="264" width="188" height="30" rx="6" fill="#fffaf3" stroke="#b8732a" stroke-width="1.2"/>
+  <text x="696" y="283" text-anchor="middle" font-size="10.4" font-weight="700" fill="#9a5b13">dog → man: −90° (countercw.)</text>
+
+  <!-- === BOTTOM TAKEAWAY BOX === -->
+  <rect x="366" y="308" width="424" height="124" rx="8" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.2"/>
+  <text x="578" y="329" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">How does RoPE tell them apart, and why does it scale?</text>
+  <text x="380" y="352" font-size="10.6" fill="#334155">1. Because q<tspan baseline-shift="sub" font-size="7.8">dog</tspan> and k<tspan baseline-shift="sub" font-size="7.8">man</tspan> carry distinct base directions (W<tspan baseline-shift="sub" font-size="7.8">Q</tspan> ≠ W<tspan baseline-shift="sub" font-size="7.8">K</tspan>),</text>
+  <text x="394" y="369" font-size="10.6" fill="#334155"><tspan font-weight="700" fill="#1f485b">+90°</tspan> yields a different dot product than <tspan font-weight="700" fill="#9a5b13">−90°</tspan>.</text>
+  <text x="380" y="391" font-size="10.6" fill="#334155">2. Even at positions 501 &amp; 504 in a document, the relative</text>
+  <text x="394" y="408" font-size="10.6" fill="#334155">angle stays <tspan font-weight="700" fill="#14532d">+90°</tspan> (Qwen3 runs 64 parallel 2D clocks per head).</text>
+</svg>

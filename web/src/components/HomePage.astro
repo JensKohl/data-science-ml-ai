@@ -1,0 +1,492 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import ConceptMap from './ConceptMap.astro';
+import Footer from './Footer.astro';
+import { CHAPTER_TITLES_EN, getActs, getCourse, type Lang } from '../course.config';
+import {
+  chapterUrl,
+  donateUrl,
+  getStrings,
+  glossaryUrl,
+  homeUrl,
+  resolveAlternateLink,
+  slidesUrl,
+  type AnyLectureEntry,
+} from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const course = getCourse(lang);
+const t = getStrings(lang);
+const acts = getActs(lang);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const lecturesDe = (await getCollection('lectures')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const lecturesEn = (await getCollection('lecturesEn')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const activeLectures: AnyLectureEntry[] = lang === 'en' ? lecturesEn : lecturesDe;
+const activeById = new Map(activeLectures.map((l) => [l.data.id, l]));
+const readyEnCount = lecturesEn.filter((l) => l.data.status === 'ready').length;
+const totalDeReadyCount = lecturesDe.filter((l) => l.data.status === 'ready').length;
+
+// For EN mode during incremental rollout, list ready EN chapters AND show upcoming chapters neatly
+const availableIds = new Set(
+  activeLectures.filter((l) => l.data.status === 'ready').map((l) => l.data.id)
+);
+
+const firstReadyLecture =
+  activeLectures.find((l) => l.data.status === 'ready') || activeLectures[0];
+
+const alternateLink = resolveAlternateLink({
+  base,
+  lang,
+  pageKind: 'home',
+});
+
+const grouped = acts
+  .map((act) => {
+    if (lang === 'de') {
+      return {
+        ...act,
+        items: lecturesDe
+          .filter((l) => l.data.act === act.id)
+          .map((l) => ({
+            entry: l as AnyLectureEntry | undefined,
+            fallbackDe: l,
+            id: l.data.id,
+            title: l.data.title,
+            leitfrage: l.data.leitfrage,
+            status: l.data.status,
+            hasSlides: l.data.hasSlides,
+            slug: l.id,
+          })),
+      };
+    }
+    // EN mode: prefer EN entry; show German metadata with "Translating" badge until EN exists
+    return {
+      ...act,
+      items: lecturesDe
+        .filter((l) => l.data.act === act.id)
+        .map((deItem) => {
+          const enItem = activeById.get(deItem.data.id);
+          if (enItem) {
+            return {
+              entry: enItem as AnyLectureEntry | undefined,
+              fallbackDe: deItem,
+              id: enItem.data.id,
+              title: enItem.data.title,
+              leitfrage: enItem.data.leitfrage,
+              status: enItem.data.status,
+              hasSlides: enItem.data.hasSlides,
+              slug: enItem.id,
+            };
+          }
+          return {
+            entry: undefined,
+            fallbackDe: deItem,
+            id: deItem.data.id,
+            title: CHAPTER_TITLES_EN[deItem.data.id] || deItem.data.title,
+            leitfrage: deItem.data.leitfrage,
+            status: 'translating' as const,
+            hasSlides: deItem.data.hasSlides,
+            slug: '',
+          };
+        }),
+    };
+  })
+  .filter((g) => g.items.length > 0);
+---
+
+<BaseLayout lang={lang} alternateLink={alternateLink}>
+  <Header showSidebarToggle={false} lang={lang} alternateLink={alternateLink} />
+
+  <main class="max-w-5xl mx-auto px-5 md:px-8 py-12 md:py-16">
+    <!-- Hero matching editorial open-textbook style -->
+    <section class="text-center mb-16 md:mb-20">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-full text-xs font-sans font-medium bg-[var(--color-beige)] dark:bg-[var(--color-dark-surface)] text-[var(--color-muted)] mb-6 border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+        <span>{course.semester}</span>
+        <span>·</span>
+        <span>{course.author}</span>
+        <span>·</span>
+        <span>{t.common.openWebbook}</span>
+        <span>·</span>
+        <span>{course.licenseContent}</span>
+      </div>
+
+      <h1 class="text-3xl md:text-5xl font-bold tracking-tight leading-tight text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-5">
+        {course.title}
+      </h1>
+
+      <p class="text-lg md:text-xl text-[var(--color-secondary)] dark:text-[#d5d3c9] max-w-2xl mx-auto leading-relaxed mb-8">
+        {t.home.heroSummaryLead}{' '}
+        <span class="text-[var(--color-terracotta)] dark:text-[#7ab7d1] font-semibold">{t.home.heroSummaryWeeks}</span>{' '}
+        {t.home.heroSummaryRest}
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-3 font-sans">
+        {firstReadyLecture && (
+          <a
+            href={chapterUrl(base, lang, firstReadyLecture.id)}
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[var(--color-terracotta)] hover:bg-[var(--color-terracotta-dark)] text-white font-semibold text-sm transition-colors shadow-sm"
+          >
+            <span>{t.home.startLecture1}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
+        <a
+          href="#inhaltsverzeichnis"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] text-[var(--color-charcoal)] dark:text-[var(--color-cream)] font-medium text-sm transition-colors"
+        >
+          <span>{t.home.tableOfContents}</span>
+        </a>
+        <a
+          href={glossaryUrl(base, lang)}
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] text-[var(--color-charcoal)] dark:text-[var(--color-cream)] font-medium text-sm transition-colors"
+        >
+          <span>{t.home.openGlossary}</span>
+        </a>
+        <a
+          href={donateUrl(base, lang)}
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[#2a7b4f] text-[var(--color-charcoal)] dark:text-[var(--color-cream)] font-medium text-sm transition-colors"
+        >
+          <span>{t.home.openDonate}</span>
+        </a>
+      </div>
+
+      {lang === 'de' ? (
+        <p class="mt-5 text-xs font-sans text-[var(--color-muted)]">
+          🇩🇪 Deutsch · 🇬🇧{' '}
+          <a
+            href={homeUrl(base, 'en')}
+            class="underline hover:text-[var(--color-terracotta)] dark:hover:text-[#7ab7d1]"
+          >
+            {t.home.deSwitchToEnLink}
+          </a>
+        </p>
+      ) : (
+        <p class="mt-5 text-xs font-sans text-[var(--color-muted)] max-w-2xl mx-auto leading-relaxed">
+          🇬🇧 English ({readyEnCount}/{totalDeReadyCount} chapters ready) · 🇩🇪{' '}
+          <a
+            href={homeUrl(base, 'de')}
+            class="underline hover:text-[var(--color-terracotta)] dark:hover:text-[#7ab7d1]"
+          >
+            {t.home.enSwitchToDeLink}
+          </a>
+        </p>
+      )}
+    </section>
+
+    {lang === 'en' && (
+      <aside
+        role="note"
+        aria-label={t.common.betaBanner.title}
+        class="no-print mb-12 p-4 md:p-5 rounded-xl border border-[#b87c1a]/30 border-l-4 border-l-[#b87c1a] bg-[#b87c1a]/[0.05] dark:bg-[#b87c1a]/[0.10] dark:border-[#d4a04a]/30 dark:border-l-[#d4a04a] font-sans text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed"
+      >
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span class="px-2 py-0.5 rounded-full text-[0.65rem] font-semibold uppercase tracking-wider bg-[#b87c1a]/15 text-[#8c5d10] dark:bg-[#d4a04a]/20 dark:text-[#e3b566]">
+            {t.common.betaBanner.badge}
+          </span>
+          <strong class="font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3]">
+            {t.common.betaBanner.title}
+          </strong>
+        </div>
+        <p>
+          {t.common.betaBanner.bodyPrefix}{' '}
+          <a
+            href={`${course.repoUrl}/issues/new?labels=feedback,lang:en`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium underline text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:opacity-80"
+          >
+            {t.common.betaBanner.feedbackLinkText}
+          </a>{' '}
+          {t.common.betaBanner.bodySuffixHome}{' '}
+          <a
+            href={homeUrl(base, 'de')}
+            class="inline-flex items-center gap-1 font-medium underline text-[var(--color-charcoal)] dark:text-[#eef1f3] hover:text-[var(--color-terracotta-dark)] dark:hover:text-[#7ab7d1] ml-0.5"
+          >
+            {t.common.betaBanner.homeGermanLink} →
+          </a>
+        </p>
+      </aside>
+    )}
+
+    <!-- What you'll learn (2x2 editorial cards) -->
+    <section class="mb-14">
+      <h2 class="text-2xl font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-6">
+        {t.home.whatToExpect}
+      </h2>
+      <div class="grid md:grid-cols-2 gap-5">
+        {t.home.cards.map((card) => (
+          <div class="p-5 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-white dark:bg-[var(--color-dark-surface)]">
+            <div class="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--color-terracotta)] dark:text-[#7ab7d1] mb-2">
+              {card.eyebrow}
+            </div>
+            <h3 class="text-lg font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-2">
+              {card.title}
+            </h3>
+            <p class="text-sm text-[var(--color-secondary)] dark:text-[#cfcdc3] leading-relaxed">
+              {card.body}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Interactive Course Concept Map -->
+    <section class="mb-16">
+      <ConceptMap lang={lang} availableIds={lang === 'en' ? availableIds : undefined} />
+    </section>
+
+    <!-- Table of contents grouped by Act + Wrap-Up & Appendices -->
+    <section id="inhaltsverzeichnis" class="mb-16 scroll-mt-20">
+      <h2 class="text-2xl font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mb-8">
+        {t.home.tableOfContents}
+      </h2>
+
+      <div class="space-y-10">
+        {grouped.map((group) => (
+          <div>
+            <div class="mb-3 pb-2 border-b border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+              <span class="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)] dark:text-[#7ab7d1]">
+                {group.label}
+              </span>
+              <h3 class="text-xl font-semibold text-[var(--color-charcoal)] dark:text-[var(--color-cream)] mt-0.5">
+                {group.title}
+              </h3>
+              <p class="text-sm italic text-[var(--color-muted)] mt-0.5">
+                {group.subtitle}
+              </p>
+            </div>
+
+            <div class="divide-y divide-[var(--color-border)]/45 dark:divide-[var(--color-dark-border)]/60">
+              {group.items.map((item) => {
+                const isReady = item.entry && item.status === 'ready';
+                const href = item.entry
+                  ? chapterUrl(base, lang, item.slug)
+                  : chapterUrl(base, 'de', item.fallbackDe.id);
+                const slidesHref =
+                  isReady && item.hasSlides
+                    ? slidesUrl(base, lang, item.slug)
+                    : undefined;
+                const badgeText =
+                  item.status === 'translating'
+                    ? t.common.comingSoonBadge
+                    : item.status !== 'ready'
+                      ? t.common.plannedBadge
+                      : undefined;
+
+                return (
+                  <div class="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3 px-3 -mx-3 rounded-lg hover:bg-[var(--color-beige)] dark:hover:bg-[var(--color-dark-surface)] transition-colors">
+                    <a href={href} class="flex-1 min-w-0">
+                      <div class="flex items-baseline gap-3">
+                        <span class="font-mono text-xs text-[var(--color-muted)] shrink-0 w-7">
+                          {item.id}
+                        </span>
+                        <div>
+                          <div class="font-sans font-semibold text-base text-[var(--color-charcoal)] dark:text-[var(--color-cream)] group-hover:text-[var(--color-terracotta)] dark:group-hover:text-[#7ab7d1] transition-colors">
+                            {item.title}
+                            {badgeText && (
+                              <span class="ml-2 align-middle text-[0.65rem] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--color-border)]/60 dark:bg-[#31363b] text-[var(--color-muted)]">
+                                {badgeText}
+                              </span>
+                            )}
+                          </div>
+                          <p class="text-sm text-[var(--color-muted)] mt-0.5 leading-snug">
+                            {item.leitfrage}
+                          </p>
+                        </div>
+                      </div>
+                    </a>
+
+                    <div class="flex items-center gap-2 pl-10 sm:pl-0 shrink-0 font-sans">
+                      {item.entry ? (
+                        <a
+                          href={href}
+                          class="text-xs font-medium px-2.5 py-1 rounded border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] text-[var(--color-secondary)] dark:text-[#d2d0c6]"
+                        >
+                          {t.common.webbook}
+                        </a>
+                      ) : (
+                        <a
+                          href={href}
+                          class="text-xs font-medium px-2.5 py-1 rounded border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] text-[var(--color-muted)]"
+                          title="Read German version while English is being translated"
+                        >
+                          DE ↗
+                        </a>
+                      )}
+                      {slidesHref && (
+                        <a
+                          href={slidesHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-xs font-medium px-2.5 py-1 rounded bg-[var(--color-petrol)]/10 text-[var(--color-petrol)] dark:bg-[var(--color-petrol)]/30 dark:text-[#88d0ff] hover:bg-[var(--color-petrol)] hover:text-white transition-colors"
+                        >
+                          {t.common.slidesOpen}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Open Source & Charity Donation Callout Box -->
+    <section
+      aria-label={t.home.charityBox.eyebrow}
+      class="mb-14 p-6 md:p-8 rounded-xl border border-[#2a7b4f]/35 bg-[#2a7b4f]/[0.05] dark:bg-[#2a7b4f]/[0.12] dark:border-[#6ee7a8]/25"
+    >
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="font-sans text-xs font-semibold uppercase tracking-widest text-[#2a7b4f] dark:text-[#6ee7a8]">
+            {t.home.charityBox.eyebrow}
+          </div>
+          <h2 class="text-2xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3]">
+            {t.home.charityBox.title}
+          </h2>
+          <p class="text-sm text-[var(--color-secondary)] dark:text-[#d6dce0] leading-relaxed">
+            {t.home.charityBox.deLead}
+          </p>
+          <p class="text-xs italic text-[var(--color-muted)] dark:text-[#b4bec6] leading-relaxed">
+            {t.home.charityBox.enLead}
+          </p>
+        </div>
+
+        <div class="shrink-0 font-sans">
+          <a
+            href={donateUrl(base, lang)}
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#2a7b4f] hover:bg-[#21633f] text-white font-semibold text-sm transition-colors shadow-xs"
+          >
+            <span>{t.home.charityBox.cta}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Acknowledgements, AI Transparency & Licenses -->
+    <section id={lang === 'en' ? 'acknowledgments' : 'danksagung'} class="mb-6 scroll-mt-20 p-6 md:p-8 rounded-xl bg-white dark:bg-[var(--color-dark-surface)] border border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+      <div class="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] mb-1">
+        {t.home.acknowledgements.eyebrow}
+      </div>
+      <h2 class="text-2xl font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-5">
+        {t.home.acknowledgements.title}
+      </h2>
+
+      <!-- Dedicated Transparency Block -->
+      <div class="mb-6 p-4 md:p-5 rounded-lg bg-[var(--color-cream)] dark:bg-[#24282c] border-l-4 border-[var(--color-terracotta)] border-y border-r border-y-[var(--color-border)] border-r-[var(--color-border)] dark:border-y-[var(--color-dark-border)] dark:border-r-[var(--color-dark-border)] text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
+        <h3 class="font-sans font-semibold text-base text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-2">
+          {t.home.acknowledgements.aiTransparencyHeading}
+        </h3>
+        <p class="mb-2">{t.home.acknowledgements.aiTransparencyBody1}</p>
+        <p class="mb-2">
+          {t.home.acknowledgements.aiTransparencyBody2}{' '}
+          <a
+            href={`${course.repoUrl}/blob/${course.defaultBranch}/AUTHORING_GUIDE.md`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-xs text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+          >
+            AUTHORING_GUIDE.md
+          </a>
+          {lang === 'en' && (
+            <>
+              {' '}and{' '}
+              <a
+                href={`${course.repoUrl}/blob/${course.defaultBranch}/TRANSLATION_GUIDE.md`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-xs text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+              >
+                TRANSLATION_GUIDE.md
+              </a>
+            </>
+          )}
+          .
+        </p>
+        <p class="font-medium text-[var(--color-charcoal)] dark:text-[#eef1f3]">
+          {t.home.acknowledgements.aiTransparencyBody3}
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
+        <div>
+          <h3 class="font-sans font-semibold text-base text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-2">
+            {t.home.acknowledgements.designHeading}
+          </h3>
+          <ul class="space-y-1.5 list-disc pl-5">
+            <li>
+              <strong>{t.home.acknowledgements.designDualLicenseLead}</strong>{' '}
+              {t.home.acknowledgements.designDualLicenseMid}{' '}
+              <a
+                href={`${course.repoUrl}/blob/${course.defaultBranch}/LICENSE-CONTENT`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+              >
+                CC BY-SA 4.0
+              </a>{' '}
+              {t.home.acknowledgements.designDualLicenseTail}{' '}
+              <a
+                href={`${course.repoUrl}/blob/${course.defaultBranch}/LICENSE-CODE`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+              >
+                GPL-3.0-or-later
+              </a>
+              .
+            </li>
+            <li>
+              <strong>{t.home.acknowledgements.designStructureLead}</strong>{' '}
+              {t.home.acknowledgements.designStructureMid}{' '}
+              <a href="https://claude-code-from-source.com/" target="_blank" rel="noopener noreferrer" class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline">
+                Claude Code from Source
+              </a>{' '}
+              (Alejandro Balderas).
+            </li>
+            <li>
+              <strong>{t.home.acknowledgements.designPaletteLead}</strong>{' '}
+              {t.home.acknowledgements.designPaletteMid}{' '}
+              <a href="https://html5up.net/future-imperfect" target="_blank" rel="noopener noreferrer" class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline">
+                Future Imperfect (HTML5 UP)
+              </a>{' '}
+              {t.home.acknowledgements.designPaletteBy} (<code>@ajlkn</code>, CCA 3.0).
+            </li>
+            <li>
+              <strong>{t.home.acknowledgements.designTechLead}</strong>{' '}
+              {t.home.acknowledgements.designTechBody}
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-sans font-semibold text-base text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-2">
+            {t.home.acknowledgements.thanksHeading}
+          </h3>
+          <p class="mb-3">
+            {t.home.acknowledgements.thanksBody}
+          </p>
+          <p class="text-xs font-sans font-bold text-[var(--color-charcoal)] dark:text-[#eef1f3] leading-relaxed">
+            {t.home.acknowledgements.thanksNote}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <Footer lang={lang} />
+  </main>
+</BaseLayout>

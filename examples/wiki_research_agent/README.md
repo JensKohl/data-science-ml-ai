@@ -1,28 +1,28 @@
-# Karpathy `AGENTS.md`-LLM-Wiki + Research- & Literatur-Prüf-Agent
+# Karpathy `AGENTS.md` LLM Wiki + Research & Citation Verification Agent
 
-Kompakter Lehr- und Praxis-Agent zu **Vorlesung 12 (*Agentic AI*)** ohne externe Bibliotheken (reine Python-Standardbibliothek, startbar via `uv`).
+Compact teaching and practical agent accompanying **Lecture 12 (*Agentic AI*)** with zero external dependencies (Python standard library only, runnable via `uv`).
 
-## Dateien im Überblick
-- `AGENTS.md`: Vollständiges Karpathy-Wiki-Schema (`raw/`, `wiki/`, `index.md`, `log.md`, `Ingest` / `Query` / `Lint`, `[[Wikilinks]]`, Widerspruchs-Regel).
-- `llm.py`: Anbieterunabhängiger OpenAI-kompatibler Client (Ollama inkl. `num_ctx`, LM Studio, Mistral, Gemini, OpenAI + `--mock`).
-- `tools.py`: Kostenlose Online-Recherche (**OpenAlex**, **arXiv**, **Wikipedia** ohne Search-API-Key!), Sandbox (`raw/` unveränderlich, `wiki/` editierbar), `<<<UNTRUSTED_TEXT>>>`-Guardrail und deterministischer Graph-Check (`check_wiki_graph`).
-- `verifier.py`: Isolierter **Literatur- & Quellen-Prüf-Subagent** mit leerem Gedächtnis und reinen Leserechten (*Least Privilege*, Antwort auf *Mata v. Avianca*).
-- `agent.py`: ReAct-Schleife mit `max_steps`, Trace-Protokoll (`traces/*.jsonl`) und 4 Befehlen (`research`, `ingest`, `query`, `lint`).
+## File Overview
+- `AGENTS.md`: Complete Karpathy wiki schema (`raw/`, `wiki/`, `index.md`, `log.md`, `Ingest` / `Query` / `Lint`, `[[Wikilinks]]`, contradiction rule).
+- `llm.py`: Provider-agnostic OpenAI-compatible client (Ollama including `num_ctx`, LM Studio, Mistral, Gemini, OpenAI, plus `--mock`).
+- `tools.py`: Free online research (**OpenAlex**, **arXiv**, **Wikipedia** without any search API key!), sandbox (`raw/` immutable, `wiki/` editable), `<<<UNTRUSTED_TEXT>>>` guardrail, and deterministic graph check (`check_wiki_graph`).
+- `verifier.py`: Isolated **literature & source verification sub-agent** with empty memory and read-only permissions (*Least Privilege*, response to *Mata v. Avianca*).
+- `agent.py`: ReAct loop with `max_steps`, trace log (`traces/*.jsonl`), and 4 commands (`research`, `ingest`, `query`, `lint`).
 
-## Schnellstart (ohne API-Key im Offline-Mock-Modus)
+## Quickstart (Without an API Key in Offline Mock Mode)
 ```bash
 cd examples/wiki_research_agent
-uv run agent.py --mock research "Wie reduzieren ReAct-Agenten Halluzinationen?"
+uv run agent.py --mock research "How do ReAct agents reduce hallucinations?"
 uv run agent.py --mock lint
 ```
 
-## Lokales Self-Hosting mit Ollama (100 % Datenschutz & IP-Schutz)
+## Local Self-Hosting with Ollama (100% Privacy & IP Protection)
 ```bash
 ollama pull qwen3:8b
 OLLAMA_CONTEXT_LENGTH=32768 ollama serve
-cp env.example .env   # Ollama-Block aktivieren
+cp env.example .env   # Uncomment the Ollama block
 uv run agent.py research "Context Engineering in LLM Agents"
 ```
 
-## Optional: Wiki bequem in Obsidian lesen (0 Lock-in!)
-Da der Agent standardkonformes Markdown mit `[[Wikilinks]]` erzeugt, müssen Sie Obsidian im Code nicht einbinden: Öffnen Sie in [Obsidian](https://obsidian.md/) einfach den erzeugten Ordner `wiki/` über **„Ordner als Vault öffnen“**: sofort funktionieren alle Querverweise, Backlinks und die visuelle **Graph View**. Alternativ lesen Sie exakt dieselben Dateien direkt in VS Code oder jedem Texteditor.
+## Optional: Browse the Wiki Comfortably in Obsidian (Zero Lock-In!)
+Because the agent generates standard Markdown with `[[Wikilinks]]`, you do not need any Obsidian integration in code: simply open the generated `wiki/` folder in [Obsidian](https://obsidian.md/) via **"Open folder as vault"**, and all cross-references, backlinks, and the visual **Graph View** work immediately. Alternatively, you can read the exact same files directly in VS Code or any text editor.

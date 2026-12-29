@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="860" height="250" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="430" y="23" text-anchor="middle" font-size="13.8" font-weight="700" fill="#1e293b">Anatomy of a Neuron (Perceptron): Two Steps from Feature to Output</text>
+
+  <!-- INPUTS -->
+  <rect x="20" y="42" width="142" height="196" rx="9" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="91" y="61" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1f485b">Inputs X</text>
+
+  <circle cx="91" cy="91" r="17" fill="#ffffff" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="91" y="95" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">x₁</text>
+
+  <circle cx="91" cy="137" r="17" fill="#ffffff" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="91" y="141" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">x₂</text>
+
+  <text x="91" y="169" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">⋮</text>
+
+  <circle cx="91" cy="201" r="17" fill="#ffffff" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="91" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">xₚ</text>
+
+  <!-- WEIGHTED ARROWS TO SUM -->
+  <line x1="108" y1="91" x2="266" y2="128" stroke="#2c5f76" stroke-width="1.9"/>
+  <polygon points="271,129 262,123 260,131" fill="#2c5f76"/>
+  <text x="192" y="99" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1f485b">Weight w₁</text>
+
+  <line x1="108" y1="137" x2="265" y2="137" stroke="#2c5f76" stroke-width="1.9"/>
+  <polygon points="270,137 262,133 262,141" fill="#2c5f76"/>
+  <text x="192" y="131" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1f485b">Weight w₂</text>
+
+  <line x1="108" y1="201" x2="266" y2="147" stroke="#2c5f76" stroke-width="1.9"/>
+  <polygon points="271,146 260,144 263,152" fill="#2c5f76"/>
+  <text x="192" y="189" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1f485b">Weight wₚ</text>
+
+  <!-- STEP 1: WEIGHTED SUM + BIAS -->
+  <rect x="266" y="42" width="212" height="196" rx="9" fill="#eaf3f7" stroke="#2c5f76" stroke-width="1.8"/>
+  <text x="372" y="61" text-anchor="middle" font-size="11.4" font-weight="700" fill="#1f485b">1. Weighted Sum + Bias</text>
+
+  <rect x="286" y="76" width="172" height="32" rx="6" fill="#fff7eb" stroke="#b8732a" stroke-width="1.5"/>
+  <text x="372" y="96" text-anchor="middle" font-size="10.3" font-weight="700" fill="#9a5b13">+ Bias b (baseline offset)</text>
+  <line x1="372" y1="108" x2="372" y2="122" stroke="#b8732a" stroke-width="1.7"/>
+
+  <rect x="276" y="123" width="192" height="52" rx="7" fill="#ffffff" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="372" y="144" text-anchor="middle" font-size="11.6" font-weight="700" fill="#1e293b">z = w₁x₁ + … + wₚxₚ + b</text>
+  <text x="372" y="163" text-anchor="middle" font-size="8.9" fill="#475569">exact linear score z from L04/05!</text>
+
+  <text x="372" y="198" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1f485b">Learned Parameters: (w₁ … wₚ, b)</text>
+  <text x="372" y="213" text-anchor="middle" font-size="8.9" fill="#475569">wⱼ controls strength &amp; sign,</text>
+  <text x="372" y="225" text-anchor="middle" font-size="8.9" fill="#475569">b activates even when x = 0</text>
+
+  <!-- ARROW STEP 1 -> STEP 2 -->
+  <line x1="478" y1="149" x2="505" y2="149" stroke="#2c7a6b" stroke-width="2.2"/>
+  <polygon points="511,149 502,144.5 502,153.5" fill="#2c7a6b"/>
+  <text x="494" y="140" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1c5348">z</text>
+
+  <!-- STEP 2: ACTIVATION -->
+  <rect x="513" y="42" width="185" height="196" rx="9" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.8"/>
+  <text x="605" y="61" text-anchor="middle" font-size="11.4" font-weight="700" fill="#1c5348">2. Activation Function φ(z)</text>
+
+  <rect x="528" y="76" width="155" height="58" rx="7" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.5"/>
+  <!-- Mini ReLU curve sketch -->
+  <line x1="544" y1="118" x2="602" y2="118" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="573" y1="84" x2="573" y2="126" stroke="#94a3b8" stroke-width="1.2"/>
+  <polyline points="546,118 573,118 598,87" fill="none" stroke="#2c7a6b" stroke-width="2.5"/>
+  <text x="640" y="99" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1c5348">a = φ(z)</text>
+  <text x="640" y="114" text-anchor="middle" font-size="8.7" fill="#475569">e.g., ReLU,</text>
+  <text x="640" y="125" text-anchor="middle" font-size="8.7" fill="#475569">Sigmoid</text>
+
+  <text x="605" y="156" text-anchor="middle" font-size="9.4" font-weight="700" fill="#1c5348">Why indispensable?</text>
+  <text x="605" y="172" text-anchor="middle" font-size="8.8" fill="#334155">Creates the non-linear</text>
+  <text x="605" y="185" text-anchor="middle" font-size="8.8" fill="#334155">"kink": without φ(z), even</text>
+  <text x="605" y="198" text-anchor="middle" font-size="8.8" fill="#334155">a deep net stays linear!</text>
+  <text x="605" y="220" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1f485b">With φ = Sigmoid: Log. Regression!</text>
+
+  <!-- ARROW TO OUTPUT -->
+  <line x1="698" y1="140" x2="723" y2="140" stroke="#2c5f76" stroke-width="2.2"/>
+  <polygon points="729,140 720,135.5 720,144.5" fill="#2c5f76"/>
+
+  <!-- OUTPUT -->
+  <rect x="731" y="76" width="110" height="128" rx="9" fill="#2c5f76"/>
+  <text x="786" y="102" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">Output a</text>
+  <text x="786" y="126" text-anchor="middle" font-size="9.1" fill="#e2eff5">Passed to</text>
+  <text x="786" y="140" text-anchor="middle" font-size="9.1" fill="#e2eff5">next layer</text>
+  <text x="786" y="154" text-anchor="middle" font-size="9.1" fill="#e2eff5">or final</text>
+  <text x="786" y="168" text-anchor="middle" font-size="9.1" fill="#e2eff5">prediction ŷ</text>
+</svg>

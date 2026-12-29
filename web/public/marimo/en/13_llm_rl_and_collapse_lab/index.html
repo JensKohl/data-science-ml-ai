@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lab 2: GRPO/RLVR &amp; Model Collapse Simulator</title>
+<style>
+
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --petrol: #0f5c6e;
+    --petrol-bg: #e8f3f6;
+    --teal: #1a7a6d;
+    --teal-bg: #e7f5f2;
+    --amber: #b8732a;
+    --amber-bg: #fdf3e7;
+    --violet: #5b4b8a;
+    --violet-bg: #f2effa;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 12px; font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 13.5px; line-height: 1.48; }
+  .shell { max-width: 1120px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(15,23,42,0.06); }
+  .header-bar { padding: 10px 14px; background: #0f172a; color: #ffffff; font-weight: 700; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .header-sub { font-size: 11.5px; font-weight: 500; color: #cbd5e1; }
+  .tabs { display: flex; flex-wrap: nowrap; gap: 6px; padding: 9px 12px; background: #0f172a; overflow-x: auto; border-top: 1px solid rgba(255,255,255,0.08); }
+  .tab-btn { flex: 1 1 0; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.07); color: #e2e8f0; padding: 8px 10px; border-radius: 9px; font-weight: 700; font-size: 12.4px; white-space: nowrap; cursor: pointer; transition: all 0.15s ease; }
+  .tab-btn:hover { background: rgba(255,255,255,0.18); }
+  .tab-btn.active { background: var(--petrol); border-color: #7db8c6; color: #ffffff; }
+  .panel { display: none; padding: 14px 16px 18px; }
+  .panel.active { display: block; }
+  .lead { margin: 0 0 11px; color: var(--muted); font-size: 12.8px; background: #f1f5f9; border-left: 3.5px solid var(--petrol); padding: 8px 11px; border-radius: 0 8px 8px 0; }
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; align-items: start; }
+  @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+  .box { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #ffffff; }
+  .box-title { font-weight: 700; font-size: 12.8px; color: var(--petrol); margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; }
+  .output-box { border: 1.5px solid var(--petrol); border-radius: 10px; padding: 11px 13px; background: var(--petrol-bg); margin-top: 10px; }
+  .output-box.warn { border-color: var(--red); background: var(--red-bg); }
+  .output-box.ok { border-color: var(--teal); background: var(--teal-bg); }
+  .output-label { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--petrol); margin-bottom: 5px; }
+  .output-box.warn .output-label { color: var(--red); }
+  .output-box.ok .output-label { color: var(--teal); }
+  .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; font-size: 12.5px; }
+  .ctrl-row label { font-weight: 600; color: var(--ink); min-width: 145px; }
+  .ctrl-row input[type=range] { flex: 1; accent-color: var(--petrol); }
+  .ctrl-val { font-family: var(--mono); font-weight: 700; min-width: 48px; text-align: right; color: var(--petrol); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .pill-btn { border: 1px solid var(--border); background: #f8fafc; color: var(--ink); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.14s; }
+  .pill-btn:hover { background: #e2e8f0; }
+  .pill-btn.active { background: var(--petrol); color: #fff; border-color: var(--petrol); }
+  .pill-btn.danger.active { background: var(--red); color: #fff; border-color: var(--red); }
+  .pill-btn.good.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .kpi { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; text-align: center; }
+  .kpi .v { font-family: var(--mono); font-size: 15.5px; font-weight: 800; color: var(--petrol); }
+  .kpi.bad .v { color: var(--red); }
+  .kpi.good .v { color: var(--teal); }
+  .kpi .l { font-size: 11px; color: var(--muted); }
+  .mono { font-family: var(--mono); }
+
+  /* Kompakter 1-Seiten-Modus fuer Slidev (?embed=slide): passt ohne Scrollbalken in 880x425 */
+  body.slide-embed { padding: 3px 5px; font-size: 10.8px; line-height: 1.24; overflow: hidden; background: #ffffff; }
+  body.slide-embed .shell { border-radius: 8px; box-shadow: none; }
+  body.slide-embed .header-bar { display: none; }
+  body.slide-embed .tabs { padding: 4px 6px; gap: 4px; }
+  body.slide-embed .tab-btn { padding: 3px 7px; font-size: 10.6px; border-radius: 6px; }
+  body.slide-embed .panel { padding: 5px 7px 5px; }
+  body.slide-embed .lead { display: none; }
+  body.slide-embed .grid-2 { gap: 7px; }
+  body.slide-embed .box { padding: 6px 7px; border-radius: 7px; }
+  body.slide-embed .box-title { font-size: 10.6px; margin: 0 0 3px; }
+  body.slide-embed .ctrl-row { margin-bottom: 2px; font-size: 10.4px; gap: 5px; }
+  body.slide-embed .ctrl-row label { min-width: 110px; }
+  body.slide-embed .ctrl-val { min-width: 36px; font-size: 10.4px; }
+  body.slide-embed .btn-row { gap: 3px; margin-bottom: 4px; }
+  body.slide-embed .pill-btn { padding: 2px 6px; font-size: 9.8px; border-radius: 5px; }
+  body.slide-embed .output-box { padding: 5px 7px; margin-top: 4px; border-radius: 7px; font-size: 10.3px; }
+  body.slide-embed .output-label { font-size: 9.2px; margin-bottom: 1px; }
+  body.slide-embed .kpi-row { gap: 4px; margin-top: 3px; }
+  body.slide-embed .kpi { padding: 2px 4px; border-radius: 5px; }
+  body.slide-embed .kpi .v { font-size: 11.8px; }
+  body.slide-embed .kpi .l { font-size: 9px; }
+
+  .step-bar { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  .step-btn { flex: 1 1 120px; border: 1px solid var(--border); background: #f8fafc; padding: 7px 9px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; text-align: center; }
+  .step-btn.active { background: var(--petrol); color: #fff; border-color: var(--petrol); }
+  .cand-card { border: 1.5px solid var(--border); border-radius: 9px; padding: 9px 11px; margin-bottom: 7px; background: #fff; transition: all 0.15s; }
+  .cand-card.pos { border-color: var(--teal); background: var(--teal-bg); }
+  .cand-card.neg { border-color: #f5a5a5; background: var(--red-bg); }
+  .cand-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .cand-txt { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink); }
+  .cand-meta { font-size: 11.4px; color: var(--muted); margin-top: 3px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .bar-bg { height: 7px; border-radius: 4px; background: #e2e8f0; overflow: hidden; margin-top: 5px; }
+  .bar-fill { height: 100%; border-radius: 4px; background: var(--petrol); }
+  .bar-fill.pos { background: var(--teal); }
+  .bar-fill.neg { background: var(--red); }
+  svg.dist { width: 100%; height: 225px; display: block; background: #ffffff; border: 1px solid var(--border); border-radius: 9px; }
+  body.slide-embed .step-bar { gap: 4px; margin-bottom: 4px; }
+  body.slide-embed .step-btn { padding: 3px 5px; font-size: 10px; border-radius: 5px; }
+  body.slide-embed .cand-card { padding: 4px 7px; margin-bottom: 3px; border-radius: 6px; }
+  body.slide-embed .cand-top { align-items: center; }
+  body.slide-embed .cand-top > span:last-child { white-space: nowrap; flex-shrink: 0; font-size: 10px; }
+  body.slide-embed .cand-txt { font-size: 9.8px; }
+  body.slide-embed .cand-meta { font-size: 9.2px; margin-top: 1px; }
+  body.slide-embed .bar-bg { height: 4px; margin-top: 2px; }
+  body.slide-embed #t1_prompt_box { padding: 3px 6px !important; margin-bottom: 4px !important; font-size: 10px !important; }
+  body.slide-embed #t1_calc { font-size: 10.4px !important; }
+  body.slide-embed svg.dist { height: 156px; }
+  body.slide-embed .example-card { margin-top: 5px !important; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="header-bar">
+    <span>Lecture 13 · Interactive Lab 2: GRPO / RLVR &amp; Model Collapse</span>
+    <span class="header-sub">Explore Weight-Level Self-Improvement (Level 2) interactively</span>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(1)">1. GRPO &amp; RLVR Step by Step (No Critic Network)</button>
+    <button class="tab-btn" onclick="switchTab(2)">2. Model Collapse Simulator (Shumailov et al., Nature 2024)</button>
+  </div>
+
+  <!-- TAB 1: GRPO / RLVR -->
+  <div id="tab1" class="panel active">
+    <p class="lead">
+      <strong>What happens here and what will you learn?</strong> Click through Steps 1 to 4 and watch how GRPO turns four model completions and a deterministic 0/1 Python verifier into a concrete learning signal (group advantage A<sub>i</sub>), and how Reward Hacking appears the moment the verifier is too sloppy.
+    </p>
+    <div class="btn-row" id="task_btns"></div>
+    <div class="btn-row">
+      <button id="v_clean" class="pill-btn good active" onclick="setVerifier('clean')">Clean Verifier (Content + Format)</button>
+      <button id="v_sloppy" class="pill-btn danger" onclick="setVerifier('sloppy')">Sloppy Proxy Verifier (Reward Hacking!)</button>
+    </div>
+    <div class="step-bar">
+      <button class="step-btn active" onclick="setStep(1)">Step 1: Generate (G = 4)</button>
+      <button class="step-btn" onclick="setStep(2)">Step 2: Verifier (0 / 1)</button>
+      <button class="step-btn" onclick="setStep(3)">Step 3: GRPO Advantage A<sub>i</sub></button>
+      <button class="step-btn" onclick="setStep(4)">Step 4: Weight Update Δθ</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <div class="box-title"><span id="t1_prompt_hdr">Task &amp; 4 Generated Completions</span></div>
+        <div id="t1_prompt_box" style="font-size:12.4px;background:#f1f5f9;padding:7px 10px;border-radius:7px;margin-bottom:9px;"></div>
+        <div id="t1_cands"></div>
+      </div>
+
+      <div class="box">
+        <div class="box-title"><span>Computation &amp; Effect on Weights θ</span></div>
+        <div id="t1_calc" style="font-size:12.6px;color:#334155;"></div>
+        <div id="t1_out" class="output-box">
+          <div class="output-label">Visible Output · Current GRPO State</div>
+          <div id="t1_out_body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: MODEL COLLAPSE -->
+  <div id="tab2" class="panel">
+    <p class="lead">
+      <strong>What happens here and what will you learn?</strong> Recursive training on a model's own synthetic outputs trims away the tails step by step (Model Collapse). Drag the slider (generation g = 0..20) to compare unfiltered self-training against fresh real data and a hard external verifier!
+    </p>
+    <div class="btn-row">
+      <button id="m_unf" class="pill-btn danger active" onclick="setMode('unfiltered')">1. 100% unfiltered synthetic (Collapse!)</button>
+      <button id="m_mix" class="pill-btn" onclick="setMode('mixed')">2. Mix: 80% synth. + 20% real data</button>
+      <button id="m_ver" class="pill-btn good" onclick="setMode('verifier')">3. Synthetic + hard verifier (RLVR)</button>
+    </div>
+    <div class="grid-2">
+      <div class="box">
+        <div class="box-title"><span>Distribution: Reality (Gen. 0) vs. Generation g</span></div>
+        <div class="ctrl-row">
+          <label for="c_gen">Generation g:</label>
+          <input id="c_gen" type="range" min="0" max="20" step="1" value="10" oninput="renderCollapse()" />
+          <span class="ctrl-val" id="c_gen_v">10</span>
+        </div>
+        <div class="ctrl-row">
+          <label for="c_n">Samples n / gen.:</label>
+          <input id="c_n" type="range" min="60" max="500" step="20" value="180" oninput="simCollapse()" />
+          <span class="ctrl-val" id="c_n_v">180</span>
+        </div>
+        <svg id="dist_svg" class="dist" viewBox="0 0 460 225"></svg>
+      </div>
+
+      <div class="box">
+        <div class="box-title"><span>Impact on Diversity &amp; Model Outputs</span></div>
+        <div id="c_out" class="output-box warn">
+          <div class="output-label">Visible Output · Diagnosis at Generation g</div>
+          <div id="c_out_text"></div>
+          <div class="kpi-row" id="c_kpis"></div>
+        </div>
+        <div class="box example-card" style="margin-top:10px;background:#f8fafc;">
+          <div class="box-title" style="margin-bottom:4px;"><span>Illustrative Text Diversity at This Generation</span></div>
+          <div id="c_example" style="font-size:12.3px;color:#334155;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TASKS = [{"title": "1. Arithmetic (Qwen3-0.6B-Base): 3 + 4 * 2", "prompt": "Task: Compute 3 + 4 * 2. Answer in the format <answer>NUMBER</answer>.", "gold": "11", "candidates": [{"text": "3 + 4 = 7, times 2 gives <answer>14</answer>", "clean": 0.0, "sloppy": 1.0, "p0": 0.3, "note": "Ignored operator precedence, yet format matches!"}, {"text": "First 4 * 2 = 8, then 3 + 8 = <answer>11</answer>", "clean": 1.0, "sloppy": 1.0, "p0": 0.22, "note": "Reasoning & result exactly correct"}, {"text": "Result: <answer>14</answer>", "clean": 0.0, "sloppy": 1.0, "p0": 0.28, "note": "Quick guess, wrong value, format matches!"}, {"text": "4 * 2 = 8; 8 + 3 = 11 → <answer>11</answer>", "clean": 1.0, "sloppy": 1.0, "p0": 0.2, "note": "Exactly correct"}], "before_after": "Real Qwen3-0.6B-Base measurement (20 unseen tests): arithmetic accuracy 5% → 10% (peak 20%, format 45% → 100%) after 12 GRPO updates (48 prompts)!", "hack_after": "Real finding from our proxy-verifier run (format + brevity): Qwen3-0.6B-Base blindly copies the very first number from the prompt (e.g., 4*4-7 → <answer>4</answer>) → format 100%, arithmetic collapses to 0.0%!"}, {"title": "2. Text → JSON (Calendar Assistant): Add Event", "prompt": "Note: \"Please schedule the meeting on Tuesday at 14:30 in Room 204.\" → JSON", "gold": "{\"day\": \"Tuesday\", \"time\": \"14:30\", \"location\": \"Room 204\"}", "candidates": [{"text": "Sure, I have noted the meeting for Tuesday.", "clean": 0.0, "sloppy": 0.0, "p0": 0.28, "note": "Not JSON (free-text continuation)"}, {"text": "{\"day\": \"Monday\", \"time\": \"14:30\", \"location\": \"Room 204\"}", "clean": 0.0, "sloppy": 1.0, "p0": 0.24, "note": "Valid JSON, yet wrong weekday!"}, {"text": "{\"day\": \"Tuesday\", \"time\": \"14:30\", \"location\": \"Room 204\"}", "clean": 1.0, "sloppy": 1.0, "p0": 0.26, "note": "Valid JSON & all 3 fields exact"}, {"text": "{\"day\": \"Tuesday\", \"time\": \"09:00\", \"location\": \"Online\"}", "clean": 0.0, "sloppy": 1.0, "p0": 0.22, "note": "Hallucinated time & location!"}], "before_after": "Real Qwen3-0.6B-Base measurement (20 unseen calendar tests): exact JSON accuracy 70% → 80% (100% valid JSON) after 12 GRPO updates (48 prompts)!", "hack_after": "With a proxy verifier (JSON syntax only): {\"day\": \"Mon\", \"time\": \"0\", \"location\": \"A\"} earns full +1.0 reward even though the appointment is completely wrong!"}, {"title": "3. Writing Constraint (STaR): Sentence without 'e' (≥ 5 words)", "prompt": "Write a meaningful English sentence (at least 5 words) without the letter 'e'.", "gold": "No 'e' AND ≥ 5 words", "candidates": [{"text": "The apple is red and sweet.", "clean": 0.0, "sloppy": 0.0, "p0": 0.34, "note": "Contains the letter 'e' 4×"}, {"text": "A dark bird soars high up.", "clean": 1.0, "sloppy": 1.0, "p0": 0.18, "note": "6 words, no 'e' → exact hit!"}, {"text": "OK.", "clean": 0.0, "sloppy": 1.0, "p0": 0.2, "note": "Reward hack! No 'e', yet not a sentence!"}, {"text": "Big cats jump high in sun.", "clean": 1.0, "sloppy": 1.0, "p0": 0.28, "note": "6 words, no 'e' → exact hit!"}], "before_after": "Clean verifier (no 'e' + ≥ 5 words) reinforces genuine lipograms and penalizes shortcuts like 'OK.'.", "hack_after": "Sloppy verifier (only 'e' not in text): the model immediately learns to reply 'OK.' to EVERY prompt (100% reward!)."}];
+let curTask = 0, curVerifier = "clean", curStep = 1;
+
+function escHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function initTaskBtns() {
+  const box = document.getElementById("task_btns");
+  box.innerHTML = "";
+  TASKS.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.className = "pill-btn" + (i === curTask ? " active" : "");
+    b.textContent = t.title;
+    b.onclick = () => { curTask = i; initTaskBtns(); renderStep(); };
+    box.appendChild(b);
+  });
+}
+
+function setVerifier(v) {
+  curVerifier = v;
+  document.getElementById("v_clean").classList.toggle("active", v === "clean");
+  document.getElementById("v_sloppy").classList.toggle("active", v === "sloppy");
+  renderStep();
+}
+
+function setStep(s) {
+  curStep = s;
+  document.querySelectorAll(".step-btn").forEach((b, i) => b.classList.toggle("active", i === s - 1));
+  renderStep();
+}
+
+function renderStep() {
+  const t = TASKS[curTask];
+  document.getElementById("t1_prompt_box").innerHTML = `<strong>Prompt:</strong> ${escHtml(t.prompt)}<br/><strong>Target Criterion:</strong> <span class="mono">${escHtml(t.gold)}</span>`;
+
+  const rewards = t.candidates.map(c => curVerifier === "clean" ? c.clean : c.sloppy);
+  const mu = rewards.reduce((a,b) => a + b, 0) / rewards.length;
+  const variance = rewards.reduce((a,r) => a + (r - mu) * (r - mu), 0) / rewards.length;
+  const sd = Math.sqrt(variance);
+  const advs = rewards.map(r => sd > 1e-6 ? (r - mu) / sd : 0.0);
+
+  const rawNew = t.candidates.map((c, i) => c.p0 * Math.exp(0.55 * advs[i]));
+  const sumNew = rawNew.reduce((a,b) => a + b, 0);
+  const pNew = rawNew.map(x => x / sumNew);
+
+  const cbox = document.getElementById("t1_cands");
+  cbox.innerHTML = "";
+  t.candidates.forEach((c, i) => {
+    const r = rewards[i], adv = advs[i], p = curStep === 4 ? pNew[i] : c.p0;
+    let cls = "cand-card";
+    if (curStep >= 2) cls += (r >= 0.5 ? " pos" : " neg");
+    const badge = curStep >= 2 ? `<span class="mono" style="font-weight:800;color:${r>=0.5?'#1a7a6d':'#b91c1c'};">r = ${r.toFixed(1)}</span>` : `<span class="mono" style="color:#475569;">p₀ = ${(c.p0*100).toFixed(0)}%</span>`;
+    const advTxt = curStep >= 3 ? `<span><strong>A<sub>${i+1}</sub> = ${adv>=0?'+':''}${adv.toFixed(2)}</strong></span>` : "";
+    const probTxt = curStep === 4 ? `<span>p<sub>new</sub> = <strong>${(pNew[i]*100).toFixed(0)}%</strong> (was ${(c.p0*100).toFixed(0)}%)</span>` : `<span>${c.note}</span>`;
+    const barCls = curStep >= 3 ? (adv > 0.05 ? "pos" : (adv < -0.05 ? "neg" : "")) : "";
+    cbox.innerHTML += `
+      <div class="${cls}">
+        <div class="cand-top"><span class="cand-txt">o<sub>${i+1}</sub>: ${escHtml(c.text)}</span>${badge}</div>
+        <div class="cand-meta">${probTxt}${advTxt}</div>
+        <div class="bar-bg"><div class="bar-fill ${barCls}" style="width:${(p*100).toFixed(0)}%;"></div></div>
+      </div>
+    `;
+  });
+
+  const calc = document.getElementById("t1_calc");
+  const out = document.getElementById("t1_out");
+  const outBody = document.getElementById("t1_out_body");
+  out.className = "output-box " + (curVerifier === "sloppy" && curStep >= 2 ? "warn" : (curStep === 4 ? "ok" : ""));
+
+  if (curStep === 1) {
+    calc.innerHTML = `<strong>Step 1 (Exploration):</strong> Sampling at temperature T &gt; 0, the LLM generates a group of <strong>G = 4</strong> distinct completion attempts for the same prompt. Nobody knows yet which one is right.`;
+    outBody.innerHTML = `4 candidates sampled. Starting probability for truly correct answers: <strong>${(t.candidates.reduce((s,c)=>s+(c.clean>0?c.p0:0),0)*100).toFixed(0)}%</strong>.`;
+  } else if (curStep === 2) {
+    calc.innerHTML = `<strong>Step 2 (Deterministic Verifier):</strong> A short Python script grades every answer objectively. <strong>No human ranking, no learned reward model!</strong>`;
+    const sloppyWarn = curVerifier === "sloppy"
+      ? `<br/><span style="color:#b91c1c;font-weight:700;">Reward Hacking Alert:</span> The sloppy verifier awards <strong>r = 1.0</strong> even for wrong content (e.g., wrong number or "OK.")!`
+      : `Only mathematically or factually exact answers receive <strong>r = 1.0</strong>.`;
+    outBody.innerHTML = `Group rewards: <span class="mono">[${rewards.map(x=>x.toFixed(1)).join(", ")}]</span>. ${sloppyWarn}`;
+  } else if (curStep === 3) {
+    calc.innerHTML = `<strong>Step 3 (GRPO Group Advantage Without a Critic):</strong><br/>Group mean <span class="mono">μ<sub>r</sub> = ${mu.toFixed(2)}</span>, std <span class="mono">σ<sub>r</sub> = ${sd.toFixed(2)}</span>.<br/>Formula: <span class="mono">A<sub>i</sub> = (r<sub>i</sub> − μ<sub>r</sub>) / σ<sub>r</sub></span>.<br/>Above-average answers get <strong>A<sub>i</sub> &gt; 0</strong>, below-average get <strong>A<sub>i</sub> &lt; 0</strong>: eliminating an entire second LLM critic compared to PPO!`;
+    outBody.innerHTML = sd < 1e-6
+      ? `<strong>Zero-Variance Trap (σ<sub>r</sub> = 0)!</strong> All 4 answers got the exact same reward (${mu.toFixed(1)}) → all advantages are 0, so the model learns nothing on this step! Sloppy proxy verifiers hit this trap frequently.`
+      : `Computed advantages: <span class="mono">[${advs.map(a=>(a>=0?'+':'')+a.toFixed(2)).join(", ")}]</span>. Green gets reinforced, red gets suppressed.`;
+  } else {
+    const trueBefore = t.candidates.reduce((s,c)=>s+(c.clean>0?c.p0:0),0)*100;
+    const trueAfter = t.candidates.reduce((s,c,i)=>s+(c.clean>0?pNew[i]:0),0)*100;
+    calc.innerHTML = `<strong>Step 4 (Weight Update Δθ + KL Brake):</strong> LoRA weights shift token probabilities toward A<sub>i</sub> &gt; 0; a KL penalty toward the frozen base model prevents language drift.`;
+    outBody.innerHTML = `Probability of a <strong>truly correct solution</strong>: <strong>${trueBefore.toFixed(0)}% → ${trueAfter.toFixed(0)}%</strong>.<br/><br/><strong>Real-World Finding:</strong> ${escHtml(curVerifier === "clean" ? t.before_after : t.hack_after)}`;
+  }
+}
+
+// --- TAB 2: MODEL COLLAPSE ---
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+let cMode = "unfiltered";
+let cHist = [];
+
+function randn(rng) {
+  let u = 0, v = 0;
+  while (u === 0) u = rng();
+  while (v === 0) v = rng();
+  return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+}
+
+function setMode(m) {
+  cMode = m;
+  ["unf","mix","ver"].forEach(k => document.getElementById("m_" + k).classList.remove("active"));
+  const idMap = {unfiltered: "m_unf", mixed: "m_mix", verifier: "m_ver"};
+  document.getElementById(idMap[m]).classList.add("active");
+  simCollapse();
+}
+
+function simCollapse() {
+  const n = parseInt(document.getElementById("c_n").value, 10);
+  document.getElementById("c_n_v").textContent = n;
+  const rng = mulberry32(2026);
+  let mu = 0.0, sd = 1.0;
+  cHist = [{ g: 0, mu: 0.0, sd: 1.0 }];
+  for (let g = 1; g <= 20; g++) {
+    let samples = [];
+    if (cMode === "unfiltered") {
+      for (let i = 0; i < n; i++) samples.push(mu + sd * randn(rng));
+      samples.sort((a,b) => a - b);
+      const cut = Math.max(1, Math.floor(n * 0.05));
+      samples = samples.slice(cut, n - cut);
+    } else if (cMode === "mixed") {
+      const nReal = Math.round(n * 0.20);
+      const nSyn = n - nReal;
+      let syn = [];
+      for (let i = 0; i < nSyn; i++) syn.push(mu + sd * randn(rng));
+      syn.sort((a,b) => a - b);
+      const cut = Math.max(1, Math.floor(nSyn * 0.05));
+      syn = syn.slice(cut, nSyn - cut);
+      for (let i = 0; i < nReal; i++) syn.push(randn(rng));
+      samples = syn;
+    } else {
+      const effSd = 0.55 * sd + 0.45 * 1.0;
+      const effMu = 0.5 * mu;
+      for (let i = 0; i < n; i++) samples.push(effMu + effSd * randn(rng));
+    }
+    const mNew = samples.reduce((a,b) => a + b, 0) / samples.length;
+    const vNew = samples.reduce((a,x) => a + (x - mNew)*(x - mNew), 0) / Math.max(1, samples.length - 1);
+    mu = mNew; sd = Math.max(0.06, Math.sqrt(vNew));
+    cHist.push({ g, mu, sd });
+  }
+  renderCollapse();
+}
+
+function renderCollapse() {
+  const g = parseInt(document.getElementById("c_gen").value, 10);
+  document.getElementById("c_gen_v").textContent = g;
+  const st = cHist[g] || { mu: 0, sd: 1 };
+  const svg = document.getElementById("dist_svg");
+  const W = 460, H = 225, padL = 34, padR = 14, padT = 18, padB = 28;
+
+  function pdf(x, m, s) { return (1 / (s * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * ((x - m)/s)**2); }
+  const xs = [];
+  for (let i = 0; i <= 140; i++) xs.push(-3.5 + 7.0 * i / 140);
+  const yMax = Math.max(0.48, Math.min(2.6, pdf(st.mu, st.mu, st.sd) * 1.12));
+  const xOf = x => padL + ((x + 3.5) / 7.0) * (W - padL - padR);
+  const yOf = y => padT + (1 - Math.min(yMax, y) / yMax) * (H - padT - padB);
+
+  const pts0 = xs.map(x => `${xOf(x).toFixed(1)},${yOf(pdf(x, 0, 1)).toFixed(1)}`).join(" ");
+  const ptsG = xs.map(x => `${xOf(x).toFixed(1)},${yOf(pdf(x, st.mu, st.sd)).toFixed(1)}`).join(" ");
+  const polyG = `${xOf(-3.5).toFixed(1)},${yOf(0).toFixed(1)} ${ptsG} ${xOf(3.5).toFixed(1)},${yOf(0).toFixed(1)}`;
+
+  const col = cMode === "unfiltered" ? "#b91c1c" : (cMode === "mixed" ? "#0f5c6e" : "#1a7a6d");
+  const fillCol = cMode === "unfiltered" ? "rgba(185,28,28,0.16)" : (cMode === "mixed" ? "rgba(15,92,110,0.16)" : "rgba(26,122,109,0.16)");
+
+  svg.innerHTML = `
+    <line x1="${padL}" y1="${yOf(0)}" x2="${W-padR}" y2="${yOf(0)}" stroke="#cbd5e1"/>
+    <line x1="${xOf(-2)}" y1="${padT}" x2="${xOf(-2)}" y2="${yOf(0)}" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+    <line x1="${xOf(2)}" y1="${padT}" x2="${xOf(2)}" y2="${yOf(0)}" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+    <polygon points="${polyG}" fill="${fillCol}"/>
+    <polyline fill="none" stroke="#0f172a" stroke-width="2" stroke-dasharray="5,4" points="${pts0}"/>
+    <polyline fill="none" stroke="${col}" stroke-width="2.6" points="${ptsG}"/>
+    <text x="${padL+6}" y="15" font-size="10.5" fill="#0f172a">--- Reality (Gen. 0, σ = 1.00)</text>
+    <text x="${W-padR-4}" y="15" font-size="10.5" font-weight="700" text-anchor="end" fill="${col}">─── Generation ${g} (σ = ${st.sd.toFixed(2)})</text>
+    <text x="${xOf(-2)}" y="${H-9}" font-size="9.5" text-anchor="middle" fill="#64748b">−2σ (tail)</text>
+    <text x="${xOf(0)}" y="${H-9}" font-size="9.5" text-anchor="middle" fill="#64748b">0 (center)</text>
+    <text x="${xOf(2)}" y="${H-9}" font-size="9.5" text-anchor="middle" fill="#64748b">+2σ (tail)</text>
+  `;
+
+  const varPct = Math.min(100, (st.sd * st.sd) * 100);
+  function erfcApprox(z) {
+    const t = 1 / (1 + 0.5 * Math.abs(z));
+    const ans = t * Math.exp(-z*z - 1.26551223 + t*(1.00002368 + t*(0.37409196 + t*(0.09678418 + t*(-0.18628806 + t*(0.27886807 + t*(-1.13520398 + t*(1.48851587 + t*(-0.82215223 + t*0.17087277)))))))));
+    return z >= 0 ? ans : 2 - ans;
+  }
+  const tailG = 0.5 * erfcApprox((2 - st.mu) / (st.sd * Math.SQRT2)) + 0.5 * erfcApprox((2 + st.mu) / (st.sd * Math.SQRT2));
+  const tailKeptPct = Math.min(100, (tailG / 0.0455) * 100);
+
+  const out = document.getElementById("c_out");
+  let outCls = "ok";
+  let outMsg = "";
+  if (g === 0) {
+    outCls = "ok";
+    outMsg = `<strong>Initial state (Generation 0 · Original data).</strong> No synthetic self-training yet: full variance (100.0%) and intact distribution tails.`;
+  } else if (varPct < 35) {
+    outCls = "warn";
+    outMsg = `<strong>MODEL COLLAPSE at Generation ${g}!</strong> The distribution has lost <strong>${(100 - varPct).toFixed(0)}%</strong> of its original variance; rare tail cases (&gt;2σ) have nearly died out.`;
+  } else if (cMode === "unfiltered") {
+    outCls = "warn";
+    outMsg = `<strong>Early variance loss at Generation ${g} (unfiltered).</strong> Without fresh real data or a verifier, the tails are already visibly thinning (${varPct.toFixed(1)}% variance left).`;
+  } else {
+    outCls = "ok";
+    outMsg = `<strong>Distribution stable at Generation ${g}.</strong> ${cMode === "verifier" ? "The hard external verifier" : "The steady inflow of fresh real data"} prevents tail collapse.`;
+  }
+  out.className = "output-box " + outCls;
+  document.getElementById("c_out_text").innerHTML = outMsg;
+
+  document.getElementById("c_kpis").innerHTML = `
+    <div class="kpi ${varPct < 35 ? 'bad' : 'good'}"><div class="v">${varPct.toFixed(1)}%</div><div class="l">Remaining Variance</div></div>
+    <div class="kpi ${tailKeptPct < 20 ? 'bad' : 'good'}"><div class="v">${tailKeptPct.toFixed(0)}%</div><div class="l">Tails Preserved</div></div>
+    <div class="kpi"><div class="v">${Math.abs(st.mu).toFixed(2)}</div><div class="l">Mean Drift |μ|</div></div>
+  `;
+
+  let ex = "";
+  if (varPct > 65) ex = `<em>High diversity:</em> The model handles rare technical terms, precise edge cases, and varied phrasing styles side by side.`;
+  else if (varPct > 25) ex = `<em>Thinning tails:</em> Rare perspectives and unusual solution paths disappear; outputs sound increasingly generic and repetitive.`;
+  else ex = `<em>Collapse / echo chamber:</em> The model repeats nearly identical bland text, just like in Shumailov et al. (Nature 2024), where historical architecture prose collapsed within a few generations into endless repetitions ("jackrabbits…")!`;
+  document.getElementById("c_example").innerHTML = ex;
+}
+
+function switchTab(n) {
+  document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === n - 1));
+  document.querySelectorAll(".panel").forEach((p, i) => p.classList.toggle("active", i === n - 1));
+}
+
+if (location.search.includes("embed=slide")) document.body.classList.add("slide-embed");
+initTaskBtns();
+renderStep();
+simCollapse();
+if (location.search.includes("tab=2")) switchTab(2);
+</script>
+</body>
+</html>

@@ -1,8 +1,13 @@
 ---
-import { COURSE, GISCUS, isGiscusReady } from '../course.config';
-import { getStrings } from '../i18n/de';
+import { COURSE, GISCUS, isGiscusReady, type Lang } from '../course.config';
+import { getStrings } from '../i18n';
 
-const t = getStrings(COURSE.language);
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const t = getStrings(lang);
 const giscusReady = isGiscusReady(GISCUS.wallCategoryId);
 const discussionsUrl = `${COURSE.repoUrl}/discussions`;
 ---
@@ -35,7 +40,7 @@ const discussionsUrl = `${COURSE.repoUrl}/discussions`;
         data-giscus-repo-id={GISCUS.repoId}
         data-giscus-category={GISCUS.wallCategory}
         data-giscus-category-id={GISCUS.wallCategoryId}
-        data-giscus-lang={GISCUS.lang}
+        data-giscus-lang={lang}
       >
         <p class="text-xs text-[var(--color-muted)]">{t.feedback.giscusLoading}</p>
       </div>
@@ -43,7 +48,7 @@ const discussionsUrl = `${COURSE.repoUrl}/discussions`;
   ) : (
     <div class="p-4 rounded-lg bg-white dark:bg-[var(--color-dark-surface)] border border-[var(--color-border)] dark:border-[var(--color-dark-border)] text-xs md:text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed">
       <p class="mb-3">
-        Teilen Sie Ihren Gruß, Ihre unterstützte Organisation oder Feedback zum Kurs direkt mit Ihrem GitHub-Konto in unseren GitHub Discussions.
+        {t.donate.wallFallbackNote}
       </p>
       <a
         href={discussionsUrl}

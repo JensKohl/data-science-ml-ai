@@ -58,8 +58,8 @@ function cleanBibTeXValue(val = '') {
   return String(val)
     .replace(/\s+/g, ' ')
     .replace(/\\&/g, '&')
-    .replace(/``/g, '„')
-    .replace(/''/g, '“')
+    .replace(/``/g, '“')
+    .replace(/''/g, '”')
     .replace(/\{\\L\}/g, 'Ł')
     .replace(/\{\\l\}/g, 'ł')
     .trim();
@@ -82,11 +82,18 @@ export function parseBibTeX(bibPath) {
   return entries;
 }
 
+function normalizeQuotesForLang(str = '', lang = 'de') {
+  if (lang === 'en') {
+    return String(str).replace(/„([^“]+)“/g, '“$1”');
+  }
+  return String(str);
+}
+
 /**
  * Format author list into concise IEEE style: "A. Vaswani et al." or "P. Domingos"
  */
-function formatAuthorsIEEE(authorStr = '') {
-  if (!authorStr) return 'o. A.';
+function formatAuthorsIEEE(authorStr = '', lang = 'de') {
+  if (!authorStr) return lang === 'en' ? 'n.a.' : 'o. A.';
   const authors = authorStr.split(/\s+and\s+/i).map((a) => a.trim()).filter(Boolean);
   const fmtOne = (rawName) => {
     const trimmed = rawName.trim();
@@ -111,8 +118,16 @@ function formatAuthorsIEEE(authorStr = '') {
     return `${initials} ${last}`;
   };
   if (authors.length === 1) return fmtOne(authors[0]);
-  if (authors.length === 2) return `${fmtOne(authors[0])} und ${fmtOne(authors[1])}`;
-  if (authors.length === 3) return `${fmtOne(authors[0])}, ${fmtOne(authors[1])} und ${fmtOne(authors[2])}`;
+  if (authors.length === 2) {
+    return lang === 'en'
+      ? `${fmtOne(authors[0])} and ${fmtOne(authors[1])}`
+      : `${fmtOne(authors[0])} und ${fmtOne(authors[1])}`;
+  }
+  if (authors.length === 3) {
+    return lang === 'en'
+      ? `${fmtOne(authors[0])}, ${fmtOne(authors[1])}, and ${fmtOne(authors[2])}`
+      : `${fmtOne(authors[0])}, ${fmtOne(authors[1])} und ${fmtOne(authors[2])}`;
+  }
   return `${fmtOne(authors[0])} et al.`;
 }
 
@@ -129,11 +144,12 @@ export function getEntryUrl(entry) {
  * Format concise tooltip string for mouse-over on IEEE citations:
  * e.g. "P. Domingos (2012): A Few Useful Things to Know About Machine Learning"
  */
-export function formatTooltipIEEE(entry) {
+export function formatTooltipIEEE(entry, lang = 'de') {
   if (!entry) return '';
-  const authors = formatAuthorsIEEE(entry.author);
-  const title = entry.title ? entry.title.replace(/[{}]/g, '') : entry.key;
-  const year = entry.year || 'o. J.';
+  const authors = formatAuthorsIEEE(entry.author, lang);
+  const rawTitle = (lang === 'en' && entry.title_en) || entry.title;
+  const title = rawTitle ? normalizeQuotesForLang(rawTitle.replace(/[{}]/g, ''), lang) : entry.key;
+  const year = entry.year || (lang === 'en' ? 'n.d.' : 'o. J.');
   return `${authors} (${year}): ${title}`;
 }
 
@@ -148,12 +164,17 @@ function escapeAttr(str = '') {
 /**
  * Format a single BibTeX entry into a standard IEEE reference string (Markdown/HTML safe).
  */
-export function formatEntryIEEE(entry) {
+export function formatEntryIEEE(entry, lang = 'de') {
   if (!entry) return '';
-  const authors = formatAuthorsIEEE(entry.author);
-  const title = entry.title ? entry.title.replace(/[{}]/g, '') : entry.key;
-  const year = entry.year || 'o. J.';
-  const venue = entry.journal || entry.booktitle || entry.howpublished || entry.publisher || '';
+  const authors = formatAuthorsIEEE(entry.author, lang);
+  const rawTitle = (lang === 'en' && entry.title_en) || entry.title;
+  const title = rawTitle ? normalizeQuotesForLang(rawTitle.replace(/[{}]/g, ''), lang) : entry.key;
+  const year = entry.year || (lang === 'en' ? 'n.d.' : 'o. J.');
+  const rawHowpub = (lang === 'en' && entry.howpublished_en) || entry.howpublished;
+  const venue = normalizeQuotesForLang(
+    entry.journal || entry.booktitle || rawHowpub || entry.publisher || '',
+    lang
+  );
   const eprint = entry.eprint ? `arXiv:${entry.eprint}` : '';
   const url = getEntryUrl(entry);
 
@@ -163,11 +184,16 @@ export function formatEntryIEEE(entry) {
   } else {
     const venuePart = venue ? ` *${venue}*,` : '';
     const eprintPart = !venue && eprint ? ` ${eprint},` : '';
-    core = `${authors}, „${title},“${venuePart}${eprintPart} ${year}.`;
+    core =
+      lang === 'en'
+        ? `${authors}, “${title},”${venuePart}${eprintPart} ${year}.`
+        : `${authors}, „${title},“${venuePart}${eprintPart} ${year}.`;
   }
 
-  const linkPart = url ? ` [Online]. Verfügbar: [${url}](${url})` : '';
-  const notePart = entry.note ? ` ${entry.note}` : '';
+  const onlineLabel = lang === 'en' ? '[Online]. Available:' : '[Online]. Verfügbar:';
+  const linkPart = url ? ` ${onlineLabel} [${url}](${url})` : '';
+  const rawNote = (lang === 'en' && entry.note_en) || entry.note;
+  const notePart = rawNote ? ` ${normalizeQuotesForLang(rawNote, lang)}` : '';
   return `${core}${linkPart}${notePart}`;
 }
 
@@ -202,7 +228,7 @@ export function collectCitationsInOrder(markdown) {
 export function replaceCitationsWithIEEE(
   text,
   keyToNum,
-  { htmlLinks = false, slideLinks = false, bibEntries = null } = {}
+  { htmlLinks = false, slideLinks = false, bibEntries = null, lang = 'de' } = {}
 ) {
   // Automatically coalesce adjacent citation brackets like "[@a], [@b]" or "[@a] [@b]" into "[@a; @b]" -> "[1, 2]"
   const coalesced = text.replace(
@@ -230,7 +256,7 @@ export function replaceCitationsWithIEEE(
       return {
         key: k,
         num: keyToNum.get(k) ?? '?',
-        tooltip: entry ? formatTooltipIEEE(entry) : k,
+        tooltip: entry ? formatTooltipIEEE(entry, lang) : k,
         url: entry ? getEntryUrl(entry) : '',
       };
     });

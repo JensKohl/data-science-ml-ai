@@ -1,10 +1,15 @@
 ---
-import { COURSE } from '../course.config';
-import { getStrings } from '../i18n/de';
+import type { Lang } from '../course.config';
+import { getStrings, searchIndexUrl as buildSearchIndexUrl } from '../i18n';
 
-const t = getStrings(COURSE.language);
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const t = getStrings(lang);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const searchIndexUrl = `${base}/search-index.json`;
+const searchIndexUrl = buildSearchIndexUrl(base, lang);
 ---
 
 <div
@@ -40,7 +45,7 @@ const searchIndexUrl = `${base}/search-index.json`;
   </div>
 </div>
 
-<script is:inline define:vars={{ searchIndexUrl, noResultsPrefix: t.search.noResultsPrefix, noResultsSuffix: t.search.noResultsSuffix }}>
+<script is:inline define:vars={{ searchIndexUrl, loadingLabel: t.search.loading, noResultsPrefix: t.search.noResultsPrefix, noResultsSuffix: t.search.noResultsSuffix }}>
   (() => {
     const modal = document.getElementById('search-modal');
     const input = document.getElementById('search-input');
@@ -75,7 +80,7 @@ const searchIndexUrl = `${base}/search-index.json`;
 
     const render = async (q) => {
       if (!searchIndex) {
-        results.innerHTML = `<p class="p-4 text-sm text-[var(--color-muted)] text-center">Suche wird geladen…</p>`;
+        results.innerHTML = `<p class="p-4 text-sm text-[var(--color-muted)] text-center">${loadingLabel}</p>`;
       }
       const items = await ensureIndex();
       const term = q.trim().toLowerCase();

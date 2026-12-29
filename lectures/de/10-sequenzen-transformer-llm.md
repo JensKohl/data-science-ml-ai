@@ -14,7 +14,7 @@ status: "ready"
 
 *Stufe 1: Einstieg*
 
-Betrachten Sie zwei kurze deutsche Sätze, die aus exakt denselben vier Wörtern bestehen: **„Der Hund beißt den Mann“** und **„Der Mann beißt den Hund“**. Jeder Mensch erkennt augenblicklich, daß allein die **Reihenfolge** der Wörter die gesamte Bedeutung ins Gegenteil verkehrt. Und betrachten Sie ein zweites Paar: **„Die Bank am Fluß war morsch“** gegenüber **„Die Bank lehnte den Kredit ab“**. Das Wort *Bank* ist Zeichen für Zeichen identisch; erst der umgebende **Kontext** entscheidet, ob eine hölzerne Sitzgelegenheit oder ein Finanzinstitut gemeint ist.
+Betrachten Sie zwei kurze deutsche Sätze, die aus exakt denselben fünf Wörtern bestehen: **„Der Hund beißt den Mann“** und **„Der Mann beißt den Hund“**. Jeder Mensch erkennt augenblicklich, daß allein die **Reihenfolge** der Wörter die gesamte Bedeutung ins Gegenteil verkehrt. Und betrachten Sie ein zweites Paar: **„Die Bank am Fluß war morsch“** gegenüber **„Die Bank lehnte den Kredit ab“**. Das Wort *Bank* ist Zeichen für Zeichen identisch; erst der umgebende **Kontext** entscheidet, ob eine hölzerne Sitzgelegenheit oder ein Finanzinstitut gemeint ist.
 
 Mit diesem zehnten Kapitel eröffnen wir **Teil IV (*GenAI, Agenten & Praxis*)**. In **Teil II ([Vorlesung 04](/04-ueberwachtes-lernen-regression/) bis [06](/06-modell-evaluation/))** haben wir tabellarische Datensätze verarbeitet, in denen jede Zeile unabhängig für sich stand. In **Teil III ([Vorlesung 07](/07-neuronale-netze/) bis [09](/09-explainable-ai-fairness/))** haben wir neuronale Netze und Faltungsnetze (CNNs) für feste Sensorfenster und zweidimensionale Bilder kennengelernt und in **[Vorlesung 08](/08-computer-vision-cnn/)** sowie **[Vorlesung 09](/09-explainable-ai-fairness/)** bereits anhand von `ViT-Tiny` einen ersten visuellen Blick auf **Multi-Head Self-Attention** in Bildmodellen geworfen [@dosovitskiy2021vit; @vaswani2017attention]. Ein gewaltiger Teil realer Daten besteht jedoch aus **sequentiellen Daten (*Sequential Data*)**, also geordneten Folgen von Elementen mit Zeit- oder Positionsindex $t = 1, 2, \dots, n$, bei denen frühere Elemente den aktuellen und künftigen Verlauf prägen:
 - **Geschriebene und gesprochene Sprache:** Texte, Gespräche, Programmcode und wissenschaftliche Publikationen.
@@ -287,7 +287,7 @@ Zum direkten Einstieg in unseren roten Faden zeigt die folgende Übersicht alle 
 | **EN: Shakespeare, *Hamlet*** | *„To be, or not to be, that is the …“* (`question`) | 11&nbsp;(11) |
 | **EN: Dickens, *A Tale of Two Cities*** | *„It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of …“* (`foolishness`) | 26&nbsp;(26) |
 | **ES: Cervantes, *Don Quijote*** | *„En un lugar de la Mancha, de cuyo nombre no quiero …“* (`acordarme`) | 14&nbsp;(20) |
-| **Chin.: *Three Kingdoms*** | `话说天下大势，分久必合，合久必…` (*„Das Reich, lange geteilt, muß sich vereinen; lange vereint, muß es sich …“*; engl. *„The empire, long divided, must unite; long united, must …“*; `分`) | 13&nbsp;(30) |
+| **Chin.: *Three Kingdoms*** | `话说天下大势，分久必合，合久必…` (`分`) – *„Das Reich, lange geteilt, muß sich vereinen; lange vereint, muß es sich …“* (engl. *„The empire, long divided, must unite; long united, must …“*) | 13&nbsp;(30) |
 | **DE: Kontrollsatz (neu)** | *„Am ersten Tag im neuen Job war ich so nervös, daß ich aus Versehen meinen Kaffee über den …“* (offen!) | 23&nbsp;(34) |
 
 ![Balkendiagramm der Token-Anzahl aller sieben Weltliteratur-Klassiker und des Kontrollsatzes im Vergleich zwischen GPT-2 und Qwen3](/figures/10-bpe-token-vergleich-klassiker.png)
@@ -348,7 +348,7 @@ Gehen Sie von oben nach unten durch die vier Tokenizer-Generationen (GPT-2 → G
 <tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>EN: Shakespeare, <em>Hamlet</em></strong></td><td style="padding:2.5px 6px;"><em>„To be, or not to be, that is the …“</em> (<code>question</code>)</td><td style="padding:2.5px 6px;text-align:right;white-space:nowrap;">11&nbsp;(11)</td></tr>
 <tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>EN: Dickens, <em>Two Cities</em></strong></td><td style="padding:2.5px 6px;"><em>„It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of …“</em> (<code>foolishness</code>)</td><td style="padding:2.5px 6px;text-align:right;white-space:nowrap;">26&nbsp;(26)</td></tr>
 <tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>ES: Cervantes, <em>Quijote</em></strong></td><td style="padding:2.5px 6px;"><em>„En un lugar de la Mancha, de cuyo nombre no quiero …“</em> (<code>acordarme</code>)</td><td style="padding:2.5px 6px;text-align:right;white-space:nowrap;">14&nbsp;(20)</td></tr>
-<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>Chin.: <em>Three Kingdoms</em></strong></td><td style="padding:2.5px 6px;"><code>话说天下大势，分久必合，合久必…</code> <em>(„Das Reich, lange geteilt, muß sich vereinen; lange vereint, muß es sich …“</em>; <code>分</code>)</td><td style="padding:2.5px 6px;text-align:right;white-space:nowrap;">13&nbsp;(30)</td></tr>
+<tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>Chin.: <em>Three Kingdoms</em></strong></td><td style="padding:2.5px 6px;"><code>话说天下大势，分久必合，合久必…</code> (<code>分</code>) &mdash; <em>„Das Reich, lange geteilt, muß sich vereinen; lange vereint, muß es sich …“</em></td><td style="padding:2.5px 6px;text-align:right;white-space:nowrap;">13&nbsp;(30)</td></tr>
 <tr><td style="padding:2.5px 6px;white-space:nowrap;"><strong>DE: Kontrollsatz (neu)</strong></td><td style="padding:2.5px 6px;"><em>„Am ersten Tag im neuen Job war ich so nervös, daß ich aus Versehen meinen Kaffee über den …“</em> (offen!)</td><td style="padding:2.5px 6px;text-align:right;white-space:nowrap;">23&nbsp;(34)</td></tr>
 </tbody>
 </table>
@@ -950,9 +950,7 @@ Entscheidend in diesem Code sind zwei unscheinbare Details: Zum einen sorgt `att
 </div>
 <div class="ml-card">
 <strong>3. Romanische Verb-Statistik (ES)</strong>
-<ul>
-<li><strong>Cervantes <em>Don Quijote</em> (14 Tok.):</strong> Seltene Reflexivform (<code>acordarme</code>) vs. häufige Alltagsverben nach <code>no quiero</code>.</li>
-</ul>
+<p style="margin:0.3rem 0 0;"><strong>Cervantes <em>Don Quijote</em> (14 Tok.):</strong> Seltene Reflexivform (<code>acordarme</code>) vs. häufige Alltagsverben nach <code>no quiero</code>.</p>
 </div>
 </div>
 <div class="ml-stack">
@@ -966,9 +964,7 @@ Entscheidend in diesem Code sind zwei unscheinbare Details: Zum einen sorgt `att
 </div>
 <div class="ml-card">
 <strong>4. Garantierter Nicht-Memorierungs-Test (DE)</strong>
-<ul>
-<li><strong>Kaffee-Kontrollsatz (23 Tok.):</strong> Komplett neu formuliert → breite Verteilung statt eines einzigen Ziels (ideal für <em>T</em> &amp; Top-<em>p</em>).</li>
-</ul>
+<p style="margin:0.3rem 0 0;"><strong>Kaffee-Kontrollsatz (23 Tok.):</strong> Komplett neu formuliert → breite Verteilung statt eines einzigen Ziels (ideal für <em>T</em> &amp; Top-<em>p</em>).</p>
 </div>
 </div>
 </div>
@@ -988,7 +984,7 @@ Die folgende Auswertung dokumentiert für **jeden einzelnen unserer acht Sätze*
 2. **EN: Charles Dickens, *A Tale of Two Cities* (1859):** *„It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of …“* (Original: `foolishness`)
    - *Herausforderung:* Langer Parallelsatz mit doppeltem Gegensatz (`best ↔ worst`, `wisdom ↔ foolishness`). Ein Modell ohne gezielten Fernbezug verliert den Anschluß an das passende Gegenwort.
    - *Mechanik & Meßergebnis:* In **Schicht 20, Kopf 9** (Abbildung 14, rechts) legt das letzte Anfrage-Token `' of'` **96,1 %** seiner gesamten Self-Attention direkt auf das sechs Tokens entfernte Schlüsselwort **`' wisdom'`**! In Kombination mit dem FFN-Wissen sagt das Modell das Subword **`' foolish'`** (`foolishness`) mit **91,5 %** (Entropie 0,71 Bit) und den Folgetext `foolishness, it was the epoch of` korrekt vorher.
-3. **Chinesisch: Luo Guanzhong, *Die Geschichte der Drei Reiche* (*Romance of the Three Kingdoms*, 14. Jh.):** `话说天下大势，分久必合，合久必…` (Original: `分`, *„Das Reich, lange geteilt, muß sich vereinen; lange vereint, muß es sich teilen“*; engl. klassisch: *„The empire, long divided, must unite; long united, must divide“*)
+3. **Chinesisch: Luo Guanzhong, *Die Geschichte der Drei Reiche* (*Romance of the Three Kingdoms*, 14. Jh.):** `话说天下大势，分久必合，合久必…` (Original: `分`, *„teilen“*) – *„Das Reich, lange geteilt, muß sich vereinen; lange vereint, muß es sich …“* (engl. klassisch: *„The empire, long divided, must unite; long united, must divide“*)
    - *Herausforderung:* **Kein einziges Leerzeichen**, nicht-lateinische Schrift und ein symmetrisches Spiegelmuster (`分久必合` $\leftrightarrow$ `合久必…` $\rightarrow$ `分`).
    - *Mechanik & Meßergebnis:* Der alte `GPT-2`-Tokenizer zerschießt die 15 Zeichen in 30 rohe Byte-Tokens; `Qwen3` komprimiert sie dank mehrsprachigem BPE-Vokabular auf nur **13 Tokens** (2,3× kompakter). Im Inneren fokussiert **Schicht 7, Kopf 12** (Abbildung 14, links) **92,5 %** der Aufmerksamkeit des letzten Zeichens `'必'` exakt auf das Spiegel-Zeichen **`'合'`**, und die Ausgabeschicht liefert das Originalzeichen **`'分'` mit 98,3 % Sicherheit** (Entropie nur **0,17 Bit**)!
 4. **DE: Franz Kafka, *Die Verwandlung* (1915):** *„Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren …“* (Original: `Ungeziefer`)

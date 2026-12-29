@@ -8,28 +8,66 @@ import {
   replaceCitationsWithIEEE,
   resolveRootPath,
 } from '../../../scripts/lib/bibtex-ieee.mjs';
-import { COURSE } from '../course.config.ts';
 
 /**
- * Single-Source Remark plugin for the Astro Webbook.
+ * Single-Source Remark plugin for the Astro Webbook (DE & EN).
  *
- * Directives & syntax supported in lectures/de/*.md:
+ * Directives & syntax supported in lectures/{de,en}/*.md:
  *   :::slides-and-book     -> Seamless book flow (no box chrome; strips <!-- notes -->)
  *   :::slides-only         -> Hidden from Webbook (Slidev only)
- *   :::vertiefung          -> Collapsible optional deep-dive box (Webbook only)
- *   :::marimo              -> Embedded WASM + Marimo Playground + .py download
+ *   :::vertiefung          -> Collapsible optional deep-dive box (Webbook only; auto-localized)
+ *   :::marimo              -> Embedded WASM/HTML lab + .py download (auto-localized)
  *   <!-- include: path --> -> Shared Mermaid (.mmd) or SVG/PNG figure from assets/
  *   [@key] / [@k1; @k2]    -> Auto-numbered IEEE citations [1], [2] linked to #ref-key
  *   <!-- bibliography -->  -> Auto-generated numbered IEEE reference list from references.bib
  */
 export function remarkLectureDirectives() {
   return (tree, file) => {
+    const filePath = String(file?.path || file?.history?.[0] || '');
+    const isEn = /[\\/]lectures[\\/]en[\\/]/.test(filePath);
+    const lang = isEn ? 'en' : 'de';
+
+    const labels = isEn
+      ? {
+          diagramAlt: 'Diagram',
+          missingBib: 'Entry missing in references.bib',
+          deepDiveDefaultTitle: 'Mathematical & Technical Deep Dive',
+          deepDiveBadge: 'Deep Dive (optional)',
+          marimoDefaultTitle: 'Interactive Marimo Notebook',
+          marimoDefaultDesc:
+            'Interactive Python experiment embedded directly in the webbook (including full Marimo source code).',
+          marimoBadge: 'Marimo · Interactive',
+          marimoFullscreen: 'Open Fullscreen ↗',
+          marimoDownload: 'Marimo File (.py)',
+          marimoLocalLead: 'Run locally:',
+          marimoLocalMid: 'Launch this notebook locally without installation via',
+          marimoLocalTail: '(or generate the WASM export via',
+        }
+      : {
+          diagramAlt: 'Diagramm',
+          missingBib: 'Eintrag fehlt in references.bib',
+          deepDiveDefaultTitle: 'Mathematische & technische Vertiefung',
+          deepDiveBadge: 'Vertiefung (optional)',
+          marimoDefaultTitle: 'Interaktives Marimo-Notebook',
+          marimoDefaultDesc:
+            'Interaktives Python-Experiment direkt im Webbook (inkl. vollständigem Marimo-Quellcode).',
+          marimoBadge: 'Marimo · Interaktiv',
+          marimoFullscreen: 'Vollbild öffnen ↗',
+          marimoDownload: 'Marimo-Datei (.py)',
+          marimoLocalLead: 'Lokale Ausführung:',
+          marimoLocalMid: 'Starten Sie dieses Notebook lokal ohne Installation mit',
+          marimoLocalTail: '(oder erzeugen Sie den WASM-Export via',
+        };
+
     const repoRoot = resolveRootPath(file?.dirname || process.cwd());
     const bibEntries = parseBibTeX(path.join(repoRoot, 'references.bib'));
     const rawDoc = String(file?.value || '');
     const { keyToNum, orderedKeys } = collectCitationsInOrder(rawDoc);
     const basePrefix = (process.env.BASE_PATH || '').replace(/\/$/, '');
-    const withBase = (p) => (basePrefix && p.startsWith('/') && !p.startsWith('//') && !p.startsWith(`${basePrefix}/`) ? `${basePrefix}${p}` : p);
+    const withBase = (p) =>
+      basePrefix && p.startsWith('/') && !p.startsWith('//') && !p.startsWith(`${basePrefix}/`)
+        ? `${basePrefix}${p}`
+        : p;
 
     // 1. Expand <!-- include: assets/... --> HTML comments & <!-- bibliography -->
     visit(tree, 'html', (node, index, parent) => {
@@ -50,7 +88,7 @@ export function remarkLectureDirectives() {
           const webSrc = withBase(relPath.replace(/^assets\//, '/'));
           parent.children[index] = {
             type: 'html',
-            value: `<figure class="diagram-card"><img src="${escapeHtml(webSrc)}" alt="Diagramm" loading="lazy" /></figure>`,
+            value: `<figure class="diagram-card"><img src="${escapeHtml(webSrc)}" alt="${escapeHtml(labels.diagramAlt)}" loading="lazy" /></figure>`,
           };
         }
         return;
@@ -66,8 +104,8 @@ export function remarkLectureDirectives() {
             const entry = bibEntries.get(key);
             const num = idx + 1;
             const formatted = entry
-              ? markdownInlineToHtml(formatEntryIEEE(entry))
-              : `<code>[${escapeHtml(key)} — Eintrag fehlt in references.bib]</code>`;
+              ? markdownInlineToHtml(formatEntryIEEE(entry, lang))
+              : `<code>[${escapeHtml(key)} — ${escapeHtml(labels.missingBib)}]</code>`;
             return `<li id="ref-${escapeHtml(key)}" class="ieee-ref-item"><span class="ieee-ref-num">[${num}]</span><span>${formatted}</span></li>`;
           })
           .join('\n');
@@ -119,42 +157,47 @@ export function remarkLectureDirectives() {
 
       // Collapsible optional deep-dive section (Webbook only)
       if (name === 'vertiefung') {
-        const title = attrs.title || 'Mathematische & technische Vertiefung';
+        const title = attrs.title || labels.deepDiveDefaultTitle;
         const openAttr = attrs.open === 'true' ? ' open' : '';
         const opening = {
           type: 'html',
-          value: `<details class="vertiefung-box"${openAttr}><summary class="vertiefung-summary"><span class="vertiefung-badge">Vertiefung (optional)</span><span class="vertiefung-title">${escapeHtml(title)}</span><span class="vertiefung-chevron" aria-hidden="true">▸</span></summary><div class="vertiefung-body">`,
+          value: `<details class="vertiefung-box"${openAttr}><summary class="vertiefung-summary"><span class="vertiefung-badge">${escapeHtml(labels.deepDiveBadge)}</span><span class="vertiefung-title">${escapeHtml(title)}</span><span class="vertiefung-chevron" aria-hidden="true">▸</span></summary><div class="vertiefung-body">`,
         };
         const closing = { type: 'html', value: `</div></details>` };
         parent.children.splice(index, 1, opening, ...node.children, closing);
         return index + node.children.length + 2;
       }
 
-      // Interactive Marimo notebook inline embed + .py download + Vollbild
+      // Interactive Marimo notebook inline embed + .py download + Fullscreen
       if (name === 'marimo') {
-        const title = attrs.title || 'Interaktives Marimo-Notebook';
+        const title = attrs.title || labels.marimoDefaultTitle;
         const sourcePy = attrs.source || '';
         const cleanPy = sourcePy.replace(/^\//, '');
         const baseName = cleanPy ? path.basename(cleanPy, '.py') : '';
-        const autoLocalHtml = baseName
+        const enLocalHtml =
+          isEn && baseName
+            ? path.join(repoRoot, 'web', 'public', 'marimo', 'en', baseName, 'index.html')
+            : '';
+        const deLocalHtml = baseName
           ? path.join(repoRoot, 'web', 'public', 'marimo', baseName, 'index.html')
           : '';
-        const src = withBase(
-          attrs.src ||
-          (autoLocalHtml && fs.existsSync(autoLocalHtml) ? `/marimo/${baseName}/index.html` : '')
-        );
+        let resolvedAutoSrc = '';
+        if (enLocalHtml && fs.existsSync(enLocalHtml)) {
+          resolvedAutoSrc = `/marimo/en/${baseName}/index.html`;
+        } else if (deLocalHtml && fs.existsSync(deLocalHtml)) {
+          resolvedAutoSrc = `/marimo/${baseName}/index.html`;
+        }
+        const src = withBase(attrs.src || resolvedAutoSrc);
         const sourcePyHref = sourcePy ? withBase(sourcePy) : '';
         const height = attrs.height || '580';
-        const description =
-          attrs.description ||
-          'Interaktives Python-Experiment direkt im Webbook (inkl. vollständigem Marimo-Quellcode).';
+        const description = attrs.description || labels.marimoDefaultDesc;
 
         const actions = [
           src
-            ? `<a href="${escapeHtml(src)}" target="_blank" rel="noopener noreferrer" class="marimo-link marimo-link-primary">Vollbild öffnen ↗</a>`
+            ? `<a href="${escapeHtml(src)}" target="_blank" rel="noopener noreferrer" class="marimo-link marimo-link-primary">${escapeHtml(labels.marimoFullscreen)}</a>`
             : '',
           sourcePyHref
-            ? `<a href="${escapeHtml(sourcePyHref)}" class="marimo-link" download>Marimo-Datei (.py)</a>`
+            ? `<a href="${escapeHtml(sourcePyHref)}" class="marimo-link" download>${escapeHtml(labels.marimoDownload)}</a>`
             : '',
         ]
           .filter(Boolean)
@@ -162,11 +205,11 @@ export function remarkLectureDirectives() {
 
         const bodyHtml = src
           ? `<iframe src="${escapeHtml(src)}" title="${escapeHtml(title)}" loading="lazy" style="height:${escapeHtml(height)}px" class="marimo-iframe"></iframe>`
-          : `<div class="marimo-placeholder"><p><strong>Lokale Ausführung:</strong> Starten Sie dieses Notebook lokal ohne Installation mit <code>uvx marimo edit ${escapeHtml(cleanPy)}</code> (oder erzeugen Sie den WASM-Export via <code>npm run notebooks:wasm</code>).</p></div>`;
+          : `<div class="marimo-placeholder"><p><strong>${escapeHtml(labels.marimoLocalLead)}</strong> ${escapeHtml(labels.marimoLocalMid)} <code>uvx marimo edit ${escapeHtml(cleanPy)}</code> ${escapeHtml(labels.marimoLocalTail)} <code>npm run notebooks:wasm</code>).</p></div>`;
 
         parent.children[index] = {
           type: 'html',
-          value: `<div class="marimo-card"><div class="marimo-header"><div><span class="marimo-badge">Marimo · Interaktiv</span><strong class="marimo-title">${escapeHtml(title)}</strong><p class="marimo-desc">${escapeHtml(description)}</p></div><div class="marimo-actions">${actions}</div></div>${bodyHtml}</div>`,
+          value: `<div class="marimo-card"><div class="marimo-header"><div><span class="marimo-badge">${escapeHtml(labels.marimoBadge)}</span><strong class="marimo-title">${escapeHtml(title)}</strong><p class="marimo-desc">${escapeHtml(description)}</p></div><div class="marimo-actions">${actions}</div></div>${bodyHtml}</div>`,
         };
         return index + 1;
       }
@@ -180,6 +223,7 @@ export function remarkLectureDirectives() {
         const replaced = replaceCitationsWithIEEE(escapeHtml(node.value), keyToNum, {
           htmlLinks: true,
           bibEntries,
+          lang,
         });
         parent.children[index] = {
           type: 'html',
@@ -192,9 +236,22 @@ export function remarkLectureDirectives() {
         node.value = replaceCitationsWithIEEE(node.value, keyToNum, {
           htmlLinks: true,
           bibEntries,
+          lang,
         });
       });
     }
+
+    // 4b. Wrap Markdown tables in a horizontally scrollable container so wide tables never overflow <article>
+    visit(tree, 'table', (node, index, parent) => {
+      if (!parent || typeof index !== 'number') return;
+      if (parent.data?.hProperties?.className?.includes('table-scroll')) return;
+      parent.children[index] = {
+        type: 'tableWrapper',
+        data: { hName: 'div', hProperties: { className: ['table-scroll'] } },
+        children: [node],
+      };
+      return index + 1;
+    });
 
     // 5. Prefix BASE_PATH on root-relative image/link/HTML paths for GitHub Pages subpath hosting
     if (basePrefix) {
@@ -229,7 +286,10 @@ function stripSpeakerNotes(children) {
 
 function markdownInlineToHtml(str) {
   return str
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(
+      /\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^)]*\))+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+    )
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
 

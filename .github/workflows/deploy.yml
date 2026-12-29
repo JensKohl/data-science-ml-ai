@@ -30,31 +30,32 @@ jobs:
         with:
           path: |
             web/public/slides
+            web/public/en/slides
             web/public/diagrams
             web/public/figures
             web/public/notebooks
-          key: slidev-v1-${{ hashFiles('lectures/de/[0-1][0-9]-*.md', 'slides/styles/**', 'slides/package-lock.json', 'scripts/build-slides.mjs', 'scripts/lib/**', 'references.bib', 'assets/diagrams/**', 'assets/figures/**', 'notebooks/**') }}
+          key: slidev-v2-${{ hashFiles('lectures/de/[0-1][0-9]-*.md', 'lectures/en/[0-1][0-9]-*.md', 'slides/styles/**', 'slides/package-lock.json', 'scripts/build-slides.mjs', 'scripts/lib/**', 'references.bib', 'assets/diagrams/**', 'assets/figures/**', 'notebooks/**') }}
           restore-keys: |
-            slidev-v1-
+            slidev-v2-
 
       - name: Install root & web dependencies
         run: |
           npm ci
           npm --prefix web ci
 
-      - name: Run automated quality audit (strict)
-        run: node scripts/check.mjs --strict
+      - name: Run automated quality audit (DE & EN, strict)
+        run: node scripts/check.mjs --lang all --strict
 
       - name: Install Slidev dependencies (only when slide inputs changed)
         if: steps.slidev-cache.outputs.cache-hit != 'true'
         run: npm --prefix slides ci
 
-      - name: Build only changed Slidev HTML decks (incremental)
+      - name: Build only changed Slidev HTML decks (DE & EN, incremental)
         if: steps.slidev-cache.outputs.cache-hit != 'true'
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io
           BASE_PATH: /${{ github.event.repository.name }}
-        run: node scripts/build-slides.mjs --build --incremental
+        run: node scripts/build-slides.mjs --lang all --build --incremental
 
       - name: Build Astro Webbook
         env:

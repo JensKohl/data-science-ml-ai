@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 2: Confusion Matrix, Threshold &amp; Profit Curve</title>
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f4f5f6; --border: #d8dce0; --heading: #333537; --text: #585c60;
+      --muted: #7c8288; --accent: #2c5f76; --teal: #2c7a6b; --amber: #b8732a; --warn: #c0483a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px 16px; font-family: system-ui, -apple-system, 'DM Sans', sans-serif;
+      background: var(--bg); color: var(--text); font-size: 13.5px; line-height: 1.45; }
+
+    body.slide-embed { padding: 4px 9px; font-size: 10.6px; overflow: hidden; }
+    body.slide-embed .tabs { margin-bottom: 4px; padding-bottom: 3px; gap: 6px; }
+    body.slide-embed .tab-btn { padding: 2px 8px; font-size: 10.3px; }
+    body.slide-embed #tab-code, body.slide-embed .intro, body.slide-embed .note { display: none; }
+    body.slide-embed .grid { grid-template-columns: 274px 1fr; gap: 9px; align-items: start; }
+    body.slide-embed .panel { padding: 5px 7px; }
+    body.slide-embed .control { margin-bottom: 3px; }
+    body.slide-embed .control label { font-size: 9.6px; margin-bottom: 1px; }
+    body.slide-embed select { padding: 2px 5px; font-size: 9.8px; }
+    body.slide-embed .metrics { grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 3px; }
+    body.slide-embed .metric { padding: 2px 5px; }
+    body.slide-embed .metric-lbl { font-size: 7.9px; }
+    body.slide-embed .metric-val { font-size: 10.5px !important; line-height: 1.15; }
+    body.slide-embed .plot-wrap { padding: 3px 6px; }
+    body.slide-embed svg.main { max-height: 168px; width: 100%; margin: 0 auto; }
+    body.slide-embed .explain-box { margin-top: 4px; padding: 4px 7px; font-size: 9.2px; line-height: 1.22; }
+    body.slide-embed .out-head { margin-top: 3px; font-size: 8.4px; }
+
+    .intro { margin: 0 0 10px; color: var(--heading); font-size: 13px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; flex-wrap: wrap; }
+    .tab-btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface);
+      color: var(--heading); font-weight: 600; font-size: 12.5px; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .grid { display: grid; grid-template-columns: 306px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 740px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .control { margin-bottom: 8px; }
+    .control label { display: flex; justify-content: space-between; font-size: 11.9px; font-weight: 600; color: var(--heading); margin-bottom: 3px; }
+    select { width: 100%; padding: 5px 7px; border: 1px solid var(--border); border-radius: 5px; background: #fff;
+      color: var(--heading); font-size: 12.0px; font-weight: 600; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .metric { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+    .metric-lbl { font-size: 9.6px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric-val { font-size: 14.0px; font-weight: 700; color: var(--heading); }
+    .metric-val.amber { color: var(--amber); }
+    .metric-val.teal { color: var(--teal); }
+    .metric-val.warn { color: var(--warn); }
+    .plot-wrap { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+    svg { width: 100%; height: auto; display: block; }
+    .explain-box { margin-top: 4px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 7px; padding: 8px 11px; font-size: 12.0px; color: var(--heading); }
+    .out-head { margin-top: 9px; font-size: 10.6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+    .note { margin-top: 8px; font-size: 11.3px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .code-wrap { background: #1c1f23; color: #e6edf3; border-radius: 8px; padding: 14px; max-height: 460px; overflow: auto;
+      font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.55; white-space: pre; }
+  </style>
+</head>
+<body>
+  <p class="intro"><strong>What is this about?</strong> Adjust the <strong>decision threshold τ from 0.00 to 1.00</strong> on both real-world case studies: in the <strong>Emergency Room (1,324 patients)</strong> you see Recall, Precision, Accuracy, and missed emergencies; in <strong>Bank Direct Marketing (12,357 customers)</strong> you see the commercial <strong>profit curve in euros</strong>.</p>
+
+  <div class="tabs">
+    <button id="tab-thr" class="tab-btn active" type="button">1. Confusion Matrix &amp; Threshold</button>
+    <button id="tab-code" class="tab-btn" type="button">Python / Marimo Code</button>
+  </div>
+
+  <div id="view-thr" class="grid">
+    <div class="panel">
+      <div class="control">
+        <label for="ds-sel"><span>Real-World Case Study</span></label>
+        <select id="ds-sel">
+          <option value="kh" selected>1. Emergency Room Triage (1,324 patients)</option>
+          <option value="bm">2. Bank Direct Marketing (12,357 customers)</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="thr-rng"><span>Threshold τ (positive if p ≥ τ)</span><span id="thr-val">0.50</span></label>
+        <input id="thr-rng" type="range" min="0" max="100" step="1" value="50" />
+      </div>
+      <div class="control">
+        <label for="goal-rng"><span id="goal-lbl">Clinical Minimum Recall Target</span><span id="goal-val">≥ 80.0%</span></label>
+        <input id="goal-rng" type="range" min="2" max="15" step="1" value="10" />
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="metric-lbl">Recall (Sensitivity)</div><div id="m-rec" class="metric-val teal">64.7%</div></div>
+        <div class="metric"><div class="metric-lbl">Precision (Hit Rate)</div><div id="m-prec" class="metric-val">72.8%</div></div>
+        <div class="metric"><div class="metric-lbl">Accuracy (vs. Baseline)</div><div id="m-acc" class="metric-val">76.0%</div></div>
+        <div class="metric"><div class="metric-lbl" id="m-econ-lbl">Missed Emergencies (FN)</div><div id="m-econ" class="metric-val warn">189</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="plot-wrap">
+        <svg id="svg-thr" class="main" viewBox="0 0 600 225" aria-label="Live confusion matrix on the left and context-dependent threshold curve on the right"></svg>
+      </div>
+      <div class="out-head">Visible Output</div>
+      <div id="exp-thr" class="explain-box"></div>
+    </div>
+  </div>
+
+  <div id="view-code" class="hidden">
+    <pre id="code-box" class="code-wrap">Loading Marimo source code ...</pre>
+    <p class="note">Run locally with <code>uvx marimo edit notebooks/en/marimo/06_threshold_profit_curve.py</code>.</p>
+  </div>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('embed') === 'slide') {
+      document.body.classList.add('slide-embed');
+    }
+
+    const BINS = {
+      kh_pos: [0,0,0,1,1,0,2,1,2,1,4,2,2,4,4,3,4,0,4,2,5,4,3,8,6,8,5,2,6,9,2,3,2,1,7,7,10,5,5,5,3,1,5,7,7,3,5,5,4,9,3,8,4,6,4,8,6,5,14,10,8,9,6,7,4,8,5,7,9,5,4,8,7,2,5,10,7,4,6,5,9,1,5,13,8,9,6,13,15,11,14,9,5,10,4,8,3,2,6,1],
+      kh_neg: [2,2,4,5,9,4,6,11,11,13,28,20,25,21,13,14,21,15,20,16,19,24,19,19,17,17,15,19,11,17,19,13,22,17,16,8,16,16,14,17,10,11,7,6,6,7,3,5,6,4,4,9,6,5,5,2,4,9,2,2,5,6,9,1,0,2,3,4,1,7,2,2,2,1,3,5,0,5,3,1,2,2,3,2,3,1,0,3,0,1,1,0,0,0,0,0,0,0,1,0],
+      bm_pos: [1,3,22,57,71,94,95,53,32,24,14,13,15,15,10,13,12,7,12,4,12,8,6,8,7,7,15,16,17,33,32,36,34,25,15,28,15,25,20,17,13,11,11,8,16,13,8,10,7,15,11,5,7,14,6,12,16,13,16,5,8,14,8,10,9,5,13,9,5,4,7,8,6,5,8,10,7,4,6,17,9,10,16,10,7,3,2,7,1,3,1,0,0,0,0,0,0,0,0,0],
+      bm_neg: [69,90,789,1936,1688,1661,1541,828,382,227,138,138,175,106,84,58,33,30,21,16,15,25,20,25,30,22,35,32,52,52,41,45,41,47,35,47,25,27,27,28,20,17,7,16,12,9,14,7,12,10,6,10,7,6,8,12,10,6,9,7,8,7,4,5,3,2,2,5,2,8,3,3,3,3,1,4,1,3,1,2,2,0,2,1,2,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0]
+    };
+
+    const fmtPct = (v, d = 1) => v.toFixed(d) + '%';
+    const fmtInt = (n) => Math.round(n).toLocaleString('en-US');
+
+    function countsAt(ds, tIdx) {
+      const pos = ds === 'kh' ? BINS.kh_pos : BINS.bm_pos;
+      const neg = ds === 'kh' ? BINS.kh_neg : BINS.bm_neg;
+      let tp = 0, fn = 0, fp = 0, tn = 0;
+      for (let i = 0; i < 100; i++) {
+        if (i >= tIdx) { tp += pos[i]; fp += neg[i]; }
+        else { fn += pos[i]; tn += neg[i]; }
+      }
+      return { tp, fn, fp, tn, total: tp + fn + fp + tn };
+    }
+
+    function renderThreshold() {
+      const ds = document.getElementById('ds-sel').value;
+      const tIdx = parseInt(document.getElementById('thr-rng').value, 10);
+      const sliderVal = parseInt(document.getElementById('goal-rng').value, 10);
+
+      document.getElementById('thr-val').textContent = (tIdx / 100).toFixed(2);
+      const c = countsAt(ds, tIdx);
+      const rec = (c.tp / (c.tp + c.fn)) * 100;
+      const prec = c.tp + c.fp > 0 ? (c.tp / (c.tp + c.fp)) * 100 : 0;
+      const acc = ((c.tp + c.tn) / c.total) * 100;
+      const baseAcc = ds === 'kh' ? '59.6%' : '88.7%';
+
+      document.getElementById('m-rec').textContent = fmtPct(rec);
+      document.getElementById('m-prec').textContent = fmtPct(prec);
+      document.getElementById('m-acc').textContent = fmtPct(acc) + ' (Base ' + baseAcc + ')';
+
+      const posLabel = ds === 'kh' ? 'inpatient (1)' : 'contract (1)';
+      const negLabel = ds === 'kh' ? 'outpatient (0)' : 'no buy (0)';
+      const xOf = (ti) => 318 + (ti / 100) * 260;
+
+      const leftMatrixSvg = `
+        <text x="138" y="16" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1e293b">Confusion Matrix at τ = ${(tIdx/100).toFixed(2)}</text>
+        <text x="84" y="32" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">Pred.: ${negLabel}</text>
+        <text x="196" y="32" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">Pred.: ${posLabel}</text>
+
+        <rect x="32" y="39" width="104" height="78" rx="6" fill="#eef6fa" stroke="#2c5f76" stroke-width="1.5"/>
+        <text x="84" y="55" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1f485b">True Negative (TN)</text>
+        <text x="84" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">${fmtInt(c.tn)}</text>
+        <text x="84" y="102" text-anchor="middle" font-size="8.1" fill="#475569">Correct negative</text>
+
+        <rect x="144" y="39" width="104" height="78" rx="6" fill="#fff7eb" stroke="#b8732a" stroke-width="1.5"/>
+        <text x="196" y="55" text-anchor="middle" font-size="8.8" font-weight="700" fill="#9a5b13">False Positive (FP)</text>
+        <text x="196" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#9a5b13">${fmtInt(c.fp)}</text>
+        <text x="196" y="102" text-anchor="middle" font-size="8.1" fill="#6b4415">False alarm</text>
+
+        <rect x="32" y="125" width="104" height="78" rx="6" fill="#fdf3f2" stroke="#c0483a" stroke-width="1.7"/>
+        <text x="84" y="141" text-anchor="middle" font-size="8.8" font-weight="700" fill="#a8382b">False Negative (FN)</text>
+        <text x="84" y="167" text-anchor="middle" font-size="16" font-weight="700" fill="#a8382b">${fmtInt(c.fn)}</text>
+        <text x="84" y="188" text-anchor="middle" font-size="8.1" fill="#7f2920">Missed!</text>
+
+        <rect x="144" y="125" width="104" height="78" rx="6" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.7"/>
+        <text x="196" y="141" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1c5348">True Positive (TP)</text>
+        <text x="196" y="167" text-anchor="middle" font-size="16" font-weight="700" fill="#1c5348">${fmtInt(c.tp)}</text>
+        <text x="196" y="188" text-anchor="middle" font-size="8.1" fill="#1c5348">Correctly caught</text>
+
+        <text x="16" y="80" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569" transform="rotate(-90 16 80)">Actual: 0</text>
+        <text x="16" y="165" text-anchor="middle" font-size="8.4" font-weight="700" fill="#1c5348" transform="rotate(-90 16 165)">Actual: 1</text>
+      `;
+
+      const econEl = document.getElementById('m-econ');
+
+      if (ds === 'kh') {
+        const targetRec = 55 + sliderVal * 2.5;
+        document.getElementById('goal-lbl').textContent = 'Clinical Minimum Recall Target';
+        document.getElementById('goal-val').textContent = '≥ ' + fmtPct(targetRec, 1);
+        document.getElementById('m-econ-lbl').textContent = 'Missed Emergencies (FN)';
+        econEl.textContent = fmtInt(c.fn) + ' of 535';
+        econEl.className = 'metric-val ' + (rec >= targetRec ? 'teal' : 'warn');
+
+        const recPts = [], precPts = [], accPts = [];
+        let goalTi = 0;
+        const yPct = (v) => 190 - (Math.max(0, Math.min(100, v)) / 100) * 146;
+        for (let ti = 0; ti <= 100; ti++) {
+          const ct = countsAt('kh', ti);
+          const r = (ct.tp / (ct.tp + ct.fn)) * 100;
+          const p = ct.tp + ct.fp > 0 ? (ct.tp / (ct.tp + ct.fp)) * 100 : 0;
+          const a = ((ct.tp + ct.tn) / ct.total) * 100;
+          if (r >= targetRec) goalTi = ti;
+          recPts.push(`${xOf(ti).toFixed(1)},${yPct(r).toFixed(1)}`);
+          precPts.push(`${xOf(ti).toFixed(1)},${yPct(p).toFixed(1)}`);
+          accPts.push(`${xOf(ti).toFixed(1)},${yPct(a).toFixed(1)}`);
+        }
+        const cxCur = xOf(tIdx), cxGoal = xOf(goalTi);
+        const curColKh = rec >= targetRec ? '#2c7a6b' : '#c0483a';
+
+        document.getElementById('svg-thr').innerHTML = leftMatrixSvg + `
+          <text x="448" y="16" text-anchor="middle" font-size="10.3" font-weight="700" fill="#1e293b">Recall (green), Precision (amber) &amp; Accuracy (blue) vs. τ</text>
+          <rect x="310" y="34" width="276" height="164" rx="6" fill="#f8fafb" stroke="#d5dde3"/>
+          <line x1="310" y1="${yPct(targetRec).toFixed(1)}" x2="586" y2="${yPct(targetRec).toFixed(1)}" stroke="#2c7a6b" stroke-dasharray="3 3" stroke-width="1.1"/>
+          <line x1="${cxGoal.toFixed(1)}" y1="34" x2="${cxGoal.toFixed(1)}" y2="198" stroke="#2c7a6b" stroke-dasharray="4 3" stroke-width="1.4"/>
+          <line x1="${cxCur.toFixed(1)}" y1="34" x2="${cxCur.toFixed(1)}" y2="198" stroke="${curColKh}" stroke-width="1.3"/>
+          <polyline fill="none" stroke="#2c5f76" stroke-width="1.8" stroke-dasharray="4 3" points="${accPts.join(' ')}"/>
+          <polyline fill="none" stroke="#b8732a" stroke-width="2.1" points="${precPts.join(' ')}"/>
+          <polyline fill="none" stroke="#2c7a6b" stroke-width="2.5" points="${recPts.join(' ')}"/>
+          <circle cx="${cxCur.toFixed(1)}" cy="${yPct(rec).toFixed(1)}" r="5.2" fill="${curColKh}" stroke="#fff" stroke-width="1.4"/>
+          <text x="314" y="213" font-size="8.4" fill="#585c60">τ = 0.00</text>
+          <text x="448" y="213" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2c7a6b">Target threshold τ ≤ ${(goalTi/100).toFixed(2)}</text>
+          <text x="582" y="213" text-anchor="end" font-size="8.4" fill="#585c60">τ = 1.00</text>
+        `;
+
+        document.getElementById('exp-thr').innerHTML =
+          `<strong>Clinical Control (Emergency Room):</strong> To catch at least <strong>${fmtPct(targetRec, 1)} of all inpatient emergencies</strong>, the threshold must be at most <strong>τ = ${(goalTi/100).toFixed(2)}</strong>. At your current setting τ = ${(tIdx/100).toFixed(2)}, <strong>${fmtInt(c.tp)} of 535 emergencies are caught (${fmtPct(rec)})</strong> and <strong>${fmtInt(c.fn)}</strong> are missed (Precision: ${fmtPct(prec)}).`;
+      } else {
+        const callCost = 8;
+        const margin = callCost * sliderVal;
+        document.getElementById('goal-lbl').textContent = 'Revenue per Contract (at €8 call cost)';
+        document.getElementById('goal-val').textContent = '€' + margin + ' (' + sliderVal + '×)';
+        document.getElementById('m-econ-lbl').textContent = 'Campaign Profit';
+
+        const pts = [];
+        let bestIdx = 50, bestVal = -Infinity;
+        for (let ti = 0; ti <= 100; ti++) {
+          const ct = countsAt('bm', ti);
+          const val = ct.tp * (margin - callCost) - ct.fp * callCost;
+          pts.push({ ti, val });
+          if (val > bestVal) { bestVal = val; bestIdx = ti; }
+        }
+        const curVal = c.tp * (margin - callCost) - c.fp * callCost;
+        econEl.textContent = (curVal >= 0 ? '+€' : '-€') + fmtInt(Math.abs(curVal));
+        econEl.className = 'metric-val ' + (curVal >= bestVal * 0.85 && curVal > 0 ? 'teal' : (curVal > 0 ? 'amber' : 'warn'));
+
+        let minY = Math.min(0, ...pts.map(p => p.val));
+        let maxY = Math.max(1000, ...pts.map(p => p.val));
+        const yOf = (v) => 186 - ((v - minY) / (maxY - minY)) * 138;
+        const poly = pts.map(p => `${xOf(p.ti).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(' ');
+        const cxCur = xOf(tIdx), cyCur = yOf(curVal);
+        const cxOpt = xOf(bestIdx), cyOpt = yOf(bestVal);
+        const curColBm = curVal <= 0 ? '#c0483a' : (curVal >= bestVal * 0.85 ? '#2c7a6b' : '#2c5f76');
+
+        document.getElementById('svg-thr').innerHTML = leftMatrixSvg + `
+          <text x="448" y="16" text-anchor="middle" font-size="10.3" font-weight="700" fill="#1e293b">Profit Curve in € (Peak at τ* = ${(bestIdx/100).toFixed(2)})</text>
+          <rect x="310" y="34" width="276" height="164" rx="6" fill="#f8fafb" stroke="#d5dde3"/>
+          <line x1="310" y1="${yOf(0).toFixed(1)}" x2="586" y2="${yOf(0).toFixed(1)}" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.1"/>
+          <line x1="${cxOpt.toFixed(1)}" y1="34" x2="${cxOpt.toFixed(1)}" y2="198" stroke="#2c7a6b" stroke-dasharray="4 3" stroke-width="1.4"/>
+          <line x1="${cxCur.toFixed(1)}" y1="34" x2="${cxCur.toFixed(1)}" y2="198" stroke="${curColBm}" stroke-width="1.3"/>
+          <polyline fill="none" stroke="#2c7a6b" stroke-width="2.5" points="${poly}"/>
+          <circle cx="${cxOpt.toFixed(1)}" cy="${cyOpt.toFixed(1)}" r="4.8" fill="#2c7a6b" stroke="#fff" stroke-width="1.3"/>
+          <circle cx="${cxCur.toFixed(1)}" cy="${cyCur.toFixed(1)}" r="5.5" fill="${curColBm}" stroke="#fff" stroke-width="1.5"/>
+          <text x="314" y="213" font-size="8.4" fill="#585c60">τ = 0.00</text>
+          <text x="448" y="213" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2c7a6b">Optimum τ* = ${(bestIdx/100).toFixed(2)}</text>
+          <text x="582" y="213" text-anchor="end" font-size="8.4" fill="#585c60">τ = 1.00</text>
+        `;
+
+        document.getElementById('exp-thr').innerHTML =
+          `<strong>Commercial Control (Direct Marketing):</strong> At <strong>€8 call cost</strong> and <strong>€${margin} revenue per contract</strong>, the theoretical break-even threshold is 8 / ${margin} = ${(1/sliderVal).toFixed(2)}. At τ = ${(tIdx/100).toFixed(2)}, the bank places <strong>${fmtInt(c.tp + c.fp)} calls</strong>, wins <strong>${fmtInt(c.tp)} contracts</strong>, and earns <strong>${curVal >= 0 ? '+€' : '-€'}${fmtInt(Math.abs(curVal))}</strong> (optimum <strong>τ* = ${(bestIdx/100).toFixed(2)}: +€${fmtInt(bestVal)}</strong>).`;
+      }
+    }
+
+    ['ds-sel', 'thr-rng', 'goal-rng'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderThreshold);
+      document.getElementById(id).addEventListener('change', renderThreshold);
+    });
+
+    function switchTab(which) {
+      ['thr', 'code'].forEach(k => {
+        document.getElementById('tab-' + k).classList.toggle('active', k === which);
+        document.getElementById('view-' + k).classList.toggle('hidden', k !== which);
+      });
+      if (which === 'code' && !window.__codeLoaded) {
+        fetch('../../../notebooks/en/marimo/06_threshold_profit_curve.py')
+          .then(r => r.ok ? r.text() : Promise.reject())
+          .then(t => { document.getElementById('code-box').textContent = t; window.__codeLoaded = true; })
+          .catch(() => { document.getElementById('code-box').textContent = '# See notebooks/en/marimo/06_threshold_profit_curve.py in the course repository'; });
+      }
+    }
+    document.getElementById('tab-thr').addEventListener('click', () => switchTab('thr'));
+    document.getElementById('tab-code').addEventListener('click', () => switchTab('code'));
+
+    renderThreshold();
+  </script>
+</body>
+</html>

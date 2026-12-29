@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 468" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="840" height="468" rx="12" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="420" y="28" text-anchor="middle" font-size="15.4" font-weight="700" fill="#1e293b">Architecture of a Modern Decoder-Only LLM: Qwen3-0.6B (596M Parameters)</text>
+
+  <!-- ==================== 1. INPUT STAGE ==================== -->
+  <rect x="14" y="48" width="164" height="282" rx="9" fill="#ffffff" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="96" y="72" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1f485b">1. Text → Vectors</text>
+
+  <rect x="24" y="86" width="144" height="54" rx="7" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.2"/>
+  <text x="96" y="108" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1e293b">BPE Tokenizer</text>
+  <text x="96" y="127" text-anchor="middle" font-size="10.3" fill="#475569">V = 151,936 tokens</text>
+
+  <line x1="96" y1="140" x2="96" y2="157" stroke="#2c5f76" stroke-width="1.9"/>
+  <polygon points="96,163 91.5,154 100.5,154" fill="#2c5f76"/>
+
+  <rect x="24" y="165" width="144" height="72" rx="7" fill="#e6f0f5" stroke="#2c5f76" stroke-width="1.3"/>
+  <text x="96" y="187" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1f485b">Token Embedding</text>
+  <text x="96" y="205" text-anchor="middle" font-size="10.4" fill="#334155">151,936 × 1,024</text>
+  <text x="96" y="223" text-anchor="middle" font-size="10.0" fill="#475569">155.6M (tied)</text>
+
+  <rect x="24" y="248" width="144" height="70" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="96" y="268" text-anchor="middle" font-size="10.4" font-weight="700" fill="#334155">No Sin/Cos addition!</text>
+  <text x="96" y="286" text-anchor="middle" font-size="10.0" fill="#64748b">Position enters inside</text>
+  <text x="96" y="303" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2c7a6b">Attention via RoPE</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="178" y1="186" x2="195" y2="186" stroke="#2c5f76" stroke-width="2.4"/>
+  <polygon points="201,186 192,180.5 192,191.5" fill="#2c5f76"/>
+
+  <!-- ==================== 2. DECODER BLOCK (28x stacked) ==================== -->
+  <rect x="213" y="40" width="440" height="282" rx="10" fill="#dce9f0" stroke="#94b3c2" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <rect x="208" y="44" width="440" height="282" rx="10" fill="#e6f1f6" stroke="#648fa3" stroke-width="1.3"/>
+  <rect x="203" y="48" width="440" height="282" rx="10" fill="#f1f7fa" stroke="#2c5f76" stroke-width="2.1"/>
+  <rect x="203" y="48" width="440" height="32" rx="10" fill="#2c5f76"/>
+  <rect x="203" y="64" width="440" height="16" fill="#2c5f76"/>
+  <text x="372" y="69" text-anchor="middle" font-size="12.0" font-weight="700" fill="#ffffff">2. Decoder Block (440.5M total)</text>
+  <rect x="530" y="53" width="102" height="22" rx="11" fill="#f59e0b"/>
+  <text x="581" y="68" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">28 × stacked</text>
+
+  <!-- Continuous entry wire + junction dot -->
+  <line x1="203" y1="186" x2="215" y2="186" stroke="#2c5f76" stroke-width="2.0"/>
+  <circle cx="215" cy="186" r="2.8" fill="#2c7a6b"/>
+  <line x1="215" y1="186" x2="220" y2="186" stroke="#2c5f76" stroke-width="1.8"/>
+
+  <!-- Residual Arc 1 -->
+  <path d="M 215 186 L 215 103 L 414 103 L 414 170" fill="none" stroke="#2c7a6b" stroke-width="2.0" stroke-dasharray="4,2"/>
+  <polygon points="414,175 409.5,166 418.5,166" fill="#2c7a6b"/>
+  <text x="315" y="96" text-anchor="middle" font-size="10.2" font-weight="700" fill="#14532d">Residual Skip (gradient highway)</text>
+
+  <!-- Sub-block 2a: Pre-RMSNorm -->
+  <rect x="220" y="142" width="52" height="88" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.3"/>
+  <text x="246" y="175" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1f485b">Pre-</text>
+  <text x="246" y="191" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1f485b">RMS-</text>
+  <text x="246" y="207" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1f485b">Norm</text>
+
+  <line x1="272" y1="186" x2="279" y2="186" stroke="#2c5f76" stroke-width="1.8"/>
+  <polygon points="283,186 277,182 277,190" fill="#2c5f76"/>
+
+  <!-- Sub-block 2b: Masked GQA -->
+  <rect x="284" y="116" width="114" height="146" rx="8" fill="#ffffff" stroke="#2c5f76" stroke-width="1.7"/>
+  <text x="341" y="137" text-anchor="middle" font-size="11.4" font-weight="700" fill="#1f485b">Masked GQA</text>
+  <text x="341" y="156" text-anchor="middle" font-size="10.2" fill="#334155">16 Q / 8 KV</text>
+  <text x="341" y="173" text-anchor="middle" font-size="10.0" fill="#475569">head_dim = 128</text>
+  <rect x="291" y="184" width="100" height="30" rx="5" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.1"/>
+  <text x="341" y="203" text-anchor="middle" font-size="10.0" font-weight="700" fill="#14532d">RoPE + QK-Norm</text>
+  <rect x="291" y="222" width="100" height="30" rx="5" fill="#fffaf3" stroke="#b8732a" stroke-width="1.1"/>
+  <text x="341" y="241" text-anchor="middle" font-size="10.0" font-weight="700" fill="#9a5b13">Mask (−∞)</text>
+
+  <!-- Add node 1 -->
+  <line x1="398" y1="186" x2="402" y2="186" stroke="#2c5f76" stroke-width="1.8"/>
+  <circle cx="414" cy="186" r="11.5" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.7"/>
+  <text x="414" y="191" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14532d">+</text>
+
+  <!-- Residual Arc 2 -->
+  <path d="M 432 186 L 432 103 L 622 103 L 622 170" fill="none" stroke="#2c7a6b" stroke-width="2.0" stroke-dasharray="4,2"/>
+  <polygon points="622,175 617.5,166 626.5,166" fill="#2c7a6b"/>
+  <text x="527" y="96" text-anchor="middle" font-size="10.2" font-weight="700" fill="#14532d">Residual Skip</text>
+
+  <line x1="425.5" y1="186" x2="439" y2="186" stroke="#2c5f76" stroke-width="1.8"/>
+  <polygon points="443,186 437,182 437,190" fill="#2c5f76"/>
+
+  <!-- Sub-block 2c: Pre-RMSNorm 2 -->
+  <rect x="444" y="142" width="52" height="88" rx="6" fill="#ffffff" stroke="#2c5f76" stroke-width="1.3"/>
+  <text x="470" y="175" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1f485b">Pre-</text>
+  <text x="470" y="191" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1f485b">RMS-</text>
+  <text x="470" y="207" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1f485b">Norm</text>
+
+  <line x1="496" y1="186" x2="503" y2="186" stroke="#2c5f76" stroke-width="1.8"/>
+  <polygon points="507,186 501,182 501,190" fill="#2c5f76"/>
+
+  <!-- Sub-block 2d: SwiGLU FFN -->
+  <rect x="508" y="118" width="98" height="142" rx="8" fill="#ffffff" stroke="#b8732a" stroke-width="1.6"/>
+  <text x="557" y="140" text-anchor="middle" font-size="11.2" font-weight="700" fill="#9a5b13">SwiGLU-FFN</text>
+  <text x="557" y="160" text-anchor="middle" font-size="10.2" fill="#334155">1,024 → 3,072</text>
+  <text x="557" y="176" text-anchor="middle" font-size="10.2" fill="#334155">→ 1,024</text>
+  <text x="557" y="200" text-anchor="middle" font-size="9.8" fill="#475569">Gated MLP:</text>
+  <text x="557" y="218" text-anchor="middle" font-size="10.0" font-weight="700" fill="#9a5b13">World &amp; fact</text>
+  <text x="557" y="235" text-anchor="middle" font-size="10.0" font-weight="700" fill="#9a5b13">patterns</text>
+
+  <!-- Add node 2 -->
+  <line x1="606" y1="186" x2="610" y2="186" stroke="#2c5f76" stroke-width="1.8"/>
+  <circle cx="622" cy="186" r="11.5" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.7"/>
+  <text x="622" y="191" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14532d">+</text>
+  <line x1="633.5" y1="186" x2="643" y2="186" stroke="#2c5f76" stroke-width="2.0"/>
+
+  <!-- Bottom summary lines inside Stage 2 -->
+  <text x="423" y="294" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1f485b">Block 1 → Block 2 → … → Block 28 (identical blueprint, own weights)</text>
+  <text x="423" y="314" text-anchor="middle" font-size="10.1" fill="#334155"><tspan font-weight="700" fill="#1f485b">Context:</tspan> 32,768 · <tspan font-weight="700" fill="#1f485b">d<tspan baseline-shift="sub" font-size="7.4">model</tspan>:</tspan> 1,024 · <tspan font-weight="700" fill="#1f485b">KV Cache:</tspan> halved by GQA (8 instead of 16 KV)</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="643" y1="186" x2="660" y2="186" stroke="#2c5f76" stroke-width="2.4"/>
+  <polygon points="666,186 657,180.5 657,191.5" fill="#2c5f76"/>
+
+  <!-- ==================== 3. OUTPUT STAGE ==================== -->
+  <rect x="668" y="48" width="158" height="282" rx="9" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.7"/>
+  <text x="747" y="72" text-anchor="middle" font-size="12.2" font-weight="700" fill="#14532d">3. Next Token</text>
+
+  <rect x="678" y="86" width="138" height="42" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="747" y="112" text-anchor="middle" font-size="11.0" font-weight="700" fill="#334155">Final RMSNorm</text>
+
+  <line x1="747" y1="128" x2="747" y2="145" stroke="#2c7a6b" stroke-width="1.9"/>
+  <polygon points="747,151 742.5,142 751.5,142" fill="#2c7a6b"/>
+
+  <rect x="678" y="153" width="138" height="68" rx="7" fill="#e6f0f5" stroke="#2c5f76" stroke-width="1.3"/>
+  <text x="747" y="174" text-anchor="middle" font-size="11.0" font-weight="700" fill="#1f485b">Linear Head (Logits)</text>
+  <text x="747" y="192" text-anchor="middle" font-size="10.2" fill="#334155">1,024 → 151,936</text>
+  <text x="747" y="209" text-anchor="middle" font-size="9.8" fill="#475569">(shared / tied)</text>
+
+  <line x1="747" y1="221" x2="747" y2="238" stroke="#2c7a6b" stroke-width="1.9"/>
+  <polygon points="747,244 742.5,235 751.5,235" fill="#2c7a6b"/>
+
+  <rect x="678" y="246" width="138" height="72" rx="7" fill="#f1f8f6" stroke="#2c7a6b" stroke-width="1.4"/>
+  <text x="747" y="268" text-anchor="middle" font-size="10.8" font-weight="700" fill="#14532d">Softmax(z / T) + Top-p</text>
+  <text x="747" y="286" text-anchor="middle" font-size="10.0" fill="#334155">Probabilities</text>
+  <text x="747" y="303" text-anchor="middle" font-size="10.2" font-weight="700" fill="#14532d">over 151,936 tokens</text>
+
+  <!-- ==================== BOTTOM EVOLUTION BAR ==================== -->
+  <rect x="14" y="346" width="812" height="108" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="420" y="369" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1e293b">Blueprint Evolution: What Changed from 2017 (Original Transformer / GPT-2) to 2025/2026</text>
+
+  <rect x="26" y="381" width="188" height="62" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="120" y="403" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1f485b">Post-LN → Pre-RMSNorm</text>
+  <text x="120" y="421" text-anchor="middle" font-size="9.8" fill="#475569">More stable training &amp;</text>
+  <text x="120" y="435" text-anchor="middle" font-size="9.8" fill="#475569">faster without mean</text>
+
+  <rect x="226" y="381" width="188" height="62" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="320" y="403" text-anchor="middle" font-size="10.8" font-weight="700" fill="#14532d">Sin/Cos → RoPE</text>
+  <text x="320" y="421" text-anchor="middle" font-size="9.8" fill="#475569">Relative distances,</text>
+  <text x="320" y="435" text-anchor="middle" font-size="9.8" fill="#475569">context 32k to 1M+</text>
+
+  <rect x="426" y="381" width="188" height="62" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="520" y="403" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1f485b">MHA → GQA + QK-Norm</text>
+  <text x="520" y="421" text-anchor="middle" font-size="9.8" fill="#475569">½ KV Cache &amp;</text>
+  <text x="520" y="435" text-anchor="middle" font-size="9.8" fill="#475569">stable attention</text>
+
+  <rect x="626" y="381" width="188" height="62" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="720" y="403" text-anchor="middle" font-size="10.8" font-weight="700" fill="#9a5b13">ReLU → SwiGLU (+ MoE)</text>
+  <text x="720" y="421" text-anchor="middle" font-size="9.8" fill="#475569">Finer gate control</text>
+  <text x="720" y="435" text-anchor="middle" font-size="9.8" fill="#475569">and sparse experts</text>
+</svg>

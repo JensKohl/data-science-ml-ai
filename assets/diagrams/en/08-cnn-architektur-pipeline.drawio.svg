@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 306" font-family="'DM Sans', system-ui, -apple-system, sans-serif">
+  <rect width="880" height="306" rx="11" fill="#f8fafb" stroke="#d5dde3" stroke-width="1.5"/>
+  <text x="440" y="23" text-anchor="middle" font-size="13.4" font-weight="700" fill="#1e293b">Convolutional Neural Network Architecture: Hierarchical Feature Blocks &amp; Classification Head</text>
+
+  <!-- INPUT IMAGE -->
+  <rect x="16" y="46" width="114" height="206" rx="9" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.6"/>
+  <text x="73" y="65" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1f485b">Input Image</text>
+  <!-- 3 RGB stacked squares -->
+  <rect x="36" y="84" width="54" height="54" rx="4" fill="#fecaca" stroke="#b91c1c" stroke-width="1.2"/>
+  <rect x="44" y="92" width="54" height="54" rx="4" fill="#bbf7d0" stroke="#15803d" stroke-width="1.2"/>
+  <rect x="52" y="100" width="54" height="54" rx="4" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="79" y="131" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">RGB</text>
+  <text x="73" y="178" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1e293b">3 × 128 × 128</text>
+  <text x="73" y="194" text-anchor="middle" font-size="8.6" fill="#475569">3 color channels,</text>
+  <text x="73" y="207" text-anchor="middle" font-size="8.6" fill="#475569">49,152 numbers</text>
+  <text x="73" y="232" text-anchor="middle" font-size="8.4" font-weight="700" fill="#1f485b">Pixels normalized!</text>
+
+  <!-- ARROW 1 -->
+  <line x1="130" y1="149" x2="150" y2="149" stroke="#2c5f76" stroke-width="2.1"/>
+  <polygon points="156,149 147,144.5 147,153.5" fill="#2c5f76"/>
+
+  <!-- FEATURE EXTRACTION BACKBONE (3 BLOCKS) -->
+  <rect x="158" y="40" width="380" height="220" rx="10" fill="#eaf3f7" stroke="#2c5f76" stroke-width="1.8"/>
+  <text x="348" y="59" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1f485b">Part 1: Feature Extraction (spatial area halves, channel depth grows)</text>
+
+  <!-- Block 1 -->
+  <rect x="170" y="72" width="108" height="174" rx="7" fill="#ffffff" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="224" y="90" text-anchor="middle" font-size="10.1" font-weight="700" fill="#1f485b">Conv Block 1</text>
+  <text x="224" y="107" text-anchor="middle" font-size="8.5" fill="#334155">Conv2d (3→32, 3×3)</text>
+  <text x="224" y="121" text-anchor="middle" font-size="8.5" fill="#334155">BatchNorm + ReLU</text>
+  <text x="224" y="135" text-anchor="middle" font-size="8.5" fill="#334155">MaxPool (2×2)</text>
+  <rect x="182" y="148" width="84" height="36" rx="5" fill="#f1f7fa" stroke="#94a3b8"/>
+  <text x="224" y="164" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e293b">32 × 64 × 64</text>
+  <text x="224" y="177" text-anchor="middle" font-size="8.1" fill="#475569">928 weights</text>
+  <text x="224" y="204" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c7a6b">Detects:</text>
+  <text x="224" y="218" text-anchor="middle" font-size="8.5" fill="#334155">Simple edges</text>
+  <text x="224" y="231" text-anchor="middle" font-size="8.5" fill="#334155">&amp; color contrasts</text>
+
+  <!-- Arrow B1 -> B2 -->
+  <line x1="278" y1="159" x2="290" y2="159" stroke="#2c5f76" stroke-width="1.8"/>
+  <polygon points="295,159 288,155 288,163" fill="#2c5f76"/>
+
+  <!-- Block 2 -->
+  <rect x="296" y="72" width="108" height="174" rx="7" fill="#ffffff" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="350" y="90" text-anchor="middle" font-size="10.1" font-weight="700" fill="#1f485b">Conv Block 2</text>
+  <text x="350" y="107" text-anchor="middle" font-size="8.5" fill="#334155">Conv2d (32→64, 3×3)</text>
+  <text x="350" y="121" text-anchor="middle" font-size="8.5" fill="#334155">BatchNorm + ReLU</text>
+  <text x="350" y="135" text-anchor="middle" font-size="8.5" fill="#334155">MaxPool (2×2)</text>
+  <rect x="308" y="148" width="84" height="36" rx="5" fill="#f1f7fa" stroke="#94a3b8"/>
+  <text x="350" y="164" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e293b">64 × 32 × 32</text>
+  <text x="350" y="177" text-anchor="middle" font-size="8.1" fill="#475569">18,560 weights</text>
+  <text x="350" y="204" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c7a6b">Detects:</text>
+  <text x="350" y="218" text-anchor="middle" font-size="8.5" fill="#334155">Arcs, textures</text>
+  <text x="350" y="231" text-anchor="middle" font-size="8.5" fill="#334155">&amp; cell borders</text>
+
+  <!-- Arrow B2 -> B3 -->
+  <line x1="404" y1="159" x2="416" y2="159" stroke="#2c5f76" stroke-width="1.8"/>
+  <polygon points="421,159 414,155 414,163" fill="#2c5f76"/>
+
+  <!-- Block 3 -->
+  <rect x="422" y="72" width="106" height="174" rx="7" fill="#ffffff" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="475" y="90" text-anchor="middle" font-size="10.1" font-weight="700" fill="#1f485b">Conv Block 3</text>
+  <text x="475" y="107" text-anchor="middle" font-size="8.5" fill="#334155">Conv2d (64→128, 3×3)</text>
+  <text x="475" y="121" text-anchor="middle" font-size="8.5" fill="#334155">BatchNorm + ReLU</text>
+  <text x="475" y="135" text-anchor="middle" font-size="8.5" fill="#334155">MaxPool (2×2)</text>
+  <rect x="433" y="148" width="84" height="36" rx="5" fill="#f1f7fa" stroke="#94a3b8"/>
+  <text x="475" y="164" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e293b">128 × 16 × 16</text>
+  <text x="475" y="177" text-anchor="middle" font-size="8.1" fill="#475569">73,984 weights</text>
+  <text x="475" y="204" text-anchor="middle" font-size="8.8" font-weight="700" fill="#2c7a6b">Detects:</text>
+  <text x="475" y="218" text-anchor="middle" font-size="8.5" fill="#334155">Object parts &amp;</text>
+  <text x="475" y="231" text-anchor="middle" font-size="8.5" fill="#334155">parasite spot</text>
+
+  <!-- BRANCH ARROWS TO HEAD COMPARISON -->
+  <line x1="538" y1="120" x2="564" y2="102" stroke="#2c7a6b" stroke-width="2.2"/>
+  <polygon points="569,99 559,100 564,107" fill="#2c7a6b"/>
+
+  <line x1="538" y1="190" x2="564" y2="208" stroke="#c25447" stroke-width="1.9" stroke-dasharray="4,3"/>
+  <polygon points="569,211 564,203 559,210" fill="#c25447"/>
+
+  <!-- TOP HEAD: MODERN GLOBAL AVERAGE POOLING -->
+  <rect x="572" y="42" width="292" height="104" rx="9" fill="#eaf5f2" stroke="#2c7a6b" stroke-width="1.9"/>
+  <text x="718" y="61" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1c5348">Modern: Global Average Pooling + Head</text>
+  <text x="718" y="79" text-anchor="middle" font-size="8.7" fill="#1e293b">Averages each of the 128 maps (16×16 → 1 value):</text>
+  <text x="718" y="95" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1c5348">128 values → Dropout → Linear(128, 2)</text>
+  <rect x="588" y="106" width="260" height="29" rx="5" fill="#ffffff" stroke="#2c7a6b" stroke-width="1.2"/>
+  <text x="718" y="124" text-anchor="middle" font-size="9.0" font-weight="700" fill="#1c5348">Only 258 head parameters (93,730 total)!</text>
+
+  <!-- BOTTOM HEAD: LEGACY FLATTEN TRAP -->
+  <rect x="572" y="156" width="292" height="104" rx="9" fill="#fdf2f0" stroke="#c25447" stroke-width="1.7"/>
+  <text x="718" y="175" text-anchor="middle" font-size="10.1" font-weight="700" fill="#9f3226">Trap Warning: Direct Flatten + Dense(512)</text>
+  <text x="718" y="193" text-anchor="middle" font-size="8.8" fill="#334155">Flattens 128 × 16 × 16 = 32,768 values:</text>
+  <text x="718" y="209" text-anchor="middle" font-size="8.9" font-weight="700" fill="#9f3226">Linear(32,768 → 512) = 16,777,728 params!</text>
+  <rect x="580" y="220" width="276" height="29" rx="5" fill="#ffffff" stroke="#c25447" stroke-width="1.2"/>
+  <text x="718" y="238" text-anchor="middle" font-size="8.3" font-weight="700" fill="#9f3226">&gt;99% of weights in the head (overfitting risk!)</text>
+
+  <!-- BOTTOM BAR -->
+  <rect x="16" y="271" width="848" height="25" rx="6" fill="#eef2f6" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="440" y="287" text-anchor="middle" font-size="9.3" fill="#334155"><tspan font-weight="700" fill="#1e293b">Key rule:</tspan> Modern CNNs (ResNet, MobileNet, EfficientNet) always use <tspan font-weight="700" fill="#1c5348">Global Average Pooling (AdaptiveAvgPool2d(1))</tspan> before the head instead of Flatten.</text>
+</svg>

@@ -1,0 +1,408 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import katex from 'katex';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { buildGitHubEditUrl, type Lang } from '../course.config';
+import {
+  chapterUrl,
+  getStrings,
+  homeUrl,
+  resolveAlternateLink,
+} from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'de' } = Astro.props;
+const t = getStrings(lang);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const lectures =
+  lang === 'en'
+    ? await getCollection('lecturesEn')
+    : await getCollection('lectures');
+const idToSlug = new Map<string, string>(
+  lectures.filter((l) => l.data.status === 'ready' || lang === 'de').map((l) => [l.data.id, l.id])
+);
+
+const alternateLink = resolveAlternateLink({
+  base,
+  lang,
+  pageKind: 'glossary',
+});
+
+function resolveRepoFile(filename: string): string {
+  const candidates = [
+    path.resolve(process.cwd(), '..', filename),
+    path.resolve(process.cwd(), filename),
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+  return candidates[0];
+}
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderInlineRich(raw: string): string {
+  const parts: string[] = [];
+  const tokenRe = /(\$[^$\n]+\$|`[^`\n]+`)/g;
+  let lastIdx = 0;
+  let m: RegExpExecArray | null;
+  while ((m = tokenRe.exec(raw)) !== null) {
+    if (m.index > lastIdx) {
+      parts.push(escapeHtml(raw.slice(lastIdx, m.index)));
+    }
+    const tok = m[0];
+    if (tok.startsWith('$') && tok.endsWith('$')) {
+      const expr = tok.slice(1, -1);
+      parts.push(
+        katex.renderToString(expr, {
+          throwOnError: false,
+          displayMode: false,
+        })
+      );
+    } else if (tok.startsWith('`') && tok.endsWith('`')) {
+      parts.push(
+        `<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--color-beige)] dark:bg-[#2a2f34]">${escapeHtml(tok.slice(1, -1))}</code>`
+      );
+    }
+    lastIdx = m.index + tok.length;
+  }
+  if (lastIdx < raw.length) {
+    parts.push(escapeHtml(raw.slice(lastIdx)));
+  }
+  return parts.join('');
+}
+
+interface GlossaryItem {
+  de: string;
+  en: string;
+  weekRaw: string;
+  weeks: { label: string; href?: string }[];
+  note: string;
+  deHtml: string;
+  enHtml: string;
+  noteHtml: string;
+  letter: string;
+  searchText: string;
+}
+
+const glossaryPath = resolveRepoFile('glossary.md');
+const rawGlossary = fs.existsSync(glossaryPath)
+  ? fs.readFileSync(glossaryPath, 'utf8')
+  : '';
+
+const items: GlossaryItem[] = rawGlossary
+  .split(/\r?\n/)
+  .filter((line) => line.trim().startsWith('|'))
+  .slice(2)
+  .map((line) => {
+    const cells = line
+      .split('|')
+      .slice(1, -1)
+      .map((c) => c.trim());
+    if (cells.length < 4) return null;
+    const [deText, enText, weekRaw, noteDe, noteEn] = cells;
+    const noteText = lang === 'en' && noteEn ? noteEn : noteDe;
+    const weekTokens = weekRaw
+      .split('/')
+      .map((w) => w.trim())
+      .filter(Boolean);
+    const weeks = weekTokens.map((tok) => {
+      const slug = idToSlug.get(tok);
+      return {
+        label: /^\d+$/.test(tok)
+          ? `${t.glossary.lecturePrefix} ${tok}`
+          : `${t.glossary.appendixPrefix} ${tok}`,
+        code: tok,
+        href: slug ? chapterUrl(base, lang, slug) : undefined,
+      };
+    });
+    const primaryText = lang === 'en' ? enText : deText;
+    const firstChar = primaryText
+      .replace(/^[^A-Za-zÄÖÜäöü]+/, '')
+      .charAt(0)
+      .toUpperCase()
+      .replace('Ä', 'A')
+      .replace('Ö', 'O')
+      .replace('Ü', 'U');
+    return {
+      de: deText,
+      en: enText,
+      weekRaw,
+      weeks,
+      note: noteText,
+      deHtml: renderInlineRich(deText),
+      enHtml: renderInlineRich(enText),
+      noteHtml: renderInlineRich(noteText),
+      letter: /[A-Z]/.test(firstChar) ? firstChar : '#',
+      searchText: `${deText} ${enText} ${weekRaw} ${noteDe} ${noteEn || ''}`.toLowerCase(),
+    };
+  })
+  .filter((x): x is GlossaryItem => x !== null)
+  .sort((a, b) =>
+    lang === 'en'
+      ? a.en.localeCompare(b.en, 'en')
+      : a.de.localeCompare(b.de, 'de')
+  );
+
+const letters = [...new Set(items.map((i) => i.letter))].sort();
+const weekFilterOptions = [
+  ...Array.from({ length: 13 }, (_, idx) => String(idx + 1).padStart(2, '0')),
+  'A',
+  'B',
+  'C',
+  'D',
+  'E1',
+  'E2',
+  'F',
+].filter((code) => items.some((it) => it.weekRaw.split('/').map((s) => s.trim()).includes(code)));
+const editGlossaryUrl = buildGitHubEditUrl('glossary.md');
+---
+
+<BaseLayout title={t.glossary.title} description={t.glossary.subtitle} lang={lang} alternateLink={alternateLink}>
+  <Header showSidebarToggle={false} lang={lang} alternateLink={alternateLink} />
+
+  <main class="max-w-5xl mx-auto px-5 md:px-8 py-10 md:py-14">
+    <div class="bg-white dark:bg-[var(--color-dark-surface)] border border-[var(--color-border)] dark:border-[var(--color-dark-border)] rounded-xl px-6 md:px-10 py-8 md:py-10 shadow-xs">
+      <!-- Page header -->
+      <div class="pb-6 mb-6 border-b border-[var(--color-border)] dark:border-[var(--color-dark-border)]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-sans">
+          <a
+            href={homeUrl(base, lang)}
+            class="no-print text-xs font-medium text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+          >
+            ← {t.common.backToHome}
+          </a>
+          <span class="font-mono text-xs text-[var(--color-muted)]">
+            {items.length} {t.glossary.termsBadge}
+          </span>
+        </div>
+
+        <h1 class="text-3xl md:text-4xl font-bold text-[var(--color-charcoal)] dark:text-[#eef1f3] mb-2">
+          {t.glossary.title}
+        </h1>
+        <p class="text-base text-[var(--color-secondary)] dark:text-[#cfd5da] max-w-3xl leading-relaxed">
+          {t.glossary.subtitle}
+        </p>
+      </div>
+
+      <!-- Search & filter bar -->
+      <div class="no-print space-y-4 mb-6 font-sans">
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-[var(--color-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" stroke-linecap="round" />
+            </svg>
+            <input
+              id="glossary-search"
+              type="search"
+              placeholder={t.glossary.searchPlaceholder}
+              class="w-full pl-10 pr-4 py-2.5 rounded-lg text-sm bg-[var(--color-cream)] dark:bg-[#24282c] border border-[var(--color-border)] dark:border-[var(--color-dark-border)] focus:border-[var(--color-terracotta)] outline-none text-[var(--color-charcoal)] dark:text-[#eef1f3] placeholder:text-[var(--color-muted)]"
+            />
+          </div>
+
+          <div class="text-xs font-mono text-[var(--color-muted)] shrink-0 self-end sm:self-center">
+            <span id="glossary-count">{items.length}</span> / {items.length} {t.glossary.countSuffix}
+          </div>
+        </div>
+
+        <!-- Chapter filter pills -->
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label={t.glossary.filterByChapterAria}>
+          <button
+            type="button"
+            data-week-filter="ALL"
+            class="glossary-pill px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--color-terracotta)] text-white cursor-pointer transition-colors"
+          >
+            {t.glossary.allChapters}
+          </button>
+          {weekFilterOptions.map((code) => (
+            <button
+              type="button"
+              data-week-filter={code}
+              class="glossary-pill px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--color-beige)] dark:bg-[#24282c] text-[var(--color-secondary)] dark:text-[#cfd5da] hover:border-[var(--color-terracotta)] border border-transparent cursor-pointer transition-colors"
+            >
+              {/^\d+$/.test(code) ? `${t.glossary.lecturePrefix} ${code}` : code}
+            </button>
+          ))}
+        </div>
+
+        <!-- A-Z quick bar -->
+        <div class="flex flex-wrap gap-1 pt-1" role="group" aria-label={t.glossary.filterByLetterAria}>
+          <button
+            type="button"
+            data-letter-filter="ALL"
+            class="glossary-letter px-2 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--color-petrol)] text-white cursor-pointer"
+          >
+            {t.glossary.allLetters}
+          </button>
+          {letters.map((ltr) => (
+            <button
+              type="button"
+              data-letter-filter={ltr}
+              class="glossary-letter px-2 py-0.5 rounded text-xs font-mono text-[var(--color-muted)] hover:bg-[var(--color-beige)] dark:hover:bg-[#2a2f34] hover:text-[var(--color-charcoal)] dark:hover:text-[#eef1f3] cursor-pointer"
+            >
+              {ltr}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Glossary table -->
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse font-sans text-sm">
+          <thead>
+            <tr class="border-b-2 border-[var(--color-border)] dark:border-[var(--color-dark-border)] bg-[var(--color-beige)]/70 dark:bg-[#24282c] text-left text-xs uppercase tracking-wider text-[var(--color-muted)]">
+              <th class="py-3 px-3 font-semibold">{lang === 'en' ? t.glossary.colEnglish : t.glossary.colGerman}</th>
+              <th class="py-3 px-3 font-semibold">{lang === 'en' ? t.glossary.colGerman : t.glossary.colEnglish}</th>
+              <th class="py-3 px-3 font-semibold whitespace-nowrap">{t.glossary.colWeek}</th>
+              <th class="py-3 px-3 font-semibold">{t.glossary.colNote}</th>
+            </tr>
+          </thead>
+          <tbody id="glossary-tbody" class="divide-y divide-[var(--color-border)]/50 dark:divide-[var(--color-dark-border)]/70">
+            {items.map((item) => (
+              <tr
+                class="glossary-row hover:bg-[var(--color-cream)]/80 dark:hover:bg-[#24282c]/70 transition-colors"
+                data-search={item.searchText}
+                data-weeks={item.weekRaw}
+                data-letter={item.letter}
+              >
+                <td
+                  class="py-3 px-3 font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3] align-top"
+                  set:html={lang === 'en' ? item.enHtml : item.deHtml}
+                />
+                <td
+                  class="py-3 px-3 text-[var(--color-secondary)] dark:text-[#cfd5da] align-top"
+                  set:html={lang === 'en' ? item.deHtml : item.enHtml}
+                />
+                <td class="py-3 px-3 align-top whitespace-nowrap">
+                  <div class="flex flex-wrap gap-1">
+                    {item.weeks.map((w) =>
+                      w.href ? (
+                        <a
+                          href={w.href}
+                          class="inline-block font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--color-petrol)]/10 text-[var(--color-petrol)] dark:bg-[#7ab7d1]/20 dark:text-[#88d0ff] hover:bg-[var(--color-petrol)] hover:text-white transition-colors"
+                        >
+                          {w.label}
+                        </a>
+                      ) : (
+                        <span class="inline-block font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--color-beige)] dark:bg-[#2a2f34] text-[var(--color-muted)]">
+                          {w.label}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </td>
+                <td class="py-3 px-3 text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed align-top" set:html={item.noteHtml} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p id="glossary-empty" class="hidden py-10 text-center text-sm font-sans text-[var(--color-muted)]">
+        {t.glossary.noMatches}
+      </p>
+
+      <div class="no-print mt-6 pt-4 border-t border-[var(--color-border)] dark:border-[var(--color-dark-border)] flex flex-wrap items-center justify-between gap-2 text-xs font-sans text-[var(--color-muted)]">
+        <span>
+          {t.glossary.sourceNote} <code>glossary.md</code> {t.glossary.sourceNoteSuffix}
+        </span>
+        <a
+          href={editGlossaryUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] font-medium hover:underline"
+        >
+          {t.glossary.editOnGitHub}
+        </a>
+      </div>
+
+      <Footer lang={lang} />
+    </div>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const searchInput = document.getElementById('glossary-search');
+    const rows = Array.from(document.querySelectorAll('.glossary-row'));
+    const countEl = document.getElementById('glossary-count');
+    const emptyEl = document.getElementById('glossary-empty');
+    const weekPills = Array.from(document.querySelectorAll('.glossary-pill'));
+    const letterBtns = Array.from(document.querySelectorAll('.glossary-letter'));
+
+    let activeWeek = 'ALL';
+    let activeLetter = 'ALL';
+
+    const applyFilter = () => {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let visible = 0;
+
+      rows.forEach((row) => {
+        const search = row.getAttribute('data-search') || '';
+        const weeks = (row.getAttribute('data-weeks') || '')
+          .split('/')
+          .map((s) => s.trim());
+        const letter = row.getAttribute('data-letter') || '';
+
+        const matchQ = !q || search.includes(q);
+        const matchW = activeWeek === 'ALL' || weeks.includes(activeWeek);
+        const matchL = activeLetter === 'ALL' || letter === activeLetter;
+        const show = matchQ && matchW && matchL;
+
+        row.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+
+      if (countEl) countEl.textContent = String(visible);
+      if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+    };
+
+    searchInput?.addEventListener('input', applyFilter);
+
+    weekPills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeWeek = btn.getAttribute('data-week-filter') || 'ALL';
+        weekPills.forEach((p) => {
+          const isActive = p === btn;
+          p.classList.toggle('bg-[var(--color-terracotta)]', isActive);
+          p.classList.toggle('text-white', isActive);
+          p.classList.toggle('font-semibold', isActive);
+          p.classList.toggle('bg-[var(--color-beige)]', !isActive);
+          p.classList.toggle('dark:bg-[#24282c]', !isActive);
+          p.classList.toggle('text-[var(--color-secondary)]', !isActive);
+          p.classList.toggle('dark:text-[#cfd5da]', !isActive);
+        });
+        applyFilter();
+      });
+    });
+
+    letterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeLetter = btn.getAttribute('data-letter-filter') || 'ALL';
+        letterBtns.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle('bg-[var(--color-petrol)]', isActive);
+          b.classList.toggle('text-white', isActive);
+          b.classList.toggle('font-semibold', isActive);
+          b.classList.toggle('text-[var(--color-muted)]', !isActive);
+        });
+        applyFilter();
+      });
+    });
+  })();
+</script>

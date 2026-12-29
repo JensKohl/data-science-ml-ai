@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 426" width="1080" height="426" role="img" aria-label="Operating principle of a Generative Adversarial Network (GAN)">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="426" rx="12" fill="#ffffff"/>
+  <text x="26" y="33.0" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">Generative Adversarial Networks (GANs): A Duel Between Two Neural Networks</text>
+  <text x="26" y="55.0" font-size="13.4" font-weight="400" fill="#475569" text-anchor="start">Two neural networks train against each other in a zero-sum game via backpropagation.</text>
+  <rect x="26" y="82" width="152" height="90" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.7"/>
+  <text x="102" y="114.0" font-size="14.5" font-weight="700" fill="#334155" text-anchor="middle">Random vector z</text>
+  <text x="102" y="138.0" font-size="12.6" font-weight="400" fill="#475569" text-anchor="middle">z ~ N(0, I)</text>
+  <text x="102" y="155.0" font-size="12.6" font-weight="400" fill="#475569" text-anchor="middle">(Starting noise)</text>
+  <line x1="178" y1="127" x2="216" y2="127" stroke="#0f5c6e" stroke-width="2.2" marker-end="url(#arr-petrol)"/>
+  <rect x="218" y="76" width="220" height="102" rx="10" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.0"/>
+  <text x="328" y="104.0" font-size="16" font-weight="700" fill="#0f5c6e" text-anchor="middle">Generator G</text>
+  <text x="328" y="126.0" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">("Forger" network)</text>
+  <text x="328" y="148.0" font-size="12.6" font-weight="400" fill="#475569" text-anchor="middle">Creates synthetic</text>
+  <text x="328" y="164.5" font-size="12.6" font-weight="400" fill="#475569" text-anchor="middle">image G(z) from z</text>
+  <line x1="438" y1="127" x2="480" y2="127" stroke="#0f5c6e" stroke-width="2.2" marker-end="url(#arr-petrol)"/>
+  <rect x="482" y="88" width="136" height="78" rx="9" fill="#ffffff" stroke="#b8732a" stroke-width="1.7"/>
+  <text x="550" y="119.0" font-size="14.5" font-weight="700" fill="#b8732a" text-anchor="middle">Fake</text>
+  <text x="550" y="141.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="middle">Generated image</text>
+  <rect x="482" y="200" width="136" height="78" rx="9" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="1.7"/>
+  <text x="550" y="231.0" font-size="14.5" font-weight="700" fill="#1a7a6d" text-anchor="middle">Real photos</text>
+  <text x="550" y="253.0" font-size="12.6" font-weight="400" fill="#0f172a" text-anchor="middle">Training data x</text>
+  <path d="M 618 127 L 656 127 L 656 168 L 686 168" fill="none" stroke="#b8732a" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <path d="M 618 239 L 656 239 L 656 202 L 686 202" fill="none" stroke="#1a7a6d" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <rect x="688" y="132" width="212" height="106" rx="10" fill="#fdf3e7" stroke="#b8732a" stroke-width="2.0"/>
+  <text x="794" y="161.0" font-size="16" font-weight="700" fill="#b8732a" text-anchor="middle">Discriminator D</text>
+  <text x="794" y="183.0" font-size="12.8" font-weight="600" fill="#0f172a" text-anchor="middle">("Art appraiser" / CNN)</text>
+  <text x="794" y="206.0" font-size="12.8" font-weight="400" fill="#475569" text-anchor="middle">Judges: Real (1)</text>
+  <text x="794" y="223.0" font-size="12.8" font-weight="400" fill="#475569" text-anchor="middle">or Fake (0)?</text>
+  <line x1="900" y1="185" x2="938" y2="185" stroke="#b8732a" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <rect x="940" y="142" width="114" height="86" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.7"/>
+  <text x="997" y="174.0" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">Verdict &amp;</text>
+  <text x="997" y="194.0" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">Loss</text>
+  <text x="997" y="214.0" font-size="12.6" font-weight="600" fill="#0f172a" text-anchor="middle">0 ... 1</text>
+  <path d="M 997 228 L 997 302 L 328 302 L 328 180" fill="none" stroke="#0f5c6e" stroke-width="2.1" stroke-dasharray="6,3" marker-end="url(#arr-petrol)"/>
+  <path d="M 794 302 L 794 240" fill="none" stroke="#b8732a" stroke-width="2.1" stroke-dasharray="6,3" marker-end="url(#arr-amber)"/>
+  <rect x="458" y="288" width="364" height="28" rx="7" fill="#ffffff" stroke="#0f5c6e" stroke-width="1.4"/>
+  <text x="640" y="307.0" font-size="12.6" font-weight="700" fill="#0f5c6e" text-anchor="middle">Backpropagation trains G &amp; D against each other</text>
+  <rect x="26" y="336" width="1028" height="72" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="38" y="348" width="168" height="48" rx="7" fill="#e8f3f6" stroke="#7db8c6" stroke-width="1.2"/>
+  <text x="122" y="369.0" font-size="13.0" font-weight="700" fill="#0f5c6e" text-anchor="middle">Typical</text>
+  <text x="122" y="385.5" font-size="13.0" font-weight="700" fill="#0f5c6e" text-anchor="middle">Applications</text>
+  <text x="222" y="364.0" font-size="13.2" font-weight="700" fill="#0f5c6e" text-anchor="start">•</text>
+  <text x="235.0" y="364.0" font-size="13.2" font-weight="500" fill="#0f172a" text-anchor="start">Synthetic portraits &amp; data augmentation</text>
+  <text x="222" y="391.0" font-size="13.2" font-weight="700" fill="#0f5c6e" text-anchor="start">•</text>
+  <text x="235.0" y="391.0" font-size="13.2" font-weight="500" fill="#0f172a" text-anchor="start">Super-resolution (sharpening old photos)</text>
+  <text x="618" y="364.0" font-size="13.2" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="631.0" y="364.0" font-size="13.2" font-weight="500" fill="#0f172a" text-anchor="start">Fashion &amp; retail: Virtual try-on</text>
+  <text x="618" y="391.0" font-size="13.2" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="631.0" y="391.0" font-size="13.2" font-weight="500" fill="#0f172a" text-anchor="start">Image-to-image translation (day ↔ night, sketch → photo)</text>
+</svg>

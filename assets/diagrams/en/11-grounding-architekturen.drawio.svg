@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 494" width="1140" height="494" role="img" aria-label="Comparison of four grounding architectures">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1140" height="494" rx="12" fill="#ffffff"/>
+  <text x="24" y="33.0" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">Grounding with External Knowledge: Four Architectures Compared</text>
+  <text x="24" y="56.0" font-size="13.2" font-weight="400" fill="#475569" text-anchor="start">Shared goal: keep facts outside model weights. The right choice depends on data volume, cost, and structure.</text>
+  <rect x="24" y="74" width="262" height="384" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="24" y="74" width="262" height="56" rx="11" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.8"/>
+  <text x="155.0" y="98.0" font-size="15" font-weight="700" fill="#334155" text-anchor="middle">1 · Long-Context</text>
+  <text x="155.0" y="119.0" font-size="12.4" font-weight="400" fill="#475569" text-anchor="middle">Files directly in prompt</text>
+  <rect x="38" y="144" width="234" height="35" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="155.0" y="166.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="middle">Documents (&lt; 100 pp.)</text>
+  <line x1="155.0" y1="179" x2="155.0" y2="195" stroke="#334155" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <rect x="38" y="196" width="234" height="35" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="155.0" y="218.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="middle">placed in &lt;source&gt;</text>
+  <line x1="155.0" y1="231" x2="155.0" y2="247" stroke="#334155" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <rect x="38" y="248" width="234" height="35" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="155.0" y="270.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="middle">128k–1M context window</text>
+  <line x1="155.0" y1="283" x2="155.0" y2="299" stroke="#334155" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <rect x="38" y="300" width="234" height="35" rx="7" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+  <text x="155.0" y="322.0" font-size="13.0" font-weight="700" fill="#334155" text-anchor="middle">LLM answers</text>
+  <rect x="34" y="356" width="242" height="92" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="42" y="379.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start"><tspan font-weight="700" fill="#334155">Cost:</tspan> <tspan fill="#334155">€0 DB, high tokens</tspan></text>
+  <text x="42" y="403.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start"><tspan font-weight="700" fill="#0f172a">Best for:</tspan> <tspan fill="#0f172a">Ad-hoc / file upload</tspan></text>
+  <text x="42" y="427.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start"><tspan font-weight="700" fill="#0f172a">Limit:</tspan> <tspan fill="#475569">Lost in the Middle</tspan></text>
+  <rect x="300" y="74" width="262" height="384" rx="11" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.8"/>
+  <rect x="300" y="74" width="262" height="56" rx="11" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.8"/>
+  <text x="431.0" y="98.0" font-size="15" font-weight="700" fill="#1a7a6d" text-anchor="middle">2 · Markdown Folder</text>
+  <text x="431.0" y="119.0" font-size="12.4" font-weight="400" fill="#475569" text-anchor="middle">index.md without chunking</text>
+  <rect x="314" y="144" width="234" height="35" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="431.0" y="166.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="middle">Folder of .md files</text>
+  <line x1="431.0" y1="179" x2="431.0" y2="195" stroke="#334155" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <rect x="314" y="196" width="234" height="35" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="431.0" y="218.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="middle">index.md + keywords</text>
+  <line x1="431.0" y1="231" x2="431.0" y2="247" stroke="#334155" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <rect x="314" y="248" width="234" height="35" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="431.0" y="270.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="middle">Full section loaded</text>
+  <line x1="431.0" y1="283" x2="431.0" y2="299" stroke="#334155" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <rect x="314" y="300" width="234" height="35" rx="7" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="1.4"/>
+  <text x="431.0" y="322.0" font-size="13.0" font-weight="700" fill="#1a7a6d" text-anchor="middle">LLM with &lt;source&gt;</text>
+  <rect x="310" y="356" width="242" height="92" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="318" y="379.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start"><tspan font-weight="700" fill="#1a7a6d">Cost:</tspan> <tspan fill="#1a7a6d">~€0 (Git / folder)</tspan></text>
+  <text x="318" y="403.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start"><tspan font-weight="700" fill="#0f172a">Best for:</tspan> <tspan fill="#0f172a">Team &amp; SMB wikis</tspan></text>
+  <text x="318" y="427.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start"><tspan font-weight="700" fill="#0f172a">Lec. 12:</tspan> <tspan fill="#475569">AGENTS.md + Agent</tspan></text>
+  <rect x="576" y="74" width="262" height="384" rx="11" fill="#ffffff" stroke="#7db8c6" stroke-width="1.8"/>
+  <rect x="576" y="74" width="262" height="56" rx="11" fill="#e8f3f6" stroke="#7db8c6" stroke-width="1.8"/>
+  <text x="707.0" y="98.0" font-size="15" font-weight="700" fill="#0f5c6e" text-anchor="middle">3 · Vector/Hybrid RAG</text>
+  <text x="707.0" y="119.0" font-size="12.4" font-weight="400" fill="#475569" text-anchor="middle">Chunks + Embeddings</text>
+  <rect x="590" y="144" width="234" height="35" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="707.0" y="166.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="middle">Text → fixed chunks</text>
+  <line x1="707.0" y1="179" x2="707.0" y2="195" stroke="#334155" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <rect x="590" y="196" width="234" height="35" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="707.0" y="218.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="middle">Embeddings + BM25</text>
+  <line x1="707.0" y1="231" x2="707.0" y2="247" stroke="#334155" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <rect x="590" y="248" width="234" height="35" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="707.0" y="270.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="middle">Top-k + Reranker</text>
+  <line x1="707.0" y1="283" x2="707.0" y2="299" stroke="#334155" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <rect x="590" y="300" width="234" height="35" rx="7" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.4"/>
+  <text x="707.0" y="322.0" font-size="13.0" font-weight="700" fill="#0f5c6e" text-anchor="middle">LLM with Top-k chunks</text>
+  <rect x="586" y="356" width="242" height="92" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="594" y="379.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start"><tspan font-weight="700" fill="#0f5c6e">Cost:</tspan> <tspan fill="#0f5c6e">Cloud DB + upkeep</tspan></text>
+  <text x="594" y="403.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start"><tspan font-weight="700" fill="#0f172a">Best for:</tspan> <tspan fill="#0f172a">100,000+ documents</tspan></text>
+  <text x="594" y="427.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start"><tspan font-weight="700" fill="#0f172a">Limit:</tspan> <tspan fill="#475569">Fragmented chunks</tspan></text>
+  <rect x="852" y="74" width="262" height="384" rx="11" fill="#ffffff" stroke="#e5b57e" stroke-width="1.8"/>
+  <rect x="852" y="74" width="262" height="56" rx="11" fill="#fdf3e7" stroke="#e5b57e" stroke-width="1.8"/>
+  <text x="983.0" y="98.0" font-size="15" font-weight="700" fill="#b8732a" text-anchor="middle">4 · Ontology / Graph</text>
+  <text x="983.0" y="119.0" font-size="12.4" font-weight="400" fill="#475569" text-anchor="middle">Entities &amp; Relations</text>
+  <rect x="866" y="144" width="234" height="35" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="983.0" y="166.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="middle">Heterogeneous sources</text>
+  <line x1="983.0" y1="179" x2="983.0" y2="195" stroke="#334155" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <rect x="866" y="196" width="234" height="35" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="983.0" y="218.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="middle">Entities + relations</text>
+  <line x1="983.0" y1="231" x2="983.0" y2="247" stroke="#334155" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <rect x="866" y="248" width="234" height="35" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="983.0" y="270.0" font-size="13.0" font-weight="600" fill="#0f172a" text-anchor="middle">Multi-hop graph query</text>
+  <line x1="983.0" y1="283" x2="983.0" y2="299" stroke="#334155" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <rect x="866" y="300" width="234" height="35" rx="7" fill="#fdf3e7" stroke="#b8732a" stroke-width="1.4"/>
+  <text x="983.0" y="322.0" font-size="13.0" font-weight="700" fill="#b8732a" text-anchor="middle">LLM with subgraph</text>
+  <rect x="862" y="356" width="242" height="92" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="870" y="379.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start"><tspan font-weight="700" fill="#b8732a">Cost:</tspan> <tspan fill="#b8732a">High schema effort</tspan></text>
+  <text x="870" y="403.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start"><tspan font-weight="700" fill="#0f172a">Best for:</tspan> <tspan fill="#0f172a">Law, medicine, supply</tspan></text>
+  <text x="870" y="427.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start"><tspan font-weight="700" fill="#0f172a">Strength:</tspan> <tspan fill="#475569">Cross-silo linking</tspan></text>
+  <text x="570" y="480.0" font-size="13.0" font-weight="700" fill="#b91c1c" text-anchor="middle">Important across all 4 approaches: grounding sharply reduces hallucinations, but never eliminates intrinsic errors completely.</text>
+</svg>

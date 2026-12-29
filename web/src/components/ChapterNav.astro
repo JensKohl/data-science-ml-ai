@@ -1,22 +1,22 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { COURSE } from '../course.config';
-import { getStrings } from '../i18n/de';
+import type { Lang } from '../course.config';
+import { chapterUrl, getStrings, type AnyLectureEntry } from '../i18n';
 
 interface Props {
-  prev?: CollectionEntry<'lectures'>;
-  next?: CollectionEntry<'lectures'>;
+  prev?: AnyLectureEntry;
+  next?: AnyLectureEntry;
+  lang?: Lang;
 }
 
-const { prev, next } = Astro.props;
-const t = getStrings(COURSE.language);
+const { prev, next, lang = 'de' } = Astro.props;
+const t = getStrings(lang);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <nav aria-label={t.lecture.chapterNavAria} class="no-print mt-10 pt-8 border-t border-[var(--color-border)] dark:border-[var(--color-dark-border)] flex flex-col sm:flex-row gap-4 font-sans">
   {prev ? (
     <a
-      href={`${base}/${prev.id}/`}
+      href={chapterUrl(base, lang, prev.id)}
       class="flex-1 p-4 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] transition-colors group"
     >
       <div class="text-xs text-[var(--color-muted)] mb-1">{t.lecture.prevChapter}</div>
@@ -31,7 +31,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   {next ? (
     <a
-      href={`${base}/${next.id}/`}
+      href={chapterUrl(base, lang, next.id)}
       class="flex-1 p-4 rounded-lg border border-[var(--color-border)] dark:border-[var(--color-dark-border)] hover:border-[var(--color-terracotta)] transition-colors text-right group"
     >
       <div class="text-xs text-[var(--color-muted)] mb-1">{t.lecture.nextChapter}</div>

@@ -1,11 +1,9 @@
+import type { UIStrings } from './types';
+
 /**
  * Zentrale UI-Sprachdatei (Deutsch, höfliches „Sie“, alte deutsche Rechtschreibung).
- *
- * i18n-Vorbereitung: Für eine spätere englische Version (`lectures/en/`) kann
- * neben dieser Datei eine typgleiche `web/src/i18n/en.ts` angelegt und über
- * `getStrings(lang)` geladen werden, ohne Webbook-Komponenten umbauen zu müssen.
  */
-export const de = {
+export const de: UIStrings = {
   lang: 'de',
   common: {
     openWebbook: 'Open Webbook',
@@ -15,6 +13,7 @@ export const de = {
     slidesTitle: '90-Minuten-Vorlesungsfolien im neuen Tab öffnen',
     readyBadge: 'Fertig',
     plannedBadge: 'Geplant',
+    comingSoonBadge: 'In Arbeit',
     glossary: 'Glossar',
     donate: 'Spenden',
     search: 'Suche',
@@ -32,6 +31,19 @@ export const de = {
     copied: 'Kopiert!',
     copyError: 'Fehler',
     backToHome: 'Zur Startseite',
+    langSwitchToOtherTitle: 'Zur englischen Version dieser Seite wechseln',
+    langSwitchComingSoonTitle: 'Englische Version dieses Kapitels in Arbeit — englische Übersicht öffnen',
+    betaBanner: {
+      badge: 'Beta · Review läuft',
+      title: 'Englische Ausgabe (Beta — fachliches Review läuft)',
+      bodyPrefix:
+        'Diese vollständige englische Übersetzung befindet sich derzeit im abschließenden fachlichen Review. Maßgebliche Referenz bleibt vorerst die deutsche Ausgabe. Fehler oder Formulierungs-Hinweis entdeckt? Nutzen Sie gerne den',
+      feedbackLinkText: '1-Klick-GitHub-Feedback-Link',
+      bodySuffixHome: 'am Ende jedes Kapitels.',
+      bodySuffixChapter: 'am Ende dieser Seite.',
+      homeGermanLink: 'Maßgebliche deutsche Ausgabe öffnen',
+      chapterGermanLink: 'Passendes deutsches Kapitel lesen',
+    },
   },
   home: {
     heroSummaryLead: 'In',
@@ -43,6 +55,10 @@ export const de = {
     openGlossary: 'Glossar (DE ↔ EN)',
     openDonate: 'Open Source & Spenden',
     whatToExpect: 'Was Sie erwartet',
+    deSwitchToEnLink: 'English edition (Beta — full translation, human review in progress)',
+    enPreviewNotice:
+      'Die englische Ausgabe befindet sich als vollständige Beta-Übersetzung im fachlichen Review unter /en/.',
+    enSwitchToDeLink: 'Vollständige deutsche Ausgabe öffnen',
     cards: [
       {
         eyebrow: 'Fokus auf Intuition',
@@ -85,6 +101,17 @@ export const de = {
       aiTransparencyBody3:
         'Konzeption, Steuerung, Quellen- und Meßwertprüfung, kritisches Review sowie die gesamte fachliche Verantwortung liegen vollständig bei Jens Kohl.',
       designHeading: 'Design, Werkzeuge & Lizenzen',
+      designDualLicenseLead: 'Dual-Lizenz:',
+      designDualLicenseMid: 'Inhalte unter',
+      designDualLicenseTail: '(inkl. Logo- und §-51-UrhG-Hinweisen), Code unter',
+      designStructureLead: 'Webbook-Struktur & Concept Map:',
+      designStructureMid: 'Inspiriert von',
+      designPaletteLead: 'Farbpalette & Designsprache:',
+      designPaletteMid: 'Inspiriert von',
+      designPaletteBy: 'von AJ',
+      designTechLead: 'Technische Basis:',
+      designTechBody:
+        'Single-Source-Publikation mit Astro, Tailwind CSS, Slidev, Marimo, Mermaid und KaTeX.',
       thanksHeading: 'Dank an Mitwirkende & Feedback',
       thanksBody:
         'Ein herzlicher Dank gilt allen Studierenden, Kolleginnen und Kollegen sowie Leserinnen und Lesern, die mit kritischem Feedback, Fehlerhinweisen und Pull Requests zur Qualität dieses offenen Lehrbuchs beitragen.',
@@ -94,6 +121,9 @@ export const de = {
   },
   lecture: {
     chapterPrefix: 'Kapitel',
+    wrapUpLabel: 'Kurs-Abschluß',
+    caseStudyPrefix: 'Fallbeispiel',
+    appendixPrefix: 'Anhang',
     leitfrageLabel: 'Leitfrage:',
     deepDiveHintLead: 'Hinweis: Mit',
     deepDiveHintBadge: 'Vertiefung (optional)',
@@ -124,8 +154,11 @@ export const de = {
   search: {
     ariaLabel: 'Kurssuche',
     placeholder: 'Kapitel, Begriffe oder Leitfragen durchsuchen…',
+    loading: 'Suche wird geladen…',
     noResultsPrefix: 'Keine Treffer für „',
     noResultsSuffix: '“.',
+    glossarySubtitle: 'Durchsuchbares DE ↔ EN Fachbegriffs-Glossar',
+    donateSubtitle: 'Wall of Good & Pay It Forward',
   },
   feedback: {
     eyebrow: 'Mitwirken & Feedback',
@@ -141,13 +174,26 @@ export const de = {
     giscusNotConfiguredBody:
       'Stellen Sie Fragen zu diesem Kapitel, teilen Sie Praxisbeispiele oder diskutieren Sie Verbesserungsideen direkt in unseren GitHub Discussions:',
     openDiscussions: 'GitHub Discussions öffnen ↗',
+    issuePrefix: '[Feedback] Kapitel',
+    issueChapterLabel: 'Kapitel',
+    issueSourceLabel: 'Quelldatei',
+    issuePageLabel: 'Seite',
+    issueDescHeading: '### Beschreibung (Tippfehler, unklare Stelle oder Verbesserungsvorschlag)',
+    issueDescHint: '<!-- Bitte kurz beschreiben, wo der Fehler auftritt oder was verbessert werden kann. -->',
+    issueSyncCheckbox: '- [ ] Mit der anderen Sprachfassung (DE ↔ EN) abgeglichen (oder rein sprachspezifisch)',
   },
   glossary: {
     title: 'Glossar (Deutsch ↔ Englisch)',
     subtitle:
       'Alle kanonischen Fachbegriffe des 13-Wochen-Kurses mit englischer Entsprechung, Kurzdefinition und Direktlink in das einführende Kapitel.',
+    termsBadge: 'Fachbegriffe · DE ↔ EN',
     searchPlaceholder: 'Begriff auf Deutsch, Englisch oder Beschreibung filtern…',
     allChapters: 'Alle Kapitel',
+    allLetters: 'Alle',
+    filterByChapterAria: 'Nach Kapitel filtern',
+    filterByLetterAria: 'Nach Anfangsbuchstaben filtern',
+    lecturePrefix: 'VL',
+    appendixPrefix: 'Anhang',
     countSuffix: 'Begriffen angezeigt',
     colGerman: 'Deutsch (kanonisch)',
     colEnglish: 'Englisch',
@@ -155,6 +201,8 @@ export const de = {
     colNote: 'Kurzhinweis',
     noMatches: 'Keine Glossareinträge passen zu Ihrem Filter.',
     sourceNote: 'Automatisch erzeugt aus',
+    sourceNoteSuffix: '(Single Source of Truth für DE ↔ EN).',
+    editOnGitHub: 'Begriff auf GitHub ergänzen ↗',
   },
   donate: {
     title: 'Open Source & Charity-Spende',
@@ -166,6 +214,8 @@ export const de = {
       'Jeder Eintrag inspiriert andere Leser, ebenfalls Gutes weiterzugeben. Tragen Sie gerne Ihre unterstützte Organisation hier ein (auch anonym oder mit Pseudonym, ohne Betragsangabe).',
     wallSubtitleEn:
       'Every entry here inspires fellow readers to pay it forward too. Feel free to add the organization you supported (anonymously or with a pseudonym, no amount needed).',
+    wallFallbackNote:
+      'Teilen Sie Ihren Gruß, Ihre unterstützte Organisation oder Feedback zum Kurs direkt mit Ihrem GitHub-Konto in unseren GitHub Discussions.',
     wallAddButton: 'Eintrag auf der Wall of Good hinzufügen (GitHub PR) ↗',
     wallEmpty:
       'Die Wall of Good ist noch ganz frisch! Seien Sie die erste Person, die einen Eintrag per 1-Klick-Pull-Request ergänzt.',
@@ -193,10 +243,7 @@ export const de = {
       github: 'GitHub',
     },
   },
-} as const;
+};
 
-export type UIStrings = typeof de;
-
-export function getStrings(_lang: string = 'de'): UIStrings {
-  return de;
-}
+export type { UIStrings };
+export { getStrings } from './index';

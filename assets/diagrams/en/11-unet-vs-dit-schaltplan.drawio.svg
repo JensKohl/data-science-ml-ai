@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 576" width="1180" height="576" role="img" aria-label="Technical schematic comparison: U-Net vs. Diffusion Transformer (DiT)">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1180" height="576" rx="12" fill="#ffffff"/>
+  <text x="24" y="33.0" font-size="19.0" font-weight="700" fill="#0f172a" text-anchor="start">Inside the Denoiser: U-Net (SD 1.5 / XL) vs. Diffusion Transformer / DiT (SD3 / Flux)</text>
+  <text x="24" y="55.0" font-size="13.0" font-weight="400" fill="#475569" text-anchor="start">Signal flow strictly bottom to top: shift from CNN convolutions (Lecture 08) to patch Transformers (Lectures 08 &amp; 10) + Flow Matching.</text>
+  <rect x="22" y="72" width="556" height="484" rx="12" fill="#fafdff" stroke="#7db8c6" stroke-width="1.6"/>
+  <rect x="36" y="84" width="528" height="34" rx="8" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.4"/>
+  <text x="300" y="106.0" font-size="13.6" font-weight="700" fill="#0f5c6e" text-anchor="middle">U-Net (Stable Diffusion 1.5 / XL · CNN + Skip Connections)</text>
+  <rect x="112" y="130" width="334" height="36" rx="8" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="1.6"/>
+  <text x="279" y="153.0" font-size="12.8" font-weight="700" fill="#1a7a6d" text-anchor="middle">Output: Predicted noise ε̂ (64×64×4)</text>
+  <rect x="138" y="186" width="282" height="54" rx="8" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.5"/>
+  <text x="279" y="208.0" font-size="13.2" font-weight="700" fill="#0f5c6e" text-anchor="middle">Decoder · Upsampling (Conv2D)</text>
+  <text x="279" y="228.0" font-size="12.0" font-weight="400" fill="#0f172a" text-anchor="middle">16×16 → 32×32 → 64×64 + Cross-Attn</text>
+  <line x1="279" y1="186" x2="279" y2="168" stroke="#1a7a6d" stroke-width="2.1" marker-end="url(#arr-teal)"/>
+  <rect x="138" y="260" width="282" height="58" rx="8" fill="#fdf3e7" stroke="#b8732a" stroke-width="1.8"/>
+  <text x="279" y="283.0" font-size="13.2" font-weight="700" fill="#b8732a" text-anchor="middle">Bottleneck (8×8 · global structure)</text>
+  <text x="279" y="303.0" font-size="12.0" font-weight="400" fill="#0f172a" text-anchor="middle">Self-Attention + Cross-Attention on text</text>
+  <line x1="279" y1="260" x2="279" y2="242" stroke="#0f5c6e" stroke-width="2.1" marker-end="url(#arr-petrol)"/>
+  <rect x="138" y="338" width="282" height="54" rx="8" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.5"/>
+  <text x="279" y="360.0" font-size="13.2" font-weight="700" fill="#0f5c6e" text-anchor="middle">Encoder · Downsampling (Conv2D)</text>
+  <text x="279" y="380.0" font-size="12.0" font-weight="400" fill="#0f172a" text-anchor="middle">64×64 → 32×32 → 16×16 (Conv, Lec. 08)</text>
+  <line x1="279" y1="338" x2="279" y2="320" stroke="#0f5c6e" stroke-width="2.1" marker-end="url(#arr-petrol)"/>
+  <rect x="138" y="412" width="282" height="38" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+  <text x="279" y="436.0" font-size="12.6" font-weight="600" fill="#0f172a" text-anchor="middle">Input: Noisy latent z<tspan dy="3.5" font-size="10.0">t</tspan><tspan dy="-3.5">&#8203;</tspan> (64×64×4)</text>
+  <line x1="279" y1="412" x2="279" y2="394" stroke="#334155" stroke-width="2.1" marker-end="url(#arr-slate)"/>
+  <rect x="34" y="262" width="86" height="54" rx="7" fill="#ffffff" stroke="#b8732a" stroke-width="1.4"/>
+  <text x="77" y="284.0" font-size="12.4" font-weight="700" fill="#b8732a" text-anchor="middle">CLIP(c)</text>
+  <text x="77" y="303.0" font-size="12.0" font-weight="500" fill="#0f172a" text-anchor="middle">+ Time t</text>
+  <line x1="120" y1="289" x2="136" y2="289" stroke="#b8732a" stroke-width="2.0" marker-end="url(#arr-amber)"/>
+  <path d="M 420 365 L 448 365 L 448 213 L 422 213" fill="none" stroke="#1a7a6d" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-teal)"/>
+  <rect x="456" y="256" width="110" height="66" rx="7" fill="#ffffff" stroke="#1a7a6d" stroke-width="1.4"/>
+  <text x="511" y="277.0" font-size="12.0" font-weight="700" fill="#1a7a6d" text-anchor="middle">Skip Bridge</text>
+  <text x="511" y="296.0" font-size="11.4" font-weight="400" fill="#475569" text-anchor="middle">preserves fine</text>
+  <text x="511" y="311.5" font-size="11.4" font-weight="400" fill="#475569" text-anchor="middle">edges (Lec. 08)</text>
+  <rect x="36" y="464" width="528" height="80" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="48" y="486.0" font-size="12.5" font-weight="700" fill="#0f5c6e" text-anchor="start">•</text>
+  <text x="60.0" y="486.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Strong on local patterns (convolutions), harder to scale to giant sizes.</text>
+  <text x="48" y="508.0" font-size="12.5" font-weight="700" fill="#0f5c6e" text-anchor="start">•</text>
+  <text x="60.0" y="508.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Classical DDPM paths are curved (often needing 30–50 steps).</text>
+  <text x="48" y="530.0" font-size="12.5" font-weight="700" fill="#0f5c6e" text-anchor="start">•</text>
+  <text x="60.0" y="530.0" font-size="12.5" font-weight="400" fill="#0f172a" text-anchor="start">Examples: Stable Diffusion 1.5 (~860M params), SDXL (~2.6B).</text>
+  <rect x="602" y="72" width="556" height="484" rx="12" fill="#fafdfb" stroke="#7ac2b6" stroke-width="1.6"/>
+  <rect x="616" y="84" width="528" height="34" rx="8" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="1.4"/>
+  <text x="880" y="106.0" font-size="13.6" font-weight="700" fill="#1a7a6d" text-anchor="middle">Diffusion Transformer · DiT + Flow Matching (SD3 / Flux)</text>
+  <rect x="692" y="130" width="356" height="36" rx="8" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="1.6"/>
+  <text x="870" y="153.0" font-size="12.8" font-weight="700" fill="#1a7a6d" text-anchor="middle">Output: Velocity field v̂ (Flow Matching)</text>
+  <rect x="724" y="184" width="292" height="36" rx="8" fill="#ffffff" stroke="#1a7a6d" stroke-width="1.4"/>
+  <text x="870" y="207.0" font-size="12.6" font-weight="600" fill="#0f172a" text-anchor="middle">Linear + Unpatchify → 64×64×4 Latent</text>
+  <line x1="870" y1="184" x2="870" y2="168" stroke="#1a7a6d" stroke-width="2.1" marker-end="url(#arr-teal)"/>
+  <rect x="718" y="238" width="304" height="106" rx="10" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="1.8"/>
+  <rect x="1040" y="264" width="108" height="52" rx="8" fill="#fdf3e7" stroke="#b8732a" stroke-width="1.5"/>
+  <text x="1094" y="286.0" font-size="12.2" font-weight="700" fill="#b8732a" text-anchor="middle">N × stacked</text>
+  <text x="1094" y="305.0" font-size="11.4" font-weight="500" fill="#0f172a" text-anchor="middle">(28–57 blocks)</text>
+  <line x1="1022" y1="290" x2="1040" y2="290" stroke="#b8732a" stroke-width="2.2" stroke-dasharray="4,2"/>
+  <text x="870" y="260.0" font-size="13.2" font-weight="700" fill="#1a7a6d" text-anchor="middle">DiT Transformer Block (Lecture 10)</text>
+  <rect x="730" y="270" width="280" height="29" rx="6" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.2"/>
+  <text x="870" y="289.0" font-size="11.8" font-weight="600" fill="#0f172a" text-anchor="middle">Multi-Head Self-/Joint-Attention (Img+Text)</text>
+  <rect x="730" y="305" width="280" height="29" rx="6" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.2"/>
+  <text x="870" y="324.0" font-size="11.8" font-weight="600" fill="#0f172a" text-anchor="middle">SwiGLU / MLP + Residual + adaLN-Zero (t)</text>
+  <line x1="870" y1="238" x2="870" y2="222" stroke="#1a7a6d" stroke-width="2.1" marker-end="url(#arr-teal)"/>
+  <rect x="724" y="360" width="292" height="36" rx="8" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="1.5"/>
+  <text x="870" y="383.0" font-size="12.4" font-weight="600" fill="#0f5c6e" text-anchor="middle">Patchify (2×2 like ViT, Lec. 08) + RoPE</text>
+  <line x1="870" y1="360" x2="870" y2="346" stroke="#1a7a6d" stroke-width="2.1" marker-end="url(#arr-teal)"/>
+  <rect x="724" y="412" width="292" height="38" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+  <text x="870" y="436.0" font-size="12.6" font-weight="600" fill="#0f172a" text-anchor="middle">Input: Noisy latent z<tspan dy="3.5" font-size="10.0">t</tspan><tspan dy="-3.5">&#8203;</tspan> (64×64×4)</text>
+  <line x1="870" y1="412" x2="870" y2="398" stroke="#334155" stroke-width="2.1" marker-end="url(#arr-slate)"/>
+  <rect x="612" y="258" width="90" height="64" rx="7" fill="#ffffff" stroke="#b8732a" stroke-width="1.4"/>
+  <text x="657" y="280.0" font-size="12.2" font-weight="700" fill="#b8732a" text-anchor="middle">CLIP + T5</text>
+  <text x="657" y="298.0" font-size="11.4" font-weight="500" fill="#0f172a" text-anchor="middle">Text tokens</text>
+  <text x="657" y="314.0" font-size="11.4" font-weight="500" fill="#475569" text-anchor="middle">+ Time t</text>
+  <line x1="702" y1="290" x2="716" y2="290" stroke="#b8732a" stroke-width="2.0" marker-end="url(#arr-amber)"/>
+  <rect x="616" y="464" width="528" height="80" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="628" y="486.0" font-size="12.4" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="640.0" y="486.0" font-size="12.4" font-weight="400" fill="#0f172a" text-anchor="start">Unites Lec. 08 (ViT) &amp; Lec. 10 (Transformer + RoPE): scales like LLMs!</text>
+  <text x="628" y="508.0" font-size="12.4" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="640.0" y="508.0" font-size="12.4" font-weight="400" fill="#0f172a" text-anchor="start">Flow Matching learns straight paths z<tspan dy="3.5" font-size="9.5">0</tspan><tspan dy="-3.5">&#8203;</tspan> ↔ ε → sharp images in 4–20 steps.</text>
+  <text x="628" y="530.0" font-size="12.4" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="640.0" y="530.0" font-size="12.4" font-weight="400" fill="#0f172a" text-anchor="start">Joint image-text attention boosts text legibility &amp; detail (Flux, SD3).</text>
+</svg>

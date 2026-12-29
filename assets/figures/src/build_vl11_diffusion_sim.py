@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """
-Erzeugt den interaktiven 3-Tab-Browser-Simulator fuer Diffusion (100 % offline,
-keine externen CDN-Abhaengigkeiten):
+Erzeugt den interaktiven 3-Tab-Browser-Simulator fuer Diffusion (DE und EN via --lang,
+100 % offline, keine externen CDN-Abhaengigkeiten):
   - Tab 1: Training sichtbar machen (Epochen-Slider 1 -> 30 -> 150 -> 600 + MSE-Kurve + Pfeilfeld)
   - Tab 2: Inferenz & Classifier-Free Guidance (Zeitschritt t = 50 -> 0, Klasse, Guidance Scale w)
   - Tab 3: Bild-Noise-Schedule & 48x Latent-Raum (echtes Foto unter Linear vs. Cosine Schedule)
 
-Ausgabe:
-  - web/public/marimo/11_diffusion_training_und_inferenz/index.html
-  - slides/public/marimo/11_diffusion_training_und_inferenz/index.html
-  - notebooks/marimo/11_diffusion_training_und_inferenz.py (Marimo-Begleitdatei)
+Ausgabe (DE / EN):
+  - web/public/marimo/{,en/}11_diffusion_training_{und_inferenz,and_inference}/index.html
+  - slides/public/marimo/{,en/}11_diffusion_training_{und_inferenz,and_inference}/index.html
+  - notebooks/{,en/}marimo/11_diffusion_training_{und_inferenz,and_inference}.py
 """
 
 from __future__ import annotations
 
+import argparse
 import base64
 import io
 import json
@@ -25,18 +26,11 @@ ROOT = Path(__file__).resolve().parents[3]
 DATA_PATH = ROOT / "assets" / "figures" / "src" / "vl11_diffusion_data.json"
 CORDOBA_SRC = ROOT / "assets" / "figures" / "11-blueprint-puente-romano-cordoba.jpg"
 
-OUT_HTMLS = [
-    ROOT / "web" / "public" / "marimo" / "11_diffusion_training_und_inferenz" / "index.html",
-    ROOT / "slides" / "public" / "marimo" / "11_diffusion_training_und_inferenz" / "index.html",
-]
-OUT_MARIMO_PY = ROOT / "notebooks" / "marimo" / "11_diffusion_training_und_inferenz.py"
-
 
 def make_clean_photo_b64() -> str:
     """Erstellt eine hochaufloesende 640x360-RGB-Kopie (Ausschnitt der Puente Romano) als Base64-JPEG."""
     im = Image.open(CORDOBA_SRC).convert("RGB")
     w, h = im.size
-    # Slight crop inside the white blueprint border for clean photo feel
     crop = im.crop((int(w * 0.05), int(h * 0.16), int(w * 0.95), int(h * 0.92)))
     crop = crop.resize((640, 360), Image.Resampling.LANCZOS)
     buf = io.BytesIO()
@@ -44,15 +38,169 @@ def make_clean_photo_b64() -> str:
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
 
 
-def build_html(data: dict, photo_b64: str) -> str:
+def build_html(data: dict, photo_b64: str, lang: str) -> str:
+    en = lang == "en"
     data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    n_params_de = f"{data['meta']['n_params']:,}".replace(",", ".")
+    n_params = f"{data['meta']['n_params']:,}" if en else f"{data['meta']['n_params']:,}".replace(",", ".")
+    epochs = data["meta"]["epochs"]
+    t_steps = data["meta"]["t_steps"]
+    dec_js = 's' if en else 's.replace(".", ",")'
+
+    if en:
+        t = {
+            "html_lang": "en",
+            "title": "Interactive Diffusion Lab: Training, Inference &amp; Noise Schedule",
+            "h1": "Interactive Diffusion Lab (PyTorch 2D DDPM &amp; Image Noise Schedule)",
+            "meta": f"Real trained weights ({n_params} parameters · {epochs} epochs · T={t_steps} steps)",
+            "tab1": "1 · Training (Epochs &amp; Vector Field)",
+            "tab2": "2 · Inference (Denoising &amp; CFG)",
+            "tab3": "3 · Image Noise &amp; 48× Latent Space",
+            "train_ep_lbl": "Training Epoch",
+            "ep_init": "Epoch 600",
+            "ep1": "Epoch 1 (Start)",
+            "ep30": "Epoch 30",
+            "ep150": "Epoch 150",
+            "ep600": "Epoch 600 (done)",
+            "vf_lbl": "Vector Field Mode (−ε̂ = direction toward clean data)",
+            "vf_uncond": "Unconditional",
+            "vf_c0": "Class A (upper moon)",
+            "vf_c1": "Class B (lower moon)",
+            "kpi_ep": "Epoch",
+            "kpi_loss_val": "0.322",
+            "kpi_loss": "MSE Loss",
+            "kpi_cfg_val": "15%",
+            "kpi_cfg": "CFG Dropout",
+            "train_note": (
+                "<strong>What you are seeing:</strong> At <strong>Epoch 1</strong>, the learned arrows still point randomly in all directions. "
+                "Only after hundreds of gradient-descent steps minimizing the simple noise-prediction error ‖ε − ε̂‖² do the arrows align cleanly onto both half-moons."
+            ),
+            "rev_lbl": "Reverse Timestep t (50 = pure noise → 0 = target shape)",
+            "play_btn": "▶ Play Denoising (t = 50 → 0)",
+            "cls_lbl": "Select Prompt / Class",
+            "cls_uncond": "Unconditional (both moons)",
+            "cls_c0": "Prompt: Class A (upper)",
+            "cls_c1": "Prompt: Class B (lower)",
+            "w_lbl": "Classifier-Free Guidance Scale w",
+            "w_init": "w = 3.0",
+            "w0": "w = 0.0 (ignores prompt)",
+            "w1": "w = 1.0 (gentle)",
+            "w3": "w = 3.0 (clear)",
+            "w6": "w = 6.0 (very strong)",
+            "kpi_step_lbl": "Noise Step t",
+            "kpi_w_val": "3.0",
+            "kpi_w_lbl": "Guidance w",
+            "kpi_pts_lbl": "Start Particles",
+            "infer_note": (
+                "<strong>What you are seeing:</strong> All 180 points start at <code>t = 50</code> as an identical cloud of random noise. "
+                "Using <strong>Guidance Scale w</strong>, you control how strongly the prompt pulls points toward Class A or B. "
+                "Note on scale: in this compact <strong>2D DDPM</strong>, the sweet spot is <code>w = 1.0–3.0</code> (at <code>w = 6.0</code> points already squeeze together tightly); "
+                "in high-resolution <strong>image models</strong> (Stable Diffusion / SDXL), standard values are typically <code>w = 5–7</code>, with oversaturation starting above <code>w &gt; 12</code>."
+            ),
+            "kpi_abar_val": "1.000",
+            "kpi_abar_lbl": "Signal Retention ᾱ_t",
+            "kpi_snr_val": "+30.0 dB",
+            "kpi_snr_lbl": "Signal/Noise (SNR)",
+            "kpi_lat_lbl": "Latent Compression",
+            "fwd_lbl": "Forward Noise Step t (0 = original → 999 = pure noise)",
+            "sched_lbl": "Compare Noise Schedules",
+            "lat_lbl": "Resolution Comparison (VAE Compression)",
+            "lat_pix": "Pixel space (512×512×3 = 786,432)",
+            "lat_grid": "Latent grid (64×64×4 = 16,384 · 48× smaller)",
+            "img_note": (
+                "<strong>Why Latent Diffusion?</strong> Under the linear schedule, the subject is already nearly gone by <code>t = 500</code>, "
+                "whereas the cosine schedule preserves structure much longer. Thanks to the VAE's <strong>48× compression</strong>, "
+                "the diffusion network operates on a compact 64×64 grid instead of 786,432 raw pixels."
+            ),
+            "js_train_title": "Learned Noise Vector Field (−ε̂) & Sample · Epoch ",
+            "js_ep_prefix": "Epoch ",
+            "js_loss_title": "Training Curve: MSE Loss ||ε − ε̂||²",
+            "js_ep1": "Epoch 1",
+            "js_ep600": "Epoch 600",
+            "js_infer_title": "Reverse Denoising · Timestep t = ",
+            "js_lat_overlay": "8× downsampled latent grid (80×45 · 48× fewer values)",
+            "js_sched_title": "Signal retention ᾱ_t: Linear (Amber) vs. Cosine (Teal)",
+        }
+    else:
+        t = {
+            "html_lang": "de",
+            "title": "Interaktiver Diffusions-Simulator: Training, Inferenz &amp; Noise-Schedule",
+            "h1": "Interaktives Diffusions-Labor (PyTorch-2D-DDPM &amp; Bild-Noise-Schedule)",
+            "meta": f"Echte trainierte Gewichte ({n_params} Parameter · {epochs} Epochen · T={t_steps} Schritte)",
+            "tab1": "1 · Training (Epochen &amp; Pfeilfeld)",
+            "tab2": "2 · Inferenz (Entrauschen &amp; CFG)",
+            "tab3": "3 · Bild-Rauschen &amp; 48× Latent-Raum",
+            "train_ep_lbl": "Trainings-Epoche",
+            "ep_init": "Epoche 600",
+            "ep1": "Epoche 1 (Start)",
+            "ep30": "Epoche 30",
+            "ep150": "Epoche 150",
+            "ep600": "Epoche 600 (fertig)",
+            "vf_lbl": "Pfeilfeld-Modus (−ε̂ = Richtung zum sauberen Bild)",
+            "vf_uncond": "Ohne Bedingung",
+            "vf_c0": "Klasse A (oberer Mond)",
+            "vf_c1": "Klasse B (unterer Mond)",
+            "kpi_ep": "Epoche",
+            "kpi_loss_val": "0,322",
+            "kpi_loss": "MSE-Verlust",
+            "kpi_cfg_val": "15 %",
+            "kpi_cfg": "CFG-Dropout",
+            "train_note": (
+                "<strong>Was Sie hier sehen:</strong> Bei <strong>Epoche 1</strong> zeigen die gelernten Pfeile noch planlos ins Leere. "
+                "Erst durch Hunderte Gradient-Descent-Schritte auf dem simplen Rausch-Schätz-Fehler ‖ε − ε̂‖² richten sich die Pfeile präzise auf die beiden Halbmonde aus."
+            ),
+            "rev_lbl": "Reverse-Zeitschritt t (50 = reines Rauschen → 0 = Zielform)",
+            "play_btn": "▶ Entrauschen abspielen (t = 50 → 0)",
+            "cls_lbl": "Prompt / Klasse wählen",
+            "cls_uncond": "Unbedingt (beide Monde)",
+            "cls_c0": "Prompt: Klasse A (oben)",
+            "cls_c1": "Prompt: Klasse B (unten)",
+            "w_lbl": "Classifier-Free Guidance Scale w",
+            "w_init": "w = 3,0",
+            "w0": "w = 0,0 (ignoriert Prompt)",
+            "w1": "w = 1,0 (sanft)",
+            "w3": "w = 3,0 (klar)",
+            "w6": "w = 6,0 (sehr stark)",
+            "kpi_step_lbl": "Rausch-Schritt t",
+            "kpi_w_val": "3,0",
+            "kpi_w_lbl": "Guidance w",
+            "kpi_pts_lbl": "Start-Partikel",
+            "infer_note": (
+                "<strong>Was Sie hier sehen:</strong> Alle 180 Punkte starten bei <code>t = 50</code> als identischer Zufalls-Nebel. "
+                "Über <strong>Guidance Scale w</strong> steuern Sie, wie stark der Text-Prompt das Rauschen in Richtung Klasse A oder B zieht. "
+                "Hinweis zur Skala: Auf diesem kleinen <strong>2D-DDPM</strong> liegt das Optimum bei <code>w = 1,0–3,0</code> (bei <code>w = 6,0</code> werden die Punkte bereits eng zusammengedrückt); "
+                "bei hochauflösenden <strong>Bildmodellen</strong> (Stable Diffusion / SDXL) liegt der Praxisstandard typischerweise bei <code>w = 5–7</code>, und erst ab <code>w &gt; 12</code> tritt Übersättigung auf."
+            ),
+            "kpi_abar_val": "1,000",
+            "kpi_abar_lbl": "Signalanteil ᾱ_t",
+            "kpi_snr_val": "+30,0 dB",
+            "kpi_snr_lbl": "Signal/Rausch (SNR)",
+            "kpi_lat_lbl": "Latent-Kompression",
+            "fwd_lbl": "Forward-Rausch-Schritt t (0 = Original → 999 = reines Rauschen)",
+            "sched_lbl": "Noise-Schedule vergleichen",
+            "lat_lbl": "Auflösungs-Vergleich (VAE-Kompression)",
+            "lat_pix": "Pixelraum (512×512×3 = 786.432)",
+            "lat_grid": "Latent-Raster (64×64×4 = 16.384 · 48× kleiner)",
+            "img_note": (
+                "<strong>Warum Latent Diffusion?</strong> Beim linearen Schedule ist das Motiv schon bei <code>t = 500</code> kaum noch erkennbar, "
+                "während der Cosine-Schedule Struktur länger erhält. Durch die <strong>48×-Kompression</strong> des VAE rechnet das Diffusionsnetz "
+                "auf einem kompakten 64×64-Gitter statt auf 786.432 Einzelpixeln."
+            ),
+            "js_train_title": "Gelerntes Rausch-Vektorfeld (−ε̂) & Stichprobe · Epoche ",
+            "js_ep_prefix": "Epoche ",
+            "js_loss_title": "Trainingsverlauf: MSE-Verlust ||ε − ε̂||²",
+            "js_ep1": "Epoche 1",
+            "js_ep600": "Epoche 600",
+            "js_infer_title": "Reverse Denoising · Zeitschritt t = ",
+            "js_lat_overlay": "8× verkleinertes Latent-Raster (80×45 · 48× weniger Werte)",
+            "js_sched_title": "Signalanteil ᾱ_t: Linear (Amber) vs. Cosine (Teal)",
+        }
+
     return f"""<!DOCTYPE html>
-<html lang="de">
+<html lang="{t['html_lang']}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Interaktiver Diffusions-Simulator: Training, Inferenz &amp; Noise-Schedule</title>
+<title>{t['title']}</title>
 <style>
   :root {{
     --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569;
@@ -96,7 +244,6 @@ def build_html(data: dict, photo_b64: str) -> str:
   .kpi .v {{ font-size: 15px; font-weight: 700; color: var(--petrol); }}
   .kpi .l {{ font-size: 10.5px; color: var(--muted); }}
   .note {{ margin-top: 10px; padding: 9px 11px; border-left: 3.5px solid var(--teal); background: #e7f5f2; border-radius: 6px; font-size: 12px; }}
-  /* Kompakter 1-Seiten-Modus fuer Slidev (?embed=slide): alle 3 Tabs ohne Scrollbalken in 880x432 */
   body.slide-embed {{
     padding: 6px 8px; font-size: 11.5px; line-height: 1.28; overflow: hidden;
   }}
@@ -134,14 +281,14 @@ def build_html(data: dict, photo_b64: str) -> str:
 <body>
 <div class="wrap">
   <div class="head">
-    <h1>Interaktives Diffusions-Labor (PyTorch-2D-DDPM &amp; Bild-Noise-Schedule)</h1>
-    <div class="meta">Echte trainierte Gewichte ({n_params_de} Parameter · {data["meta"]["epochs"]} Epochen · T={data["meta"]["t_steps"]} Schritte)</div>
+    <h1>{t['h1']}</h1>
+    <div class="meta">{t['meta']}</div>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="train">1 · Training (Epochen &amp; Pfeilfeld)</button>
-    <button class="tab-btn" data-tab="infer">2 · Inferenz (Entrauschen &amp; CFG)</button>
-    <button class="tab-btn" data-tab="img">3 · Bild-Rauschen &amp; 48× Latent-Raum</button>
+    <button class="tab-btn active" data-tab="train">{t['tab1']}</button>
+    <button class="tab-btn" data-tab="infer">{t['tab2']}</button>
+    <button class="tab-btn" data-tab="img">{t['tab3']}</button>
   </div>
 
   <!-- TAB 1: TRAINING -->
@@ -152,28 +299,28 @@ def build_html(data: dict, photo_b64: str) -> str:
       </div>
       <div>
         <div class="ctrl">
-          <label><span>Trainings-Epoche</span><span id="lbl-epoch">Epoche 600</span></label>
+          <label><span>{t['train_ep_lbl']}</span><span id="lbl-epoch">{t['ep_init']}</span></label>
           <div class="btn-row" id="epoch-btns">
-            <button class="chip" data-ep="1">Epoche 1 (Start)</button>
-            <button class="chip" data-ep="30">Epoche 30</button>
-            <button class="chip" data-ep="150">Epoche 150</button>
-            <button class="chip active" data-ep="600">Epoche 600 (fertig)</button>
+            <button class="chip" data-ep="1">{t['ep1']}</button>
+            <button class="chip" data-ep="30">{t['ep30']}</button>
+            <button class="chip" data-ep="150">{t['ep150']}</button>
+            <button class="chip active" data-ep="600">{t['ep600']}</button>
           </div>
-          <label style="margin-top:10px;"><span>Pfeilfeld-Modus (−ε̂ = Richtung zum sauberen Bild)</span></label>
+          <label style="margin-top:10px;"><span>{t['vf_lbl']}</span></label>
           <div class="btn-row" id="vf-btns">
-            <button class="chip active" data-vf="vector_field_uncond">Ohne Bedingung</button>
-            <button class="chip" data-vf="vector_field_class0">Klasse A (oberer Mond)</button>
-            <button class="chip" data-vf="vector_field_class1">Klasse B (unterer Mond)</button>
+            <button class="chip active" data-vf="vector_field_uncond">{t['vf_uncond']}</button>
+            <button class="chip" data-vf="vector_field_class0">{t['vf_c0']}</button>
+            <button class="chip" data-vf="vector_field_class1">{t['vf_c1']}</button>
           </div>
         </div>
         <canvas id="cv-loss" width="340" height="170"></canvas>
         <div class="kpi-row">
-          <div class="kpi"><div class="v" id="kpi-ep">600</div><div class="l">Epoche</div></div>
-          <div class="kpi"><div class="v" id="kpi-loss">0,322</div><div class="l">MSE-Verlust</div></div>
-          <div class="kpi"><div class="v">15 %</div><div class="l">CFG-Dropout</div></div>
+          <div class="kpi"><div class="v" id="kpi-ep">600</div><div class="l">{t['kpi_ep']}</div></div>
+          <div class="kpi"><div class="v" id="kpi-loss">{t['kpi_loss_val']}</div><div class="l">{t['kpi_loss']}</div></div>
+          <div class="kpi"><div class="v">{t['kpi_cfg_val']}</div><div class="l">{t['kpi_cfg']}</div></div>
         </div>
         <div class="note">
-          <strong>Was Sie hier sehen:</strong> Bei <strong>Epoche 1</strong> zeigen die gelernten Pfeile noch planlos ins Leere. Erst durch Hunderte Gradient-Descent-Schritte auf dem simplen Rausch-Schätz-Fehler ‖ε − ε̂‖² richten sich die Pfeile präzise auf die beiden Halbmonde aus.
+          {t['train_note']}
         </div>
       </div>
     </div>
@@ -187,68 +334,68 @@ def build_html(data: dict, photo_b64: str) -> str:
       </div>
       <div>
         <div class="ctrl">
-          <label><span>Reverse-Zeitschritt t (50 = reines Rauschen → 0 = Zielform)</span><span id="lbl-t">t = 0</span></label>
+          <label><span>{t['rev_lbl']}</span><span id="lbl-t">t = 0</span></label>
           <input id="sl-t" type="range" min="0" max="11" step="1" value="11" />
           <div class="btn-row">
-            <button class="chip play" id="btn-play">▶ Entrauschen abspielen (t = 50 → 0)</button>
+            <button class="chip play" id="btn-play">{t['play_btn']}</button>
           </div>
-          <label style="margin-top:10px;"><span>Prompt / Klasse wählen</span></label>
+          <label style="margin-top:10px;"><span>{t['cls_lbl']}</span></label>
           <div class="btn-row" id="cls-btns">
-            <button class="chip" data-cls="uncond">Unbedingt (beide Monde)</button>
-            <button class="chip active" data-cls="class0">Prompt: Klasse A (oben)</button>
-            <button class="chip" data-cls="class1">Prompt: Klasse B (unten)</button>
+            <button class="chip" data-cls="uncond">{t['cls_uncond']}</button>
+            <button class="chip active" data-cls="class0">{t['cls_c0']}</button>
+            <button class="chip" data-cls="class1">{t['cls_c1']}</button>
           </div>
-          <label style="margin-top:10px;"><span>Classifier-Free Guidance Scale w</span><span id="lbl-w">w = 3,0</span></label>
+          <label style="margin-top:10px;"><span>{t['w_lbl']}</span><span id="lbl-w">{t['w_init']}</span></label>
           <div class="btn-row" id="w-btns">
-            <button class="chip" data-w="0.0">w = 0,0 (ignoriert Prompt)</button>
-            <button class="chip" data-w="1.0">w = 1,0 (sanft)</button>
-            <button class="chip active" data-w="3.0">w = 3,0 (klar)</button>
-            <button class="chip" data-w="6.0">w = 6,0 (sehr stark)</button>
+            <button class="chip" data-w="0.0">{t['w0']}</button>
+            <button class="chip" data-w="1.0">{t['w1']}</button>
+            <button class="chip active" data-w="3.0">{t['w3']}</button>
+            <button class="chip" data-w="6.0">{t['w6']}</button>
           </div>
         </div>
         <div class="kpi-row">
-          <div class="kpi"><div class="v" id="kpi-step">0 / 50</div><div class="l">Rausch-Schritt t</div></div>
-          <div class="kpi"><div class="v" id="kpi-w">3,0</div><div class="l">Guidance w</div></div>
-          <div class="kpi"><div class="v">180</div><div class="l">Start-Partikel</div></div>
+          <div class="kpi"><div class="v" id="kpi-step">0 / 50</div><div class="l">{t['kpi_step_lbl']}</div></div>
+          <div class="kpi"><div class="v" id="kpi-w">{t['kpi_w_val']}</div><div class="l">{t['kpi_w_lbl']}</div></div>
+          <div class="kpi"><div class="v">180</div><div class="l">{t['kpi_pts_lbl']}</div></div>
         </div>
         <div class="note">
-          <strong>Was Sie hier sehen:</strong> Alle 180 Punkte starten bei <code>t = 50</code> als identischer Zufalls-Nebel. Über <strong>Guidance Scale w</strong> steuern Sie, wie stark der Text-Prompt das Rauschen in Richtung Klasse A oder B zieht. Hinweis zur Skala: Auf diesem kleinen <strong>2D-DDPM</strong> liegt das Optimum bei <code>w = 1,0–3,0</code> (bei <code>w = 6,0</code> werden die Punkte bereits eng zusammengedrückt); bei hochauflösenden <strong>Bildmodellen</strong> (Stable Diffusion / SDXL) liegt der Praxisstandard typischerweise bei <code>w = 5–7</code>, und erst ab <code>w &gt; 12</code> tritt Übersättigung auf.
+          {t['infer_note']}
         </div>
       </div>
     </div>
   </div>
 
-  <!-- TAB 3: IMAGE NOISE & LATENT SPACE (Vollbreiten-Layout für große Córdoba-Brücke) -->
+  <!-- TAB 3: IMAGE NOISE & LATENT SPACE -->
   <div id="tab-img" class="panel">
     <div style="max-width:840px;margin:0 auto 10px;">
       <canvas id="cv-img" width="840" height="472" style="max-width:840px;width:100%;height:auto;margin:0 auto;"></canvas>
       <div class="kpi-row">
-        <div class="kpi"><div class="v" id="kpi-abar">1,000</div><div class="l">Signalanteil ᾱ_t</div></div>
-        <div class="kpi"><div class="v" id="kpi-snr">+30,0 dB</div><div class="l">Signal/Rausch (SNR)</div></div>
-        <div class="kpi"><div class="v">48×</div><div class="l">Latent-Kompression</div></div>
+        <div class="kpi"><div class="v" id="kpi-abar">{t['kpi_abar_val']}</div><div class="l">{t['kpi_abar_lbl']}</div></div>
+        <div class="kpi"><div class="v" id="kpi-snr">{t['kpi_snr_val']}</div><div class="l">{t['kpi_snr_lbl']}</div></div>
+        <div class="kpi"><div class="v">48×</div><div class="l">{t['kpi_lat_lbl']}</div></div>
       </div>
     </div>
     <div class="grid2" style="grid-template-columns:1fr 1fr;max-width:840px;margin:0 auto;">
       <div>
         <div class="ctrl" style="margin-bottom:0;">
-          <label><span>Forward-Rausch-Schritt t (0 = Original → 999 = reines Rauschen)</span><span id="lbl-img-t">t = 0</span></label>
+          <label><span>{t['fwd_lbl']}</span><span id="lbl-img-t">t = 0</span></label>
           <input id="sl-img-t" type="range" min="0" max="100" step="1" value="0" />
-          <label style="margin-top:8px;"><span>Noise-Schedule vergleichen</span></label>
+          <label style="margin-top:8px;"><span>{t['sched_lbl']}</span></label>
           <div class="btn-row" id="sched-btns">
             <button class="chip" data-sc="linear">Linear (Ho et al. 2020)</button>
             <button class="chip active" data-sc="cosine">Cosine (Nichol &amp; Dhariwal 2021)</button>
           </div>
-          <label style="margin-top:8px;"><span>Auflösungs-Vergleich (VAE-Kompression)</span></label>
+          <label style="margin-top:8px;"><span>{t['lat_lbl']}</span></label>
           <div class="btn-row" id="lat-btns">
-            <button class="chip active" data-lat="pixel">Pixelraum (512×512×3 = 786.432)</button>
-            <button class="chip" data-lat="latent">Latent-Raster (64×64×4 = 16.384 · 48× kleiner)</button>
+            <button class="chip active" data-lat="pixel">{t['lat_pix']}</button>
+            <button class="chip" data-lat="latent">{t['lat_grid']}</button>
           </div>
         </div>
       </div>
       <div>
         <canvas id="cv-sched" width="420" height="170"></canvas>
         <div class="note" style="margin-top:8px;">
-          <strong>Warum Latent Diffusion?</strong> Beim linearen Schedule ist das Motiv schon bei <code>t = 500</code> kaum noch erkennbar, während der Cosine-Schedule Struktur länger erhält. Durch die <strong>48×-Kompression</strong> des VAE rechnet das Diffusionsnetz auf einem kompakten 64×64-Gitter statt auf 786.432 Einzelpixeln.
+          {t['img_note']}
         </div>
       </div>
     </div>
@@ -260,8 +407,8 @@ if (location.search.includes("embed=slide")) document.body.classList.add("slide-
 const DATA = {data_json};
 const PHOTO_SRC = "{photo_b64}";
 const RECORD_STEPS = [50, 45, 40, 35, 30, 25, 20, 15, 10, 5, 2, 0];
+function fmtDec(s) {{ return {dec_js}; }}
 
-// Tab switching
 document.querySelectorAll(".tab-btn").forEach(btn => {{
   btn.addEventListener("click", () => {{
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -322,14 +469,12 @@ function drawTrain() {{
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = "#fbfdff"; ctx.fillRect(0, 0, W, H);
 
-  // Subtle grid
   ctx.strokeStyle = "#eef2f6"; ctx.lineWidth = 1;
   for (let g = -2; g <= 2; g++) {{
     ctx.beginPath(); ctx.moveTo(mapX(g, W), 15); ctx.lineTo(mapX(g, W), H - 15); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(15, mapY(g, H)); ctx.lineTo(W - 15, mapY(g, H)); ctx.stroke();
   }}
 
-  // Faint true points
   const tp = DATA.true_points;
   for (let i = 0; i < tp.coords.length; i++) {{
     const [x, y] = tp.coords[i];
@@ -337,7 +482,6 @@ function drawTrain() {{
     ctx.beginPath(); ctx.arc(mapX(x, W), mapY(y, H), 3.0, 0, Math.PI * 2); ctx.fill();
   }}
 
-  // Vector field
   const snap = DATA.epoch_snapshots[curEpoch];
   const vf = snap[curVF];
   const arrowCol = curVF === "vector_field_class0" ? "#0f5c6e" : curVF === "vector_field_class1" ? "#b8732a" : "#1a7a6d";
@@ -350,18 +494,17 @@ function drawTrain() {{
     drawArrow(ctx, x1, y1, x1 + vx, y1 + vy, arrowCol);
   }}
 
-  // Generated sample dots at this epoch
   ctx.fillStyle = "rgba(15,23,42,0.72)";
   for (const [x, y] of snap.sample_final) {{
     ctx.beginPath(); ctx.arc(mapX(x, W), mapY(y, H), 2.3, 0, Math.PI * 2); ctx.fill();
   }}
 
   ctx.fillStyle = "#0f172a"; ctx.font = "600 12px Inter, sans-serif";
-  ctx.fillText("Gelerntes Rausch-Vektorfeld (−ε̂) & Stichprobe · Epoche " + curEpoch, 16, 20);
+  ctx.fillText("{t['js_train_title']}" + curEpoch, 16, 20);
 
-  document.getElementById("lbl-epoch").textContent = "Epoche " + curEpoch;
+  document.getElementById("lbl-epoch").textContent = "{t['js_ep_prefix']}" + curEpoch;
   document.getElementById("kpi-ep").textContent = curEpoch;
-  document.getElementById("kpi-loss").textContent = snap.mse_loss.toFixed(3).replace(".", ",");
+  document.getElementById("kpi-loss").textContent = fmtDec(snap.mse_loss.toFixed(3));
   drawLossCurve(Number(curEpoch));
 }}
 
@@ -381,7 +524,7 @@ function drawLossCurve(epNow) {{
     const y = yOf(v);
     ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
     ctx.fillStyle = "#64748b"; ctx.font = "10px Inter, sans-serif";
-    ctx.fillText(v.toFixed(1).replace(".", ","), 12, y + 3);
+    ctx.fillText(fmtDec(v.toFixed(1)), 12, y + 3);
   }});
 
   ctx.strokeStyle = "#0f5c6e"; ctx.lineWidth = 2.2;
@@ -392,23 +535,22 @@ function drawLossCurve(epNow) {{
   }});
   ctx.stroke();
 
-  // Highlight current epoch
   const snap = DATA.epoch_snapshots[String(epNow)];
   const cx = xOf(epNow), cy = yOf(snap.mse_loss);
   ctx.fillStyle = "#b8732a";
   ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
 
   ctx.fillStyle = "#0f172a"; ctx.font = "600 11px Inter, sans-serif";
-  ctx.fillText("Trainingsverlauf: MSE-Verlust ||ε − ε̂||²", padL, 14);
+  ctx.fillText("{t['js_loss_title']}", padL, 14);
   ctx.fillStyle = "#64748b"; ctx.font = "10px Inter, sans-serif";
-  ctx.fillText("Epoche 1", padL, H - 8);
-  ctx.fillText("Epoche 600", W - 64, H - 8);
+  ctx.fillText("{t['js_ep1']}", padL, H - 8);
+  ctx.fillText("{t['js_ep600']}", W - 64, H - 8);
 }}
 
 // --- TAB 2: INFERENCE ---
 let curCls = "class0";
 let curW = "3.0";
-let curStepIdx = 11; // index into RECORD_STEPS -> 0
+let curStepIdx = 11;
 let playTimer = null;
 
 document.getElementById("sl-t").addEventListener("input", e => {{
@@ -464,7 +606,6 @@ function drawInfer() {{
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = "#fbfdff"; ctx.fillRect(0, 0, W, H);
 
-  // Faint target reference
   const tp = DATA.true_points;
   for (let i = 0; i < tp.coords.length; i++) {{
     const [x, y] = tp.coords[i];
@@ -484,11 +625,11 @@ function drawInfer() {{
   }}
 
   ctx.fillStyle = "#0f172a"; ctx.font = "600 12px Inter, sans-serif";
-  ctx.fillText("Reverse Denoising · Zeitschritt t = " + tVal + " (Guidance w = " + curW.replace(".", ",") + ")", 16, 20);
+  ctx.fillText("{t['js_infer_title']}" + tVal + " (Guidance w = " + fmtDec(curW) + ")", 16, 20);
   document.getElementById("lbl-t").textContent = "t = " + tVal;
-  document.getElementById("lbl-w").textContent = "w = " + curW.replace(".", ",");
+  document.getElementById("lbl-w").textContent = "w = " + fmtDec(curW);
   document.getElementById("kpi-step").textContent = tVal + " / 50";
-  document.getElementById("kpi-w").textContent = curW.replace(".", ",");
+  document.getElementById("kpi-w").textContent = fmtDec(curW);
 }}
 
 // --- TAB 3: IMAGE NOISE SCHEDULE & LATENT SPACE ---
@@ -504,7 +645,6 @@ baseImg.onload = () => {{
   const octx = off.getContext("2d");
   octx.drawImage(baseImg, 0, 0, 640, 360);
   basePixels = octx.getImageData(0, 0, 640, 360);
-  // Fixed deterministic Gaussian noise via Box-Muller (seed LCG)
   let s = 1337;
   const rnd = () => {{ s = (s * 1664525 + 1013904223) >>> 0; return (s + 1) / 4294967297; }};
   fixedNoise = new Float32Array(640 * 360 * 3);
@@ -546,8 +686,8 @@ function drawImageNoise() {{
   const snr = curSched === "linear" ? sc.linear_snr_db[idx] : sc.cosine_snr_db[idx];
 
   document.getElementById("lbl-img-t").textContent = "t = " + tVal;
-  document.getElementById("kpi-abar").textContent = ab.toFixed(3).replace(".", ",");
-  document.getElementById("kpi-snr").textContent = (snr >= 0 ? "+" : "") + snr.toFixed(1).replace(".", ",") + " dB";
+  document.getElementById("kpi-abar").textContent = fmtDec(ab.toFixed(3));
+  document.getElementById("kpi-snr").textContent = (snr >= 0 ? "+" : "") + fmtDec(snr.toFixed(1)) + " dB";
 
   drawSchedChart(idx);
   if (!imgReady) return;
@@ -576,7 +716,6 @@ function drawImageNoise() {{
 
   ctx.clearRect(0, 0, W, H);
   if (curLatMode === "latent") {{
-    // Downsample to 80x45 coarse grid to visualize 8x spatial compression of 640x360
     const tiny = document.createElement("canvas");
     tiny.width = 80; tiny.height = 45;
     tiny.getContext("2d").drawImage(off, 0, 0, 80, 45);
@@ -584,9 +723,9 @@ function drawImageNoise() {{
     ctx.drawImage(tiny, 0, 0, W, H);
     ctx.imageSmoothingEnabled = true;
     ctx.fillStyle = "rgba(15,92,110,0.88)";
-    ctx.fillRect(14, 14, 345, 28);
+    ctx.fillRect(14, 14, 380, 28);
     ctx.fillStyle = "#fff"; ctx.font = "600 13px Inter, sans-serif";
-    ctx.fillText("8× verkleinertes Latent-Raster (80×45 · 48× weniger Werte)", 24, 32);
+    ctx.fillText("{t['js_lat_overlay']}", 24, 32);
   }} else {{
     ctx.drawImage(off, 0, 0, W, H);
   }}
@@ -603,26 +742,23 @@ function drawSchedChart(idx) {{
   const xOf = i => padL + (i / 100) * (W - padL - padR);
   const yOf = v => H - padB - v * (H - padT - padB);
 
-  // Linear curve (amber)
   ctx.strokeStyle = "#b8732a"; ctx.lineWidth = 2;
   ctx.beginPath();
   sc.linear_alpha_bar.forEach((v, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)));
   ctx.stroke();
 
-  // Cosine curve (teal)
   ctx.strokeStyle = "#1a7a6d"; ctx.lineWidth = 2.2;
   ctx.beginPath();
   sc.cosine_alpha_bar.forEach((v, i) => i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v)));
   ctx.stroke();
 
-  // Vertical marker
   const mx = xOf(idx);
   ctx.strokeStyle = "#0f5c6e"; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
   ctx.beginPath(); ctx.moveTo(mx, padT); ctx.lineTo(mx, H - padB); ctx.stroke();
   ctx.setLineDash([]);
 
   ctx.fillStyle = "#0f172a"; ctx.font = "600 10.5px Inter, sans-serif";
-  ctx.fillText("Signalanteil ᾱ_t: Linear (Amber) vs. Cosine (Teal)", padL, 13);
+  ctx.fillText("{t['js_sched_title']}", padL, 13);
   ctx.fillStyle = "#64748b"; ctx.font = "10px Inter, sans-serif";
   ctx.fillText("t=0", padL, H - 6);
   ctx.fillText("t=999", W - 36, H - 6);
@@ -640,18 +776,185 @@ if (_initTab) {{
 """
 
 
-def main() -> None:
-    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    photo_b64 = make_clean_photo_b64()
-    html = build_html(data, photo_b64)
-    for p in OUT_HTMLS:
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(html, encoding="utf-8")
-        print(f"  [HTML] wrote {p} ({len(html)/1024:.1f} KB)")
+def build_marimo_py(lang: str) -> str:
+    if lang == "en":
+        return r'''import marimo
 
-    OUT_MARIMO_PY.parent.mkdir(parents=True, exist_ok=True)
-    OUT_MARIMO_PY.write_text(
-        r'''import marimo
+__generated_with = "0.11.0"
+app = marimo.App(width="medium")
+
+
+@app.cell
+def _():
+    import json
+    import math
+    from pathlib import Path
+    import marimo as mo
+    import matplotlib.pyplot as plt
+    import numpy as np
+    return Path, json, math, mo, np, plt
+
+
+@app.cell
+def _(mo):
+    mo.md(
+        """
+        # Lecture 11: Interactive Diffusion Lab (Training, Inference & Noise Schedule)
+        Explore all three phases from Case Study II directly in Python:
+        1. **Training (Epochs 1 → 600):** MSE learning curve and learned denoising vector field of the PyTorch 2D DDPM.
+        2. **Inference & CFG:** Reverse denoising ($t = 50 \\to 0$) with class steering.
+        3. **Image Noise Schedule & CFG Scale:** Linear schedule (Ho et al., 2020) vs. Cosine schedule
+           (Nichol & Dhariwal, 2021) across all timesteps $t \\in [0, 999]$ plus CFG range guidance ($w \\in [0, 15]$).
+        """
+    )
+    return
+
+
+@app.cell
+def _(Path, json):
+    diff_data = None
+    for cand in [
+        Path("assets/figures/src/vl11_diffusion_data.json"),
+        Path("../../assets/figures/src/vl11_diffusion_data.json"),
+        Path("../../../assets/figures/src/vl11_diffusion_data.json"),
+    ]:
+        if cand.exists():
+            diff_data = json.loads(cand.read_text(encoding="utf-8"))
+            break
+    return (diff_data,)
+
+
+@app.cell
+def _(mo):
+    ep_sel = mo.ui.dropdown(
+        options={"Epoch 1 (Start)": "1", "Epoch 30": "30", "Epoch 150": "150", "Epoch 600 (done)": "600"},
+        value="Epoch 600 (done)",
+        label="Tab 1 · Training Epoch",
+    )
+    vf_sel = mo.ui.dropdown(
+        options={
+            "Unconditional": "vector_field_uncond",
+            "Prompt A (upper moon)": "vector_field_class0",
+            "Prompt B (lower moon)": "vector_field_class1",
+        },
+        value="Unconditional",
+        label="Tab 1 · Vector Field",
+    )
+    cls_sel = mo.ui.dropdown(
+        options={"Unconditional (both moons)": "uncond", "Prompt A (upper)": "class0", "Prompt B (lower)": "class1"},
+        value="Prompt A (upper)",
+        label="Tab 2 · Target Class",
+    )
+    w_2d = mo.ui.dropdown(
+        options={"w = 0.0 (ignores prompt)": "0.0", "w = 1.0 (gentle)": "1.0", "w = 3.0 (optimal 2D)": "3.0", "w = 6.0 (very tight 2D)": "6.0"},
+        value="w = 3.0 (optimal 2D)",
+        label="Tab 2 · 2D DDPM Guidance w",
+    )
+    step_2d = mo.ui.slider(0, 11, step=1, value=11, label="Tab 2 · Reverse Step Index (0 = t=50 → 11 = t=0)")
+    sched = mo.ui.dropdown(
+        options={"Cosine (Nichol & Dhariwal 2021)": "cosine", "Linear (Ho et al. 2020)": "linear"},
+        value="Cosine (Nichol & Dhariwal 2021)",
+        label="Tab 3 · Noise Schedule",
+    )
+    t_step = mo.ui.slider(0, 999, step=1, value=500, label="Tab 3 · Noise Timestep t (0..999)")
+    cfg_w = mo.ui.slider(0.0, 15.0, step=0.5, value=6.0, label="Tab 3 · Image Diffusion CFG Scale w (0..15)")
+    mo.vstack([
+        mo.hstack([ep_sel, vf_sel]),
+        mo.hstack([cls_sel, w_2d, step_2d]),
+        mo.hstack([sched, t_step, cfg_w]),
+    ])
+    return cfg_w, cls_sel, ep_sel, sched, step_2d, t_step, vf_sel, w_2d
+
+
+@app.cell
+def _(cfg_w, cls_sel, diff_data, ep_sel, math, mo, np, plt, sched, step_2d, t_step, vf_sel, w_2d):
+    T = 1000
+    t_idx = int(t_step.value)
+    betas_lin = np.linspace(1e-4, 0.02, T)
+    ab_lin_all = np.cumprod(1.0 - betas_lin)
+    ts = np.linspace(0.0, 1.0, T + 1)
+    f_cos = np.cos(((ts + 0.008) / 1.008) * (np.pi / 2.0)) ** 2
+    ab_cos_all = np.clip(f_cos[1:] / f_cos[0], 1e-5, 0.9999)
+
+    alpha_bars = ab_lin_all if sched.value == "linear" else ab_cos_all
+    ab = float(alpha_bars[min(t_idx, T - 1)])
+    sig_w = math.sqrt(ab)
+    noise_w = math.sqrt(max(1.0 - ab, 0.0))
+    snr_db = 10.0 * math.log10(max(ab, 1e-8) / max(1.0 - ab, 1e-8))
+
+    wv = float(cfg_w.value)
+    if wv == 0.0:
+        cfg_note = "Prompt ignored (purely unconditional)"
+    elif wv <= 3.5:
+        cfg_note = "Gentle steering (optimal for 2D DDPM; still weak for images)"
+    elif wv <= 8.0:
+        cfg_note = "Practical standard for image diffusion (typically w ≈ 5–7)"
+    elif wv <= 12.0:
+        cfg_note = "Strong prompt adherence (declining visual diversity)"
+    else:
+        cfg_note = "Oversaturation & unnatural edges (w > 12)"
+
+    record_steps = [50, 45, 40, 35, 30, 25, 20, 15, 10, 5, 2, 0]
+    t2d = record_steps[int(step_2d.value)]
+
+    fig, axes = plt.subplots(1, 3, figsize=(13.0, 3.8))
+    if diff_data is not None:
+        tp = np.array(diff_data["true_points"]["coords"])
+        tl = np.array(diff_data["true_points"]["labels"])
+        snap = diff_data["epoch_snapshots"][ep_sel.value]
+        vf = snap[vf_sel.value]
+        ax = axes[0]
+        ax.scatter(tp[tl == 0, 0], tp[tl == 0, 1], s=8, color="#0f5c6e", alpha=0.25)
+        ax.scatter(tp[tl == 1, 0], tp[tl == 1, 1], s=8, color="#b8732a", alpha=0.25)
+        ax.quiver(vf["x"], vf["y"], vf["dx"], vf["dy"], color="#1a7a6d", scale=14, width=0.006)
+        ax.set_xlim(-2.2, 2.2)
+        ax.set_ylim(-2.2, 2.2)
+        ax.set_title(f"1 · Training Epoch {ep_sel.value} (MSE {snap['mse_loss']:.3f})")
+
+        ax2 = axes[1]
+        run_key = "uncond_w0.0" if cls_sel.value == "uncond" else f"{cls_sel.value}_w{w_2d.value}"
+        pts = np.array(diff_data["inference_runs"][run_key][str(t2d)])
+        ax2.scatter(tp[tl == 0, 0], tp[tl == 0, 1], s=8, color="#0f5c6e", alpha=0.14)
+        ax2.scatter(tp[tl == 1, 0], tp[tl == 1, 1], s=8, color="#b8732a", alpha=0.14)
+        col = "#0f5c6e" if cls_sel.value == "class0" else "#b8732a" if cls_sel.value == "class1" else "#1a7a6d"
+        ax2.scatter(pts[:, 0], pts[:, 1], s=14, color=col, alpha=0.88)
+        ax2.set_xlim(-2.3, 2.3)
+        ax2.set_ylim(-2.3, 2.3)
+        ax2.set_title(f"2 · 2D Inference t = {t2d} ({run_key})")
+    else:
+        axes[0].text(0.5, 0.5, "vl11_diffusion_data.json not found", ha="center", va="center")
+        axes[1].text(0.5, 0.5, "vl11_diffusion_data.json not found", ha="center", va="center")
+
+    ax3 = axes[2]
+    ax3.plot(np.arange(T), ab_lin_all, color="#b8732a", lw=2.0, label="Linear")
+    ax3.plot(np.arange(T), ab_cos_all, color="#1a7a6d", lw=2.2, label="Cosine")
+    ax3.axvline(t_idx, color="#0f5c6e", ls="--", lw=1.4)
+    ax3.scatter([t_idx], [ab], color="#0f5c6e", s=45, zorder=5)
+    ax3.set_xlabel("Timestep t (0..999)")
+    ax3.set_ylabel("Signal retention ᾱ_t")
+    ax3.set_title(f"3 · Noise Schedule at t = {t_idx}")
+    ax3.legend(loc="upper right", fontsize=8.5)
+    ax3.grid(alpha=0.3)
+    fig.tight_layout()
+
+    summary = mo.md(
+        f"### Metrics · Noise Schedule & Image CFG\n\n"
+        f"| Metric | Value |\n|---|---:|\n"
+        f"| **Schedule** | `{sched.value}` at t = {t_idx} |\n"
+        f"| **Signal retention $\\bar{{\\alpha}}_t$** | {ab:.4f} (image weight $\\sqrt{{\\bar{{\\alpha}}_t}} = {sig_w:.3f}$) |\n"
+        f"| **Noise weight $\\sqrt{{1-\\bar{{\\alpha}}_t}}$** | {noise_w:.3f} |\n"
+        f"| **Signal-to-Noise Ratio (SNR)** | {snr_db:+.1f} dB |\n"
+        f"| **Image Diffusion CFG Weight $w$** | {wv:.1f} ({cfg_note}) |"
+    )
+    mo.vstack([fig, summary])
+    return
+
+
+if __name__ == "__main__":
+    app.run()
+'''
+
+    return r'''import marimo
 
 __generated_with = "0.11.0"
 app = marimo.App(width="medium")
@@ -824,10 +1127,45 @@ def _(cfg_w, cls_sel, diff_data, ep_sel, math, mo, np, plt, sched, step_2d, t_st
 
 if __name__ == "__main__":
     app.run()
-''',
-        encoding="utf-8",
-    )
-    print(f"  [Marimo] wrote {OUT_MARIMO_PY}")
+'''
+
+
+def generate_for_lang(lang: str, data: dict, photo_b64: str) -> None:
+    if lang == "en":
+        slug = "11_diffusion_training_and_inference"
+        out_htmls = [
+            ROOT / "web" / "public" / "marimo" / "en" / slug / "index.html",
+            ROOT / "slides" / "public" / "marimo" / "en" / slug / "index.html",
+        ]
+        out_py = ROOT / "notebooks" / "en" / "marimo" / f"{slug}.py"
+    else:
+        slug = "11_diffusion_training_und_inferenz"
+        out_htmls = [
+            ROOT / "web" / "public" / "marimo" / slug / "index.html",
+            ROOT / "slides" / "public" / "marimo" / slug / "index.html",
+        ]
+        out_py = ROOT / "notebooks" / "marimo" / f"{slug}.py"
+
+    html = build_html(data, photo_b64, lang)
+    for p in out_htmls:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(html, encoding="utf-8")
+        print(f"  [HTML:{lang}] wrote {p} ({len(html)/1024:.1f} KB)")
+
+    out_py.parent.mkdir(parents=True, exist_ok=True)
+    out_py.write_text(build_marimo_py(lang), encoding="utf-8")
+    print(f"  [Marimo:{lang}] wrote {out_py}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build Lecture 11 Diffusion interactive lab (DE/EN).")
+    parser.add_argument("--lang", choices=["de", "en", "all"], default="de")
+    args = parser.parse_args()
+    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    photo_b64 = make_clean_photo_b64()
+    langs = ["de", "en"] if args.lang == "all" else [args.lang]
+    for lang in langs:
+        generate_for_lang(lang, data, photo_b64)
 
 
 if __name__ == "__main__":

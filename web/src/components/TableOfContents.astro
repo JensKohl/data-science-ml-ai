@@ -1,6 +1,6 @@
 ---
-import { COURSE } from '../course.config';
-import { getStrings } from '../i18n/de';
+import type { Lang } from '../course.config';
+import { getStrings } from '../i18n';
 
 interface Heading {
   depth: number;
@@ -10,10 +10,11 @@ interface Heading {
 
 interface Props {
   headings: Heading[];
+  lang?: Lang;
 }
 
-const { headings } = Astro.props;
-const t = getStrings(COURSE.language);
+const { headings, lang = 'de' } = Astro.props;
+const t = getStrings(lang);
 const visible = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 ---
 

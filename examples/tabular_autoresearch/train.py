@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """
-EDITIERBARE MODELLDATEI (`train.py`): Vorlesung 12: Tabular AutoResearch.
+EDITABLE MODEL FILE (`train.py`): Lecture 12: Tabular AutoResearch.
 
-Dies ist die EINZIGE Datei, die Mensch oder KI-Agent waehrend der
-Forschungsschleife veraendern duerfen (siehe `program.md`).
+This is the ONLY file that a human or AI agent may modify during the
+research loop (see `program.md`).
 
-Aktueller Stand (Sieger nach 10 AutoResearch-Episoden: Episode 2):
-  HistGradientBoostingClassifier auf den 23 Rohmerkmalen mit der theoretischen
-  Kostenschwelle tau* = C_FP / (C_FP + C_FN) = 1 / 6 (~0.1667) fuer FN = 5 * FP
-  (val_cost = 0.53400, Modellgroesse = 241.6 KB, 0.58 s Laufzeit).
+Current state (Champion after 10 AutoResearch episodes: Episode 2):
+  HistGradientBoostingClassifier on the 23 raw features with the theoretical
+  cost threshold tau* = C_FP / (C_FP + C_FN) = 1 / 6 (~0.1667) for FN = 5 * FP
+  (val_cost = 0.53400, model size = 241.6 KB, 0.58 s runtime).
 
-Ausfuehrung:
+Run:
   uv run train.py
 
-Lizenz (Code): GPL-3.0-or-later
+License (code): GPL-3.0-or-later
 """
 from __future__ import annotations
 
@@ -25,18 +25,18 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 
 import prepare
 
-# --- Forschungs-Hyperparameter (Sieger aus 10 Episoden: Episode 2) ---
+# --- Research hyperparameters (Champion after 10 episodes: Episode 2) ---
 THRESHOLD = prepare.THEORETICAL_TAU
 RANDOM_STATE = 42
 
 
 def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Sieger (Episode 2): unveraenderte 23 Rohmerkmale."""
+    """Champion (Episode 2): unmodified 23 raw features."""
     return df.copy()
 
 
 def build_model():
-    """Sieger (Episode 2): Kompaktes, unbalanciertes HistGradientBoosting (241.6 KB)."""
+    """Champion (Episode 2): Compact, unbalanced HistGradientBoosting (241.6 KB)."""
     return HistGradientBoostingClassifier(
         max_iter=200,
         learning_rate=0.05,
@@ -62,7 +62,7 @@ def _train_and_eval(
 def fit_and_predict(
     X_train: pd.DataFrame, y_train: np.ndarray, X_eval: pd.DataFrame
 ) -> tuple[np.ndarray, float]:
-    """Oeffentliche Schnittstelle fuer `prepare.py --unlock-test-vault`."""
+    """Public interface for `prepare.py --unlock-test-vault`."""
     proba, tau, _ = _train_and_eval(X_train, y_train, X_eval)
     return proba, tau
 

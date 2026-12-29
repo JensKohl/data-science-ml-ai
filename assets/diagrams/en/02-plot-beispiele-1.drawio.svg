@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 285" width="980" height="285" role="img" aria-labelledby="tp1 dp1">
+  <title id="tp1">Example Plots I: Histogram and Boxplot</title>
+  <desc id="dp1">Left: a histogram revealing distribution shape and skewness; right: a grouped boxplot comparing median, spread, and outliers across groups.</desc>
+  <style>
+    .bg { fill: #171a1d; }
+    .box { fill: #1d2228; stroke: #36424d; stroke-width: 1.5; rx: 10; }
+    .hdr { font-family: 'DM Sans', system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #ffffff; }
+    .tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; fill: #84c5e2; }
+    .tag2 { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; fill: #8ad4c6; }
+    .s { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11px; fill: #c1cfd9; }
+    .ax { font-family: 'DM Sans', system-ui, sans-serif; font-size: 9.5px; fill: #8e9ba8; }
+  </style>
+  <rect width="980" height="285" rx="14" class="bg"/>
+
+  <!-- Left: Histogram -->
+  <rect x="20" y="18" width="460" height="248" class="box"/>
+  <text x="38" y="40" class="tag">1 NUMERICAL VARIABLE · HISTOGRAM</text>
+  <text x="38" y="60" class="hdr">Spot Distribution, Peaks &amp; Skewness</text>
+  <line x1="54" y1="196" x2="454" y2="196" stroke="#4a5866" stroke-width="1.2"/>
+  <rect x="66" y="168" width="32" height="28" rx="2" fill="#4a9ec2"/>
+  <rect x="102" y="128" width="32" height="68" rx="2" fill="#4a9ec2"/>
+  <rect x="138" y="88" width="32" height="108" rx="2" fill="#4a9ec2"/>
+  <rect x="174" y="102" width="32" height="94" rx="2" fill="#4a9ec2"/>
+  <rect x="210" y="134" width="32" height="62" rx="2" fill="#4a9ec2"/>
+  <rect x="246" y="158" width="32" height="38" rx="2" fill="#4a9ec2"/>
+  <rect x="282" y="176" width="32" height="20" rx="2" fill="#4a9ec2"/>
+  <rect x="318" y="186" width="32" height="10" rx="2" fill="#4a9ec2"/>
+  <rect x="394" y="188" width="32" height="8" rx="2" fill="#b8732a"/>
+  <text x="410" y="180" text-anchor="middle" class="ax" style="fill:#e8a85c;font-weight:700;">Outlier</text>
+  <text x="254" y="213" text-anchor="middle" class="ax">Value (e.g., income, song popularity)</text>
+  <text x="38" y="236" class="s"><tspan font-weight="700" fill="#ffffff">Use for:</tspan> Frequency distribution of a numerical column.</text>
+  <text x="38" y="253" class="s"><tspan font-weight="700" fill="#ffffff">What you see:</tspan> Right skew, gaps, multiple peaks, extreme values.</text>
+
+  <!-- Right: Boxplot -->
+  <rect x="500" y="18" width="460" height="248" class="box"/>
+  <text x="518" y="40" class="tag2">CATEGORY × NUMBER · BOXPLOT</text>
+  <text x="518" y="60" class="hdr">Compare Groups Fairly (Median &amp; Spread)</text>
+  <line x1="534" y1="196" x2="934" y2="196" stroke="#4a5866" stroke-width="1.2"/>
+  <!-- Box 1 -->
+  <line x1="620" y1="100" x2="620" y2="180" stroke="#8ad4c6" stroke-width="1.8"/>
+  <line x1="600" y1="100" x2="640" y2="100" stroke="#8ad4c6" stroke-width="1.8"/>
+  <line x1="600" y1="180" x2="640" y2="180" stroke="#8ad4c6" stroke-width="1.8"/>
+  <rect x="592" y="122" width="56" height="42" rx="4" fill="#1a3b35" stroke="#5fa89b" stroke-width="2"/>
+  <line x1="592" y1="142" x2="648" y2="142" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="620" y="212" text-anchor="middle" class="ax">Group A</text>
+  <!-- Box 2 -->
+  <line x1="760" y1="84" x2="760" y2="164" stroke="#8ad4c6" stroke-width="1.8"/>
+  <line x1="740" y1="84" x2="780" y2="84" stroke="#8ad4c6" stroke-width="1.8"/>
+  <line x1="740" y1="164" x2="780" y2="164" stroke="#8ad4c6" stroke-width="1.8"/>
+  <rect x="732" y="102" width="56" height="44" rx="4" fill="#1a3b35" stroke="#5fa89b" stroke-width="2"/>
+  <line x1="732" y1="120" x2="788" y2="120" stroke="#ffffff" stroke-width="2.5"/>
+  <circle cx="760" cy="70" r="4" fill="#b8732a"/>
+  <text x="760" y="212" text-anchor="middle" class="ax">Group B</text>
+  <!-- Annotations -->
+  <text x="805" y="73" class="ax" style="fill:#e8a85c;">← Outlier</text>
+  <text x="805" y="114" class="ax" style="fill:#ffffff;">← Q75 (top)</text>
+  <text x="805" y="126" class="ax" style="fill:#ffffff;font-weight:700;">← Median (50%)</text>
+  <text x="805" y="142" class="ax" style="fill:#ffffff;">← Q25 (bottom)</text>
+  <text x="518" y="236" class="s"><tspan font-weight="700" fill="#ffffff">Use for:</tspan> Distribution of a number across multiple categories.</text>
+  <text x="518" y="253" class="s"><tspan font-weight="700" fill="#ffffff">What you see:</tspan> Median, IQR (box), range &amp; individual outliers.</text>
+</svg>

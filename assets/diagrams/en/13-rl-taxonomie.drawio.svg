@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 488" width="1120" height="488" role="img" aria-label="Taxonomy of the four major families of Reinforcement Learning">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="488" rx="12" fill="#ffffff"/>
+  <text x="560" y="34" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Overview: The Four Major Families of Reinforcement Learning</text>
+  <text x="560" y="56" font-size="13.5" font-weight="500" fill="#475569" text-anchor="middle">Organized by internal structure learned: what exactly does the agent learn?</text>
+  <line x1="345" y1="200" x2="385" y2="200" stroke="#0f5c6e" stroke-width="2.4" marker-end="url(#arr-petrol)"/>
+  <line x1="775" y1="200" x2="735" y2="200" stroke="#0f5c6e" stroke-width="2.4" marker-end="url(#arr-petrol)"/>
+  <line x1="560" y1="314" x2="560" y2="344" stroke="#5b4b8a" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arr-violet)"/>
+  <rect x="28" y="84" width="317" height="230" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="2.0"/>
+  <rect x="44" y="98" width="148" height="24" rx="12.0" fill="#1e3a5f"/>
+  <text x="118.0" y="114.56" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">1. VALUE-BASED</text>
+  <text x="44" y="146" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Learns action value Q(s, a)</text>
+  <text x="44" y="172" font-size="12.6" font-weight="700" fill="#1e3a5f" text-anchor="start">•</text>
+  <text x="57.0" y="172" font-size="12.6" font-weight="500" fill="#334155" text-anchor="start">Policy follows via argmax Q</text>
+  <text x="44" y="197" font-size="12.6" font-weight="700" fill="#1e3a5f" text-anchor="start">•</text>
+  <text x="57.0" y="197" font-size="12.6" font-weight="500" fill="#334155" text-anchor="start">Ideal for discrete actions (buttons)</text>
+  <text x="44" y="222" font-size="12.6" font-weight="700" fill="#1e3a5f" text-anchor="start">•</text>
+  <text x="57.0" y="222" font-size="12.6" font-weight="500" fill="#334155" text-anchor="start">Hard for continuous steering angles</text>
+  <text x="44" y="247" font-size="12.6" font-weight="700" fill="#1e3a5f" text-anchor="start">•</text>
+  <text x="57.0" y="247" font-size="12.6" font-weight="500" fill="#334155" text-anchor="start">Classics: Q-Learning, SARSA, DQN</text>
+  <text x="44" y="272" font-size="12.6" font-weight="700" fill="#1e3a5f" text-anchor="start">•</text>
+  <text x="57.0" y="272" font-size="12.6" font-weight="500" fill="#334155" text-anchor="start">Practice: Atari games, gridworlds</text>
+  <rect x="385" y="84" width="350" height="230" rx="12" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.6"/>
+  <rect x="401" y="98" width="224" height="24" rx="12.0" fill="#0f5c6e"/>
+  <text x="513.0" y="114.56" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">2. ACTOR-CRITIC (STANDARD)</text>
+  <text x="401" y="146" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Combines Policy &amp; State Value</text>
+  <text x="401" y="172" font-size="12.6" font-weight="700" fill="#0f5c6e" text-anchor="start">•</text>
+  <text x="414.0" y="172" font-size="12.6" font-weight="500" fill="#0f172a" text-anchor="start">Actor learns policy π<tspan baseline-shift="sub" font-size="72%">θ</tspan> directly</text>
+  <text x="401" y="197" font-size="12.6" font-weight="700" fill="#0f5c6e" text-anchor="start">•</text>
+  <text x="414.0" y="197" font-size="12.6" font-weight="500" fill="#0f172a" text-anchor="start">Critic estimates state value V(s)</text>
+  <text x="414.0" y="216" font-size="12.6" font-weight="500" fill="#0f172a" text-anchor="start">→ lower gradient variance</text>
+  <text x="401" y="241" font-size="12.6" font-weight="700" fill="#0f5c6e" text-anchor="start">•</text>
+  <text x="414.0" y="241" font-size="12.6" font-weight="500" fill="#0f172a" text-anchor="start">Classics: A2C/A3C, SAC, PPO</text>
+  <text x="401" y="266" font-size="12.6" font-weight="700" fill="#0f5c6e" text-anchor="start">•</text>
+  <text x="414.0" y="266" font-size="12.6" font-weight="500" fill="#0f172a" text-anchor="start">Practice: Sonic 2, robotics, RLHF</text>
+  <rect x="775" y="84" width="317" height="230" rx="12" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="2.0"/>
+  <rect x="791" y="98" width="152" height="24" rx="12.0" fill="#1a7a6d"/>
+  <text x="867.0" y="114.56" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">3. POLICY-BASED</text>
+  <text x="791" y="146" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start">Learns policy π<tspan baseline-shift="sub" font-size="72%">θ</tspan> directly</text>
+  <text x="791" y="172" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="804.0" y="172" font-size="12.6" font-weight="500" fill="#334155" text-anchor="start">Optimizes expected return directly</text>
+  <text x="791" y="197" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="804.0" y="197" font-size="12.6" font-weight="500" fill="#334155" text-anchor="start">Continuous &amp; stochastic actions</text>
+  <text x="791" y="222" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="804.0" y="222" font-size="12.6" font-weight="500" fill="#334155" text-anchor="start">High variance without a critic</text>
+  <text x="791" y="247" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="804.0" y="247" font-size="12.6" font-weight="500" fill="#334155" text-anchor="start">Classics: REINFORCE, GRPO</text>
+  <text x="791" y="272" font-size="12.6" font-weight="700" fill="#1a7a6d" text-anchor="start">•</text>
+  <text x="804.0" y="272" font-size="12.6" font-weight="500" fill="#334155" text-anchor="start">Practice: control, LLM RLVR</text>
+  <rect x="116" y="344" width="888" height="126" rx="12" fill="#f2effa" stroke="#b6a9db" stroke-width="2.0"/>
+  <rect x="136" y="358" width="248" height="24" rx="12.0" fill="#5b4b8a"/>
+  <text x="260.0" y="374.56" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">4. MODEL-BASED / PLANNING</text>
+  <text x="400" y="375" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="start">Learns (or knows) an internal world model of the environment</text>
+  <text x="136" y="404" font-size="12.6" font-weight="700" fill="#5b4b8a" text-anchor="start">•</text>
+  <text x="149.0" y="404" font-size="12.6" font-weight="500" fill="#334155" text-anchor="start">Advantage: lookahead tree search (MCTS) and high data efficiency via planning before acting</text>
+  <text x="136" y="427" font-size="12.6" font-weight="700" fill="#5b4b8a" text-anchor="start">•</text>
+  <text x="149.0" y="427" font-size="12.6" font-weight="500" fill="#334155" text-anchor="start">Risk: errors in the learned world model corrupt planning (Model Exploitation)</text>
+  <text x="136" y="450" font-size="12.6" font-weight="700" fill="#5b4b8a" text-anchor="start">•</text>
+  <text x="149.0" y="450" font-size="12.6" font-weight="500" fill="#334155" text-anchor="start">Milestones: Differentiable world models, AlphaGo / AlphaZero (known rules), MuZero (learned model)</text>
+</svg>

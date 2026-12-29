@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 315" width="1020" height="315" role="img" aria-labelledby="tbl dbl">
+  <title id="tbl">Overview: Map of Statistical and Cognitive Biases Across the Data Science Workflow</title>
+  <desc id="dbl">Visual overview of 20 biases across four phases: data collection and sampling, measurement and coding, statistical analysis and modeling, and interpretation and decision-making.</desc>
+  <style>
+    .bg { fill: #171a1d; }
+    .hdr { font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #ffffff; }
+    .sub { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11.5px; fill: #9ecce0; }
+    .col1 { fill: #1d262f; stroke: #4a9ec2; stroke-width: 1.6; rx: 10; }
+    .col2 { fill: #1a2c29; stroke: #5fa89b; stroke-width: 1.6; rx: 10; }
+    .ct { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; fill: #84c5e2; }
+    .ct2 { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; fill: #8ad4c6; }
+    .pill { fill: rgba(255,255,255,0.06); stroke: rgba(255,255,255,0.16); stroke-width: 1; rx: 6; }
+    .pill-hi { fill: rgba(95,168,155,0.22); stroke: #5fa89b; stroke-width: 1.4; rx: 6; }
+    .pt { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11.5px; font-weight: 600; fill: #eef4f8; }
+    .pt-hi { font-family: 'DM Sans', system-ui, sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+  </style>
+  <rect width="1020" height="315" rx="14" class="bg"/>
+  <text x="24" y="30" class="hdr">The Full Bias Landscape: Where Distortions Arise in the Data Science Process</text>
+  <text x="24" y="49" class="sub">20 typical biases across four phases · highlighted in green: our 6 core examples.</text>
+
+  <!-- Column 1: Data Collection -->
+  <rect x="24" y="64" width="232" height="232" class="col1"/>
+  <text x="38" y="84" class="ct">1 · COLLECTION &amp; SAMPLING</text>
+  <rect x="38" y="96" width="204" height="28" class="pill-hi"/><text x="48" y="114" class="pt-hi">★ Survivorship Bias</text>
+  <rect x="38" y="130" width="204" height="28" class="pill-hi"/><text x="48" y="148" class="pt-hi">★ Selection / Self-Selection</text>
+  <rect x="38" y="164" width="204" height="28" class="pill"/><text x="48" y="182" class="pt">Non-Response Bias</text>
+  <rect x="38" y="198" width="204" height="28" class="pill"/><text x="48" y="216" class="pt">Historical / Representation Bias</text>
+  <rect x="38" y="232" width="204" height="28" class="pill"/><text x="48" y="250" class="pt">Sampling / Coverage Bias</text>
+
+  <!-- Column 2: Measurement -->
+  <rect x="270" y="64" width="232" height="232" class="col1"/>
+  <text x="284" y="84" class="ct">2 · MEASUREMENT &amp; CODING</text>
+  <rect x="284" y="96" width="204" height="28" class="pill-hi"/><text x="294" y="114" class="pt-hi">★ Measurement &amp; Reporting</text>
+  <rect x="284" y="130" width="204" height="28" class="pill"/><text x="294" y="148" class="pt">Social Desirability Bias</text>
+  <rect x="284" y="164" width="204" height="28" class="pill"/><text x="294" y="182" class="pt">Recall Bias (Memory)</text>
+  <rect x="284" y="198" width="204" height="28" class="pill"/><text x="294" y="216" class="pt">Observer / Hawthorne Effect</text>
+  <rect x="284" y="232" width="204" height="28" class="pill"/><text x="294" y="250" class="pt">Proxy / Label Bias (Lec 9)</text>
+
+  <!-- Column 3: Analysis -->
+  <rect x="516" y="64" width="232" height="232" class="col2"/>
+  <text x="530" y="84" class="ct2">3 · ANALYSIS &amp; STATISTICS</text>
+  <rect x="530" y="96" width="204" height="28" class="pill-hi"/><text x="540" y="114" class="pt-hi">★ Confounding / Spurious Corr.</text>
+  <rect x="530" y="130" width="204" height="28" class="pill-hi"/><text x="540" y="148" class="pt-hi">★ Simpson's Paradox</text>
+  <rect x="530" y="164" width="204" height="28" class="pill"/><text x="540" y="182" class="pt">Base-Rate Fallacy (Lec 6)</text>
+  <rect x="530" y="198" width="204" height="28" class="pill"/><text x="540" y="216" class="pt">Omitted Variable / Berkson</text>
+  <rect x="530" y="232" width="204" height="28" class="pill"/><text x="540" y="250" class="pt">Ecological Fallacy</text>
+
+  <!-- Column 4: Interpretation -->
+  <rect x="762" y="64" width="234" height="232" class="col2"/>
+  <text x="776" y="84" class="ct2">4 · INTERPRETATION &amp; HUMANS</text>
+  <rect x="776" y="96" width="206" height="28" class="pill-hi"/><text x="786" y="114" class="pt-hi">★ Confirmation &amp; p-Hacking</text>
+  <rect x="776" y="130" width="206" height="28" class="pill"/><text x="786" y="148" class="pt">HARKing (Hypoth. After Results)</text>
+  <rect x="776" y="164" width="206" height="28" class="pill"/><text x="786" y="182" class="pt">Publication Bias (File Drawer)</text>
+  <rect x="776" y="198" width="206" height="28" class="pill"/><text x="786" y="216" class="pt">Anchoring &amp; Framing</text>
+  <rect x="776" y="232" width="206" height="28" class="pill"/><text x="786" y="250" class="pt">Automation Bias (Lec 9)</text>
+</svg>
