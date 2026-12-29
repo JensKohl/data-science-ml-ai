@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" role="img" aria-label="Comparison of the three major Machine Learning paradigms">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="440" rx="12" fill="#ffffff"/>
+  <text x="560" y="34" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">The Three Major Paradigms of Machine Learning</text>
+  <text x="560" y="56" font-size="13.5" font-weight="500" fill="#475569" text-anchor="middle">Lecture 13 completes the circle with the third paradigm: learning from interaction and reward</text>
+  <rect x="28" y="76" width="352" height="342" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="28" y="76" width="352" height="46" rx="12" fill="#334155" stroke="#334155" stroke-width="1"/>
+  <rect x="28" y="106" width="352" height="16" fill="#334155"/>
+  <text x="44" y="105" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">1. Unsupervised Learning</text>
+  <rect x="286" y="87" width="82" height="24" rx="12.0" fill="#ffffff"/>
+  <text x="327.0" y="103.56" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">Lec 03</text>
+  <rect x="42" y="130" width="324" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="52" y="147" font-size="12" font-weight="700" fill="#334155" text-anchor="start">Goal:</text>
+  <text x="52" y="166" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">Discover hidden structure</text>
+  <rect x="42" y="184" width="324" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="52" y="201" font-size="12" font-weight="700" fill="#334155" text-anchor="start">Data Source:</text>
+  <text x="52" y="220" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">Inputs X only (no labels y)</text>
+  <rect x="42" y="238" width="324" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="52" y="255" font-size="12" font-weight="700" fill="#334155" text-anchor="start">Feedback:</text>
+  <text x="52" y="274" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">No teacher, no reward</text>
+  <rect x="42" y="292" width="324" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="52" y="309" font-size="12" font-weight="700" fill="#334155" text-anchor="start">Methods:</text>
+  <text x="52" y="328" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">K-Means, Isolation Forest, Embeddings</text>
+  <rect x="42" y="346" width="324" height="46" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="52" y="363" font-size="12" font-weight="700" fill="#334155" text-anchor="start">Compression:</text>
+  <text x="52" y="382" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">Compresses data into clusters / vectors</text>
+  <rect x="384" y="76" width="352" height="342" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.8"/>
+  <rect x="384" y="76" width="352" height="46" rx="12" fill="#1e3a5f" stroke="#1e3a5f" stroke-width="1"/>
+  <rect x="384" y="106" width="352" height="16" fill="#1e3a5f"/>
+  <text x="400" y="105" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">2. Supervised Learning</text>
+  <rect x="642" y="87" width="82" height="24" rx="12.0" fill="#ffffff"/>
+  <text x="683.0" y="103.56" font-size="11.5" font-weight="700" fill="#1e3a5f" text-anchor="middle">Lec 04–08</text>
+  <rect x="398" y="130" width="324" height="46" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.1"/>
+  <text x="408" y="147" font-size="12" font-weight="700" fill="#1e3a5f" text-anchor="start">Goal:</text>
+  <text x="408" y="166" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">Predict mapping X → y</text>
+  <rect x="398" y="184" width="324" height="46" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.1"/>
+  <text x="408" y="201" font-size="12" font-weight="700" fill="#1e3a5f" text-anchor="start">Data Source:</text>
+  <text x="408" y="220" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">Fixed pairs (X, y) with ground truth</text>
+  <rect x="398" y="238" width="324" height="46" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.1"/>
+  <text x="408" y="255" font-size="12" font-weight="700" fill="#1e3a5f" text-anchor="start">Feedback:</text>
+  <text x="408" y="274" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">Immediate error per example (loss)</text>
+  <rect x="398" y="292" width="324" height="46" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.1"/>
+  <text x="408" y="309" font-size="12" font-weight="700" fill="#1e3a5f" text-anchor="start">Methods:</text>
+  <text x="408" y="328" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">Regression, XGBoost, MLP, CNN</text>
+  <rect x="398" y="346" width="324" height="46" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.1"/>
+  <text x="408" y="363" font-size="12" font-weight="700" fill="#1e3a5f" text-anchor="start">Compression:</text>
+  <text x="408" y="382" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">Compresses examples into a predictor</text>
+  <rect x="740" y="76" width="352" height="342" rx="12" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.8"/>
+  <rect x="740" y="76" width="352" height="46" rx="12" fill="#0f5c6e" stroke="#0f5c6e" stroke-width="1"/>
+  <rect x="740" y="106" width="352" height="16" fill="#0f5c6e"/>
+  <text x="756" y="105" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">3. Reinforcement Learning</text>
+  <rect x="998" y="87" width="82" height="24" rx="12.0" fill="#ffffff"/>
+  <text x="1039.0" y="103.56" font-size="11.5" font-weight="700" fill="#0f5c6e" text-anchor="middle">Lec 13</text>
+  <rect x="754" y="130" width="324" height="46" rx="8" fill="#ffffff" stroke="#0f5c6e" stroke-width="1.1"/>
+  <text x="764" y="147" font-size="12" font-weight="700" fill="#0f5c6e" text-anchor="start">Goal:</text>
+  <text x="764" y="166" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">Maximize long-term reward</text>
+  <rect x="754" y="184" width="324" height="46" rx="8" fill="#ffffff" stroke="#0f5c6e" stroke-width="1.1"/>
+  <text x="764" y="201" font-size="12" font-weight="700" fill="#0f5c6e" text-anchor="start">Data Source:</text>
+  <text x="764" y="220" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">Sequences from own interaction</text>
+  <rect x="754" y="238" width="324" height="46" rx="8" fill="#ffffff" stroke="#0f5c6e" stroke-width="1.1"/>
+  <text x="764" y="255" font-size="12" font-weight="700" fill="#0f5c6e" text-anchor="start">Feedback:</text>
+  <text x="764" y="274" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">Delayed reward (often only at the end)</text>
+  <rect x="754" y="292" width="324" height="46" rx="8" fill="#ffffff" stroke="#0f5c6e" stroke-width="1.1"/>
+  <text x="764" y="309" font-size="12" font-weight="700" fill="#0f5c6e" text-anchor="start">Methods:</text>
+  <text x="764" y="328" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">Q-Learning, PPO, AlphaZero, RLVR/GRPO</text>
+  <rect x="754" y="346" width="324" height="46" rx="8" fill="#ffffff" stroke="#0f5c6e" stroke-width="1.1"/>
+  <text x="764" y="363" font-size="12" font-weight="700" fill="#0f5c6e" text-anchor="start">Compression:</text>
+  <text x="764" y="382" font-size="13" font-weight="500" fill="#0f172a" text-anchor="start">Compresses episodes into a policy π</text>
+</svg>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 435" width="1040" height="435" role="img" aria-label="Recursive Self-Improvement (RSI): History and 2-Level Map">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="435" rx="12" fill="#ffffff"/>
+  <text x="520" y="28.0" font-size="16.5" font-weight="700" fill="#0f172a" text-anchor="middle">Recursive Self-Improvement (RSI): Historical Roots &amp; 2 Levels</text>
+  <rect x="22" y="50" width="996" height="78" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="38" y="72.0" font-size="12.0" font-weight="700" fill="#334155" text-anchor="start">HISTORICAL ROOTS (Milestones):</text>
+  <text x="36" y="94.0" font-size="12.2" font-weight="700" fill="#0f5c6e" text-anchor="start">1950: Turing</text>
+  <text x="36" y="113.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Child Machine</text>
+  <text x="196" y="94.0" font-size="12.2" font-weight="700" fill="#0f5c6e" text-anchor="start">1964/66: Solomonoff / Good</text>
+  <text x="196" y="113.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Induction / Explosion</text>
+  <text x="382" y="94.0" font-size="12.2" font-weight="700" fill="#0f5c6e" text-anchor="start">1983: Lenat</text>
+  <text x="382" y="113.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">EURISKO (Heuristics)</text>
+  <text x="576" y="94.0" font-size="12.2" font-weight="700" fill="#0f5c6e" text-anchor="start">1987–2013: Schmidhuber</text>
+  <text x="576" y="113.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Meta-Evol., Gödel M., PowerPlay</text>
+  <text x="844" y="94.0" font-size="12.2" font-weight="700" fill="#0f5c6e" text-anchor="start">2019: Clune</text>
+  <text x="844" y="113.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">AI-GAs (3 Pillars)</text>
+  <rect x="22" y="148" width="530" height="268" rx="12" fill="#e7f5f2" stroke="#1a7a6d" stroke-width="2.2"/>
+  <rect x="38" y="162" width="395" height="26" rx="13.0" fill="#1a7a6d"/>
+  <text x="235.5" y="179.0" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">LEVEL 1: INFERENCE-TIME / HARNESS (FOCUS L12)</text>
+  <text x="38" y="208.0" font-size="13.0" font-weight="700" fill="#0f172a" text-anchor="start">Model weights θ stay FROZEN! Only the harness improves:</text>
+  <rect x="38" y="224" width="104" height="48" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.6"/>
+  <text x="90" y="244.0" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="middle">Candidate</text>
+  <text x="90" y="259.5" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="middle">(Skill/Code)</text>
+  <line x1="142" y1="248" x2="170" y2="248" stroke="#1a7a6d" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="172" y="224" width="104" height="48" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.6"/>
+  <text x="224" y="244.0" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="middle">Deterministic</text>
+  <text x="224" y="259.5" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="middle">Evaluator</text>
+  <line x1="276" y1="248" x2="304" y2="248" stroke="#1a7a6d" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="306" y="224" width="104" height="48" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.6"/>
+  <text x="358" y="244.0" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="middle">Selection &amp;</text>
+  <text x="358" y="259.5" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="middle">Mutation</text>
+  <line x1="410" y1="248" x2="438" y2="248" stroke="#1a7a6d" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <rect x="436" y="224" width="104" height="48" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.6"/>
+  <text x="488" y="244.0" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="middle">Improved</text>
+  <text x="488" y="259.5" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="middle">Harness</text>
+  <text x="38" y="294.0" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+  <text x="50.0" y="294.0" font-size="11.8" font-weight="500" fill="#0f172a" text-anchor="start">Reflexion (2023): store error diagnoses in memory</text>
+  <text x="38" y="315.0" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+  <text x="50.0" y="315.0" font-size="11.8" font-weight="500" fill="#0f172a" text-anchor="start">TextGrad (2025) &amp; GEPA (2026): prompt/pipeline optimization</text>
+  <text x="38" y="336.0" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+  <text x="50.0" y="336.0" font-size="11.8" font-weight="500" fill="#0f172a" text-anchor="start">Darwin Gödel Machine (2025): empirical benchmarks over proofs</text>
+  <text x="38" y="357.0" font-size="11.8" font-weight="700" fill="#0f172a" text-anchor="start">•</text>
+  <text x="50.0" y="357.0" font-size="11.8" font-weight="500" fill="#0f172a" text-anchor="start">AlphaEvolve (2025) &amp; autoresearch (2026): code evolution</text>
+  <text x="38" y="395.0" font-size="11.7" font-weight="700" fill="#1a7a6d" text-anchor="start">Prerequisite: fast, low-noise, read-only verifier!</text>
+  <rect x="574" y="148" width="444" height="268" rx="12" fill="#f2effa" stroke="#5b4b8a" stroke-width="2.2"/>
+  <rect x="590" y="162" width="360" height="26" rx="13.0" fill="#5b4b8a"/>
+  <text x="770.0" y="179.0" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">LEVEL 2: WEIGHT-LEVEL RSI (BRIDGE L13)</text>
+  <text x="590" y="208.0" font-size="13.0" font-weight="700" fill="#0f172a" text-anchor="start">Model updates its OWN WEIGHTS θ:</text>
+  <rect x="590" y="224" width="412" height="114" rx="8" fill="#ffffff" stroke="#b6a9db" stroke-width="1.8"/>
+  <text x="604" y="244.0" font-size="12.8" font-weight="700" fill="#5b4b8a" text-anchor="start">STaR / RLVR math example: "Solve 3 + 4 · 2"</text>
+  <text x="604" y="266.0" font-size="11.8" font-weight="500" fill="#0f172a" text-anchor="start">1. Generate: Try A: (3+4)·2 = 14  |  Try B: 3+(4·2) = 11</text>
+  <text x="604" y="285.0" font-size="11.8" font-weight="500" fill="#0f172a" text-anchor="start">2. Verifier filters: Try A discarded (wrong), Try B kept!</text>
+  <text x="604" y="304.0" font-size="11.8" font-weight="500" fill="#0f172a" text-anchor="start">3. Training: update weights θ on verified reasoning chains</text>
+  <text x="604" y="326.0" font-size="11.8" font-weight="700" fill="#1a7a6d" text-anchor="start">→ Next generation solves harder problems more accurately!</text>
+  <text x="590" y="360.0" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">Full derivation in Lecture 13: RLHF (PPO),</text>
+  <text x="590" y="378.5" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">DPO, STaR, GRPO/RLVR (DeepSeek-R1), plus the hard</text>
+  <text x="590" y="397.0" font-size="12.3" font-weight="500" fill="#0f172a" text-anchor="start">limits of Reward Hacking &amp; Model Collapse.</text>
+</svg>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" width="1040" height="520" role="img" aria-label="Scalable Agent Architecture (Chip Huyen) -- Stage 1: Simplest Architecture">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="520" rx="12" fill="#ffffff"/>
+  <rect x="16" y="16" width="1008" height="488" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="30" y="28" width="114" height="26" rx="13.0" fill="#ea580c"/>
+  <text x="87.0" y="45.4" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">STAGE 1 / 8</text>
+  <text x="156" y="47.0" font-size="16.0" font-weight="700" fill="#0f172a" text-anchor="start">Stage 1: Simplest Architecture</text>
+  <text x="68" y="230.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">User</text>
+  <circle cx="68" cy="268" r="28" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
+  <circle cx="58.8" cy="261.8" r="3.4" fill="#0f172a"/>
+  <circle cx="77.2" cy="261.8" r="3.4" fill="#0f172a"/>
+  <path d="M 56.2 273.0 Q 68.0 284.2 79.8 273.0" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="762" y="168" width="240" height="146" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="3.4"/>
+  <text x="882" y="198.0" font-size="15.5" font-weight="700" fill="#ea580c" text-anchor="middle">Model API</text>
+  <rect x="782" y="212" width="200" height="38" rx="8" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.8"/>
+  <text x="882" y="236.0" font-size="13.2" font-weight="700" fill="#0f172a" text-anchor="middle">Generation (LLM)</text>
+  <line x1="96" y1="256" x2="760" y2="256" stroke="#ea580c" stroke-width="2.8" marker-end="url(#arr-orange)"/>
+  <text x="430" y="245.0" font-size="13.5" font-weight="700" fill="#ea580c" text-anchor="middle">Request (Query / Prompt)</text>
+  <path d="M 882 314 L 882 356 L 68 356 L 68 298" fill="none" stroke="#334155" stroke-width="2.6" marker-end="url(#arr-slate)"/>
+  <text x="430" y="346.0" font-size="13.0" font-weight="600" fill="#334155" text-anchor="middle">Response (Text Generation)</text>
+</svg>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 488" width="1240" height="488" role="img" aria-label="Overview of the 13-week course: four parts under the core thesis compression to generalization">
+  <defs>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-petrol" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0f5c6e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1a7a6d"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b8732a"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#5b4b8a"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1e3a5f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1240" height="488" rx="12" fill="#ffffff"/>
+  <text x="620" y="32" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">13 Weeks of Machine Learning &amp; AI: The Entire Map at a Glance</text>
+  <rect x="24" y="48" width="1192" height="42" rx="10" fill="#0f5c6e" stroke="#0f5c6e" stroke-width="1"/>
+  <text x="620" y="74" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Guiding Thread: ML compresses patterns in data so they generalize to unseen cases; every method is a distinct trade-off.</text>
+  <line x1="306" y1="238" x2="328" y2="238" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-slate)"/>
+  <line x1="610" y1="238" x2="632" y2="238" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-slate)"/>
+  <line x1="914" y1="238" x2="936" y2="238" stroke="#334155" stroke-width="2.4" marker-end="url(#arr-slate)"/>
+  <rect x="24" y="106" width="282" height="294" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="24" y="106" width="282" height="52" rx="12" fill="#334155" stroke="#334155" stroke-width="1"/>
+  <rect x="24" y="142" width="282" height="16" fill="#334155"/>
+  <text x="38" y="129" font-size="12.8" font-weight="700" fill="#e2e8f0" text-anchor="start">Part I · Lec 01–03</text>
+  <text x="38" y="149" font-size="15.5" font-weight="700" fill="#ffffff" text-anchor="start">Data &amp; Patterns</text>
+  <rect x="34" y="168" width="262" height="162" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="42" y="188" font-size="11.5" font-weight="700" fill="#334155" text-anchor="start">Lec 01:</text>
+  <text x="88" y="188.0" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">AI/ML taxonomy, cloud &amp;</text>
+  <text x="88" y="206.5" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">real cases (Instagram/YouTube)</text>
+  <text x="42" y="233.0" font-size="11.5" font-weight="700" fill="#334155" text-anchor="start">Lec 02:</text>
+  <text x="88" y="233.0" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Data Science, EDA, charts</text>
+  <text x="88" y="251.5" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">&amp; correlation vs. causation</text>
+  <text x="42" y="278.0" font-size="11.5" font-weight="700" fill="#334155" text-anchor="start">Lec 03:</text>
+  <text x="88" y="278.0" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Unsupervised Learning (K-Means,</text>
+  <text x="88" y="296.5" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Isolation Forest &amp; embeddings)</text>
+  <rect x="34" y="338" width="262" height="52" rx="8" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.2"/>
+  <text x="42" y="356" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="start">Typical Pitfalls:</text>
+  <text x="42" y="377" font-size="10.6" font-weight="600" fill="#b91c1c" text-anchor="start">Dirty data, confounders, mismatched scales</text>
+  <rect x="328" y="106" width="282" height="294" rx="12" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.8"/>
+  <rect x="328" y="106" width="282" height="52" rx="12" fill="#1e3a5f" stroke="#1e3a5f" stroke-width="1"/>
+  <rect x="328" y="142" width="282" height="16" fill="#1e3a5f"/>
+  <text x="342" y="129" font-size="12.8" font-weight="700" fill="#e2e8f0" text-anchor="start">Part II · Lec 04–06</text>
+  <text x="342" y="149" font-size="14.3" font-weight="700" fill="#ffffff" text-anchor="start">Classical ML &amp; Evaluation</text>
+  <rect x="338" y="168" width="262" height="162" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.1"/>
+  <text x="346" y="188" font-size="11.5" font-weight="700" fill="#1e3a5f" text-anchor="start">Lec 04:</text>
+  <text x="392" y="188.0" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Regression, loss function,</text>
+  <text x="392" y="206.5" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Gradient Descent, Ridge &amp; Lasso</text>
+  <text x="346" y="233.0" font-size="11.5" font-weight="700" fill="#1e3a5f" text-anchor="start">Lec 05:</text>
+  <text x="392" y="233.0" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Classification, decision trees,</text>
+  <text x="392" y="251.5" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Random Forest &amp; XGBoost</text>
+  <text x="346" y="278.0" font-size="11.5" font-weight="700" fill="#1e3a5f" text-anchor="start">Lec 06:</text>
+  <text x="392" y="278.0" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Evaluation, CV, Bayes base rate,</text>
+  <text x="392" y="296.5" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">error costs &amp; data leakage</text>
+  <rect x="338" y="338" width="262" height="52" rx="8" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.2"/>
+  <text x="346" y="356" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="start">Typical Pitfalls:</text>
+  <text x="346" y="377" font-size="10.6" font-weight="600" fill="#b91c1c" text-anchor="start">Overfitting, data leakage, base-rate fallacy</text>
+  <rect x="632" y="106" width="282" height="294" rx="12" fill="#e7f5f2" stroke="#7ac2b6" stroke-width="1.8"/>
+  <rect x="632" y="106" width="282" height="52" rx="12" fill="#1a7a6d" stroke="#1a7a6d" stroke-width="1"/>
+  <rect x="632" y="142" width="282" height="16" fill="#1a7a6d"/>
+  <text x="646" y="129" font-size="12.8" font-weight="700" fill="#e2e8f0" text-anchor="start">Part III · Lec 07–09</text>
+  <text x="646" y="149" font-size="15.5" font-weight="700" fill="#ffffff" text-anchor="start">Deep Learning &amp; Ethics</text>
+  <rect x="642" y="168" width="262" height="162" rx="8" fill="#ffffff" stroke="#7ac2b6" stroke-width="1.1"/>
+  <text x="650" y="188" font-size="11.5" font-weight="700" fill="#1a7a6d" text-anchor="start">Lec 07:</text>
+  <text x="696" y="188.0" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Neural nets (MLPs), backprop,</text>
+  <text x="696" y="206.5" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">PyTorch, Dropout &amp; AdamW</text>
+  <text x="650" y="233.0" font-size="11.5" font-weight="700" fill="#1a7a6d" text-anchor="start">Lec 08:</text>
+  <text x="696" y="233.0" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Computer Vision, CNNs,</text>
+  <text x="696" y="251.5" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">augmentation &amp; Transfer Learning</text>
+  <text x="650" y="278.0" font-size="11.5" font-weight="700" fill="#1a7a6d" text-anchor="start">Lec 09:</text>
+  <text x="696" y="278.0" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Explainable AI (SHAP, Grad-CAM),</text>
+  <text x="696" y="296.5" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">bias, fairness &amp; EU AI Act</text>
+  <rect x="642" y="338" width="262" height="52" rx="8" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.2"/>
+  <text x="650" y="356" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="start">Typical Pitfalls:</text>
+  <text x="650" y="377" font-size="10.6" font-weight="600" fill="#b91c1c" text-anchor="start">Black box, shortcuts &amp; proxy bias</text>
+  <rect x="936" y="106" width="282" height="294" rx="12" fill="#e8f3f6" stroke="#0f5c6e" stroke-width="2.6"/>
+  <rect x="936" y="106" width="282" height="52" rx="12" fill="#0f5c6e" stroke="#0f5c6e" stroke-width="1"/>
+  <rect x="936" y="142" width="282" height="16" fill="#0f5c6e"/>
+  <text x="950" y="129" font-size="12.8" font-weight="700" fill="#e2e8f0" text-anchor="start">Part IV · Lec 10–13</text>
+  <text x="950" y="149" font-size="15.5" font-weight="700" fill="#ffffff" text-anchor="start">GenAI, Agents &amp; RL</text>
+  <rect x="946" y="168" width="262" height="162" rx="8" fill="#ffffff" stroke="#0f5c6e" stroke-width="1.1"/>
+  <text x="954" y="188" font-size="11.5" font-weight="700" fill="#0f5c6e" text-anchor="start">Lec 10:</text>
+  <text x="1000" y="188.0" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Transformers, Self-Attention &amp;</text>
+  <text x="1000" y="206.5" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Qwen3 deep dive (live)</text>
+  <text x="954" y="230.5" font-size="11.5" font-weight="700" fill="#0f5c6e" text-anchor="start">Lec 11:</text>
+  <text x="1000" y="230.5" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Prompting, RAG, hallucinations</text>
+  <text x="1000" y="249.0" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">&amp; image diffusion</text>
+  <text x="954" y="273.0" font-size="11.5" font-weight="700" fill="#0f5c6e" text-anchor="start">Lec 12:</text>
+  <text x="1000" y="273.0" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">Agents, self-hosting, guardrails</text>
+  <text x="954" y="297.0" font-size="11.5" font-weight="700" fill="#0f5c6e" text-anchor="start">Lec 13:</text>
+  <text x="1000" y="297.0" font-size="11.1" font-weight="500" fill="#0f172a" text-anchor="start">RL, Sonic 2, RLVR/GRPO &amp; RSI</text>
+  <rect x="946" y="338" width="262" height="52" rx="8" fill="#fef2f2" stroke="#f5a5a5" stroke-width="1.2"/>
+  <text x="954" y="356" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="start">Typical Pitfalls:</text>
+  <text x="954" y="377" font-size="10.6" font-weight="600" fill="#b91c1c" text-anchor="start">Hallucination, injection &amp; Reward Hacking</text>
+  <rect x="24" y="416" width="1192" height="56" rx="10" fill="#f2effa" stroke="#b6a9db" stroke-width="1.6"/>
+  <text x="44" y="439" font-size="13.2" font-weight="700" fill="#5b4b8a" text-anchor="start">Toolkits, Case Studies &amp; Outlook (Appendices A–F):</text>
+  <text x="44" y="460" font-size="12.4" font-weight="500" fill="#0f172a" text-anchor="start">A Python &amp; uv  ·  B Mathematics  ·  C Time Series  ·  D Term Project (planned)  ·  E1 Titanic  ·  E2 Productionalizing Agents  ·  F Research Frontiers</text>
+</svg>
