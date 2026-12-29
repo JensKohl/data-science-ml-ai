@@ -40,7 +40,7 @@
       "status": "synced",
       "deCommit": "7493010a6897e11e2a2b27dcb938bf00daa636e6",
       "enCommit": "b35fbbe19e0c0c5449a5dcee86663da23ad643ad",
-      "lastSyncedAt": "2026-12-28"
+      "lastSyncedAt": "2026-12-29"
     },
     "02": {
       "deSlug": "02-grundlagen-data-science",
@@ -48,7 +48,7 @@
       "status": "synced",
       "deCommit": "cf3e92e51b958e2ba4ab948c3bd917ee62887bff",
       "enCommit": "bf63ad2d23de5bbfc22648a3f1a62aa7fdd6fb35",
-      "lastSyncedAt": "2026-12-28"
+      "lastSyncedAt": "2026-12-29"
     },
     "03": {
       "deSlug": "03-unueberwachtes-lernen",
@@ -56,7 +56,7 @@
       "status": "synced",
       "deCommit": "0ed0ab9784c62054ca629da5723a4ec7880d6336",
       "enCommit": "bf63ad2d23de5bbfc22648a3f1a62aa7fdd6fb35",
-      "lastSyncedAt": "2026-12-28"
+      "lastSyncedAt": "2026-12-29"
     },
     "04": {
       "deSlug": "04-ueberwachtes-lernen-regression",
@@ -64,7 +64,7 @@
       "status": "synced",
       "deCommit": "2db48e46dd6d138500f4bf7dfe553ae3f55edcfa",
       "enCommit": "bf63ad2d23de5bbfc22648a3f1a62aa7fdd6fb35",
-      "lastSyncedAt": "2026-12-28"
+      "lastSyncedAt": "2026-12-29"
     },
     "05": {
       "deSlug": "05-ueberwachtes-lernen-klassifikation",
@@ -72,7 +72,7 @@
       "status": "synced",
       "deCommit": "2db48e46dd6d138500f4bf7dfe553ae3f55edcfa",
       "enCommit": "ab6736bb7dc16f1ccb0a7e1b203c13e3b43adc13",
-      "lastSyncedAt": "2026-12-28"
+      "lastSyncedAt": "2026-12-29"
     },
     "06": {
       "deSlug": "06-modell-evaluation",
@@ -80,7 +80,7 @@
       "status": "synced",
       "deCommit": "395fdb44f6c50c5b9490a51857eaf7ba0c1672f2",
       "enCommit": "03a096a4c87c8a1d763b4dd4b93fccf2ae452eea",
-      "lastSyncedAt": "2026-12-28"
+      "lastSyncedAt": "2026-12-29"
     },
     "07": {
       "deSlug": "07-neuronale-netze",
@@ -88,7 +88,7 @@
       "status": "synced",
       "deCommit": "3de42f7e259b8874dc5b07746bab118c20259488",
       "enCommit": "03a096a4c87c8a1d763b4dd4b93fccf2ae452eea",
-      "lastSyncedAt": "2026-12-28"
+      "lastSyncedAt": "2026-12-29"
     },
     "08": {
       "deSlug": "08-computer-vision-cnn",
@@ -109,66 +109,66 @@
     "★": {
       "deSlug": "kurs-abschluss",
       "enSlug": "course-wrap-up",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "ccf11b95d76516040cbbd423082f96e42e8fee92",
+      "enCommit": "b23e1cb0317863e5dc6ea8d828496bcded33cbaf",
+      "lastSyncedAt": "2026-12-29"
     },
     "A": {
       "deSlug": "anhang-a-python-marimo",
       "enSlug": "appendix-a-python-marimo",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "ccf11b95d76516040cbbd423082f96e42e8fee92",
+      "enCommit": "b23e1cb0317863e5dc6ea8d828496bcded33cbaf",
+      "lastSyncedAt": "2026-12-29"
     },
     "B": {
       "deSlug": "anhang-b-mathematik",
       "enSlug": "appendix-b-mathematics",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "5a0d979e9c7d4bd1981262fe6a628e377aa781f3",
+      "enCommit": "b23e1cb0317863e5dc6ea8d828496bcded33cbaf",
+      "lastSyncedAt": "2026-12-29"
     },
     "C": {
       "deSlug": "anhang-c-zeitreihen",
       "enSlug": "appendix-c-time-series",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "ccf11b95d76516040cbbd423082f96e42e8fee92",
+      "enCommit": "b23e1cb0317863e5dc6ea8d828496bcded33cbaf",
+      "lastSyncedAt": "2026-12-29"
     },
     "D": {
       "deSlug": "anhang-d-projektarbeit",
       "enSlug": "appendix-d-term-project",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "a5fc64d6bf78da1ecbeb0e69538b476a41353c05",
+      "enCommit": "b23e1cb0317863e5dc6ea8d828496bcded33cbaf",
+      "lastSyncedAt": "2026-12-29"
     },
     "E1": {
       "deSlug": "anhang-e1-titanic-end-to-end",
       "enSlug": "appendix-e1-titanic-end-to-end",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "ccf11b95d76516040cbbd423082f96e42e8fee92",
+      "enCommit": "b23e1cb0317863e5dc6ea8d828496bcded33cbaf",
+      "lastSyncedAt": "2026-12-29"
     },
     "E2": {
       "deSlug": "anhang-e2-productionalizing-agents",
       "enSlug": "appendix-e2-productionalizing-agents",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "ccf11b95d76516040cbbd423082f96e42e8fee92",
+      "enCommit": "b23e1cb0317863e5dc6ea8d828496bcded33cbaf",
+      "lastSyncedAt": "2026-12-29"
     },
     "F": {
       "deSlug": "anhang-f-forschungsfronten",
       "enSlug": "appendix-f-research-frontiers",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "ccf11b95d76516040cbbd423082f96e42e8fee92",
+      "enCommit": "b23e1cb0317863e5dc6ea8d828496bcded33cbaf",
+      "lastSyncedAt": "2026-12-29"
     }
   }
 }
