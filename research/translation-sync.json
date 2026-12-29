@@ -5,10 +5,10 @@
     "10": {
       "deSlug": "10-sequenzen-transformer-llm",
       "enSlug": "10-sequences-transformers-llms",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "e57b51de0fe203c2a86123835a170af59b5b8dcb",
+      "enCommit": "e57b51de0fe203c2a86123835a170af59b5b8dcb",
+      "lastSyncedAt": "2026-12-29"
     },
     "11": {
       "deSlug": "11-generative-ai-praxis",
@@ -93,18 +93,18 @@
     "08": {
       "deSlug": "08-computer-vision-cnn",
       "enSlug": "08-computer-vision-cnn",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "7583751c0fe24412dbe3647550d31709f26902d6",
+      "enCommit": "e57b51de0fe203c2a86123835a170af59b5b8dcb",
+      "lastSyncedAt": "2026-12-29"
     },
     "09": {
       "deSlug": "09-explainable-ai-fairness",
       "enSlug": "09-explainable-ai-fairness",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "1967aafdd30f685733cf4d8616acfae1a32e1f7b",
+      "enCommit": "e57b51de0fe203c2a86123835a170af59b5b8dcb",
+      "lastSyncedAt": "2026-12-29"
     },
     "★": {
       "deSlug": "kurs-abschluss",
