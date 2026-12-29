@@ -13,26 +13,26 @@
     "11": {
       "deSlug": "11-generative-ai-praxis",
       "enSlug": "11-generative-ai-in-practice",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "a227dc3b2772528356f79bc8adaf1aa759a267d3",
+      "enCommit": "ad6303dea87f6f7955138830ab8747333c1453d5",
+      "lastSyncedAt": "2026-12-29"
     },
     "12": {
       "deSlug": "12-agentic-ai",
       "enSlug": "12-agentic-ai",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "5a0d979e9c7d4bd1981262fe6a628e377aa781f3",
+      "enCommit": "ad6303dea87f6f7955138830ab8747333c1453d5",
+      "lastSyncedAt": "2026-12-29"
     },
     "13": {
       "deSlug": "13-reinforcement-learning",
       "enSlug": "13-reinforcement-learning",
-      "status": "pending",
-      "deCommit": null,
-      "enCommit": null,
-      "lastSyncedAt": null
+      "status": "synced",
+      "deCommit": "a2ec6ee2a5f02f46da7c088f59893c63c9d1adc5",
+      "enCommit": "ad6303dea87f6f7955138830ab8747333c1453d5",
+      "lastSyncedAt": "2026-12-29"
     },
     "01": {
       "deSlug": "01-einfuehrung-und-uebersicht",
