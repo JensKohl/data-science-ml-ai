@@ -169,26 +169,56 @@ const grouped = acts
             href={homeUrl(base, 'en')}
             class="underline hover:text-[var(--color-terracotta)] dark:hover:text-[#7ab7d1]"
           >
-            {readyEnCount > 0
-              ? `English edition (${readyEnCount}/${totalDeReadyCount} chapters ready)`
-              : 'English edition (in progress)'}
+            {t.home.deSwitchToEnLink}
           </a>
         </p>
       ) : (
         <p class="mt-5 text-xs font-sans text-[var(--color-muted)] max-w-2xl mx-auto leading-relaxed">
-          🇬🇧 English ({readyEnCount}/{totalDeReadyCount} chapters translated) · 🇩🇪{' '}
+          🇬🇧 English ({readyEnCount}/{totalDeReadyCount} chapters ready) · 🇩🇪{' '}
           <a
             href={homeUrl(base, 'de')}
             class="underline hover:text-[var(--color-terracotta)] dark:hover:text-[#7ab7d1]"
           >
             {t.home.enSwitchToDeLink}
           </a>
-          {readyEnCount < totalDeReadyCount && (
-            <span class="block mt-1 opacity-85">{t.home.enPreviewNotice}</span>
-          )}
         </p>
       )}
     </section>
+
+    {lang === 'en' && (
+      <aside
+        role="note"
+        aria-label={t.common.betaBanner.title}
+        class="no-print mb-12 p-4 md:p-5 rounded-xl border border-[#b87c1a]/30 border-l-4 border-l-[#b87c1a] bg-[#b87c1a]/[0.05] dark:bg-[#b87c1a]/[0.10] dark:border-[#d4a04a]/30 dark:border-l-[#d4a04a] font-sans text-sm text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed"
+      >
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span class="px-2 py-0.5 rounded-full text-[0.65rem] font-semibold uppercase tracking-wider bg-[#b87c1a]/15 text-[#8c5d10] dark:bg-[#d4a04a]/20 dark:text-[#e3b566]">
+            {t.common.betaBanner.badge}
+          </span>
+          <strong class="font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3]">
+            {t.common.betaBanner.title}
+          </strong>
+        </div>
+        <p>
+          {t.common.betaBanner.bodyPrefix}{' '}
+          <a
+            href={`${course.repoUrl}/issues/new?labels=feedback,lang:en`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium underline text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:opacity-80"
+          >
+            {t.common.betaBanner.feedbackLinkText}
+          </a>{' '}
+          {t.common.betaBanner.bodySuffixHome}{' '}
+          <a
+            href={homeUrl(base, 'de')}
+            class="inline-flex items-center gap-1 font-medium underline text-[var(--color-charcoal)] dark:text-[#eef1f3] hover:text-[var(--color-terracotta-dark)] dark:hover:text-[#7ab7d1] ml-0.5"
+          >
+            {t.common.betaBanner.homeGermanLink} →
+          </a>
+        </p>
+      </aside>
+    )}
 
     <!-- What you'll learn (2x2 editorial cards) -->
     <section class="mb-14">
@@ -366,13 +396,26 @@ const grouped = acts
         <p class="mb-2">
           {t.home.acknowledgements.aiTransparencyBody2}{' '}
           <a
-            href={`${course.repoUrl}/blob/${course.defaultBranch}/${lang === 'en' ? 'TRANSLATION_GUIDE.md' : 'AUTHORING_GUIDE.md'}`}
+            href={`${course.repoUrl}/blob/${course.defaultBranch}/AUTHORING_GUIDE.md`}
             target="_blank"
             rel="noopener noreferrer"
             class="font-mono text-xs text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
           >
-            {lang === 'en' ? 'TRANSLATION_GUIDE.md' : 'AUTHORING_GUIDE.md'}
+            AUTHORING_GUIDE.md
           </a>
+          {lang === 'en' && (
+            <>
+              {' '}and{' '}
+              <a
+                href={`${course.repoUrl}/blob/${course.defaultBranch}/TRANSLATION_GUIDE.md`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-xs text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:underline"
+              >
+                TRANSLATION_GUIDE.md
+              </a>
+            </>
+          )}
           .
         </p>
         <p class="font-medium text-[var(--color-charcoal)] dark:text-[#eef1f3]">
@@ -437,7 +480,7 @@ const grouped = acts
           <p class="mb-3">
             {t.home.acknowledgements.thanksBody}
           </p>
-          <p class="text-xs font-sans text-[var(--color-muted)] leading-relaxed">
+          <p class="text-xs font-sans font-bold text-[var(--color-charcoal)] dark:text-[#eef1f3] leading-relaxed">
             {t.home.acknowledgements.thanksNote}
           </p>
         </div>

@@ -281,14 +281,14 @@ To introduce our running thread directly, the table below lists all **seven worl
 
 | Work (Language) | Full Input Prompt (Target Original Word in Parentheses) | Qwen3 (GPT-2) |
 |---|---|---:|
-| **DE: Kafka, *The Metamorphosis*** | `Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren …` (`Ungeziefer`) — *"As Gregor Samsa awoke one morning from uneasy dreams, he found himself transformed in his bed into a gigantic ..."* (*vermin*) | 33&nbsp;(42) |
-| **DE: Kafka, *The Trial*** | `Jemand mußte Josef K. verleumdet haben, denn ohne daß er etwas Böses getan hätte, wurde er eines Morgens …` (`verhaftet`) — *"Someone must have slandered Josef K., for without having done anything wrong, one morning he was ..."* (*arrested*) | 31&nbsp;(44) |
-| **DE: Goethe, *Faust I*** | `Habe nun, ach! Philosophie, Juristerei und Medizin, und leider auch …` (`Theologie`) — *"I have, alas, [studied] philosophy, jurisprudence, and medicine, and sadly also ..."* (*theology*) | 20&nbsp;(25) |
+| **DE: Kafka, *The Metamorphosis*** | `Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren …` (`Ungeziefer`) – *"As Gregor Samsa awoke one morning from uneasy dreams, he found himself transformed in his bed into a gigantic ..."* (*vermin*) | 33&nbsp;(42) |
+| **DE: Kafka, *The Trial*** | `Jemand mußte Josef K. verleumdet haben, denn ohne daß er etwas Böses getan hätte, wurde er eines Morgens …` (`verhaftet`) – *"Someone must have slandered Josef K., for without having done anything wrong, one morning he was ..."* (*arrested*) | 31&nbsp;(44) |
+| **DE: Goethe, *Faust I*** | `Habe nun, ach! Philosophie, Juristerei und Medizin, und leider auch …` (`Theologie`) – *"I have, alas, [studied] philosophy, jurisprudence, and medicine, and sadly also ..."* (*theology*) | 20&nbsp;(25) |
 | **EN: Shakespeare, *Hamlet*** | *"To be, or not to be, that is the ..."* (`question`) | 11&nbsp;(11) |
 | **EN: Dickens, *A Tale of Two Cities*** | *"It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of ..."* (`foolishness`) | 26&nbsp;(26) |
-| **ES: Cervantes, *Don Quixote*** | `En un lugar de la Mancha, de cuyo nombre no quiero …` (`acordarme`) — *"In a village of La Mancha, the name of which I have no desire to ..."* (*recall*) | 14&nbsp;(20) |
-| **ZH: *Three Kingdoms*** | `话说天下大势，分久必合，合久必…` (`分`) — *"The empire, long divided, must unite; long united, must ..."* (*divide*) | 13&nbsp;(30) |
-| **DE: Control Sentence (new)** | `Am ersten Tag im neuen Job war ich so nervös, daß ich aus Versehen meinen Kaffee über den …` (open!) — *"On my first day at the new job I was so nervous that I accidentally spilled my coffee over the ..."* | 23&nbsp;(34) |
+| **ES: Cervantes, *Don Quixote*** | `En un lugar de la Mancha, de cuyo nombre no quiero …` (`acordarme`) – *"In a village of La Mancha, the name of which I have no desire to ..."* (*recall*) | 14&nbsp;(20) |
+| **ZH: *Three Kingdoms*** | `话说天下大势，分久必合，合久必…` (`分`) – *"The empire, long divided, must unite; long united, must ..."* (*divide*) | 13&nbsp;(30) |
+| **DE: Control Sentence (new)** | `Am ersten Tag im neuen Job war ich so nervös, daß ich aus Versehen meinen Kaffee über den …` (open!) – *"On my first day at the new job I was so nervous that I accidentally spilled my coffee over the ..."* | 23&nbsp;(34) |
 
 ![Bar chart of token counts for all seven world-literature classics and the control sentence comparing GPT-2 and Qwen3](/figures/en/10-bpe-token-vergleich-klassiker.png)
 
@@ -984,7 +984,7 @@ The breakdown below documents for **every single one of our eight sentences** (w
 2. **EN: Charles Dickens, *A Tale of Two Cities* (1859):** *"It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of ..."* (Original: `foolishness`)
    - *Challenge:* A long parallel sentence with a double contrast (`best ↔ worst`, `wisdom ↔ foolishness`). A model without targeted long-range attention loses track of the matching antonym.
    - *Mechanics & measured result:* In **Layer 20, Head 9** (Figure 14, right), the final query token `' of'` places **96.1%** of its entire Self-Attention directly on the keyword **`' wisdom'`** six tokens earlier! Combined with FFN knowledge, the model predicts the subword **`' foolish'`** (`foolishness`) at **91.5%** (entropy 0.71 bits) and accurately continues with `foolishness, it was the epoch of`.
-3. **ZH: Luo Guanzhong, *Romance of the Three Kingdoms* (14th c.):** `话说天下大势，分久必合，合久必…` (Original: `分`, *"divide"*) — *"The empire, long divided, must unite; long united, must …"*
+3. **ZH: Luo Guanzhong, *Romance of the Three Kingdoms* (14th c.):** `话说天下大势，分久必合，合久必…` (Original: `分`, *"divide"*) – *"The empire, long divided, must unite; long united, must …"*
    - *Challenge:* **Not a single space**, non-Latin script, and a symmetric mirror pattern (`分久必合` $\leftrightarrow$ `合久必…` $\rightarrow$ `分`).
    - *Mechanics & measured result:* The older `GPT-2` tokenizer shatters the 15 characters into 30 raw byte tokens; `Qwen3` compresses them to just **13 tokens** (2.3× more compact) thanks to its multilingual BPE vocabulary. Internally, **Layer 7, Head 12** (Figure 14, left) focuses **92.5%** of the attention of the final character **`'必'`** squarely onto the mirror character **`'合'`**, and the output layer predicts the original character **`'分'` with 98.3% confidence** (entropy just **0.17 bits**)!
 4. **DE: Franz Kafka, *The Metamorphosis* (*Die Verwandlung*, 1915):** `Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren …` (Original: `Ungeziefer`, *"vermin"*)

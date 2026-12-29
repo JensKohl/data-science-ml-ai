@@ -1423,5 +1423,5 @@ A clean closing chord for the entire lecture series; the compact reference slide
 - **Free Deep-Dive Courses & Project Inspiration:**
   - [OpenAI Spinning Up in Deep RL](https://spinningup.openai.com/) (clear explanations & clean code for PPO, SAC, TD3).
   - [Hugging Face Deep RL Course](https://huggingface.co/learn/deep-rl-course/unit0/introduction) (interactive open-source course).
-  - [David Silver: Introduction to Reinforcement Learning (UCL)](https://davidstarsilver.wordpress.com/teaching/) & [Sutton & Barto (2nd ed., free PDF)](https://incompleteideas.net/book/the-book-2nd.html).
+  - [David Silver: Introduction to Reinforcement Learning (UCL)](https://davidstarsilver.wordpress.com/teaching/) & [Sutton & Barto (2nd ed., free PDF)](http://incompleteideas.net/book/the-book-2nd.html).
   - [Best-of ML Python (`github.com/lukasmasuch/best-of-ml-python`)](https://github.com/lukasmasuch/best-of-ml-python): curated collection of projects and libraries for your own work after the course.

@@ -830,6 +830,21 @@ if (checkLinks && auditedTargets.length > 0) {
         signal: AbortSignal.timeout(10000),
       });
       if (!res.ok && res.status !== 405 && res.status !== 403) {
+        // Publisher bot/CDN gateways (e.g., Nature/Springer) occasionally return 503 to headless
+        // HEAD requests after a valid doi.org 302 redirect. Verify the DOI itself resolves first.
+        if (url.startsWith('https://doi.org/') && res.status === 503) {
+          const doiCheck = await fetch(url, {
+            method: 'HEAD',
+            redirect: 'manual',
+            signal: AbortSignal.timeout(10000),
+          });
+          if (doiCheck.status >= 300 && doiCheck.status < 400 && doiCheck.headers.get('location')) {
+            warnings.push(
+              `[links] DOI resolves (${doiCheck.status} -> ${doiCheck.headers.get('location')}) but publisher returned 503 to automated HEAD: ${url}`
+            );
+            continue;
+          }
+        }
         errors.push(`[links] Unreachable (${res.status}): ${url}`);
       }
     } catch (e) {

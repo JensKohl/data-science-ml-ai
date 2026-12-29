@@ -1,10 +1,11 @@
 # Data Science, Machine Learning & Künstliche Intelligenz (`data-science-ml-ai`)
 
-> **English edition coming step by step:** This open 13-week course (webbook, 90-minute Slidev decks, interactive browser labs & Python notebooks) is currently published in German (`lectures/de/`) and will be translated into English chapter by chapter under `lectures/en/`. Feedback and contributions are welcome via [GitHub Discussions](https://github.com/JensKohl/data-science-ml-ai/discussions).
+> **English Edition (Beta — Human Review in Progress):** A complete English translation of all 13 lectures, the course wrap-up, appendices, Slidev decks, interactive browser labs, and notebooks is now live at [`/en/`](https://jenskohl.github.io/data-science-ml-ai/en/) (`lectures/en/`). The English edition is currently undergoing final review; the German edition at `/` (`lectures/de/`) remains the authoritative reference for now. Feedback and phrasing suggestions are welcome via [GitHub Issues](https://github.com/JensKohl/data-science-ml-ai/issues) or the 1-click feedback links at the bottom of every chapter.
 
 Offener, interdisziplinärer 13-Wochen-Kurs als **Webbook (ausführliches Vorlesungsskript)**, **interaktive 90-Minuten-Präsentationsfolien (Slidev, ohne PowerPoint oder Office)**, **interaktive Browser-Labore** und **reproduzierbare Python-Notebooks (`uv` + Google Colab)** aus einer einzigen Markdown-Quelle (**Single Source of Truth**).
 
-- **Webbook (GitHub Pages):** https://jenskohl.github.io/data-science-ml-ai/
+- **Webbook Deutsch (Referenzausgabe):** https://jenskohl.github.io/data-science-ml-ai/
+- **Webbook English (Beta — Review in Progress):** https://jenskohl.github.io/data-science-ml-ai/en/
 - **Repository:** https://github.com/JensKohl/data-science-ml-ai
 - **Glossar (DE ↔ EN):** [`glossary.md`](./glossary.md) · online unter `/glossar/`
 - **Open Source & Charity-Spende („Wall of Good“):** [`WALL_OF_GOOD.md`](./WALL_OF_GOOD.md) · online unter `/spenden/`
@@ -28,7 +29,7 @@ Die vollständigen Qualitäts-, Zitations-, Review- und Bauvorgaben sind in [`AU
 ## Projektstruktur
 
 - `AUTHORING_GUIDE.md`: Verbindlicher Master-Prompt und Qualitätsstandard (IEEE-Zitation, Zitat-Guardrails, 8-Metriken-Review-Schleife).
-- `lectures/de/`: **Single Source of Truth** (eine `.md`-Datei pro Vorlesung bzw. Anhang; spätere englische Ausgabe unter `lectures/en/`).
+- `lectures/de/` & `lectures/en/`: **Single Source of Truth** (eine `.md`-Datei pro Vorlesung bzw. Anhang; deutsche Referenzausgabe unter `lectures/de/`, vollständige englische Beta-Ausgabe im Review unter `lectures/en/`).
 - `assets/diagrams/` & `assets/figures/`: Gemeinsame Mermaid- (`.mmd`), Draw.io-SVG-Diagramme (`.drawio.svg`) und reproduzierbare Python-Grafiken (`assets/figures/src/*.py`).
 - `notebooks/`: Interaktive **Marimo**-Notebooks (`marimo/*.py`) sowie **Google-Colab-/`uv`-Notebooks** (`exercises/*.ipynb`, `solutions/*.ipynb`).
 - `examples/`: Eigenständige, lauffähige `uv`-Praxisprojekte (`wiki_research_agent/`, `tabular_autoresearch/`, `qwen3_lora_rlvr/`).

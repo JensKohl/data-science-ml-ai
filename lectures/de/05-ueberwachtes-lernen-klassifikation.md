@@ -1112,7 +1112,7 @@ Runder Abschluß: Von Fix/Hodges (1951), Cox (1958) und Boser/Guyon/Vapnik (1992
 
 ### Weitere geprüfte Links
 
-- **R2D3: Visuelle, scrollbare Einführung in Entscheidungsbäume (auf Deutsch):** [http://www.r2d3.us/visuelle-einfuehrung-ins-maschinelle-lernen-teil-1/](http://www.r2d3.us/visuelle-einfuehrung-ins-maschinelle-lernen-teil-1/)
+- **R2D3: Visuelle, scrollbare Einführung in Entscheidungsbäume (auf Deutsch):** [https://r2d3.us/visuelle-einfuehrung-ins-maschinelle-lernen-teil-1/](https://r2d3.us/visuelle-einfuehrung-ins-maschinelle-lernen-teil-1/)
 - **MLU-Explain (Amazon Machine Learning University): Interaktive Artikel zu Logistic Regression, Decision Trees & Random Forest:** [https://mlu-explain.github.io/](https://mlu-explain.github.io/)
 - **Offizielle `scikit-learn`-Dokumentation zu Ensembles & `HistGradientBoostingClassifier`:** [https://scikit-learn.org/stable/modules/ensemble.html](https://scikit-learn.org/stable/modules/ensemble.html)
 - **Originaldatensatz der Case Study (*EHR Dataset for Patient Treatment Classification*, CC BY 4.0):** [https://doi.org/10.17632/7kv3rctx7m.1](https://doi.org/10.17632/7kv3rctx7m.1)

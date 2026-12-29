@@ -30,6 +30,16 @@ export interface UIStrings {
     backToHome: string;
     langSwitchToOtherTitle: string;
     langSwitchComingSoonTitle: string;
+    betaBanner: {
+      badge: string;
+      title: string;
+      bodyPrefix: string;
+      feedbackLinkText: string;
+      bodySuffixHome: string;
+      bodySuffixChapter: string;
+      homeGermanLink: string;
+      chapterGermanLink: string;
+    };
   };
   home: {
     heroSummaryLead: string;
@@ -40,6 +50,7 @@ export interface UIStrings {
     openGlossary: string;
     openDonate: string;
     whatToExpect: string;
+    deSwitchToEnLink: string;
     enPreviewNotice: string;
     enSwitchToDeLink: string;
     cards: readonly {

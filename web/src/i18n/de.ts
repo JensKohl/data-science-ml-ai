@@ -33,6 +33,17 @@ export const de: UIStrings = {
     backToHome: 'Zur Startseite',
     langSwitchToOtherTitle: 'Zur englischen Version dieser Seite wechseln',
     langSwitchComingSoonTitle: 'Englische Version dieses Kapitels in Arbeit — englische Übersicht öffnen',
+    betaBanner: {
+      badge: 'Beta · Review läuft',
+      title: 'Englische Ausgabe (Beta — fachliches Review läuft)',
+      bodyPrefix:
+        'Diese vollständige englische Übersetzung befindet sich derzeit im abschließenden fachlichen Review. Maßgebliche Referenz bleibt vorerst die deutsche Ausgabe. Fehler oder Formulierungs-Hinweis entdeckt? Nutzen Sie gerne den',
+      feedbackLinkText: '1-Klick-GitHub-Feedback-Link',
+      bodySuffixHome: 'am Ende jedes Kapitels.',
+      bodySuffixChapter: 'am Ende dieser Seite.',
+      homeGermanLink: 'Maßgebliche deutsche Ausgabe öffnen',
+      chapterGermanLink: 'Passendes deutsches Kapitel lesen',
+    },
   },
   home: {
     heroSummaryLead: 'In',
@@ -44,8 +55,9 @@ export const de: UIStrings = {
     openGlossary: 'Glossar (DE ↔ EN)',
     openDonate: 'Open Source & Spenden',
     whatToExpect: 'Was Sie erwartet',
+    deSwitchToEnLink: 'English edition (Beta — full translation, human review in progress)',
     enPreviewNotice:
-      'Die englische Ausgabe entsteht derzeit Kapitel für Kapitel unter /en/. Bereits fertige Kapitel sind direkt verlinkt.',
+      'Die englische Ausgabe befindet sich als vollständige Beta-Übersetzung im fachlichen Review unter /en/.',
     enSwitchToDeLink: 'Vollständige deutsche Ausgabe öffnen',
     cards: [
       {

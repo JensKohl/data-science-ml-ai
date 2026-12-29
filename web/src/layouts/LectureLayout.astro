@@ -10,6 +10,7 @@ import Footer from '../components/Footer.astro';
 import { getActMeta, type Lang } from '../course.config';
 import {
   getStrings,
+  homeUrl,
   slidesUrl,
   type AlternateLink,
   type AnyLectureEntry,
@@ -43,6 +44,7 @@ const slidesHref =
     ? slidesUrl(base, lang, lecture.id)
     : undefined;
 const chapterKey = lecture.data.id;
+const germanCounterpartHref = alternateLink?.href || homeUrl(base, 'de');
 const chapterLabel =
   lecture.data.act === 5
     ? lecture.data.id === '★'
@@ -128,6 +130,32 @@ const chapterLabel =
               </button>
             </div>
           </div>
+
+          {lang === 'en' && (
+            <aside
+              role="note"
+              aria-label={t.common.betaBanner.title}
+              class="no-print mt-4 px-4 py-3 rounded-lg border border-[#b87c1a]/30 border-l-4 border-l-[#b87c1a] bg-[#b87c1a]/[0.05] dark:bg-[#b87c1a]/[0.10] dark:border-[#d4a04a]/30 dark:border-l-[#d4a04a] font-sans text-xs text-[var(--color-secondary)] dark:text-[#cfd5da] leading-relaxed"
+            >
+              <strong class="font-semibold text-[var(--color-charcoal)] dark:text-[#eef1f3]">
+                {t.common.betaBanner.title}:
+              </strong>{' '}
+              {t.common.betaBanner.bodyPrefix}{' '}
+              <a
+                href="#chapter-feedback"
+                class="font-medium underline text-[var(--color-terracotta-dark)] dark:text-[#7ab7d1] hover:opacity-80"
+              >
+                {t.common.betaBanner.feedbackLinkText}
+              </a>{' '}
+              {t.common.betaBanner.bodySuffixChapter}{' '}
+              <a
+                href={germanCounterpartHref}
+                class="inline-flex items-center gap-1 font-medium underline text-[var(--color-charcoal)] dark:text-[#eef1f3] hover:text-[var(--color-terracotta-dark)] dark:hover:text-[#7ab7d1]"
+              >
+                {t.common.betaBanner.chapterGermanLink} →
+              </a>
+            </aside>
+          )}
         </div>
 
         <article class="chapter-prose">

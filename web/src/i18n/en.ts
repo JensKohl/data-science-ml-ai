@@ -33,6 +33,17 @@ export const en: UIStrings = {
     backToHome: 'Back to Home',
     langSwitchToOtherTitle: 'Switch to the German version of this page',
     langSwitchComingSoonTitle: 'German edition available — switch to German',
+    betaBanner: {
+      badge: 'Beta · Review in Progress',
+      title: 'English Edition (Beta — Human Review in Progress)',
+      bodyPrefix:
+        'This complete English translation is currently undergoing final review. The German edition remains the authoritative reference for now. Spotted a phrasing issue or error? Please use the',
+      feedbackLinkText: '1-click GitHub feedback link',
+      bodySuffixHome: 'at the bottom of any chapter.',
+      bodySuffixChapter: 'at the bottom of the page.',
+      homeGermanLink: 'Open authoritative German edition',
+      chapterGermanLink: 'Read matching German chapter',
+    },
   },
   home: {
     heroSummaryLead: 'In',
@@ -44,19 +55,20 @@ export const en: UIStrings = {
     openGlossary: 'Glossary (EN ↔ DE)',
     openDonate: 'Open Source & Donate',
     whatToExpect: 'What to Expect',
+    deSwitchToEnLink: 'English edition (Beta — full translation, human review in progress)',
     enPreviewNotice:
-      'The English edition is being translated chapter by chapter. Completed chapters are linked directly below; all 13 lectures are already complete in the German edition.',
-    enSwitchToDeLink: 'Open complete German edition',
+      'The English edition is currently undergoing final review. All 13 lectures, course wrap-up, and appendices are available below; the German edition remains the authoritative reference for now.',
+    enSwitchToDeLink: 'Open authoritative German edition',
     cards: [
       {
         eyebrow: 'Intuition First',
-        title: 'Accessible Across Disciplines',
+        title: 'Designed for All Backgrounds',
         body: 'Built for students in business, psychology, social sciences, natural sciences, and engineering. Every chapter opens with real-world relevance and clear intuition before introducing formulas.',
       },
       {
         eyebrow: 'Optional Depth',
         title: 'Expandable Technical Deep Dives',
-        body: 'Each chapter includes clearly marked "Deep Dive (optional)" boxes alongside appendices on Python, math, time series, end-to-end case studies, and research frontiers for readers who want full mechanics.',
+        body: 'Each chapter includes clearly marked "Deep Dive (optional)" boxes alongside appendices on Python, math, time series, end-to-end case studies, and research frontiers for readers who want to go deeper.',
       },
       {
         eyebrow: 'Single Source',
@@ -70,8 +82,8 @@ export const en: UIStrings = {
       },
     ],
     charityBox: {
-      eyebrow: 'Open Source & Pay It Forward',
-      title: 'Learn for Free, Pass Something Good Forward',
+      eyebrow: 'Open Source & Giving Back',
+      title: 'Learn for Free, Pay It Forward',
       deLead:
         'This entire open textbook, including Slidev decks, interactive browser labs, code, and notebooks, is permanently free with no paywall or tracking under open licenses (CC BY-SA 4.0 & GPL-3.0-or-later). If this course helped you in your studies, at work, or elsewhere, consider making a small donation to a charitable organization of your choice.',
       enLead:
@@ -80,12 +92,12 @@ export const en: UIStrings = {
     },
     acknowledgements: {
       eyebrow: 'Transparency, Licenses & Credits',
-      title: 'Creation Transparency & Acknowledgements',
-      aiTransparencyHeading: 'Creation Transparency',
+      title: 'How This Course Was Created & Acknowledgments',
+      aiTransparencyHeading: 'Authoring & AI Transparency',
       aiTransparencyBody1:
         'The structure, examples, case studies, scope, and pedagogical progression of this course build on Jens Kohl’s own university lecture materials and notebooks developed over multiple semesters.',
       aiTransparencyBody2:
-        'The full single-source webbook elaboration, diagram drafts, interactive browser labs, code examples, and automated quality checks were created in tandem with Google Gemini following the fully open',
+        'The full single-source webbook elaboration, diagram drafts, interactive browser labs, code examples, and automated quality checks were created in tandem with Google Gemini following our fully open',
       aiTransparencyBody3:
         'Conception, direction, primary-source and metric verification, critical review, and full academic responsibility rest solely with Jens Kohl.',
       designHeading: 'Design, Tooling & Licenses',
