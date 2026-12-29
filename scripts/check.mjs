@@ -100,6 +100,7 @@ function stripNonProse(text) {
   return text
     .replace(/```[\s\S]*?```/g, '')
     .replace(/`[^`\n]+`/g, '')
+    .replace(/<code\b[^>]*>[\s\S]*?<\/code>/gi, '')
     .replace(/https?:\/\/[^\s)>\]]+/g, '')
     .replace(/\$\$[\s\S]*?\$\$/g, '')
     .replace(/\$[^$\n]+\$/g, '');
@@ -152,8 +153,8 @@ function extractDecimalMetrics(content) {
     .replace(/&nbsp;/g, ' ')
     // Normalize German compound percentages ("88,7-%-Baseline" -> "88,7%-Baseline")
     .replace(/(\d)-%(?=-)/g, '$1%')
-    // Normalize German percentage-point abbreviation ("7,8 %-Pkt." -> "7,8 pp")
-    .replace(/\s*%-Pkt\.?/g, ' pp')
+    // Normalize German percentage-point abbreviations ("7,8 %-Pkt." / "2,3 %-Punkte" -> "7,8 pp")
+    .replace(/\s*%(?:-Pkt\.?|-Punkte?)/g, ' pp')
     // Normalize LaTeX thousands/decimal braces like 4{,}010{,}000 or 0{,}958
     .replace(/\{,\}/g, ',');
   const hits = cleaned.match(/\b\d+(?:[.,]\d+)+(?:\s*%)?/g) || [];
@@ -571,7 +572,7 @@ for (const lang of langsToAudit) {
           warnings.push(`${tag} References non-/en/ diagram image: ${p}`);
         } else if (
           p.startsWith('/figures/') &&
-          !/(?:-orig-|blueprint|style-transfer|fresenius-logo|malaria-zellraster-original|\.(?:jpg|jpeg|gif|mp4)$)/i.test(p)
+          !/(?:-orig-|blueprint|style-transfer|fresenius-logo|\.(?:jpg|jpeg|gif|mp4)$)/i.test(p)
         ) {
           warnings.push(`${tag} References non-/en/ generated figure: ${p} (use /figures/en/... for labeled charts).`);
         }
