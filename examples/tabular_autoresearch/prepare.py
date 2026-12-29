@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
 """
-SCHREIBGESCHUETZTER EVALUATOR (`prepare.py`): Vorlesung 12: Tabular AutoResearch.
+READ-ONLY EVALUATOR (`prepare.py`): Lecture 12: Tabular AutoResearch.
 
-Analog zu Andrej Karpathys `prepare.py` darf diese Datei waehrend der
-Forschungsschleife NICHT veraendert werden. Sie garantiert:
-  1. Laden & Caching des offiziellen UCI-Datensatzes
-     "Default of Credit Card Clients" (Yeh & Lien 2009, 30.000 Kunden, CC BY 4.0,
+Analogous to Andrej Karpathy's `prepare.py`, this file must NOT be edited
+during the research loop. It guarantees:
+  1. Loading & caching of the official UCI dataset
+     "Default of Credit Card Clients" (Yeh & Lien 2009, 30,000 clients, CC BY 4.0,
      DOI: 10.24432/C55S3H).
-  2. Deterministischen, stratifizierten 60 / 20 / 20-Split:
-       - Train:             18.000 Kunden (sichtbar fuer train.py)
-       - Validation:         6.000 Kunden (nur X_val sichtbar; Score ueber evaluate_validation)
-       - Hidden Test Vault:  6.000 Kunden (waehrend der Schleife komplett gesperrt!)
-  3. Unveraenderliche asymmetrische Kostenmetrik (FN = 5 * FP) + PR-AUC.
+  2. Deterministic, stratified 60 / 20 / 20 split:
+       - Train:             18,000 clients (visible to train.py)
+       - Validation:         6,000 clients (only X_val visible; scored via evaluate_validation)
+       - Hidden Test Vault:  6,000 clients (completely locked during the loop!)
+  3. Immutable asymmetric cost metric (FN = 5 * FP) + PR-AUC.
 
-Verwendung:
-  uv run prepare.py --info                # Zeigt Datensatz- & Split-Statistiken
-  uv run prepare.py --unlock-test-vault   # Einmalige Endpruefung von train.py auf dem Test-Tresor
+Usage:
+  uv run prepare.py --info                # Show dataset & split statistics
+  uv run prepare.py --unlock-test-vault   # One-time final check of train.py on the test vault
 
-Lizenz (Code): GPL-3.0-or-later
+License (code): GPL-3.0-or-later
 """
 from __future__ import annotations
 
@@ -81,13 +81,13 @@ LOCAL_CACHE_PATH = HERE / "data" / "default_credit_card.csv"
 
 
 def _resolve_csv_path() -> Path:
-    """Nutzt vorhandenen Kurs-Datensatz oder laedt ihn einmalig offiziell von UCI."""
+    """Uses the existing course dataset or downloads it once from the official UCI mirror."""
     if REPO_DATA_PATH.exists():
         return REPO_DATA_PATH
     if LOCAL_CACHE_PATH.exists():
         return LOCAL_CACHE_PATH
     LOCAL_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    print(f"[prepare] Lade UCI Default of Credit Card Clients ({DATASET_LICENSE}) von {UCI_CSV_URL} ...")
+    print(f"[prepare] Downloading UCI Default of Credit Card Clients ({DATASET_LICENSE}) from {UCI_CSV_URL} ...")
     urllib.request.urlretrieve(UCI_CSV_URL, LOCAL_CACHE_PATH)
     return LOCAL_CACHE_PATH
 
@@ -107,7 +107,7 @@ def _load_clean_dataframe() -> tuple[pd.DataFrame, np.ndarray]:
 def _get_splits() -> tuple[
     pd.DataFrame, np.ndarray, pd.DataFrame, np.ndarray, pd.DataFrame, np.ndarray
 ]:
-    """Deterministischer, stratifizierter 60 / 20 / 20-Split (Train / Val / Hidden Test Vault)."""
+    """Deterministic, stratified 60 / 20 / 20 split (Train / Val / Hidden Test Vault)."""
     X, y = _load_clean_dataframe()
     X_train_val, X_test, y_train_val, y_test = train_test_split(
         X, y, test_size=0.20, random_state=SPLIT_SEED, stratify=y
@@ -127,28 +127,28 @@ def _get_splits() -> tuple[
 
 def load_train_val() -> tuple[pd.DataFrame, np.ndarray, pd.DataFrame]:
     """
-    Oeffentliche Schnittstelle fuer `train.py`.
+    Public interface for `train.py`.
 
-    Gibt absichtlich NUR `(X_train, y_train, X_val)` zurueck:
-    `y_val` bleibt gekapselt in `evaluate_validation()`, und der
-    `Hidden Test Vault` ist ueber diese Funktion ueberhaupt nicht erreichbar!
+    Intentionally returns ONLY `(X_train, y_train, X_val)`:
+    `y_val` stays encapsulated inside `evaluate_validation()`, and the
+    `Hidden Test Vault` is completely unreachable through this function!
     """
     X_train, y_train, X_val, _, _, _ = _get_splits()
     return X_train, y_train, X_val
 
 
 def estimate_model_size_kb(model_obj) -> float:
-    """Misst die serialisierte Modellgroesse in Kilobyte (Pickle-Groesse im Speicher)."""
+    """Measures serialized model size in kilobytes (in-memory pickle size)."""
     return round(len(pickle.dumps(model_obj, protocol=pickle.HIGHEST_PROTOCOL)) / 1024.0, 1)
 
 
 def evaluate_predictions(
     y_true: np.ndarray, y_proba: np.ndarray, threshold: float = 0.5
 ) -> dict[str, float | int]:
-    """Unveraenderliche Kosten- und Ranking-Bewertung (FN = 5 * FP + PR-AUC)."""
+    """Immutable cost and ranking evaluation (FN = 5 * FP + PR-AUC)."""
     probs = np.clip(np.asarray(y_proba, dtype=float), 0.0, 1.0)
     if probs.shape != y_true.shape:
-        raise ValueError(f"Form stimmt nicht: erwartet {y_true.shape}, erhalten {probs.shape}")
+        raise ValueError(f"Shape mismatch: expected {y_true.shape}, got {probs.shape}")
     y_pred = (probs >= float(threshold)).astype(int)
     tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()
     total_cost = COST_FN * fn + COST_FP * fp
@@ -176,16 +176,16 @@ def evaluate_predictions(
 
 
 def evaluate_validation(y_proba_val: np.ndarray, threshold: float = 0.5) -> dict[str, float | int]:
-    """Offizieller Validierungs-Check, den `train.py` am Ende jedes Laufs aufruft."""
+    """Official validation check called by `train.py` at the end of every run."""
     _, _, _, y_val, _, _ = _get_splits()
     return evaluate_predictions(y_val, y_proba_val, threshold=threshold)
 
 
 def evaluate_on_hidden_test_vault(fit_and_predict_fn) -> dict[str, dict[str, float | int]]:
     """
-    ENTSPRICHT DEM EINMALIGEN OEFFNEN DES TEST-TRESORS AM ENDE DER SITZUNG.
-    Trainiert `fit_and_predict_fn` auf `Train` und prueft exakt einmal auf `Val`
-    und auf dem bislang gesperrten `Hidden Test Vault`.
+    CORRESPONDS TO THE ONE-TIME UNLOCK OF THE HIDDEN TEST VAULT AT SESSION END.
+    Trains `fit_and_predict_fn` on `Train` and evaluates exactly once on `Val`
+    and on the previously locked `Hidden Test Vault`.
     """
     X_train, y_train, X_val, y_val, X_test, y_test = _get_splits()
     t0 = time.perf_counter()
@@ -203,24 +203,24 @@ def evaluate_on_hidden_test_vault(fit_and_predict_fn) -> dict[str, dict[str, flo
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Schreibgeschuetzter Evaluator fuer Tabular AutoResearch (UCI Credit Default)"
+        description="Read-only evaluator for Tabular AutoResearch (UCI Credit Default)"
     )
-    parser.add_argument("--info", action="store_true", help="Zeigt Datensatz- & Split-Uebersicht")
+    parser.add_argument("--info", action="store_true", help="Show dataset & split overview")
     parser.add_argument(
         "--unlock-test-vault",
         action="store_true",
-        help="Einmalige Endpruefung von train.fit_and_predict auf dem Hidden Test Vault",
+        help="One-time final check of train.fit_and_predict on the Hidden Test Vault",
     )
     args = parser.parse_args()
 
     X_train, y_train, X_val, y_val, X_test, y_test = _get_splits()
     if args.info or not args.unlock_test_vault:
         print("=== UCI Default of Credit Card Clients (CC BY 4.0, DOI 10.24432/C55S3H) ===")
-        print(f"Gesamt: {len(y_train) + len(y_val) + len(y_test):,} Kunden | {X_train.shape[1]} Merkmale")
-        print(f"  Train:             {len(y_train):6,} Kunden | Ausfallquote = {y_train.mean():.2%}")
-        print(f"  Validation:        {len(y_val):6,} Kunden | Ausfallquote = {y_val.mean():.2%}")
-        print(f"  Hidden Test Vault: {len(y_test):6,} Kunden | Ausfallquote = {y_test.mean():.2%} [GESPERRT]")
-        print(f"Kostenmetrik: FN = {COST_FN:.0f} x FP (theoretische Kostenschwelle tau* = {THEORETICAL_TAU:.4f})")
+        print(f"Total: {len(y_train) + len(y_val) + len(y_test):,} clients | {X_train.shape[1]} features")
+        print(f"  Train:             {len(y_train):6,} clients | default rate = {y_train.mean():.2%}")
+        print(f"  Validation:        {len(y_val):6,} clients | default rate = {y_val.mean():.2%}")
+        print(f"  Hidden Test Vault: {len(y_test):6,} clients | default rate = {y_test.mean():.2%} [LOCKED]")
+        print(f"Cost metric: FN = {COST_FN:.0f} x FP (theoretical cost threshold tau* = {THEORETICAL_TAU:.4f})")
 
     if args.unlock_test_vault:
         train_mod = importlib.import_module("train")
@@ -228,7 +228,7 @@ def main() -> None:
         v = res["val"]
         t = res["hidden_test_vault"]
         gap = round(float(t["cost_per_client"]) - float(v["cost_per_client"]), 5)
-        print("\n=== HIDDEN TEST VAULT ENTSPERRT (Einmalige Endpruefung von train.py) ===")
+        print("\n=== HIDDEN TEST VAULT UNLOCKED (One-Time Final Check of train.py) ===")
         print(
             f"Validation (N={v['n']}):        val_cost={v['cost_per_client']:.5f} | "
             f"PR-AUC={v['pr_auc']:.4f} | ROC-AUC={v['roc_auc']:.4f} | "
@@ -239,7 +239,7 @@ def main() -> None:
             f"PR-AUC={t['pr_auc']:.4f} | ROC-AUC={t['roc_auc']:.4f} | "
             f"tau={t['threshold']:.4f} | FN={t['fn']} | FP={t['fp']}"
         )
-        print(f"Generalisierungs-Luecke (test_cost - val_cost): {gap:+.5f} (Laufzeit: {res['elapsed_s']}s)")
+        print(f"Generalization gap (test_cost - val_cost): {gap:+.5f} (elapsed: {res['elapsed_s']}s)")
 
 
 if __name__ == "__main__":

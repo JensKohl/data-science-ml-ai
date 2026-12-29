@@ -1,12 +1,12 @@
 """
-verifier.py -- Isolierter Literatur- & Quellen-Pruef-Subagent (Antwort auf Mata v. Avianca).
+verifier.py: Isolated literature & citation verification sub-agent (response to Mata v. Avianca).
 
-Bauprinzip:
-  1. Startet mit LEEREM Gedaechtnis (sieht nicht den langen Hauptdialog).
-  2. Hat ausschliesslich LESERECHTE (Least Privilege: read_file, list_files, search_wiki,
-     optional verify_doi_openalex -- darf NICHT in wiki/ oder raw/ schreiben!).
-  3. Kombiniert deterministische Code-Checks (existieren genannte raw/-Pfade und [[Wikilinks]]?)
-     mit einer fachlichen Quellenpruefung durch das LLM.
+Design principles:
+  1. Starts with EMPTY memory (does not see the long main conversation).
+  2. Has READ-ONLY permissions (Least Privilege: read_file, list_files, search_wiki,
+     optional verify_doi_openalex; cannot write to wiki/ or raw/!).
+  3. Combines deterministic code checks (do cited raw/ paths and [[Wikilinks]] exist?)
+     with a substantive LLM source audit.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ Regeln:
 
 
 def deterministic_citation_audit(report_text: str, base_dir: Path | None = None) -> dict[str, Any]:
-    """Deterministischer Code-Check (0 Tokens): prueft alle raw/-Pfade, [[Wikilinks]] und DOIs."""
+    """Deterministic code check (0 tokens): verifies all raw/ paths, [[Wikilinks]], and DOIs."""
     root = base_dir or tools.BASE_DIR
     raw_refs = sorted(set(re.findall(r"raw/[A-Za-z0-9_.\-/]+\.md", report_text)))
     wiki_links = sorted(set(re.findall(r"\[\[([^\]]+)\]\]", report_text)))
@@ -67,7 +67,7 @@ def deterministic_citation_audit(report_text: str, base_dir: Path | None = None)
 
 
 def _mock_verifier_llm(messages: list[dict[str, Any]], _schemas: Any) -> dict[str, Any]:
-    """Realistischer Offline-Mock fuer den Verifier-Subagenten (demonstriert Mata-v.-Avianca-Check)."""
+    """Realistic offline mock for the verifier sub-agent (demonstrates the Mata v. Avianca check)."""
     user_text = messages[1]["content"] if len(messages) > 1 else ""
     step = sum(1 for m in messages if m["role"] == "tool")
     if step == 0:
@@ -131,7 +131,7 @@ def _mock_verifier_llm(messages: list[dict[str, Any]], _schemas: Any) -> dict[st
 
 
 def verify_report(report_text: str, max_steps: int = 6, trace_cb: Any = None) -> dict[str, Any]:
-    """Startet den isolierten Pruef-Subagenten mit frischem Gedaechtnis und reinen Leserechten."""
+    """Launches the isolated verifier sub-agent with fresh memory and read-only permissions."""
     det = deterministic_citation_audit(report_text)
     messages: list[dict[str, Any]] = [
         {"role": "system", "content": VERIFIER_SYSTEM_PROMPT},

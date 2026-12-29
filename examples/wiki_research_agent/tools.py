@@ -1,7 +1,7 @@
 """
-tools.py -- Werkzeuge fuer Recherche (OpenAlex, arXiv, Wikipedia, Web),
-Karpathys AGENTS.md-Wiki (raw/ unveraenderlich, wiki/ pflegbar) und Guardrails.
-0 externe Abhaengigkeiten (reine Python-Standardbibliothek).
+tools.py: Tools for academic research (OpenAlex, arXiv, Wikipedia, web),
+Karpathy's AGENTS.md wiki (raw/ immutable, wiki/ editable), and guardrails.
+0 external dependencies (Python standard library only).
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ REGISTRY: dict[str, dict[str, Any]] = {}
 
 
 def tool(description: str, properties: dict[str, Any], required: list[str] | None = None) -> Callable:
-    """Registriert eine normale Python-Funktion als LLM-Tool mit JSON-Schema."""
+    """Registers a standard Python function as an LLM tool with a JSON schema."""
 
     def decorator(fn: Callable) -> Callable:
         REGISTRY[fn.__name__] = {
@@ -59,7 +59,7 @@ def get_schemas(allowed: list[str] | None = None) -> list[dict[str, Any]]:
 
 
 def safe_path(rel_path: str, allowed_roots: tuple[str, ...] = ("raw", "wiki")) -> Path:
-    """Sandbox: verhindert Pfadausbrueche (../) und schuetzt das restliche System."""
+    """Sandbox: prevents path traversal (../) and protects the rest of the filesystem."""
     clean = rel_path.lstrip("/").replace("\\", "/")
     first = clean.split("/", 1)[0]
     if first not in allowed_roots:
@@ -72,7 +72,7 @@ def safe_path(rel_path: str, allowed_roots: tuple[str, ...] = ("raw", "wiki")) -
 
 
 def mark_untrusted(text: str, source: str) -> str:
-    """Kapselt externe Web-Inhalte als reine Daten und warnt vor Prompt Injection."""
+    """Wraps external web content as untrusted data and warns about prompt injection."""
     lower = text.lower()
     warn = ""
     if any(re.search(pat, lower) for pat in INJECTION_PATTERNS):
@@ -92,7 +92,7 @@ def _http_get_text(url: str, timeout: int = 20) -> str:
         return resp.read().decode("utf-8", errors="replace")
 
 
-# --- 1) Kostenlose wissenschaftliche Online-Recherche (ohne Search-API-Key) ---
+# --- 1) Free online academic research (no search API key required) ---
 
 
 @tool(
@@ -183,7 +183,7 @@ def verify_doi_openalex(doi: str) -> str:
         return f"NICHT VERIFIZIERT: DOI '{clean_doi}' konnte bei OpenAlex nicht bestaetigt werden ({e})."
 
 
-# --- 2) Karpathy-Wiki-Dateiwerkzeuge (raw/ unveraenderlich, wiki/ editierbar) ---
+# --- 2) Karpathy wiki file tools (raw/ immutable, wiki/ editable) ---
 
 
 @tool(
@@ -331,7 +331,7 @@ def check_wiki_graph() -> str:
 
 
 def run_tool(name: str, arguments: dict[str, Any], allowed: list[str] | None = None) -> str:
-    """Fuehrt ein Tool aus; prueft Least-Privilege-Erlaubnis und faengt Fehler fuer Self-Correction ab."""
+    """Executes a tool, enforces least-privilege permissions, and catches errors for self-correction."""
     if allowed is not None and name not in allowed:
         return f"FEHLER: Tool '{name}' ist fuer diesen Agenten nicht freigegeben (Least Privilege)."
     if name not in REGISTRY:

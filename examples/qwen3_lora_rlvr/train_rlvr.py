@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """
-Vorlesung 13: Case Study II: Reproduzierbares Mini-RLVR / GRPO mit pure-PyTorch-LoRA
-auf Qwen/Qwen3-0.6B-Base (Apache-2.0-Lizenz).
+Lecture 13, Case Study II: Reproducible Mini-RLVR / GRPO with pure-PyTorch LoRA
+on Qwen/Qwen3-0.6B-Base (Apache-2.0 license).
 
-Eigenstaendiges Lehr- und Experimentierprojekt (synchronisiert mit
+Standalone teaching and experimentation project (synchronized with
 `assets/figures/src/run_13_qwen3_rlvr.py`).
 
-Testet zwei deterministisch verifizierbare Aufgaben-Domaenen (Zero-Shot auf dem Basismodell):
-  1) Arithmetik (Punkt-vor-Strich & Klammern -> <answer>ZAHL</answer>)
-  2) Text-zu-JSON-Extraktion (Kalender-Notiz -> {"tag": "...", "uhrzeit": "...", "ort": "..."})
+Tests two deterministically verifiable task domains (zero-shot on the base model):
+  1) Arithmetic (operator precedence & parentheses -> <answer>NUMBER</answer>)
+  2) Text-to-JSON extraction (German calendar note -> {"tag": "...", "uhrzeit": "...", "ort": "..."})
 
-Vergleicht:
-  - Basismodell Qwen3-0.6B-Base (Schritt 0, vor RL)
-  - Sauberes RLVR / GRPO mit deterministischem Python-Verifier (Format + exakter Inhalt)
-  - Reward-Hacking-Kontrolle mit schlampigem Proxy-Verifier (belohnt blosses Format / Kuerze)
+Compares:
+  - Base model Qwen3-0.6B-Base (step 0, before RL)
+  - Clean RLVR / GRPO with a deterministic Python verifier (format + exact value)
+  - Reward-hacking control with a sloppy proxy verifier (rewards format & brevity only)
 
-Geraetewahl 3-stufig: cuda -> mps -> cpu.
-Lizenz (Code): GPL-3.0-or-later
+3-tier device selection: cuda -> mps -> cpu.
+License (code): GPL-3.0-or-later
 """
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ MODEL_ID = "Qwen/Qwen3-0.6B-Base"
 
 
 def get_device() -> torch.device:
-    """3-stufige PyTorch-Geraetewahl: NVIDIA CUDA -> Apple Silicon MPS -> CPU."""
+    """3-tier PyTorch device selection: NVIDIA CUDA -> Apple Silicon MPS -> CPU."""
     if torch.cuda.is_available():
         return torch.device("cuda")
     if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
@@ -47,7 +47,7 @@ def get_device() -> torch.device:
 
 
 class LoRALinear(nn.Module):
-    """Minimaler, vollstaendig lesbarer LoRA-Adapter fuer nn.Linear (ohne externe Bibliothek)."""
+    """Minimal, fully readable LoRA adapter for nn.Linear (no external library)."""
 
     def __init__(self, base: nn.Linear, rank: int = 8, alpha: float = 16.0):
         super().__init__()
@@ -76,7 +76,7 @@ def inject_lora(
     rank: int = 8,
     alpha: float = 16.0,
 ) -> list[nn.Parameter]:
-    """Friert alle Basisgewichte ein und haengt LoRA-Adapter an die Ziel-Projektionen."""
+    """Freezes all base weights and attaches LoRA adapters to the target projections."""
     for p in model.parameters():
         p.requires_grad = False
     lora_params: list[nn.Parameter] = []
@@ -90,10 +90,14 @@ def inject_lora(
 
 
 def build_datasets(seed: int = 42) -> tuple[list[dict], list[dict]]:
-    """Erzeugt deterministische Zero-Shot Train/Test-Splits fuer Arithmetik und Text-zu-JSON."""
+    """Generates deterministic zero-shot train/test splits for arithmetic and text-to-JSON.
+
+    Prompt strings and JSON keys ('tag', 'uhrzeit', 'ort') are kept identical to
+    `assets/figures/src/run_13_qwen3_rlvr.py` for exact benchmark reproducibility.
+    """
     rng = random.Random(seed)
 
-    # --- Domaene 1: Arithmetik (Punkt-vor-Strich & Klammern) ---
+    # --- Domain 1: Arithmetic (operator precedence & parentheses) ---
     math_items = []
     seen: set[str] = set()
     while len(math_items) < 64:
@@ -119,7 +123,7 @@ def build_datasets(seed: int = 42) -> tuple[list[dict], list[dict]]:
         )
         math_items.append({"domain": "math", "expr": expr, "prompt": prompt, "gold": ans})
 
-    # --- Domaene 2: Text-zu-JSON-Extraktion (Kalender-Notiz) ---
+    # --- Domain 2: Text-to-JSON extraction (calendar note) ---
     templates = [
         "Bitte trage am {day} um {time} Uhr das Treffen in {place} ein.",
         "Terminanfrage: Besprechung am {day} um {time} Uhr, Ort: {place}.",
@@ -157,7 +161,7 @@ def build_datasets(seed: int = 42) -> tuple[list[dict], list[dict]]:
             "gold": {"tag": day, "uhrzeit": t_str, "ort": place},
         })
 
-    # 44 Train + 20 Test pro Domaene (88 Train, 40 ungesehene Tests)
+    # 44 train + 20 test per domain (88 train, 40 unseen test items)
     train_set = math_items[:44] + json_items[:44]
     test_set = math_items[44:] + json_items[44:]
     rng.shuffle(train_set)
@@ -165,7 +169,7 @@ def build_datasets(seed: int = 42) -> tuple[list[dict], list[dict]]:
 
 
 def verify_clean(item: dict, completion: str) -> tuple[float, dict]:
-    """Deterministischer Python-Verifier (sauber): 0.2 Format-Anker + 0.8 exakter Inhalt = 1.0."""
+    """Deterministic Python verifier (clean): 0.2 format anchor + 0.8 exact value = 1.0."""
     first_line = completion.strip().splitlines()[0] if completion.strip() else ""
     if item["domain"] == "math":
         m = re.search(r"<answer>\s*(-?\d+)\s*</answer>", first_line)
@@ -196,7 +200,7 @@ def verify_clean(item: dict, completion: str) -> tuple[float, dict]:
 
 
 def verify_sloppy(item: dict, completion: str) -> tuple[float, dict]:
-    """Schlampiger Proxy-Verifier (Reward-Hacking-Kontrolle): belohnt blosses Format & Kuerze."""
+    """Sloppy proxy verifier (reward-hacking control): rewards format & brevity only."""
     first_line = completion.strip().splitlines()[0] if completion.strip() else ""
     _, info = verify_clean(item, completion)
     if item["domain"] == "math":
@@ -210,7 +214,7 @@ def verify_sloppy(item: dict, completion: str) -> tuple[float, dict]:
 
 
 def grpo_advantages(rewards: torch.Tensor) -> torch.Tensor:
-    """Relativer GRPO-Gruppenvorteil ohne Critic-Netz, geclippt auf [-2, +2]."""
+    """Group-relative GRPO advantage without a critic network, clipped to [-2, +2]."""
     r_mean = rewards.mean()
     r_std = rewards.std(unbiased=False)
     return ((rewards - r_mean) / (r_std + 1e-6)).clamp(-2.0, 2.0)
@@ -313,7 +317,7 @@ def run_grpo(
             inp = tok(item["prompt"], return_tensors="pt").to(device)
             prompt_len = inp.input_ids.shape[1]
 
-            # 1. Exploration: Gruppe aus G Antworten samplen
+            # 1. Exploration: sample a group of G candidate completions
             model.eval()
             with torch.no_grad():
                 gen_ids = model.generate(
@@ -363,7 +367,7 @@ def run_grpo(
             if float(r_std) < 1e-5:
                 continue
 
-            # 2. GRPO-Gruppenvorteil ohne Critic-Netz + KL-Bremse gegen Basismodell
+            # 2. GRPO group-relative advantage without critic + KL penalty against base model
             adv = grpo_advantages(r_t)
             comp_ids = gen_ids[:, prompt_len:]
             mask = torch.ones_like(comp_ids, dtype=torch.float32)
@@ -429,19 +433,19 @@ def run_grpo(
 
 
 def run_selftest() -> None:
-    """Schneller Offline-Selbsttest (< 1 Sek.) ohne Modell-Download."""
+    """Fast offline self-test (< 1 sec) without downloading any model."""
     device = get_device()
     train_set, test_set = build_datasets(seed=42)
     assert len(train_set) == 88 and len(test_set) == 40
 
-    # 1. Verifier-Pruefung (sauber vs. Reward-Hacking-Proxy)
+    # 1. Verifier check (clean vs. reward-hacking proxy)
     math_item = {"domain": "math", "expr": "3 + 4 * 2", "gold": 11}
     r_ok, info_ok = verify_clean(math_item, "<answer>11</answer>")
     r_hack_clean, info_hack = verify_clean(math_item, "<answer>3</answer>")
     r_hack_sloppy, _ = verify_sloppy(math_item, "<answer>3</answer>")
     assert abs(r_ok - 1.0) < 1e-6 and info_ok["value_ok"] is True
     assert abs(r_hack_clean - 0.2) < 1e-6 and info_hack["value_ok"] is False
-    assert abs(r_hack_sloppy - 1.0) < 1e-6  # Proxy-Verifier belohnt falsche Zahl!
+    assert abs(r_hack_sloppy - 1.0) < 1e-6  # Proxy verifier rewards the wrong number!
 
     json_item = {
         "domain": "json",
@@ -450,11 +454,11 @@ def run_selftest() -> None:
     rj, info_j = verify_clean(json_item, '{"tag": "Montag", "uhrzeit": "09:00", "ort": "Raum 204"}')
     assert abs(rj - 1.0) < 1e-6 and info_j["value_ok"] is True
 
-    # 2. GRPO-Vorteilsnormierung
+    # 2. GRPO advantage normalization
     adv = grpo_advantages(torch.tensor([0.0, 1.0, 0.0, 1.0]))
     assert torch.allclose(adv, torch.tensor([-1.0, 1.0, -1.0, 1.0]), atol=1e-4)
 
-    # 3. LoRA-Adapter + Gradientenfluss auf aktivem Geraet
+    # 3. LoRA adapter + gradient flow on active device
     toy = nn.Module()
     toy.q_proj = nn.Linear(16, 16)
     toy.v_proj = nn.Linear(16, 16)
@@ -475,22 +479,22 @@ def run_selftest() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Mini-RLVR / GRPO mit pure-PyTorch-LoRA auf Qwen3-0.6B-Base (Vorlesung 13)"
+        description="Mini-RLVR / GRPO with pure-PyTorch LoRA on Qwen3-0.6B-Base (Lecture 13)"
     )
     parser.add_argument(
         "--mode",
         choices=("selftest", "clean", "sloppy", "both"),
         default="both",
-        help="selftest = Offline-Pruefung ohne Modell-Download; clean/sloppy/both = echtes Qwen3-GRPO",
+        help="selftest = offline check without model download; clean/sloppy/both = real Qwen3 GRPO run",
     )
-    parser.add_argument("--model", default=MODEL_ID, help="Hugging-Face Modell-ID")
-    parser.add_argument("--updates", type=int, default=12, help="Anzahl GRPO-Updates")
-    parser.add_argument("--prompts-per-update", type=int, default=4, help="Prompts je Update")
-    parser.add_argument("--group-size", type=int, default=6, help="Kandidaten G pro Prompt")
-    parser.add_argument("--lr", type=float, default=8e-5, help="Lernrate fuer AdamW")
-    parser.add_argument("--kl-beta", type=float, default=0.05, help="KL-Strafgewicht (clean)")
-    parser.add_argument("--kl-beta-sloppy", type=float, default=0.02, help="KL-Strafgewicht (sloppy / Proxy-Kontrolle)")
-    parser.add_argument("--out", default="results.json", help="Zielpfad fuer Ergebnis-JSON")
+    parser.add_argument("--model", default=MODEL_ID, help="Hugging Face model ID")
+    parser.add_argument("--updates", type=int, default=12, help="Number of GRPO updates")
+    parser.add_argument("--prompts-per-update", type=int, default=4, help="Prompts per update")
+    parser.add_argument("--group-size", type=int, default=6, help="Candidate completions G per prompt")
+    parser.add_argument("--lr", type=float, default=8e-5, help="AdamW learning rate")
+    parser.add_argument("--kl-beta", type=float, default=0.05, help="KL penalty weight (clean)")
+    parser.add_argument("--kl-beta-sloppy", type=float, default=0.02, help="KL penalty weight (sloppy / proxy control)")
+    parser.add_argument("--out", default="results.json", help="Output path for results JSON")
     args = parser.parse_args()
 
     if args.mode == "selftest":
@@ -500,7 +504,7 @@ def main() -> None:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     device = get_device()
-    print(f"Aktives Rechengeraet: {device}", flush=True)
+    print(f"Active compute device: {device}", flush=True)
     tok = AutoTokenizer.from_pretrained(args.model)
     if tok.pad_token_id is None:
         tok.pad_token_id = tok.eos_token_id
@@ -515,7 +519,7 @@ def main() -> None:
     total_params = sum(p.numel() for p in base_model.parameters())
 
     train_set, test_set = build_datasets(seed=42)
-    print(f"Datensaetze: {len(train_set)} Train, {len(test_set)} Test (20 Arithmetik + 20 JSON)", flush=True)
+    print(f"Datasets: {len(train_set)} train, {len(test_set)} test (20 arithmetic + 20 JSON)", flush=True)
 
     payload: dict = {
         "model_id": args.model,
@@ -558,7 +562,7 @@ def main() -> None:
 
     out_path = Path(args.out)
     out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Ergebnisse gespeichert unter {out_path}", flush=True)
+    print(f"Results saved to {out_path}", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,10 +1,10 @@
 """
-llm.py -- Modellanbieterunabhaengiger OpenAI-kompatibler HTTP-Client (0 externe Bibliotheken).
-Funktioniert identisch mit:
-  - Ollama (lokal auf MacBook Air / Windows / Linux, inkl. num_ctx-Option)
-  - LM Studio (lokal)
-  - Mistral, Google Gemini, OpenAI (Cloud-API)
-  - Offline-Mock-Modus (LLM_PROVIDER=mock) fuer sofortige Tests ohne API-Key
+llm.py: Provider-agnostic OpenAI-compatible HTTP client (0 external libraries).
+Works identically with:
+  - Ollama (local on MacBook Air / Windows / Linux, including num_ctx option)
+  - LM Studio (local)
+  - Mistral, Google Gemini, OpenAI (cloud API)
+  - Offline mock mode (LLM_PROVIDER=mock) for instant testing without an API key
 """
 
 from __future__ import annotations
@@ -104,7 +104,7 @@ def chat(
     }
     if tools:
         body["tools"] = [{"type": "function", "function": t} for t in tools]
-    # Bei Ollama (Port 11434) als options.num_ctx mitgesendet; serverseitig dennoch OLLAMA_CONTEXT_LENGTH=32768 setzen
+    # Sent as options.num_ctx for Ollama (port 11434); still set OLLAMA_CONTEXT_LENGTH=32768 server-side
     if num_ctx and "11434" in base_url:
         body["options"] = {"num_ctx": num_ctx}
 

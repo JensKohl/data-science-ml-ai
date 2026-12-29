@@ -1,12 +1,12 @@
 """
-agent.py -- Karpathy AGENTS.md-LLM-Wiki + Research-Agent + Literatur-Pruef-Subagent.
+agent.py: Karpathy AGENTS.md LLM Wiki + Research Agent + Citation Verification Sub-Agent.
 
-Aufrufbeispiele (mit uv):
-  uv run agent.py --mock research "Wie reduzieren ReAct-Agenten Halluzinationen?"
-  uv run agent.py --mock query "Wie haengen Halluzinationen und Grounding zusammen?"
+Usage examples (with uv):
+  uv run agent.py --mock research "How do ReAct agents reduce hallucinations?"
+  uv run agent.py --mock query "How are hallucinations and grounding related?"
   uv run agent.py --mock lint
   uv run agent.py research "Prompt Injection in LLM Agents"
-  uv run agent.py ingest meine_notiz.md
+  uv run agent.py ingest my_note.md
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ MAIN_TOOLS = [
 
 
 def init_starter_wiki() -> None:
-    """Legt beim allerersten Start eine kleine Beispiel-Wissensbasis (VL 11) an."""
+    """Creates a small starter knowledge base (Lecture 11) on the very first run."""
     raw_dir = BASE_DIR / "raw"
     wiki_dir = BASE_DIR / "wiki"
     if (wiki_dir / "index.md").exists():
@@ -105,7 +105,7 @@ def init_starter_wiki() -> None:
 
 
 def _mock_main_llm(mode: str) -> Any:
-    """Deterministischer Offline-Mock fuer alle 4 Befehle (demonstriert echte Tool-Ketten!)."""
+    """Deterministic offline mock for all 4 commands (demonstrates real tool chains)."""
 
     def handler(messages: list[dict[str, Any]], _schemas: Any) -> dict[str, Any]:
         tool_steps = sum(1 for m in messages if m["role"] == "tool")
@@ -419,7 +419,7 @@ def run_loop(
     max_steps: int = 12,
     verbose: bool = True,
 ) -> tuple[str, list[dict[str, Any]]]:
-    """Die eigentliche ReAct-Schleife (mit festem max_steps-Sicherheitslimit)."""
+    """Core ReAct loop with a fixed max_steps safety limit."""
     schemas = tools.get_schemas(MAIN_TOOLS)
     _, active_model, _, _, _ = llm.get_settings()
     trace: list[dict[str, Any]] = []
@@ -534,22 +534,22 @@ def save_trace(mode: str, trace: list[dict[str, Any]]) -> Path:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Karpathy AGENTS.md-Wiki + Research- & Pruef-Agent")
-    parser.add_argument("--mock", action="store_true", help="Offline-Mock-Modus (ohne API-Key / ohne Ollama)")
-    parser.add_argument("--no-verify", action="store_true", help="Literatur-Pruef-Subagent ueberspringen")
+    parser = argparse.ArgumentParser(description="Karpathy AGENTS.md Wiki + Research & Verification Agent")
+    parser.add_argument("--mock", action="store_true", help="Offline mock mode (no API key / no Ollama required)")
+    parser.add_argument("--no-verify", action="store_true", help="Skip the literature verification sub-agent")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_res = sub.add_parser("research", help="Online recherchieren, in raw/ ablegen, Wiki per Ingest aktualisieren & pruefen")
-    p_res.add_argument("question", help="Forschungsfrage")
+    p_res = sub.add_parser("research", help="Search online, save to raw/, update wiki via Ingest & verify")
+    p_res.add_argument("question", help="Research question")
 
-    p_ing = sub.add_parser("ingest", help="Lokale Markdown-/Textdatei in raw/ + wiki/ einpflegen (100 %% offline moeglich)")
-    p_ing.add_argument("file", help="Pfad zur lokalen Datei")
+    p_ing = sub.add_parser("ingest", help="Ingest a local Markdown/text file into raw/ + wiki/ (100%% offline capable)")
+    p_ing.add_argument("file", help="Path to local file")
 
-    p_qry = sub.add_parser("query", help="Frage aus wiki/ beantworten (ohne Vektor-DB)")
-    p_qry.add_argument("question", help="Frage an das Wiki")
-    p_qry.add_argument("--save-answer", action="store_true", help="Antwort als neue Seite in wiki/answers/ speichern")
+    p_qry = sub.add_parser("query", help="Answer a question from wiki/ (without a vector DB)")
+    p_qry.add_argument("question", help="Question for the wiki")
+    p_qry.add_argument("--save-answer", action="store_true", help="Save the answer as a new page in wiki/answers/")
 
-    sub.add_parser("lint", help="Wiki auf Widersprueche, defekte [[Wikilinks]] und Orphan Pages pruefen")
+    sub.add_parser("lint", help="Check the wiki for contradictions, broken [[Wikilinks]], and orphan pages")
 
     args = parser.parse_args()
     if args.mock:
