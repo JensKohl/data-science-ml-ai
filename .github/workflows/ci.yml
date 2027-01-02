@@ -1,0 +1,43 @@
+name: PR Quality Audit & Webbook Build
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit-and-build:
+    name: Audit & Webbook Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install root & web dependencies
+        run: |
+          npm ci
+          npm --prefix web ci
+
+      - name: Run automated quality audit (DE & EN, strict)
+        run: node scripts/check.mjs --lang all --strict
+
+      - name: Generate Slidev Markdown & sync public assets
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}
+        run: node scripts/build-slides.mjs --lang all --md-only
+
+      - name: Build Astro Webbook
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}
+        run: npm --prefix web run build
