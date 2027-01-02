@@ -196,11 +196,11 @@ Trotz ihres Namens ist die **Logistische Regression (*Logistic Regression*)** al
 - **Großer negativer Wert ($z = -5$):** Wegen $e^{-(-5)} = e^{5} \approx 148{,}4$ folgt $\sigma(-5) = \frac{1}{1 + 148{,}4} \approx 0{,}007$, also nur **0,7 % Wahrscheinlichkeit für Klasse 1** (fast sicher Klasse 0).
 - **Genau in der Mitte ($z = 0$):** Wegen $e^{0} = 1$ gilt $\sigma(0) = \frac{1}{1 + 1} = 0{,}50$ (**50 : 50 unentschieden**). Bei der Standardschwelle 0,50 liegt die **Entscheidungsgrenze** somit genau dort, wo $w^\top x + b = 0$ gilt, also geometrisch auf einer **Geraden** (bei 2 Merkmalen) bzw. einer flachen **Trennebene** (bei $p$ Merkmalen) [@james2023islp].
 
-:::slides-and-book{minutes="2.5" subtitle="Sigmoid statt Gerade" title="Warum eine Gerade für Klassen versagt: Gerade vs. Sigmoid-Kurve"}
+:::slides-and-book{minutes="2.5" subtitle="Gerade vs. Sigmoid" title="Warum eine Gerade für Vorhersage von Klassen nicht geeignet ist"}
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
-<img src="/figures/05-gerade-vs-sigmoid.png" class="ml-book-tall" alt="Vergleich einer rot gestrichelten linearen Regressionsgeraden mit der grünen S-förmigen Sigmoid-Kurve auf 0/1-Klassendaten über dem linearen Punktwert z = w mal x plus b: Die Gerade schießt links in den unmöglichen Bereich unter 0 (p kleiner 0) und rechts über 1 (p größer 1) hinaus, während die Sigmoid-Kurve glatt zwischen 0 und 1 bleibt und bei p = 0,50 (z = 0) die Grenze zwischen Klasse 0 und Klasse 1 bildet" style="max-height:248px;width:auto;border-radius:6px;" />
-<span style="font-size:0.72rem;line-height:1.22;"><strong>Abbildung 3:</strong> Lineare Gerade (rot gestrichelt) vs. exakte Sigmoid-Kurve $\sigma(z)$ (grün) auf 0/1-Klassen [@cox1958logistic].</span>
+<img src="/figures/05-gerade-vs-sigmoid.png" class="ml-book-tall" alt="Vergleich einer rot gestrichelten linearen Regressionsgeraden mit der grünen S-förmigen Sigmoid-Kurve auf 0/1-Klassendaten über dem linearen Punktwert z = w mal x plus b: Die Gerade schießt links in den unmöglichen Bereich unter 0 (p kleiner 0) und rechts über 1 (p größer 1) hinaus, während die Sigmoid-Kurve glatt zwischen 0 und 1 bleibt und bei p = 0,50 (z = 0) die Grenze zwischen Klasse 0 und Klasse 1 bildet" style="max-height:230px;width:auto;border-radius:6px;" />
+<span style="font-size:0.72rem;line-height:1.22;"><strong>Abbildung 3:</strong> Lineare Gerade (rot gestrichelt) vs. exakte Sigmoid-Kurve <em>σ</em>(<em>z</em>) (grün) auf 0/1-Klassen [@cox1958logistic].</span>
 </div>
 <div class="ml-card">
 <strong>Was die Grafik Schritt für Schritt zeigt</strong>
@@ -217,10 +217,10 @@ Trotz ihres Namens ist die **Logistische Regression (*Logistic Regression*)** al
 Links im Plot die beiden rot hinterlegten Verbotszonen zeigen: Eine Wahrscheinlichkeit von minus 25 % oder plus 125 % ergibt keinen Sinn. Die grüne Sigmoid-Kurve legt sich dagegen flach an 0 % und 100 % an und hat ihren steilsten Übergang genau bei 50 % (z = 0).
 :::
 
-:::slides-and-book{minutes="3" subtitle="Nahtlose Brücke aus VL 04" title="Funktionsweise der Logistischen Regression in drei Schritten"}
+:::slides-and-book{minutes="3" subtitle="Nahtlose Brücke aus VL 04" title="Funktionsweise logistische Regression"}
 <div class="ml-diagram-lg ml-diagram-with-caption ml-diagram-tall-bq">
 <img src="/diagrams/05-sigmoid-logistische-regression.drawio.svg" alt="Dreistufiges Architekturdiagramm der Logistischen Regression: Schritt 1 berechnet aus den Eingabemerkmalen die bekannte lineare Summe z = w1 x1 + ... + wp xp + b mit Wertebereich von minus unendlich bis plus unendlich; Schritt 2 schickt z durch die S-förmige Sigmoid-Kurve sigma(z) = 1 / (1 + exp(-z)) mit Wert 0,50 bei z = 0; Schritt 3 gibt die Wahrscheinlichkeit p = P(y = 1 | x) zwischen 0 und 1 aus und teilt ab p >= 0,50 der Klasse 1, darunter der Klasse 0 zu, während unten der Log-Loss per Gradient Descent die Gewichte anpaßt" />
-<span class="ml-caption">Abbildung 4: Schritt 1 übernimmt unverändert die lineare Formel aus Vorlesung 4; Schritt 2 übersetzt den Zahlenwert $z$ über die S-förmige Sigmoid-Kurve in eine Wahrscheinlichkeit zwischen 0 und 1, aus der Schritt 3 ab der Schwelle 0,50 die Klasse bestimmt [@cox1958logistic].</span>
+<span class="ml-caption">Abbildung 4: Schritt 1 übernimmt unverändert die lineare Formel aus Vorlesung 4; Schritt 2 übersetzt den Zahlenwert <em>z</em> über die S-förmige Sigmoid-Kurve in eine Wahrscheinlichkeit zwischen 0 und 1, aus der Schritt 3 ab der Schwelle 0,50 die Klasse bestimmt [@cox1958logistic].</span>
 </div>
 
 > **Kernprinzip:** Die Logistische Regression berechnet zuerst wie in Vorlesung 4 einen Zahlenwert $z = w^\top x + b$ und übersetzt ihn mit der S-förmigen Sigmoid-Kurve in eine Wahrscheinlichkeit zwischen 0 und 1.
@@ -595,7 +595,7 @@ Drei eng verwandte Implementierungen prägen heute die Praxis auf tabellarischen
 <div class="ml-fig-stack ml-fig-compact">
 <div class="ml-img-card">
 <img src="/diagrams/05-gradient-boosting-prinzip.drawio.svg" alt="Schaubild zum Gradient Boosting an einem kranken Patienten mit wahrem Ziel y = 1,00: Schritt 0 startet bei Grundquote p0 = 0,40 (Fehler +0,60 fehlt); Flacher Baum 1 korrigiert gedämpft mit Lernrate eta um +0,25 auf p1 = 0,65 (Restfehler +0,35); Flache Bäume 2 bis M korrigieren weiter auf pm = 0,88 (Treffer Klasse 1), schematisch auf der Wahrscheinlichkeitsskala dargestellt" />
-<span><strong>Abbildung 11:</strong> Schrittweise Fehlerkorrektur im Gradient Boosting (schematisch auf der Wahrscheinlichkeitsskala; intern Addition auf Log-Odds $F_m$) [@friedman2001gbm].</span>
+<span><strong>Abbildung 11:</strong> Schrittweise Fehlerkorrektur im Gradient Boosting (schematisch auf der Wahrscheinlichkeitsskala; intern Addition auf Log-Odds <em>F</em><sub>m</sub>) [@friedman2001gbm].</span>
 </div>
 <div class="ml-card">
 <strong>Prinzip &amp; Praxis-Bibliotheken [@friedman2001gbm; @chen2016xgboost; @ke2017lightgbm]</strong>

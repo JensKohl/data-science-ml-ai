@@ -42,7 +42,7 @@ Den Übergang in Teil II bewußt markieren: In VL 03 hat K-Means Gruppen gebilde
 
 Den grundlegenden Unterschied zwischen dem unüberwachten Lernen aus der Vorwoche und dem überwachten Lernen faßt Abbildung 1 zusammen (nach Gröner & Heinecke [@groener2019kollege]): Überwachtes Lernen liefert präzise, direkt überprüfbare Vorhersagen und klare Fehlermetriken, verlangt dafür aber verläßliche, oft kostspielig gemessene Zielwerte (*Labeln*). Zudem kann ein überwachtes Modell nur Zusammenhänge innerhalb des Werte- und Erfahrungsraums verallgemeinern, den die Trainingsdaten tatsächlich abdecken.
 
-:::slides-and-book{minutes="3" subtitle="Einordnung Teil II" title="Überwachtes vs. Unüberwachtes Lernen im direkten Vergleich"}
+:::slides-and-book{minutes="3" subtitle="Einordnung Teil II" title="Vergleich überwachtes mit unüberwachtem Lernen"}
 <div class="ml-fig-stack ml-fig-compact">
 <div class="ml-img-card">
 <img src="/diagrams/04-supervised-vs-unsupervised.drawio.svg" alt="Tabellarische Gegenüberstellung von überwachtem und unüberwachtem Lernen nach Eingabe, Eignung, Vorgehen, Ausgabe, Hauptanwendungen sowie Vor- und Nachteilen" />
@@ -57,7 +57,7 @@ Den grundlegenden Unterschied zwischen dem unüberwachten Lernen aus der Vorwoch
 </div>
 </div>
 
-> Im unüberwachten Lernen sucht der Algorithmus Struktur ohne Richtig-oder-Falsch-Maßstab; im überwachten Lernen treibt der gemessene Fehler zwischen $\hat{y}$ und $y$ jeden Lernschritt an.
+> Im unüberwachten Lernen sucht der Algorithmus Struktur ohne Richtig-oder-Falsch-Maßstab; im überwachten Lernen treibt die Minimierung des gemessenen Fehlers zwischen Vorhersage und realem Wert jeden Lernschritt an.
 <!-- notes -->
 Oben die Übersichtstabelle im Detail durchgehen, darunter die praktische Konsequenz zuspitzen: Sobald ein echtes Ziel y vorliegt, können wir Fehler exakt in Euro, Minuten oder Punkten ausrechnen und genau diese Fehlerzahl automatisch minimieren.
 :::
@@ -402,7 +402,7 @@ In der Update-Regel bestimmt der Hyperparameter **$\eta$ (griechisch *Eta*, *Lea
 :::slides-and-book{minutes="3" subtitle="Schrittweitensteuerung" title="Die Rolle der Lernrate η: Kriechtempo, Konvergenz oder Explosion"}
 <div class="ml-diagram-lg ml-diagram-with-caption ml-diagram-tall-bq">
 <img src="/diagrams/04-gradient-descent-lernrate.drawio.svg" alt="Dreigeteiltes Diagramm derselben Verlustparabel L(w) für drei Lernraten: Links bei zu kleiner Lernrate viele winzige Schritte am linken Hang weit oberhalb des Minimums; in der Mitte bei optimaler Lernrate zügiger, glatter Abstieg in vier Schritten direkt in das globale Minimum w-Stern; rechts bei zu großer Lernrate zickzackförmiges Überspringen von einer Parabelwand zur gegenüberliegenden höheren Wand mit Divergenz nach oben" />
-<span class="ml-caption">Abbildung 7: Auswirkung der Lernrate $\eta$ auf den Gradientenabstieg entlang derselben Verlustparabel $\mathcal{L}(w)$ nach dem Abstiegsprinzip von Cauchy [@cauchy1847gradient].</span>
+<span class="ml-caption">Abbildung 7: Auswirkung der Lernrate <em>η</em> auf den Gradientenabstieg entlang derselben Verlustparabel <em>L</em>(<em>w</em>) nach dem Abstiegsprinzip von Cauchy [@cauchy1847gradient].</span>
 </div>
 
 > **Praxisdiagnose:** Steigt Ihr Trainingsverlust nach den ersten Schritten plötzlich steil an oder springt auf `NaN`, ist fast immer die **Lernrate $\eta$ zu groß** (oder ein unskaliertes Merkmal erzeugt extrem steile Gradienten)!
@@ -481,10 +481,10 @@ Halten wir den direkten Vierervergleich auch statisch fest (Abbildung 8) und bes
    - *Vorteile:* Benötigt **keine Skalierung**, erfaßt abrupte Sprünge sowie Wechselwirkungen zwischen Merkmalen automatisch und bildet in [Vorlesung 05](/05-ueberwachtes-lernen-klassifikation/) das Fundament mächtiger Baum-Ensembles (*Random Forest*, *Gradient Boosting*).
    - *Nachteile:* Ein einzelner tiefer Baum überpaßt extrem leicht (*hohe Varianz*), erzeugt unglatte Treppenstufen und kann außerhalb des beobachteten Wertebereichs ebenfalls nur flach den letzten Randwert fortschreiben.
 
-:::slides-and-book{minutes="3.5" subtitle="Modellvergleich auf denselben Daten" title="Vier Verfahren an der Sinuskurve: Train-R² vs. wahres Test-R²"}
+:::slides-and-book{minutes="3.5" subtitle="Modellvergleich anhand einer modifizierten Sinus-Kurve" title="Vier Regressionsverfahren im Vergleich"}
 <div class="ml-diagram-lg ml-diagram-with-caption ml-diagram-tall-bq">
 <img src="/figures/04-sinus-modellvergleich.png" alt="Vierer-Panel auf denselben 80 verrauschten Trainingspunkten von sin(x): 1. Lineare Regression als starre Gerade (Train-R2 0,43, wahres Test-R2 0,62, Underfitting); 2. Polynom Grad 4 mit Ridge als glatte Sinusanpassung (Train-R2 0,78, wahres Test-R2 0,98, optimal); 3. k-NN mit k=5 und distance-Gewichtung mit scharfen Zacken durch jeden Rauschpunkt (Train-R2 1,00, wahres Test-R2 0,91, In-Sample-Falle); 4. Entscheidungsbaum max_depth=5 als gezackte Treppenkurve (Train-R2 0,95, wahres Test-R2 0,74)" />
-<span class="ml-caption">Abbildung 8: Derselbe Datensatz aus 80 verrauschten Punkten, vier Regressionsmodelle. Nicht das höchste Trainings-$R^2$ (1,00 unten links) gewinnt, sondern das Modell, das Signal behält und Rauschen ignoriert (0,98 oben rechts) [@james2023islp; @domingos2012].</span>
+<span class="ml-caption">Abbildung 8: Derselbe Datensatz aus 80 verrauschten Punkten, vier Regressionsmodelle. Nicht das höchste Trainings-<em>R</em><sup>2</sup> (1,00 unten links) gewinnt, sondern das Modell, das Signal behält und Rauschen ignoriert (0,98 oben rechts) [@james2023islp; @domingos2012].</span>
 </div>
 
 > **Schlüsselerkenntnis (Kernthese des Kurses):** Auf verrauschten Daten *darf* ein gutes Modell gar kein Train-$R^2 = 1{,}00$ erreichen; wer 100 % der Trainingspunkte exakt trifft, hat das Zufallsrauschen mitgelernt!
@@ -558,7 +558,7 @@ Damit Sie dieses Modell fehlerfrei trainieren und deuten, müssen Sie vier prakt
 4. **Regressionsgewichte beweisen keine Kausalität:** Wie schon in [Vorlesung 02](/02-grundlagen-data-science/) gilt: Wenn ein Modell aus der Anzahl der Feuerwehreinsätze oder Kaffeemaschinen in einem Bürogebäude den Umsatz vorhersagt, beschreibt $w_j$ einen **statistischen Vorhersagezusammenhang** innerhalb der beobachteten Daten, aber keinen kausalen Hebel (der Kauf weiterer Kaffeemaschinen verdoppelt nicht den Firmenumsatz).
 
 :::slides-only{minutes="3" subtitle="Praxisregeln Multiple Regression"}
-### Multiple Regression: Skalierung, Kategorien & Deutungsfallen
+### Multiple Regression: Skalierung & Deutungsfallen
 <div class="ml-cols">
 <div class="ml-card">
 <strong>Skalierung &amp; Kategorien für ŷ = w₁x₁ + … + wₚxₚ + b</strong>
@@ -677,16 +677,16 @@ Ein Blick auf die Trainingsdaten mit den EDA-Werkzeugen aus [Vorlesung 02](/02-g
 :::slides-and-book{minutes="3" subtitle="Praxis-Datensatz" title="Kalifornische Immobiliendaten (Pace & Barry, 1997)"}
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
-<img src="/figures/01-california-housing-karte.png" class="ml-book-tall" alt="Geographische Karte Kaliforniens mit den 20.640 Zensus-Bezirken: Punktgröße zeigt die Bevölkerungszahl, die viridis-Farbskala den Median-Hauswert mit deutlichen Preisspitzen entlang der Pazifikküste um San Francisco und Los Angeles" style="max-height:252px;width:auto;background:#ffffff;padding:4px;border-radius:6px;" />
-<span style="font-size:0.72rem;line-height:1.2;"><strong>Abbildung 10:</strong> 20.640 kalifornische Zensus-Bezirke (Zensus 1990), eigene Darstellung nach Pace &amp; Barry [@pace1997california].</span>
+<img src="/figures/01-california-housing-karte.png" class="ml-book-tall" alt="Geographische Karte Kaliforniens mit den 20.640 Zensus-Bezirken: Punktgröße zeigt die Bevölkerungszahl, die viridis-Farbskala den Median-Hauswert mit deutlichen Preisspitzen entlang der Pazifikküste um San Francisco und Los Angeles" style="max-height:224px;width:auto;background:#ffffff;padding:4px;border-radius:6px;" />
+<span style="font-size:0.74rem;line-height:1.22;"><strong>Abbildung 10:</strong> Übersicht Kalifornien – 20.640 Zensus-Bezirke (1990) [@pace1997california].</span>
 </div>
 <div class="ml-card">
 <strong>Datensatz &amp; zwei EDA-Befunde vor dem Training (VL 02)</strong>
 <ul>
 <li><strong>Zielgröße y &amp; Split:</strong> Median-Hauswert in US-Dollar (16.512 Train / 4.128 Test).</li>
-<li><strong>8 Merkmale X:</strong> Einkommen (<code>MedInc</code>), Hausalter, Räume, Schlafzimmer, Einwohner, Belegung, Breiten- &amp; Längengrad.</li>
+<li><strong>8 Merkmale X:</strong> Einkommen (<code>MedInc</code>), Hausalter, Räume, Schlafzimmer, Einwohner, Belegung, Lage (Lat/Lon).</li>
 <li><strong>Ferienort-Ausreißer:</strong> Bis zu 142 Räume/Haushalt oder 1.243 Bewohner/Unterkunft.</li>
-<li><strong>Fragebogen-Limit:</strong> Werte über 500.000 &#36; wurden im Zensus pauschal als 500.001 &#36; erfaßt (965 Bezirke).</li>
+<li><strong>Fragebogen-Limit:</strong> Werte &gt; 500.000 &#36; wurden pauschal als 500.001 &#36; erfaßt (965 Bezirke).</li>
 </ul>
 </div>
 </div>
@@ -710,7 +710,7 @@ Bauen wir das Bewertungsmodell nun exakt so auf, wie ein professionelles Data-Sc
 Beachten Sie drei lehrreiche Details in Stufe 3: Erstens wurden die extremen Ferienort- und Sammelunterkunfts-Ausreißer (`AveRooms >= 25` oder `AveOccup >= 15`, weniger als 0,5 % der Zeilen) **ausschließlich aus den Trainingsdaten** entfernt, während die 4.128 Testbezirke völlig unangetastet blieben; niemand darf seine Prüfung künstlich leichter machen, indem er unbequeme Testfälle löscht! Zweitens erzeugt `PolynomialFeatures(degree=2)` aus 8 Grundmerkmalen **44 Merkmale** (darunter wertvolle Produktterme wie `Latitude * Longitude`, weil in Kalifornien nicht „Norden allein“ oder „Westen allein“ teuer ist, sondern die diagonale Pazifikküstenlinie von der Bay Area bis San Diego), und `Ridge(alpha=50)` verhindert zuverlässig, daß sich diese 44 eng korrelierten Polynomspalten gegenseitig aufschaukeln. Drittens begrenzen wir die Testvorhersagen per `np.clip(..., 15_000, 550_000)` auf realistische Immobilienpreise, damit einzelne extreme Verhältnis-Ausreißer im unbereinigten Testset (etwa `AveOccup > 500`) quadratische Polynomterme nicht ins Unermeßliche sprengen.
 
 :::slides-only{minutes="3.5" subtitle="Modellvergleich auf 4.128 Testbezirken"}
-### Schrittweiser Modellaufbau: Von der Baseline auf $R^2 = 0{,}70$
+### Schrittweiser Modellaufbau: von Baseline zu $R^2 = 0{,}7$
 
 | Stufe | Modell (`X_train`, 16.512 Bezirke) | Test-RMSE | Test-MAE | Test-$R^2$ | Einordnung |
 |---|---|---:|---:|---:|---|
@@ -719,8 +719,12 @@ Beachten Sie drei lehrreiche Details in Stufe 3: Erstens wurden die extremen Fer
 | **2. Multipel** | Lineare Regression mit allen 8 Merkmalen | 74.558&nbsp;\$ | 53.320&nbsp;\$ | 0,58 | + Geographie & Bestand |
 | **3. Nichtlinear** | Train-Filter + Polynom Grad 2 (44 Terme) + **Ridge ($\alpha = 50$)** + Clipping | **63.076&nbsp;\$** | **44.499&nbsp;\$** | **0,70** | **MAE halbiert!** |
 
-- **Saubere Test-Methodik (kein Schönrechnen):** Extreme Verhältnis-Ausreißer (`AveRooms >= 25`, `AveOccup >= 15`) wurden **nur im Training** entfernt; alle **4.128 Testbezirke** blieben unverändert (Vorhersagen per Clipping auf 15.000–550.000&nbsp;\$ begrenzt).
-- **Warum bringt Grad 2 so viel?** Kaliforniens Küste verläuft diagonal $\rightarrow$ erst die Wechselwirkung `Latitude × Longitude` erfaßt Küstennähe!
+<div class="ml-card" style="margin-top:0.35rem;padding:0.45rem 0.85rem;">
+<ul style="margin:0;">
+<li style="font-size:0.84rem;line-height:1.3;margin-bottom:0.2rem;"><strong>Saubere Test-Methodik:</strong> Extreme Verhältnis-Ausreißer (<code>AveRooms &ge; 25</code>, <code>AveOccup &ge; 15</code>) wurden <strong>nur im Training</strong> gefiltert; alle <strong>4.128 Testbezirke</strong> blieben unverändert (Clipping 15k–550k&nbsp;$).</li>
+<li style="font-size:0.84rem;line-height:1.3;margin-bottom:0;"><strong>Warum Grad 2?</strong> Kaliforniens Küste verläuft diagonal &rarr; erst die Wechselwirkung <code>Latitude &times; Longitude</code> erfaßt Küstennähe!</li>
+</ul>
+</div>
 
 > **Praxislektion:** Saubere Datenarbeit an den Trainingsausreißern plus ein regularisiertes lineares Interaktionsmodell schlägt jedes blinde Drauflostrainieren.
 <!-- notes -->
@@ -733,10 +737,10 @@ Untersuchen wir zum Abschluß in Abbildung 11, **wo** unser Modell gut trifft, *
 - **Vorhersage gegen Wahrheit (links):** Entlang der grünen Ideallinie ($\hat{y} = y$) ballt sich die große Mehrheit der 4.128 Testbezirke eng im Bereich zwischen 80.000 \$ und 350.000 \$. Rechts bei exakt **500.000 \$** (rote gestrichelte Linie) reihen sich zahlreiche Punkte senkrecht untereinander auf: Im Zensusfragebogen von 1990 lautete das oberste Ankreuzfeld pauschal *„500.000 \$ oder mehr“*, so daß alle teureren Luxusbezirke in der Datenbank bei 500.001 \$ abgeschnitten wurden. Für viele dieser Bezirke sagt unser Modell Werte zwischen 350.000 \$ und 540.000 \$ voraus, während der wahre Marktwert oft deutlich höher lag, im Datensatz aber gekappt wurde. Ein spürbarer Teil des verbleibenden Test-RMSE stammt also nicht aus Schwächen des Algorithmus, sondern aus dieser Erhebungsgrenze der Zielvariable.
 - **Standardisierte Gewichte von OLS gegen Lasso (rechts):** Auf standardisierten Merkmalen (Einheit: Preisänderung in Tausend Dollar pro $+1$ Standardabweichung des Merkmals) ist das **Haushaltseinkommen `MedInc` (+85,4 Tsd. \$)** der stärkste positive Treiber. Dahinter stehen zwei stark negative Gewichte für **`Latitude` (−89,7 Tsd. \$)** und **`Longitude` (−87,0 Tsd. \$)**: In Kaliforniens schräger Geographie bedeutet *gleichzeitig kleinerer Breitengrad (weiter südlich) und kleinerer, also stärker negativer Längengrad (weiter westlich zum Pazifik hin)* genau den Schritt aus dem trockenen Landesinneren an die teure Pazifikküste! Beachten Sie außerdem, wie **Lasso ($\alpha = 0{,}03$ auf der 100.000-\$-Originalskala von `MedHouseVal`, entspricht $\alpha = 3.000$ in US-Dollar; grüne Balken)** die kollineare Schaukel zwischen `AveRooms` (−29,4 Tsd. \$ bei OLS) und `AveBedrms` (+33,9 Tsd. \$ bei OLS) auflöst: Lasso setzt `AveRooms` und `Population` **exakt auf 0,0** und behält nur die tragenden Signale!
 
-:::slides-and-book{minutes="3.5" subtitle="Diagnose & Interpretation" title="California-Modell: Testvorhersagen & Merkmalsgewichte"}
+:::slides-and-book{minutes="3.5" subtitle="Diagnose & Interpretation" title="California Housing: Testvorhersagen & Merkmalsgewichte"}
 <div class="ml-diagram-lg ml-diagram-with-caption ml-diagram-tall-bq">
 <img src="/figures/04-california-housing-case.png" alt="Zweiteilige Grafik zum California-Housing-Testdatensatz: Links Streudiagramm Vorhersage gegen tatsächlichen Hauswert über 4.128 Testbezirke mit enger Punktwolke entlang der grünen Ideallinie und roter Markierung der Zensus-Obergrenze bei 500 Tsd. Dollar; rechts horizontales Balkendiagramm der standardisierten Gewichte für OLS (blau) und Lasso mit alpha=0,03 auf 100k-Skala bzw. 3.000 USD (grün), wobei Einkommen stark positiv, Breiten- und Längengrad stark negativ wirken und Lasso AveRooms sowie Population auf null blendet" />
-<span class="ml-caption">Abbildung 11: Links Testvorhersagen (Stufe 3) vs. Wahrheit mit Zensus-Obergrenze; rechts standardisierte Gewichte von OLS vs. Lasso ($\alpha = 0{,}03$ auf 100k-Skala = 3.000 USD) [@tibshirani1996lasso; @pace1997california].</span>
+<span class="ml-caption">Abbildung 11: Links Testvorhersagen (Stufe 3) vs. Wahrheit mit Zensus-Obergrenze; rechts standardisierte Gewichte von OLS vs. Lasso (<em>α</em> = 0,03 auf 100k-Skala = 3.000 USD) [@tibshirani1996lasso; @pace1997california].</span>
 </div>
 
 > **Ausblick auf Vorlesung 05:** Glatte Polynome kommen bei Test-$R^2 = 0{,}70$ an ihre natürliche Grenze, weil Immobilienpreise an Küstenlinien und Stadtgrenzen **abrupt springen**; genau dort spielen in VL 05 **Entscheidungsbäume & Ensembles** ihre Stärke aus!

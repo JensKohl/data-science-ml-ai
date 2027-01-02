@@ -306,7 +306,7 @@ Die 4 Säulen kurz einführen und danach Rechenleistung, Daten und Menschen einz
 Die Geschichte moderner Computerhardware beginnt nicht erst 1947: Bereits **1925/1926 erfand Julius Edgar Lilienfeld** das Prinzip des Feldeffekttransistors und meldete es zum Patent an, konnte es jedoch mit den damaligen Halbleitermaterialien noch nicht praktisch fertigen. Erst **1947/48** gelang in den Bell Labs (John Bardeen, Walter Brattain und William Shockley) der erste experimentell funktionsfähige Spitzentransistor (*Point-Contact Transistor*). Von diesem einzelnen Schalter bis zu heutigen Chips entfaltete sich ein Wachstum, das unsere menschliche Intuition regelmäßig überfordert (Abbildung 7): Gemäß **Moore's Law** verdoppelte sich die Anzahl der Transistoren pro Mikrochip über Jahrzehnte hinweg ungefähr alle zwei Jahre. Während ein Intel 4004 im Jahr 1971 rund 2.300 Transistoren zählte, vereint ein Laptop-Prozessor wie der Apple M4 rund 28 Milliarden Transistoren (zum Vergleich: Apple M5 ~28 Mrd., Apple M6 ~46 Mrd. Transistoren), und spezialisierte KI-Beschleuniger wie NVIDIA Blackwell packen über 200 Milliarden Transistoren auf ein Dual-Die-Modul (zwei gekoppelte Siliziumchips).
 
 :::slides-and-book{minutes="3" subtitle="Grundvoraussetzung Rechenleistung"}
-#### Von Lilienfeld (1925) & 1 Transistor (1947) zu 208 Mrd. (2024)
+#### Von 1 Transistor zu mehreren Milliarden
 <div class="ml-cols-3">
 <div class="ml-img-card">
 <img src="/figures/01-orig-transistor-1947.jpeg" alt="Nachbau des ersten Spitzentransistors aus den Bell Labs von 1947" />

@@ -1137,7 +1137,8 @@ r = torch.tensor([verifier(x, c) for c in gen])
 adv = (r - r.mean()) / (r.std(unbiased=False) + 1e-6)
 # 3. Policy-Gradient + KL-Bremse gegen Basis
 kl = torch.exp(ref_lp - cur_lp) - (ref_lp - cur_lp) - 1
-loss = -(adv.clamp(-2, 2) * seq_lp).mean() + 0.05 * kl.mean()
+pg = -(adv.clamp(-2, 2) * seq_lp).mean()
+loss = pg + 0.05 * kl.mean()
 loss.backward()
 ```
 
@@ -1148,7 +1149,6 @@ loss.backward()
 <ul>
 <li><strong>Nur LoRA-Adapter:</strong> Alle 596 Mio. Basisgewichte bleiben eingefroren; nur &lt; 0,4 % Adapter-Parameter lernen.</li>
 <li><strong>Gegenüber PPO halbiert:</strong> Kein zweites 600M-Critic-Netz nötig!</li>
-<li><strong>3-stufig lauffähig:</strong> Automatisch <code>cuda → mps → cpu</code> (Apple Silicon / Google Colab T4).</li>
 </ul>
 </div>
 </div>
@@ -1183,7 +1183,7 @@ Klicken Sie in Tab 1 zuerst mit sauberem Verifier durch Schritt 1–4, schalten 
 <div class="ml-stack ml-code-col">
 
 ```bash
-# 1. Eigenstaendiges uv-Projekt (Offline-Check + voller GRPO-Lauf)
+# 1. uv-Projekt (Selftest + voller GRPO-Lauf)
 cd examples/qwen3_lora_rlvr
 uv run train_rlvr.py --mode selftest
 uv run train_rlvr.py --mode both
@@ -1206,7 +1206,7 @@ uv run jupyter lab 13_reinforcement_learning_praxis.ipynb
 </div>
 </div>
 
-> **Praxis-Takeaway:** Probieren Sie im Notebook zuerst den schnellen CPU-Teil (Q-Learning &amp; Model Collapse) und starten Sie den LoRA-GRPO-Teil optional auf Apple Silicon MPS oder Google Colab!
+> Probieren Sie es doch mal selber aus!
 <!-- notes -->
 Die Studierenden haben damit alle drei Welten griffbereit: sofort im Browser (Labor 1 & 2), in Sekunden auf CPU (Notebook Teil 1 & 2) und als echtes LLM-RL-Training auf GPU/MPS (Teil 3).
 :::

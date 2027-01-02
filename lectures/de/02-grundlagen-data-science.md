@@ -93,10 +93,10 @@ Damit eine Datenanalyse nicht im planlosen Durchprobieren von Tabellen und Diagr
 4. **Daten modellieren (*Model the Data*):** Statistische Modelle oder Machine-Learning-Verfahren trainieren und sauber bewerten (Schwerpunkt der Wochen 3 bis 13).
 5. **Ergebnisse kommunizieren und visualisieren (*Communicate / Visualize the Results*):** Erkenntnisse, Grenzen und Unsicherheiten so darstellen, daß fundierte Entscheidungen möglich werden [@spiegelhalter2019art].
 
-:::slides-and-book{minutes="3" subtitle="Systematisches Vorgehen" title="Generische Vorgehensweise Data Science (Harvard CS109)"}
+:::slides-and-book{minutes="3" subtitle="Übersicht" title="Generische Vorgehensweise Data Science"}
 <div class="ml-cols">
 <div class="ml-img-card">
-<img src="/figures/02-orig-cs109-workflow.png" alt="Originalgrafik Generische Vorgehensweise Data Science mit den fünf Stufen Ask an interesting question, Get the Data, Explore the Data, Model the Data und Communicate/Visualize the Results" style="background:#ffffff;padding:8px;" />
+<img src="/figures/02-orig-cs109-workflow.png" alt="Originalgrafik Generische Vorgehensweise Data Science mit den fünf Stufen Ask an interesting question, Get the Data, Explore the Data, Model the Data und Communicate/Visualize the Results" style="max-height:215px;background:#ffffff;padding:8px;" />
 <span><strong>Abbildung 2:</strong> 5-Schritte-Data-Science-Workflow aus Harvard <em>CS109</em> nach Blitzstein &amp; Pfister [@blitzstein2013cs109] sowie Protopapas, Rader &amp; Tanner [@protopapas2019cs109] (Bildzitat nach § 51 UrhG).</span>
 </div>
 <div class="ml-card">
@@ -111,7 +111,7 @@ Damit eine Datenanalyse nicht im planlosen Durchprobieren von Tabellen und Diagr
 </div>
 </div>
 
-> **Praxisrealität:** Die fünf Schritte laufen selten streng linear ab; fehlen Daten oder zeigt die EDA neue Muster, springt man gezielt zu Schritt 1 zurück.
+> Die fünf Schritte laufen selten streng linear ab; fehlen Daten oder zeigt die EDA neue Muster, springt man gezielt zu Schritt 1 zurück.
 <!-- notes -->
 Die Originalgrafik aus der Vorlesung (Harvard CS109, begründet von Blitzstein & Pfister 2013, weitergeführt von Protopapas, Rader & Tanner 2019) von oben nach unten durchgehen und mündlich betonen, daß man in der Praxis oft iterativ zwischen den Schritten springt.
 :::
@@ -313,18 +313,18 @@ Wie kraftvoll eine redliche, klug gestaltete Grafik sein kann, belegen zwei Klas
 *Hintergrund:* Im Spätsommer 1854 brach im Londoner Stadtteil Soho eine verheerende Cholera-Epidemie aus, die binnen weniger Tage hunderte Menschen tötete. Damals glaubte die herrschende Medizin an die sogenannte *Miasma-Theorie*, wonach „schlechte Luft“ die Krankheit übertrage. Der Arzt **John Snow** vermutete stattdessen verunreinigtes Trinkwasser als Ursache und sammelte systematisch die Wohnadressen der Verstorbenen.
 *Was im Bild zu sehen ist:* In seiner 1855 veröffentlichten Karte (*On the Mode of Communication of Cholera* [@snow1855cholera]) trug Snow die Todesfälle als gestapelte schwarze Balken direkt an den Hausadressen ein; in der heute besonders bekannten und hier gezeigten Umzeichnung des Geographen **Edmund W. Gilbert** [@gilbert1958pioneer] (Abbildung 7) steht jeder einzelne schwarze Punkt für einen Cholera-Todesfall und jedes `X` für eine öffentliche Wasserpumpe. Auf einen Blick springt ins Auge, daß sich die Todesfälle dicht um eine einzige Pumpe in der **Broad Street** ballen, während Arbeiter einer nahen Brauerei (die Bier statt Pumpenwasser tranken) weitgehend verschont blieben. Zwar war der Ausbruch bei der Demontage des Pumpenschwengels am 8. September 1854 bereits am Abklingen, doch Snows räumliche Analyse widerlegte die Miasma-Theorie eindrucksvoll und begründete die moderne Epidemiologie.
 
-:::slides-and-book{minutes="3" subtitle="Visualisierung · Klassiker I" title="Wie eine Grafik eine Epidemie aufklärte: John Snow (1855)"}
-<div class="ml-fig-stack">
+:::slides-and-book{minutes="3" subtitle="Visualisierung · Klassiker I" title="Wie eine Grafik eine Epidemie aufklärte"}
+<div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
-<img src="/figures/02-orig-john-snow.png" alt="Londoner Cholera-Karte von Soho nach John Snow (1855) in der Umzeichnung von E. W. Gilbert (1958) mit Todesfällen als schwarzen Punkten und Wasserpumpen als X rund um die Broad Street" style="background:#ffffff;padding:4px;" />
-<span><strong>Abbildung 7:</strong> Cholera-Karte von Soho (Umzeichnung von E. W. Gilbert [@gilbert1958pioneer] nach John Snow [@snow1855cholera]; Gemeinfrei).</span>
+<img src="/figures/02-orig-john-snow.png" alt="Londoner Cholera-Karte von Soho nach John Snow (1855) in der Umzeichnung von E. W. Gilbert (1958) mit Todesfällen als schwarzen Punkten und Wasserpumpen als X rund um die Broad Street" style="max-height:220px;width:auto;background:#ffffff;padding:4px;" />
+<span style="font-size:0.73rem;line-height:1.22;"><strong>Abbildung 7:</strong> Cholera-Karte von Soho (Umzeichnung von E. W. Gilbert [@gilbert1958pioneer] nach John Snow [@snow1855cholera]; Gemeinfrei).</span>
 </div>
-<div class="ml-card">
+<div class="ml-card" style="padding:0.62rem 0.85rem;font-size:0.84rem;line-height:1.34;">
 <strong>Hintergrund &amp; Erklärung:</strong>
-<ul>
-<li><strong>Problem (1854):</strong> Die herrschende Medizin glaubte an „schlechte Luft“ (Miasma) als Cholera-Ursache.</li>
-<li><strong>Was man sieht:</strong> Jeder Punkt = ein Todesfall, jedes <code>X</code> = eine Wasserpumpe (im Original von 1855 gestapelte Balken); massive Ballung rund um die <strong>Broad Street Pump</strong>.</li>
-<li><strong>Ergebnis:</strong> Auch wenn der Ausbruch bei Entfernung des Schwengels bereits abklang, stützte die Karte die Trinkwasser-Hypothese und begründete die moderne Epidemiologie.</li>
+<ul style="margin-top:0.3rem;">
+<li style="font-size:0.83rem;line-height:1.32;margin-bottom:0.28rem;"><strong>Problem (1854):</strong> Die herrschende Medizin glaubte an „schlechte Luft“ (Miasma) als Cholera-Ursache.</li>
+<li style="font-size:0.83rem;line-height:1.32;margin-bottom:0.28rem;"><strong>Was man sieht:</strong> Jeder Punkt = ein Todesfall, jedes <code>X</code> = eine Wasserpumpe (1855 gestapelte Balken); massive Ballung um die <strong>Broad Street Pump</strong>.</li>
+<li style="font-size:0.83rem;line-height:1.32;margin-bottom:0;"><strong>Ergebnis:</strong> Auch wenn der Ausbruch bereits abklang, stützte die Karte die Trinkwasser-Hypothese und begründete die moderne Epidemiologie.</li>
 </ul>
 </div>
 </div>

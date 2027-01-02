@@ -109,7 +109,7 @@
   flex-direction: column;
   justify-content: safe center;
   padding: 0.2rem 0 0.35rem 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .slidev-layout p,
@@ -185,12 +185,13 @@
 
 .slidev-layout span.ieee-cite .ieee-cite-link[data-tooltip]::after {
   content: attr(data-tooltip);
+  display: none;
   position: absolute;
   left: 50%;
   bottom: calc(100% + 8px);
-  transform: translateX(-50%) translateY(4px);
+  transform: translateX(-75%);
   width: max-content;
-  max-width: 310px;
+  max-width: 260px;
   white-space: normal;
   text-align: left;
   font-size: 0.72rem;
@@ -202,15 +203,28 @@
   color: #f0f5f8;
   border: 1px solid rgba(109, 179, 208, 0.55);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 130ms ease, transform 130ms ease;
   z-index: 50;
 }
 
 .slidev-layout span.ieee-cite .ieee-cite-link[data-tooltip]:hover::after {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  display: block;
+}
+
+/* Edge-safe tooltip alignment inside multi-column layouts */
+.slidev-layout .ml-cols > :first-child span.ieee-cite .ieee-cite-link[data-tooltip]::after,
+.slidev-layout .ml-cols-3 > :first-child span.ieee-cite .ieee-cite-link[data-tooltip]::after {
+  left: 0;
+  transform: none;
+}
+
+.slidev-layout .ml-cols > :last-child span.ieee-cite .ieee-cite-link[data-tooltip]::after,
+.slidev-layout .ml-cols-wide > :last-child span.ieee-cite .ieee-cite-link[data-tooltip]::after,
+.slidev-layout .ml-cols-3 > :last-child span.ieee-cite .ieee-cite-link[data-tooltip]::after,
+.slidev-layout .ml-huyen-grid > :last-child span.ieee-cite .ieee-cite-link[data-tooltip]::after {
+  left: auto;
+  right: 0;
+  transform: none;
 }
 
 /* Iconic full-width petrol-blue takeaway bar with full-height white triangle */
@@ -615,7 +629,7 @@
   line-height: 1.2;
 }
 
-/* Large full-slide technical diagram (without the 232px markdown <p> cap, bounded safely inside 551px canvas) */
+/* Large full-slide technical diagram (auto-scales cleanly inside remaining .ml-body flex height!) */
 .ml-diagram-lg {
   display: flex;
   flex-direction: column;
@@ -623,12 +637,15 @@
   justify-content: center;
   flex: 1 1 auto;
   min-height: 0;
+  max-height: 100%;
   width: 100%;
   margin: 0;
 }
 
 .ml-diagram-lg img {
-  max-height: 318px !important;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: min(318px, 100%) !important;
   max-width: 100% !important;
   width: auto !important;
   height: auto !important;
@@ -637,23 +654,24 @@
 }
 
 .ml-diagram-lg.ml-diagram-with-caption img {
-  max-height: 298px !important;
+  max-height: min(298px, calc(100% - 2.6rem)) !important;
 }
 
 .ml-diagram-lg.ml-diagram-xl img {
-  max-height: 348px !important;
+  max-height: min(348px, 100%) !important;
 }
 
 .ml-diagram-lg.ml-diagram-tall-bq img {
-  max-height: 256px !important;
+  max-height: min(256px, calc(100% - 2.6rem)) !important;
 }
 
 .ml-diagram-lg .ml-caption {
+  flex-shrink: 0;
   margin-top: 0.16rem;
   font-size: 0.72rem;
   color: #a9b4c0;
   text-align: center;
-  line-height: 1.2;
+  line-height: 1.22;
 }
 
 /* Stacked large figure above a compact explanation card (e.g. John Snow map) */
@@ -866,6 +884,22 @@
   font-size: 0.8rem;
   line-height: 1.32;
   margin-bottom: 0.24rem;
+}
+
+.ml-cols-3 .ml-img-card {
+  padding: 0.45rem 0.58rem;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.ml-cols-3 .ml-img-card img {
+  max-height: 175px;
+  margin: 0 auto;
+}
+
+.ml-cols-3 .ml-img-card span {
+  font-size: 0.76rem;
+  line-height: 1.26;
 }
 
 .ml-img-card span {

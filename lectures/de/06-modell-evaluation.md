@@ -99,14 +99,14 @@ Diese Übersicht strukturiert die gesamte Vorlesung exakt entlang unserer 5 Phas
 
 Die folgende Übersicht faßt alle fünf Phasen aus Abbildung 2 mit einer knappen Erklärung jeder Fehlerquelle und der zugehörigen Gegenmaßnahme zum Nachschlagen zusammen:
 
-:::slides-and-book{minutes="2" subtitle="Alle 5 Phasen im Überblick" title="Fehlerquellen entlang des ML-Lebenszyklus: Erklärung & Maßnahmen"}
+:::slides-and-book{minutes="2" subtitle="Alle 5 Phasen im Überblick" title="Fehlerquellen im ML-Lebenszyklus & Maßnahmen"}
 | Phase | Typische Fehlerquellen &amp; kurze Erklärung | Methodische Maßnahme |
 |---|---|---|
-| **1. Daten &amp; EDA** | **Selection / Survivorship Bias** (VL 02), unrepräsentative Stichproben [@suresh2021harm] und **extrem seltene Zielklassen** verzerren das Lernproblem von Beginn an. | Gründliche EDA, Datenherkunft und echte Grundquote (Prävalenz) vorab prüfen. |
-| **2. Aufbereiten &amp; Split** | **Data Leakage** [@kaufman2012leakage; @kapoor2023leakage]: Skalieren vor dem Split, Zukunftsspalten (`duration`) oder Zufalls-Split bei Zeitreihen, Gruppen bzw. Duplikaten. | Erst teilen, dann `Pipeline`; Zukunftsspalten streichen; `TimeSeriesSplit` / `GroupKFold`. |
-| **3. Training &amp; Tuning** | **Underfitting** (hoher Bias), **Overfitting** (hohe Varianz) sowie wiederholtes **Hyperparameter-Tuning auf `X_test`** [@james2023islp]. | Regularisierung &amp; Ensembles (VL 04–05); stratifizierte k-Fold CV &amp; Random Search nur auf `X_train`. |
-| **4. Prüfung &amp; Urteil** | **Accuracy-Paradoxon**, feste Schwelle τ&nbsp;=&nbsp;0,50, **Resampling-Kalibrierungsfehler** [@vandengoorbergh2022imbalance] und **Prävalenz-Falle** (Bayes [@eddy1982clinical]). | Baseline, Konfusionsmatrix, PR-Kurve [@saito2015pr], Kosten-Schwelle τ* &amp; Häufigkeitsbaum [@gigerenzer1995frequencies]. |
-| **5. Live-Betrieb** | **Data Drift** (neue Eingaben), **Concept Drift** (neues Verhalten [@gama2014drift]) und **Feedback-Schleifen** (Modell blendet eigene Ablehnungen aus, VL 09 [@sculley2015debt]). | MLOps-Monitoring, Drift-Alarme, regelmäßiges Retraining &amp; kontrollierte A/B-Tests. |
+| **1. Daten &amp; EDA** | **Selection / Survivorship Bias** (VL 02), schiefe Stichproben [@suresh2021harm] und **seltene Zielklassen** verzerren das Problem. | EDA, Datenherkunft und echte Grundquote (Prävalenz) vorab prüfen. |
+| **2. Aufbereiten &amp; Split** | **Data Leakage** [@kaufman2012leakage; @kapoor2023leakage]: Skalieren vor Split, Zukunftsspalten (`duration`), Zufalls-Split bei Zeit/Gruppen. | Erst teilen, dann `Pipeline`; Zukunftsspalten streichen; `TimeSeriesSplit` / `GroupKFold`. |
+| **3. Training &amp; Tuning** | **Underfitting** (Bias), **Overfitting** (Varianz) sowie wiederholtes **Tuning auf `X_test`** [@james2023islp]. | Regularisierung &amp; Ensembles (VL 04–05); strat. k-Fold CV &amp; Random Search auf `X_train`. |
+| **4. Prüfung &amp; Urteil** | **Accuracy-Paradoxon**, starre Schwelle τ&nbsp;=&nbsp;0,50, **Resampling-Fehler** [@vandengoorbergh2022imbalance] &amp; **Prävalenz-Falle** [@eddy1982clinical]. | Baseline, Konfusionsmatrix, PR-Kurve [@saito2015pr], Kosten-Schwelle τ* &amp; Häufigkeitsbaum [@gigerenzer1995frequencies]. |
+| **5. Live-Betrieb** | **Data Drift**, **Concept Drift** [@gama2014drift] und **Feedback-Schleifen** (Modell blendet Ablehnungen aus, VL 09 [@sculley2015debt]). | MLOps-Monitoring, Drift-Alarme, regelmäßiges Retraining &amp; A/B-Tests. |
 
 > **Prüfregel:** Kein ML-Projekt scheitert allein am Algorithmus – prüfen Sie jede der fünf Phasen gezielt auf diese typischen Fallstricke.
 <!-- notes -->
@@ -355,21 +355,21 @@ Stellt man Vorhersage (0 oder 1) und tatsächliche Klasse (0 oder 1) in einer Vi
 :::slides-and-book{minutes="2.5" subtitle="Vierfeldertafel der Entscheidungen" title="False Positive (FP) vs. False Negative (FN)"}
 <div class="ml-cols-wide ml-book-stack">
 <div class="ml-img-card">
-<img src="/figures/06-orig-schwangerschaft-konfusionsmatrix.jpeg" class="ml-book-tall" alt="Viergeteilte Illustration der Konfusionsmatrix am Beispiel einer Schwangerschaftsuntersuchung nach Paul D. Ellis: Links oben True Negative (Arzt sagt männlichem Patienten: You're not pregnant), rechts oben False Positive / Type 1 Error (Arzt sagt männlichem Patienten: You're pregnant), links unten False Negative / Type 2 Error (Ärztin sagt hochschwangerer Patientin: You're not pregnant), rechts unten True Positive (Ärztin sagt hochschwangerer Patientin: You're pregnant)" style="max-height:272px;width:auto;background:#ffffff;padding:4px;border-radius:6px;" />
+<img src="/figures/06-orig-schwangerschaft-konfusionsmatrix.jpeg" class="ml-book-tall" alt="Viergeteilte Illustration der Konfusionsmatrix am Beispiel einer Schwangerschaftsuntersuchung nach Paul D. Ellis: Links oben True Negative (Arzt sagt männlichem Patienten: You're not pregnant), rechts oben False Positive / Type 1 Error (Arzt sagt männlichem Patienten: You're pregnant), links unten False Negative / Type 2 Error (Ärztin sagt hochschwangerer Patientin: You're not pregnant), rechts unten True Positive (Ärztin sagt hochschwangerer Patientin: You're pregnant)" style="max-height:226px;width:auto;background:#ffffff;padding:4px;border-radius:6px;" />
 <span class="ml-caption"><strong>Abbildung 6:</strong> Fehler 1. und 2. Art in der Vierfeldertafel, nach P. D. Ellis, <em>The Essential Guide to Effect Sizes</em> (Bildzitat nach § 51 UrhG) [@ellis2010effectsize].</span>
 </div>
 <div class="ml-card">
-<strong>Die vier Ausgänge einer binären Klassifikation</strong>
+<strong>4 Ergebnisse einer binären Klassifikation</strong>
 <ul>
-<li><strong>TP &amp; TN (blau umrandet):</strong> Korrekte Entscheidungen auf Klasse 1 und Klasse 0.</li>
-<li><strong>False Positive (FP, Typ-I-Fehler):</strong> <em>Fehlalarm</em> (vorsorgliche Nachuntersuchung; vergeblicher Anruf).</li>
-<li><strong>False Negative (FN, Typ-II-Fehler):</strong> <em>Übersehener Fall</em> (kranker Notfall wird heimgeschickt; unentdeckter Betrug).</li>
-<li><strong>Grenze der Accuracy:</strong> (TP + TN) / Gesamt gewichtet 1 FP und 1 FN <strong>exakt gleich</strong>.</li>
+<li><strong>TP &amp; TN (blau umrandet):</strong> Korrekte Entscheidungen auf Klasse 1 &amp; 0.</li>
+<li><strong>False Positive (FP, Typ-I-Fehler):</strong> <em>Fehlalarm</em> (Nachuntersuchung; vergeblicher Anruf).</li>
+<li><strong>False Negative (FN, Typ-II-Fehler):</strong> <em>Übersehener Fall</em> (Notfall heimgeschickt; unentdeckter Betrug).</li>
+<li><strong>Grenze der Accuracy:</strong> (TP + TN) / Gesamt gewichtet 1 FP und 1 FN <strong>gleich</strong>.</li>
 </ul>
 </div>
 </div>
 
-> **Leitfrage vor jeder Bewertung:** Welcher Fehler wiegt in Ihrer Anwendung schwerer: ein **Fehlalarm (FP)** oder ein **übersehener Fall (FN)**?
+> **Leitfrage jeder Bewertung:** Welcher Fehler wiegt schwerer – **Fehlalarm (FP)** oder **übersehener Fall (FN)**?
 <!-- notes -->
 Anhand dieser Darstellung prägt sich der Unterschied dauerhaft ein: Rechts oben der Fehlalarm (False Positive / Fehler 1. Art), links unten der übersehene echte Fall (False Negative / Fehler 2. Art).
 :::

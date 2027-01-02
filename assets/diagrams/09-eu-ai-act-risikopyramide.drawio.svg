@@ -36,7 +36,7 @@
   <text x="250" y="275" text-anchor="middle" font-size="10.2" font-weight="700" fill="#14532d">4. Minimales oder kein spezifisches Risiko</text>
   <text x="250" y="292" text-anchor="middle" font-size="8.6" font-weight="700" fill="#1c5348">FREI EINSETZBAR (Großteil aller Alltags-ML-Systeme)</text>
   <rect x="488" y="252" width="372" height="52" rx="7" fill="#f1f8f6" stroke="#86efac" stroke-width="1.4"/>
-  <text x="502" y="270" font-size="8.8" font-weight="700" fill="#14532d">Keine zusätzlichen AI-Act-Zulassungspflichten (freiwillige Verhaltenskodizes):</text>
+  <text x="502" y="270" font-size="8.4" font-weight="700" fill="#14532d">Keine AI-Act-Zulassungspflichten (freiwillige Verhaltenskodizes):</text>
   <text x="502" y="285" font-size="8.3" fill="#1e293b">Spam-Filter, Lagerbestands-Prognose, Empfehlungssysteme im Handel, Spiele-KI.</text>
   <text x="502" y="298" font-size="8.1" font-weight="700" fill="#1c5348">Wichtig: Allgemeines Recht (insb. DSGVO Art. 22 &amp; AGG) gilt schon heute direkt!</text>
 

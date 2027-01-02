@@ -167,7 +167,7 @@ Unabhängig vom verwendeten Framework lassen sich nahezu alle modernen KI-Agente
 4. **Observability, harte Limits & Evals:** Ohne `max_steps`, vollständige OpenTelemetry-Traces (standardisierte, schrittweise Ausführungsprotokolle) und automatisierte Evals bleibt das System eine unkontrollierbare Blackbox (Abschnitt 2.7 & Abschnitt 3).
 
 :::slides-only{minutes="2.5" subtitle="Alle modernen Agenten teilen dieselbe Grundarchitektur"}
-### Struktur eines Agenten (nach Xi et al., 2025)
+### Struktur eines Agenten
 <div class="ml-diagram-lg">
 <img src="/diagrams/12-agent-anatomie-xi.drawio.svg" alt="Struktur eines Agenten nach Xi et al." />
 </div>
@@ -1015,6 +1015,9 @@ ollama serve
 LLM_BASE_URL=http://localhost:11434/v1
 LLM_MODEL=qwen3:8b
 LLM_API_KEY=not-needed
+
+# 4. Tool-Calling sofort messen
+uv run tests/evals.py --offline --runs 3
 ```
 
 </div>
@@ -1024,7 +1027,7 @@ LLM_API_KEY=not-needed
 <ul>
 <li><strong>Kontext-Falle (4.096 Tokens):</strong> Standardmäßig lädt Ollama nur 4.096 Tokens Kontext. Längere Agenten-Prompts werden am Anfang <em>stillschweigend abgeschnitten</em>, womit <code>00_GUARDRAILS.md</code> verloren geht! Immer auf 32.768 stellen.</li>
 <li><strong>Timeout:</strong> Bei langsameren Laptops <code>timeout=120</code> in <code>llm.py</code> auf 300 s anheben (im Wiki-Agent per <code>LLM_TIMEOUT</code> in <code>.env</code> einstellbar).</li>
-<li><strong>Tool-Calling prüfen:</strong> Nicht jedes lokale Modell beherrscht Tools zuverlässig → sofort mit <code>uv run tests/evals.py --offline --runs 3</code> messen!</li>
+<li><strong>Tool-Calling prüfen:</strong> Nicht jedes lokale Modell beherrscht Tools zuverlässig → sofort mit der Offline-Eval-Suite prüfen (Schritt 4 links)!</li>
 </ul>
 </div>
 </div>
@@ -1321,7 +1324,8 @@ def run_tool(name, arguments):
     if problems:
         return "ERROR: invalid inputs ... try again."
     try:
-        return str(REGISTRY[name]["function"](**arguments))
+        fn = REGISTRY[name]["function"]
+        return str(fn(**arguments))
     except Exception as e:
         return f"ERROR while running {name}: {e}"
 ```

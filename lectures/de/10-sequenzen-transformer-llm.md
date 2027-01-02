@@ -325,7 +325,7 @@ Heben Sie den verblüffenden Ziffern-Befund hervor: Mehr Tokens sind fast immer 
 :::
 
 :::slides-only{minutes="2.5" subtitle="Vier reale Tokenizer-Generationen über 4 Sprachen, Kompositum und Zahlen"}
-### Empirischer Tokenizer-Vergleich: Sprachen &amp; Sonderfälle
+### Empirischer Tokenizer-Vergleich
 <div class="ml-diagram-lg">
   <img src="/figures/10-bpe-token-vergleich-sprachen.png" alt="Balkendiagramm Token-Anzahl GPT-2 vs GPT-4 vs GPT-4o vs Qwen3 über vier Sprachen, Kompositum und Zahlenfolge" />
 </div>
@@ -1027,12 +1027,12 @@ Weisen Sie auf drei Dinge im Bild hin: (1) das helle graue Dreieck oben rechts i
 *Abbildung 15: Reale Next-Token-Wahrscheinlichkeitsverteilungen aus **`Qwen3-0.6B-Base`** bei $T = 0{,}25$, 1,00 und 1,60: spitzer Memorierungs-Peak (*Hamlet*, links) gegenüber breiter Subword-Verteilung auf dem offenen Kontrollsatz (rechts).*
 
 :::slides-only{minutes="3.0" subtitle="Spitzer Memorierungs-Peak vs. breite Alltags-Verteilung unter Temperatur T"}
-### Einblick 2: Next-Token-Verteilung und Temperatur-Effekt
+### Einblick 2: Next-Token-Verteilung &amp; Temperatur
 <div class="ml-diagram-lg">
   <img src="/figures/10-temperatur-next-token.png" alt="Next-Token-Wahrscheinlichkeiten für Hamlet vs offenen deutschen Kontrollsatz unter drei Temperaturen" />
 </div>
 
-> **Doppelter Befund:** Bei *Hamlet* dominiert `'question'` selbst bei $T = 1{,}0$ mit **97,1 %**; beim Kaffee-Satz verteilt sich die Masse (6,27 Bit) über **Subword-Anfänge** (`'·T'`, `'·Sch'`; `·` = Leerzeichen).
+> **Ergebnisse:** Bei *Hamlet* dominiert `'question'` selbst bei $T = 1{,}0$ mit **97,1 %**; beim Kaffee-Satz verteilt sich die Masse auf viele mögliche Teilwörter (`'T'`, `'Sch'`).
 <!-- notes -->
 Erklären Sie rechts das spannende BPE-Detail: Warum steht dort „·T“ statt „·Tisch“? Weil deutsche Substantive im BPE-Vokabular häufig in Anfangs- und Endsilben zerlegt sind („·T“ + „isch“). Das Modell erzeugt manche deutschen Wörter also in zwei oder drei aufeinanderfolgenden Token-Schritten!
 :::

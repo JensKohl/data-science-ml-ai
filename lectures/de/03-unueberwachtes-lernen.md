@@ -160,7 +160,7 @@ Hier bezeichnet $\bar{x}_j$ den Mittelwert und $s_j$ die Standardabweichung von 
 :::slides-and-book{minutes="3" subtitle="Pflichtschritt Datenvorbereitung" title="Warum Sie vor jedem Distanzverfahren skalieren müssen"}
 <div class="ml-diagram-lg ml-diagram-with-caption ml-diagram-tall-bq">
 <img src="/figures/03-skalierung-vergleich.png" alt="Zweigeteilter Vergleich auf 583 realen Kreditanträgen mit k=3 Clustern: Links ohne Skalierung dominiert das Einkommen zu 99,9 Prozent und teilt die Punkte entlang senkrechter gestrichelter Linien; rechts mit z-Score-Skalierung zählen beide Merkmale und 160 weiß umrandete Anträge bzw. 27,4 Prozent wechseln ihr Cluster" />
-<span class="ml-caption">Abbildung 3: Einfluß der z-Score-Standardisierung auf K-Means ($k = 3$, <code>Loan_Data</code> [@analyticsvidhya2016loan], $n = 583$). Rechts wechseln <strong>160 Anträge (27,4 %, weiß umrandet)</strong> ihr Cluster.</span>
+<span class="ml-caption">Abbildung 3: Einfluß der z-Score-Standardisierung auf K-Means (<em>k</em> = 3, <code>Loan_Data</code> [@analyticsvidhya2016loan], <em>n</em> = 583). Rechts wechseln <strong>160 Anträge (27,4 %, weiß umrandet)</strong> ihr Cluster.</span>
 </div>
 
 > **Praxisregel:** Vor jedem distanzbasierten Verfahren (K-Means, DBSCAN, k-NN, PCA) müssen Merkmale mit unterschiedlichen Einheiten skaliert werden; extreme Ausreißer bereinigt man *vorher*, weil sie $\bar{x}_j$ und $s_j$ verzerren!
@@ -189,7 +189,7 @@ Sie geben dem Verfahren vorab genau eine Zahl vor: die gewünschte Anzahl an Gru
 ### Der K-Means-Algorithmus in vier iterativen Schritten
 <div class="ml-cols">
 <div class="ml-img-card">
-<img src="/figures/03-orig-kmeans.gif" alt="Animation des K-Means-Algorithmus: Zufällige Startzentren wandern schrittweise durch abwechselnde Punktzuordnung und Mittelwertbildung in die Schwerpunkte der Cluster" style="max-height:265px;object-fit:contain;" />
+<img src="/figures/03-orig-kmeans.gif" alt="Animation des K-Means-Algorithmus: Zufällige Startzentren wandern schrittweise durch abwechselnde Punktzuordnung und Mittelwertbildung in die Schwerpunkte der Cluster" style="max-height:218px;object-fit:contain;" />
 <span><strong>Quelle:</strong> K-Means-Visualisierung nach Andrey Shabalin (shabal.in/visuals/kmeans; Bildzitat nach § 51 UrhG); Algorithmus nach Lloyd [@lloyd1982kmeans] &amp; MacQueen [@macqueen1967kmeans].</span>
 </div>
 <div class="ml-card">
@@ -535,8 +535,8 @@ Wie verwandelt man solche unstrukturierten Objekte überhaupt erst in sinnvolle 
   2. *Eingefrorene gesellschaftliche Vorurteile (Bias):* Weil Embeddings unkritisch aus historischen Texten oder Nutzerdaten lernen, bilden sie menschliche Stereotype direkt als geometrische Nähe ab, etwa geschlechtsspezifische Berufs-Assoziationen [@bolukbasi2016debiasing] ([Vorlesung 09: Bias & Fairness](/09-explainable-ai-fairness/)).
   3. *Statischer Vektor & Veralten (Drift):* Klassische Verfahren wie Word2Vec/Item2Vec vergeben pro Wort oder Song nur *einen* festen Vektor (das Wort *„Bank“* erhält denselben Vektor für Parkbank und Geldinstitut!) und veralten bei neuen Trends ([Vorlesung 06: Data Drift](/06-modell-evaluation/)). Erst die **Transformer-Architektur ([Vorlesung 10](/10-sequenzen-transformer-llm/))** erzeugt *kontextabhängige* Embeddings, und in [Vorlesung 11](/11-generative-ai-praxis/) speichern wir Dokument-Embeddings in **Vektordatenbanken für RAG-Systeme**.
 
-:::slides-only{minutes="3" subtitle="Von Zahlentabellen zu Symbolen · Embeddings"}
-### Embeddings: Wenn Objekte erst zu Koordinaten werden müssen
+:::slides-only{minutes="3" subtitle="Wie funktioniert das?"}
+### Embeddings: Abbildung im n-dimensionalen Vektorraum
 <div class="ml-cols">
 <div class="ml-card">
 <strong>Idee &amp; Ähnlichkeitsmaß</strong>
@@ -858,10 +858,10 @@ Transformieren wir die gefundenen vier Gruppen zurück in echte Tage, Bestellung
 
 Beachten Sie insbesondere den Unterschied zwischen Segment 3 und Segment 4: Beide weisen relativ niedrige Gesamtumsätze auf (483 £ vs. 297 £), doch während Segment 3 erst vor im Median **17 Tagen** aktiv eingekauft hat (hohes Entwicklungspotential!), liegt der letzte Kauf in Segment 4 bereits **174 Tage** (fast ein halbes Jahr) zurück. Erst die dreidimensionale Kombination aus $R$, $F$ und $M$ trennt vielversprechende Neukunden sauber von Karteileichen (Abbildung 17):
 
-:::slides-and-book{minutes="3" subtitle="Case Study Teil 2 · E-Commerce-Praxis (UCI Online Retail)" title="Von Spotify zum Online-Handel: 4.338 Kunden in vier RFM-Segmente teilen"}
+:::slides-and-book{minutes="3" subtitle="Case Study Teil 2 · E-Commerce-Praxis (UCI Online Retail)" title="Segmentierung Kunden"}
 <div class="ml-diagram-lg ml-diagram-with-caption ml-diagram-tall-bq">
 <img src="/figures/03-retail-rfm.png" alt="Zweigeteilte Auswertung auf 4.338 Kunden des UCI Online Retail Datensatzes: Links Streudiagramm Recency in Tagen gegen logarithmischen Gesamtumsatz mit vier farblich getrennten Segmenten Stammkunden, Solide Käufer, Gelegenheitskäufer und Abgewandert; rechts Balkendiagramm der Umsatzanteile, in dem die 714 Stammkunden allein 65 Prozent des Gesamtumsatzes erwirtschaften" />
-<span class="ml-caption">Abbildung 17: K-Means ($k = 4$, nach <code>log1p</code>-Entzerrung &amp; <code>StandardScaler</code>) auf 4.338 Kunden des UCI Online Retail Datensatzes [@chen2015onlineretail]: Stammkunden (Median 8 Tage, 3.739 £), Solide Käufer (57 Tage, 1.352 £), Gelegenheitskäufer (17 Tage, 483 £), Abgewandert (174 Tage, 297 £).</span>
+<span class="ml-caption">Abbildung 17: K-Means (<em>k</em> = 4, nach <code>log1p</code>-Entzerrung &amp; <code>StandardScaler</code>) auf 4.338 Kunden des UCI Online Retail Datensatzes [@chen2015onlineretail]:<br />Stammkunden (Median 8 Tage, 3.739 £), Solide Käufer (57 Tage, 1.352 £), Gelegenheitskäufer (17 Tage, 483 £), Abgewandert (174 Tage, 297 £).</span>
 </div>
 
 > **Warum `log1p` + Skalierung?** Ohne Vorverarbeitung wirft K-Means **4.300 von 4.338 Kunden (99,1 %) in einen einzigen Topf**; erst entzerrt & skaliert zeigt sich, daß **714 Stammkunden (16,5 %)** allein **65 % des Umsatzes** tragen!

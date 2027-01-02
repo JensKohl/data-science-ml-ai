@@ -26,10 +26,10 @@
   <polygon points="231,168.6 221,163.6 221,173.6" fill="#1c5348"/>
 
   <!-- Left explanation badge -->
-  <rect x="70" y="64" width="166" height="52" rx="7" fill="#fffaf3" stroke="#b8732a" stroke-width="1.5"/>
-  <text x="153" y="83" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8f5416">Links vom Tal (w &lt; w*)</text>
-  <text x="153" y="99" text-anchor="middle" font-size="10.8" fill="#334155">Steigung &lt; 0 (fällt nach rechts)</text>
-  <text x="153" y="112" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1c5348">− η · (−)  ⇒  Schritt nach rechts →</text>
+  <rect x="63" y="64" width="184" height="52" rx="7" fill="#fffaf3" stroke="#b8732a" stroke-width="1.5"/>
+  <text x="155" y="83" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8f5416">Links vom Tal (w &lt; w*)</text>
+  <text x="155" y="99" text-anchor="middle" font-size="10.6" fill="#334155">Steigung &lt; 0 (fällt nach rechts)</text>
+  <text x="155" y="112" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1c5348">− η · (−) ⇒ Schritt nach rechts →</text>
 
   <!-- RIGHT SIDE: x = 395 -> y = 168.6, dy/dx = -1.056 (up-right in SVG = positive math slope) -->
   <line x1="352" y1="214.0" x2="438" y2="123.2" stroke="#2c5f76" stroke-width="2.4" stroke-dasharray="5,3"/>
@@ -39,10 +39,10 @@
   <polygon points="319,168.6 329,163.6 329,173.6" fill="#1c5348"/>
 
   <!-- Right explanation badge -->
-  <rect x="314" y="64" width="174" height="52" rx="7" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.5"/>
-  <text x="401" y="83" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f485b">Rechts vom Tal (w &gt; w*)</text>
-  <text x="401" y="99" text-anchor="middle" font-size="10.8" fill="#334155">Steigung &gt; 0 (steigt nach rechts)</text>
-  <text x="401" y="112" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1c5348">− η · (+)  ⇒  ← Schritt nach links</text>
+  <rect x="304" y="64" width="188" height="52" rx="7" fill="#f1f7fa" stroke="#2c5f76" stroke-width="1.5"/>
+  <text x="398" y="83" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1f485b">Rechts vom Tal (w &gt; w*)</text>
+  <text x="398" y="99" text-anchor="middle" font-size="10.6" fill="#334155">Steigung &gt; 0 (steigt nach rechts)</text>
+  <text x="398" y="112" text-anchor="middle" font-size="10.0" font-weight="700" fill="#1c5348">− η · (+) ⇒ ← Schritt nach links</text>
 
   <!-- MINIMUM AT VERTEX (275, 232): flat horizontal tangent -->
   <line x1="227" y1="232" x2="323" y2="232" stroke="#2c7a6b" stroke-width="2.4"/>
