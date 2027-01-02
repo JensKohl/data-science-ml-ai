@@ -287,7 +287,7 @@ Giving Exploration vs. Exploitation its own slide creates room to link classical
 
 ### Taxonomy of Reinforcement Learning Methods
 
-How does an agent get from random trial and error to a strong strategy? David Silver organizes RL algorithms according to **which internal structure** the agent learns [@silver2015lectures; @sutton2018rl]. In practice, we distinguish four families (Figure 4):
+How does an agent get from random trial and error to a strong strategy? A systematic classification of the different RL algorithms and of **how and what the agent learns** is provided by Silver, Sutton & Barto, and Murphy [@silver2015lectures; @sutton2018rl; @murphy2025rloverview]. In practice, we distinguish four families (Figure 4):
 
 ![Overview of the four major RL families according to David Silver](/diagrams/en/13-rl-taxonomie.drawio.svg)
 
@@ -1321,7 +1321,7 @@ Deliberately take 2 full minutes for this closing diagram; in the webbook, the c
 <strong>Keep Learning</strong>
 <ul>
 <li><strong>Webbook wrap-up page:</strong> 13-week map &amp; <strong>Full-Course Self-Test (Lectures 01–13)</strong>.</li>
-<li><strong>Course appendices &amp; books:</strong> Python/<code>uv</code>, math, time series; Sutton &amp; Barto [@sutton2018rl], Silver [@silver2015lectures], Raschka [@raschka2025reasoning].</li>
+<li><strong>Course appendices &amp; books:</strong> Python/<code>uv</code>, math, time series; Sutton &amp; Barto [@sutton2018rl], Murphy [@murphy2025rloverview], Silver [@silver2015lectures], Raschka [@raschka2025reasoning].</li>
 </ul>
 </div>
 </div>
@@ -1391,6 +1391,7 @@ A clean closing chord for the entire lecture series; the compact reference slide
 
 - **Standard Textbooks & Historical Foundations of Reinforcement Learning:**
   - Sutton & Barto (2018): *Reinforcement Learning: An Introduction* (2nd ed., Open Access) [@sutton2018rl]: the indispensable standard textbook for building RL intuition and mathematics cleanly from first principles.
+  - Murphy (2025): *Reinforcement Learning: An Overview* (arXiv:2412.05265, Open Access) [@murphy2025rloverview]: up-to-date, comprehensive overview of modern Deep RL and sequential decision-making (MDPs/POMDPs, value-based, policy-based, and model-based methods, offline/multi-agent RL, and RL for LLMs including code snippets).
   - Silver (2015): *Lectures on Reinforcement Learning* (UCL / DeepMind) [@silver2015lectures]: ideal companion lecture series (slides & videos) to deepen the RL taxonomy.
   - Russell & Norvig (2020): *Artificial Intelligence: A Modern Approach* (4th ed.) [@russell2020aima]: broad AI framing of MDPs, planning, and reinforcement learning.
   - Lapan (2024): *Deep Reinforcement Learning Hands-On* (3rd ed.) [@lapan2024drl]: hands-on PyTorch implementations of modern Deep RL methods.
@@ -1423,5 +1424,5 @@ A clean closing chord for the entire lecture series; the compact reference slide
 - **Free Deep-Dive Courses & Project Inspiration:**
   - [OpenAI Spinning Up in Deep RL](https://spinningup.openai.com/) (clear explanations & clean code for PPO, SAC, TD3).
   - [Hugging Face Deep RL Course](https://huggingface.co/learn/deep-rl-course/unit0/introduction) (interactive open-source course).
-  - [David Silver: Introduction to Reinforcement Learning (UCL)](https://davidstarsilver.wordpress.com/teaching/) & [Sutton & Barto (2nd ed., free PDF)](http://incompleteideas.net/book/the-book-2nd.html).
+  - [David Silver: Introduction to Reinforcement Learning (UCL)](https://davidstarsilver.wordpress.com/teaching/), [Sutton & Barto (2nd ed., free PDF)](http://incompleteideas.net/book/the-book-2nd.html), & [Kevin P. Murphy: *Reinforcement Learning: An Overview* (free arXiv PDF)](https://arxiv.org/pdf/2412.05265).
   - [Best-of ML Python (`github.com/lukasmasuch/best-of-ml-python`)](https://github.com/lukasmasuch/best-of-ml-python): curated collection of projects and libraries for your own work after the course.
